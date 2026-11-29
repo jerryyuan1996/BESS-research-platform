@@ -12,6 +12,7 @@ import { acquisitionPrice } from './view.js';
 import { incomeOptions } from './scenarios.js';
 import { workableTerms } from './workableTerms.js';
 import { siteValueCredit } from './siteValue.js';
+import { opportunityById } from '../opportunities/catalog.js';
 
 const inputs=new Map();
 const reasons={
@@ -30,7 +31,7 @@ const reasons={
 
 /** Private, session-local project inputs. No personal deal data enters the
  * public market snapshot. The same valuation serves the home and this form. */
-export function renderAcquisitionLab(parent,market,strategyId,economicOverrides={}){
+export function renderAcquisitionLab(parent,market,strategyId,economicOverrides={},requestedOpportunity=null){
   const id=market.manifest.id;
   if(!inputs.has(id))inputs.set(id,{stage:homeState.acquisitionStage,useDebt:true,...(market.comparison.acquisition||{})});
   const state=inputs.get(id),investor=app.lens&&ARCHETYPES[app.lens]?app.lens:'infraFund';
@@ -41,7 +42,7 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
   }
   const selectedIncome=state.incomeScenario||strategyId;
   const specialHost=h('div');
-  const special=h('details',{class:'acq-special-workbench',ontoggle:async()=>{
+  const special=h('details',{id:'special-opportunity',class:'acq-special-workbench',ontoggle:async()=>{
     if(!special.open||specialHost.childElementCount)return;
     const play=state.play||{route:selectedIncome,hours:market.comparison.archetype.durationHours};
     specialHost.textContent=L(['Loading comparison…','正在载入比较…']);
@@ -54,6 +55,10 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
   }},h('summary',{},L(['Compare a special opportunity with the conventional play','将特殊机会与常规play同口径比较'])),
     h('p',{class:'cap'},L(['This paired scenario uses the same valuation engine. Set its common price, target and timing inside the comparison; the project form below remains a separate case.','配对情景采用同一估值引擎；请在比较内设置共同价格、目标及时间，下方项目表单保留为独立情景。'])),specialHost);
   parent.append(special);
+  if (requestedOpportunity && opportunityById(requestedOpportunity)?.market === id){
+    special.open=true;
+    if(window.location.hash==='#special-opportunity')requestAnimationFrame(()=>special.scrollIntoView({block:'start'}));
+  }
   if(!ARCHETYPES[investor].entersAt.includes(state.stage))state.stage=ARCHETYPES[investor].defaultRoute;
   const card=h('section',{class:'card acq-lab'},h('h2',{},L(['What is the most I should pay?','这项资产最多值得付多少钱？'])));
   if(state.play)card.append(h('p',{class:'acq-selected-play'},L([

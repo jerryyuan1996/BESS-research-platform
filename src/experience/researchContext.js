@@ -53,14 +53,9 @@ function withoutRepeatedTitle(body){
   else head.remove();
 }
 
-/* A section that is one component has no card title of its own. */
-const COMPONENT_TITLE = {
-  '#entry-ledger': ['Entry ledger — what is paid, when, and what is forfeited', '进入成本台账 — 何时支付、支付多少、何种情形被没收'],
-};
-
 function cardNode(card, open, sectionLabel){
   const body = h('div', { class: 'ix-research-card-body' });
-  const title = card.title || COMPONENT_TITLE[card.key] || sectionLabel || ['Research component', '研究组件'];
+  const title = card.title || sectionLabel || ['Research component', '研究组件'];
   const node = h('details', { class: 'ix-research-card', 'data-research-card': card.key },
     h('summary', {}, h('span', { class: 'ix-research-card-title' }, L(title))),
     body);
@@ -96,7 +91,7 @@ function groupNode(group, market, openCard){
 export async function mountResearchContext(body, marketId, { chapter, slot = null } = {}){
   const market = byId(marketId);
   const owner = market?.manifest.dashboardId || market?.manifest.id;
-  const picks = market ? picksFor(owner, chapter, slot) : [];
+  const picks = market ? picksFor(owner, chapter, slot).filter(({ section }) => !['entry', 'grid'].includes(section)) : [];
   body.setAttribute('aria-busy', 'true');
   body.replaceChildren(h('p', { class: 'ix-caption' }, L(['Loading the research behind this section…', '正在载入本节背后的研究…'])));
   try {

@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { markets } from '../src/markets/registry.js';
-import { REVENUE_SECTIONS } from '../src/markets/tabGroups.js';
 import { readResearch } from '../scripts/research/coverage.mjs';
 import { gridMapForMarket } from '../src/markets/gridMapRegistry.js';
 import { CORE_STORYLINE } from '../src/markets/ro/coreStoryline.js';
@@ -130,56 +129,48 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
     await expect(top).toBeVisible();
     await top.click();
     await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeLessThan(10);
-    for (const kind of ['grid']) {
-      const trigger = page.locator(`[data-market-research="${kind}"]`);
-      await trigger.click();
-      const dialog = page.locator('.market-research-dialog');
-      await expect(dialog).toHaveAttribute('data-market',id);
-      await expect(dialog.locator('[role="tabpanel"]')).toHaveAttribute('aria-busy','false');
-      const sections = market.tabs.map(([s])=>s).filter(s=>kind==='grid'?['grid','entry'].includes(s):REVENUE_SECTIONS.includes(s));
-      const wanted = original[lang].filter(r=>r.market===owner && r.lens===(region||null) && sections.includes(r.section)).flatMap(r=>r.units.map(u=>u.key));
-      const found=[];
-      for (const tab of await dialog.getByRole('tab').all()) {
-        await tab.click();
-        for (const card of await dialog.locator('.ix-research-card').all()) {
-          found.push(await card.getAttribute('data-research-card'));
-          if (!(await card.evaluate(el=>el.open))) await card.locator(':scope > summary').click();
-          await expect(card.locator('.ix-research-card-body')).not.toBeEmpty();
-          await expect(card.locator('.meta-illus,.badge.verify,.badge.etl')).toHaveCount(0);
-        }
-        await expect(dialog.locator('.geo-grid-map')).toHaveCount(0);
-        expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
-      }
-      expect(found.sort()).toEqual(wanted.sort());
-      await page.keyboard.press('Escape');
-      await expect(dialog).toHaveCount(0);
-      await expect(trigger).toBeFocused();
+    const trigger = page.locator('[data-market-research="grid"]');
+    await expect(trigger).toHaveCount(1);
+    await expect(page.locator('[data-market-research="connection"]')).toHaveCount(0);
+    await trigger.click();
+    const dialog = page.locator('.market-research-dialog');
+    await expect(dialog).toHaveAttribute('data-market', id);
+    await expect(dialog).toHaveAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+    const panel = dialog.getByRole('tabpanel');
+    await expect(panel).toHaveAttribute('aria-busy', 'false');
+    await expect(dialog.getByRole('tab', { name: /Entry & Delivery|进入与交付/ })).toHaveCount(0);
+    await expect(panel.locator('a[href^="https://"]').first()).toBeVisible();
+
+    await dialog.locator('[role="tab"][data-chapter="grid"]').click();
+    await expect(panel).toHaveAttribute('aria-busy', 'false');
+    const wanted = original[lang]
+      .filter(r => r.market === owner && r.lens === (region || null) && r.section === 'grid')
+      .flatMap(r => r.units.map(u => u.key));
+    const found = [];
+    for (const card of await panel.locator('.ix-research-card').all()) {
+      found.push(await card.getAttribute('data-research-card'));
+      if (!(await card.evaluate(el => el.open))) await card.locator(':scope > summary').click();
+      await expect(card.locator('.ix-research-card-body')).not.toBeEmpty();
+      await expect(card.locator('.meta-illus,.badge.verify,.badge.etl')).toHaveCount(0);
     }
-    {
-      // The connection-value card sits directly below the grid entrance and opens its own reader.
-      const card = page.locator('[data-market-research="connection"]');
-      await expect(card).toHaveCount(1);
-      expect(await card.evaluate(el=>el.previousElementSibling?.dataset.marketResearch)).toBe('grid');
-      await card.click();
-      const reader = page.locator('.connection-outlook-dialog');
-      await expect(reader).toHaveAttribute('data-market',id);
-      await expect(reader).toHaveAttribute('lang',lang==='en'?'en':'zh-CN');
-      await expect(reader.locator('.co-credit')).toHaveAttribute('data-site-value',SITE_VALUE[id]?.currency??'none');
-      await expect(reader.locator('.co-call-text')).not.toBeEmpty();
-      await expect(reader.locator('.co-section')).toHaveCount(6);
-      await expect(reader.locator('.co-sources a').first()).toHaveAttribute('href',/^https:\/\//);
-      expect(await reader.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
-      if(id==='gb' && lang==='en') {
-        const switchLanguage=reader.locator('.market-reader-language');
-        await switchLanguage.click();
-        await expect(reader).toHaveAccessibleName('并网权值多少');
-        await switchLanguage.click();
-        await expect(reader).toHaveAccessibleName('What the connection is worth');
-      }
-      await page.keyboard.press('Escape');
-      await expect(reader).toHaveCount(0);
-      await expect(card).toBeFocused();
+    expect(found.sort()).toEqual(wanted.sort());
+    await expect(dialog.locator('.geo-grid-map')).toHaveCount(0);
+
+    await dialog.locator('[role="tab"][data-chapter="outlook"]').click();
+    await expect(panel.locator('.co-credit')).toHaveAttribute('data-site-value', SITE_VALUE[id]?.currency ?? 'none');
+    await expect(panel.locator('.co-call-text')).not.toBeEmpty();
+    await expect(panel.locator('.co-sources a').first()).toHaveAttribute('href', /^https:\/\//);
+    expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    if (id === 'gb' && lang === 'en') {
+      await dialog.locator('.market-reader-language').click();
+      await expect(dialog).toHaveAttribute('lang', 'zh-CN');
+      await expect(dialog.locator('[aria-selected="true"]')).toHaveAttribute('data-chapter', 'outlook');
+      await dialog.locator('.market-reader-language').click();
+      await expect(dialog).toHaveAttribute('lang', 'en');
     }
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     if (lang==='zh' && ['gb','nem','jp_kyushu','wa'].includes(id)) {
       await mkdir('.tmp/market-demo',{recursive:true});

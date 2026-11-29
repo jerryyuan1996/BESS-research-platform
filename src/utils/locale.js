@@ -17,6 +17,14 @@ export const pageNumberFormat = (englishLocale, options = {}) => ({
   format: value => formatNumber(value, options, englishLocale),
 });
 
+export function formatPercent(value){
+  if (!Number.isFinite(value)) return '—';
+  if (value === 0) return '0%';
+  const magnitude = Math.abs(value) * 100;
+  if (magnitude < 0.01) return value < 0 ? '> −0.01%' : '< 0.01%';
+  return (value * 100).toFixed(magnitude < 0.05 ? 2 : 1) + '%';
+}
+
 /** Preserve the dataset's precision: a month vintage never acquires a day. */
 export function formatVintage(raw){
   const day = /^\d{4}-\d{2}-\d{2}$/.test(raw) || /^\d{1,2} [A-Za-z]+ \d{4}$/.test(raw);

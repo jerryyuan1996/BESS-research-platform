@@ -40,6 +40,10 @@ export const homeState = {
   labProjectEvidence: {},            // project document references, per market, local session only
   labDebt: {},                       // { [priced convention]: number }
   labOpenBasis: null,                // which field's evidence drawer is expanded
+  cycleSensitivityOpen: false,
+  cycleMarket: null,
+  cycleInputs: {},
+  targetCycles: null,
   fxAsOf: null,                      // active governed translation snapshot
 };
 

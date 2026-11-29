@@ -14,6 +14,7 @@ import '../gridMapData.js';   // side effect: registers this market's grid map
 export function create(api){
   const { h, L, M, SRC, state, fmtN, fmtCk, fmtCM, fmtPct } = api;
   const { O } = createShared(api);
+  const pec = gridMapById('nem-grid-map').routes.find(route => route.id === 'pec');
 
   return function (){
     return {
@@ -88,7 +89,8 @@ export function create(api){
             const k = M.ispClasses.find(c => c.id === x.cls);
             return [{ b:x.n }, [x.region, x.region], [x.operator, x.operator], { chip:k.c, text:k.n }, x.scope,
                     x.mw == null ? null : fmtN(x.mw), x.capexAM == null ? null : fmtN(x.capexAM),
-                    x.earliest ? String(x.year) + ' (≥' + x.earliest + ')' : String(x.year), x.status];
+                    x.earliest ? String(x.year) + ' (≥' + x.earliest + ')' : String(x.year),
+                    x.n[0] === 'Project EnergyConnect Stage 2' ? pec.operatingCapacity : x.status];
           }) },
         { t:'cap', text:['Every network investment on the optimal development path, in AEMO\'s own status classes: ' + O.ispCommittedAnticipatedCount + ' committed or anticipated, ' + O.ispActionableCount + ' actionable, ' + O.ispFutureCount + ' future and 2 distribution. That is ' + M.ispProjects.length + ' rows for ' + (M.ispProjects.length - 1) + ' projects, because VNI West is one project whose two components were split in this ISP: the South West NSW REZ scope proceeds under NSW legislation and the interconnector scope under the National Electricity Rules. Cost is the A5 reported estimate in A$ million ($2025) and is blank for committed and anticipated projects, which sit outside the ISP cost-benefit analysis. "≥" marks an earliest in-service date published separately from the proponent-advised year.',
           '最优发展路径上的每一项网络投资，按AEMO自身的状态分类：已承诺或预期' + O.ispCommittedAnticipatedCount + '项、可行动' + O.ispActionableCount + '项、未来' + O.ispFutureCount + '项、配电2项。' + (M.ispProjects.length - 1) + '个项目对应' + M.ispProjects.length + '行，因为VNI West虽为单一项目，但其两个组成部分在本次ISP中被拆分：新州西南REZ部分依新州立法推进，互联线部分依《国家电力规则》推进。成本为附录A5报告的估算值（A$百万，2025年价），已承诺与预期项目不填列，因其不纳入ISP成本效益分析。"≥"表示与发起人建议年份分开公布的最早投运日期。'] },
@@ -96,8 +98,8 @@ export function create(api){
           M.ispClasses.map(k => [{ chip:k.c, text:k.n }, k.d]) },
         { t:'warn', text:['"Actionable" is the class most often misread in a teaser. It is an instruction to a network business to begin a regulatory investment test — not a funded project, not a construction start and not a date. Seven of the ' + O.ispActionableCount + ' are newly actionable in this ISP and must begin that test now; only the other five are already being assessed or have been.',
           '"可行动"是推介材料中最常被误读的类别。它是要求电网企业启动输电监管投资测试的指令 — 既非已获资金的项目，也非开工，更非确定日期。' + O.ispActionableCount + '项中有7项是本次ISP新增的可行动项目，须立即启动该测试；仅其余5项正在评估或已完成评估。'] },
-        { t:'why', text:['Three rows carry most of the underwriting information. Project EnergyConnect is the market\'s reminder that a delivered project can still be a late one: Stage 1 energised in ' + O.pecStage1Done + ' at ' + O.pecStage1MW + ' MW, but the full ' + O.pecMW + ' MW does not arrive until ' + O.pecStage2Year + ', roughly a year later than first planned. VNI West moved from ' + O.vniWestWasYear + ' to ' + O.vniWestYear + ' on a ' + fmtCM(O.vniWestAbn * 1e9) + ' project, and in this ISP its two halves were split apart into different regulatory regimes. And QNI Connect went the other way entirely — an actionable project in the 2024 ISP whose identified need was deferred almost a decade to the mid-2040s, because AEMO reduced assumed coal flexibility and counted newly committed batteries. Nothing physical failed; the need was recalculated. That is the rule the register teaches: believe a date once construction has started and the delivery partners are contracted, and treat every earlier class as an option that AEMO can reprice at the next ISP.',
-          '三行承载了大部分承销信息。Project EnergyConnect提醒市场：已交付的项目仍可能是延期项目 — 一期于' + O.pecStage1Done + '以' + O.pecStage1MW + 'MW送电，但完整的' + O.pecMW + 'MW要到' + O.pecStage2Year + '才到位，比最初计划晚约一年。VNI West这一' + fmtCM(O.vniWestAbn * 1e9) + '的工程由' + O.vniWestWasYear + '年推迟至' + O.vniWestYear + '年，且在本次ISP中其两个部分被拆分至不同监管制度之下。QNI Connect则完全相反 — 它在2024年ISP中属可行动项目，而其识别需求被推迟近十年至2040年代中期，原因是AEMO下调了燃煤机组的假定灵活性并计入了新承诺的电池。没有任何实体环节失败；只是需求被重新计算。这正是本登记表所揭示的规则：当工程已开工且交付合作方已签约时采信其日期，并将此前的每一个类别都视为AEMO可在下一次ISP中重新定价的期权。'],
+        { t:'why', text:['Three rows carry most of the underwriting information. AEMO reported ' + pec.operatingCapacity[0] + ' for Project EnergyConnect. Release up to ' + O.pecMW + ' MW remains subject to tests. VNI West moved from ' + O.vniWestWasYear + ' to ' + O.vniWestYear + ' on a ' + fmtCM(O.vniWestAbn * 1e9) + ' project, and in this ISP its two halves were split apart into different regulatory regimes. And QNI Connect went the other way entirely — an actionable project in the 2024 ISP whose identified need was deferred almost a decade to the mid-2040s, because AEMO reduced assumed coal flexibility and counted newly committed batteries. Nothing physical failed; the need was recalculated. That is the rule the register teaches: believe a date once construction has started and the delivery partners are contracted, and treat every earlier class as an option that AEMO can reprice at the next ISP.',
+          '三行承载了大部分承销信息。AEMO报告Project EnergyConnect' + pec.operatingCapacity[1] + '，后续最高' + O.pecMW + ' MW仍取决于测试结果。VNI West这一' + fmtCM(O.vniWestAbn * 1e9) + '的工程由' + O.vniWestWasYear + '年推迟至' + O.vniWestYear + '年，且在本次ISP中其两个部分被拆分至不同监管制度之下。QNI Connect则完全相反 — 它在2024年ISP中属可行动项目，而其识别需求被推迟近十年至2040年代中期，原因是AEMO下调了燃煤机组的假定灵活性并计入了新承诺的电池。没有任何实体环节失败；只是需求被重新计算。这正是本登记表所揭示的规则：当工程已开工且交付合作方已签约时采信其日期，并将此前的每一个类别都视为AEMO可在下一次ISP中重新定价的期权。'],
           sig:['A need can be recalculated away','需求可能被重新计算掉'] },
         { t:'src', src: SRC.ispA5, use:['Project scope, status class, reported cost and proponent-advised timing for every project','各项目的范围、状态类别、报告成本及发起人建议时点'] },
         { t:'src', src: SRC.pec, use:['SA–NSW interconnector scope and staged energisation','南澳—新南威尔士互联线范围及分期送电情况'] },
@@ -124,9 +126,10 @@ export function create(api){
            ['Do not underwrite a congestion-driven charging advantage beyond the named relief date','不得将拥塞带来的低价充电优势承销至具名缓解日期之后'],
            ['A case relying on constraint-driven cheap charging','任何依赖约束所造成低价充电的投资逻辑']],
         ] },
-        { t:'why', text:['Four of the five protections price a variable rather than allocate a permit risk, which is the correct emphasis for a market whose connection process works. The fifth is the one most often missed and it runs the other way: South Australia\'s congestion thesis is not permanent, but neither has it expired. Project EnergyConnect Stage 1 delivered only ' + O.pecStage1MW + ' MW of the eventual ' + O.pecMW + ' MW, and Stage 2 is not in service until ' + O.pecStage2Year + '. So the underwritable date is Stage 2, not the headline that the interconnector "is built" — and a case that assumes relief has already arrived is as wrong as one that assumes it never will.',
-          '五项保护中有四项是为变量定价而非分配许可风险 — 对一个并网流程运作良好的市场而言，这是正确的侧重。第五项最常被遗漏，且方向相反：南澳的拥塞投资逻辑并非永久成立，但也尚未失效。Project EnergyConnect一期仅交付了最终' + O.pecMW + 'MW中的' + O.pecStage1MW + 'MW，二期要到' + O.pecStage2Year + '才投运。因此可承销的日期是二期，而非"互联线已建成"这一标题 — 假定缓解已经到位的方案，与假定其永不到来的方案同样错误。'],
-          sig:['The underwritable date is Stage 2','可承销的日期是二期'] },
+        { t:'why', text:[
+          'Track the transfer capacity that was in service in the price sample. Later increases can change the spread while the site’s own import and export limits remain in force.',
+          '跟踪价格样本期实际投运的输送容量。后续增容会改变价差，场址自身的进电和送出限制继续生效。'],
+          sig:['Use the capacity in service', '采用实际投运容量'] },
       ] },
     ] };
   };

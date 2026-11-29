@@ -934,7 +934,7 @@ test('market payloads are absent from the entry chunk, not merely duplicated', a
    Two carriers of one of these would mean Rollup emitted that section both
    statically and dynamically, which costs more than not splitting it at all. */
 const SECTION_PROBE = {
-  nem: { text: 'Project EnergyConnect Stage 1', chunk: /^section-nem-grid-/ },
+  nem: { text: 'Use the capacity in service', chunk: /^section-nem-grid-/ },
   gb:  { text: 'GB Market Evolution — from energy-only trading market to a duration-and-connection-constrained storage market', chunk: /^research-history-gb-/ },
   ie:  { text: 'Ireland Market Evolution — from a wind-integration problem to a capacity-priced storage market', chunk: /^research-history-ie-/ },
   pl:  { text: 'Poland Market Evolution — from a coal capacity market to a storage capacity market', chunk: /^research-history-pl-/ },

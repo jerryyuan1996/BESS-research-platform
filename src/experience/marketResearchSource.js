@@ -18,6 +18,6 @@ export async function loadMarketResearch(id) {
 		sections: (kind) =>
 			market.tabs
 				.map(([section]) => section)
-				.filter((section) => (kind === 'grid' ? ['grid', 'entry'].includes(section) : REVENUE_SECTIONS.includes(section))),
+				.filter((section) => (kind === 'grid' ? section === 'grid' : REVENUE_SECTIONS.includes(section))),
 	};
 }

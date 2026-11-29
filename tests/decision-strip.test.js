@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { opportunities, LENSES, featuredOpportunity } from '../src/experience/model.js';
+import { opportunities, LENSES, featuredOpportunity, money, pct } from '../src/experience/model.js';
 import { HOME_BRIEFING } from '../src/briefing/homeData.js';
 import { investorOpportunities } from '../src/acquisition/opportunities.js';
 import { byId } from '../src/markets/registry.js';
@@ -92,4 +92,13 @@ test('bridge display conversion preserves all model fields and reconciles local 
     assert.ok(Math.abs(local.fixed+local.renewal+local.trading-local.service-local.operating-local.tax-local.net)<1e-6);
     assert.equal(JSON.stringify(i),before);
   }
+});
+test('missing money and percentage fields stay missing through display conversion', () => {
+  const result = localRevenueBridge({ fxToUSD: 0.5, bridge: { fixed: 0, trading: 120, net: null, tax: undefined } });
+  assert.deepEqual(result, { fixed: 0, trading: 240, net: null, tax: null });
+  assert.equal(money(result.net, 'USD'), '—');
+  assert.equal(money(120, null), '—');
+  assert.equal(pct(null), '—');
+  assert.equal(pct(0), '0%');
+  assert.equal(pct(0.0004), '0.04%');
 });

@@ -49,8 +49,9 @@ export function mountMarketReadingNav(root, chapters) {
 		if (target.tagName === 'DETAILS') target.open = true;
 		const fold = target.querySelector?.(':scope > [data-reading-fold]');
 		if (fold) fold.open = true;
-		target.setAttribute('tabindex', '-1');
-		target.focus({ preventScroll: true });
+		const selected = target.querySelector('.ic-play-option[aria-pressed="true"]');
+		if (!selected) target.setAttribute('tabindex', '-1');
+		(selected || target).focus({ preventScroll: true });
 		target.scrollIntoView({ behavior: reduced() ? 'instant' : 'smooth', block: 'start' });
 	};
 	toggle.addEventListener('click', () => {
@@ -111,7 +112,8 @@ export function mountMarketReadingNav(root, chapters) {
 		const destination = pendingHash && targets.find((item) => '#' + item.id === pendingHash);
 		if (destination) {
 			pendingHash = null;
-			jump(destination.node);
+			if (destination.id === 'investment-options') destination.node.scrollIntoView({ block: 'start' });
+			else jump(destination.node);
 		}
 		const compact = window.matchMedia('(max-width:1050px)').matches;
 		toggle.disabled = !compact;

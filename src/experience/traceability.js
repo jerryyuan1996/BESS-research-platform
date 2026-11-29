@@ -95,5 +95,5 @@ export function decisionTrace(row, triggers = [], on = new Date().toISOString().
 /** A display conversion only: published model results keep their original USD basis. */
 export function localRevenueBridge(investment) {
 	if (!investment?.bridge || !(investment.fxToUSD > 0)) return null;
-	return Object.fromEntries(Object.entries(investment.bridge).map(([key, value]) => [key, value / investment.fxToUSD]));
+	return Object.fromEntries(Object.entries(investment.bridge).map(([key, value]) => [key, finite(value) ? value / investment.fxToUSD : null]));
 }

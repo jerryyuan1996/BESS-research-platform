@@ -66,30 +66,31 @@ test('Italy overview fronts all six zones, keeps map controls and a single readi
   expect(errors).toEqual([]);
 });
 
-test('grid reader includes congestion, relief, permitting and delivery with language and focus recovery', async ({ page }, testInfo) => {
+test('grid reader includes the binding connection process, grid evidence and language recovery', async ({ page }, testInfo) => {
   await visit(page);
   const trigger = page.locator('[data-market-research="grid"]');
   await trigger.click();
   const dialog = page.locator('.market-research-dialog');
-  await expect(dialog.locator('[role="tabpanel"]')).toHaveAttribute('aria-busy', 'false');
-  await expect(dialog.getByRole('tab')).toHaveCount(4);
-  await expect(dialog).toContainText('拥塞登记表');
+  const panel = dialog.getByRole('tabpanel');
+  await expect(panel).toHaveAttribute('aria-busy', 'false');
+  await expect(panel).toContainText('STMD');
   await capture(dialog, 'grid', testInfo);
-  await dialog.getByRole('tab', { name: /具名输电缓解工程/ }).click();
-  await expect(dialog.locator('table')).toHaveCount(2);
-  await dialog.getByRole('tab', { name: /具名输电缓解工程/ }).press('ArrowDown');
-  await expect(dialog.getByRole('tab', { name: /并网与许可/ })).toBeFocused();
-  await dialog.getByRole('tab', { name: /并网与许可/ }).click();
-  await expect(dialog).toContainText('STMG');
-  await dialog.getByRole('tab', { name: /进入与交付/ }).click();
-  await expect(dialog.locator('.ix-research-card-body')).not.toBeEmpty();
-  await expect(dialog.locator('table').first()).toBeVisible();
+  const process = dialog.locator('[role="tab"][data-chapter="connection"]');
+  const regions = dialog.locator('[role="tab"][data-chapter="regions"]');
+  await process.press('ArrowDown');
+  await expect(regions).toBeFocused();
+  await regions.click();
+  await expect(panel.locator('h3').first()).toBeVisible();
+  await dialog.locator('[role="tab"][data-chapter="grid"]').click();
+  await expect(panel).toContainText('拥塞登记表');
+  await process.click();
   await dialog.locator('.market-reader-language').click();
   await expect(dialog).toHaveAttribute('lang', 'en');
-  await expect(dialog.locator('[aria-selected="true"]')).toContainText('Entry & Delivery');
+  await expect(process).toHaveAttribute('aria-selected', 'true');
+  await expect(panel).toContainText('STMD');
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
-  await expect(page.locator('[data-market-research="grid"]')).toBeFocused();
+  await expect(trigger).toBeFocused();
   expect(await page.evaluate(() => document.body.style.overflow)).not.toBe('hidden');
 });
 

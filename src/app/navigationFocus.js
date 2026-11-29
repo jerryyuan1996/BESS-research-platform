@@ -18,7 +18,7 @@ export function navigationFocus(container) {
     const ready = () => {
       const main = container.querySelector('main');
       if (main?.closest('[aria-busy="true"]')) return null;
-      const heading = main?.querySelector('h1') || container.querySelector('h1');
+      const heading = main?.querySelector('[data-route-focus]') || main?.querySelector('h1') || container.querySelector('h1');
       if (!heading && !main) return null;
       const target = kind === 'language' ? container.querySelector('.ix-language, [data-language-toggle]') : heading || main;
       return target && !target.closest('[aria-busy="true"], [hidden], [aria-hidden="true"]') ? target : null;
@@ -30,7 +30,7 @@ export function navigationFocus(container) {
         if (token !== version) return;
         const target = ready();
         if (!target?.isConnected) return;
-        if (kind === 'page') target.setAttribute('tabindex', '-1');
+        if (kind === 'page' && target.tabIndex < 0) target.tabIndex = -1;
         target.focus({ preventScroll: true });
         live.textContent = document.title;
         observer?.disconnect();

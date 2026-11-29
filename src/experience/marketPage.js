@@ -113,10 +113,10 @@ export function createMarketRenderer(ui) {
 	} = ui;
 	let stopStoryPlace = null;
 	function renderMarket(container, row, route) {
-		const data = caseFor(row),
-			m = row.market,
+		const m = row.market,
 			mf = m.manifest;
-		const publicEntry = publicReadingFor(mf.id);
+		const isSaDistribution = row.play?.id === 'nem-sub5';
+		const publicEntry = isSaDistribution ? null : publicReadingFor(mf.id);
 		let storyRows = [row],
 			storyReady = Promise.resolve();
 		const content = main();
@@ -185,7 +185,9 @@ export function createMarketRenderer(ui) {
 			: null;
 		if (publicHost) content.append(publicHost);
 		if (row.play) {
-			const choices = h('div');
+			const choices = h('div', { 'data-case-selector': '' });
+			const focusOption = window.location.hash === '#investment-options';
+			if (focusOption) content.setAttribute('aria-busy', 'true');
 			content.append(choices);
 			const investor = lens();
 			storyReady = import('./playChoices.js').then(({ renderPlayChoices, storyRowsFor, investmentRowsFor }) => {
@@ -205,18 +207,60 @@ export function createMarketRenderer(ui) {
 								params.set('play', selected.play.id);
 								if (selected.supplyCase) params.set('supply', selected.supplyCase);
 								else params.delete('supply');
-								navigate(`${window.location.pathname}?${params}#investment-options`);
+								navigate(`${caseUrl(row)}?${params}#investment-options`);
 							}),
 						);
-						if (window.location.hash === '#investment-options' || window.location.hash === '#route-options') {
+						if (focusOption || window.location.hash === '#route-options') {
 							const selected = content.querySelector('.ic-play-option[aria-pressed=true]');
-							selected?.focus({ preventScroll: true });
+							if (focusOption) selected?.setAttribute('data-route-focus', '');
+							else selected?.focus({ preventScroll: true });
 							content.querySelector('#investment-options')?.scrollIntoView({ block: 'start' });
 						}
 					} else choices.remove();
 				}
+			}).finally(() => {
+				if (focusOption) content.removeAttribute('aria-busy');
 			});
 		}
+		const openLinkedResearch = () => {
+			if (!route?.research || route.research.kind === 'revenue') return;
+			const { kind, section } = route.research;
+			import('./marketResearchDialog.js')
+				.then(({ openMarketResearch }) => {
+					if (content.isConnected)
+						openMarketResearch(mf.id, kind, content.querySelector('[data-market-research="' + kind + '"]'), section);
+				})
+				.catch(() => {
+					if (content.isConnected) content.append(button(['Retry research', '重试研究'], () => requestRender(), 'ix-outline'));
+				});
+		};
+		if (isSaDistribution) {
+			stopStoryPlace?.();
+			stopStoryPlace = null;
+			const host = h('div', { 'aria-busy': 'true' });
+			content.append(host);
+			container.append(content);
+			const drawDistribution = () =>
+				import('./nemDistributionCase.js')
+					.then(({ nemDistributionCase }) => {
+						if (!host.isConnected) return;
+						host.replaceWith(nemDistributionCase(row));
+						openLinkedResearch();
+					})
+					.catch(() => {
+						if (host.isConnected)
+							host.replaceChildren(button(['Retry the distribution case', '重试配网方案'], drawDistribution, 'ix-outline'));
+					});
+			drawDistribution();
+			mountMarketReadingNav(content, [
+				['investment-options', ['Investment options', '投资方案']],
+				['decision', ['Investment decision', '投资判断']],
+				['revenue', ['Revenue and tariff replay', '收入与费率回放']],
+				['downside', ['Regional risk', '地区风险']],
+			]);
+			return;
+		}
+		const data = caseFor(row);
 		content.append(decisionPanel(row, { identity: investmentCaseIdentity, metrics: investmentDecisionMetrics }));
 		content.append(
 			h(
@@ -466,17 +510,7 @@ export function createMarketRenderer(ui) {
 					opportunityHost.setAttribute('aria-busy', 'false');
 				});
 		loadOpportunity();
-		if (route?.research && route.research.kind !== 'revenue') {
-			const { kind, section } = route.research;
-			import('./marketResearchDialog.js')
-				.then(({ openMarketResearch }) => {
-					if (content.isConnected)
-						openMarketResearch(mf.id, kind, content.querySelector('[data-market-research="' + kind + '"]'), section);
-				})
-				.catch(() => {
-					if (content.isConnected) content.append(button(['Retry research', '重试研究'], () => requestRender(), 'ix-outline'));
-				});
-		}
+		openLinkedResearch();
 		if (!data.unavailable) {
 			content.append(bankableSection(data), revenueSection(data));
 		} else
@@ -668,88 +702,8 @@ export function createMarketRenderer(ui) {
 					{},
 					(row.market.comparison.refinement?.investmentGate || []).map((g) => h('li', {}, L(gateLabel(g)))),
 				),
-				link(
-					`${caseUrl(row)}/entry`,
-					['Open the local entry & delivery research ↗', '查看本地进入与交付研究 ↗'],
-					'ix-text-link',
-				),
 			),
 		);
-		// Only four markets have source-backed local pathways. Fetch a single pathway
-		// on demand, and preserve explicit dependencies instead of inventing a schedule.
-		const loaders = import.meta.glob('../markets/*/buildPathway.js');
-		const path = `../markets/${row.id}/buildPathway.js`;
-		if (loaders[path]) {
-			const details = h(
-				'details',
-				{ class: 'ix-local-pathway ix-details' },
-				h('summary', {}, L(['Local delivery sequence & dependencies', '本地建设步骤与依赖关系'])),
-			);
-			let loading = false;
-			details.addEventListener('toggle', async () => {
-				if (!details.open || loading) return;
-				loading = true;
-				const holder = h('div', { class: 'ix-pathway-body' }, L(['Loading local guidance…', '正在加载本地指南…']));
-				details.append(holder);
-				try {
-					const module = await loaders[path](),
-						pathway = Object.values(module).find((x) => x?.stages && x?.marketId);
-					const labels = await import('../governance/buildPathway.js');
-					holder.replaceChildren(
-						h('p', {}, L(pathway.summary)),
-						h(
-							'p',
-							{ class: 'ix-caption' },
-							L([
-								'Local workstreams may overlap. Dependencies below govern the order; durations are not added together.',
-								'本地工作可交叉进行，下列依赖决定先后关系，不能将各阶段时长简单相加。',
-							]),
-						),
-						h(
-							'ul',
-							{ class: 'ix-dependencies' },
-							(pathway.prerequisites || []).map((edge) => h('li', {}, L(edge.requires), ' → ', L(edge.instrument))),
-						),
-						...pathway.stages.map((stage) =>
-							h(
-								'details',
-								{ class: 'ix-details' },
-								h('summary', {}, L(labels.STAGE_LABEL[stage.id])),
-								h('p', {}, L(stage.instrument)),
-								h('p', {}, L(stage.gate)),
-								h(
-									'small',
-									{},
-									L(labels.OWNER_LABEL[stage.owner]),
-									' · ',
-									stage.months
-										? `${stage.months.join('–')} ${L(['months', '个月'])}`
-										: L(['Timing not published', '时间未公布']),
-									' · ',
-									L(labels.DURATION_BASIS_LABEL[stage.durationBasis]),
-								),
-								h('p', { class: 'ix-caption' }, L(stage.note)),
-							),
-						),
-					);
-				} catch {
-					holder.replaceChildren(
-						h('p', {}, L(['Local guidance could not be loaded.', '本地指南未能加载。'])),
-						button(
-							['Retry', '重试'],
-							() => {
-								holder.remove();
-								loading = false;
-								details.open = false;
-								details.open = true;
-							},
-							'ix-outline',
-						),
-					);
-				}
-			});
-			section.append(details);
-		}
 		const research = researchDisclosure(row.market, 'execution');
 		if (research) section.append(research);
 		return section;
@@ -762,7 +716,12 @@ export function createMarketRenderer(ui) {
 			[
 				['Year-one after-tax cash / MW', '首年税后经营现金流 / MW'],
 				money(localRevenueBridge(row.investment)?.net, row.investment?.currency),
-				money(row.investment?.bearNetUSD / row.investment?.fxToUSD, row.investment?.currency),
+				money(
+					Number.isFinite(row.investment?.bearNetUSD) && row.investment.fxToUSD > 0
+						? row.investment.bearNetUSD / row.investment.fxToUSD
+						: null,
+					row.investment?.currency,
+				),
 			],
 		];
 		const profile = row.market.comparison.refinement;

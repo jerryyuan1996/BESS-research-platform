@@ -248,10 +248,12 @@ test('every reason a comparison cannot be priced is given in English and Chinese
   }
 });
 
-test('the Sub-5 thesis names both things the route avoids, in both languages',()=>{
+test('the Sub-5 reference requires verification of exemption and two-way rights',()=>{
   const [en,zh]=nemSmall.thesis;
-  assert.match(en,/transmission connection queue and registration/);
-  assert.match(zh,/输电接入排队和注册/);
+  assert.match(en,/IRP-SRA/);
+  assert.match(zh,/IRP-SRA/);
+  assert.match(nemSmall.conditions[0],/exemption criteria.*import and export rights/);
+  assert.match(nemSmall.conditions[1],/豁免条件.*充放电权/);
   // Evidence is recorded for each network part, never shown as a gate code.
   for(const key of ['networkFlatPerMW','networkDispatchPerMW'])
     assert.equal(nemSmall.distributionEvidence[key].level,'thin');

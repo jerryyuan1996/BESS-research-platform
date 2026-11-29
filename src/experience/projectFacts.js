@@ -30,7 +30,7 @@ export function countryAttrs(id) {
  * shared new-build case. */
 export function operatingPrice(project) {
 	const o = project?.operatingPurchase;
-	if (!o) return null;
+	if (!o || !Number.isFinite(o.maxPricePerMW) || !Number.isFinite(o.targetReturn) || !project.currency) return null;
 	return o.maxPricePerMW > 0
 		? [
 				`${money(o.maxPricePerMW, project.currency)}/MW for an operating asset at ${pct(o.targetReturn)}`,
@@ -41,6 +41,10 @@ export function operatingPrice(project) {
 export function projectFacts(project) {
 	if (!project) return null;
 	const operating = operatingPrice(project);
+	const hasDesign = Number.isFinite(project.powerMW) && Number.isFinite(project.hours);
+	const hasUnitCost = Number.isFinite(project.capexPerMW) && project.currency;
+	const hasTotalCost = Number.isFinite(project.capexTotal) && project.currency;
+	const pending = L(['Pending evidence', '待核实']);
 	return h(
 		'dl',
 		{ class: 'ix-project-facts' },
@@ -48,16 +52,16 @@ export function projectFacts(project) {
 			'div',
 			{},
 			h('dt', {}, L(['Typical project', '典型项目'])),
-			h('dd', {}, project.powerMW + ' MW / ' + Number((project.powerMW * project.hours).toFixed(1)) + ' MWh'),
+			h('dd', {}, hasDesign ? project.powerMW + ' MW / ' + Number((project.powerMW * project.hours).toFixed(1)) + ' MWh' : pending),
 		),
 		h(
 			'div',
 			{},
 			h('dt', {}, 'Capex'),
-			h('dd', {}, money(project.capexPerMW, project.currency) + '/MW'),
-			h('small', {}, L(['Project total ', '全项目 ']), money(project.capexTotal, project.currency)),
+			h('dd', {}, hasUnitCost ? money(project.capexPerMW, project.currency) + '/MW' : pending),
+			hasTotalCost ? h('small', {}, L(['Project total ', '全项目 ']), money(project.capexTotal, project.currency)) : null,
 		),
-		h('div', {}, h('dt', {}, 'RTB → COD'), h('dd', {}, Number(project.rtbMonths.toFixed(1)) + L([' months', '个月']))),
+		h('div', {}, h('dt', {}, 'RTB → COD'), h('dd', {}, Number.isFinite(project.rtbMonths) ? Number(project.rtbMonths.toFixed(1)) + L([' months', '个月']) : pending)),
 		operating
 			? h(
 					'div',

@@ -32,6 +32,7 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { requestRender } from '../app/state.js';
+import { navigate } from '../app/router.js';
 import { sectionCard, card } from '../components/card.js';
 import { badge } from '../components/badge.js';
 import { chip } from '../components/chip.js';
@@ -134,7 +135,17 @@ function renderControls(parent, marketList, market, strategyId){
     h('div', { class: 'seg' }, marketList.map(m => segButton(
       m.manifest.flag + ' ' + L(m.manifest.shortName),
       m.manifest.id === mf.id,
-      () => { homeState.labMarket = m.manifest.id; homeState.labStrategy = null; rerender(); })))));
+      () => {
+        if (m.manifest.id === mf.id) return;
+        homeState.labMarket = m.manifest.id;
+        homeState.labStrategy = null;
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('market')) {
+          params.set('market', m.manifest.id);
+          params.delete('opportunity');
+          navigate(`${window.location.pathname}?${params}#lab`);
+        } else rerender();
+      })))));
 
   const routes = supportedStrategies(market);
   parent.append(h('div', { class: 'lab-ctl' },
@@ -548,7 +559,9 @@ export function renderInvestmentLab(main, marketList, exitYear){
   const engineReady = marketList.filter(m => m.comparison && m.comparison.engineReady !== false);
   if (!engineReady.length) return;
 
-  const seedMarket = labMarket(engineReady);
+  const params = new URLSearchParams(window.location.search);
+  const requestedMarket = engineReady.find(m => m.manifest.id === params.get('market'));
+  const seedMarket = requestedMarket || labMarket(engineReady);
   if (!seedMarket) return;
 
   const routes = supportedStrategies(seedMarket);
@@ -568,7 +581,7 @@ export function renderInvestmentLab(main, marketList, exitYear){
   renderControls(c, engineReady, seedMarket, strategyId);
   main.append(c);
 
-  renderAcquisitionLab(main, seedMarket, strategyId, overrides);
+  renderAcquisitionLab(main, seedMarket, strategyId, overrides, requestedMarket ? params.get('opportunity') : null);
   const legacy=h('details',{class:'lab-legacy',ontoggle:event=>{homeState.labLegacyOpen=event.target.open;}},
     h('summary',{},L(['Reference construction-cost comparison','参考建设成本比较'])),
     h('p',{class:'cap'},L(['This compares returns at the modelled build cost. Acquisition ceilings are calculated above.','这里按模型建设成本比较回报；收购价格上限在上方单独计算。'])));

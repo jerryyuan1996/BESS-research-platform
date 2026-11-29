@@ -1,3 +1,5 @@
+import { NEM_SUB5_REFERENCE } from './nemDistributionReference.js';
+
 // Research cut: 27 October 2026. Timing is an analyst screening scenario, never
 // a regulatory clock, observed market average, grid offer or project quotation.
 export const RESEARCH_DATE = '2026-10-27';
@@ -5,12 +7,13 @@ const SMALL_RESEARCH_DATE = '2026-11-26';
 const opportunity = (id, market, kind, label, months, thesis, conditions, risk, source, extra = {}) =>
   ({ id, market, kind, label, months, thesis, conditions, risk, source, ...extra });
 export const SPECIAL_OPPORTUNITIES = [
-  opportunity('nem-sub5', 'nem', 'small', ['Sub-5 MW distribution portfolio', '低于 5 MW 的配网储能组合'], [18,21],
-    ['A portfolio of exempt small batteries can use distribution connections and sell through an aggregator, avoiding the transmission connection queue and registration.', '将符合豁免条件的小型储能组成资产组合，经配网接入并由聚合商交易，可避开输电接入排队和注册。'],
-    ['Each system must be under 5 MW nameplate. Verify the distributor’s current storage tariff, an offer covering imports and exports, and an IRP-SRA agreement. The aggregator can sell contingency FCAS only.', '每套系统铭牌功率须低于 5 MW。核实当地储能配网费率、覆盖充放电的接入要约和 IRP-SRA 聚合协议。该路径可参与的调频产品仅限事故备用。'],
-    ['Peak-period network charges, a saturated contingency market or a higher build cost per MW can absorb the connection advantage.', '高峰时段配网费用、事故备用市场饱和或每 MW 建设成本偏高，都可能抵消接入优势。'],
+  opportunity(NEM_SUB5_REFERENCE.id, NEM_SUB5_REFERENCE.market, 'small', ['Sub-5 MW distribution portfolio', '低于 5 MW 的配网储能组合'], [18,21],
+    ['This generic distribution scenario represents a small standalone battery trading through an Integrated Resource Provider, Small Resource Aggregator (IRP-SRA).', '通用配网情景以小型独立储能为参考，经注册为综合资源提供商的小型资源聚合商（IRP-SRA）交易。'],
+    ['Verify the AEMO exemption criteria, metering, IRP-SRA agreement, written import and export rights and the assigned network tariff. Include contingency FCAS only after ancillary service unit approval.', '核实 AEMO 豁免条件、计量、IRP-SRA 聚合协议、书面充放电权及实际指定的配网费率。取得辅助服务单元资格后才计入事故备用类调频。'],
+    ['Time-varying import and export limits, network demand charges, a saturated contingency market or a higher build cost per MW can absorb the connection advantage.', '分时充放电限额、配网需量费、事故备用市场饱和或每 MW 建设成本偏高，都可能抵消接入优势。'],
     'https://www.aemo.com.au/-/media/files/electricity/nem/participant_information/registration/2024/registration-fact-sheet-nem-small-resource-aggregators.pdf',
-    { asOf:SMALL_RESEARCH_DATE, powerMW:4.5, hours:4, route:'mer', siteControlMonths:[18,21], rtbToCodMonths:7.5,
+    { asOf:SMALL_RESEARCH_DATE, powerMW:NEM_SUB5_REFERENCE.powerMW, hours:NEM_SUB5_REFERENCE.hours, route:NEM_SUB5_REFERENCE.route,
+      siteControlMonths:[18,21], rtbToCodMonths:7.5,
       buildPremiumPct:15, opexPremiumPct:15, avoidedConnectionPerMW:0,
       // Signed network line, credit positive: fixed access and demand charges
       // (flat), and energy-band charges and credits (fall with degradation).
@@ -24,7 +27,10 @@ export const SPECIAL_OPPORTUNITIES = [
         buildPremiumPct:{level:'thin',gate:'G52'}, opexPremiumPct:{level:'thin',gate:'G52'},
         avoidedConnectionPerMW:{level:'thin',gate:'G52'},
       },
-      relatedSources:[{label:['Standalone construction timing','独立储能建设工期'],url:'https://enervest.com.au/sub-5-projects/'}],
+      relatedSources:[
+        {label:['AEMO registration exemption','AEMO 注册豁免'],url:'https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/participate-in-the-market/registration/exemption-from-registering-as-a-generator-in-the-nem'},
+        {label:['SAPN large embedded generation','SAPN 大型嵌入式发电'],url:'https://www.sapowernetworks.com.au/connections/connect-solar-and-ev-chargers/large-embedded-generation/'},
+      ],
     }),
   opportunity('ercot-small-dg', 'ercot', 'small', ['Texas 10s distribution BESS', '得州 9.9 MW 配网储能'], [9,18],
     ['A small distribution site can support a toll or power purchase agreement where a counterparty has committed to it.', '小型配网储能可通过租赁或购电协议锁定收入，前提是交易对手已作出合同承诺。'],

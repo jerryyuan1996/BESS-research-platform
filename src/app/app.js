@@ -134,7 +134,6 @@ export function render(){
   }
   if (experience) {
     const market = route.name === 'market' ? bySlug(route.slug) : null;
-    document.title = L(['Global BESS', '全球储能']) + ' | ' + (market ? L(market.manifest.name) : route.name === 'returns' ? L(['Global opportunities', '全球投资机会']) : L(['Investment brief', '投资简报']));
     return void renderExperiencePage(app, route, market);
   }
 

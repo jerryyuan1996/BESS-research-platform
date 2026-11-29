@@ -6,6 +6,7 @@ import { runScenarioSet } from '../comparison/refinement.js';
 import { sizeProjectDebt, riskClassFor } from '../economics/projectDebt.js';
 import { OPPORTUNITY_SUMMARY } from '../opportunities/summaryData.js';
 import { passLast, canPromote } from './traceability.js';
+import { formatPercent } from '../utils/locale.js';
 
 export const CALLS = {
 	reference: ['Reference alternative', '备选测算'],
@@ -167,12 +168,12 @@ export function compareUrl(ids = []) {
 	return `/returns${ids.length ? `?compare=${ids.join(',')}` : ''}`;
 }
 export const finite = Number.isFinite;
-export const pct = (value) => (finite(value) ? `${(value * 100).toFixed(1)}%` : '—');
+export const pct = formatPercent;
 export const returnPct = (value) => (finite(value) ? pct(value) : 'N/M');
 export const share = (value) => (finite(value) ? `${Math.round(value * 100)}%` : '—');
 export const multiple = (value) => (finite(value) ? `${value.toFixed(2)}×` : '—');
 export function money(value, currency = 'USD') {
-	if (!finite(value)) return '—';
+	if (!finite(value) || !currency) return '—';
 	const abs = Math.abs(value);
 	return `${currency} ${abs >= 1e6 ? (value / 1e6).toFixed(2) + 'm' : (value / 1e3).toFixed(1) + 'k'}`;
 }

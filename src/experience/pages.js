@@ -280,7 +280,8 @@ export async function renderExperience(container, route, market) {
 }
 
 function renderHome(container, rows) {
-	const lead = featuredOpportunity(rows, lens());
+	const investor = lens();
+	const lead = featuredOpportunity(rows, investor);
 	const content = main();
 	content.append(metaBar('01', ['THE INVESTMENT BRIEF', '投资简报']), renderPerspectives());
 	const hero = h(
@@ -294,10 +295,12 @@ function renderHome(container, rows) {
 			h(
 				'p',
 				{ class: 'ix-lead' },
-				L([
-					`Prioritise ${name(lead)}. Focus capital on ${L(routeName(lead)).toLowerCase()}.`,
-					`重点关注${name(lead)}，优先配置${L(routeName(lead))}。`,
-				]),
+				investor === 'developer'
+					? L(['Published investment case', '已发布投资方案']) + ' · ' + name(lead)
+					: L([
+							`Prioritise ${name(lead)}. Focus capital on ${L(routeName(lead)).toLowerCase()}.`,
+							`重点关注${name(lead)}，优先配置${L(routeName(lead))}。`,
+						]),
 			),
 			h(
 				'div',
@@ -354,18 +357,6 @@ function renderHome(container, rows) {
 		),
 	);
 	content.append(hero);
-	content.append(
-		h(
-			'div',
-			{ class: 'ix-evidence-strip' },
-			h('span', {}, L(['AN INVESTOR’S PERSPECTIVE', '从投资者的角度出发'])),
-			...[
-				['Revenue quality', '收益质量'],
-				['Route to ownership', '投资进入路径'],
-				['Capital discipline', '资本纪律'],
-			].map((x) => h('span', {}, '↗ ', L(x))),
-		),
-	);
 
 	const picks = rows.filter((r) => r.play && canPromote(r)).slice(0, 3);
 	content.append(
@@ -405,58 +396,6 @@ function renderHome(container, rows) {
 	);
 
 	content.append(specialRecommendations(rows, lens()));
-	content.append(
-		h(
-			'section',
-			{ class: 'ix-section ix-process-section' },
-			sectionTitle(
-				['FROM A VIEW TO A DECISION', '从观点到投资决策'],
-				['A clear path through the opportunity.', '让每一步都更接近投资决策。'],
-			),
-			h(
-				'div',
-				{ class: 'ix-process' },
-				[
-					[
-						'01',
-						['Get the investment view', '先看投资结论'],
-						[
-							'Start with the markets and ownership routes that deserve your attention.',
-							'用简洁的投资建议，确定值得投入时间的市场与进入方式。',
-						],
-						'/',
-						['Investment brief', '投资简报'],
-					],
-					[
-						'02',
-						['Compare the economics', '再比较经济性'],
-						['Place return, income quality and capital needs side by side.', '在同一视图比较回报、收入结构与资本需求。'],
-						'/returns',
-						['Global markets', '全球市场'],
-					],
-					[
-						'03',
-						['Build the bankable case', '最后落实投资方案'],
-						[
-							'Follow the cash flow, delivery steps and risks into the market detail.',
-							'进入市场，逐项拆解现金流、执行步骤与下行风险。',
-						],
-						caseUrl(lead),
-						['Market intelligence', '市场详情'],
-					],
-				].map(([n, title, sub, href, label]) =>
-					h(
-						'div',
-						{},
-						h('span', { class: 'ix-step-number' }, n),
-						h('h3', {}, L(title)),
-						h('p', {}, L(sub)),
-						link(href, [label[0] + ' →', label[1] + ' →'], 'ix-text-link'),
-					),
-				),
-			),
-		),
-	);
 	content.append(
 		nextSection(
 			['Put your next market in perspective.', '把下一个投资市场，放进全球视野。'],

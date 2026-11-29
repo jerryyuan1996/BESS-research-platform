@@ -4,7 +4,7 @@ import { rankedSensitivities, sensitivityEvidence } from '../src/experience/risk
 import { cumulativeEquityCash, monthlyCashSeries } from '../src/opportunities/monthlyCash.js';
 import { opportunities, LENSES, caseFor } from '../src/experience/model.js';
 import { selectedInvestmentCase } from '../src/experience/selectedInvestmentCase.js';
-import { investmentRowsFor } from '../src/experience/storyRows.js';
+import { investmentRowsFor } from '../src/experience/investmentRows.js';
 import { analyseRisk } from '../src/experience/riskAnalysis.js';
 import { acquisitionCashFlows } from '../src/acquisition/valuation.js';
 import { referenceInvestment } from '../src/opportunities/investment.js';

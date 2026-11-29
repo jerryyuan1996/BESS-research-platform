@@ -4,7 +4,7 @@ import { opportunities } from '../src/experience/model.js';
 import { contractedDSCR, targetTest } from '../src/acquisition/leverage.js';
 import { LEVERAGE, LEVERED_PREMIUM } from '../src/acquisition/parameters.js';
 import { selectedInvestmentCase } from '../src/experience/selectedInvestmentCase.js';
-import {investmentRowsFor} from '../src/experience/storyRows.js';
+import {investmentRowsFor} from '../src/experience/investmentRows.js';
 import {revenueRoute} from '../src/experience/investmentCase.js';
 
 const rows = opportunities('infraFund');
@@ -97,7 +97,17 @@ test('every investor and market keeps its published primary case and each select
     assert.deepEqual(base.investment.operatingPurchase,initial.investment.operatingPurchase);
     assert.equal(selectedInvestmentCase(initial,investor,'another-market').investment.holdIRR,initial.investment.holdIRR);
     for(const choice of investmentRowsFor(initial,investor)){
-      const selected=selectedInvestmentCase(initial,investor,choice.play?.id,choice.supplyCase),i=selected.investment,l=i.leverage;
+      const selected=selectedInvestmentCase(initial,investor,choice.play?.id,choice.supplyCase),i=selected.investment;
+      if (choice.play?.referenceOnly) {
+        assert.equal(selected.play.id,choice.play.id);
+        assert.equal(selected.stage,null);
+        assert.equal(selected.call,'reference');
+        assert.equal(selected.decision,undefined);
+        assert.equal(selected.econ.priced,false);
+        assert.equal(i,null);
+        continue;
+      }
+      const l=i.leverage;
       assert.equal(i.hours,choice.play?.hours||initial.investment.hours);
       assert.equal(selected.econ.hold,i.holdIRR);assert.equal(selected.econ.levered,i.leveredIRR);
       assert.ok(Math.abs(l.contributions.reduce((n,c)=>n+c.loanPerMW,0)-l.loanPerMW)<1e-6);
