@@ -12,6 +12,35 @@ const TITLES = {
 	revenue: ['Revenue & design', '收入与设计'],
 };
 
+// The overview, including its reader button, can mount after a language change.
+function restoreReaderFocus(trigger, marketId, kind) {
+	const findOrigin = () =>
+		trigger?.isConnected ? trigger : document.querySelector(`[data-market-research="${kind}"][data-market="${marketId}"]`);
+	const origin = findOrigin();
+	if (origin) {
+		origin.focus({ preventScroll: true });
+		return;
+	}
+	const root = document.getElementById('app');
+	if (!root) return;
+	const returnUrl = window.location.href;
+	const observer = new MutationObserver(() => {
+		const target = findOrigin();
+		if (window.location.href !== returnUrl || document.activeElement !== document.body || document.querySelector('dialog[open]')) {
+			stop();
+		} else if (target) {
+			stop();
+			target.focus({ preventScroll: true });
+		}
+	});
+	const timeout = setTimeout(stop, 15000);
+	function stop() {
+		observer.disconnect();
+		clearTimeout(timeout);
+	}
+	observer.observe(root, { childList: true, subtree: true });
+}
+
 /** Combine published network evidence with sourced connection and siting research. */
 export function openMarketResearch(marketId, kind, trigger, initialSection = null) {
 	if (document.querySelector('.market-research-dialog')) return;
@@ -19,6 +48,7 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 	if (!market) return;
 	const marketName = market.manifest.name;
 	const basePath = '/markets/' + market.manifest.slug;
+	const openingLanguage = app.lang;
 	const openingPath = window.location.pathname;
 	const openingSearch = window.location.search;
 	const isSa = marketId === 'nem' && new URLSearchParams(openingSearch).get('play') === 'nem-sub5';
@@ -41,16 +71,16 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 		document.body.style.overflow = previousOverflow;
 		window.removeEventListener('popstate', close);
 		dialog.remove();
-		if (initialSection !== null && window.location.pathname === openingPath && window.location.search === openingSearch)
+		if (window.location.pathname !== openingPath || window.location.search !== openingSearch) return;
+		if (initialSection !== null)
 			window.history.replaceState(
 				window.history.state,
 				'',
 				basePath + window.location.search + (kind === 'grid' ? '#overview' : '#revenue-drivers'),
 			);
-		const origin = trigger?.isConnected
-			? trigger
-			: document.querySelector(`[data-market-research="${kind}"][data-market="${marketId}"]`);
-		origin?.focus({ preventScroll: true });
+		// Keep the underlying page mounted while the reader is open.
+		if (app.lang !== openingLanguage) requestRender();
+		restoreReaderFocus(trigger, marketId, kind);
 	}
 	function close() {
 		dialog.close();
@@ -228,7 +258,6 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 				class: 'ix-button ix-outline',
 				onclick: () => {
 					setLang(app.lang === 'en' ? 'zh' : 'en');
-					requestRender();
 					build();
 					dialog.querySelector('.market-reader-language').focus();
 				},
