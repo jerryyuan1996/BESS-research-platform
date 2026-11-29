@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/",
     "attribution": "Contains BMRS data © Elexon Limited copyright and database right 2026."
   },
-  "fetchedAt": "2026-11-28T15:39:46.358Z",
+  "fetchedAt": "2026-11-29T15:40:46.765Z",
   "coverage": {
-    "from": "2026-07-30T23:00:00.000Z",
-    "to": "2026-11-27T23:30:00.000Z",
+    "from": "2026-07-26T23:00:00.000Z",
+    "to": "2026-11-28T23:30:00.000Z",
     "resolution": "PT30M",
-    "points": 5762
+    "points": 6002
   },
   "units": {
     "energy": "MWh"
@@ -45,6 +45,42 @@
   },
   "dailyTimezone": "Europe/London",
   "daily": [
+    {
+      "d": "2026-07-27",
+      "n": 48,
+      "expected": 48,
+      "mean": -31.6688,
+      "min": -593.9279933179013,
+      "max": 362.87111416666664,
+      "netMWh": -1520.1044
+    },
+    {
+      "d": "2026-07-28",
+      "n": 48,
+      "expected": 48,
+      "mean": 27.4725,
+      "min": -1015.0579447321428,
+      "max": 654.7136164280738,
+      "netMWh": 1318.6801
+    },
+    {
+      "d": "2026-07-29",
+      "n": 48,
+      "expected": 48,
+      "mean": -31.2452,
+      "min": -431.28235958333335,
+      "max": 595.4926445156882,
+      "netMWh": -1499.7698
+    },
+    {
+      "d": "2026-07-30",
+      "n": 48,
+      "expected": 48,
+      "mean": 108.5445,
+      "min": -247.97282424189814,
+      "max": 632.8386904761904,
+      "netMWh": 5210.1363
+    },
     {
       "d": "2026-07-31",
       "n": 48,
@@ -1120,17 +1156,26 @@
       "d": "2026-11-27",
       "n": 48,
       "expected": 48,
-      "mean": 19.0112,
+      "mean": 26.2147,
       "min": -838.6390901676564,
       "max": 569.2243945000364,
-      "netMWh": 912.5378
+      "netMWh": 1258.3067
+    },
+    {
+      "d": "2026-11-28",
+      "n": 48,
+      "expected": 48,
+      "mean": 32.8871,
+      "min": -508.46603387978854,
+      "max": 567.73125,
+      "netMWh": 1578.5795
     }
   ],
   "sourceSnapshot": {
     "file": "gb-net-imbalance-volume.json",
-    "contentChecksum": "sha256:2bff25c758e25153e87a04c17c639a3ff1c92e5f98c56b6918e873394fda4940",
-    "points": 5762
+    "contentChecksum": "sha256:298dd9323a1d182b112070ba0d5dcef48cf43342c298ef85bd23908d4f2b6955",
+    "points": 6002
   },
-  "contentChecksum": "sha256:02dad67fabb1f7fd3080271174cf7a8752a2d13e379369920a8deaa28ff3a91c",
-  "summaryChecksum": "sha256:224670a7b64059c541a70f32e2ab1dc22375c39b95ebc8bfc49f84d6e8a79e53"
+  "contentChecksum": "sha256:d95658918929255eeb44ddcf69b624830a280e13ad940d7b5c59f9697613efed",
+  "summaryChecksum": "sha256:6404b1c9a1f2c7e4a2c86c124646d016d57258c19ab085f9ff37d29569e68d8e"
 }
