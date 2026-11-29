@@ -140,6 +140,7 @@ for (const [owner, slug] of ROLLOUT) for (const locale of ['en','zh']){
     const fetched=[]; page.on('request', request => fetched.push(request.url()));
     await visit(page,slug,locale);
     expect(fetched.some(url => /\/assets\/research-context-/.test(url))).toBe(false);
+    await expect(page.locator('[data-market-research="grid"]')).toHaveCount(1);
     const panels=page.locator('main .ix-research-context');
     const expectedTargets=owner==='sa'?['bankable','execution','sources']:['bankable','revenue','execution','downside','sources'];
     expect(await panels.evaluateAll(nodes=>nodes.map(node=>node.dataset.researchChapter+
@@ -161,8 +162,11 @@ for (const [owner, slug] of ROLLOUT) for (const locale of ['en','zh']){
       await expect(body).toHaveAttribute('aria-busy','false');
       await expect(body.locator('.ix-research-kind')).toContainText(locale==='zh'?'研究摘录':'Research excerpt');
       const target=await panel.evaluate(node=>({chapter:node.dataset.researchChapter,slot:node.dataset.researchSlot||null}));
+      // The grid reader owns grid and connection research across both languages.
+      const expectedSections=picksFor(owner,target.chapter,target.slot)
+        .map(pick=>pick.section).filter(section=>section!=='entry' && section!=='grid');
       expect(await body.locator('.ix-research-group').evaluateAll(nodes=>nodes.map(node=>node.dataset.researchSection)))
-        .toEqual(picksFor(owner,target.chapter,target.slot).map(pick=>pick.section));
+        .toEqual(expectedSections);
       const cards=body.locator('.ix-research-card');
       expect(await cards.count()).toBeGreaterThan(0);
       expect(await cards.evaluateAll(nodes => nodes.filter(node => node.open).length)).toBe(1);

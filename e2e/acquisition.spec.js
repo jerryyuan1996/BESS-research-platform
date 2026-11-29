@@ -19,7 +19,9 @@ test('home leads with a concise investment view for four investor profiles',asyn
   await expect(profile).toHaveValue('developer');
   await page.getByRole('button',{name:'Switch to Chinese',exact:true}).click();
   await expect(page.getByRole('combobox',{name:'投资者类型',exact:true})).toHaveValue('developer');
-  await expect(page.locator('main')).toContainText('重点关注');
+  const priorities=page.getByRole('region',{name:'开发商核价优先级'});
+  await expect(priorities.getByRole('link',{name:'罗马尼亚 · 4小时'})).toHaveAttribute('href','/markets/romania');
+  await expect(priorities).toContainText('优先核价，维持观察');
   await expect(page.locator('main')).not.toContainText('what-if');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   await page.screenshot({path:testInfo.outputPath('investment-brief-zh.png')});

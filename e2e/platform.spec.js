@@ -30,7 +30,7 @@ test('market brief discloses actual financing assumptions in English and Chinese
 test('Investment Lab saves the displayed scenario, pricing hurdle and project evidence',async({page},testInfo)=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/investment-lab');
-  await page.locator('.lab-legacy > summary').click();
+  await page.getByText('Reference construction-cost comparison',{exact:true}).click();
   await expect(page.getByRole('button',{name:'Save investment case',exact:true})).toBeVisible();
   const hurdle=page.getByRole('spinbutton',{name:'Your unlevered return hurdle (%)',exact:true});
   await expect(hurdle).toHaveValue('');
