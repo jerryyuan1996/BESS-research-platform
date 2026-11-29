@@ -37,7 +37,8 @@ for(const [region,en,zh] of REGIONS){
     await expect(page.locator('.market-research-dialog [role="tabpanel"]')).toHaveAttribute('aria-busy','false');
     await expect(page.locator('.market-overview-map .geo-grid-map svg')).toBeAttached();
     await expect(page.locator('.market-research-dialog')).toContainText(en);
-    expect(asked).toEqual(expect.arrayContaining(['entry','grid']));
+    expect(asked).toContain('grid');
+    expect(asked).not.toContain('entry');
     await page.keyboard.press('Escape');
     asked.length=0;
     await page.goto(base+'/story');
