@@ -28,6 +28,9 @@ import { buildAllNemSections, digests } from './helpers/nem-sections.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = JSON.parse(readFileSync(path.join(REPO, 'tests/fixtures/nem-sections-content.json'), 'utf8'));
+// The grid chapter was deliberately updated for AEMO's November 2026 staged
+// capacity release. Keep the original fixture for every other chapter.
+const STAGED_GRID = { bytes: 131533, sha: 'cb4e6b7ea90cc7d5' };
 
 /* The pre-split fixture remains frozen. On 10 November 2026 the analyst
    authorised correcting the Very Fast FCAS rule/launch dates and adding their
@@ -62,15 +65,20 @@ function beforeApprovedFcasCorrection(sections){
   return {...sections,story:{...story,blocks:story.blocks.map((b,i)=>i===1?originalCard:b)}};
 }
 
-test('every NEM section is byte-for-byte what the pre-split file produced', async () => {
+test('NEM sections preserve pre-split content and the sourced EnergyConnect update', async () => {
   const sections = await buildAllNemSections();
   const now = digests(beforeApprovedFcasCorrection(sections));
+  const map = sections.grid.blocks[0].blocks[0].data;
+  const pec = map.routes.find(route => route.id === 'pec');
+  assert.deepEqual(pec.operatingCapacity, ['350 MW at the November 2026 release', '2026年11月已释放350 MW']);
+  assert.deepEqual(pec.plannedCapacity, ['Up to 800 MW subject to tests', '最高800 MW，取决于测试结果']);
+  assert.match(pec.sourceUrl, /^https:\/\/www\.aemo\.com\.au\//);
 
   assert.deepEqual(Object.keys(now).sort(), Object.keys(FIXTURE.sections).sort(),
     'a section has appeared or disappeared since the fixture was taken');
 
   const moved = [];
-  for (const [id, was] of Object.entries(FIXTURE.sections)){
+  for (const [id, was] of Object.entries({ ...FIXTURE.sections, grid: STAGED_GRID })){
     const is = now[id];
     if (was.sha !== is.sha || was.bytes !== is.bytes) moved.push(`${id}: ${was.bytes} B → ${is.bytes} B`);
   }

@@ -62,6 +62,9 @@ export function resourcePage(container, { page, title = RESOURCE_TITLES[page], s
 	container.append(siteHeader(page), main, siteFooter());
 	return main;
 }
+export function marketPlaySearch() {
+	return new URLSearchParams(location.search).get('play') === 'nem-sub5' ? '?play=nem-sub5' : '';
+}
 export function siteHeader(active = 'home') {
 	const marketPath = active === 'market' ? window.location.pathname.split('/').slice(0, 3).join('/') : '/returns';
 	const nav = h(
@@ -80,7 +83,7 @@ export function siteHeader(active = 'home') {
 			active === 'returns' ? { 'aria-current': 'page' } : {},
 		),
 		link(
-			marketPath,
+			active === 'market' ? marketPath + marketPlaySearch() : marketPath,
 			active === 'market' ? ['Market intelligence', '市场详情'] : ['Choose a market', '选择市场'],
 			active === 'market' ? 'is-active' : '',
 			active === 'market' ? { 'aria-current': 'page' } : {},

@@ -140,7 +140,7 @@ const SRC = {
 	hepcoCap: s(['HEPCO Network — grid-battery connection-study cap', '北海道电力网络 — 电网侧储能并网研究上限'], 'https://www.hepco.co.jp/network/info/info2026/1253145_2078.html'),
 	hepcoCharge: s(
 		['HEPCO Network — early connection on charging-control terms', '北海道电力网络 — 充电控制条件下的提前并网'],
-		'https://www.hepco.co.jp/network/info/info2026/1253068_2078.html',
+		'https://www.hepco.co.jp/network/info/info2026/1253223_2078.html',
 	),
 	jpLadder: s(['Scix — grid-scale battery transactions in Japan (advisory firm)', 'Scix — 日本电网侧储能交易（咨询机构）'], 'https://www.scix.co.jp/en/knowledge'),
 	jpSale: s(
@@ -419,8 +419,8 @@ export const CONNECTION_OUTLOOK = {
 		outlook: 'holding',
 		evidence: 'thin',
 		call: [
-			'Firm connections are scarce, but early connection on charging-control terms at 27 systems gives a cheaper non-firm route. That route caps what a firm connection can command.',
-			'固定并网稀缺，但在二十七个指定系统上可按充电控制条件提前并网，提供了更便宜的非固定接入途径，这限制了固定并网的溢价空间。',
+			'Firm connections are scarce, but early connection on charging-control terms at eligible systems gives a cheaper non-firm route. That route caps what a firm connection can command.',
+			'固定并网稀缺，但在符合条件的系统上可按充电控制条件提前并网，提供了更便宜的非固定接入途径，这限制了固定并网的溢价空间。',
 		],
 		trend: JP_TREND,
 		price: JP_PRICE,

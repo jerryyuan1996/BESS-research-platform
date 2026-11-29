@@ -72,7 +72,8 @@ for (const { id, slug } of MARKETS){
       /* /grid was its own tab before the seven-tab merge; the reader now
          opens at the original address. */
       await expect(page).toHaveURL(new RegExp(`/markets/${slug}/grid$`));
-      expect(asked).toEqual(expect.arrayContaining(['entry','grid']));
+      expect(asked).toContain('grid');
+      expect(asked).not.toContain('entry');
     });
 
     test('every tab renders its sections, one load at a time', async ({ page }) => {

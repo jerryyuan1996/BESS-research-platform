@@ -37,6 +37,10 @@ export default defineConfig({
         onlyExplicitManualChunks: true,
         manualChunks(id){
           if(/[\\/]experience[\\/]story[\\/]kit[\\/](svg|iso|symbols)\.js$/.test(id))return 'story-geometry';
+          // Keep the archived pathway evidence under its existing per-market caps
+          // after removing the duplicate execution-page entry points.
+          const delivery = /[\\/]markets[\\/]([^\\/]+)[\\/]buildPathway\.js$/.exec(id);
+          if (delivery) return 'delivery-' + delivery[1];
           // The public history and original research share the SAME owner data.
           // Keep owner-only bytes identifiable; never fold other markets into
           // the common engine or move a full dashboard across this boundary.
@@ -95,8 +99,7 @@ export default defineConfig({
              own chunk would make Rollup export from it and drop its name. */
           const story = /[\\/]markets[\\/]([^\\/]+)[\\/]storyPack\.js$/.exec(id);
           if (story) return `assets/story-${story[1]}-[hash].js`;
-          const delivery = /[\\/]markets[\\/]([^\\/]+)[\\/]buildPathway\.js$/.exec(id);
-          if (delivery) return `assets/delivery-${delivery[1]}-[hash].js`;
+          if (/^delivery-/.test(chunk.name)) return 'assets/[name]-[hash].js';
           const m = /[\\/]markets[\\/]([^\\/]+)[\\/]dashboard\.js$/.exec(id);
           if (m) return `assets/market-${m[1]}-[hash].js`;
           /* A market that fetches its sections one at a time (P1 pilot): each

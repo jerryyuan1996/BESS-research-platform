@@ -49,18 +49,18 @@ export const SMALL_ROUTES = {
 		kind: 'priced',
 		opportunity: 'nem-sub5',
 		avoids: [
-			'Each system under 5 MW is exempt from AEMO registration and generator performance standards, connects to the distribution network near a zone substation and sells through an aggregator. It gives up regulation FCAS and the Capacity Investment Scheme, whose tenders need 30 MW.',
-			'每套低于 5 MW 的系统免于 AEMO 注册和发电机性能标准，就近接入配网区域变电站，由聚合商代为交易。该路径放弃调节类调频服务和容量投资计划（招标门槛为 30 MW）。',
+			'An eligible small battery can rely on an AEMO registration exemption and trade through an IRP-SRA. Distribution connection approval, metering and technical requirements still apply. The small resource route can provide approved contingency FCAS.',
+			'符合条件的小型储能可按 AEMO 注册豁免安排，经 IRP-SRA 聚合商交易。仍须满足配网接入审批、计量及技术要求。小型资源路径可在获批后参与事故备用类调频。',
 		],
 		evidence: 'thin',
 		changesIf: [
-			'A published small-site quote or a verified tariff credit for evening exports. AEMO’s draft report on registration exemptions, due 18 December 2026, may raise the battery threshold to 15 MW.',
-			'披露的小型储能报价，或经核实的晚高峰送电配网抵扣。AEMO 关于注册豁免的征求意见稿预计 2026 年 12 月 18 日发布，可能将储能门槛提高到 15 MW。',
+			'Written import and export rights with usable limits, the assigned tariff and verified aggregation terms.',
+			'确认可用限额的书面充放电权、项目指定费率和经核验的聚合条款。',
 		],
 		sources: [
 			[['Small resource aggregators (AEMO)', '小型资源聚合商（AEMO）'], 'https://aemo.com.au/-/media/files/electricity/nem/participant_information/registration/2024/registration-fact-sheet-nem-small-resource-aggregators.pdf'],
-			[['Exemption guide review (AEMO)', '注册豁免指引修订（AEMO）'], 'https://www.aemo.com.au/consultations/current-and-closed-consultations/guide-to-registration-exemptions-and-production-unit-classifications'],
-			[['Sub-5 build timing', 'Sub-5 建设工期'], 'https://enervest.com.au/sub-5-projects/'],
+			[['Registration exemption (AEMO)', '注册豁免（AEMO）'], 'https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/participate-in-the-market/registration/exemption-from-registering-as-a-generator-in-the-nem'],
+			[['Large embedded generation (SAPN)', '大型嵌入式发电（SAPN）'], 'https://www.sapowernetworks.com.au/connections/connect-solar-and-ev-chargers/large-embedded-generation/'],
 		],
 	},
 	ercot: {

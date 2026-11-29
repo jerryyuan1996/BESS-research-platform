@@ -1,4 +1,4 @@
-import { formatNumber } from '../utils/locale.js';
+import { formatNumber, formatPercent as pct } from '../utils/locale.js';
 /* ---------------------------------------------------------------------------
    The Investment Case and Entry sections.
 
@@ -80,13 +80,17 @@ const VERDICT_TONE = {
 const STATUS_TONE = { verified: 'good', verify: 'warn', unsourced: 'serious' };
 
 const usd = (value) => {
-  if (value === null || value === undefined) return '—';
+  if (!Number.isFinite(value)) return '—';
   if (value >= 1e6) return 'USD ' + (value / 1e6).toFixed(value >= 1e8 ? 0 : 1) + 'm';
   if (value >= 1e3) return 'USD ' + Math.round(value / 1e3) + 'k';
   return 'USD ' + Math.round(value);
 };
 
-const atLeast = (total) => total.lowerBound ? [`at least ${usd(total.usd)}`, `至少 ${usd(total.usd)}`] : [usd(total.usd), usd(total.usd)];
+const unpublished = ['No amount published', '金额未公开'];
+const atLeast = (total) => {
+  if (total.lowerBound && total.usd === 0) return unpublished;
+  return total.lowerBound ? [`at least ${usd(total.usd)}`, `至少 ${usd(total.usd)}`] : [usd(total.usd), usd(total.usd)];
+};
 
 const local = (amount) => {
   const n = (v) => formatNumber(v);
@@ -148,7 +152,7 @@ function verdictCard(a, view, entry = null){
       L(['a buyer could pay ', '买方可支付 ']) + perMW(entry.rtbValuePerMW)
       + L([' for a ready-to-build project', '收购具备开工条件的项目'])
       + (entry.attrition === null ? '' : L(['; break-even attrition ', '；盈亏平衡的失败率 ']) + (entry.atMost ? L(['at most ', '至多 ']) : '') + (entry.attrition * 100).toFixed(0) + '%')
-      + L(['. An ordering between markets, not a price; it scores nothing. See Entry.', '。仅用于市场间排序，并非价格；不计入评分。详见“进入与交付”。'])));
+      + L(['. An ordering between markets, not a price; it scores nothing. See Grid & connection.', '。仅用于市场间排序，并非价格；不计入评分。详见“电网与并网”。'])));
   }
   const mine = verdictNote(view.marketId, a.archetype);
   if (mine) c.append(privateLine(mine));
@@ -335,8 +339,7 @@ export function investmentCasePanel(marketId){
  */
 /* ---- the return once getting in is counted --------------------------------- */
 
-const pct = (v) => (v === null || v === undefined ? '—' : (v * 100).toFixed(1) + '%');
-const perMW = (v) => (v < 0 ? '−' : '') + usd(Math.abs(v)) + L([' per MW', ' /MW']);
+const perMW = (v) => Number.isFinite(v) ? (v < 0 ? '−' : '') + usd(Math.abs(v)) + L([' per MW', ' /MW']) : '—';
 
 function entryReturnCard({ market, ledger }){
   const c = card(['The return once getting in is counted', '计入进入成本之后的回报'], [badge('calc'), badge('illus')]);
@@ -387,7 +390,10 @@ const monthSpan = (m) => {
   const a = Math.round(m.fast), b = Math.round(m.slow);
   return a === b ? String(a) : a + '–' + b;
 };
-const levelPerMW = (v, lowerBound) => (lowerBound ? L(['at least ', '至少 ']) : '') + usd(v) + L([' per MW', ' /MW']);
+const levelPerMW = (v, lowerBound) => {
+  if (!Number.isFinite(v) || (lowerBound && v === 0)) return L(unpublished);
+  return (lowerBound ? L(['at least ', '至少 ']) : '') + usd(v) + L([' per MW', ' /MW']);
+};
 
 function exposureCard({ ledger }){
   const c = card(['When the capital is at risk', '风险资本在何时投入'], [badge('calc'), badge('illus')]);
@@ -525,7 +531,8 @@ export function entryPanel(marketId){
       totals.empty ? '—' : L(atLeast(totals.preFid)),
       totals.empty ? ['Nothing sourced', '尚无来源'] : ['In money: what an investor\'s own limit is compared with', '按金额计：用于对照投资者自身上限']),
     kpi(['As a share of project cost', '占项目投资的比例'],
-      totals.shareOfCost === null ? '—' : (totals.preFid.lowerBound ? '≥ ' : '') + (totals.shareOfCost * 100).toFixed(1) + '%',
+      totals.shareOfCost === null || (totals.preFid.lowerBound && totals.shareOfCost === 0)
+        ? '—' : (totals.preFid.lowerBound ? '≥ ' : '') + pct(totals.shareOfCost),
       ['As a share: what the capital-at-risk grade is measured on', '按比例计：风险资本评级所依据的口径'])));
 
   if (ledger.items.length){

@@ -5,6 +5,7 @@ import { navigate } from '../app/router.js';
 import { comparableMarkets } from '../markets/registry.js';
 import { homeState } from './state.js';
 import { renderInvestmentLab } from './investmentLab.js';
+import { renderCycleSensitivity } from './cycleSensitivity.js';
 
 const T = {
   title:['Acquisition price and return target', '收购价格与目标回报'],
@@ -37,6 +38,7 @@ export function renderInvestmentLabPage(app){
     title: T.title, sub: T.sub, kicker: ['Scenario workspace', '情景工作区'],
   });
   main.append(backButton());
+  main.append(renderCycleSensitivity(list));
   renderInvestmentLab(main, list, homeState.exitYear);
   main.append(h('p', { class: 'cap ix-resource-note' }, L(T.footer)));
 }

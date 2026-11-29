@@ -105,7 +105,7 @@ function whatToBuild(marketId, view){
 
 /* ---- risks ------------------------------------------------------------------------ */
 
-function risks(marketId, view, lens, rows, assessment){
+function risks(view, lens, rows, assessment){
   const r = rows.find(x => !x.own) || rows[0];
   const call = r?.own ? view.plays?.[r.play]?.calls?.[lens] : view.verdicts?.[lens];
   const items = [];
@@ -127,8 +127,7 @@ function risks(marketId, view, lens, rows, assessment){
   const down = byExpected((view.triggers || []).filter(t => t.direction === 'down' && !isResolved(t)));
   for (const t of down.slice(0, 2)) items.push([['Would close it further', '将进一步收紧'], [`${t.label[0]} (${dateText(t.expected)[0]})`, `${t.label[1]}（${dateText(t.expected)[1]}）`]]);
   return card(['Risks', '风险'],
-    h('ul', { class: 'bf-list' }, items.slice(0, 5).map(([title, text]) => h('li', { class: 'bf-li' }, h('b', {}, L(title)), h('div', { class: 'bf-why' }, L(text))))),
-    h('div', { class: 'bf-more-links' }, h('a', { href: `${base(marketId)}/entry`, onclick: go(`${base(marketId)}/entry`) }, L(['Entry and delivery ▸', '进入与交付 ▸']))));
+    h('ul', { class: 'bf-list' }, items.slice(0, 5).map(([title, text]) => h('li', { class: 'bf-li' }, h('b', {}, L(title)), h('div', { class: 'bf-why' }, L(text))))));
 }
 
 /* ---- catalysts and changes --------------------------------------------------------- */
@@ -184,7 +183,7 @@ function goDeeper(marketId){
     h('span', { class: 'lens-label' }, L(['Go deeper', '深入'])),
     link('/story', ['Market story', '市场演进']),
     link('/revenue', ['Revenue & design', '收入与设计']),
-    link('/entry', ['Entry & delivery', '进入与交付']),
+    link('/grid/connection', ['Grid & connection', '电网与并网']),
     link('/competition', ['Competition & demand', '竞争与需求']),
     link('/capital', ['Capital & exit', '资本与退出']),
     link('/evidence', ['Evidence', '证据']));
@@ -216,7 +215,7 @@ export function marketBrief(marketId, view, assessment, folded = []){
      catalysts and the other investors. */
   return [
     acquisition,
-    h('div', { class: 'grid g2 bf-pair' }, whatToBuild(marketId, view), risks(marketId, view, lens, rows, assessment)),
+    h('div', { class: 'grid g2 bf-pair' }, whatToBuild(marketId, view), risks(view, lens, rows, assessment)),
     h('div', { class: 'grid g2 bf-pair' }, catalysts(marketId, view), otherViews(marketId, view, lens)),
     goDeeper(marketId),
     fold,

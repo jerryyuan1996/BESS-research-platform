@@ -14,3 +14,17 @@
 .ix-perspective-parameters dl>.ix-perspective-return{background:#eaf0e6;border-top:0;margin:2px -6px;padding:7px 6px}.ix-perspective-parameters dl>.ix-perspective-return+div{border-top:0}
 .ix-perspective-lead dd{color:var(--ix-green)}
 .ix-perspective-priorities{color:var(--ix-muted);font-size:var(--fs-2xs);line-height:1.5;margin:6px 0 0;border-top:1px solid var(--ix-line);padding-top:8px}.ix-perspective-definition{font-size:var(--fs-2xs);line-height:1.6;color:var(--ix-muted);margin:12px 0 0;max-width:1050px}
+
+.ix-developer-priorities {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.ix-developer-priorities h3 {
+  margin: 0;
+}
+.ix-developer-priorities p {
+  margin: 6px 0 0;
+}

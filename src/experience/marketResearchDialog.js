@@ -5,15 +5,14 @@ import { navigate } from '../app/router.js';
 import './researchContext.css';
 import { byId } from '../markets/registry.js';
 import { loadMarketResearch } from './marketResearchSource.js';
-import { connectionNotes } from '../opportunities/connectionNotes.js';
 import './marketResearchDialog.css';
 
 const TITLES = {
-	grid: ['Grid & delivery', '电网与交付'],
+	grid: ['Grid & connection', '电网与并网'],
 	revenue: ['Revenue & design', '收入与设计'],
 };
 
-/** Reads whole published sections from the same engine as Home. No copied data. */
+/** Combine published network evidence with sourced connection and siting research. */
 export function openMarketResearch(marketId, kind, trigger, initialSection = null) {
 	if (document.querySelector('.market-research-dialog')) return;
 	const market = byId(marketId);
@@ -21,6 +20,8 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 	const marketName = market.manifest.name;
 	const basePath = '/markets/' + market.manifest.slug;
 	const openingPath = window.location.pathname;
+	const openingSearch = window.location.search;
+	const isSa = marketId === 'nem' && new URLSearchParams(openingSearch).get('play') === 'nem-sub5';
 	const previousOverflow = document.body.style.overflow;
 	const dialog = h('dialog', {
 		class: 'ix-dialog market-research-dialog',
@@ -40,7 +41,7 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 		document.body.style.overflow = previousOverflow;
 		window.removeEventListener('popstate', close);
 		dialog.remove();
-		if (initialSection !== null && window.location.pathname === openingPath)
+		if (initialSection !== null && window.location.pathname === openingPath && window.location.search === openingSearch)
 			window.history.replaceState(
 				window.history.state,
 				'',
@@ -57,7 +58,7 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 
 	function drawCard(card, open, omitMap = false) {
 		const target = h('div', { class: 'ix-research-card-body' });
-		const title = card.title || ['Entry costs & delivery milestones', '进入成本与交付里程碑'];
+		const title = card.title || ['Supporting evidence', '支持证据'];
 		const node = h(
 			'details',
 			{ class: 'ix-research-card', 'data-research-card': card.key },
@@ -100,10 +101,10 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 	function renderChapter(chapter) {
 		active = chapter.id;
 		const lead = h('div', { class: 'ix-research-lead' });
-		chapter.group.lead(lead);
+		chapter.group?.lead(lead);
 		// The reader supplies the chapter heading. Retain captions and evidence.
 		lead.querySelector('.sect > h2')?.remove();
-		const fullUrl = basePath + '/evidence';
+		const fullUrl = basePath + '/evidence' + window.location.search;
 		const sourceLink = h(
 			'a',
 			{
@@ -120,7 +121,6 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 			L(['Sources & evidence ↗', '来源与证据 ↗']),
 		);
 		body.setAttribute('aria-labelledby', 'market-reader-tab-' + chapter.id);
-		const connection = chapter.id === 'grid-0' ? connectionNotes[marketId] : null;
 		body.replaceChildren(
 			h(
 				'div',
@@ -129,15 +129,13 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 				h('h3', {}, L(chapter.title)),
 			),
 			lead,
-			connection ? h('p', { class:'ix-caption' }, L(connection.text), ' ',
-				h('a', { href:connection.source, target:'_blank', rel:'noopener noreferrer' }, L(['Source ↗','来源 ↗']))) : null,
-			h(
-				'div',
-				{ class: 'ix-research-cards' },
-				chapter.cards.map((card, i) =>
-					drawCard(chapter.omitMap ? { ...card, title: chapter.title } : card, i === 0, chapter.omitMap),
-				),
-			),
+			chapter.render
+				? chapter.render()
+				: h(
+						'div',
+						{ class: 'ix-research-cards' },
+						chapter.cards.map((card, i) => drawCard(card, i === 0, chapter.omitMap)),
+					),
 			h('div', { class: 'market-reader-source-link' }, sourceLink),
 		);
 		body.scrollTop = 0;
@@ -155,28 +153,33 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 			h('p', { class: 'ix-caption', role: 'status' }, L(['Loading the full research…', '正在载入完整研究…'])),
 		);
 		try {
-			const source = await loadMarketResearch(marketId);
+			const [source, grid] = await Promise.all([
+				kind === 'grid' && isSa ? null : loadMarketResearch(marketId),
+				kind === 'grid' ? import('./gridConnectionPanel.js') : null,
+			]);
 			if (closed || current !== version) return;
-			const groups = await source.module.researchExcerpt(
-				source.route,
-				source.sections(kind).map((section) => ({ section })),
-				{ isCurrent: () => !closed && current === version },
-			);
+			const groups = source
+				? await source.module.researchExcerpt(
+						source.route,
+						source.sections(kind).map((section) => ({ section })),
+						{ isCurrent: () => !closed && current === version },
+					)
+				: [];
 			if (closed || current !== version) return;
-			const chapters = groups.flatMap((group) =>
-				kind === 'grid' && group.section === 'grid'
-					? group.cards.map((card, i) => ({
-							id: 'grid-' + i,
-							group,
-							cards: [card],
-							omitMap: true,
-							title: /map|地图/i.test(card.key) ? ['Congestion & constraints', '拥塞与约束'] : card.title || group.label,
-						}))
-					: [{ id: group.section, group, cards: group.cards, title: group.label }],
-			);
+			const chapters =
+				kind === 'grid'
+					? await grid.gridChapters(
+							market,
+							groups.find(({ section }) => section === 'grid'),
+							isSa,
+						)
+					: groups.map((group) => ({ id: group.section, group, cards: group.cards, title: group.label }));
+			if (closed || current !== version) return;
+			const requested =
+				kind === 'grid' && (initialSection === 'entry' || (isSa && initialSection === 'grid')) ? 'connection' : initialSection;
 			if (!chapters.length) throw new Error('Research unavailable');
 			nav.replaceChildren(
-				...chapters.map((chapter, i) =>
+				...chapters.map((chapter) =>
 					h(
 						'button',
 						{
@@ -189,7 +192,6 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 							tabindex: '-1',
 							onclick: () => renderChapter(chapter),
 						},
-						h('span', { class: 'market-reader-number', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')),
 						h('span', {}, L(chapter.title)),
 						h('span', { class: 'market-reader-chevron', 'aria-hidden': 'true' }, '↗'),
 					),
@@ -197,7 +199,7 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 			);
 			renderChapter(
 				chapters.find((chapter) => chapter.id === active) ||
-					chapters.find((chapter) => chapter.group.section === initialSection) ||
+					chapters.find((chapter) => chapter.id === requested) ||
 					chapters[0],
 			);
 		} catch {

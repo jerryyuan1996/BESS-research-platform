@@ -1,4 +1,4 @@
-import { investmentRowsFor } from './storyRows.js';
+import { investmentRowsFor } from './investmentRows.js';
 import { referenceInvestment, investmentMetrics } from '../opportunities/investment.js';
 import { SPECIAL_OPPORTUNITIES } from '../opportunities/catalog.js';
 import { marketForPlay } from '../acquisition/play.js';
@@ -16,6 +16,7 @@ export function selectedInvestmentCase(row, investor, requested, supply = null) 
 				r.play?.id === (requested || row.play?.id) &&
 				(!r.supplyCase || r.supplyCase === (supply === 'chinese' ? 'chinese' : 'non-feoc')),
 		) || row;
+	if (selected.play?.referenceOnly) return { ...selected, investor, region: row.region, investment: null };
 	const key = `${row.id}/${investor}/${selected.play?.id || 'base'}/${selected.supplyCase || ''}`;
 	if (!cache.has(key)) {
 		const values = {

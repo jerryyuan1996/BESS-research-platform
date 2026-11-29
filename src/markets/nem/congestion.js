@@ -25,14 +25,13 @@
 
    The relief here is the most concrete on the platform — AEMO's Integrated System
    Plan names the projects, their capacities and their commissioning years — and
-   one of them has already landed: Project EnergyConnect was fully energised in
-   June 2026, which is why this register carries a constraint whose relief status
-   is OPERATIONAL rather than a promise.
+   Project EnergyConnect is releasing transfer capacity in stages.
    --------------------------------------------------------------------------- */
 import { CAPTURE, RELIEF_STATUS } from '../../governance/congestion.js';
 
 const URL = {
   isp: 'https://www.aemo.com.au/energy-systems/major-publications/integrated-system-plan-isp',
+  pec: 'https://www.aemo.com.au/initiatives/major-programs/nem-reform-program/nem-reform-program-initiatives/project-energyconnect-market-integration-project',
   mlf: 'https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/network-data/marginal-loss-factors',
   humelink: 'https://www.transgrid.com.au/projects-innovation/humelink',
   cwo: 'https://www.energyco.nsw.gov.au/our-projects/central-west-orana-renewable-energy-zone/transmission-project',
@@ -171,38 +170,36 @@ export const NEM_CONGESTION = {
     {
       id: 'nem-sa-interconnection',
       bearsOn: 'merchGross',
-      name: ['South Australia export — relieved 2026', '南澳送出 — 已于2026年缓解'],
+      name: ['South Australia export — staged relief', '南澳送出 — 分期缓解'],
       shape: 'zone',
       coord: [138.49, -33.85],
       direction: 'export',
       intensity: 0.7,
       metrics: [
-        { label: ['SA utility-scale solar curtailed', '南澳公用事业级光伏限电比例'],
-          value: ['38% — the most in the NEM', '38% — NEM中最高'], period: ['2025', '2025年'] },
-        { label: ['SA intervals at negative prices', '南澳负电价时段占比'],
-          value: ['48.4%', '48.4%'], period: ['Q4 2025', '2025年第四季度'] },
+        { label: ['Transfer capacity following November release', '11月释放后的输送能力'],
+          value: ['350 MW', '350 MW'], period: ['November 2026', '2026年11月'] },
       ],
       capture: {
         mechanism: CAPTURE.UNCOMPENSATED,
         text: [
-          'The clearest illustration on this platform of what relief does to a congestion thesis. South Australia was the most curtailed region in the NEM through 2025; Project EnergyConnect was fully energised in June 2026, adding 800 MW of transfer capability and linking three state grids for the first time.',
-          '这是本平台上关于“缓解如何终结拥塞投资逻辑”最清晰的例证。南澳在2025年全年是NEM中限电最严重的区域；Project EnergyConnect已于2026年6月全面送电，新增800MW输送能力，首次实现三个州电网互联。',
+          'As regional capacity is released, exports can absorb more South Australian surplus. This may weaken the low-price charging opportunity. Local constraints continue to determine which battery can charge or export.',
+          '区域输送容量逐步释放后，可更多外送南澳富余电量，低价充电机会可能减少。本地约束继续影响各站可充电量和送出量。',
         ],
       },
       relief: {
         project: ['Project EnergyConnect', 'Project EnergyConnect互联工程'],
         operator: 'ElectraNet (SA) / Transgrid (NSW)',
-        scope: ['900 km interconnector, Robertstown SA to Wagga Wagga NSW with a spur to Red Cliffs VIC, adding 800 MW of transfer capability',
-                '900公里互联线路，自南澳Robertstown至新南威尔士Wagga Wagga，并延伸至维多利亚Red Cliffs，新增800MW输送能力'],
-        expected: 2026,
-        status: RELIEF_STATUS.OPERATIONAL,
+        scope: ['South Australia to New South Wales, with a link into Victoria. Stage 2 release up to 800 MW depends on successful tests.',
+                '连接南澳及新南威尔士州，并接入维多利亚州。二期最高800 MW的容量释放取决于测试结果。'],
+        expected: 2027,
+        status: RELIEF_STATUS.UNDER_CONSTRUCTION,
       },
       investor: [
-        'This row is here precisely because its relief has already landed. A congestion case written on South Australian export constraints in 2024 was correct and is now substantially spent — the constraint was real, the relief was named and funded, and it arrived on schedule in June 2026. It is the empirical answer to whether these commissioning dates should be believed, and it argues that they should.',
-        '本行之所以列出，正是因为其缓解措施已经落地。2024年以南澳送出约束为依据撰写的拥塞投资逻辑当时是正确的，如今已大体兑现 — 约束真实存在，缓解工程具名且已获资金，并如期于2026年6月投运。这为“这些投运日期是否可信”提供了实证答案，且答案是肯定的。',
+        'Use the transfer limits that applied during the price sample and test later capacity separately. A regional interconnector date does not grant a site a new connection limit.',
+        '使用与价格样本对应的输送限额，单独测试后续增容影响。区域联络线的投运日期并不授予场址新的并网限额。',
       ],
-      source: 'ElectraNet / Transgrid Project EnergyConnect; WattClarity 2025 curtailment review',
-      sourceUrl: URL.isp,
+      source: 'AEMO Project EnergyConnect market integration',
+      sourceUrl: URL.pec,
     },
   ],
 };
