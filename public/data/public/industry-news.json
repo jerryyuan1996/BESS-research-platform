@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-11-28T15:39:46.358Z",
+  "fetchedAt": "2026-11-30T19:27:06.395Z",
   "coverage": {
     "from": "2026-05-26T06:00:25.000Z",
-    "to": "2026-11-28T10:58:00.000Z",
+    "to": "2026-11-30T17:00:00.000Z",
     "resolution": "event",
-    "points": 45
+    "points": 44
   },
   "units": {
     "record": "published article metadata"
@@ -221,66 +221,6 @@
       }
     },
     {
-      "t": "2026-11-23T14:00:55.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/italys-recent-electricity-market-decree-could-reduce-bess-revenues-in-2027-28/",
-      "source": "Energy-Storage.news",
-      "title": "Italy’s recent electricity market decree could reduce BESS revenues in 2027/28",
-      "url": "https://www.energy-storage.news/italys-recent-electricity-market-decree-could-reduce-bess-revenues-in-2027-28/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "A recent electricity market decree in Italy could reduce price spikes and therefore grid-scale BESS revenues over the next two years, though the impact should not go beyond that.",
-      "zh": {
-        "title": [
-          "Italy’s recent electricity market decree could reduce BESS revenues in 2027/28",
-          "意大利最近的电力市场法令可能减少2027/28年BESS的收入"
-        ],
-        "summary": [
-          "A recent electricity market decree in Italy could reduce price spikes and therefore grid-scale BESS revenues over the next two years, though the impact should not go beyond that.",
-          "意大利最近颁布了电力市场法令,可以减少价格暴涨,从而在今后两年内降低BESS的电网规模收入,尽管其影响不应超出这一范围。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-23T18:00:00.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/data-centers-mitsubishi-gas-turbines-earnings/875146/",
-      "source": "Utility Dive",
-      "title": "Off-grid costs will push data centers back to utilities: Mitsubishi Heavy Industries CEO",
-      "url": "https://www.utilitydive.com/news/data-centers-mitsubishi-gas-turbines-earnings/875146/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "CEO Eisaku Ito expressed confidence in utilities' long-term expansion plans, arguing that growing demand for electricity does not rely solely on data centers. Even if&nbsp;some projected demand doesn&rsquo;t materialize, the effect would be &ldquo;limited,&rdquo; he said.",
-      "zh": {
-        "title": [
-          "Off-grid costs will push data centers back to utilities: Mitsubishi Heavy Industries CEO",
-          "离网成本将把数据中心推回公用事业:三菱重工业首席执行官"
-        ],
-        "summary": [
-          "CEO Eisaku Ito expressed confidence in utilities' long-term expansion plans, arguing that growing demand for electricity does not rely solely on data centers. Even if&nbsp;some projected demand doesn&rsquo;t materialize, the effect would be &ldquo;limited,&rdquo; he said.",
-          "Eisaku Ito CEO对公用事业的长期扩张计划表示信心,认为日益增长的电力需求并不完全依赖于数据中心。 他说,即使某些预计的需求没有实现,其效果也会“有限 ” 。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-24T00:04:52.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/japans-expanding-bess-market-and-its-uncertain-progress/",
-      "source": "Energy-Storage.news",
-      "title": "Japan’s expanding BESS market and its uncertain progress",
-      "url": "https://www.energy-storage.news/japans-expanding-bess-market-and-its-uncertain-progress/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "As Japan’s battery storage market expands, BloombergNEF's Umer Sadiq discusses its nuances and uncertainties with ESN Premium.",
-      "zh": {
-        "title": [
-          "Japan’s expanding BESS market and its uncertain progress",
-          "日本的BESS市场扩张及其不确定的进展"
-        ],
-        "summary": [
-          "As Japan’s battery storage market expands, BloombergNEF's Umer Sadiq discusses its nuances and uncertainties with ESN Premium.",
-          "随着日本电池储存市场的扩大,BloombergNEF的Umer Sadiq用ESN Premium讨论了其细微差别和不确定性。"
-        ]
-      }
-    },
-    {
       "t": "2026-11-24T07:00:57.000Z",
       "id": "Modo Energy:https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=wet7w3yzq4",
       "source": "Modo Energy",
@@ -297,66 +237,6 @@
         "summary": [
           "Germany's grid operators are facing a flood of battery storage connection requests. At Bollingstedt, one of the country's largest BESS projects, grid constraints came up within weeks of it switching on. How developers and grid operators build trust through flexible connection agreements will decide how fast batterie…",
           "德国的电网运营商正面临着大量电池存储连接请求。 在Bollingstedt(德国最大的BESS项目之一),电网限制在开关后数周内就出现了。 开发商和电网运营商如何通过灵活的连接协议建立信任将决定Beatie..."
-        ]
-      }
-    },
-    {
-      "t": "2026-11-24T09:24:23.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/apa-starts-work-on-104mwh-solar-plus-storage-project-in-australia/",
-      "source": "Energy-Storage.news",
-      "title": "APA starts work on 104MWh solar-plus-storage project in Australia",
-      "url": "https://www.energy-storage.news/apa-starts-work-on-104mwh-solar-plus-storage-project-in-australia/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "APA Group has started construction on its 72MW solar PV plant and 52MW/104MWh BESS at Mount Isa in north-west Queensland, Australia.",
-      "zh": {
-        "title": [
-          "APA starts work on 104MWh solar-plus-storage project in Australia",
-          "APA开始在澳大利亚实施104兆瓦太阳能加储存项目"
-        ],
-        "summary": [
-          "APA Group has started construction on its 72MW solar PV plant and 52MW/104MWh BESS at Mount Isa in north-west Queensland, Australia.",
-          "APA集团已开始在澳大利亚昆士兰西北部Isa山建造其72兆瓦太阳能光电池厂和52兆瓦/104兆瓦BESS。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-24T09:44:39.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/chinese-listed-energy-storage-firms-chint-power-eve-energy-announce-ups-lfp-capacity-additions/",
-      "source": "Energy-Storage.news",
-      "title": "Chinese listed energy storage firms Chint Power, EVE Energy announce UPS, LFP capacity additions",
-      "url": "https://www.energy-storage.news/chinese-listed-energy-storage-firms-chint-power-eve-energy-announce-ups-lfp-capacity-additions/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Chint Power and EVE Energy have unveiled revised capacity investment plans, pursuing a UPS production facility and pivoting ternary battery production to LFP.",
-      "zh": {
-        "title": [
-          "Chinese listed energy storage firms Chint Power, EVE Energy announce UPS, LFP capacity additions",
-          "中国上市能源储存公司Chint Power, EVE Energy 宣布UPS, LFP 容量增加"
-        ],
-        "summary": [
-          "Chint Power and EVE Energy have unveiled revised capacity investment plans, pursuing a UPS production facility and pivoting ternary battery production to LFP.",
-          "Chint Power和EVE能源公司公布了经修订的能力投资计划,推行一个UPS生产设施,并将长期电池生产并入LFP。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-24T10:26:24.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/european-bess-market-moves-from-tolls-to-floors-operators-only-just-beginning-to-understand-soc-challenges/",
-      "source": "Energy-Storage.news",
-      "title": "European BESS market moves from tolls to floors, ‘operators only just beginning to understand’ SOC challenges",
-      "url": "https://www.energy-storage.news/european-bess-market-moves-from-tolls-to-floors-operators-only-just-beginning-to-understand-soc-challenges/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Nicolas Chouleur, partner at advisory firm Everoze, shares his views on the key trends and challenges in European BESS asset management today.",
-      "zh": {
-        "title": [
-          "European BESS market moves from tolls to floors, ‘operators only just beginning to understand’ SOC challenges",
-          "欧洲BESS市场从收费到楼层,“操作者才刚刚开始理解SOC的挑战”"
-        ],
-        "summary": [
-          "Nicolas Chouleur, partner at advisory firm Everoze, shares his views on the key trends and challenges in European BESS asset management today.",
-          "Nicolas Chouleur是Everoze咨询公司的合伙人,他同意他对今天欧洲企业和企业服务公司资产管理的主要趋势和挑战的看法。"
         ]
       }
     },
@@ -397,46 +277,6 @@
         "summary": [
           "Flow battery company CMBLU Energy and California public utility Imperial Irrigation District (IID) have announced a 10MW/100MWh energy storage project that will mark IID's first deployment of a non-lithium battery system.",
           "CMBLU能源公司和加利福尼亚公共事业帝国灌溉区宣布了一个10MW/100MWh能源储存项目,标志着国际开发公司首次部署非锂电池系统。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-24T15:54:55.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/vistra-midterms-data-center-ercot-pjm/875626/",
-      "source": "Utility Dive",
-      "title": "Midterms provide clarity on data center development: Vistra CEO",
-      "url": "https://www.utilitydive.com/news/vistra-midterms-data-center-ercot-pjm/875626/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "&ldquo;As we've said for some time, load interconnect queues were overstated across the country and especially in ERCOT, driven by speculation from developers,&rdquo; Vistra CEO James Burke said.",
-      "zh": {
-        "title": [
-          "Midterms provide clarity on data center development: Vistra CEO",
-          "中期方案为数据中心的开发提供了明确性:Vestra CEO"
-        ],
-        "summary": [
-          "&ldquo;As we've said for some time, load interconnect queues were overstated across the country and especially in ERCOT, driven by speculation from developers,&rdquo; Vistra CEO James Burke said.",
-          "“正如我们已经说过的,全国,特别是ERCOT,在开发商的猜测下,负荷互联队列被夸大了。” Vistra CEO James Burke说。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-24T16:03:19.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/spp-decision-to-prevent-transmission-competition-escalates-electric-prices/874143/",
-      "source": "Utility Dive",
-      "title": "FERC must take action to protect ratepayers from higher transmission costs in SPP",
-      "url": "https://www.utilitydive.com/news/spp-decision-to-prevent-transmission-competition-escalates-electric-prices/874143/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "The Southwest Power Pool is misusing an exemption meant for urgent reliability needs to avoid competition in favor of incumbent utilities, writes&nbsp;Paul Cicio, chairman of the Electricity Transmission Competition Coalition.",
-      "zh": {
-        "title": [
-          "FERC must take action to protect ratepayers from higher transmission costs in SPP",
-          "FERC必须采取行动,保护付息者免受SPP传输费用上涨的影响"
-        ],
-        "summary": [
-          "The Southwest Power Pool is misusing an exemption meant for urgent reliability needs to avoid competition in favor of incumbent utilities, writes&nbsp;Paul Cicio, chairman of the Electricity Transmission Competition Coalition.",
-          "西南电力联营公司滥用一项豁免,"
         ]
       }
     },
@@ -761,176 +601,316 @@
       }
     },
     {
-      "t": "2026-11-27T14:24:01.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/27/japans-30th-solar-auction-allocates-27-7-mw-of-pv-capacity/",
+      "t": "2026-11-30T08:30:00.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/maharashtra-approves-tariffs-for-2gw-4gwh-bess-procurement/",
+      "source": "Energy-Storage.news",
+      "title": "Maharashtra approves tariffs for 2GW/4GWh BESS procurement",
+      "url": "https://www.energy-storage.news/maharashtra-approves-tariffs-for-2gw-4gwh-bess-procurement/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "MERC has approved tariffs for MSEDCL’s procurement of 2,000MW/4,000MWh of standalone battery storage capacity.",
+      "zh": {
+        "title": [
+          "Maharashtra approves tariffs for 2GW/4GWh BESS procurement",
+          "马哈拉施特拉省批准2GW/4Gh BESS采购的关税"
+        ],
+        "summary": [
+          "MERC has approved tariffs for MSEDCL’s procurement of 2,000MW/4,000MWh of standalone battery storage capacity.",
+          "MERC已经批准了MSEDCL采购2 000兆瓦/4 000兆瓦的单独电池储存容量的关税。"
+        ]
+      }
+    },
+    {
+      "t": "2026-11-30T09:40:49.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/the-best-battery-site-in-spain-already-has-a-solar-plant-on-it/",
+      "source": "Energy-Storage.news",
+      "title": "The best battery site in Spain already has a solar plant on it",
+      "url": "https://www.energy-storage.news/the-best-battery-site-in-spain-already-has-a-solar-plant-on-it/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Already-connected solar PV plants are a great opportunity for deploying BESS in Spain, writes Ignacio López Martín from developer Capflex Energía.",
+      "zh": {
+        "title": [
+          "The best battery site in Spain already has a solar plant on it",
+          "西班牙最好的电池站已经有一个太阳能电厂了"
+        ],
+        "summary": [
+          "Already-connected solar PV plants are a great opportunity for deploying BESS in Spain, writes Ignacio López Martín from developer Capflex Energía.",
+          "开发商Capflex Energía的Ignacio López Martín写道,"
+        ]
+      }
+    },
+    {
+      "t": "2026-11-30T09:53:48.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/2-5gwh-kerang-bess-leads-week-of-storage-backed-epbc-act-referrals-in-australia/",
+      "source": "Energy-Storage.news",
+      "title": "2.5GWh Kerang BESS leads week of storage-backed EPBC Act referrals in Australia",
+      "url": "https://www.energy-storage.news/2-5gwh-kerang-bess-leads-week-of-storage-backed-epbc-act-referrals-in-australia/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Seven renewable energy projects, each including BESS, entered Australia's EPBC Act process over the past week.",
+      "zh": {
+        "title": [
+          "2.5GWh Kerang BESS leads week of storage-backed EPBC Act referrals in Australia",
+          "2.5GWh Kerang BESS在澳大利亚领导了以储存为后盾的EPBC法案转介周"
+        ],
+        "summary": [
+          "Seven renewable energy projects, each including BESS, entered Australia's EPBC Act process over the past week.",
+          "在过去一周里,包括BESS在内的七个可再生能源项目进入了澳大利亚的EPBC法进程。"
+        ]
+      }
+    },
+    {
+      "t": "2026-11-30T10:00:00.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/spons/from-pipeline-to-power-what-will-determine-which-data-center-projects-get/875432/",
+      "source": "Utility Dive",
+      "title": "From pipeline to power: What will determine which data center projects get built?",
+      "url": "https://www.utilitydive.com/spons/from-pipeline-to-power-what-will-determine-which-data-center-projects-get/875432/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Proposed capacity is only part of the picture. Understand which projects can secure power and what that means for utilities and large-load consumers.",
+      "zh": {
+        "title": [
+          "From pipeline to power: What will determine which data center projects get built?",
+          "从输油管到电力:什么能决定哪些数据中心项目得到建设?"
+        ],
+        "summary": [
+          "Proposed capacity is only part of the picture. Understand which projects can secure power and what that means for utilities and large-load consumers.",
+          "拟议的能力只是情况的一部分,了解哪些项目能够保证电力,以及这对公用事业和大载荷消费者意味着什么。"
+        ]
+      }
+    },
+    {
+      "t": "2026-11-30T10:00:00.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/spons/why-ferc-order-1920-demands-a-common-language-for-transmission-planning/874842/",
+      "source": "Utility Dive",
+      "title": "Why FERC Order 1920 demands a common language for transmission planning",
+      "url": "https://www.utilitydive.com/spons/why-ferc-order-1920-demands-a-common-language-for-transmission-planning/874842/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "FERC Order 1920 has officially moved transmission planning from a technical exercise to a high-stakes regulatory requirement affecting transmission planning.",
+      "zh": {
+        "title": [
+          "Why FERC Order 1920 demands a common language for transmission planning",
+          "为何1920年《公平竞争委员会令》要求以共同语言进行传输规划"
+        ],
+        "summary": [
+          "FERC Order 1920 has officially moved transmission planning from a technical exercise to a high-stakes regulatory requirement affecting transmission planning.",
+          "1920年《联邦能源委员会令》正式将传输规划从技术工作转向影响传输规划的高度监管要求。"
+        ]
+      }
+    },
+    {
+      "t": "2026-11-30T10:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/pacific-hydro-puts-2-3-gw-australian-renewables-portfolio-up-for-sale/",
       "source": "pv magazine",
-      "title": "Japan’s 30th solar auction allocates 27.7 MW of PV capacity",
-      "url": "https://www.pv-magazine.com/2026/11/27/japans-30th-solar-auction-allocates-27-7-mw-of-pv-capacity/",
+      "title": "Pacific Hydro puts 2.3 GW Australian renewables portfolio up for sale",
+      "url": "https://www.pv-magazine.com/2026/11/30/pacific-hydro-puts-2-3-gw-australian-renewables-portfolio-up-for-sale/",
+      "category": "capital",
+      "categoryLabel": "Capital & M&A",
+      "summary": "Pacific Hydro, an Australian renewables company owned by China's State Power Investment Corp. (SPIC), has launched a sale process for a 2.3 GW portfolio of solar, wind and energy storage projects. The post Pacific Hydro puts 2.3 GW Australian renewables portfolio up for sale appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Pacific Hydro puts 2.3 GW Australian renewables portfolio up for sale",
+          "太平洋水力发电公司将2.3亿澳元的可再生能源组合出售"
+        ],
+        "summary": [
+          "Pacific Hydro, an Australian renewables company owned by China's State Power Investment Corp. (SPIC), has launched a sale process for a 2.3 GW portfolio of solar, wind and energy storage projects. The post Pacific Hydro puts 2.3 GW Australian renewables portfolio up for sale appeared first on pv magazine Global .",
+          "太平洋水文学公司是一家由中国国家电力投资公司(SPIC)拥有的澳大利亚可再生能源公司,它为2.3个全球水力发电的太阳能、风能和能源储存项目组合启动了销售进程。"
+        ]
+      }
+    },
+    {
+      "t": "2026-11-30T10:22:59.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/india-added-35-2-gw-of-solar-capacity-in-first-nine-months-of-2026/",
+      "source": "pv magazine",
+      "title": "India installs 35.2 GW of solar in first nine months of 2026",
+      "url": "https://www.pv-magazine.com/2026/11/30/india-added-35-2-gw-of-solar-capacity-in-first-nine-months-of-2026/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "India installed 24.4 GW of utility-scale solar and 9.8 GW of rooftop PV capacity in the first nine months of 2026, according to JMK Research. The analysts expect the country to add another 19.5 GW over the next two quarters. The post India installs 35.2 GW of solar in first nine months of 2026 appeared first on pv m…",
+      "zh": {
+        "title": [
+          "India installs 35.2 GW of solar in first nine months of 2026",
+          "印度在2026年前九个月安装了35.2千兆瓦太阳能"
+        ],
+        "summary": [
+          "India installed 24.4 GW of utility-scale solar and 9.8 GW of rooftop PV capacity in the first nine months of 2026, according to JMK Research. The analysts expect the country to add another 19.5 GW over the next two quarters. The post India installs 35.2 GW of solar in first nine months of 2026 appeared first on pv m…",
+          "据JMK研究社称,印度在2026年头9个月安装了24.4千兆瓦的通用太阳能和9.8千兆瓦的屋顶光电容量,分析家期望印度在今后两个季度再增加19.5千兆瓦。"
+        ]
+      }
+    },
+    {
+      "t": "2026-11-30T11:03:54.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/the-wave-is-about-to-breach-us-bess-deployments-top-500mwh-in-more-than-12-states-in-2026/",
+      "source": "Energy-Storage.news",
+      "title": "‘The wave is about to breach’: US BESS deployments top 500MWh in more than 12 states in 2026",
+      "url": "https://www.energy-storage.news/the-wave-is-about-to-breach-us-bess-deployments-top-500mwh-in-more-than-12-states-in-2026/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Energy storage has become \"the cheapest, fastest, and most reliable way of providing flexibility\" on the grid, according to Pete Tillotson of Benchmark Mineral Intelligence.",
+      "zh": {
+        "title": [
+          "‘The wave is about to breach’: US BESS deployments top 500MWh in more than 12 states in 2026",
+          "2026年美国BESS在超过12个州部署的500兆瓦赫,"
+        ],
+        "summary": [
+          "Energy storage has become \"the cheapest, fastest, and most reliable way of providing flexibility\" on the grid, according to Pete Tillotson of Benchmark Mineral Intelligence.",
+          "根据基准矿产情报公司的Pete Tillotson的说法,能源储存已成为电网中“最廉价、最快和最可靠的提供灵活性的方法”。"
+        ]
+      }
+    },
+    {
+      "t": "2026-11-30T12:03:11.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/ebrd-weighs-funding-for-1-95-gw-solar-3-9-gwh-battery-project-in-egypt/",
+      "source": "pv magazine",
+      "title": "EBRD weighs funding for 1.95 GW solar, 3.9 GWh battery project in Egypt",
+      "url": "https://www.pv-magazine.com/2026/11/30/ebrd-weighs-funding-for-1-95-gw-solar-3-9-gwh-battery-project-in-egypt/",
+      "category": "capital",
+      "categoryLabel": "Capital & M&A",
+      "summary": "The proposed Energy Valley project, developed by Norway's Scatec, will combine a 1.95 GW solar plant with 3.9 GWh of battery storage to deliver at least 100 MWac of round-the-clock power. The post EBRD weighs funding for 1.95 GW solar, 3.9 GWh battery project in Egypt appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "EBRD weighs funding for 1.95 GW solar, 3.9 GWh battery project in Egypt",
+          "欧洲复兴开发银行为埃及1.95GW太阳能项目、3.9GWh电池项目提供资金。"
+        ],
+        "summary": [
+          "The proposed Energy Valley project, developed by Norway's Scatec, will combine a 1.95 GW solar plant with 3.9 GWh of battery storage to deliver at least 100 MWac of round-the-clock power. The post EBRD weighs funding for 1.95 GW solar, 3.9 GWh battery project in Egypt appeared first on pv magazine Global .",
+          "由挪威Scatec开发的拟议能源谷项目将把一个1.95千兆瓦的太阳能发电厂与3.9千兆瓦的电池储存设施结合起来,以提供至少100兆瓦的24小时电源。"
+        ]
+      }
+    },
+    {
+      "t": "2026-11-30T12:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/eu-crisis-relief-favors-fossil-fuels-over-electrification/",
+      "source": "pv magazine",
+      "title": "EU crisis relief favors fossil fuels over electrification",
+      "url": "https://www.pv-magazine.com/2026/11/30/eu-crisis-relief-favors-fossil-fuels-over-electrification/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Most of the relief European governments rolled out during this year's fossil fuel price shock went to cutting the cost of oil-based fuels, while electricity still carries heavier taxes and levies than gas in most member states, says energy think tank Ember. The post EU crisis relief favors fossil fuels over electrif…",
+      "zh": {
+        "title": [
+          "EU crisis relief favors fossil fuels over electrification",
+          "欧盟的危机救济有利于化石燃料而不是电气化"
+        ],
+        "summary": [
+          "Most of the relief European governments rolled out during this year's fossil fuel price shock went to cutting the cost of oil-based fuels, while electricity still carries heavier taxes and levies than gas in most member states, says energy think tank Ember. The post EU crisis relief favors fossil fuels over electrif…",
+          "能源智囊团Ember表示, 大部分欧洲政府在今年化石燃料价格冲击期间推出的救济措施,"
+        ]
+      }
+    },
+    {
+      "t": "2026-11-30T13:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/portugal-auctions-300-mva-of-grid-capacity-for-renewables-with-co-located-storage/",
+      "source": "pv magazine",
+      "title": "Portugal auctions 300 MVA of grid capacity for renewables with co-located storage",
+      "url": "https://www.pv-magazine.com/2026/11/30/portugal-auctions-300-mva-of-grid-capacity-for-renewables-with-co-located-storage/",
       "category": "policy",
       "categoryLabel": "Policy & trade",
-      "summary": "Japan has selected seven PV projects ranging in size from 500 kW to 20 MW in its latest procurement exercise. The lowest bid came in at JPY 5.00 ($0.031)/kWh, while the weighted average final price reached JPY 9.13/kWh. The post Japan’s 30th solar auction allocates 27.7 MW of PV capacity appeared first on pv magazin…",
+      "summary": "Portugal has launched a competitive auction for up to 300 MVA of grid injection capacity for renewable energy projects paired with battery storage, requiring batteries with at least four hours of storage duration and power equal to at least 20% of the awarded capacity. The post Portugal auctions 300 MVA of grid capa…",
       "zh": {
         "title": [
-          "Japan’s 30th solar auction allocates 27.7 MW of PV capacity",
-          "日本第30届太阳能拍卖会分配了27.7兆瓦的光电容量"
+          "Portugal auctions 300 MVA of grid capacity for renewables with co-located storage",
+          "葡萄牙拍卖300兆瓦的可再生能源网格能力,并合用同一地点储存"
         ],
         "summary": [
-          "Japan has selected seven PV projects ranging in size from 500 kW to 20 MW in its latest procurement exercise. The lowest bid came in at JPY 5.00 ($0.031)/kWh, while the weighted average final price reached JPY 9.13/kWh. The post Japan’s 30th solar auction allocates 27.7 MW of PV capacity appeared first on pv magazin…",
-          "日本在最近的采购活动中选择了7个光电池项目,规模从500千瓦到20兆瓦不等,最低出价为5.00日元(0.031美元/千瓦),加权平均最后价格达到9.13/千瓦。"
+          "Portugal has launched a competitive auction for up to 300 MVA of grid injection capacity for renewable energy projects paired with battery storage, requiring batteries with at least four hours of storage duration and power equal to at least 20% of the awarded capacity. The post Portugal auctions 300 MVA of grid capa…",
+          "葡萄牙为可再生能源项目启动了最多300兆瓦电网注入能力与电池储存相结合的竞争性拍卖,要求电池至少4小时的储存时间和功率至少等于所授容量的20%。"
         ]
       }
     },
     {
-      "t": "2026-11-28T08:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/28/germanys-solar-generation-tops-100-twh-in-2026/",
-      "source": "pv magazine",
-      "title": "Germany’s solar generation tops 100 TWh in 2026",
-      "url": "https://www.pv-magazine.com/2026/11/28/germanys-solar-generation-tops-100-twh-in-2026/",
+      "t": "2026-11-30T13:38:18.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/news/spp-expands-black-hills-colorado-transmission-plan/875853/",
+      "source": "Utility Dive",
+      "title": "SPP expands with new Colorado member, $22.8B transmission plan",
+      "url": "https://www.utilitydive.com/news/spp-expands-black-hills-colorado-transmission-plan/875853/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "PV systems in Germany have generated more than 100 TWh of electricity in 2026, nearly tripling output over the past decade, according to data from Fraunhofer ISE. The post Germany’s solar generation tops 100 TWh in 2026 appeared first on pv magazine Global .",
+      "summary": "Peak electricity demand in the Southwest Power Pool&rsquo;s territory could grow 90% by 2035, according to the grid operator&rsquo;s&nbsp;2026 Integrated Transmission Plan.",
       "zh": {
         "title": [
-          "Germany’s solar generation tops 100 TWh in 2026",
-          "德国2026年的太阳能发电量最高100吨瓦时"
+          "SPP expands with new Colorado member, $22.8B transmission plan",
+          "科罗拉多州人民党与科罗拉多州新党成员合作扩大,22.8B 传输计划"
         ],
         "summary": [
-          "PV systems in Germany have generated more than 100 TWh of electricity in 2026, nearly tripling output over the past decade, according to data from Fraunhofer ISE. The post Germany’s solar generation tops 100 TWh in 2026 appeared first on pv magazine Global .",
-          "根据Fraunhofer ISE的数据,德国的光电系统在2026年发电量超过100千瓦时,在过去十年中几乎增加了三倍。"
+          "Peak electricity demand in the Southwest Power Pool&rsquo;s territory could grow 90% by 2035, according to the grid operator&rsquo;s&nbsp;2026 Integrated Transmission Plan.",
+          "根据电网运营商的2026年综合传输计划,西南电力池地区的高峰电力需求到2035年可以增长90%。"
         ]
       }
     },
     {
-      "t": "2026-11-28T08:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/28/how-cellular-base-stations-may-affect-solar-module-performance/",
+      "t": "2026-11-30T15:45:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/us-solar-module-inventories-hit-record-as-prices-ease-ahead-of-tariffs/",
       "source": "pv magazine",
-      "title": "How cellular base stations may affect solar module performance",
-      "url": "https://www.pv-magazine.com/2026/11/28/how-cellular-base-stations-may-affect-solar-module-performance/",
+      "title": "US solar module inventories hit record as prices ease ahead of tariffs",
+      "url": "https://www.pv-magazine.com/2026/11/30/us-solar-module-inventories-hit-record-as-prices-ease-ahead-of-tariffs/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Researchers in Burkina Faso have found that radio-frequency electromagnetic fields may alter the internal electrical parameters and power output of solar modules. Their outdoor experiments revealed nonlinear effects depending on field intensity and antenna radiation patterns. The post How cellular base stations may…",
+      "summary": "US solar module inventories reached 589 MW in the third quarter of 2026 as average transaction prices eased to $0.35/W, with buyers stocking up ahead of Dec. 4 minimum import prices, according to A1 SolarStore. The post US solar module inventories hit record as prices ease ahead of tariffs appeared first on pv magaz…",
       "zh": {
         "title": [
-          "How cellular base stations may affect solar module performance",
-          "蜂窝基站如何影响太阳能模块的性能"
+          "US solar module inventories hit record as prices ease ahead of tariffs",
+          "美国太阳能舱库存随着价格在关税之前降低而创下记录"
         ],
         "summary": [
-          "Researchers in Burkina Faso have found that radio-frequency electromagnetic fields may alter the internal electrical parameters and power output of solar modules. Their outdoor experiments revealed nonlinear effects depending on field intensity and antenna radiation patterns. The post How cellular base stations may…",
-          "布基纳法索的研究人员发现,无线电频率电磁场可能会改变太阳元件的内部电参数和功率输出,他们的室外实验显示,根据实地强度和天线辐射模式,会产生非线性影响。"
+          "US solar module inventories reached 589 MW in the third quarter of 2026 as average transaction prices eased to $0.35/W, with buyers stocking up ahead of Dec. 4 minimum import prices, according to A1 SolarStore. The post US solar module inventories hit record as prices ease ahead of tariffs appeared first on pv magaz…",
+          "据A1 SolarStore称,2026年第三季度,美国太阳能舱库存达到589兆瓦,平均交易价格降至0.35/W美元,买方在12月4日之前库存最低进口价格。"
         ]
       }
     },
     {
-      "t": "2026-11-28T08:40:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/28/peru-hits-1-24-gw-of-installed-solar-capacity-across-22-plants/",
-      "source": "pv magazine",
-      "title": "Peru hits 1.24 GW of installed solar capacity across 22 plants",
-      "url": "https://www.pv-magazine.com/2026/11/28/peru-hits-1-24-gw-of-installed-solar-capacity-across-22-plants/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Peru has 1,241 MW of installed PV capacity across 22 operational installations, with three southern regions accounting for 97.3% of the total. The post Peru hits 1.24 GW of installed solar capacity across 22 plants appeared first on pv magazine Global .",
+      "t": "2026-11-30T15:57:40.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/too-much-too-fast-or-a-landmark-scheme-uk-bess-firms-debate-ldes-cap-and-floor/",
+      "source": "Energy-Storage.news",
+      "title": "‘Too much, too fast’ or a ‘landmark’ scheme?: UK BESS firms debate LDES cap-and-floor",
+      "url": "https://www.energy-storage.news/too-much-too-fast-or-a-landmark-scheme-uk-bess-firms-debate-ldes-cap-and-floor/",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "summary": "UK BESS owner-operators Field, Zenobē and Gore Street Capital LDES discussed the government’s LDES cap-and-floor at a recent panel discussion.",
       "zh": {
         "title": [
-          "Peru hits 1.24 GW of installed solar capacity across 22 plants",
-          "秘鲁22个工厂的安装太阳能能力达到1.24千兆瓦"
+          "‘Too much, too fast’ or a ‘landmark’ scheme?: UK BESS firms debate LDES cap-and-floor",
+          "\" 太多、太快 \" 或 \" 标记 \" 计划?"
         ],
         "summary": [
-          "Peru has 1,241 MW of installed PV capacity across 22 operational installations, with three southern regions accounting for 97.3% of the total. The post Peru hits 1.24 GW of installed solar capacity across 22 plants appeared first on pv magazine Global .",
-          "秘鲁在22个运行设施中安装了1 241兆瓦的光电池,其中3个南部地区占总数的97.3%。"
+          "UK BESS owner-operators Field, Zenobē and Gore Street Capital LDES discussed the government’s LDES cap-and-floor at a recent panel discussion.",
+          "联合王国的BESS所有者-经营者田地、Zenob ⁇ 和Gore街首都LDES在最近的一次小组讨论中讨论了政府的LDES上限和底限。"
         ]
       }
     },
     {
-      "t": "2026-11-28T08:45:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/28/leading-the-energy-transition-stereotypes-ai-and-what-stays-human/",
+      "t": "2026-11-30T17:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/the-us-solar-manufacturing-landscape-in-2026/",
       "source": "pv magazine",
-      "title": "Leading the energy transition: stereotypes, AI and what stays human",
-      "url": "https://www.pv-magazine.com/2026/11/28/leading-the-energy-transition-stereotypes-ai-and-what-stays-human/",
+      "title": "The US solar manufacturing landscape in 2026",
+      "url": "https://www.pv-magazine.com/2026/11/30/the-us-solar-manufacturing-landscape-in-2026/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "This week, Women in Solar+ Europe (WiSEu) and Solar+ Leaders reflect on two workshops held in Madrid during Genera that examined how bias shapes everyday leadership decisions in the energy transition. The WiSEu breakfast workshop explored who gets heard in meetings, who receives credit for their work and who gets th…",
+      "summary": "Having watched the global solar industry move from tens of megawatts annual demand to levels in excess of 500 GW by the early 2020s, the United States is finally making moves to create a silicon-based ecosystem to allow its demand for solar to be met by domestically made components. Finlay Colville examines the rece…",
       "zh": {
         "title": [
-          "Leading the energy transition: stereotypes, AI and what stays human",
-          "领导能源转型:陈规定型观念、人工智能和什么是人类"
+          "The US solar manufacturing landscape in 2026",
+          "2026年美国太阳能制造场景"
         ],
         "summary": [
-          "This week, Women in Solar+ Europe (WiSEu) and Solar+ Leaders reflect on two workshops held in Madrid during Genera that examined how bias shapes everyday leadership decisions in the energy transition. The WiSEu breakfast workshop explored who gets heard in meetings, who receives credit for their work and who gets th…",
-          "本周,太阳+欧洲妇女(Wiseu)和太阳+领导人反思了在吉纳拉期间在马德里举行的两个研讨会,这两个研讨会审查了在能源转型中如何形成日常领导决策的偏见。 Wiseu早餐研讨会探索了在会议上听取谁的意见,谁的工作得到荣誉,谁的工作得到荣誉...。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-28T09:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/28/romanian-solar-and-storage-what-gets-financed-and-built/",
-      "source": "pv magazine",
-      "title": "Romanian solar and storage: What gets financed and built?",
-      "url": "https://www.pv-magazine.com/2026/11/28/romanian-solar-and-storage-what-gets-financed-and-built/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Romania’s growing solar and storage market offers significant investment opportunities, but ready-to-build status alone does not guarantee bankability. Investors must assess grid connection conditions, outstanding development obligations and revenue assumptions to determine which projects can secure financing and en…",
-      "zh": {
-        "title": [
-          "Romanian solar and storage: What gets financed and built?",
-          "罗马尼亚太阳能和储存:什么得到资金和建造?"
-        ],
-        "summary": [
-          "Romania’s growing solar and storage market offers significant investment opportunities, but ready-to-build status alone does not guarantee bankability. Investors must assess grid connection conditions, outstanding development obligations and revenue assumptions to determine which projects can secure financing and en…",
-          "罗马尼亚不断扩大的太阳能和储存市场提供了巨大的投资机会,但仅靠即兴建设并不能保证银行的可承受性。 投资者必须评估电网连接条件、未偿发展债务和收入假设,以确定哪些项目能够确保融资和收益假设。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-28T09:33:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/28/new-model-optimizes-perovskite-silicon-tandem-solar-cells-for-satellites/",
-      "source": "pv magazine",
-      "title": "New model optimizes perovskite-silicon tandem solar cells for satellites",
-      "url": "https://www.pv-magazine.com/2026/11/28/new-model-optimizes-perovskite-silicon-tandem-solar-cells-for-satellites/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "South Korean-led researchers have identified optimal perovskite absorber thicknesses and bandgaps for tandem solar cells operating in different satellite orbits. Their simulations indicate that bromide-rich perovskites offer superior current matching, greater thickness tolerance, and projected efficiencies of up to…",
-      "zh": {
-        "title": [
-          "New model optimizes perovskite-silicon tandem solar cells for satellites",
-          "新的模型优化卫星的千兆瓦-硅同步太阳能电池"
-        ],
-        "summary": [
-          "South Korean-led researchers have identified optimal perovskite absorber thicknesses and bandgaps for tandem solar cells operating in different satellite orbits. Their simulations indicate that bromide-rich perovskites offer superior current matching, greater thickness tolerance, and projected efficiencies of up to…",
-          "韩国牵头的研究人员已经确定了在不同的卫星轨道运行的同步太阳电池的最佳百草枯吸收器厚度和带宽。 他们的模拟表明,富含溴的百草枯能提供更好的当前匹配、更大的厚度耐受度以及预计最高可达到..."
-        ]
-      }
-    },
-    {
-      "t": "2026-11-28T10:58:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/28/integrating-agrivoltaics-with-batteries-for-rural-energy-and-food-security-in-west-africa/",
-      "source": "pv magazine",
-      "title": "Integrating agrivoltaics with batteries for rural energy and food security in West Africa",
-      "url": "https://www.pv-magazine.com/2026/11/28/integrating-agrivoltaics-with-batteries-for-rural-energy-and-food-security-in-west-africa/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Agrivoltaics offers a sustainable solution to competing land-use demands by integrating solar energy generation and agriculture, enhancing food security, water efficiency and rural livelihoods. Combined with battery energy storage, it can strengthen energy reliability, economic viability and climate resilience in ru…",
-      "zh": {
-        "title": [
-          "Integrating agrivoltaics with batteries for rural energy and food security in West Africa",
-          "西非农村能源和粮食安全将农业蒸汽与电池相结合"
-        ],
-        "summary": [
-          "Agrivoltaics offers a sustainable solution to competing land-use demands by integrating solar energy generation and agriculture, enhancing food security, water efficiency and rural livelihoods. Combined with battery energy storage, it can strengthen energy reliability, economic viability and climate resilience in ru…",
-          "通过整合太阳能发电和农业,提高粮食安全、用水效率和农村生计,农业蒸汽工程为相互竞争的土地使用需求提供了可持续的解决方案。 结合电池能源储存,它可以提高能源可靠性、经济可行性和气候抗御力。"
+          "Having watched the global solar industry move from tens of megawatts annual demand to levels in excess of 500 GW by the early 2020s, the United States is finally making moves to create a silicon-based ecosystem to allow its demand for solar to be met by domestically made components. Finlay Colville examines the rece…",
+          "美国看到全球太阳能工业从每年数十兆瓦的需求向2020年代初超过500千兆瓦的水平发展,终于开始建立以硅为基础的生态系统,以便用国内制造的部件来满足对太阳能的需求。"
         ]
       }
     }
   ],
   "derived": {
     "authority": "derived",
-    "items": 45,
+    "items": 44,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "capital": 4,
-      "grid": 31,
+      "capital": 6,
+      "grid": 27,
       "policy": 7,
-      "technology": 3
+      "technology": 4
     },
     "sourceStatus": [
       {
@@ -955,7 +935,7 @@
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 8
+        "items": 7
       }
     ]
   },
@@ -964,6 +944,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:bf8bef07b38dcf2438ebffb11943df3ca4c113e1e588a139e0cb90b891b9e2db",
-  "envelopeChecksum": "sha256:7777a37c98258f7e8f952d43ff840715ffd09ee141681c058f2886e664af6d02"
+  "contentChecksum": "sha256:c5b06a6ad9146d39e0f2f34a948b968315ef0310f9e402f3a94b8265a534b5a5",
+  "envelopeChecksum": "sha256:56d473aa330b480f646977e4176fbb480e5a1c18000f1a1b5063196b88b30fd0"
 }

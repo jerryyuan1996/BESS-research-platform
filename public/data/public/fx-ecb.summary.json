@@ -13,10 +13,10 @@
     "licence": "ECB — free reuse with attribution",
     "attribution": "Source: European Central Bank"
   },
-  "fetchedAt": "2026-11-29T15:40:47.543Z",
+  "fetchedAt": "2026-11-30T19:27:06.943Z",
   "coverage": {
-    "from": "2026-11-27T00:00:00Z",
-    "to": "2026-11-27T00:00:00Z",
+    "from": "2026-11-30T00:00:00Z",
+    "to": "2026-11-30T00:00:00Z",
     "resolution": "P1D",
     "points": 5
   },
@@ -30,24 +30,24 @@
   "refreshHours": 24,
   "staleAfterHours": 96,
   "derived": {
-    "asOf": "2026-11-27",
-    "usdPerEur": 1.0957,
+    "asOf": "2026-11-30",
+    "usdPerEur": 1.0894,
     "rates": {
-      "EUR": 1.0957,
-      "AUD": 0.6668492483719797,
-      "CAD": 0.7020117888262429,
-      "GBP": 1.3121527112473652,
-      "JPY": 0.006267948057891424
+      "EUR": 1.0894,
+      "AUD": 0.661083803628861,
+      "CAD": 0.7003986112897004,
+      "GBP": 1.304826925380285,
+      "JPY": 0.0062641596227933985
     }
   },
   "arbitrage": null,
   "daily": [
     {
-      "d": "2026-11-27",
+      "d": "2026-11-30",
       "n": 5,
-      "mean": 0.76,
+      "mean": 0.75,
       "min": 0.01,
-      "max": 1.31,
+      "max": 1.3,
       "spread": null,
       "charge": null,
       "discharge": null
@@ -55,8 +55,8 @@
   ],
   "sourceSnapshot": {
     "file": "fx-ecb.json",
-    "contentChecksum": "sha256:77a3c108affdc1b0e61386d4ec0cf40cda32a1ba06029824ee392180532f86e9",
+    "contentChecksum": "sha256:4341c96e85042cd42bf55e2d6874e94655c4524d7e3750ad81928302ac0d8809",
     "points": 5
   },
-  "summaryChecksum": "sha256:ece286a6b32e60051dba9f92d1e3b8ac2bd33fd7b341cabe6a4b5f214369d13d"
+  "summaryChecksum": "sha256:9f5179b520d047f5aba6a1962e08754d2c82e14474bb03ef2a9a8cdc882ec4a3"
 }
