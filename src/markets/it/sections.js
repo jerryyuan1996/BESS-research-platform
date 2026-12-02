@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../marketOutlook/data/it.js';
 import {researchHistory} from './history.js';
 /* ---------------------------------------------------------------------------
    Italy — section specs for the shared block engine.
@@ -49,6 +50,7 @@ SEC_B.home = function (){
   cap: ['What each route pays, what it costs to take, and why the cheapest-looking one buys the thing the others cannot.',
         '各条路径的收益、选择该路径的代价，以及为何看似最低价的一条能换来其他路径无法提供的东西。'],
   blocks: [
+    { t: 'band-story', b: ['Core storyline', '核心叙事'], text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
     { t:'warn', text:M.seedWarn },
     { t:'card', mt:false, title:['Position at a glance','总体判断'], badges:['calc','illus'], live:false, blocks:[
       { t:'kpis', items:[
@@ -93,8 +95,8 @@ SEC_B.home = function (){
         series:[{ name:['EUR thousands per MW per year, 4h basis','每MW每年（千欧元），4小时口径'], color:'var(--s10)', vals:M.revBasisSeriesK }] } },
       { t:'cap', text:['All four converted to the same four-hour, per-megawatt basis. The MACSE bar is the same asset\'s contracted alternative, not a different product. The Timera bar is an observed peak, not a forecast.',
                        '四者均换算至相同的四小时、每兆瓦口径。MACSE柱代表同一资产的合同化替代方案，而非另一种产品。Timera柱为观测到的峰值，而非预测值。'] },
-      { t:'why', text:['On a like-for-like energy basis MACSE cleared at €12,959 per MWh per year against a merchant wholesale value of €24,500 in the North and €30,750 in the South mainland, and against its own price cap of €37,000 — so the auction cleared at 35% of its ceiling and at roughly 42–53% of the wholesale value of the same stored energy, before any MSD revenue at all. That is a large discount and it is not irrational. What the winner buys with it is a fifteen-year contract with the transmission system operator as counterparty, which supports materially higher gearing at a lower cost of debt than a merchant position can. Whether that trade clears is exactly what the dedicated Investment Lab page is for.',
-        '在同等能量口径下，MACSE以每MWh每年€12,959出清，而市场化批发价值在北部为€24,500、南部大陆为€30,750，其自身价格上限为€37,000 — 因此本次拍卖以其上限的35%出清，约为同等储存电量批发价值的42–53%，且尚未计入任何辅助服务市场收入。这是一个很大的折让，但并非不理性。中标方以此换来的是一份以输电系统运营商为对手方的十五年期合同，其可支撑的杠杆水平显著高于市场化头寸、债务成本亦更低。这笔交易是否划算，正是独立投资测算页面所要回答的问题。'],
+      { t:'why', text:['On a like-for-like energy basis the first MACSE round cleared at €12,959 per MWh per year against a merchant wholesale value of €24,500 in the North and €30,750 in the South mainland, and against its own price cap of €37,000 — so the auction cleared at 35% of its ceiling and at roughly 42–53% of the wholesale value of the same stored energy, before any MSD revenue at all. That is a large discount and it is not irrational. What the winner buys with it is a fifteen-year contract with the transmission system operator as counterparty, which supports materially higher gearing at a lower cost of debt than a merchant position can. Whether that trade clears is exactly what the dedicated Investment Lab page is for.',
+        '在同等能量口径下，首轮MACSE以每MWh每年€12,959出清，而市场化批发价值在北部为€24,500、南部大陆为€30,750，其自身价格上限为€37,000 — 因此本次拍卖以其上限的35%出清，约为同等储存电量批发价值的42–53%，且尚未计入任何辅助服务市场收入。这是一个很大的折让，但并非不理性。中标方以此换来的是一份以输电系统运营商为对手方的十五年期合同，其可支撑的杠杆水平显著高于市场化头寸、债务成本亦更低。这笔交易是否划算，正是独立投资测算页面所要回答的问题。'],
         sig:['A 45% discount buys a fifteen-year TSO counterparty','45%的折让换来十五年期电网运营商对手方'] },
     ] },
   ] };
@@ -130,9 +132,9 @@ SEC_B.capacity = function (){
       { t:'kpis', items:[
         { l:['Awarded, first auction','首次拍卖中标量'], v:fmtN(O.macseAwardedMWh) + '<small> MWh</small>',
           d:[fmtN(O.macseAwardedMW) + ' MW across ' + O.macseProjects + ' projects', fmtN(O.macseAwardedMW) + 'MW，共' + O.macseProjects + '个项目'], b:['official'] },
-        { l:['Weighted average clear','加权平均出清价'], v:'€' + fmtN(O.macseWavg) + '<small>/MWh/yr</small>',
+        { l:['First-round weighted average','首轮加权均价'], v:'€' + fmtN(O.macseWavg) + '<small>/MWh/yr</small>',
           d:['against a €' + fmtN(O.macseCap) + ' cap — ' + O.macseClearPctOfCap + '% of ceiling', '价格上限为€' + fmtN(O.macseCap) + ' — 相当于上限的' + O.macseClearPctOfCap + '%'], b:['official'] },
-        { l:['Awarded fleet duration','中标机组平均时长'], v:O.macseHoursAvg + '<small> h</small>',
+        { l:['First-round average duration','首轮中标平均时长'], v:O.macseHoursAvg + '<small> h</small>',
           d:['because the price follows energy, not power','因计价基础为电量而非功率'], b:['calc'] },
         { l:['Contract term','合同期限'], v:O.macseYears + '<small> yr</small>',
           d:['delivery from ' + O.macseDelivery + '; TSO counterparty', '自' + O.macseDelivery + '年起交付；对手方为电网运营商'], b:['official'] },
@@ -152,7 +154,10 @@ SEC_B.capacity = function (){
       { t:'why', text:['The per-MWh pricing is the whole mechanism in one design choice, and it is why the awarded fleet averaged ' + O.macseHoursAvg + ' hours against the four hours the rest of the Italian market indexes on. Terna is buying stored energy, so a bidder maximises MWh per euro of capex rather than MW. At four hours the weighted average clear is worth ' + fmtC(O.macse4hEquiv) + '/MW/yr; at the ' + O.macseHoursAvg + ' hours actually awarded, the same clearing price is ' + fmtC(O.macseAtAwardedHours) + '/MW/yr. Any comparison against Japan\'s LTDA or the NEM\'s CIS has to hold that in mind, because those pay per MW and this does not.',
         '按每MWh计价这一设计选择本身即概括了整套机制，也解释了为何中标机组平均时长达' + O.macseHoursAvg + '小时，而意大利市场其余部分的基准为四小时。Terna采购的是储存的电量，因此投标人会追求每欧元造价所对应的MWh最大化，而非MW。在四小时口径下，加权平均出清价对应每MW每年' + fmtC(O.macse4hEquiv) + '；而在实际中标的' + O.macseHoursAvg + '小时下，同一出清价对应每MW每年' + fmtC(O.macseAtAwardedHours) + '。与日本长期脱碳电源拍卖或澳大利亚容量投资计划作比较时必须牢记这一点，因为后两者按每MW计价，而本机制不是。'],
         sig:['Per MWh, not per MW — and the fleet responded','按每MWh而非每MW计价 — 中标机组作出了相应回应'] },
-      { t:'src', src:SRC.macse, use:['Awarded volumes, zonal clearing prices and the auction timetable','中标规模、分区出清价格与拍卖时间表'] },
+      { t:'src', src:SRC.macse, use:['First-round awarded energy and zonal prices for 2028 delivery','2028年交付的首轮中标电量及分区价格'] },
+      { t:'cap', text:['For 2029 delivery, 67 GWh qualified, 43 GWh bid and 16 GWh won contracts at a weighted average €11,382/MWh-year. Terna confirmed the awards on 26 November. Track construction and actual availability in each zone.', '2029年交付批次有约67 GWh合格、43 GWh报价、16 GWh中标，加权年费11,382欧元/MWh。Terna于11月26日确认结果，后续应跟踪各分区建设及实际可用容量。'] },
+      { t:'src', src:SRC.macse2029, use:['Second-round bids, awards and regional prices','第二轮资格、报价、中标及分区价格'] },
+      { t:'src', src:SRC.macse2029Final, use:['Final confirmation on 26 November 2026','2026年11月26日最终确认'] },
     ] },
 
     { t:'card', title:['What a MACSE winner gives up','MACSE中标方所放弃的东西'], badges:['official','calc'], blocks:[

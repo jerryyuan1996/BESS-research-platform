@@ -338,10 +338,7 @@ export const comparison = {
 
   narrative: {
     archetype: ['100 MW · 4h · RA-contracted', '100MW · 4小时 · 容量充裕度合约'],
-    thesis: [
-      'The only US market where the contracted line is the majority of the revenue, and the only one where four hours is a ceiling rather than a floor. Resource Adequacy averaged $8.77/kW-month in H1 2025 against merchant earnings nearer $2.5-3, so a Californian battery is substantially a capacity contract with a trading option attached. What is uncertain here is the opposite of everywhere else: the merchant band is narrow and the CONTRACTED band is wide, because RA is negotiated deal by deal rather than cleared — $4.29 to $14.67/kW-month in unconstrained areas. Underwrite the counterparty, the tenor and the deliverability status; the spread is the small part.',
-      '这是美国唯一一个合同化收入占据大部分收入的市场，也是唯一一个四小时构成上限而非下限的市场。2025年上半年容量充裕度平均为每kW每月$8.77，而市场化收入约为$2.5–3，因此加州储能在实质上是一份附带交易期权的容量合约。此处的不确定性与其他各处恰恰相反：市场化区间较窄，而合同化区间较宽，因为容量充裕度是逐笔协商而非集中出清 — 非受限区域为每kW每月$4.29至$14.67。承销依据应为交易对手、合约期限与可交付性状态；价差只是其中较小的部分。',
-    ],
+    thesis: ["The reference case relies heavily on bilateral Resource Adequacy income. The buyer, term, accredited output and delivery rights decide the investable cash flow. Its reference payment line is capped at four hours; that assumption is not a universal limit on longer-duration value. CPUC D.26-07-008 recognises charging flexibility for storage of at least eight hours from 2027. Any additional contract value needs project evidence.","参考情景主要依赖双边容量充裕度合约。买方、期限、认可出力和交付权决定可投资现金流。本参考付款线在四小时后不再增加；这一模型假设不代表更长时长没有价值。CPUC第D.26-07-008号决定自2027年起认可至少八小时储能的充电灵活性，额外合同价值仍需具体项目证据。"],
     /* Roughly 500 GW in the CAISO queue with batteries about 46% of it — about
        230 GW — against a fleet of 16.7 GW. */
     pipelineRatio: '~15×',

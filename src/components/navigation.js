@@ -218,7 +218,7 @@ export function marketNav(markets, activeId){
   }, flag && h('span', { class:`market-flag fi fi-${flag}`, 'aria-hidden':'true' }), label);
 
   const primary = tabStrip(
-    link('/', L(['Briefing', '简报']), activeId === 'home'),
+    link('/briefing', L(['Briefing', '简报']), activeId === 'home'),
     /* The cross-market returns view, which was the home page before verdicts
        and then the briefing took its place. */
     link('/returns', L(['Returns', '回报对比']), activeId === 'returns'),

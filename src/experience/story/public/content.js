@@ -1,6 +1,7 @@
 import { PUBLIC_CATALOG, PUBLIC_VERSION } from './catalog.js';
 import { SCRIPT_APPROVAL_RECORDS } from './approvalRecords.js';
 import { PUBLIC_READING_CATALOG } from './historyCatalog.js';
+import { loadMarketOutlook } from '../../../marketOutlook/load.js';
 const loaders = {
 	wa: () => import('./content/wa.js'),
 	nem: () => import('./content/nem.js'),
@@ -28,9 +29,11 @@ export function publicEvidenceState(g1ApprovedOn, sources) {
 export async function loadPublicContent(id) {
 	const summary = PUBLIC_READING_CATALOG[id];
 	if (!summary) throw new Error('Public edition unavailable');
+	const currentOutlook = await loadMarketOutlook(id);
 	if (summary.historyOnly)
 		return {
 			marketId: id,
+			currentOutlook,
 			summary,
 			version: PUBLIC_VERSION,
 			extracts: { history: [], system: [], mechanism: [] },
@@ -75,6 +78,7 @@ export async function loadPublicContent(id) {
 		...data,
 		...region,
 		marketId: id,
+		currentOutlook,
 		summary: PUBLIC_CATALOG[id],
 		version: PUBLIC_VERSION,
 		sources,

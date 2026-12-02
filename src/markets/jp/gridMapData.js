@@ -7,6 +7,8 @@ const URL = {
   occtoSupply:'https://www.occto.or.jp/assets/en/information_disclosure/supply_plan/files/2025_Aggregation_of_Electricity_Supply_Plan.pdf',
   occtoMaster:'https://www.occto.or.jp/news/kouikikeitou_chokihoushin_230329_choukihoushin_sakutei.html',
   occtoReinforcement:'https://www.occto.or.jp/assets/iinkai/kouikikeitouseibi/cost/2024/files/cost_40_01_01.pdf',
+  occtoJapanSea:'https://www.occto.or.jp/news/kouikikeitou_seibikeikaku_higashi-area_20241030_renkeisetsubi_jissi_boshu_jisshian.html',
+  occtoNovemberPlans:'https://www.occto.or.jp/assets/iinkai/kouikikeitouseibi/106/seibi_106_04_01.pdf.pdf',
   occtoFutureCapacity:'https://www.occto.or.jp/assets/iinkai/chouseiryoku/jukyuchousei/2024/files/unyouyouryousagyoukai_2_05.pdf',
   occtoRole:'https://www.occto.or.jp/en/works/no5.html',
 
@@ -104,6 +106,7 @@ const commonCatalog = [
   src('occto-supply-2025','OCCTO','Aggregation of Electricity Supply Plans FY2025',URL.occtoSupply,'PDF / tables','Annual','Public official document','C'),
   src('occto-master-plan','OCCTO','Long-term cross-regional network master plan',URL.occtoMaster,'HTML + PDF/ZIP','Five-year review / policy change','Public official document','B'),
   src('occto-reinforcement','OCCTO','Cross-regional reinforcement status and ratings',URL.occtoReinforcement,'PDF','Committee updates','Public official document','C'),
+  {...src('occto-november-plans','OCCTO','106th Wide-Area Grid Development Committee, progress through September 2026',URL.occtoNovemberPlans,'PDF','Committee updates','Public official document','C'), checkedAt:'2026-12-01'},
   src('occto-future-capacity','OCCTO','Future operational capacity working-group material',URL.occtoFutureCapacity,'PDF','Committee updates','Public official document','C'),
   src('occto-role','OCCTO','Long-term network planning role',URL.occtoRole,'HTML','Policy updates','Public official page','C'),
 ];
@@ -141,6 +144,7 @@ const kyushuCatalog = [
 
 const hokkaidoCatalog = [
   ...commonCatalog,
+  {...src('occto-japan-sea-proposals','OCCTO','Hokkaido–Honshu Japan Sea route proposal timetable',URL.occtoJapanSea,'HTML','Procurement updates','Public official notice','C'), checkedAt:'2026-12-01'},
   src('hokkaido-system','Hokkaido Electric Power Network','Published congestion map and network datasets',URL.hokkaidoSystem,'HTML / PDF / CSV','Periodic','Public official data','B'),
   src('hokkaido-access','Hokkaido Electric Power Network','Grid-access, non-firm and battery early-connection rules',URL.hokkaidoAccess,'HTML / PDF','Rule updates','Public official page','C'),
   src('hokkaido-report','Hokkaido Electric Power','HEPCO Group Report 2025',URL.hokkaidoReport,'PDF','Annual','Public company disclosure','C'),
@@ -259,16 +263,16 @@ const tokyoRoutes = [
     source:'OCCTO reinforcement status', sourceUrl:URL.occtoReinforcement,
   }),
   route('tokyo-chubu-fc',['Tokyo–Chubu frequency converters','东京—中部频率转换设施'],[[138.18,36.22],[138.45,36.10],[138.93,35.35]],['current','future'],{
-    layer:'plan', planClass:'approved', planClassLabel:['Approved, dated','已批准且有日期'], planYear:2027,
-    planStatus:['Approved plan; completion targeted end of FY2027','规划已批准；目标2027财年末完工'],
+    layer:'plan', planClass:'approved', planClassLabel:['Approved, dated','已批准且有日期'], planYear:2031,
+    planStatus:['Staged works, with full completion targeted for November 2031','工程分期实施，整体目标为2031年11月完工'],
     owner:['Regional TSOs / J-POWER Transmission','区域输电运营商 / 电源开发送变电网络'], endpoints:['Shin-Shinano / Sakuma / Higashi-Shimizu interface ↔ Tokyo 50Hz area','新信浓 / 佐久间 / 东清水接口 ↔ 东京50赫兹区域'],
     factsByPeriod:{
       current:{ operatingCapacity:['2,100MW aggregate frequency-conversion capacity','频率转换总容量2,100MW'] },
-      future:{ plannedCapacity:['3,000MW by end-FY2027 (+900MW)','计划FY2027末达到3,000MW（增加900MW）'] },
+      future:{ plannedCapacity:['900 MW of additional converter nameplate, bringing the total to 3,000 MW. Equipment milestones precede full project completion.','换流设备规划新增900兆瓦，铭牌总容量将达3,000兆瓦。部分设备计划先于整体工程投用。'] },
     },
     note:['Frequency conversion is the binding technology between eastern 50Hz and western 60Hz systems.','频率转换是东部50赫兹与西部60赫兹系统互联的关键技术。'],
     investor:['Treat converter outages and directional availability as scenarios; aggregate nameplate is not hourly transfer.','应将换流站停运及方向性可用率纳入情景；总铭牌容量不等于逐小时输送能力。'],
-    source:'OCCTO reinforcement status', sourceUrl:URL.occtoReinforcement,
+    source:'OCCTO November 2026 grid reinforcement progress, Tokyo–Chubu', sourceUrl:URL.occtoNovemberPlans,
   }),
 ];
 
@@ -383,13 +387,13 @@ const kyushuRoutes = [
     source:'Kyushu T&D output-control method', sourceUrl:URL.kyushuCurtailment,
   }),
   route('kyushu-kanmon-reinforcement',['Chugoku–Kyushu reinforcement','中国—九州联络增容'],[[131.00,34.05],[130.96,33.95],[130.70,33.88]],['future'],{
-    layer:'plan', planClass:'process', planClassLabel:['In planning process','计划制定流程中'], planYear:2038,
-    planStatus:['In the planning process; operation planned for end of FY2038, with an acceleration target of FY2036','处于计划制定流程；计划2038财年末投运，加速目标为2036财年'],
+    layer:'plan', planClass:'approved', planClassLabel:['Approved, dated','已批准且有目标日期'], planYear:2039,
+    planStatus:['OCCTO adopted the plan in October 2025. Commercial operation is targeted for March 2039.','广域机构于2025年10月确定规划，目标为2039年3月投运。'],
     owner:['Regional TSOs under OCCTO plan','OCCTO规划下的区域输电运营商'], endpoints:['Chugoku area ↔ north Kyushu','中国地区 ↔ 九州北部'],
-    plannedCapacity:['+1,000MW; 2,780MW → 3,780MW, targeted around 2030–2033','增加1,000MW；由2,780MW升至3,780MW，目标约2030—2033年'], status:['Basic requirements decided; not current capacity','基本要求已确定；并非当前容量'],
-    note:['The committed planning process is narrower than the larger long-term master-plan scenarios.','已进入规划程序的增容规模小于更大规模的长期总规情景。'],
+    plannedCapacity:['1,000 MW of additional planned transfer capacity, targeted for March 2039','规划新增输电能力1,000兆瓦，目标为2039年3月投运'], status:['Approved reinforcement, with directional flows subject to system conditions','已批准增容，实际输送量取决于方向及系统运行条件'],
+    note:['For 2027–29 the existing Kanmon interface and its operating limits still determine export headroom.','在2027—2029年，九州可外送空间仍取决于现有关门联络线及其运行限制。'],
     investor:['Scenario timing and outage sequencing can materially change curtailment and charging value.','投运时间及停电施工顺序会显著改变弃电与充电价值。'],
-    source:'OCCTO future operational capacity material', sourceUrl:URL.occtoFutureCapacity,
+    source:'OCCTO November 2026 grid reinforcement progress, Chugoku–Kyushu', sourceUrl:URL.occtoNovemberPlans,
   }),
   route('kyushu-shikoku-scenario',['Kyushu–Shikoku HVDC scenario','九州—四国HVDC情景'],[[131.55,33.27],[132.10,33.45],[132.70,33.75]],['future'],{
     layer:'plan', planClass:'masterplan', planClassLabel:['Master plan only','仅列入总体规划'], planYear:null,
@@ -534,13 +538,13 @@ const hokkaidoRoutes = [
     source:'HEPN expansion works summary', sourceUrl:URL.kitahonExpansion,
   }),
   route('hokkaido-sea-japan-hvdc',['Hokkaido–Honshu Sea-of-Japan HVDC','北海道—本州日本海HVDC'],[[141.05,44.20],[140.30,42.90],[139.90,41.30],[139.60,40.20]],['future'],{
-    layer:'plan', planClass:'process', planClassLabel:['In planning process','计划制定流程中'], planYear:2030,
-    planStatus:['Operator selection targeted for March 2026; completion indicated for the early 2030s','业主选定原定于2026年3月；完工时点指示为2030年代前期'],
+    layer:'plan', planClass:'process', planClassLabel:['In planning process','计划制定流程中'], planYear:null,
+    planStatus:['Implementation proposals are due 25 December 2026. Commercial operation awaits an approved schedule.','实施方案须于2026年12月25日前提交，商运日期仍待正式工期。'],
     owner:['To be assigned through the eastern-region planning process','将通过东部区域规划程序确定'], endpoints:['Northern/western Hokkaido ↔ northern Honshu','北海道北部/西部 ↔ 本州北部'],
     plannedCapacity:['2,000MW new subsea HVDC in the official planning scenario','官方规划情景中的2,000MW新海底HVDC'], status:['Basic requirements / planning; target window around 2030–2034, not current capacity','基本要求 / 规划阶段；目标约2030—2034年，并非当前容量'],
     note:['The corridor is intended to unlock northern renewable resource and move it toward Honshu demand.','该走廊旨在释放北部可再生能源资源并向本州负荷输送。'],
     investor:['Base cases should exclude it until route, consent, funding and delivery milestones are firm.','在路线、许可、融资及交付里程碑确定前，基准情景应排除该项目。'],
-    source:'OCCTO future operational capacity material', sourceUrl:URL.occtoFutureCapacity,
+    source:'OCCTO Japan Sea route proposal timetable', sourceUrl:URL.occtoJapanSea,
   }),
 ];
 

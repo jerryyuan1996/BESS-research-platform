@@ -15,6 +15,7 @@ import { QUOTE_SOURCES } from '../../comparison/supplierQuote.js';
 
 export const SRC = {
   /* The supplier quotation and its MSA — capex DC block and the service package (2026-10-17). */
+  fcrQualification: { file:'Fingrid — FCR transactions and market-approved capacities', status:['Official — Operator data','官方 — 运营商数据'], provenance:{authority:'official',publication:'final',availability:'public',verification:'verified'}, date:'30 Nov 2026', cy:'FCR-N technology chart, total 1,006.51 MW. The annual-market table marks 0* when there was no procurement.', url:'https://www.fingrid.fi/en/electricity-market-information/reserve-market-information/frequency-controlled-disturbance-reserve/' },
   ...QUOTE_SOURCES,
   // ---- system operator: reserves -------------------------------------------
   reserveObligations: {

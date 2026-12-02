@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../marketOutlook/data/ercot.js';
 import {researchHistory} from './history.js';
 /* ---------------------------------------------------------------------------
    ERCOT — section specs for the shared block engine.
@@ -48,12 +49,13 @@ SEC_B.home = function (){
   cap: ['Two facts that are really one fact: connect-and-manage let the fleet triple in three years, and the tripling is what took the revenue away.',
         '两个事实实为一体：“接入并管理”机制使装机三年内增长两倍，而正是这一增长带走了收入。'],
   blocks: [
+    { t: 'band-story', b: ['Core storyline', '核心叙事'], text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
     { t:'warn', text:M.seedWarn },
     { t:'card', mt:false, title:['Position at a glance','总体判断'], badges:['calc','illus'], live:false, blocks:[
       { t:'kpis', items:[
         { l:['Target COD window','目标投运窗口'], v:M.overall.codWindow },
         { l:['Capacity revenue available','可获容量收入'], v:'$0',
-          d:['energy-only; scarcity is priced inside the energy price via the ORDC','纯电能量市场；稀缺性通过ORDC计入电能量价格'], b:['official'] },
+          d:['RTC+B clears energy and reserves together using product-specific scarcity curves','RTC+B以分产品需求曲线联合出清电能量及备用'], b:['official'] },
         { l:['Interconnection timeline','并网周期'], v:O.interconnectYears + '<small> yr</small>',
           d:['against ' + O.pjmInterconnectYears + '+ years and ' + fmtC(O.pjmUpgradePerKW) + '/kW of upgrades in PJM',
              '相较PJM的' + O.pjmInterconnectYears + '年以上及每kW ' + fmtC(O.pjmUpgradePerKW) + '的升级费用'], b:['tp'] },
@@ -69,8 +71,7 @@ SEC_B.home = function (){
     { t:'card', title:['The four facts that decide an ERCOT case','决定ERCOT投资逻辑的四个事实'], badges:['official'], blocks:[
       { t:'table', head:[['Fact','事实'],['Evidence','证据'],['What it does to the case','对投资逻辑的影响']], rows:[
         [{b:['There is no capacity mechanism, and there is not going to be one','不存在容量机制，未来也不会有']},
-         ['Energy-only with scarcity priced through the ORDC; the Public Utility Commission has repeatedly declined to build one',
-          '纯电能量市场，通过ORDC实现稀缺定价；公用事业委员会多次拒绝建立容量机制'],
+         ['Product-specific reserve demand curves price scarcity within real-time co-optimization.', '分产品备用需求曲线在实时联合优化中反映稀缺性。'],
          ['Contracted revenue is a private toll or nothing. Model capacity as unavailable, not small.','合同化收入要么来自私下租赁，要么完全没有。容量应按不可获得而非较小处理。']],
         [{b:['Connection is the fastest and cheapest in the US','并网为全美最快、成本最低']},
          [O.interconnectYears + '-year timelines at minimal cost; ERCOT brought ' + O.ercotAdded2021_22GW + ' GW online in 2021–22 against PJM\'s ' + O.pjmAdded2021_22GW + ' GW',
@@ -98,9 +99,9 @@ SEC_B.home = function (){
         ] } },
       { t:'cap', text:['Fleet size beside each year: ' + O.fleet2023GW + ' GW in 2023, ' + O.fleet2024GW + ' GW in 2024, ' + O.fleet2026GW + ' GW entering 2026. The second series is Enverus, which agrees on the direction and the mechanism and disagrees on the level by 30% in 2023 and 73% in 2025.',
                        '各年度对应装机规模：2023年' + O.fleet2023GW + 'GW，2024年' + O.fleet2024GW + 'GW，2026年初' + O.fleet2026GW + 'GW。第二组数据来自Enverus，其在方向与成因上一致，但水平上2023年相差30%、2025年相差73%。'] },
-      { t:'why', text:['Two things are worth reading off this chart rather than the headline. First, the gap between the two series is itself a finding: ERCOT publishes its market design in exhaustive detail and no revenue index at all, so the most basic question about this market — what does a battery earn — has two credible answers that differ by nearly two times. Second, 2025 was a documented trough rather than a new normal: the year lacked the extreme weather that produces ERCOT scarcity pricing, which is precisely the mechanism an energy-only market relies on to pay for capacity. Neither point argues the number is higher than shown. Both argue against underwriting any single value.',
-        '本图有两点值得读取，而非仅看表面数字。其一，两组序列之间的差距本身即是结论：ERCOT以极其详尽的方式公布其市场机制，却完全不公布收入指数，因此关于该市场最基本的问题 — 储能究竟赚多少 — 存在两个可信答案，且相差近两倍。其二，2025年是有据可查的低谷而非新常态：该年缺乏产生ERCOT稀缺定价的极端天气，而这恰恰是纯电能量市场赖以为容量付费的机制。这两点均不表明实际数字高于图示，但都表明不应以任何单一数值进行承销。'],
-        sig:['Two credible answers, two times apart','两个可信答案，相差两倍'] },
+      { t:'why', text:["The two commercial indices cover different samples and assumptions. The independent market monitor provides an additional fleet-wide measure. In 2025, total storage net market revenue rose about 8% while revenue per unit of capacity fell almost 37%. Nodal prices, dispatch, charging costs and contract terms determine an individual owner’s cash.", "两个商业指数的样本与假设不同。独立市场监测机构另提供全市场统计：2025年储能净市场收入总额同比约增8%，单位容量收入同比降近37%。实际净现金还由节点价格、调度、充电成本和合同条款决定。"],
+        sig:["Distinguish fleet totals and revenue per MW", "区分总收入与单位容量收入"] },
+      { t:'src', src:SRC['imm-som'], use:['Total and normalized battery market revenue, 2025','2025年电池净市场收入总额及单位容量收入'] },
       { t:'src', src:SRC.modoIndex, use:['The revenue index and its ancillary share','收入指数及其辅助服务占比'] },
       { t:'src', src:SRC.enverus, use:['The independent estimate that disagrees with it','与之不一致的独立机构测算'] },
     ] },
@@ -120,19 +121,17 @@ SEC_B.story = function (){
           d:['Any optimiser backtest that predates ' + O.rtcbDate + ' describes a market that no longer exists. Energy and ancillary services now clear together, and a battery can move between them intra-hour.',
              '任何早于' + O.rtcbDate + '的优化器回测所描述的都是一个已不复存在的市场。电能量与辅助服务现已同时出清，储能可在小时内在两者间切换。'] },
         { n:['2028–2030 — the COD window on this dashboard','2028–2030年 — 本看板的投运窗口'],
-          d:['A project starting now reaches commercial operation inside this window on ERCOT\'s ' + O.interconnectYears + '-year timeline — roughly half what the same project would take in PJM.',
-             '按ERCOT ' + O.interconnectYears + '年的周期，当前启动的项目将在此窗口内投入商业运行 — 约为同一项目在PJM所需时间的一半。'] },
-        { n:['2030 — the fleet reaches about ' + O.fleet2030GW + ' GW','2030年 — 装机达到约' + O.fleet2030GW + 'GW'],
+          d:['The reference project uses this commissioning window. Confirm its interconnection study, construction contract and energization date.', '参考项目采用这一投运窗口。实际日期须核实并网研究、工程合同及送电计划。'] },
+        { n:['2030 fleet scenario, about ' + O.fleet2030GW + ' GW','2030年装机情景，约' + O.fleet2030GW + ' GW'],
           d:['Against ' + O.fleet2026GW + ' GW entering 2026. The ancillary seed on this dashboard is that ratio applied to what the fleet earns today.',
              '而2026年初为' + O.fleet2026GW + 'GW。本看板的辅助服务种子值即为该比率对机组当前收入的折算。'] },
         { n:[O.largeLoadAuditDue + ' — data-centre audit report','2026年12月10日 — 数据中心审计报告'],
-          d:['About ' + O.largeLoadQueueGW + ' GW has applied, most of it data centres, and data-centre interconnections have been paused since ' + O.largeLoadPauseDate + ' pending a project-by-project audit. How much connects, how fast, and on what curtailment terms is the largest single uncertainty in any ERCOT price forecast.',
-             '已申请约' + O.largeLoadQueueGW + 'GW，其中大部分为数据中心，且自2026年8月3日起数据中心并网已在逐项目审计期间暂停。最终有多少接入、速度如何、以及在何种限电条件下接入，是任何ERCOT价格预测中最大的单项不确定性。'] },
+          d:['ERCOT reported on 5 November that all 245 surveyed large loads responded. It targeted 10 December for the final impact report. Requested MW are an expression of interest and require follow-through to energization and use.', 'ERCOT于11月5日表示，受调查的245个大型负荷均已提交答复，最终影响报告目标日期为12月10日。申请量体现意向，实际送电与持续用电仍待验证。'] },
       ] },
-      { t:'why', text:['Note the asymmetry between the two ends of this ladder. The supply side is settled and quantified: RTC+B is live, the ancillary methodology is in force, and the fleet projection to ' + O.fleet2030GW + ' GW is a published forecast. The demand side is neither — ' + O.largeLoadQueueGW + ' GW of large load has applied, which is larger than ERCOT\'s entire generation fleet, and the rules governing how it connects are still being written. An ERCOT case that assumes the load arrives is assuming the one thing on this page nobody has committed to.',
-        '请注意本时间序列两端的不对称性。供给侧已经确定并可量化：RTC+B已上线，辅助服务方法已生效，至' + O.fleet2030GW + 'GW的机组预测也是已公布的预测。需求侧则两者皆非 — 已申请的大负荷达' + O.largeLoadQueueGW + 'GW，超过ERCOT全部发电机组总量，而规范其接入的规则仍在制定之中。若ERCOT投资逻辑假设这些负荷将会到来，那它假设的恰恰是本页中无人作出承诺的那一项。'],
-        sig:['Supply is quantified; demand is a queue','供给已量化；需求仅是排队量'] },
-      { t:'src', src:SRC.queue, use:['The large-load queue and its composition','大负荷排队量及其构成'] },
+      { t:'why', text:["In October 2026, ERCOT reported 9,456 MW of approved large-load energizations. Adding each site’s monthly maximum measured use gives 5,115 MW, with the individual peaks occurring at different times. Compare actual coincident peak demand with available supply and the units commissioned at a project’s node.", "2026年10月大型负荷获准送电共9,456 MW，各用户当月最高实测负荷相加为5,115 MW，这些峰值发生时间并不相同。判断一个场址的机会，应比较同一高峰时刻的实际用电、可用电源和当地新增投运规模。"],
+        sig:["Track measured coincident demand", "跟踪系统同一时刻的实测负荷"] },
+      { t:'src', src:{file:CURRENT_MARKET_OUTLOOK.sources.operations.title,url:CURRENT_MARKET_OUTLOOK.sources.operations.url,date:CURRENT_MARKET_OUTLOOK.sources.operations.publishedOn,cy:CURRENT_MARKET_OUTLOOK.sources.operations.locator,status:['Official monthly report','官方月报']}, use:['Approved capacity and measured site peaks','获批容量和场址实测峰值'] },
+      { t:'src', src:{file:'ERCOT — Data Center State and Community Impact RFI update to PUCT',url:'https://www.ercot.com/files/docs/2026/11/05/Community-Impact-RFI-PUC-Update.pdf#page=2',date:'5 November 2026',cy:'Executive summary, large-load responses and final report target',status:['Official update','官方进展']}, use:['Survey responses and planned reporting date','调查答复及预计报告日期'] },
     ] },
   ] };
 };
@@ -182,11 +181,9 @@ SEC_B.capacity = function (){
     ] },
 
     { t:'card', title:['Why there is no capacity market to compare this against','此处为何不存在可供对照的容量市场'], badges:['official'], blocks:[
-      { t:'note', text:['ERCOT is energy-only. Scarcity is priced through the Operating Reserve Demand Curve, an adder applied to the real-time energy price as reserves tighten — which means it is already inside the merchant line on this dashboard and must not be added again as a separate revenue. There is no forward capacity auction, no accreditation factor and no delivery-year commitment.',
-                        'ERCOT为纯电能量市场。稀缺性通过运行备用需求曲线（ORDC）定价，即在备用趋紧时对实时电能量价格施加加价 — 这意味着它已包含在本看板的市场化收入之中，不得作为独立收入重复计算。此处不存在远期容量拍卖、核证系数或实需年度承诺。'] },
-      { t:'why', text:['This is the single largest structural difference between the two US markets on this platform, and it runs deeper than the presence or absence of a payment. In PJM, capacity revenue is published, accredited and settled centrally — so every project in the RTO earns the same $325.00/MW-day at the same 59% four-hour rating, and the modelled number equals the actual number. In ERCOT the equivalent revenue is a bilateral contract between two private parties, priced against a forecast neither publishes. PJM\'s contracted line needs no estimating and lasts one year; ERCOT\'s lasts seven and cannot be observed at all.',
-        '这是本平台两个美国市场之间最大的结构性差异，且其影响远超“是否存在支付”本身。在PJM，容量收入由中央机构公布、核证并结算 — 因此RTO内每个项目都以相同的59%四小时核证系数获得相同的每MW每日$325.00，建模数值即等于实际数值。而在ERCOT，与之对应的收入是两个私人主体之间的双边合同，其定价所依据的预测双方均不公布。PJM的合同化收入无需估算但仅持续一年；ERCOT的持续七年，却完全无法观测。'],
-        sig:['PJM: published, one year. ERCOT: unobservable, seven.','PJM：公开，一年。ERCOT：不可观测，七年。'] },
+      { t:'note', text:["ERCOT has no forward capacity auction. Since RTC+B began on 5 December 2025, product-specific AS demand curves price reserve scarcity within five-minute energy and service co-optimisation. Do not add the former ORDC adder or a separate capacity payment to those settlements.","ERCOT没有远期容量拍卖。自2025年12月5日RTC+B启动后，分产品辅助服务需求曲线在每五分钟的电能量与服务联合优化中反映备用稀缺。不能再叠加旧ORDC加价或另计容量付款。"] },
+      { t:'why', text:["PJM publishes auction prices and class accreditation. An individual asset earns on accepted accredited capacity, availability and performance. ERCOT toll income follows its signed bilateral contract. Compare the binding terms and retained cash of each project before comparing returns.","PJM公布拍卖价格和类别容量认定；单个资产按获认可且成交的容量、可用率及履约结果取得收入。ERCOT租赁收入按已签双边合同执行。比较回报前，应先比较每个项目的有效条款和留存现金。"],
+        sig:["Compare the binding payment terms","先比较有约束力的付费条款"] },
       { t:'src', src:SRC.tollPriceGap, use:['The toll price coverage gap','租赁价格数据缺口'] },
     ] },
   ] };
@@ -195,10 +192,8 @@ SEC_B.capacity = function (){
 // ============================== NODAL ENERGY & ORDC ==============================
 SEC_B.energy = function (){
   return {
-  head: ['Nodal Energy & ORDC Scarcity — the leg that has to carry everything',
-         '节点电能量与ORDC稀缺定价 — 须承担全部回报的收入项'],
-  cap: ['With no capacity market and a saturating ancillary stack, the energy price is the market. It is also the number two credible sources disagree about by nearly two times.',
-        '在没有容量市场且辅助服务趋于饱和的情况下，电能量价格就是这个市场的全部。它同时也是两个可信来源判断相差近两倍的那个数字。'],
+  head: ['Nodal Energy and Reserve Scarcity under RTC+B', 'RTC+B下的节点电价与备用稀缺定价'],
+  cap: ['Trading returns depend on nodal spreads, the price of each reserve product and the charge available when prices rise.', '交易收益取决于节点价差、各备用产品的价格和高价时段可用电量。'],
   blocks: [
     { t:'card', mt:false, title:['Index to executable two-hour arbitrage','由指数折算至可执行的两小时套利收入'], badges:['tp','calc'], blocks:[
       { t:'wf', cfg:{ dataset: M, steps:M.spreadBridge, yfmt:v => kMW(v), h:270 } },
@@ -226,12 +221,12 @@ SEC_B.energy = function (){
       { t:'src', src:SRC.tollVsIndexGap, use:['The unresolved contradiction','未解决的矛盾'] },
     ] },
 
-    { t:'card', title:['ORDC — where scarcity is paid, and why it is not a separate line','ORDC — 稀缺性如何获得报酬，以及为何不单列'], badges:['official'], blocks:[
+    { t:'card', title:['How reserve scarcity enters real-time settlements','备用稀缺如何计入实时结算'], badges:['official'], blocks:[
       { t:'table', head:[['Gate','交易环节'],['When','时点'],['What it means for a battery','对储能的含义']],
         rows: M.gateCloses.map(g => [{b:g.n}, g.when, g.fit]) },
-      { t:'why', text:['RTC+B is the change that matters most on this tab and it is easy to under-read. Before ' + O.rtcbDate + ' a battery committed ancillary capacity day-ahead and then lived with that commitment through real time, which meant carrying state of charge it could not trade. Since then energy and ancillary services clear together every five minutes and the asset can move between them intra-hour. That is a genuine improvement in what an ERCOT battery can capture — and it arrived at the same moment the duration requirements fell, which let a much larger share of the fleet compete for the same ancillary quantity. The dispatch got better and the competition got worse, in one release.',
-        'RTC+B是本页最重要的变化，且很容易被低估。在' + O.rtcbDate + '之前，储能须在日前承诺辅助服务容量，并在实时运行中受该承诺约束，这意味着必须保留无法用于交易的荷电量。此后，电能量与辅助服务每五分钟同时出清，资产可在小时内在两者间切换。这确实提升了ERCOT储能的可捕获价值 — 但它与时长要求下调同时发生，使得更大比例的机组能够竞争同一辅助服务采购量。调度变好了，竞争也变激烈了，二者在同一次改革中一并到来。'],
-        sig:['Better dispatch and worse competition, in one release','同一次改革带来更优调度与更激烈竞争'] },
+      { t:'why', text:["Since 5 December 2025, RTC+B co-optimizes energy and ancillary services every five minutes, accounting for battery state of charge. Each reserve product has its own demand curve. Product eligibility, qualified competition and dispatch together determine the cash a project earns.", "2025年12月5日起，RTC+B每五分钟联合优化电能量和辅助服务，并纳入电池荷电状态。各备用产品有独立需求曲线。项目现金取决于产品准入条件、合格竞争者和实际调度。"],
+        sig:["Use product-level prices and eligibility", "按产品核对价格与准入资格"] },
+      { t:'src', src:{file:CURRENT_MARKET_OUTLOOK.sources.reserve.title,url:CURRENT_MARKET_OUTLOOK.sources.reserve.url,date:CURRENT_MARKET_OUTLOOK.sources.reserve.publishedOn,cy:CURRENT_MARKET_OUTLOOK.sources.reserve.locator,status:['Official report','官方报告']}, use:['Reserve pricing before and after RTC+B','RTC+B前后的备用定价机制'] },
       { t:'src', src:SRC.rtcb, use:['Go-live date and the duration requirement changes','上线日期及时长要求变动'] },
     ] },
   ] };
@@ -331,10 +326,8 @@ SEC_B.duration = function (){
 // ============================== PIPELINE ==============================
 SEC_B.pipeline = function (){
   return {
-  head: ['Project Pipeline — the fleet that competed away its own revenue',
-         '项目管线 — 消解自身收入的装机群'],
-  cap: ['ERCOT buildout is the direct cause of the ancillary collapse on the services tab. The pipeline and the revenue history are one series read twice.',
-        'ERCOT的建设正是服务页所述辅助服务崩塌的直接成因。管线与收入历史本质上是同一序列的两种读法。'],
+  head: ['Battery projects in the queue and in operation', '排队中的电池项目与实际投运规模'],
+  cap: ['Growth in operating batteries increased competition for ancillary services. The October queue includes projects at very different stages of delivery.', '电池投运增加了辅助服务竞争。10月并网队列内项目所处交付阶段各不相同。'],
   blocks: [
     { t:'card', mt:false, title:['Development stage probabilities','开发阶段概率'], badges:['illus'], blocks:[
       { t:'stageProb' },
@@ -345,9 +338,8 @@ SEC_B.pipeline = function (){
     ] },
     { t:'card', title:['Announced versus probability-weighted','已公布容量与概率加权容量'], badges:['calc','illus'], blocks:[
       { t:'pipeChart', unit:'MW' },
-      { t:'why', text:['The gap between the two lines carries a different meaning in ERCOT than anywhere else on this platform, because here the pipeline has already been tested. In Germany a fast pipeline is a forecast risk to the ancillary case; in ERCOT it is a completed experiment — the fleet went from ' + O.fleet2023GW + ' GW to ' + O.fleet2026GW + ' GW, ancillary revenue fell about ' + O.asFallSince2023Pct + '%, and the index fell 85%. The projection to about ' + O.fleet2030GW + ' GW by 2030 is the same mechanism running again against a requirement that does not grow. An ERCOT investor is not rooting for a slow queue so much as needing the LOAD queue to move faster than the generation one.',
-        '两条曲线之间的差距在ERCOT具有不同于本平台其他市场的含义，因为此处的管线效应已经过检验。在德国，管线推进过快是对辅助服务逻辑的预测性风险；而在ERCOT，这是一场已完成的实验 — 机组由' + O.fleet2023GW + 'GW增至' + O.fleet2026GW + 'GW，辅助服务收入下跌约' + O.asFallSince2023Pct + '%，指数下跌85%。至2030年约' + O.fleet2030GW + 'GW的预测，是同一机制在不增长的需求面前再次运行。ERCOT投资人与其说是希望发电排队进程缓慢，不如说是需要负荷排队的推进速度快于发电排队。'],
-        sig:['The pipeline experiment already ran once','这场管线实验已经进行过一次'] },
+      { t:'why', text:["ERCOT reported 160,102 MW of active battery interconnection requests at the end of October 2026. Compare actual commissioning and qualification by product with the reserve MW purchased and the demand measured at the same location and hours.", "截至2026年10月底，ERCOT在审电池并网申请合计160,102 MW。须比较各服务产品实际投运并取得资格的容量、备用采购量，以及同地同时段实测用电。"],
+        sig:["Active requests and qualified operating MW", "在审申请与已投运合格MW"] },
     ] },
     { t:'card', title:['Project register','项目登记表'], badges:['tp','illus'], blocks:[
       { t:'table', head:[['Project','项目'],['Owner','所有方'],['Zone','区域'],['MW','MW'],['Hours','时长'],['COD','投运'],['Stage','阶段']],
@@ -520,7 +512,7 @@ SEC_B.data = function (){
          ['The fleet averages ' + O.fleetHours + 'h and about ' + O.shortSharePct + '% of the planning-scenario fleet is 1h or 2h. A four-hour ERCOT archetype would be a market that does not exist.','机组平均' + O.fleetHours + '小时，且规划情景中约' + O.shortSharePct + '%为1或2小时。四小时的ERCOT原型将是一个并不存在的市场。']],
         [{b:['Capacity revenue','容量收入']},
          ['Declared zero; `capacityMarket` is false and the capacity-backed route returns "not applicable".','声明为零；`capacityMarket`设为false，容量支撑路径返回"不适用"。'],
-         ['ERCOT is energy-only. Scarcity is an ORDC adder inside the energy price, so it is already in the merchant line and must not be added again.','ERCOT为纯电能量市场。稀缺性是电能量价格中的ORDC加价项，已包含在市场化收入之中，不得重复计算。']],
+         ["ERCOT has no forward capacity payment. Current AS demand curves operate inside energy and reserve co-optimisation; scarcity must not be counted again as a separate revenue leg.","ERCOT没有远期容量付款。现行辅助服务需求曲线在电能量与备用联合优化内运行，稀缺性不能再作为独立收入重复计入。"]],
         [{b:['Base strategy','基准路径']},
          ['`toll`, overriding the engine\'s merchant default.','设为`toll`，覆盖引擎默认的市场化路径。'],
          ['Twelve known tolled batteries, five operating. Merchant is not how an ERCOT battery reaching financial close in 2026 is contracted — the same override, for the same reason, as the NEM.','已知十二个租赁储能项目，五个在运。市场化并非2026年达成融资交割的ERCOT储能的实际签约方式 — 与NEM采用相同覆盖，理由亦相同。']],

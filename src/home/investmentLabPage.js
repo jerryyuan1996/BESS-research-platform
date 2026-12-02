@@ -1,7 +1,6 @@
-import { resourcePage } from '../experience/chrome.js';
+import { resourcePage, link } from '../experience/chrome.js';
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
-import { navigate } from '../app/router.js';
 import { comparableMarkets } from '../markets/registry.js';
 import { homeState } from './state.js';
 import { renderInvestmentLab } from './investmentLab.js';
@@ -20,15 +19,7 @@ const T = {
 };
 
 function backButton(){
-  return h('a', {
-    class:'btn',
-    href:'/',
-    onclick:event => {
-      event.preventDefault();
-      navigate('/');
-      window.scrollTo(0, 0);
-    },
-  }, L(['Back to cockpit', '返回总看板']));
+  return link('/briefing', ['Back to investment brief', '返回投资简报'], 'btn');
 }
 
 export function renderInvestmentLabPage(app){

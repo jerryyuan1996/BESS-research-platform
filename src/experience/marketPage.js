@@ -126,7 +126,7 @@ export function createMarketRenderer(ui) {
 			h(
 				'nav',
 				{ class: 'ix-breadcrumb', 'aria-label': L(['Breadcrumb', '面包屑导航']) },
-				link('/', ['Investment brief', '投资简报']),
+				link('/briefing', ['Investment brief', '投资简报']),
 				' / ',
 				link('/returns', ['Global markets', '全球市场']),
 				' / ',

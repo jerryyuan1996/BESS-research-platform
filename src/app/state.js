@@ -14,6 +14,7 @@
    The hub_* keys are retained so an existing visitor keeps their preference.
    --------------------------------------------------------------------------- */
 import { LS } from '../utils/storage.js';
+import { LENSES } from '../experience/investorLabels.js';
 
 /** The investor a first visit reads as. The briefing's own default, repeated here to keep the method layer out of the first load. */
 export const DEFAULT_LENS = 'infraFund';
@@ -21,19 +22,14 @@ export const DEFAULT_LENS = 'infraFund';
 export const app = {
   lang: LS.get('hub_lang') === 'zh' ? 'zh' : 'en',   // 'en' | 'zh'
   theme: ['auto', 'light', 'dark'].includes(LS.get('hub_theme')) ? LS.get('hub_theme') : 'auto',
-  /* The investor whose verdicts the home page leads with, or null for all
-     four. Kept as the stored string: the archetype ids live in the method
-     layer, which this file must not pull into the first load, so the board
-     resolves it and treats anything it does not recognise as null.
-
-     A first visit reads as the infrastructure fund (guided-experience plan,
-     decision 1). "All four" is a choice, so it is stored as one: 'all'. */
+  /* 'all' is a remembered choice. Missing or obsolete preferences use the
+     same perspective as a first visit. */
   lens: storedLens(LS.get('hub_lens')),
 };
 
 function storedLens(value){
   if (value === 'all') return null;
-  return value || DEFAULT_LENS;
+  return Object.hasOwn(LENSES, value) ? value : DEFAULT_LENS;
 }
 
 /* The active renderer, installed by app.js on boot. Components call
@@ -58,7 +54,7 @@ export function setLang(lang){
 
 /** Sets the investor lens; null shows all four investors, and is remembered as a choice. */
 export function setLens(lens){
-  app.lens = lens || null;
+  app.lens = storedLens(lens || 'all');
   LS.set('hub_lens', app.lens || 'all');
 }
 

@@ -36,6 +36,10 @@ export default defineConfig({
         // other eager dependencies being moved into this lazy geometry chunk.
         onlyExplicitManualChunks: true,
         manualChunks(id){
+          // The new dated research is one public payload per allocation market.
+          // Keep it identifiable and charged to that market in the budget test.
+          const outlook=/[\\/]marketOutlook[\\/]data[\\/]([^\\/]+)\.js$/.exec(id);
+          if(outlook)return 'outlook-'+outlook[1];
           if(/[\\/]experience[\\/]story[\\/]kit[\\/](svg|iso|symbols)\.js$/.test(id))return 'story-geometry';
           // Keep the archived pathway evidence under its existing per-market caps
           // after removing the duplicate execution-page entry points.

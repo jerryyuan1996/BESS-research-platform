@@ -1,8 +1,8 @@
+import CURRENT_MARKET_OUTLOOK from '../../../marketOutlook/data/ro.js';
 /* Romania — the `home` section.
    Cut by line range from the single-file sections.js; the body below is verbatim.
    See docs/p1-sections-rollout.md and scripts/split-market-sections.mjs. */
 import { createShared } from './shared.js';
-import { CORE_STORYLINE_TEXT } from '../coreStoryline.js';
 
 /** @param {object} api  supplied by src/markets/_shared/engine.js */
 export function create(api){
@@ -20,7 +20,7 @@ SEC_B.home = function (){
     { t:'card', mt:false, title:['Institutional Investor Walkthrough — six questions, one decision path','机构投资人导览 — 六个问题，一条决策路径'],
       badges:['official'], live:false, blocks:[
       { t:'band-story', b:['Core storyline','核心叙事'],
-        text: CORE_STORYLINE_TEXT },
+        text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
       { t:'p', text:['Target COD window: ' + M.overall.codWindow, '目标投运窗口：' + M.overall.codWindow] },
       { t:'walk', items:[
         ['01', ['Overview','总览'], ['What is the house view today?','当前总体判断是什么？'], 'home'],

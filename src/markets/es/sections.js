@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../marketOutlook/data/es.js';
 import {researchHistory} from './history.js';
 /* ---------------------------------------------------------------------------
    Spain — declarative section specs for the shared block engine.
@@ -34,10 +35,7 @@ export function buildSections(api){
   // ---------------- Overview -----------------------------------------------
   SEC_B.home = () => ({ head: ['Spain at a glance', '西班牙概览'], blocks: [
     { t: 'card', badges: ['official'], live: false, blocks: [
-      { t: 'band-story', b: ['Core storyline', '核心叙事'], text: [
-        'Spain is a solar spread market: midday prices collapse and evenings hold, so a four-hour battery earned €111k per MW on 2025 day-ahead prices and 2026 is running higher still. Spain\'s own battery fleet is under 0.2 GW, so its build takes back only 7% by a 2028 start. The capacity market is law and has not held an auction; it is the upside, not the case.',
-        '西班牙是光伏价差市场：午间电价崩落而晚间坚挺，四小时储能按2025年日前电价每MW收入11.1万欧元，2026年更高。西班牙自身储能不足0.2GW，到2028年投运时其建设仅收回7%。容量市场已立法但尚未拍卖；它是上行空间而非基本情景。',
-      ] },
+      { t: 'band-story', b: ['Core storyline', '核心叙事'], text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
       { t: 'kpis', items: [
         { l: ['Day-ahead value, 4 h, 2025', '4小时日前价值（2025）'], v: kMW(Math.round(y2025.v4 * 1000)), d: ['one cycle a day, perfect foresight', '每日一次循环、完全预见'], b: ['calc'] },
         { l: ['Year-1 trading line, 2028', '第1年交易收入（2028）'], v: kMW(E.merchGross), d: ['× ' + f2028.toFixed(3) + ' for Spain\'s fleet path', '按西班牙机组路径× ' + f2028.toFixed(3)], b: ['calc'] },
@@ -74,11 +72,11 @@ export function buildSections(api){
         ], sig: [['Paid on the gap', '赚取价差']] },
       ] },
       { title: ['Card B — Fleet Signal', 'Card B — 机组信号'], live: false, blocks: [
-        { t: 'chip', cls: 'good', text: ['Under 0.2 GW against 29 GW of load', '对29GW负荷不足0.2GW'] },
+        { t: 'chip', cls: 'good', text: ['Battery fleet below 0.2 GW in the April 2026 reference', '2026年4月参考口径的电池装机不足0.2 GW'] },
         { t: 'kpis', items: [
           { l: ['Fleet, April 2026', '机组（2026年4月）'], v: F.april2026MW + ' MW', b: ['official'] },
           { l: ['Value lost by 2028', '至2028年价值损失'], v: fmtPct((1 - f2028) * 100, 1), cls: 'warn', b: ['calc'] },
-          { l: ['PINALM build', 'PINALM建设'], v: G.gw + ' GW', d: ['by end-2029', '2029年底前'], b: ['official'] },
+          { l: ['Mixed-technology PINALM awards', 'PINALM多技术资助'], v: G.gw + ' GW', d: ['completion required by end-2029', '须于2029年底前完成'], b: ['official'] },
         ] },
         { t: 'why', text: [
           'Bulgaria built a fleet the size of its load in a year and lost about a quarter of its two-hour value. Spain\'s planned build is a tenth of its load by 2028, which on the same curve costs about 7%.',
@@ -146,11 +144,11 @@ export function buildSections(api){
       { t: 'table', head: [['Year', '年份'], ['Fleet, GW', '机组（GW）'], ['Factor', '系数']], num: [1, 2], rows:
         F.years.map(r => [r.y, r.gw.toFixed(2), r.f.toFixed(3)]) },
       { t: 'why', text: [
-        'Dated from REE\'s counts and the grant awards: 96 MW at the end of 2025, 193 MW in April 2026, PINALM\'s 2.2 GW built by 2029 and the merchant pipeline on top. A slow build (1.8 GW by 2028) loses 4%; a fast one (5 GW) 10%.',
-        '依据REE统计与补贴授予确定：2025年底96MW，2026年4月193MW，PINALM的2.2GW于2029年前建成，另加市场化项目。慢速建设（2028年1.8GW）损失4%；快速建设（5GW）损失10%。',
+        'The reference fleet path uses dated counts and a construction scenario. PINALM’s November 2026 list covers 2.2 GW across several storage technologies, with completion required by end-2029. Track the batteries that actually connect against the assumed build path.',
+        '参考装机路径采用有日期的统计及建设情景。PINALM的2026年11月名单包含多种技术，共2.2 GW，须于2029年底前完成。应将实际并网的电池与情景假设逐批比较。',
       ] },
       { t: 'src', src: SRC.reeBatteries, use: ['Installed batteries', '已装电池'] },
-      { t: 'src', src: SRC.pinalm, use: ['The grant cohort', '受资助机组'] },
+      { t: 'src', src: SRC.pinalmUpdate, use: ['Mixed-technology awards as of 25 November 2026', '2026年11月25日的多技术资助名单'] },
     ] },
     { t: 'card', title: ['2026 so far', '2026年至今'], badges: ['calc'], live: false, blocks: [
       { t: 'kpis', items: [
@@ -225,15 +223,15 @@ export function buildSections(api){
   SEC_B.pipeline = () => ({ head: ['Project pipeline — grants and permits', '项目管线 — 补贴与许可'], blocks: [
     { t: 'card', mt: false, title: ['PINALM, the grant cohort', 'PINALM受资助机组'], badges: ['official'], live: false, blocks: [
       { t: 'kpis', items: [
-        { l: ['Aid', '资助'], v: '€' + G.aidM + '<small>m</small>', b: ['official'] },
-        { l: ['Projects', '项目'], v: String(G.projects), d: [G.hybrid + ' hybrid, ' + G.standalone + ' standalone batteries', G.hybrid + '个混合、' + G.standalone + '个独立电池'], b: ['official'] },
-        { l: ['Storage', '储能'], v: G.gw + ' GW / ' + G.gwh + ' GWh', d: ['built by ' + G.deadline, G.deadline + '前建成'], b: ['official'] },
+        { l: ['Aid', '资助'], v: '€' + G.update.aidM + '<small>m</small>', b: ['official'] },
+        { l: ['Projects', '项目'], v: String(G.update.projects), d: ['25 November 2026 award list', '2026年11月25日资助名单'], b: ['official'] },
+        { l: ['Storage', '储能'], v: G.gw + ' GW / ' + G.gwh + ' GWh', d: ['across technologies, completion due ' + G.deadline, '各技术合计，完工期限' + G.deadline], b: ['official'] },
       ] },
       { t: 'why', text: [
-        'Round 1 is closed and the aid per project is not yet read, so a grant reaches a new investor only by buying an awarded project (gate ES-5). The cohort is also the largest dated piece of the fleet path.',
-        '第一轮已结束且各项目资助额尚未读取，因此新投资者只能通过收购获资助项目获得补贴（研究缺口ES-5）。该批机组也是机组路径中最大的有日期部分。',
+        'Two original beneficiaries withdrew and three waitlisted projects received funding. The programme includes hybrid, standalone, thermal and pumped storage. Verify a battery’s award, eligible costs, financing and connection before counting it as a competitor or valuing its grant.',
+        '两名原受益人退出后，三个候补项目获资助。计划包括配套及独立储能、热储能和抽蓄。核实电池项目的资助批复、合格成本、融资及接网后，再判断其竞争影响或补助价值。',
       ] },
-      { t: 'src', src: SRC.pinalm, use: ['The award', '资助结果'] },
+      { t: 'src', src: SRC.pinalmUpdate, use: ['Revised 2026 programme award and replacements', '2026年修订后的资助结果及替补情况'] },
     ] },
     { t: 'card', title: ['Permits', '许可'], badges: ['public'], live: false, blocks: [
       { t: 'p', text: [

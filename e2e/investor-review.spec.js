@@ -119,14 +119,14 @@ test('responsive decision cards, shared navigation and comparison margins remain
   await page.goto('/data');
   await expect(page.locator('.ix-header')).toHaveCount(1);
   await expect(page.getByText('Investment conventions',{exact:true})).toBeVisible();
-  await page.goto('/');
+  await page.goto('/briefing');
   await page.locator('.ix-home-hero').screenshot({path:info.outputPath('home-investor-review.png')});
 });
 
 
 test('special value separates design, timing, costs and price and only the active investor data loads',async({page})=>{
   const loaded=[];page.on('request',r=>{if(/\/(infraFund|strategic|foreignFirstTimer|developer)-[^/]+\.js/.test(r.url()))loaded.push(r.url());});
-  await page.goto('/');
+  await page.goto('/briefing');
   await expect(page.locator('.ix-featured')).toBeVisible();
   expect(new Set(loaded).size).toBe(1);
   await page.goto('/markets/germany');
@@ -186,7 +186,7 @@ test('built decision strip and local-currency bridge work bilingually at 375px',
   await page.setViewportSize({width:375,height:844});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   for(const lang of ['en','zh']){
-    for(const route of ['/','/returns','/markets/italy','/markets/finland']){
+    for(const route of ['/briefing','/returns','/markets/italy','/markets/finland']){
       await page.goto(route);
       if(lang==='zh'&&await page.getByRole('button',{name:'Switch to Chinese',exact:true}).count())await page.getByRole('button',{name:'Switch to Chinese',exact:true}).click();
       const strips=page.locator('.ix-decision-strip');await expect(strips.first()).toBeVisible();
@@ -203,7 +203,7 @@ test('built decision strip and local-currency bridge work bilingually at 375px',
         await strip.scrollIntoViewIfNeeded();
         await page.locator('#decision').screenshot({path:info.outputPath(`${route.split('/').pop()}-${lang}-decision-375.png`)});
       }else{
-        await page.locator(route==='/'?'.ix-featured':'.ix-opportunity-set').screenshot({path:info.outputPath(`${route==='/'?'brief':'comparison'}-${lang}-375.png`)});
+        await page.locator(route==='/briefing'?'.ix-featured':'.ix-opportunity-set').screenshot({path:info.outputPath(`${route==='/briefing'?'brief':'comparison'}-${lang}-375.png`)});
       }
       expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)).toBe(false);
     }

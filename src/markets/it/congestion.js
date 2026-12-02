@@ -7,9 +7,9 @@
 
    MACSE IS THE CONGESTION INSTRUMENT. Terna set the first auction's requirement
    at ZERO GWh for the North and Centre-North and put the whole 10 GWh in Centro
-   Sud, Sud e Calabria, Sicilia and Sardegna. The second auction, scheduled for
-   24 November 2026 at 16 GWh, tilts further south again — South and Calabria's
-   ceiling rises from 7 to 11.5 GWh and Sicily's floor doubles to 1 GWh. A
+   Sud, Sud e Calabria, Sicilia and Sardegna. The second auction on
+   24 November 2026 awarded 16 GWh for 2029 delivery. South and Calabria's
+   ceiling rose from 7 to 11.5 GWh and Sicily's floor doubled to 1 GWh. A
    northern Italian battery has no MACSE route at all, and that is a locational
    decision by the TSO rather than a market outcome.
 

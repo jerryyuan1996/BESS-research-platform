@@ -81,6 +81,17 @@ export async function assertApiHelperGraph(entry,readSource,{pureEntries=new Set
 export async function assertSectionHelperImports({source,moduleId,allowed,readSource}){
   for(const spec of moduleDependencies(source)){
     const entry=resolve(moduleId,spec);
+    // The authorized 1 Dec narrative is a self-contained public record, not
+    // the investment dataset. Permit it only in this market's overview and
+    // prove that it contains literal data with no imports or runtime effects.
+    if(moduleId==='src/markets/nem/sections/overview.js'&&entry==='src/marketOutlook/data/nem.js'){
+      const ast=parseAst(await readSource(entry));
+      if(ast.body.length!==1||ast.body[0].type!=='ExportDefaultDeclaration'||ast.body[0].declaration.type!=='ObjectExpression')
+        throw new Error('outlook must export one literal data record');
+      const literalNodes=new Set(['Program','ExportDefaultDeclaration','ObjectExpression','Property','Identifier','Literal','ArrayExpression']);
+      walk(ast,node=>{if(!literalNodes.has(node.type))throw new Error('outlook must not contain executable dependencies: '+node.type);});
+      continue;
+    }
     // Existing map metadata has a different role from a pure API factory. Its
     // exact existing modules/JSON may contain data, but ALL JavaScript edges
     // are still traversed; no allowed entry can conceal a dashboard/dataset.

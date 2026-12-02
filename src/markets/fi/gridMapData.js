@@ -166,8 +166,8 @@ export const FI_GRID_MAP = {
       kicker: ['One price, and a closed door in the south', '单一电价，南部大门关闭'],
       thesis: ['Wind became the swing producer, the day-ahead market moved to 15-minute settlement in October 2025, and Fingrid restricted new storage connections in southern Finland until 2029 against more than 30 GW of requests.',
                '风电成为边际调节电源，日前市场已于2025年10月转为15分钟结算，且Fingrid在超过30GW并网申请的情况下，将芬兰南部新增储能并网限制延至2029年。'],
-      implication: ['The revenue question is reserve depth; the access question is the queue. They are separate, and only one of them has a published number.',
-                    '收入问题在于备用市场深度，准入问题在于并网排队。二者相互独立，且只有其中之一有公开数据。'],
+      implication: ['Hourly reserve awards determine what a battery can earn. The connection date determines when a site can start earning it.',
+                    '备用市场每小时的成交量和价格决定一座电站能赚多少，并网日期决定它何时能开始赚钱。'],
     },
     future: {
       label: ['Planned · 2029', '规划 · 2029'],

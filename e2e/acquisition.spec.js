@@ -8,7 +8,7 @@ test.beforeEach(async({page})=>{
 });
 
 test('home leads with a concise investment view for four investor profiles',async({page},testInfo)=>{
-  await page.goto('/');
+  await page.goto('/briefing');
   const profile=page.getByRole('combobox',{name:'Investor profile',exact:true});
   await expect(profile.locator('option')).toHaveCount(4);
   await expect(page.locator('.ix-featured .ix-metric')).toHaveCount(3);

@@ -27,8 +27,8 @@ import { renderOptimizer } from '../sections/optimizer.js';
 // ---------------- RCM ----------------
 function renderRcm(main){
   sectionHead(main, ['RCM & Capacity — is supply short, balanced or surplus at COD?', '容量机制 — 项目投运时容量供给是偏紧、均衡还是过剩？'],
-    ['Official 2028-29 position: existing and committed capacity is ~347 MW above the Peak RCR — near the upper edge of the ±5% price deadband. Small delays or additions can change the price outcome.',
-     '官方2028-29口径：现有加已承诺容量高于峰值RCR约347 MW — 接近±5%价格区间上沿。较小的项目延期或新增即可能改变价格结果。']);
+    ['For 2028/29 AEMO assigned 6,715.022 MW of peak credits against 6,323 MW required. The 6.2% surplus set the Peak Reserve Capacity Price at A$459,191.55 per credited MW per year. The June forecast below used existing and committed projects.',
+     '2028/29年度，AEMO按6,323兆瓦峰值要求授予了6,715.022兆瓦额度，富余6.2%。峰值容量价格为每认定兆瓦每年459,191.55澳元。下方6月预测采用既有及已承诺项目。']);
 
   const g = h('div', { class: 'grid g2' });
 
@@ -42,13 +42,14 @@ function renderRcm(main){
     ann: [{ si: 0, i: 3, text: 'A$488.5k (official)' }, { si: 1, i: 2, text: 'A$360.7k (official)' }],
   });
   c1.append(h('div', { class: 'cap' }, L(['Only the two annotated points are official; the history shown is an illustrative seed shape.', '仅两个标注点为官方数值；历史走势为示例种子形态。'])));
-  c1.append(why(['The two lines answer two different questions and must never be substituted for each other. BRCP is a cost benchmark — the annualised fixed cost of the reference 200 MW / 1,200 MWh battery — and it jumped to ' + fmtA(SEED.brcp2829) + ' mainly because the reference machine got longer, not because the market got tighter. RCP is what a facility is actually paid, and it sits below BRCP whenever supply exceeds the requirement. Model revenue off RCP; use BRCP only to sanity-check whether your own cost base can be recovered at the administered price.',
-    '两条线回答两个不同问题，绝不可互相替代。BRCP是成本基准 — 参考200MW/1,200MWh电池的年化固定成本 — 其升至' + fmtA(SEED.brcp2829) + '主要因参考机组时长延长，而非市场趋紧。RCP才是设施实际获得的价格，只要供给超过需求即低于BRCP。收入应按RCP建模；BRCP仅用于检验自身成本基础能否在行政价格下回收。'],
-    ['BRCP = cost anchor · RCP = revenue', 'BRCP为成本锚·RCP为收入']));
+  c1.append(why(['The benchmark measures new-entry costs. Under the 2026 cycle rules, a peak credit pays the benchmark price within a ±5% supply band. The 2028/29 award fell above that band, resulting in a lower peak price. The flexible price was lower still, so this cycle pays no flexible top-up.',
+    '基准价格反映新进入者成本。2026周期规则规定，峰值容量供给在需求上下5%范围内时，峰值价格等于基准价。2028/29年度获配容量超过上沿，峰值价格因此低于基准。灵活容量价格更低，该年度没有额外补差。'],
+    ['Assigned capacity and settlement', '获配容量及结算价格']));
+  c1.append(h('a', { href: 'https://www.aemo.com.au/energy-systems/electricity/wholesale-electricity-market-wem/wa-reserve-capacity-mechanism/reserve-capacity-price' }, L(['AEMO 2028/29 determination', 'AEMO 2028/29年度定价结果'])));
   g.append(c1);
 
   const bal = SEED.capBalance;
-  const c2 = card(['2028-29 capacity balance vs Peak RCR', '2028-29容量平衡与峰值RCR'], [badge('calc'), badge('illus'), statusBadge(true)]);
+  const c2 = card(['June 2026 forecast for the 2028/29 peak balance', '2026年6月对2028/29年度峰值容量平衡的预测'], [badge('calc'), badge('illus'), statusBadge(true)]);
   barChart(c2, { dataset: SEED,
     xs: ['2028-29'], mode: 'stack', bw: 56, yfmt: v => fmtN(v),
     series: [
@@ -63,10 +64,10 @@ function renderRcm(main){
       { y: SEED.peakRcr2829 * 0.95, label: ['−5% deadband', '−5%区间下沿'], color: 'var(--good)' },
     ], h: 290,
   });
-  c2.append(h('div', { class: 'cap' }, L(['Existing + committed = 6,670 MW (official +347 MW position); anticipated / EOI splits are illustrative.', '现有+已承诺=6,670 MW（官方+347 MW口径）；预期/意向拆分为示例。'])));
-  c2.append(why(['The bar already clears the Peak RCR line before any anticipated or EOI capacity is counted, and it sits above the +5% deadband. Read the two reference lines as a price switch rather than a reliability statement: below −5% the price rises toward benchmark, above +5% it is cut. Since the distance to the upper line is only tens of MW, the practical test for a new project is not "is there a gap?" but "does my capacity displace someone whose delivery is less certain than mine?" — which is why delivery evidence outranks nameplate in this tab.',
-    '在计入任何预期或意向容量之前，柱状高度已超过峰值RCR线，并高于+5%上沿。应将两条参考线理解为价格开关而非可靠性结论：低于−5%价格向基准回升，高于+5%则被压减。由于距上沿仅数十MW，新项目的实际检验并非"是否存在缺口"，而是"我的容量能否替代交付确定性低于我的项目" — 这也是本页交付证据优先于铭牌容量的原因。'],
-    ['Deadband is a price switch', '价格区间是开关']));
+  c2.append(h('div', { class: 'cap' }, L(['The June ESOO forecast 6,670 MW of existing and committed peak capacity, 347 MW above the target. Anticipated capacity and expressions of interest are scenario inputs.', '6月规划预计现有及已承诺峰值容量6,670兆瓦，高于目标347兆瓦。预期项目及意向项目为情景输入。'])));
+  c2.append(why(['The June planning case put peak supply 347 MW above the requirement. October assignments put the margin at 392.022 MW. A project targeting later years should compare its credit award and delivery date with competing capacity at the same time.',
+    '6月规划预计峰值供给高于要求347兆瓦，10月实际授予额度后富余392.022兆瓦。面向后续年度的项目，应将自身获配额度和交付日期与届时可用的竞争容量比较。'],
+    ['Forecast and awarded capacity', '预测容量与已授额度']));
   g.append(c2);
 
   const ratios = []; for (let r = 0.90; r <= 1.1501; r += 0.025) ratios.push(+r.toFixed(3));
@@ -74,7 +75,7 @@ function renderRcm(main){
   lineChart(c3, { dataset: SEED,
     xs: ratios.map(r => fmtPct(r * 100, 0)), yfmt: fmtAk,
     series: [{ name: ['Shadow RCP', '影子RCP'], color: 'var(--s1)', vals: ratios.map(r => shadowRcpFactor(r) * SEED.brcp2829), dash: true }],
-    ann: [{ si: 0, i: ratios.findIndex(r => r >= 1.05), text: L(['current ≈105.5%', '当前≈105.5%']) }],
+    ann: [{ si: 0, i: ratios.findIndex(r => r >= 1.05), text: L(['June forecast ≈105.5%', '6月预测约105.5%']) }],
   });
   c3.append(h('div', { class: 'warnbox' }, L(['This curve is a stylised illustration only. Spec §6.4: use the exact formula in the current ESM Rules and validate against published RCPs — never infer coefficients from a chart.',
     '该曲线仅为简化示意。规范§6.4：须使用现行ESM规则的精确公式并对照已公布RCP验证 — 不得从图表反推系数。'])));

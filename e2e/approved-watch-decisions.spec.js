@@ -13,6 +13,9 @@ for (const [code, slug, id, investor] of cases) {
   test(`${code} publishes the approved bounded Watch in both languages`, async ({ page }, info) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    // The published Watch has an internal November checkpoint and a later
+    // stop review. Exercise both sides of the checkpoint on every run.
+    await page.clock.setFixedTime(new Date('2026-11-15T12:00:00Z'));
     await page.addInitScript(lens => {
       localStorage.setItem('hub_lang', 'en');
       localStorage.setItem('hub_lens', lens);
@@ -39,6 +42,12 @@ for (const [code, slug, id, investor] of cases) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)).toBe(false);
       await page.locator('#decision').screenshot({ path: info.outputPath(`${code}-${lang}.png`) });
       if (lang === 'en') await page.getByRole('button', { name: 'Switch to Chinese', exact: true }).click();
+    }
+    if (id !== 'pjm') {
+      await page.clock.setFixedTime(new Date('2026-12-01T12:00:00Z'));
+      await page.reload();
+      await expect(trace.locator('time')).toHaveAttribute('datetime', '2027-01-31');
+      await expect(trace.locator('[data-call="wait"]')).toHaveText('Watch');
     }
     expect(errors).toEqual([]);
   });

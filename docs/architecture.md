@@ -6,21 +6,22 @@ Implementation at base commit `06ec0cc530473ff98347ed8853644d1fc5381fb4`, checke
 
 `index.html` loads `src/main.js`, styles and `src/app/app.js`. The application renderer owns route changes, stale-load guards, document language/title, focus and route announcements. `src/app/router.js` parses History API paths and story-position parameters.
 
-`src/experience/chrome.js` supplies the common shell. `src/experience/pages.js` renders home, global opportunities and bare market URLs. Resource pages and research dashboards use this same shell rather than installing another site header/footer.
+`src/experience/chrome.js` supplies the common shell. `src/experience/landing.js` renders the introductory homepage; `src/experience/pages.js` renders the brief, global opportunities and bare market URLs. Resource pages and research dashboards use this same shell rather than installing another site header/footer.
 
 | Routes | Owner and behavior |
 | --- | --- |
-| `/`, `/returns`, `/markets/:slug` | Lazy experience pages: investor brief, global matrix/table and market investment case |
+| `/` | Lazy introductory framework and four investor perspectives; does not load investor projections |
+| `/briefing`, `/returns`, `/markets/:slug` | Lazy experience pages: investor brief, global matrix/table and market investment case |
 | Market grid/entry/revenue, capacity/RCM, energy, services/FCESS and duration links | `app.js` opens grid or revenue research within the market experience, preserving the subsection |
 | Other market tab/section URLs | `src/markets/marketPage.js` selects the dashboard; `tabGroups.js` resolves grouped tabs and older links |
 | `/policy`, `/policy/compare`, `/policy/dossiers/:id`, `/policy/stories/:id` | Lazy policy page, with version selection; market `/policy` routes filter it |
 | `/news` | Rewritten to `/policy` with the news filter; the headlines fragment maps to radar |
 | `/investment-lab` | Lazy lab resource: current acquisition calculator and disclosed operating-model lab |
-| `/data` | Dataset status |
+| `/data` | Dataset status plus the lazily loaded 18-market, seven-logic evidence matrix |
 | `/changes`, `/scout`, `/desk` | Lazy history, scouting and review resources |
 | `/projects/:slug[/:tab]` | Lazy dossier shell; all production slugs show not found because the index is empty |
 
-`/markets` resolves to home; unknown paths/slugs show not found. Japan's regional URLs stay distinct; `?region=compare` selects their shared dashboard's comparison lens. Story location uses `view`, `chapter` and `shot`; changing only the reading position does not rebuild the entire page.
+`/markets` resolves to the brief; unknown paths/slugs show not found. Japan's regional URLs stay distinct; `?region=compare` selects their shared dashboard's comparison lens. Story location uses `view`, `chapter` and `shot`; changing only the reading position does not rebuild the entire page. Homepage selection writes the existing `hub_lens` setting and opens `/briefing`; it does not add a second investor-state system.
 
 ## Market and presentation ownership
 
@@ -31,6 +32,8 @@ WA uses hand-written sections. The other dashboard lineage uses `src/markets/_sh
 `src/experience/story/` contains the story shell, shared SVG kit, public reader and market sequences. Research disclosures/dialogs load original research content when requested. `src/components/` supplies cards, maps, sources and controls. `src/charts/` supplies line, grouped/stacked bar, waterfall, band and scatter charts; exposure curves have a separate entry used by entry analysis. Investment risk figures use `src/experience/riskChart.js` and `riskCharts.js`.
 
 `src/app/state.js` owns language, theme and investor lens. `L()` resolves bilingual arrays/objects. Market state owns section inputs; language changes re-render through the application. `src/styles/tokens.css` owns shared colors, typography and layout tokens.
+
+`src/marketOutlook/framework.js` defines L1–L7 as explanatory questions. The 18 records in `src/marketOutlook/data/` hold bilingual stage, current narrative, conditional demand outlook, investor implication, change conditions, facts and primary-source provenance. `load.js` imports one allocation market at a time. The current brief, market overview, research home and unified system reading use these records through `render.js`; `/data` loads all records only when its evidence matrix is requested. Observation date, publication date and forecast horizon are separate fields. These research records are not inputs to the financial engines or view-store decisions.
 
 ## Two return models and their consumers
 

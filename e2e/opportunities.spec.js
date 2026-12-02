@@ -61,7 +61,7 @@ for (const language of ['en','zh']) {
 
 test('special opportunities link to a working bilingual paired valuation',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/briefing');
   /* Only special routes whose IRR beats the conventional play are listed. */
   await expect(page.locator('#special-opportunities')).toContainText('Germany');
   await expect(page.locator('#special-opportunities')).not.toContainText('Sub-5');

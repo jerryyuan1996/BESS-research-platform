@@ -61,6 +61,14 @@ export const JP_STORY_SOURCES = {
     "title": "長期脱炭素電源オークションを知ろう・容量拠出金説明会",
     "url": "https://www.occto.or.jp/capacity-market/decarbonation_know/"
   },
+  "SRC-JP-GRID-20261126": {
+    "title": "OCCTO, 26 November 2026. Tokyo–Chubu full works, project progress through September (pp. 1–3)",
+    "url": "https://www.occto.or.jp/assets/iinkai/kouikikeitouseibi/106/seibi_106_04_01.pdf.pdf"
+  },
+  "SRC-JP-CHARGE-20261023": {
+    "title": "HEPCO Network, 23 October 2026. Eligible grid systems for early connections with charging control",
+    "url": "https://www.hepco.co.jp/network/info/info2026/1253223_2078.html"
+  },
   "REPO-JP-LIVE": {
     "title": "This area: decision panel and acquisition reference",
     "url": "/markets/{areaSlug}#bankable"

@@ -1,0 +1,60 @@
+// The questions guide diligence. The financial model keeps its own inputs.
+export const INVESTMENT_LOGICS = [
+  {
+    id: 'L1', title: ['Where and when is a battery useful?', '哪里、什么时候最需要电池？'],
+    steps: [['Midday surplus', '中午有余电'], ['Charge', '低价时充电'], ['Sell at the peak', '晚高峰放电']], signs: ['→', '→'],
+    short: ['Grid need', '电网需求'],
+    explanation: ['An evening power shortage, a midday solar surplus and a need for rapid frequency response call for different services. Identify the hours, location and buyer for the service a battery could provide.', '晚高峰缺电、午间光伏富余和电网需要快速调频，对应不同的服务。先明确缺口发生的地点和时段，以及谁会采购这项服务。'],
+    indicators: ['Hourly net load, surplus generation, dependable capacity and metered demand', '分时净负荷、富余电量、可靠容量缺口和实测用电量'],
+    decision: ['Check whether the need will persist through the project’s first operating years.', '判断这一需求在项目投运后的最初几年能否持续。'],
+  },
+  {
+    id: 'L2', title: ['How crowded is the bidding?', '有多少项目在抢同一笔生意？'],
+    steps: [['Offers 200 MW', '报价 200 MW'], ['Buyer needs 100 MW', '采购 100 MW'], ['2× the demand', '供给是需求的 2 倍']], signs: ['÷', '='], example: true,
+    short: ['Competition', '供给竞争'],
+    explanation: ['Compare the MW buyers procure with the MW qualified to bid and the MW actually offered. Track connection applications separately, then check which projects have financing and construction dates.', '把采购量分别与合格容量、实际报价容量比较。对仍在申请并网的项目，再看融资和开工进度，判断哪些会如期成为竞争对手。'],
+    indicators: ['Procured, qualified and offered MW, clearing prices and newly operating capacity', '采购、合格及实际报价容量，中标价及新增投运容量'],
+    decision: ['Test how fast revenue per MW could fall as competitors enter.', '测算新增供给投运后，项目每兆瓦收入可能下降多少。'],
+  },
+  {
+    id: 'L3', title: ['How much power can the site sell, and for how long?', '这座电站能放多少电、放多久？'],
+    steps: [['100 MW', '100 MW 功率'], ['4 hours', '4 小时'], ['400 MWh', '400 MWh 电量']], signs: ['×', '='], example: true,
+    short: ['Asset design', '站点与配置'],
+    explanation: ['Check both charging and export rights, then model the battery’s duration and efficiency. Trading, reserve and capacity contracts can use the same stored energy. Simulate a single dispatch schedule to see which revenues can be earned together.', '先核实站点的充电和放电权，再考虑储能时长与效率。套利、备用和容量合同可能占用同一份电量，用一套调度计划核实哪些收入能同时取得。'],
+    indicators: ['Achievable net spreads, value of an extra hour, accredited capacity and charging limits', '可实现的净价差、增加一小时储能的收益、认定容量及充电限制'],
+    decision: ['Compare the additional cash earned by a longer battery with its additional cost.', '给电站多配一小时储能，新增收入能否覆盖额外投资？'],
+  },
+  {
+    id: 'L4', title: ['After paying the bills, what cash is left?', '各项成本付完，项目还剩多少钱？'],
+    steps: [['Project receipts', '项目回款'], ['Project outlays', '项目支出'], ['Net cash flow', '净现金流']], signs: ['−', '='],
+    short: ['Project cash flow', '项目现金流'],
+    explanation: ['Start with revenue after contract sharing. Deduct acquisition, connection, construction, operating costs, tax and later battery augmentation when they occur. Use these cash flows before financing for project IRR. For equity IRR, use shareholder contributions and the cash paid back to shareholders after debt service.', '从合同分成后归业主的收入算起，按发生时间扣除收购、并网、建设、运维、税费和后续补容，得到融资前现金流，用于测算项目 IRR。测算股权 IRR 时，看股东实际出资多少，以及还本付息后能分回多少现金。'],
+    indicators: ['Retained cash, total entry cost, operating expenses, augmentation and tax', '实际留存现金、收购与建设总投入、运维费、补容和税费'],
+    decision: ['Work back to a purchase price the project can support under base and downside assumptions.', '分别在基准和下行情景下，倒算项目能承受的买入价。'],
+  },
+  {
+    id: 'L5', title: ['Will the opportunity last until opening day?', '等电站建好，这个机会还在吗？'],
+    steps: [['Secure grid access', '落实并网'], ['Build and test', '建设与调试'], ['Enter the market', '投运入市']], signs: ['→', '→'],
+    short: ['Delivery timing', '投运时点'],
+    explanation: ['Put the project’s permits, connection works and construction on the same timeline as rival batteries, transmission upgrades and plant retirements. A delay can change both the cost and the market a project enters.', '把项目许可、接网工程和施工进度，与其他电站投运、输电扩建和旧机组退役放在同一条时间线上。延期既会增加成本，也可能改变投运时的供需。'],
+    indicators: ['Expected operating date, critical construction milestones and competing projects with credible schedules', '预计投运日、关键工程节点和已有明确工期的竞争项目'],
+    decision: ['Value the connection date the project can deliver and test the cost of a delay.', '按可兑现的并网日期估值，并测算延期的代价。'],
+  },
+  {
+    id: 'L6', title: ['Who pays, and for how many years?', '谁来付钱，能锁定几年？'],
+    steps: [['Contract payment', '合同应收'], ['Sharing and deductions', '分成和扣款'], ['Owner receives', '业主到账']], signs: ['→', '→'],
+    short: ['Contracts & debt', '合同与融资'],
+    explanation: ['Identify the buyer and read the signed payment terms. Duration, availability deductions and revenue sharing determine what the owner receives. Lenders use the contracted cash flow and its risks to size the debt.', '明确付款方，核实已签合同的期限、可用率扣款和收益分成。业主能留下多少现金、现金流有多稳定，会影响银行愿意贷多少钱。'],
+    indicators: ['Awarded capacity, signed terms, performance deductions, retained revenue and debt terms', '中标容量、已签条款、履约扣款、留存收入和融资条件'],
+    decision: ['Separate contracted income from merchant exposure before sizing debt.', '先拆分合同收入和随市场波动的收入，再判断可借款规模。'],
+  },
+  {
+    id: 'L7', title: ['Could someone else do the same job for less?', '同样的需求，别的办法更便宜吗？'],
+    steps: [['Battery', '电池储能'], ['Pumped hydro', '抽水蓄能'], ['Flexible demand', '用户移峰']], signs: ['/', '/'],
+    short: ['Alternatives', '替代方案'],
+    explanation: ['Compare batteries with demand response, pumped hydro, gas generation or a grid upgrade wherever they can deliver the same service. Use the same location, delivery window and reliability requirement for each comparison.', '当需求响应、抽水蓄能、燃气机组或电网扩建也能提供这项服务时，在相同地点、交付时段和可靠性要求下比较各自成本。'],
+    indicators: ['Whole-life cost for the same service, competing delivery dates and procurement results', '同等服务的全寿命成本、各方案交付日期和采购结果'],
+    decision: ['Determine how long a battery’s cost, location or delivery advantage is likely to last.', '判断储能的成本、区位或工期优势能维持多久。'],
+  },
+];
+export const LOGIC_IDS = INVESTMENT_LOGICS.map(({ id }) => id);

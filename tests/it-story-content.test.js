@@ -7,6 +7,7 @@ import {validateStory,CHAPTERS,isStale,fillPair} from '../src/experience/story/c
 import {opportunities,CALLS,returnPct} from '../src/experience/model.js';
 import {HOME_BRIEFING} from '../src/briefing/homeData.js';
 import {IT_AUCTION_RESULTS} from '../src/markets/it/data/auctionResults.js';
+import italyOutlook from '../src/marketOutlook/data/it.js';
 const row=opportunities('infraFund').find(r=>r.id==='it'),values=storyValues(row,{CALLS,returnPct});
 const md=readFileSync(new URL('../docs/immersive-experience-plan/italy-storyboard.md',import.meta.url),'utf8').replaceAll('\r','');
 const shots=[story.opening,...story.chapters.flatMap(c=>c.shots)];
@@ -84,4 +85,41 @@ test('the unified reader keeps known history and downside while leaving unverifi
  assert.match(bound['it-11'][1],/官方公告核验/);
  assert.equal(values.mACSETerm,null);assert.equal(values.cMDY2028AuctionDate,null);
  assert.equal(JSON.stringify(story),before);
+});
+
+test('the unified reader dates the second MACSE award without altering the signed edition or its investment actions',()=>{
+ const available=storyWithAvailableValues(story,values),unified=storyForUnifiedReader(story,values);
+ const byId=edition=>Object.fromEntries([edition.opening,...edition.chapters.flatMap(c=>c.shots)].map(s=>[s.id,s]));
+ const original=byId(available),current=byId(unified);
+ assert.deepEqual(unified.reviewedAgainst,story.reviewedAgainst);
+ assert.equal(unified.contentVersion,story.contentVersion);
+ assert.deepEqual(current['it-07'].marker.change,[
+  'a dated EPC offer for the cost of adding one MWh to the shared power block at the site.',
+  '取得注明日期的项目EPC报价，核实在共用功率模块上每增加一兆瓦时储能容量的成本。',
+ ]);
+ assert.deepEqual(current['it-10'].marker.change,[
+  'documented construction and connection milestones for the 2029 awards, and an EPC price for the marginal MWh.',
+  '2029年交付批次的施工和接网里程碑证明，以及边际MWh的EPC报价。',
+ ]);
+ assert.deepEqual(current['it-10'].copy,[
+  original['it-10'].copy[0].replace('Next for MACSE: ', 'The 1 November 2026 review recorded this pre-auction action: '),
+  original['it-10'].copy[1].replace('MACSE下一步：', '2026年11月1日的复核记录了当时的拍卖前行动：'),
+ ]);
+ const award=current['it-11'];
+ assert.ok(award.copy[0].includes('Terna confirmed the 2029 MACSE awards on 26 November 2026. Check the contracted start date for the site and verify the separate capacity-auction date against its official notice.'));
+ assert.ok(award.copy[1].includes('Terna于2026年11月26日确认2029年交付的MACSE中标结果。应核实单站合同启动日期，并依据官方公告核验容量市场的拍卖日期。'));
+ assert.deepEqual(award.claims,[...original['it-11'].claims,'macse2029Final']);
+ assert.deepEqual(unified.claims.macse2029Final,{sources:['ternaMacse2029Final']});
+ assert.equal(unified.sources.ternaMacse2029Final,italyOutlook.sources.final);
+ assert.equal(unified.sources.ternaMacse2029Final.url,'https://www.terna.it/it/sistema-elettrico/pubblicazioni/news-operatori/dettaglio/pubblicazione-esiti-definitivi-asta-macse-anno-consegna-2029');
+ assert.equal(unified.sources.ternaMacse2029Final.publishedOn,'2026-11-26');
+ // The existing first-round missing-term explanation and these dated edits are
+ // the only differences permitted between the reader and the signed text.
+ for(const [id,shot] of Object.entries(current)){
+  const restored={...shot};
+  if(['it-03','it-10','it-11'].includes(id))restored.copy=original[id].copy;
+  if(['it-07','it-10'].includes(id))restored.marker={...shot.marker,change:original[id].marker.change};
+  if(id==='it-11')restored.claims=original[id].claims;
+  assert.deepEqual(restored,original[id],id);
+ }
 });

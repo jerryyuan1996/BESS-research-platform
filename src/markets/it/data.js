@@ -54,12 +54,12 @@ const M = {
   title: ['Italy Battery Investment Dashboard', '意大利储能投资看板'],
   sub: ['Institutional investor storyline: market evolution, forward signals, project underwriting and portfolio application. Seven physical bidding zones; procurement-area groupings differ. Reference archetype 100 MW / 4h; four routes to market.',
         '面向机构投资人的投资叙事：市场演进、前瞻信号、项目承销与组合应用。七个实体报价区，采购区域分组与之不同。参考原型为100MW/4小时；四条售电路径。'],
-  nextMilestone: ['Next milestone: second MACSE auction — 24 November 2026, 16 GWh, up from 10 GWh. Maximum premium €27,000/MWh/yr (ARERA 332/2026), down from €37,000.',
-                  '下一里程碑：第二次MACSE拍卖 — 2026年11月24日，规模16GWh，高于此前的10GWh。最高溢价上限为每MWh每年€27,000（ARERA第332/2026号决议），低于此前的€37,000。'],
+  nextMilestone: ['Track commissioning of the 2028 and 2029 MACSE awards. Terna confirmed 16 GWh for 2029 on 26 November 2026 at a weighted average €11,382/MWh-year.',
+                  '跟踪2028和2029年交付批次的建设投运进度。Terna于2026年11月26日确认2029年交付的中标量为16 GWh，加权年费为11,382欧元/MWh。'],
   footerNote: ['Public and official sources collected 1 August 2026. No Italian toll price has been disclosed in any of the three announced deals; no Italian fixed opex, optimiser fee or degradation series is published; the ARERA reference-cost study that would settle Italian capex could not be machine-read; and the only published MSD total is a single month annualised. Every contracted figure other than the MACSE clear and the capacity premium is a derived bracket, not a quotation.',
                '公开及官方来源于2026年8月1日采集。三笔已公告的意大利租赁交易均未披露价格；意大利未公布固定运维成本、优化商费率或衰减率序列；可解决意大利造价问题的ARERA参考成本研究无法机器读取；且唯一公布的辅助服务市场总额为单月年化数据。除MACSE出清价与容量溢价外，所有合同类数值均为推导区间，而非报价。'],
-  seedWarn: ['Every value on this page is an approved base-case snapshot or an illustrative placeholder. No figure is production-complete until its live feed, validation and source-health check are running. MACSE and the capacity market are mutually exclusive and must never be added together. The capex band on this page spans a factor of 2.4 because two credible sources disagree by half. Delivery-2028 new storage uses decided zonal factors; this capacity illustration applies only to earlier awards with verified retained rights. And a 2026 MACSE result does not exist — the second auction has not been held.',
-             '本页所有数值均为已批准的基准情景快照或示例占位数据。在实时数据接入、校验及来源健康检测上线前，任何指标均不可用于生产决策。MACSE与容量市场互斥，绝不可相加。本页造价区间跨度达2.4倍，因两个可信来源相差一半。2028年新储能采用已确定的分区计入比例；本容量情景仅适用于已核实保留原权利的早先授标资产。此外，2026年MACSE结果并不存在 — 第二次拍卖尚未举行。'],
+  seedWarn: ['Every value on this page is an approved base-case snapshot or an illustrative placeholder. No figure is production-complete until its live feed, validation and source-health check are running. MACSE and the capacity market are mutually exclusive and must never be added together. The capex band on this page spans a factor of 2.4 because two credible sources disagree by half. Delivery-2028 new storage uses decided zonal factors; this capacity illustration applies only to earlier awards with verified retained rights. The reference MACSE calculation uses first-round terms. The second-round outcome is reported separately for its 2029 delivery cohort.',
+             '本页所有数值均为已批准的基准情景快照或示例占位数据。在实时数据接入、校验及来源健康检测上线前，任何指标均不可用于生产决策。MACSE与容量市场互斥，绝不可相加。本页造价区间跨度达2.4倍，因两个可信来源相差一半。2028年新储能采用已确定的分区计入比例；本容量情景仅适用于已核实保留原权利的早先授标资产。MACSE参考测算采用首轮条款；第二轮结果另按2029年交付批次列示。'],
 
   /* ---- official / sourced snapshot -------------------------------------
      Only values that come from a named publication sit here. Illustrative
@@ -83,7 +83,7 @@ const M = {
        independent secondary readings, NOT verified in Terna's regulation text. */
     macseRetentionPct: 20, macseTernaSharePct: 80,
     macseOversizePct: 18, macseOversizeHours: 8,
-    macseAuction2Premium: ['Not published at the time of writing', '截至撰写时尚未公布'],
+    macseAuction2Premium: ['€11,382/MWh-year weighted award, against a €27,000/MWh-year reserve premium', '中标加权年费11,382欧元/MWh，招标保留年费上限27,000欧元/MWh'],
 
     // ---- capacity market ----
     cmDY: 'DY2027', cmPremium: 47000, cmYearsNew: 15, cmYearsExisting: 1,
@@ -174,7 +174,7 @@ const M = {
     { id: 'Centro-Sud',      n: ['Centro-Sud', '中南部'],
       note: ['Inside the MACSE perimeter; MSD up-regulation ≈€250/MWh', '位于MACSE范围内；辅助服务上调价格约€250/MWh'] },
     { id: 'Sud e Calabria',  n: ['Sud e Calabria', '南部与卡拉布里亚'],
-      note: ['Lowest MACSE clear at €12,146/MWh/yr; ceiling rises from 7 to 11.5 GWh in the second auction', 'MACSE出清价最低，每MWh每年€12,146；第二次拍卖上限由7GWh升至11.5GWh'] },
+      note: ['First-round low of €12,146/MWh-year. The 2029 auction raised the area ceiling from 7 to 11.5 GWh', '首轮出清价最低，为12,146欧元/MWh年。2029年交付批次的该区上限由7 GWh升至11.5 GWh'] },
     { id: 'Sicilia',         n: ['Sicilia', '西西里'],
       note: ['Highest MACSE clear at €15,846/MWh/yr — a 30% premium over the southern mainland', 'MACSE出清价最高，每MWh每年€15,846 — 较南部大陆溢价30%'] },
     { id: 'Sardegna',        n: ['Sardegna', '撒丁岛'],
@@ -467,12 +467,10 @@ const M = {
             'Zelestra与EnBW的交易公布为300MW/1.2GWh，即四小时。Axpo与Zelestra公布为207MW、十年期限，未公布电量。Zelestra与BKW两者均未公布。'],
       instead: ['Four hours as the archetype convention on the named pipeline row, stated as a convention rather than as a disclosure.',
                 '在具名管线行中按原型惯例采用四小时，并明确标示为惯例而非披露数据。'] },
-    { item: ['A 2026 MACSE result', '2026年MACSE结果'],
-      status: ['Does not exist — the second auction has not been held', '不存在 — 第二次拍卖尚未举行'],
-      why: ['The first and only completed auction is 30 September 2025, revised 10 October 2025. The second is scheduled for 24 November 2026 at 16 GWh, up from 10 GWh, with no reserve premium published at the time of writing.',
-            '首次也是唯一已完成的拍卖为2025年9月30日，2025年10月10日修订。第二次定于2026年11月24日举行，规模由10GWh增至16GWh，截至撰写时尚未公布保留溢价。'],
-      instead: ['The 2025 clear, stated with its date. Any figure attributed to a "2026 MACSE auction" anywhere is either the 2025 result mislabelled or an invention.',
-                '采用2025年出清结果，并标明其日期。任何被归为“2026年MACSE拍卖”的数值，要么是对2025年结果的错误标注，要么是虚构。'] },
+    { item: ['Delivery of second-round MACSE projects', '第二轮MACSE项目实际投运'],
+      status: ['Awards confirmed, delivery expected in 2029', '中标已确认，计划2029年交付'],
+      why: ['Terna confirmed the 16 GWh award after the auction. Connection, construction and acceptance determine each project’s commercial start.', 'Terna已确认拍卖授予16 GWh，单站实际商业运行日仍取决于接网、建设及验收。'],
+      instead: ['Track verified site milestones against the contractual delivery date.', '按合同交付日期核实每个站点的工程里程碑。'] },
   ],
 
   lab: {
@@ -546,7 +544,7 @@ const M = {
     ['MACSE payment at the awarded 6.68 hours', 86566, 'EUR/MW/yr', 'calculated', 'IT_SEED_V1', 'weighted average x 6.68 hours'],
     ['MACSE contract term', 15, 'yr', 'official', 'IT_SEED_V1', 'Terna — delivery from 2028'],
     ['MACSE requirement, North and Centre-North', 0, 'GWh', 'official', 'IT_SEED_V1', 'Terna first auction zonal requirements'],
-    ['MACSE second auction volume', 16, 'GWh', 'official', 'IT_SEED_V1', 'Terna — scheduled 24 November 2026'],
+    ['MACSE second auction volume', 16, 'GWh', 'official', 'IT_SEED_V1', 'Terna — award on 24 November 2026, confirmed 26 November'],
     ['Capacity market premium, DY2027', 47000, 'EUR/MW/yr', 'official', 'IT_SEED_V1', 'Italian capacity market auction'],
     ['Capacity de-rating factor at 4h', 0.67, 'x', 'official', 'IT_SEED_V1', 'Terna'],
     ['Capacity de-rating factor at 8h', 0.90, 'x', 'official', 'IT_SEED_V1', 'Terna'],

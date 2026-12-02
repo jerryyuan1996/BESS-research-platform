@@ -22,7 +22,7 @@
                ACWA Power, Al Sharif — SAR 3.25bn for the three
                Al Khushaybi (Qassim): ENGIE, Haji Abdullah Alireza — ~US$220m
      term      15 years from each project's COD
-     Group 2   3 GW / 12 GWh, six sites, 27 prequalified; bids due 12 Nov 2026
+     Group 2   3 GW / 12 GWh, six sites, qualification list published 30 June 2026
 
    Capex is HELD at SPPC's average, SAR 4.35bn ÷ 2,000 MW = SAR 2,175,000/MW
    (US$145/kWh at the peg), not rebuilt from the supplier quotation: the
@@ -152,8 +152,8 @@ export const comparison = {
   narrative: {
     archetype: ['50 MW · 4h · SPPC Storage Services Agreement', '50MW · 4小时 · SPPC储能服务协议'],
     thesis: [
-      'A state buyer, a fifteen-year fee for availability and no merchant leg — the structure an infrastructure fund wants. SPPC signed 2 GW / 8 GWh in August 2026 for SAR 4.35bn of investment and closes bids for 3 GW / 12 GWh more on 12 November. It has not published a price, so no return is shown until one is.',
-      '国有买方、十五年可用性付费且无市场化收入 — 正是基础设施基金所需的结构。SPPC于2026年8月签署2GW/8GWh、投资43.5亿里亚尔，并将于11月12日截标另外3GW/12GWh。价格尚未公布，因此在公布前不展示回报。',
+      'SPPC signed four first-group agreements for 2 GW / 8 GWh in August 2026. The second group covers 3 GW / 12 GWh across six sites and has reached prequalification. The buyer has not disclosed the service fee needed to establish a project return.',
+      'SPPC于2026年8月签署首批四份合同，合计2吉瓦、8吉瓦时。第二批六个场址合计3吉瓦、12吉瓦时，已公布资格预审名单。评估项目回报所需的服务费仍待买方披露。',
     ],
     /* Group 2's 3 GW against Group 1's 2 GW signed; nothing is yet operating
        under an SSA. */

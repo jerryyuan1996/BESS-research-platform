@@ -217,6 +217,19 @@ export function renderDataStatus(app, investmentConventions){
       '自动获取的内容、其时效，以及自动化的可修改范围'],
   });
 
+  const research = h('div', { id: 'market-conclusions', 'aria-busy': 'true' });
+  main.append(research);
+  const loadResearch = async () => {
+    research.setAttribute('aria-busy', 'true');
+    try {
+      const { renderOutlookMethodology } = await import('../marketOutlook/methodology.js');
+      await renderOutlookMethodology(research);
+    } catch {
+      if (research.isConnected) research.replaceChildren(h('button', { type: 'button', onclick: loadResearch }, L(['Reload market conclusions', '重新载入市场结论'])));
+    } finally { research.setAttribute('aria-busy', 'false'); }
+  };
+  loadResearch();
+
   sectionHead(main,['Investment conventions','投资比较口径'],['Read these before comparing a return','比较回报前先看这些假设']);
   main.append(h('div', { class:'card' }, investmentConventions.map(copy => h('p', {}, L(copy)))));
   sectionHead(main, ['Governance', '治理'],

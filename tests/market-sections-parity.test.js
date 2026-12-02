@@ -34,6 +34,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { PINNED_URL } from './helpers/pin-design.mjs';
+import { beforeOutlookRefresh } from './helpers/outlook-refresh-parity.mjs';
+import { beforeEuropeanOutlookRefresh } from './helpers/europe-outlook-parity.mjs';
 /* Loaded after the pin is registered: a static import would resolve first. */
 const { buildAllMarketSections, digests, marketApi } = await import('./helpers/market-sections.mjs');
 const { DESIGN: PINNED, PINNED_VINTAGE } = await import(PINNED_URL);
@@ -87,7 +89,8 @@ for (const id of MARKETS){
   test(`${id}: every section is byte-for-byte what the pre-split file produced`, async () => {
     assert.ok(FIXTURE, `${id} has no pre-split fixture — run scripts/generate-section-fixtures.mjs first`);
     const sections = await buildAllMarketSections(id, await marketApi(id));
-    const now = digests(sections);
+    const previousOverview = await beforeOutlookRefresh(sections, id);
+    const now = digests(beforeEuropeanOutlookRefresh(previousOverview, id));
 
     assert.deepEqual(Object.keys(now).sort(), Object.keys(FIXTURE.sections).sort(),
       `${id}: a section has appeared or disappeared since the fixture was taken`);

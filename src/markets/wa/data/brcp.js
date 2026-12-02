@@ -34,7 +34,7 @@ const BRCP = {
   ],
   tech: [
     { cy: '2028-29', t: ['200 MW / 1,200 MWh Li-ion, 6h', '200 MW / 1,200 MWh 锂电，6h'], m: ['ERA final determination', 'ERA最终决定'], off: true },
-    { cy: '2029-30', t: ['7h benchmark — under review', '7小时基准 — 审查中'], m: ['2026 Benchmark Technology Review, due Oct 2026', '2026基准技术审查，2026年10月前'], off: false },
+    { cy: '2029-30', t: ['7h battery in the July 2026 model', '2026年7月模型采用7小时电池'], m: ['On 20 November 2026 the Coordinator selected dual-fuel gas turbines for this cycle.', '州能源协调官于2026年11月20日选定双燃料燃机作为该周期官方基准技术。'], off: false },
     { cy: '2031-32', t: ['7.5h (base assumption)', '7.5小时（基准假设）'], m: ['Modelled — highest median duration in 2026 ESOO', '模型 — 2026 ESOO最高中位时长'], off: false },
     { cy: '2034-35', t: ['8h (base assumption)', '8小时（基准假设）'], m: ['Modelled — prudent investor assumption', '模型 — 审慎投资假设'], off: false },
   ],

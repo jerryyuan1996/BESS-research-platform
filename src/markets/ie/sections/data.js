@@ -22,7 +22,7 @@ SEC_B.data = function (){
         [{b:['What merchant revenue is achievable?','可实现的市场化收入是多少？']}, ['Executable spread on a post-SDP-02 basis','SDP-02之后口径的可执行价差'], ['The published day-ahead spread, or a pre-2026 backtest','公布的日前价差，或2026年之前的回测']],
         [{b:['Can the project connect and cycle?','项目能否并网并循环？']}, ['Executed connection agreement showing both MEC and MIC','同时载明MEC与MIC的已签并网协议'], ['An ECP batch position, a technical assessment or an unaccepted offer','ECP批次位置、技术评估或未接受的报价']],
         [{b:['Will DS3/FASS revenue persist?','DS3/FASS收入能否持续？']}, ['Published DASSA parameters once available','DASSA参数正式发布后的文件'], ['Trailing DS3 revenue as a forward floor','以既往DS3收入作为远期下限']],
-        [{b:['Is an LDES floor bankable?','长时储能保底是否可融资？']}, ['A final procurement award','最终采购授标'], ['A consultation, concept volume or ambition figure','征询文件、概念容量或政策目标数字']],
+        [{b:['Is an LDES floor bankable?','长时储能保底是否可融资？']}, ['A final procurement award','最终采购授标'], ['The approved national procurement ceiling or a draft project contract','全国获准采购上限或项目合同草案']],
       ] },
       { t:'why', text:['Four of the five rows describe the same error: substituting an earlier, more available proxy for the definitive evidence. In Ireland that error has a consistent direction on the revenue side and a mixed one on the merchant side — nameplate exceeds de-rated MW and DS3 history exceeds forward services revenue, but pre-SDP-02 trading history understates what a modern asset can achieve. Getting the direction right for each line matters more than getting any single number right.',
         '五行中有四行描述的是同一错误：以更早、更易获得的替代指标取代决定性证据。在爱尔兰，该错误在收入侧方向一致，在市场化侧则方向不一 — 铭牌高于折减后MW、DS3历史高于远期服务收入，但SDP-02之前的交易历史却低估了现代资产的实际能力。为每条收入线判断正确的方向，比精确得到任何单一数字更重要。'],

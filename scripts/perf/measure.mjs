@@ -270,7 +270,9 @@ function runBuild(){
    --------------------------------------------------------------------------- */
 
 const ROUTES = [
-  { id:'home', path:'/', ready:'#app select[aria-label="Investor profile"]',
+  { id:'home', path:'/', ready:'.landing-enter',
+    note:'the seven-logic introduction and investor perspective selection' },
+  { id:'briefing', path:'/briefing', ready:'#app select[aria-label="Investor profile"]',
     note:'the briefing and its investor selector' },
   { id:'gb', path:'/markets/great-britain', ready:'#bankable',
     note:'a block-engine dashboard, default tab' },

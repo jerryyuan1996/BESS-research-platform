@@ -46,8 +46,8 @@ const M = {
   dataDate: HISTORY_DATA.dataDate,
   modelVersion: HISTORY_DATA.modelVersion,
   title: ['ERCOT Battery Investment Dashboard', 'ERCOT储能投资看板'],
-  sub: ['Institutional investor storyline: market evolution, forward signals, project underwriting and portfolio application. Energy-only market with ORDC scarcity pricing; reference archetype 100 MW / 2h.',
-        '面向机构投资人的投资叙事：市场演进、前瞻信号、项目承销与组合应用。纯电能量市场，通过ORDC实现稀缺定价；参考原型为100MW/2小时。'],
+  sub: ['Energy and reserve prices reflect five-minute co-optimization under RTC+B. The reference battery is 100 MW with two hours of storage.',
+        'RTC+B以五分钟联合优化确定电能量和备用价格。参考项目功率100 MW，储能时长两小时。'],
   nextMilestone: ['Next milestone: the first full year of RTC+B settlement. Ancillary services have cleared in real time alongside energy since 5 December 2025, and the duration requirements fell at the same time — ECRS from two hours to one, RRS and Regulation from one hour to thirty minutes.',
                   '下一里程碑：RTC+B机制下的首个完整结算年度。自2025年12月5日起，辅助服务与电能量在实时市场同时出清，且时长要求同步下调 — ECRS由两小时降至一小时，RRS与调频由一小时降至三十分钟。'],
   footerNote: ['Public and official sources collected 4 August 2026. ERCOT publishes its market design in full and its contract prices not at all: no ERCOT toll price has ever been disclosed across ten announced agreements and twelve known tolled batteries. Two independent sources disagree about CY2025 revenue by nearly two times, and the transacted toll market prices this asset at roughly five times what the realised index delivered. Every contracted figure in this build is derived, not quoted.',
@@ -129,9 +129,9 @@ const M = {
     { id: 'RTC',        n: ['Real-time co-optimization (RTC+B)', '实时联合优化（RTC+B）'],
       when: ['Every five minutes, since 5 December 2025', '自2025年12月5日起，每五分钟一次'],
       fit: ['Energy and AS clear together; a battery can move between them intra-hour instead of being locked in day-ahead', '电能量与辅助服务同时出清；储能可在小时内在两者间切换，而非在日前被锁定'] },
-    { id: 'ORDC',       n: ['Operating Reserve Demand Curve', '运行备用需求曲线（ORDC）'],
-      when: ['Applied continuously to the real-time price', '持续作用于实时价格'],
-      fit: ['This is ERCOT\'s capacity mechanism, and it is not one: scarcity is an adder inside the energy price, so it is already in the merchant line', '这就是ERCOT的“容量机制”，但它并非真正的容量机制：稀缺性是电能量价格中的加价项，因此已包含在市场化收入之中'] },
+    { id: 'ORDC',       n: ["Ancillary Service Demand Curves (ASDCs)","辅助服务需求曲线（ASDC）"],
+      when: ["Co-optimised with energy every five minutes since 5 December 2025","自2025年12月5日起，每五分钟与电能量联合优化"],
+      fit: ["Product-specific ASDCs replaced the former ORDC adder. Scarcity is reflected in energy and service settlements; it is not a separate capacity payment.","分产品ASDC已取代原ORDC加价。稀缺性体现在电能量和辅助服务结算中，不能另加一笔容量收入。"] },
     { id: 'Nodal',      n: ['Nodal settlement and congestion revenue rights', '节点结算与拥塞收入权'],
       when: ['Settlement at the resource node; CRRs auctioned separately', '按资源节点结算；拥塞收入权单独拍卖'],
       fit: ['Basis risk is the asset\'s to manage or hedge; no compensation exists for being constrained', '基差风险由资产自行管理或对冲；受约束停机不存在任何补偿'] },
@@ -215,7 +215,7 @@ const M = {
   dilution: { 2028: 1.00, 2029: 0.96, 2030: 0.92 },
 
   evidenceLadder: [
-    { n: ['1 · ERCOT market design: RTC+B, the AS methodology and the ORDC curve', '1 · ERCOT市场机制：RTC+B、辅助服务方法及ORDC曲线'],
+    { n: ["1 · ERCOT market design: RTC+B and product-specific AS demand curves","1 · ERCOT市场机制：RTC+B与分产品辅助服务需求曲线"],
       d: ['Published in full, on time, with the parameters attached. This is the only tier on this ladder that is fact, and ERCOT is unusually strong on it — the market design is better documented here than anywhere else on this platform.', '完整、及时公布，并附具体参数。这是本梯级中唯一属于事实的层级，而ERCOT在此异常可靠 — 其市场机制的公开程度高于本平台任何其他市场。'] },
     { n: ['2 · The executed tolling agreement and its price', '2 · 已签署的租赁协议及其价格'],
       d: ['The only tier that changes the risk profile rather than the estimate, and the only one no ERCOT transaction has ever published. Ten announced agreements, twelve known tolled batteries, zero disclosed prices.', '唯一改变风险结构而非改变估算值的层级，也是ERCOT任何交易均从未公布的一项。十份已公布协议、十二个已知租赁储能项目、零个已披露价格。'] },
@@ -346,7 +346,7 @@ const M = {
     { id: 'design', n: ['Market design, in force', '市场机制，已生效'], c: 'good',
       d: ['A rule that is already operating, with published parameters. Stronger evidence than a proposed reform and different in kind from a transmission project: it changes how revenue is earned rather than how much network exists. RTC+B is the clearest example — it went live on a published date and its duration requirements are numbers, not intentions.', '已在运行且参数公开的规则。其证据力强于提议中的改革，且在性质上不同于输电工程：它改变的是收入的获取方式，而非电网的物理规模。RTC+B是最清晰的例证 — 它在公布的日期上线，且其时长要求是具体数字而非意向。'] },
     { id: 'load', n: ['Demand-side rulemaking', '需求侧规则制定'], c: 'serious',
-      d: ['Rules governing how quickly very large loads may connect. Establishes that the demand will arrive, not when or on what terms — and in ERCOT the scale involved is larger than the entire generation fleet.', '规范超大型负荷接入速度的规则。它确立了需求终将到来，但不确立到来的时间与条件 — 而在ERCOT，所涉规模大于整个发电机组总量。'] },
+      d: ["Large-load rules govern access; an application or permission to energise does not establish actual consumption. Track metered use and coincident system demand separately.","大负荷规则决定接入条件；申请或获准送电不等于已形成实际用电。须分别跟踪实测用电和系统同一时刻的负荷。"] },
   ],
 
   /* ---- coverage gaps, rendered verbatim on the Data & Methodology tab ---- */
@@ -446,7 +446,7 @@ const M = {
   glossary: [
     ['ERCOT — Electric Reliability Council of Texas', 'ERCOT — 德州电力可靠性委员会'],
     ['Energy-only market — no capacity mechanism of any kind', '纯电能量市场 — 不存在任何形式的容量机制'],
-    ['Operating Reserve Demand Curve (ORDC) — how ERCOT prices scarcity', '运行备用需求曲线（ORDC） — ERCOT的稀缺定价方式'],
+    ['Operating Reserve Demand Curve (ORDC) — former scarcity adder, replaced by product-specific Ancillary Service Demand Curves under RTC+B', '运行备用需求曲线（ORDC） — 原实时稀缺加价，RTC+B上线后由分产品辅助服务需求曲线取代'],
     ['Real-Time Co-optimization plus Batteries (RTC+B)', '实时联合优化（含储能）（RTC+B）'],
     ['ERCOT Contingency Reserve Service (ECRS)', 'ERCOT事故备用服务（ECRS）'],
     ['Responsive Reserve Service (RRS) and primary frequency response', '响应性备用服务（RRS）与一次调频响应'],

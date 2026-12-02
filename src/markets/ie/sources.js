@@ -9,6 +9,7 @@ import { QUOTE_SOURCES } from '../../comparison/supplierQuote.js';
 
 const SRC = {
   /* The supplier quotation and its MSA — capex DC block and the service package (2026-10-17). */
+  ldesDecision: { file:'CRU — Long Duration Energy Storage Procurement Mechanism, CRU2026174', status:['Official — Decision','官方 — 决议'], provenance:{authority:'official',publication:'final',availability:'public',verification:'verified'}, date:'5 Nov 2026', cy:'Republic of Ireland, up to 500 MW, minimum four-hour duration, two-way transmission access, ten-year service term; detailed contract consultation follows', url:'https://www.cru.ie/en-ie/publications/29273/' },
   ...QUOTE_SOURCES,
   semo: { file:'SEMO — 2029/30 T-4 final capacity auction results', status:['Official — Final','官方 — 最终'], provenance:{authority:'official',publication:'final',availability:'public',verification:'verified'}, date:'5 May 2026', cy:'Auction 26 March; awarded-vintage price, not an available new-entry quote', url:'https://www.sem-o.com/sites/semo/files/2026-05/2029_2030%20T-4%20Final%20Capacity%20Auction%20Results%20Report%20FCAR2930T-4.pdf' },
   crmCredit: { file:'SEMO — IAIP2930T-4 v1.1, Table 3, PDF p.7', status:['Official — Final curve','官方 — 最终曲线'], provenance:{authority:'official',publication:'final',availability:'public',verification:'verified'}, date:'13 Aug 2025', cy:'Other Storage, 40 < IC <= 50 MW; same-vintage duration factors', url:'https://www.sem-o.com/sites/semo/files/2025-08/IAIP2930T-4.pdf' },

@@ -1,7 +1,7 @@
 import { test,expect } from '@playwright/test';
 test('the first-timer focus uses Finland with map watermark, capex and RTB dates',async({page},info)=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/briefing');
   await page.getByRole('combobox',{name:'Investor profile',exact:true}).selectOption('foreignFirstTimer');
   await expect(page.locator('.ix-feature-market h2')).toHaveText('Finland');
   await expect(page.locator('.ix-featured')).toHaveAttribute('data-country','finland');
@@ -18,7 +18,7 @@ test('the first-timer focus uses Finland with map watermark, capex and RTB dates
   expect(errors).toEqual([]);
 });
 test('Italy headline reconciles and a special route below the conventional IRR is not shown',async({page},info)=>{
-  await page.goto('/');
+  await page.goto('/briefing');
   const homeReturn=await page.locator('.ix-featured .ix-feature-metrics strong').first().innerText();
   expect(homeReturn).toBe('11.6%');
   await page.goto('/markets/italy');

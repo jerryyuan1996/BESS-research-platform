@@ -11,6 +11,8 @@ import {createFormat} from '../src/markets/_shared/format.js';
 import {app} from '../src/app/state.js';
 import {renderResearchHistory} from '../src/experience/story/public/historyChapter.js';
 import {badge} from '../src/components/badge.js';
+import {beforeCurrentCaisoGlossary} from './helpers/caiso-current-copy-parity.mjs';
+import {beforeCurrentErcotGlossary} from './helpers/ercot-current-copy-parity.mjs';
 
 const contract=JSON.parse(await readFile(new URL('./contracts/research-history-source.json',import.meta.url)));
 const source=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
@@ -24,6 +26,21 @@ async function historyFor(owner){
   return researchHistory({M,SRC,...createFormat(MKT)});
 }
 const nodes=h=>h.cards.flatMap(c=>c.blocks.filter(b=>b.t==='timeline').flatMap(b=>b.items));
+
+// 1 Dec: the user requested current-rule corrections. Reverse only the exact
+// CAISO 8-hour clarification when checking the original relocation contract;
+// the archived history and every other character keep their frozen hashes.
+function beforeCurrentCaisoClarification(pair){
+  const corrections=[
+    ['the reference contract holds its paid MW constant above four hours. From 2027 a buyer can recognize charging flexibility for storage of at least eight hours under CPUC D.26-07-008. Any price premium depends on the contract', 'net qualifying capacity is tested on four-hour sustained output and pays nothing beyond it, so duration above four hours earns only spread'],
+    ['本参考合同按四小时确定付费容量。自2027年起，CPUC第D.26-07-008号决定允许买方在充电充足性申报中计入至少八小时储能的灵活性。实际溢价取决于合同', '净合格容量按四小时持续出力测定，超出部分不予支付，故四小时以上时长仅能获得价差收入'],
+  ];
+  return pair.map((text,i)=>{
+    const [current,previous]=corrections[i];
+    assert.equal(text.split(current).length,2,'the updated notice distinguishes reference-model payments from the current rule');
+    return text.replace(current,previous);
+  });
+}
 
 /* Keep the frozen relocation contract unchanged. The analyst-authorised factual
    correction is the only exception, asserted separately below against AEMO:
@@ -124,7 +141,12 @@ test('chapter-only inputs are verbatim source fields shared back into the comple
     }else{
       const [{M},{HISTORY_DATA}]=await Promise.all([import(`../src/markets/${owner}/data.js`),import(`../src/markets/${owner}/historyData.js`)]);
       for(const field of c.dataBindings.fields){const parts=field.path.split('.');assert.deepEqual(parts.reduce((n,k)=>n[k],M),parts.reduce((n,k)=>n[k],HISTORY_DATA),owner+'/'+field.path);}
-      for(const [field,digest]of Object.entries(c.sharedCopyHashes||{}))assert.equal(hash(JSON.stringify(M[field])),digest,owner+'/'+field+' full original research copy remains byte-equivalent');
+      for(const [field,digest]of Object.entries(c.sharedCopyHashes||{})){
+        const copy=owner==='caiso'&&field==='seedWarn'?beforeCurrentCaisoClarification(M[field]):
+          owner==='caiso'&&field==='glossary'?beforeCurrentCaisoGlossary(M[field]):
+          owner==='ercot'&&field==='glossary'?beforeCurrentErcotGlossary(M[field]):M[field];
+        assert.equal(hash(JSON.stringify(copy)),digest,owner+'/'+field+' original research copy remains byte-equivalent outside the explicit current-rule correction');
+      }
     }
     assert.doesNotMatch(await source(`src/markets/${owner}/historyEntry.js`),/from ['"].*(?:dashboard|sections|\/data|engine|finance)\.js/,'chapter adapters do not import complete datasets or dashboards');
   }

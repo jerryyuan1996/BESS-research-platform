@@ -2,7 +2,8 @@
    Lightweight History-API router.
 
    Routes
-     /                          home: verdicts by investor
+     /                          investment framework and perspective selection
+     /briefing                  verdicts by investor
      /returns                   the cross-market returns view (the old home page)
      /changes                   every change to the view, by market and author
      /scout                     scouting cards for markets with no dashboard
@@ -84,8 +85,16 @@ export function parseRoute(pathname, search = ''){
   const parts = pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
   const params = new URLSearchParams(search);
   const view = { region: params.get('region') };
+  if (parts[0] === 'projects' || parts[0] === 'markets') {
+    try {
+      for (let i = 1; i < parts.length; i++) parts[i] = decodeURIComponent(parts[i]);
+    } catch {
+      return { name: 'notFound', path: pathname, ...view };
+    }
+  }
 
   if (parts.length === 0) return { name: 'home', ...view };
+  if (parts[0] === 'briefing' && parts.length === 1) return { name: 'briefing', ...view };
 
   /* /data — the public data-status page. Added with the live-data layer: a site
      that fetches automatically owes its reader a page saying what it fetched,
@@ -117,8 +126,8 @@ export function parseRoute(pathname, search = ''){
   if (parts[0] === 'projects' && parts.length >= 2){
     return {
       name: 'dossier',
-      slug: decodeURIComponent(parts[1]),
-      tab: parts[2] ? decodeURIComponent(parts[2]) : null,
+      slug: parts[1],
+      tab: parts[2] || null,
       ...view,
     };
   }
@@ -134,14 +143,14 @@ export function parseRoute(pathname, search = ''){
   }
 
   if (parts[0] === 'markets'){
-    if (parts.length === 1) return { name: 'home', ...view };   // /markets → home
+    if (parts.length === 1) return { name: 'briefing', ...view }; // retain the old brief shortcut
     return {
       name: 'market',
-      slug: decodeURIComponent(parts[1]),
-      tab: parts[2] ? decodeURIComponent(parts[2]) : null,
+      slug: parts[1],
+      tab: parts[2] || null,
       /* A section under a tab: /markets/<slug>/revenue/energy. A tab is a
          container of sections since the merge to seven (markets/tabGroups.js). */
-      sub: parts[3] ? decodeURIComponent(parts[3]) : null,
+      sub: parts[3] || null,
       story: storyPlace(params),
       ...view,
     };
@@ -157,7 +166,7 @@ export function currentRoute(){
 /** Pushes a new URL and notifies subscribers. No-op if the URL is unchanged. */
 export function navigate(href, { replace = false } = {}){
   const url = new URL(href, window.location.origin);
-  if (url.pathname === window.location.pathname && url.search === window.location.search){
+  if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash === window.location.hash){
     notify();
     return;
   }

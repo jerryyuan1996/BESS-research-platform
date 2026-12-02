@@ -36,8 +36,7 @@
        MACSE reserve premium (the cap)  €37,000 /MWh/yr   (auction 1)
        MACSE reserve premium, auction 2 €27,000 /MWh/yr   (ARERA 332/2026, 24 Sep 2026)
 
-   MACSE cleared at 35% of its own price cap — 48% of the cap now set for the
-   second auction, so the same clear would leave far less headroom — and at roughly 42–53% of the
+   The first MACSE round cleared at 35% of its price cap and at roughly 42–53% of the
    wholesale-arbitrage value of the same energy — before any MSD revenue at all.
    What the winner buys with that discount is a 15-year contract with the TSO as
    counterparty, which supports materially higher gearing at lower cost of debt.
@@ -301,8 +300,8 @@ const ranges = {
   'ltda.payment': band(economics.ltda.payment,
     Math.round(12146 * HOURS), Math.round(15846 * HOURS), {
       basis: [
-        'Terna\'s first MACSE auction cleared at a weighted average €12,959 per MWh of storage per year, with zonal results running €12,146 in Sud e Calabria to €15,846 in Sicilia. All three converted to a four-hour equivalent. The price cap was €37,000/MWh/yr, so the auction cleared at 35% of its own ceiling. The second auction is scheduled for 24 November 2026 at 16 GWh, up from 10 GWh, with the reserve premium set at €27,000/MWh/yr by ARERA resolution 332/2026 of 24 September 2026 — 27% below the first auction\'s cap, and a level at which the first auction\'s clear would be 48% of the ceiling.',
-        'Terna首次MACSE拍卖以每MWh每年加权平均€12,959出清，各区域结果从南部及卡拉布里亚的€12,146至西西里的€15,846不等。三者均按四小时等值换算。价格上限为每MWh每年€37,000，故本次拍卖以其自身上限的35%出清。第二次拍卖定于2026年11月24日举行，规模由10GWh增至16GWh；ARERA已于2026年9月24日以第332/2026号决议将保留溢价定为每MWh每年€27,000 — 较首次拍卖上限低27%，按此水平首次拍卖出清价相当于上限的48%。',
+        'The first MACSE round for 2028 delivery averaged €12,959/MWh-year, with €12,146 in the south and Calabria and €15,846 in Sicily. This four-hour reference band uses that award vintage. The 2029 delivery round awarded 16 GWh on 24 November 2026 at a weighted average €11,382/MWh-year, against a €27,000/MWh-year reserve premium.',
+        '2028年交付的首轮MACSE加权年费为12,959欧元/MWh，南部与卡拉布里亚为12,146欧元，西西里为15,846欧元。本四小时参考区间采用首轮结果。2026年11月24日举行的2029年交付批次授予16 GWh，加权年费为11,382欧元/MWh，保留年费上限为27,000欧元/MWh。',
       ],
       source: 'Terna MACSE auction results, 30 September 2025 (revised 10 October 2025)',
     }),

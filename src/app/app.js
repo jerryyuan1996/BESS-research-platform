@@ -15,7 +15,6 @@ import { applyTheme } from './theme.js';
 import { currentRoute, onRouteChange, startRouter, navigate } from './router.js';
 import { markets, bySlug } from '../markets/registry.js';
 import { renderMarketPage, invalidateMarketRender } from '../markets/marketPage.js';
-import { renderDataStatus } from '../live/dataStatusPage.js';
 import { resourcePage, RESOURCE_TITLES } from '../experience/chrome.js';
 import { validateRegistry } from '../utils/validation.js';
 import { navigationFocus } from './navigationFocus.js';
@@ -24,13 +23,14 @@ function renderNotFound(app, route){
   const main = resourcePage(app, { title: ['Page not found', '页面不存在'], sub: route.path });
   main.append(h('p', {}, L(['That route does not exist. ', '该路由不存在。']),
     h('a', { href: '/', onclick: event => { event.preventDefault(); navigate('/'); } },
-      L(['Return to the investment brief', '返回投资简报']))));
+      L(['Return to the homepage', '返回首页']))));
 }
 
 const resourceLoaders = {
-  data: () => import('../live/dataConventions.js').then(({ investmentConventions }) => ({
-    renderDataStatus: app => renderDataStatus(app, investmentConventions),
-  })),
+  data: () => Promise.all([import('../live/dataStatusPage.js'), import('../live/dataConventions.js')])
+    .then(([{ renderDataStatus }, { investmentConventions }]) => ({
+      renderDataStatus: app => renderDataStatus(app, investmentConventions),
+    })),
   changes: () => import('../changes/changesPage.js'),
   scout: () => import('../scout/scoutPage.js'),
   desk: () => import('../desk/deskPage.js'),
@@ -106,7 +106,7 @@ export function render(){
   }
   document.documentElement.lang = htmlLang();
   const title = RESOURCE_TITLES[route.name] || (route.name === 'market' ? bySlug(route.slug)?.manifest.name : {
-    home: ['Investment brief', '投资简报'], returns: ['Global opportunities', '全球投资机会'],
+    home: ['Investment framework', '投资框架'], briefing: ['Investment brief', '投资简报'], returns: ['Global opportunities', '全球投资机会'],
     policy: ['Policy & industry intelligence', '政策与行业情报'],
   }[route.name]) || ['Page not found', '页面不存在'];
   document.title = `${L(['Global BESS', '全球储能'])} | ${L(title)}`;
@@ -121,10 +121,13 @@ export function render(){
      page before Phase A3). The same condition the research shell below uses. */
   app.classList.toggle('ix-app', ['data','investmentLab','changes','scout','desk','policy'].includes(route.name)
     || (route.name === 'market' && Boolean(route.tab)));
-  const experience = route.name === 'home' || route.name === 'returns' || (route.name === 'market' && !route.tab && bySlug(route.slug));
+  const experience = ['home', 'briefing', 'returns'].includes(route.name) || (route.name === 'market' && !route.tab && bySlug(route.slug));
   document.body.classList.toggle('ix-experience', Boolean(experience) || ['market','news','data','investmentLab','changes','scout','desk','policy'].includes(route.name));
   document.body.classList.toggle('ix-research', route.name === 'market' && Boolean(route.tab));
   ++experienceToken;
+  if(route.name === 'home') {
+    return loadExperiencePage(app, () => import('../experience/landing.js'), module => module.renderLanding(app), 'home');
+  }
   if(route.name==='policy'){
     return renderPolicy(app,route);
   }

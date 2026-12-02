@@ -25,6 +25,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { buildAllNemSections, digests } from './helpers/nem-sections.mjs';
+import { beforeNemGridRefresh } from './helpers/apac-outlook-parity.mjs';
+import { beforeOutlookRefresh } from './helpers/outlook-refresh-parity.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = JSON.parse(readFileSync(path.join(REPO, 'tests/fixtures/nem-sections-content.json'), 'utf8'));
@@ -67,7 +69,7 @@ function beforeApprovedFcasCorrection(sections){
 
 test('NEM sections preserve pre-split content and the sourced EnergyConnect update', async () => {
   const sections = await buildAllNemSections();
-  const now = digests(beforeApprovedFcasCorrection(sections));
+  const now = digests(beforeApprovedFcasCorrection(beforeNemGridRefresh(await beforeOutlookRefresh(sections, 'nem'))));
   const map = sections.grid.blocks[0].blocks[0].data;
   const pec = map.routes.find(route => route.id === 'pec');
   assert.deepEqual(pec.operatingCapacity, ['350 MW at the November 2026 release', '2026年11月已释放350 MW']);

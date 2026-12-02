@@ -7,7 +7,7 @@ test('policy routes are lazy, expose honest empty coverage and preserve market s
   // snapshot is installed. Published content has separate browser coverage.
   await page.route('**/data/public/policy/index.json',route=>route.fulfill({status:404,body:''}));
   const policyRequests=[];page.on('request',r=>{if(/policy-page|policy-map|\/data\/public\/policy\//.test(r.url()))policyRequests.push(r.url());});
-  await page.goto('/');await expect(page.getByRole('heading',{name:'Capital priorities. Conditions first.'})).toBeVisible();expect(policyRequests).toEqual([]);
+  await page.goto('/briefing');await expect(page.getByRole('heading',{name:'Capital priorities. Conditions first.'})).toBeVisible();expect(policyRequests).toEqual([]);
   await page.goto('/policy');await expect(page.getByRole('heading',{name:'Global intelligence radar'})).toBeVisible();await expect(page.getByText('No verified policy snapshot has been published.',{exact:false})).toBeVisible();await expect(page.locator('.policy-event')).toHaveCount(0);
   await page.goto('/markets/great-britain/policy');await expect(page.getByRole('heading',{name:'Great Britain · Intelligence radar'})).toBeVisible();
   await page.goto('/markets/great-britain/revenue');await expect(page.locator('.policy-page')).toHaveCount(0);await expect(page.locator('.dash-skeleton')).toHaveCount(0);

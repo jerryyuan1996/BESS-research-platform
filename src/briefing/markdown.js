@@ -126,7 +126,7 @@ export function renderDigest(briefing, { lens = briefing.defaultLens, days = 7, 
   const now = new Date(briefing.builtAt);
   const head = [
     `# Briefing — week of ${weekOf(now)}`, '',
-    `Infrastructure-fund lens · built ${briefing.builtAt.slice(0, 16).replace('T', ' ')} UTC · [open the briefing](${siteUrl}/)`, '',
+    `Infrastructure-fund lens · built ${briefing.builtAt.slice(0, 16).replace('T', ' ')} UTC · [open the briefing](${siteUrl}/briefing)`, '',
   ];
   return [
     ...head,

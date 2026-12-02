@@ -29,6 +29,9 @@ SEC_B.capacity = function (){
       { t:'why', text:['A ' + O.cmAgreementYears + '-year contract at roughly ' + fmtC(capEurKW) + '/kW de-rated/yr is what makes Polish storage conventionally financeable, and it is a one-shot outcome: the auction you enter fixes the price for the full term. Model a declining clearing-price path rather than the last print, because each successive auction attracts more qualified storage, and size the bid strategy as carefully as the capex budget — a project that fails to clear does not get a second attempt for that delivery year.',
         '一份期限' + O.cmAgreementYears + '年、价格约' + fmtC(capEurKW) + '/kW折减/年的合同，正是波兰储能具备常规可融资性的原因，且其为一次性结果：你参与的那次拍卖锁定了整个期限的价格。应按下降的出清价路径而非最近一次出清价建模，因为每一轮拍卖都会吸引更多合格储能；同时应像编制造价预算一样审慎地设计投标策略 — 未能出清的项目在该交付年度不会有第二次机会。'],
         sig:['One auction fixes seventeen years','一次拍卖锁定十七年'] },
+      { t:'cap', text:['The 3 September 2026 supplementary auction for delivery in 2027 awarded 7,480.733 MW of obligations across technologies. Polish units cleared at PLN 325.55/kW-year. For the separate 2028 additional auctions the battery factor is 95%. The 13.39% factor applies to the 2030 main auction.', '2026年9月3日举行的2027年交付补充拍卖授予各类资源合计7,480.733 MW容量义务，境内资源清算价325.55兹罗提/kW年。2028年追加拍卖的电池系数为95%；13.39%对应2030年主拍卖。'] },
+      { t:'src', src:SRC.supplementary2027, use:['Final supplementary auction for 2027','2027年补充拍卖最终结果'] },
+      { t:'src', src:SRC.additional2028, use:['2028 additional auctions, §8(9)','2028年追加拍卖，法规第8条第9项'] },
       { t:'src', src: SRC.pse, use:['Auction clearing prices, contract lengths and contracted volumes','拍卖出清价、合同期限与签约容量'] },
     ] },
 

@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../marketOutlook/data/sa.js';
 import {researchHistory} from './history.js';
 /* ---------------------------------------------------------------------------
    Saudi Arabia — declarative section specs for the shared block engine.
@@ -19,6 +20,11 @@ export function buildSections(api){
   const E = comparison.economics;
   const G1 = M.group1, G2 = M.group2, K = M.capex;
 
+  const group2Notice = {
+    file: 'SPPC — Qualified applicants for the second group of battery energy storage projects',
+    status: ['Official notice index', '官方公告目录'], date: '30 Jun 2026',
+    cy: 'Group 2 prequalification', url: CURRENT_MARKET_OUTLOOK.sources.squal.url,
+  };
   const SEC_B = {};
   function SECTIONS(){
     const o = {};
@@ -32,16 +38,13 @@ export function buildSections(api){
   // ---------------- Overview -----------------------------------------------
   SEC_B.home = () => ({ head: ['Saudi Arabia at a glance', '沙特概览'], blocks: [
     { t: 'card', badges: ['official'], live: false, blocks: [
-      { t: 'band-story', b: ['Core storyline', '核心叙事'], text: [
-        'SPPC buys four-hour storage on fifteen-year build-own-operate contracts: a state buyer, a fee for availability and no merchant leg — the structure an infrastructure fund wants. It signed 2 GW / 8 GWh in August 2026 for SAR 4.35bn and closes bids for 3 GW / 12 GWh more on 12 November. It has not published the fee, so this dashboard shows the structure, the cost and the break-even, and no return.',
-        'SPPC以十五年建设-拥有-运营合同采购四小时储能：国有买方、可用性付费且无市场化收入 — 正是基础设施基金所需的结构。2026年8月签署2GW/8GWh、投资43.5亿里亚尔，并将于11月12日截标另外3GW/12GWh。付费水平未公布，因此本看板展示结构、成本与盈亏平衡点，而不展示回报。',
-      ] },
+      { t: 'band-story', b: ['Core storyline', '核心叙事'], text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
       { t: 'kpis', items: [
         { l: ['Group 1 signed', '第一组已签约'], v: '2 GW / 8 GWh', d: ['four 500 MW sites, Aug 2026', '四个500MW场址，2026年8月'], b: ['official'] },
         { l: ['Contract term', '合同期限'], v: G1.termYears + '<small> yr</small>', d: ['from each COD', '自各项目投运起'], b: ['official'] },
         { l: ['Investment per MW', '每MW投资'], v: sarM(E.capexPerMW), d: [usdKWh(E.capexPerMW) + ' all-in at the peg', '按联系汇率全包' + usdKWh(E.capexPerMW)], b: ['official'] },
         { l: ['SSA fee', '储能服务协议付费'], v: L(['Unpublished', '未公布']), d: ['gate SA-1', '研究缺口SA-1'], cls: 'warn', b: ['public'] },
-        { l: ['Group 2 bids due', '第二组截标'], v: '12 Nov 2026', d: ['3 GW / 12 GWh, 27 prequalified', '3GW/12GWh，27家通过预审'], b: ['public'] },
+        { l: ['Group 2 procurement', '第二组采购'], v: '3 GW / 12 GWh', d: ['Six sites, qualification list published', '六个场址，已公布资格预审名单'], b: ['public'] },
         { l: ['Break-even fee at 7%', '7%下盈亏平衡付费'], v: sarM(M.breakEven[1].fee) + '<small>/MW/yr</small>', d: ['on SPPC\'s own investment', '基于SPPC自身投资'], b: ['calc'] },
       ] },
       { t: 'warn', text: M.seedWarn },
@@ -126,8 +129,8 @@ export function buildSections(api){
   SEC_B.duration = () => ({ head: ['Duration — four hours, because SPPC asks for four', '储能时长 — 四小时，因SPPC要求四小时'], blocks: [
     { t: 'card', badges: ['official'], live: false, blocks: [
       { t: 'p', text: [
-        'Every Group 1 and Group 2 site is 500 MW for four hours, 2,000 MWh. The buyer sets the duration, so there is no design choice to sweep: a bidder\'s choices are its block, its oversizing for fade over fifteen years, and its price.',
-        '第一组与第二组所有场址均为500MW、四小时、2,000MWh。时长由买方设定，因此不存在可扫描的设计选择：投标方的选择在于电池舱、为十五年衰减而超配的幅度，以及报价。',
+        'Each of the four signed Group 1 sites and the six sites specified for Group 2 calls for 500 MW for four hours, or 2,000 MWh. A bidder must cost the usable MWh it can maintain as the cells age, including the expense of adding or replacing cells over its contract term.',
+        '已签约的首批四个场址和第二批采购所列六个场址，每处均要求500兆瓦连续出力四小时，即2,000兆瓦时。投标方应按合同期内可保持的实际可用电量，计入电芯衰减、扩容或更换成本。',
       ] },
       { t: 'why', text: [
         'At 2%/yr a four-hour build tests at about 3.0 hours by year fifteen with no augmentation. How the SSA measures availability against that fade is unpublished, and it decides how much a winner oversizes.',
@@ -142,15 +145,14 @@ export function buildSections(api){
     { t: 'card', mt: false, title: ['Group 2', '第二组'], badges: ['public'], live: false, blocks: [
       { t: 'table', head: [['Site', '场址'], ['Region', '地区']], rows: G2.sites.map(s => [{ b: s.name }, s.region]) },
       { t: 'p', text: [
-        G2.prequalified + ' prequalified: ' + G2.bidders + '. Bids are due on ' + G2.bidsDue + '.',
-        '共' + G2.prequalified + '家通过资格预审：' + G2.bidders + '。截标日期' + G2.bidsDue + '。',
+        'SPPC launched qualification for six sites on 22 April 2026 and published a qualified-applicants notice on 30 June. As of 1 December the public buyer notices reviewed establish prequalification. Group 2 award and operating dates still require confirmation.',
+        'SPPC于2026年4月22日启动六个场址的资格预审，6月30日公告了合格申请人。截至12月1日，查阅的采购方公开公告可确认资格预审进展，第二批授标及投运日期仍待核实。',
       ] },
       { t: 'why', text: [
-        'A first-time entrant reaches this market through a consortium in a round like this one, usually beside a Saudi partner, as ENGIE did with Haji Abdullah Alireza. Group 2 closes in two weeks, so the realistic entry is the next round or a stake in an awarded SPV.',
-        '首次进入者通常通过此类轮次的联合体进入本市场，一般与沙特合作方结伴，如ENGIE与Haji Abdullah Alireza。第二组两周后截标，因此现实的进入方式是下一轮次或收购已中标项目公司的股权。',
+        'A qualified applicant may join a consortium. The number of qualified companies alone cannot establish how many binding bids each site received. A buyer of a project stake needs the signed agreement, financing status and construction timetable.',
+        '通过预审的企业可组成联合体。仅凭合格企业数量无法判断各场址实际收到多少份有效报价。评估项目公司股权，应核查已签合同、融资进度及施工计划。',
       ], sig: [['Enter through a consortium', '通过联合体进入']] },
-      { t: 'src', src: SRC.group2Prequal, use: ['Sites and bidders', '场址与投标人'] },
-      { t: 'src', src: SRC.group2Deadline, use: ['The deadline', '截标时间'] },
+      { t: 'src', src: group2Notice, use: ['Buyer’s qualified-applicants announcement', '采购方合格申请人公告'] },
     ] },
   ] });
 

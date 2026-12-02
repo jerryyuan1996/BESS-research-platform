@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../../marketOutlook/data/gb.js';
 /* Great Britain — the `home` section.
    Cut by line range from the single-file sections.js; the body below is verbatim.
    See docs/p1-sections-rollout.md and scripts/split-market-sections.mjs. */
@@ -24,8 +25,7 @@ SEC_B.home = function (){
     { t:'card', mt:false, title:['Institutional Investor Walkthrough — six questions, one decision path','机构投资人导览 — 六个问题，一条决策路径'],
       badges:['official'], live:false, blocks:[
       { t:'band-story', b:['Core storyline','核心叙事'],
-        text:['GB moved from a thermal-backed, energy-only system with a bolt-on Capacity Market to a renewables-led system where batteries are structurally required — but the fleet was built short, the services markets it was built for are saturated, and the capacity price has fallen by more than half. The investment case now depends on connection certainty, realised dispatch, duration and contracted revenue rather than on a generic "battery scarcity" thesis.',
-              '英国已从以火电支撑、单一电能量并附加容量市场的系统，转向以新能源为主导、储能成为结构性必需的系统；但存量机组以短时为主，其所服务的辅助服务市场已经饱和，容量价格亦下跌逾半。当前投资逻辑取决于并网确定性、实际调度表现、时长与合同化收入，而非笼统的“电池稀缺”。'] },
+        text:CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
       { t:'p', text:['Target COD window: ' + M.overall.codWindow, '目标投运窗口：' + M.overall.codWindow] },
       { t:'walk', items:[
         ['01', ['Overview','总览'], ['What is the house view today?','当前总体判断是什么？'], 'home'],

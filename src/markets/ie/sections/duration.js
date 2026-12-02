@@ -24,9 +24,9 @@ SEC_B.duration = function (){
         [{b:['How much merchant revenue?','市场化收入多少？']}, ['Deeper cycles across a wind-driven price shape','在风电驱动的价格形态中进行更深循环'],
          ['Positive but sub-linear — deeper cycles capture thinner spreads (' + fmtPct(M.durSpreadFactor[4] * 100, 0) + ' of the 2h capture rate)',
           '为正但呈次线性 — 更深循环捕获更薄价差（为2小时捕获率的' + fmtPct(M.durSpreadFactor[4] * 100, 0) + '）']],
-        [{b:['Am I eligible for anything?','是否具备政策资格？']}, ['LDES procurement concept, 4h+ threshold','长时储能采购概念，4小时以上门槛'],
-         ['Potentially — but the concept is at consultation stage and an award is required before any floor is capitalised',
-          '可能符合 — 但该概念仍处征询阶段，任何保底资本化前须取得授标']],
+        [{b:['Can the site qualify?','项目是否具备资格？']}, ['Approved LDES procurement, minimum four-hour capability','长时储能采购已获批，最低时长四小时'],
+         ['Qualification also requires transmission import and export capability. A floor for a particular site depends on an award.',
+          '资格还要求具备输电接点双向充放电能力，单站保底取决于实际授标。']],
       ] },
       { t:'wf', cfg:{ dataset: M, yfmt: v => fmtC(v) + 'k', h: 280, steps: M.marginalHour } },
       { t:'why', text:['The capacity de-rating uplift alone is €30k/MW/yr against roughly €42k of annualised incremental capex, and only the combination of capacity, arbitrage and curtailment capture makes the fourth hour positive. That is a thin margin, and it is entirely dependent on two things a sponsor does not control: the de-rating table at the auction entered, and the cell price at procurement. Build 4h where the capacity award is the base case; build 2h with a documented augmentation path where it is not.',
@@ -36,8 +36,8 @@ SEC_B.duration = function (){
 
     { t:'card', title:['Duration-Need Index — every component visible and editable','时长需求指数 — 分项全部可见、可编辑'], badges:['calc','illus'], live:true, blocks:[
       { t:'scorecard', id:'durFactors', bands:'durBands' },
-      { t:'why', text:['The index sits at ' + dni + '/100 — ' + L(band.n) + '. The factor doing most of the work is the capacity de-rating uplift (score 3, weight 15%), which is administrative rather than physical. The two holding it down are LDES policy confidence (score 1: consultation stage, no award) and interconnector mitigation (score 1: ' + fmtN(O.greenlinkMW + O.celticMW) + ' MW of new coupling reduces the need for domestic duration). Read together: Irish duration value is real but administratively determined and partially offset by subsea cable, so underwrite it against the de-rating table rather than against a price forecast.',
-        '该指数为' + dni + '/100 — ' + L(band.n) + '。贡献最大的因子是容量折减增益（评分3，权重15%），其性质属行政而非物理。压低它的两个因子是长时储能政策确定性（评分1：仍处征询阶段、尚无授标）与互联缓解（评分1：新增' + fmtN(O.greenlinkMW + O.celticMW) + 'MW耦合降低了对本土时长的需求）。综合解读：爱尔兰的时长价值真实存在，但由行政决定，且部分被海底电缆抵消，因此应以折减系数表而非价格预测进行承销。'],
+      { t:'why', text:['The index sits at ' + dni + '/100 — ' + L(band.n) + '. The factor doing most of the work is the capacity de-rating uplift (score 3, weight 15%), which is administrative rather than physical. The two holding it down are LDES contract confidence (the reference score is 1 and a site still needs an award) and interconnector mitigation (score 1: ' + fmtN(O.greenlinkMW + O.celticMW) + ' MW of new coupling reduces the need for domestic duration). Read together: Irish duration value is real but administratively determined and partially offset by subsea cable, so underwrite it against the de-rating table rather than against a price forecast.',
+        '该指数为' + dni + '/100 — ' + L(band.n) + '。贡献最大的因子是容量折减增益（评分3，权重15%），其性质属行政而非物理。压低它的两个因子是长时储能合同确定性（参考评分为1，单站仍须取得授标）与互联缓解（评分1：新增' + fmtN(O.greenlinkMW + O.celticMW) + 'MW耦合降低了对本土时长的需求）。综合解读：爱尔兰的时长价值真实存在，但由行政决定，且部分被海底电缆抵消，因此应以折减系数表而非价格预测进行承销。'],
         sig:['Administratively set, cable-offset','由行政设定，被电缆抵消'] },
     ] },
 
@@ -51,16 +51,16 @@ SEC_B.duration = function (){
         sig:['Co-location is an Ireland-specific edge','共址是爱尔兰特有优势'] },
     ] },
 
-    { t:'card', title:['LDES procurement — a separate asset class, not a longer battery','长时储能采购 — 独立资产类别，而非更长的电池'], badges:['consult','illus'], live:false, blocks:[
+    { t:'card', title:['Long-duration storage procurement in the Republic of Ireland','爱尔兰共和国长时储能采购'], badges:['official'], live:false, blocks:[
       { t:'kpis', items:[
-        { l:['Procurement concept','采购概念'], v:fmtN(O.ldesMW) + ' MW / ' + fmtN(O.ldesMWh) + '<small> MWh</small>', d:['4-hour equivalent at concept stage','概念阶段等效4小时'], b:['consult'] },
-        { l:['Policy ambition pathway','政策目标路径'], v:fmtN(O.ldesAmbitionMW) + '<small> MW</small>', d:['ambition, not a procurement volume','为目标，非采购量'], b:['policy'] },
+        { l:['Approved procurement ceiling','获批采购上限'], v:fmtN(O.ldesAmbitionMW) + '<small> MW</small>', d:['Technology-neutral, at least four hours in both directions at the transmission network', '技术中性，输电接点双向充放电至少四小时'], b:['official'] },
+        { l:['Service term','服务期限'], v:'10<small> yr</small>', d:['CRU decision of 5 November 2026','CRU于2026年11月5日批准'], b:['official'] },
         { l:['Overall storage ambition by 2030','2030年整体储能目标'], v:fmt1(O.storageAmbitionMW / 1000) + '<small> GW</small>', d:['against ~' + fmt1(O.fleetMW / 1000) + ' GW operating','对比在运约' + fmt1(O.fleetMW / 1000) + 'GW'], b:['policy'] },
       ] },
       { t:'gates', items: M.ldesScore.map(x => ({ n: x.n, d: x.s, c: x.c, s: x.s })) },
-      { t:'why', text:['The LDES concept is at consultation stage, which in this dashboard’s badge vocabulary means it is not settled policy and cannot support a base case. The specific error to avoid is capitalising a revenue floor before a final award: a minded-to position, a shortlist or a design consultation all carry process risk, funding-decision risk and post-construction review risk. Model the project without the floor; treat the floor as an option whose value is realised only on award.',
-        '长时储能概念仍处征询阶段 — 按本看板的标识词汇，这意味着它不是既定政策，不能支撑基准情景。须避免的具体错误是在最终授标前将收入下限资本化：倾向性立场、入围名单或设计征询，均附带流程风险、资金决策风险与建后审查风险。应在不含保底的前提下建模项目；将保底视为仅在授标时才实现价值的期权。'],
-        sig:['No floor before final award','未获最终授标前不得计入保底'] },
+      { t:'why', text:['CRU approved procurement of up to 500 MW. Contract detail will go through a further consultation. To value a site, verify its two-way connection, awarded floor, permitted trading hours and retained share after reconciliation.', 'CRU已批准采购最多500 MW。具体合同条款还要进一步征询；估值应查验项目双向接入权、中标保底、获准交易时段以及结算后的留存份额。'],
+        sig:['Project floor requires an award','单站保底须有授标依据'] },
+      { t:'src', src:SRC.ldesDecision, use:['Approved ceiling, four-hour minimum and service term','获批上限、最低时长及服务期限'] },
     ] },
 
     { t:'card', title:['Augmentation readiness — the option to add hours later','增容准备度 — 日后增加小时数的选择权'], badges:['illus'], live:false, blocks:[

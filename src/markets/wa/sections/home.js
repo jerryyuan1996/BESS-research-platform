@@ -14,16 +14,17 @@ import { T } from '../text.js';
 import { SEED } from '../data/seed.js';
 import { dniScore, esrAtYear, shadowRcpFactor } from '../lib/scores.js';
 import { waDesign, waDesignText } from '../lib/design.js';
-import { CORE_STORYLINE_TEXT } from '../coreStoryline.js';
+import CURRENT_MARKET_OUTLOOK from '../../../marketOutlook/data/wa.js';
+import { mountOutlook } from '../../../marketOutlook/mount.js';
 
 // ---------------- HOME ----------------
 function renderHome(main){
   main.append(h('div', { class: 'warnbox' }, '⚠ ' + L(T.seedWarn)));
 
   const intro = card(['Institutional Investor Walkthrough — six questions, one decision path', '机构投资人导览 — 六个问题，一条决策路径'], [badge('official'), statusBadge(false)]);
-  intro.append(h('div', { class: 'story-band' },
-    h('b', {}, L(['Core storyline', '核心叙事'])),
-    h('p', {}, L(CORE_STORYLINE_TEXT))));
+  const currentReading = h('div', { class: 'story-band' });
+  intro.append(currentReading);
+  mountOutlook(currentReading, CURRENT_MARKET_OUTLOOK);
   intro.append(h('div', { style: 'font-size:var(--fs-xs);color:var(--ink2);margin:8px 0;' },
     L(['Target COD window: ' + SEED.overall.codWindow, '目标投运窗口：' + SEED.overall.codWindow])));
   const steps = [
@@ -45,28 +46,28 @@ function renderHome(main){
 
   // Card A — RCM signal
   const ratio = SEED.supplyRatio, shadow = shadowRcpFactor(ratio) * SEED.brcp2829;
-  const cA = card(['Card A — RCM Signal', 'Card A — RCM信号'], [statusBadge(false)]);
+  const cA = card(['Capacity credits and the June 2026 planning case', '容量授予结果与2026年6月规划情景'], [statusBadge(false)]);
   cA.append(h('div', { style: 'margin:8px 0;' }, chip('serious',
-    L(['Caution — supply just above the +5% deadband edge', '警示 — 供给略高于+5%价格区间上沿']))));
+    L(['2028/29 awarded peak credits exceed the requirement by 6.2%', '2028/29年度已授峰值容量额度高于要求6.2%']))));
   cA.append(h('div', { class: 'kpis' },
     kpi('2028-29 BRCP', fmtA(SEED.brcp2829) + '<small>/MW/yr</small>', null, [badge('official')]),
     kpi(L(['2027-28 published Peak RCP', '2027-28已公布峰值RCP']), fmtA(SEED.rcp2728) + '<small>/MW/yr</small>', null, [badge('official')]),
     kpi(L(['2028-29 Peak RCR', '2028-29峰值RCR']), fmtN(SEED.peakRcr2829) + '<small> MW</small>', null, [badge('official')]),
     kpi(L(['Expected Capacity Credits (E&C)', '预期容量信用（现有+已承诺）']), fmtN(SEED.expectedCC) + '<small> MW</small>',
-      { text: L(['RCR + 347 MW official position', '官方口径：高于RCR约347 MW']) }, [badge('calc')]),
-    kpi(L(['Capacity supply ratio', '容量供给比']), fmtPct(ratio * 100),
+      { text: L(['June ESOO planning forecast, 347 MW above requirement', '6月规划预测，高于要求347兆瓦']) }, [badge('calc')]),
+    kpi(L(['June planning supply ratio', '6月规划供给比']), fmtPct(ratio * 100),
       { text: L(['deadband ±5%: 95%–105%', '价格不调整区间±5%：95%–105%']) }, [badge('calc')]),
-    kpi(L(['Upper deadband headroom', '上沿区间裕度']), fmtN(SEED.upperDeadbandHeadroom) + '<small> MW</small>',
+    kpi(L(['June planning margin to deadband', '6月规划预测距价格区间上沿的余量']), fmtN(SEED.upperDeadbandHeadroom) + '<small> MW</small>',
       { text: L(['negative = above the +5% edge', '负值 = 已越过+5%上沿']), cls: 'down' }, [badge('calc')]),
-    kpi(L(['Shadow RCP (stylised curve)', '影子RCP（简化曲线）']), fmtAk(shadow) + '<small>/MW/yr</small>',
+    kpi(L(['July 2026 model, estimated RCP', '2026年7月模型估算容量价格']), fmtAk(shadow) + '<small>/MW/yr</small>',
       { text: L(['≈ ' + fmtPct(shadowRcpFactor(ratio) * 100, 0) + ' of BRCP — validate vs exact ESM Rules', '≈BRCP的' + fmtPct(shadowRcpFactor(ratio) * 100, 0) + ' — 须以ESM规则精确公式验证']) }, [badge('illus')]),
-    kpi(L(['P(RCP below / at / above BRCP)', 'RCP低于/等于/高于BRCP概率']), '55 / 25 / 20<small> %</small>', null, [badge('illus')])));
-  cA.append(h('div', { class: 'note', style: 'margin-top:8px;' }, h('b', {}, L(['10-yr BRCP outlook: ', '十年BRCP展望：'])),
-    L(['official A$488.5k (2028-29) → base ~A$520k (2029-30, if a 7h benchmark) → broadly A$500–550k nominal through 2037-38; real cost declines as battery learning outweighs longer duration. BRCP is a cost anchor, not RCP — see the RCM tab §6.6.',
-       '官方A$488.5k（2028-29）→ 基准约A$520k（2029-30，若7h基准）→ 至2037-38名义约A$500–550k；随电池学习超过时长延长，实际成本下降。BRCP是成本锚，非RCP — 详见容量机制页§6.6。'])));
-  cA.append(why(['Supply sits at ' + fmtPct(ratio * 100) + ' of the Peak RCR, i.e. ' + Math.abs(SEED.upperDeadbandHeadroom) + ' MW past the +5% deadband edge, so the administered price is already on its declining slope rather than at benchmark. Two consequences for underwriting: (a) model RCP at 90–100% of BRCP, never at BRCP; (b) because the gap to the edge is only tens of MW, a single delayed competitor flips the price band — so RCM revenue is more sensitive to other people’s schedules than to your own capex.',
-    '供给处于峰值RCR的' + fmtPct(ratio * 100) + '，即已越过+5%上沿约' + Math.abs(SEED.upperDeadbandHeadroom) + 'MW，因此行政价格已进入下行段而非停留在基准。承销上有两点结论：（a）RCP应按BRCP的90–100%建模，绝不按BRCP；（b）由于距上沿仅数十MW，任一竞争项目延期即可改变价格区间 — RCM收入对他人进度的敏感度高于对自身造价的敏感度。'],
-    ['Price is on the slope, not at benchmark', '价格已在下行段']));
+    kpi(L(['July 2026 model probabilities below / at / above BRCP', '2026年7月模型的低于／等于／高于基准价概率']), '55 / 25 / 20<small> %</small>', null, [badge('illus')])));
+  cA.append(h('div', { class: 'note', style: 'margin-top:8px;' },
+    L(['For 2029/30 the Coordinator selected dual-fuel E-Class simple-cycle gas turbines for the peak and flexible price benchmarks. Prices are due by 16 March 2027. The ten-year model below retains its July 2026 battery assumptions. ', '州能源协调官已为2029/30年度的峰值及灵活容量基准定价选定双燃料E级简单循环燃机，价格预计最迟于2027年3月16日公布。下方十年模型沿用2026年7月的电池情景。']),
+    h('a', { href: CURRENT_MARKET_OUTLOOK.sources.wbench.url }, L(['WA determination', '西澳州政府裁定']))));
+  cA.append(why(['AEMO assigned 6,715.022 MW of peak credits against a 6,323 MW requirement for 2028/29. The resulting Peak Reserve Capacity Price is A$459,191.55 per credited MW per year. This cycle yields no additional flexible-capacity payment. Facility obligations and deductions determine what each project receives.',
+    '2028/29年度，AEMO在6,323兆瓦峰值容量要求下授予了6,715.022兆瓦额度。峰值容量价格为每认定兆瓦每年459,191.55澳元，该年度灵活容量不产生额外加付。单站实际回款还取决于履约及扣款。'],
+    ['2028/29 capacity payment', '2028/29年度容量付费']));
   grid.append(cA);
 
   // Card B — merchant signal
@@ -81,9 +82,9 @@ function renderHome(main){
     kpi(L(['Negative-price hours (Q1 2026)', '负电价小时数（2026Q1）']), '~350<small> h</small>', null, [badge('illus')]),
     kpi(L(['Battery fleet entering market', '电池装机进入市场']), fmtN(SEED.fleetMW) + '<small> MW</small> / ' + fmtN(SEED.fleetMWh) + '<small> MWh</small>',
       { text: 'Q1 2026 (AEMO)' }, [badge('official')])));
-  cB.append(why(['Spread fell ~75% in the same year the fleet grew ~410% in MWh — that is the cannibalisation elasticity, and it is the reason merchant revenue cannot carry a WA underwriting case. The 2h/4h versus 8h/10h split matters more than the absolute level: short duration lost roughly two-thirds of its trailing revenue while long duration held most of it. Practical rule: size debt on capacity revenue, treat merchant as equity upside, and re-run the case after every ≥100 MW COD.',
-    '价差在装机MWh增长约410%的同一年内下降约75% — 这就是收益侵蚀弹性，也是市场化收入无法支撑西澳承销的原因。2h/4h与8h/10h的分化比绝对水平更重要：短时资产损失约三分之二的滚动收入，长时资产则大部保留。实务原则：以容量收入安排债务规模，将市场化收入视为股权上行，并在每个≥100MW项目投运后重算。'],
-    ['Merchant = equity upside only', '市场化仅作股权上行']));
+  cB.append(why(['The first-quarter fleet expansion and falling spread occurred together. By Q3 2026 the fleet’s average spread was A$2/MWh, against A$51/MWh a year earlier. The energy measure excludes capacity payments and bilateral contracts. Check real charging and discharge opportunities at the site.',
+    '一季度电池扩张与价差回落同时出现。到2026年第三季度，电池平均价差为2澳元/兆瓦时，上年同期为51澳元/兆瓦时。该电能交易指标未计容量付费及双边合同，单站仍需核实可执行的充放电时段。'],
+    ['Quarterly battery spreads', '季度电池价差']));
   grid.append(cB);
 
   // Card C — FCESS signal
@@ -97,9 +98,9 @@ function renderHome(main){
     kpi(L(['Battery share of contingency + regulation volume', '电池在事故+调频成交量中的份额']), '83%',
       { text: L(['rising while revenue falls (Q1 2026)', '份额上升而收入下降（2026Q1）']) }, [badge('official')]),
     kpi(L(['Unit revenue per enabled MW-hour', '单位成交MW·h收入']), '↓ ~60% ' + L(T.yoy), null, [badge('illus')])));
-  cC.append(why(['Batteries now clear 83% of contingency and regulation volume while battery FCESS revenue halved and total enablement cost fell 75%. Winning the market and earning from it have separated: the product is competitively supplied and the price is set by the marginal accredited MW, of which there is a surplus. Underwrite FCESS at no more than the trailing twelve-month unit revenue, never as a growth line, and never as justification for additional MWh.',
-    '电池已占事故与调频成交量的83%，但电池FCESS收入减半、成交总成本下降75%。"赢得市场"与"从市场获利"已经分离：该产品供给充分竞争，价格由边际认证MW决定，而后者处于盈余。FCESS测算不得高于过去12个月单位收入，不得作为增长项，也不得作为增配MWh的理由。'],
-    ['Volume share ≠ revenue', '成交份额≠收入']));
+  cC.append(why(['The first-quarter share above reached 93% in Q3 2026 for enabled contingency and regulation volumes combined, excluding rate-of-change-of-frequency control. Compare awards and unit payments for the product the project qualifies to provide.',
+    '上列一季度份额在2026年第三季度升至93%，口径为事故备用与调频服务合计启用量，剔除频率变化率控制。评估单站应看其具备资格品种的获配量与单位付费。'],
+    ['Competition by service', '分品种看竞争']));
   grid.append(cC);
 
   // Card D — duration signal
@@ -113,7 +114,7 @@ function renderHome(main){
     kpi(L(['Duration-Need Index', '时长需求指数']), dni + '<small> / 100</small>',
       { text: L(dband.n) }, [badge('calc'), badge('illus')]),
     kpi(L(['Fleet weighted-average duration', '存量加权平均时长']), NF1.format(SEED.fleetAvgHours) + '<small> h</small>',
-      { text: L(['vs 7 h requirement', '对比7小时要求']) }, [badge('calc')]),
+      { text: L(['vs first-credit 2026 cohort’s 7 h', '对比2026周期首次获配额度的7小时要求']) }, [badge('calc')]),
     kpi(L(['P90 net-load gap duration', 'P90净负荷缺口时长']), '~6.5<small> h</small>', null, [badge('illus')]),
     kpi(L(['Recommended build', '建议配置']),
       fit ? fit.hours + '<small> h</small>' : '—',

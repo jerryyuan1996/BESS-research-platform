@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../marketOutlook/data/ca_on.js';
 import {researchHistory} from './history.js';
 /* ---------------------------------------------------------------------------
    Ontario — declarative section specs for the shared block engine.
@@ -35,10 +36,7 @@ export function buildSections(api){
   // ---------------- Overview -----------------------------------------------
   SEC_B.home = () => ({ head: ['Ontario at a glance', '安大略概览'], blocks: [
     { t: 'card', badges: ['official'], live: false, blocks: [
-      { t: 'band-story', b: ['Core storyline', '核心叙事'], text: [
-        'Ontario buys capacity from batteries on twenty-year contracts and leaves the market revenue with the owner. Window 1 of LT2 cleared three eight-hour batteries at about C$141k per MW a year, and day-ahead trading since Market Renewal adds about C$75k before fees. The investable entry is window 2, drafted for a 2032 start.',
-        '安大略以二十年合同向储能采购容量，市场收入归业主所有。LT2窗口1以约每MW每年14.1万加元授予三个八小时储能项目，电力市场改革后的日前交易另增约7.5万加元（扣费前）。可投资的进入点是窗口2，草案投运日为2032年。',
-      ] },
+      { t: 'band-story', b: ['Core storyline', '核心叙事'], text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
       { t: 'kpis', items: [
         { l: ['LT2 contract, year 1', 'LT2合同（第1年）'], v: kMW(E.contracted), d: ['C$' + K.priceWeighted + '/MW-Business Day × ' + K.businessDays, '每MW工作日' + K.priceWeighted + '加元×' + K.businessDays], b: ['official'] },
         { l: ['Trading, 8 h', '交易收入（8小时）'], v: kMW(E.merchGross), d: ['before a ' + E.feePct + '% optimiser fee', '扣除' + E.feePct + '%优化商费用前'], b: ['calc'] },
@@ -223,10 +221,7 @@ export function buildSections(api){
         ] },
         { t: 'table', head: [['Duration', '时长'], ['Daily spread, C$/MW', '每日价差（加元/MW）'], ['Per MWh vs 8 h', '每MWh相对8小时']], num: [1, 2], rows:
           T.capture.map(c => [c.h + ' h', fmtN(Math.round(c.tb)), c.c.toFixed(3)]) },
-        { t: 'why', text: [
-          'Twelve hours earns two rated points in the procurement and 12% more trading than eight, for half as much again in batteries. Every window-1 winner built eight. The harder question is fade: payment follows tested capacity, and below 85% is a default, so an eight-hour build either oversizes, augments or cuts its contract by up to 7%.',
-          '十二小时在采购中可得两个评分点，交易收入比八小时多12%，但电池多一半。窗口1全部中标方均建设八小时。更棘手的是衰减：付款随测试容量调整，低于85%即违约，因此八小时项目须超配、扩容或将合同容量削减最多7%。',
-        ], sig: [['Every winner built eight', '所有中标方均为八小时'], ['Fade is the risk', '衰减才是风险']] },
+        { t: 'why', text: ["The first procurement window contracted supply under an eight-hour continuous-delivery requirement. A signed award is not a built asset; the standard commercial-operation date is 1 May 2030. Test usable duration after degradation and the contract’s capacity, deduction and default provisions. The displayed duration comparison remains the reference model’s scenario.","首个采购窗口按连续交付八小时的要求签约。中标不等于已经建成，标准商业投运日为2030年5月1日。应核对衰减后的可用时长，以及合同中的容量、扣款和违约条款；本页时长比较仍是参考模型情景。"], sig: [["Awarded for eight-hour delivery","按八小时交付要求签约"], ['Fade is the risk', '衰减才是风险']] },
         { t: 'src', src: SRC.daZonalPrice, use: ['Spread by duration', '按时长的价差'] },
         { t: 'src', src: SRC.lt2Rfp, use: ['The 8- and 12-hour rules', '八小时与十二小时规则'] },
       ] },
@@ -257,22 +252,25 @@ export function buildSections(api){
   ] });
 
   // ---------------- Grid -----------------------------------------------------
-  SEC_B.grid = () => ({ head: ['Grid connection — location prices the trading line, not the contract', '并网 — 区位影响交易收入，不影响合同'], blocks: [
+  SEC_B.grid = () => ({ head: ['Grid connection, local trading value and LT2 bid prices', '并网、当地交易价值与LT2中标价'], blocks: [
     { t: 'card', mt: false, title: ['Interactive Ontario storage map', '安大略储能交互地图'], badges: ['official', 'public'], blocks: [
       { t: 'geo-grid-map', data: gridMapById('ca_on-grid-map') },
       { t: 'why', text: [
-        'The winners sit in three different zones, from the widest spread in the East to the thinnest in the Northwest, and bid C$527 to C$614. Brownfield sites and spreads explain the order better than the contract does, because the contract pays the same everywhere.',
-        '中标项目分布于三个不同区域，从价差最宽的东部到最薄的西北，报价527至614加元。棕地场址与价差比合同更能解释报价排序，因为合同在各地支付相同。',
+        'The three projects share a contract payment formula. Their winning prices were C$527.20, C$580.50 and C$614.47 per MW-business-day. The results identify each site and price. Explaining the differences would require project-level costs, duration, grid works and bid assumptions.',
+        '三个项目沿用同一合同付款公式，各自以527.20、580.50和614.47加元/MW·工作日中标。结果表列出场址和价格。要解释价差，还需逐项核对造价、时长、接网工程和投标假设。',
       ] },
+      { t: 'src', src: SRC.lt2Results, use: ['Final fixed payment rate for each selected project', '三个入选项目各自的固定容量费单价'] },
+      { t: 'src', src: SRC.lt2Contract, use: ['Standard payment formula and availability adjustments', '标准合同付款公式及可用率调整'] },
     ] },
     { t: 'congestion', data: congestionFor('ca_on') },
     { t: 'card', title: ['The transmission system', '输电系统'], badges: ['official'], live: false, blocks: [
       { t: 'p', text: [
-        'IESO draws the IESO-controlled grid as 115, 230 and 500 kV lines, more than 30,000 km in all. Where window-2 capacity can connect is in IESO\'s preliminary connection guidance of 15 October 2026, not yet read into this dashboard (gate ON-5).',
-        'IESO将其控制的电网描述为115、230与500kV线路，总长逾30,000公里。窗口2容量可在何处并网见IESO于2026年10月15日发布的初步并网指引，尚未纳入本看板（研究缺口ON-5）。',
+        'The IESO-controlled grid includes over 30,000 km of 115, 230 and 500 kV lines. The operator issued preliminary window-two connection guidance on 15 October and a deliverability testing methodology on 30 October 2026. The available MW and required upgrades still need a result for the proposed connection point.',
+        'IESO控制的115、230和500 kV电网线路合计超过3万公里。运营商在2026年10月15日发布第二窗初步接入指引，10月30日公布可交付性测试办法。具体节点尚可接入多少MW、须做哪些电网升级，仍须取得该接入点的评估结果。',
       ] },
       { t: 'src', src: SRC.gridMap, use: ['Voltage levels and line length', '电压等级与线路长度'] },
       { t: 'src', src: SRC.connectionGuidance, use: ['Window 2 connection guidance', '窗口2并网指引'] },
+      { t: 'src', src: { file: CURRENT_MARKET_OUTLOOK.sources.deliverability.title, date: CURRENT_MARKET_OUTLOOK.sources.deliverability.publishedOn, url: CURRENT_MARKET_OUTLOOK.sources.deliverability.url, cy: CURRENT_MARKET_OUTLOOK.sources.deliverability.locator, status: ['Official methodology', '官方测试办法'] }, use: ['Window-two deliverability test at the proposed connection', '第二窗拟议接入点可交付性测试'] },
     ] },
   ] });
 
