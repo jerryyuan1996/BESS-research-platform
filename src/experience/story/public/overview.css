@@ -45,7 +45,7 @@
 @media(prefers-reduced-motion:reduce){.public-overview-art{transition:none}.public-overview:hover .public-overview-art{transform:none}}
 
 /* Market reading: a reading column beside the original interactive grid. */
-.public-overview.market-overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"heading heading" "story geography" "conclusions conclusions" "context context" "reading reading"; align-items:start; gap:clamp(20px,2.3vw,32px) clamp(22px,3vw,40px); padding:clamp(18px,2.8vw,34px); }
+.public-overview.market-overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"heading heading" "story geography" "conclusions conclusions" "context context" "reading reading"; align-items:start; gap:20px clamp(22px,3vw,40px); padding:clamp(18px,2.8vw,34px); }
 .market-overview>.public-overview-heading { grid-area:heading;border-bottom:1px solid var(--ix-line);padding-bottom:14px; }
 .market-overview-title-row { display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap; }
 .market-overview>.market-overview-story { grid-area:story; }
@@ -163,13 +163,13 @@
 #revenue-drivers .market-research-link { margin-top:24px; max-width:640px; }
 @media(min-width:1600px) { .market-overview-map .geo-map-pane { height:360px; } }
 @media(max-width:1050px) {
-  .public-overview.market-overview { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+  .public-overview.market-overview { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:22px; }
   .market-overview-geography { padding-left:0; }
   .market-map-heading { flex-wrap:wrap; gap:8px; }
   .market-overview-map .geo-period-group { justify-content:flex-start; }
 }
 @media(max-width:900px) {
-  .public-overview.market-overview { display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "story" "conclusions" "geography" "context" "reading";padding:18px;gap:22px; }
+  .public-overview.market-overview { display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "story" "conclusions" "geography" "context" "reading";padding:18px; }
   .market-overview .public-overview-heading h2 { margin:10px 0 18px; font-size:var(--fs-display-sm); }
   .market-overview .public-logic { font-size:var(--fs-xl); }
   .market-overview .public-condition { margin-bottom:0; }

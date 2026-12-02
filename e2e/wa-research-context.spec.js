@@ -33,7 +33,8 @@ test('WA controls repaint connected excerpts without closing disclosures or chan
   await expect(rcm.getByRole('button', { name: 'Real (2028 A$)', exact: true })).toHaveClass(/active/);
   const duration = tab(revenue, 'duration');
   await expect(duration.locator('select.inp')).toHaveCount(0);
-  await expect(duration).toContainText('ESR Duration Requirement trajectory');
+  await expect(duration).toContainText('Duration for new credit cohorts');
+  await expect(duration).toContainText('The 2026 cycle requires seven hours');
   const pipeline = tab(downside, 'pipeline');
   const probability = pipeline.locator('input[type="number"]').first();
   await probability.fill('50'); await probability.press('Tab');
@@ -81,7 +82,8 @@ test('WA unified reading reaches the research bridge and Back restores its chapt
   await expect(page.locator('#revenue-duration')).toHaveAttribute('open','');
   await expect(page.locator('#revenue-duration .market-revenue-body')).toHaveAttribute('aria-busy','false');
   await expect(page.locator('#revenue-duration select.inp')).toHaveCount(0);
-  await expect(page.locator('#revenue-duration')).toContainText('ESR Duration Requirement trajectory');
+  await expect(page.locator('#revenue-duration')).toContainText('Duration for new credit cohorts');
+  await expect(page.locator('#revenue-duration')).toContainText('The 2026 cycle requires seven hours');
   await page.goBack();
   await expect(page).toHaveURL(/\/markets\/western-australia\/story$/);
   await expect(page.locator('.walk-step').filter({hasText: 'Storage Duration'})).toBeVisible();
