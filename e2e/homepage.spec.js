@@ -49,7 +49,7 @@ test('landing stays light and the seven questions link to conclusions across 18 
   await page.goto('/markets/japan-kyushu#overview');
   await expect(page.locator('[data-storyline-market="jp_kyushu"]')).toBeVisible();
   const kyushu = await loadMarketOutlook('jp_kyushu');
-  await expect(page.locator('.outlook-meta time')).toHaveText(kyushu.asOf);
+  await expect(page.locator('.outlook-meta time')).toHaveAttribute('datetime', kyushu.asOf);
   await expect(page.locator('.outlook-summary')).toHaveText(kyushu.summary[0]);
   await expect(page.locator('.outlook-demand p')).toHaveText(kyushu.demandOutlook[0]);
   await expect(page.locator('#overview .outlook-finding dd')).toHaveText(kyushu.logics.map(logic=>logic.reading[0]));
