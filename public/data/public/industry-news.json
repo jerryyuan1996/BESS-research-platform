@@ -13,54 +13,34 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-11-30T19:27:06.395Z",
+  "fetchedAt": "2026-12-02T02:55:35.164Z",
   "coverage": {
-    "from": "2026-05-26T06:00:25.000Z",
-    "to": "2026-11-30T17:00:00.000Z",
+    "from": "2026-06-02T06:00:26.000Z",
+    "to": "2026-12-01T18:30:34.000Z",
     "resolution": "event",
-    "points": 44
+    "points": 46
   },
   "units": {
     "record": "published article metadata"
   },
   "series": [
     {
-      "t": "2026-05-26T06:00:25.000Z",
-      "id": "Modo Energy:https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=yfo4y1e2ql",
-      "source": "Modo Energy",
-      "title": "Where Capital Is Flowing in Spanish Renewables - nTeaser",
-      "url": "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=yfo4y1e2ql",
-      "category": "capital",
-      "categoryLabel": "Capital & M&A",
-      "summary": "Three years ago, the best price for a ready-to-build solar project in Spain was €200,000 per megawatt — today it is €50,000. Batteries have moved the opposite way, with ready-to-build prices climbing to around €100,000 per megawatt and a 30GW pipeline now stacking up behind them. Ed Porter sits down with Carmen Izqu…",
-      "zh": {
-        "title": [
-          "Where Capital Is Flowing in Spanish Renewables - nTeaser",
-          "资本以西班牙可再生能源流入的地方 - nTeaser"
-        ],
-        "summary": [
-          "Three years ago, the best price for a ready-to-build solar project in Spain was €200,000 per megawatt — today it is €50,000. Batteries have moved the opposite way, with ready-to-build prices climbing to around €100,000 per megawatt and a 30GW pipeline now stacking up behind them. Ed Porter sits down with Carmen Izqu…",
-          "三年前,西班牙建造一个现成太阳能项目的最佳价格是每兆瓦20万欧元,今天是50 000欧元。 电池走相反方向,即现成建造价格攀升到每兆瓦10万欧元左右,而30GW管道现在堆积在后面。 Ed Porter和Carmen Izqu坐在一起。"
-        ]
-      }
-    },
-    {
-      "t": "2026-06-02T06:00:25.000Z",
-      "id": "Modo Energy:https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=14rqfx7kf5",
+      "t": "2026-06-02T06:00:26.000Z",
+      "id": "Modo Energy:https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=a14jkyjbut",
       "source": "Modo Energy",
       "title": "Connections, Capacity & Clean Power: Britain's Grid Reform - NESO",
-      "url": "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=14rqfx7kf5",
+      "url": "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=a14jkyjbut",
       "category": "grid",
       "categoryLabel": "Grid & markets",
       "summary": "The scope of the National Energy System Operator - or NESO - has expanded from running the electricity system to planning Britain's whole energy system across electricity, gas and hydrogen, all while delivering connections reform and steering toward Clean Power 2030. That transformation is reshaping everything from…",
       "zh": {
         "title": [
           "Connections, Capacity & Clean Power: Britain's Grid Reform - NESO",
-          "并网、容量与清洁电力：英国电网改革｜NESO"
+          "连接、能力和清洁电力:英国网格改革-NESO"
         ],
         "summary": [
           "The scope of the National Energy System Operator - or NESO - has expanded from running the electricity system to planning Britain's whole energy system across electricity, gas and hydrogen, all while delivering connections reform and steering toward Clean Power 2030. That transformation is reshaping everything from…",
-          "NESO 的职责正从运行电力系统扩大到统筹电力、天然气和氢能规划，同时推进并网改革与清洁电力 2030 目标。"
+          "国家能源系统运营商(即NESO)的范围已经从运营电力系统扩大到规划英国整个电力、天然气和氢能能源系统,同时进行连接改革,向2030年清洁电力方向发展。 这种转变正在改变一切,从..."
         ]
       }
     },
@@ -281,26 +261,6 @@
       }
     },
     {
-      "t": "2026-11-24T16:11:04.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/tva-touts-17b-data-center-deal-under-new-large-load-tariff/875630/",
-      "source": "Utility Dive",
-      "title": "TVA touts $1.7B data center deal under new large-load tariff",
-      "url": "https://www.utilitydive.com/news/tva-touts-17b-data-center-deal-under-new-large-load-tariff/875630/",
-      "category": "capital",
-      "categoryLabel": "Capital & M&A",
-      "summary": "Separately, the utility recently received the first small modular reactor construction permit from the NRC for&nbsp;a BWRX-300 reactor at the Clinch River Site in Oak Ridge, Tennessee, but it has &ldquo;not yet decided&rdquo; whether to build it.",
-      "zh": {
-        "title": [
-          "TVA touts $1.7B data center deal under new large-load tariff",
-          "TVA TUTS 1.7B 数据中心交易,采用新的大载荷费率"
-        ],
-        "summary": [
-          "Separately, the utility recently received the first small modular reactor construction permit from the NRC for&nbsp;a BWRX-300 reactor at the Clinch River Site in Oak Ridge, Tennessee, but it has &ldquo;not yet decided&rdquo; whether to build it.",
-          "另外,该设施最近从NRC获得第一个小型模块式反应堆建造许可证,用于田纳西州奥克海脊Clinch River场址的BWRX-300反应堆,但它“尚未决定”是否建造该反应堆。"
-        ]
-      }
-    },
-    {
       "t": "2026-11-25T09:19:04.000Z",
       "id": "Energy-Storage.news:https://www.energy-storage.news/data-centre-demand-bess-equipment-supply-eku-energy/",
       "source": "Energy-Storage.news",
@@ -397,46 +357,6 @@
         "summary": [
           "A grid-scale battery energy storage system (BESS) planned for the Yukon Territory of northern Canada has lost its contractor, Canadian battery storage engineering and construction company SunGrid.",
           "计划在加拿大北部育空地区安装的电网规模电池能源储存系统已经失去其承包商、加拿大电池储存工程和建筑公司SunGrid。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-25T14:22:42.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/2026-q3-roundup-utilities-seek-to-reassure-investors-amid-election-fallout/875726/",
-      "source": "Utility Dive",
-      "title": "2026 Q3 earnings roundup: Utilities seek to reassure investors amid election fallout",
-      "url": "https://www.utilitydive.com/news/2026-q3-roundup-utilities-seek-to-reassure-investors-amid-election-fallout/875726/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Executives went from touting data center pipelines to emphasizing the diversity of sources driving load growth, their shared concern over energy affordability and good relations with incoming officials.",
-      "zh": {
-        "title": [
-          "2026 Q3 earnings roundup: Utilities seek to reassure investors amid election fallout",
-          "2026 问题3 收入汇总:公用事业力求在选举结果中使投资者放心"
-        ],
-        "summary": [
-          "Executives went from touting data center pipelines to emphasizing the diversity of sources driving load growth, their shared concern over energy affordability and good relations with incoming officials.",
-          "行政主管从使用数据中心管道转向强调驱动负荷增长的来源的多样性、他们对能源可负担性的共同关切以及他们与即将到任的官员的良好关系。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-25T15:00:39.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/cheyenne-light-microsoft-google-data-center-bright-horizon/875739/",
-      "source": "Utility Dive",
-      "title": "Bright Horizon utility lands Microsoft data center deals amid Wyoming buildout",
-      "url": "https://www.utilitydive.com/news/cheyenne-light-microsoft-google-data-center-bright-horizon/875739/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Cheyenne Light &mdash; with a 439-MW peak load record &mdash; is working on a 3-GW near-term data center pipeline, with an additional 2.5 GW in emerging opportunities, per company officials.",
-      "zh": {
-        "title": [
-          "Bright Horizon utility lands Microsoft data center deals amid Wyoming buildout",
-          "明亮地平线公用设备 微软数据中心在怀俄明州建设中交易"
-        ],
-        "summary": [
-          "Cheyenne Light &mdash; with a 439-MW peak load record &mdash; is working on a 3-GW near-term data center pipeline, with an additional 2.5 GW in emerging opportunities, per company officials.",
-          "夏安光公司有439兆瓦峰值载荷记录,正在开发一个3千兆瓦的近期数据中心管道,每个公司官员在新的机会中再增加2.5千兆瓦。"
         ]
       }
     },
@@ -701,46 +621,6 @@
       }
     },
     {
-      "t": "2026-11-30T10:15:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/pacific-hydro-puts-2-3-gw-australian-renewables-portfolio-up-for-sale/",
-      "source": "pv magazine",
-      "title": "Pacific Hydro puts 2.3 GW Australian renewables portfolio up for sale",
-      "url": "https://www.pv-magazine.com/2026/11/30/pacific-hydro-puts-2-3-gw-australian-renewables-portfolio-up-for-sale/",
-      "category": "capital",
-      "categoryLabel": "Capital & M&A",
-      "summary": "Pacific Hydro, an Australian renewables company owned by China's State Power Investment Corp. (SPIC), has launched a sale process for a 2.3 GW portfolio of solar, wind and energy storage projects. The post Pacific Hydro puts 2.3 GW Australian renewables portfolio up for sale appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Pacific Hydro puts 2.3 GW Australian renewables portfolio up for sale",
-          "太平洋水力发电公司将2.3亿澳元的可再生能源组合出售"
-        ],
-        "summary": [
-          "Pacific Hydro, an Australian renewables company owned by China's State Power Investment Corp. (SPIC), has launched a sale process for a 2.3 GW portfolio of solar, wind and energy storage projects. The post Pacific Hydro puts 2.3 GW Australian renewables portfolio up for sale appeared first on pv magazine Global .",
-          "太平洋水文学公司是一家由中国国家电力投资公司(SPIC)拥有的澳大利亚可再生能源公司,它为2.3个全球水力发电的太阳能、风能和能源储存项目组合启动了销售进程。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-30T10:22:59.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/india-added-35-2-gw-of-solar-capacity-in-first-nine-months-of-2026/",
-      "source": "pv magazine",
-      "title": "India installs 35.2 GW of solar in first nine months of 2026",
-      "url": "https://www.pv-magazine.com/2026/11/30/india-added-35-2-gw-of-solar-capacity-in-first-nine-months-of-2026/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "India installed 24.4 GW of utility-scale solar and 9.8 GW of rooftop PV capacity in the first nine months of 2026, according to JMK Research. The analysts expect the country to add another 19.5 GW over the next two quarters. The post India installs 35.2 GW of solar in first nine months of 2026 appeared first on pv m…",
-      "zh": {
-        "title": [
-          "India installs 35.2 GW of solar in first nine months of 2026",
-          "印度在2026年前九个月安装了35.2千兆瓦太阳能"
-        ],
-        "summary": [
-          "India installed 24.4 GW of utility-scale solar and 9.8 GW of rooftop PV capacity in the first nine months of 2026, according to JMK Research. The analysts expect the country to add another 19.5 GW over the next two quarters. The post India installs 35.2 GW of solar in first nine months of 2026 appeared first on pv m…",
-          "据JMK研究社称,印度在2026年头9个月安装了24.4千兆瓦的通用太阳能和9.8千兆瓦的屋顶光电容量,分析家期望印度在今后两个季度再增加19.5千兆瓦。"
-        ]
-      }
-    },
-    {
       "t": "2026-11-30T11:03:54.000Z",
       "id": "Energy-Storage.news:https://www.energy-storage.news/the-wave-is-about-to-breach-us-bess-deployments-top-500mwh-in-more-than-12-states-in-2026/",
       "source": "Energy-Storage.news",
@@ -757,66 +637,6 @@
         "summary": [
           "Energy storage has become \"the cheapest, fastest, and most reliable way of providing flexibility\" on the grid, according to Pete Tillotson of Benchmark Mineral Intelligence.",
           "根据基准矿产情报公司的Pete Tillotson的说法,能源储存已成为电网中“最廉价、最快和最可靠的提供灵活性的方法”。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-30T12:03:11.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/ebrd-weighs-funding-for-1-95-gw-solar-3-9-gwh-battery-project-in-egypt/",
-      "source": "pv magazine",
-      "title": "EBRD weighs funding for 1.95 GW solar, 3.9 GWh battery project in Egypt",
-      "url": "https://www.pv-magazine.com/2026/11/30/ebrd-weighs-funding-for-1-95-gw-solar-3-9-gwh-battery-project-in-egypt/",
-      "category": "capital",
-      "categoryLabel": "Capital & M&A",
-      "summary": "The proposed Energy Valley project, developed by Norway's Scatec, will combine a 1.95 GW solar plant with 3.9 GWh of battery storage to deliver at least 100 MWac of round-the-clock power. The post EBRD weighs funding for 1.95 GW solar, 3.9 GWh battery project in Egypt appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "EBRD weighs funding for 1.95 GW solar, 3.9 GWh battery project in Egypt",
-          "欧洲复兴开发银行为埃及1.95GW太阳能项目、3.9GWh电池项目提供资金。"
-        ],
-        "summary": [
-          "The proposed Energy Valley project, developed by Norway's Scatec, will combine a 1.95 GW solar plant with 3.9 GWh of battery storage to deliver at least 100 MWac of round-the-clock power. The post EBRD weighs funding for 1.95 GW solar, 3.9 GWh battery project in Egypt appeared first on pv magazine Global .",
-          "由挪威Scatec开发的拟议能源谷项目将把一个1.95千兆瓦的太阳能发电厂与3.9千兆瓦的电池储存设施结合起来,以提供至少100兆瓦的24小时电源。"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-30T12:15:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/eu-crisis-relief-favors-fossil-fuels-over-electrification/",
-      "source": "pv magazine",
-      "title": "EU crisis relief favors fossil fuels over electrification",
-      "url": "https://www.pv-magazine.com/2026/11/30/eu-crisis-relief-favors-fossil-fuels-over-electrification/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Most of the relief European governments rolled out during this year's fossil fuel price shock went to cutting the cost of oil-based fuels, while electricity still carries heavier taxes and levies than gas in most member states, says energy think tank Ember. The post EU crisis relief favors fossil fuels over electrif…",
-      "zh": {
-        "title": [
-          "EU crisis relief favors fossil fuels over electrification",
-          "欧盟的危机救济有利于化石燃料而不是电气化"
-        ],
-        "summary": [
-          "Most of the relief European governments rolled out during this year's fossil fuel price shock went to cutting the cost of oil-based fuels, while electricity still carries heavier taxes and levies than gas in most member states, says energy think tank Ember. The post EU crisis relief favors fossil fuels over electrif…",
-          "能源智囊团Ember表示, 大部分欧洲政府在今年化石燃料价格冲击期间推出的救济措施,"
-        ]
-      }
-    },
-    {
-      "t": "2026-11-30T13:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/portugal-auctions-300-mva-of-grid-capacity-for-renewables-with-co-located-storage/",
-      "source": "pv magazine",
-      "title": "Portugal auctions 300 MVA of grid capacity for renewables with co-located storage",
-      "url": "https://www.pv-magazine.com/2026/11/30/portugal-auctions-300-mva-of-grid-capacity-for-renewables-with-co-located-storage/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "Portugal has launched a competitive auction for up to 300 MVA of grid injection capacity for renewable energy projects paired with battery storage, requiring batteries with at least four hours of storage duration and power equal to at least 20% of the awarded capacity. The post Portugal auctions 300 MVA of grid capa…",
-      "zh": {
-        "title": [
-          "Portugal auctions 300 MVA of grid capacity for renewables with co-located storage",
-          "葡萄牙拍卖300兆瓦的可再生能源网格能力,并合用同一地点储存"
-        ],
-        "summary": [
-          "Portugal has launched a competitive auction for up to 300 MVA of grid injection capacity for renewable energy projects paired with battery storage, requiring batteries with at least four hours of storage duration and power equal to at least 20% of the awarded capacity. The post Portugal auctions 300 MVA of grid capa…",
-          "葡萄牙为可再生能源项目启动了最多300兆瓦电网注入能力与电池储存相结合的竞争性拍卖,要求电池至少4小时的储存时间和功率至少等于所授容量的20%。"
         ]
       }
     },
@@ -841,26 +661,6 @@
       }
     },
     {
-      "t": "2026-11-30T15:45:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/us-solar-module-inventories-hit-record-as-prices-ease-ahead-of-tariffs/",
-      "source": "pv magazine",
-      "title": "US solar module inventories hit record as prices ease ahead of tariffs",
-      "url": "https://www.pv-magazine.com/2026/11/30/us-solar-module-inventories-hit-record-as-prices-ease-ahead-of-tariffs/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "US solar module inventories reached 589 MW in the third quarter of 2026 as average transaction prices eased to $0.35/W, with buyers stocking up ahead of Dec. 4 minimum import prices, according to A1 SolarStore. The post US solar module inventories hit record as prices ease ahead of tariffs appeared first on pv magaz…",
-      "zh": {
-        "title": [
-          "US solar module inventories hit record as prices ease ahead of tariffs",
-          "美国太阳能舱库存随着价格在关税之前降低而创下记录"
-        ],
-        "summary": [
-          "US solar module inventories reached 589 MW in the third quarter of 2026 as average transaction prices eased to $0.35/W, with buyers stocking up ahead of Dec. 4 minimum import prices, according to A1 SolarStore. The post US solar module inventories hit record as prices ease ahead of tariffs appeared first on pv magaz…",
-          "据A1 SolarStore称,2026年第三季度,美国太阳能舱库存达到589兆瓦,平均交易价格降至0.35/W美元,买方在12月4日之前库存最低进口价格。"
-        ]
-      }
-    },
-    {
       "t": "2026-11-30T15:57:40.000Z",
       "id": "Energy-Storage.news:https://www.energy-storage.news/too-much-too-fast-or-a-landmark-scheme-uk-bess-firms-debate-ldes-cap-and-floor/",
       "source": "Energy-Storage.news",
@@ -881,36 +681,276 @@
       }
     },
     {
-      "t": "2026-11-30T17:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/11/30/the-us-solar-manufacturing-landscape-in-2026/",
-      "source": "pv magazine",
-      "title": "The US solar manufacturing landscape in 2026",
-      "url": "https://www.pv-magazine.com/2026/11/30/the-us-solar-manufacturing-landscape-in-2026/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Having watched the global solar industry move from tens of megawatts annual demand to levels in excess of 500 GW by the early 2020s, the United States is finally making moves to create a silicon-based ecosystem to allow its demand for solar to be met by domestically made components. Finlay Colville examines the rece…",
+      "t": "2026-12-01T07:00:49.000Z",
+      "id": "Modo Energy:https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=cikeg9zxtj",
+      "source": "Modo Energy",
+      "title": "Batteries Are Rescuing Europe's Solar Economics - Nuveen",
+      "url": "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=cikeg9zxtj",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "Clean energy investors spent years learning how to build solar cheaply. Now, with capture rates falling and negative power prices spreading across southern Europe, the assets that were easiest to build are the hardest to make pay. Ed Porter is joined by Jordi Francesch, Managing Director and Global Head of Asset Man…",
       "zh": {
         "title": [
-          "The US solar manufacturing landscape in 2026",
-          "2026年美国太阳能制造场景"
+          "Batteries Are Rescuing Europe's Solar Economics - Nuveen",
+          "电池正在恢复欧洲的太阳能经济学 - Nuveen"
         ],
         "summary": [
-          "Having watched the global solar industry move from tens of megawatts annual demand to levels in excess of 500 GW by the early 2020s, the United States is finally making moves to create a silicon-based ecosystem to allow its demand for solar to be met by domestically made components. Finlay Colville examines the rece…",
-          "美国看到全球太阳能工业从每年数十兆瓦的需求向2020年代初超过500千兆瓦的水平发展,终于开始建立以硅为基础的生态系统,以便用国内制造的部件来满足对太阳能的需求。"
+          "Clean energy investors spent years learning how to build solar cheaply. Now, with capture rates falling and negative power prices spreading across southern Europe, the assets that were easiest to build are the hardest to make pay. Ed Porter is joined by Jordi Francesch, Managing Director and Global Head of Asset Man…",
+          "清洁能源投资者花了几年时间学习如何廉价建造太阳能。 现在,随着捕获率下降和负电价蔓延到整个南欧,最容易建造的资产最难赚钱。 投资经理兼全球资产主管约迪·弗朗西奇(Jordi Francsch)也加入了其中。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T09:10:21.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/01/philippines-looks-to-lower-rooftop-solar-installations-costs/",
+      "source": "pv magazine",
+      "title": "Philippines looks to lower rooftop solar installations costs",
+      "url": "https://www.pv-magazine.com/2026/12/01/philippines-looks-to-lower-rooftop-solar-installations-costs/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "The Philippine government is looking to reduce upfront costs and bureaucratic barriers for households installing rooftop solar, with state-owned institutions exploring new financing options. The post Philippines looks to lower rooftop solar installations costs appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Philippines looks to lower rooftop solar installations costs",
+          "菲律宾希望降低屋顶太阳能装置的费用"
+        ],
+        "summary": [
+          "The Philippine government is looking to reduce upfront costs and bureaucratic barriers for households installing rooftop solar, with state-owned institutions exploring new financing options. The post Philippines looks to lower rooftop solar installations costs appeared first on pv magazine Global .",
+          "菲律宾政府正在寻求减少安装屋顶太阳能的家庭的预付费用和官僚主义障碍,国有机构正在探索新的融资选择。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T10:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/01/study-shows-how-storage-supports-remote-solar-diesel-sites/",
+      "source": "pv magazine",
+      "title": "Study shows how storage supports remote solar-diesel sites",
+      "url": "https://www.pv-magazine.com/2026/12/01/study-shows-how-storage-supports-remote-solar-diesel-sites/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Remote sites that pair solar with their diesel generators often must switch off much of that solar. A year-long study of one such site shows how battery storage helps these sites burn less fuel and run fewer generators. The post Study shows how storage supports remote solar-diesel sites appeared first on pv magazine…",
+      "zh": {
+        "title": [
+          "Study shows how storage supports remote solar-diesel sites",
+          "研究显示储量如何支持偏远的太阳能柴油站点"
+        ],
+        "summary": [
+          "Remote sites that pair solar with their diesel generators often must switch off much of that solar. A year-long study of one such site shows how battery storage helps these sites burn less fuel and run fewer generators. The post Study shows how storage supports remote solar-diesel sites appeared first on pv magazine…",
+          "将太阳能与柴油发电机配对的偏远地点往往必须关闭大部分太阳能。 对其中一个地点进行长达一年的研究显示,电池储存如何帮助这些地点减少燃料燃烧,减少发电机运行。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T10:26:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/01/tnb-google-explore-new-renewable-capacity-ai-powered-grid-operations-in-malaysia/",
+      "source": "pv magazine",
+      "title": "TNB, Google explore new renewable capacity, AI-powered grid operations in Malaysia",
+      "url": "https://www.pv-magazine.com/2026/12/01/tnb-google-explore-new-renewable-capacity-ai-powered-grid-operations-in-malaysia/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The agreement between the Malaysian utility and Google will also assess additional off-site renewable energy generation, round-the-clock clean electricity and on-site power solutions for Google's future data centers in Malaysia. The post TNB, Google explore new renewable capacity, AI-powered grid operations in Malay…",
+      "zh": {
+        "title": [
+          "TNB, Google explore new renewable capacity, AI-powered grid operations in Malaysia",
+          "TNB,Google 探索新的可再生能力,在马来西亚的AI电网操作"
+        ],
+        "summary": [
+          "The agreement between the Malaysian utility and Google will also assess additional off-site renewable energy generation, round-the-clock clean electricity and on-site power solutions for Google's future data centers in Malaysia. The post TNB, Google explore new renewable capacity, AI-powered grid operations in Malay…",
+          "马来西亚公共事业与Google之间的协议也将评估未来在马来西亚的Google数据中心的更多场外可再生能源发电、24小时清洁电力和现场电力解决方案。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T10:45:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/01/first-nations-group-could-take-majority-stake-in-canadian-solar-factory/",
+      "source": "pv magazine",
+      "title": "First Nations group could take majority stake in Canadian solar factory",
+      "url": "https://www.pv-magazine.com/2026/12/01/first-nations-group-could-take-majority-stake-in-canadian-solar-factory/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "A group representing 33 First Nations in the Canadian province of Manitoba has signed a preliminary agreement with a German engineering company that could give it majority ownership of a proposed solar glass and module factory. The post First Nations group could take majority stake in Canadian solar factory appeared…",
+      "zh": {
+        "title": [
+          "First Nations group could take majority stake in Canadian solar factory",
+          "第一民族可以在加拿大太阳能工厂中 占多数股份"
+        ],
+        "summary": [
+          "A group representing 33 First Nations in the Canadian province of Manitoba has signed a preliminary agreement with a German engineering company that could give it majority ownership of a proposed solar glass and module factory. The post First Nations group could take majority stake in Canadian solar factory appeared…",
+          "一个代表加拿大马尼托巴省33个原住民的团体与一家德国工程公司签署了初步协议,该企业可以给予它拟议的太阳能玻璃和模块厂的多数所有权。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T11:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/01/germany-sets-out-solar-tariff-and-grid-connection-reforms/",
+      "source": "pv magazine",
+      "title": "Germany sets out solar tariff and grid connection reforms",
+      "url": "https://www.pv-magazine.com/2026/12/01/germany-sets-out-solar-tariff-and-grid-connection-reforms/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "Germany’s governing coalition has agreed on changes to the Renewable Energy Sources Act (EEG) that would retain fixed feed-in tariffs for rooftop solar systems up to 20 kW for five years, while introducing new grid connection limits for renewable energy projects. The post Germany sets out solar tariff and grid conne…",
+      "zh": {
+        "title": [
+          "Germany sets out solar tariff and grid connection reforms",
+          "德国提出了太阳能关税和电网连接改革"
+        ],
+        "summary": [
+          "Germany’s governing coalition has agreed on changes to the Renewable Energy Sources Act (EEG) that would retain fixed feed-in tariffs for rooftop solar systems up to 20 kW for five years, while introducing new grid connection limits for renewable energy projects. The post Germany sets out solar tariff and grid conne…",
+          "德国的执政联盟已同意修改《可再生能源法》,在五年内对屋顶太阳能系统保留20千瓦的固定上网费率,同时对可再生能源项目实行新的电网连接限制。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T12:10:25.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/01/south-africa-sets-new-rules-for-rooftop-solar-registration/",
+      "source": "pv magazine",
+      "title": "South Africa sets new rules for rooftop solar registration",
+      "url": "https://www.pv-magazine.com/2026/12/01/south-africa-sets-new-rules-for-rooftop-solar-registration/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "South Africa’s energy regulator now requires electricity distributors to maintain a register of all embedded generation facilities of 100 kW or less. The post South Africa sets new rules for rooftop solar registration appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "South Africa sets new rules for rooftop solar registration",
+          "南非制定了新的屋顶太阳能登记规则"
+        ],
+        "summary": [
+          "South Africa’s energy regulator now requires electricity distributors to maintain a register of all embedded generation facilities of 100 kW or less. The post South Africa sets new rules for rooftop solar registration appeared first on pv magazine Global .",
+          "南非的能源监管者现在要求电力经销商对所有嵌入发电设施保持100千瓦以下的登记。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T12:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/01/tokyo-utility-partners-to-roll-out-film-type-perovskite-solar-on-roofs/",
+      "source": "pv magazine",
+      "title": "Tokyo utility partners to roll out film-type perovskite solar on roofs",
+      "url": "https://www.pv-magazine.com/2026/12/01/tokyo-utility-partners-to-roll-out-film-type-perovskite-solar-on-roofs/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "A Japanese perovskite manufacturer and Tokyo's main power utility group have agreed to standardize installation and train contractors for film-type perovskite solar cells, aiming to cut deployment costs for municipal and corporate customers ahead of mass production starting in fiscal 2027. The post Tokyo utility par…",
+      "zh": {
+        "title": [
+          "Tokyo utility partners to roll out film-type perovskite solar on roofs",
+          "东京公用设施伙伴在屋顶上推出胶片型的普罗夫斯基太阳能"
+        ],
+        "summary": [
+          "A Japanese perovskite manufacturer and Tokyo's main power utility group have agreed to standardize installation and train contractors for film-type perovskite solar cells, aiming to cut deployment costs for municipal and corporate customers ahead of mass production starting in fiscal 2027. The post Tokyo utility par…",
+          "一家日本百草枯制造商和东京的主要电力公用事业集团已经同意将安装和训练承包商进行胶片型百草枯太阳能电池标准化,目的是在2027年财政开始大规模生产之前,提前削减市政和公司客户的部署费用。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T13:59:57.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/01/us-imported-pv-module-prices-spiked-before-tariff-deadline/",
+      "source": "pv magazine",
+      "title": "US imported PV module prices spiked before tariff deadline",
+      "url": "https://www.pv-magazine.com/2026/12/01/us-imported-pv-module-prices-spiked-before-tariff-deadline/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "US imported solar module prices rose 43% in July, ahead of Dec. 4 Section 232 tariffs on polysilicon products, according to solar market data provider Anza. The post US imported PV module prices spiked before tariff deadline appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "US imported PV module prices spiked before tariff deadline",
+          "美国进口的光电池模块价格在关税截止日期之前上涨"
+        ],
+        "summary": [
+          "US imported solar module prices rose 43% in July, ahead of Dec. 4 Section 232 tariffs on polysilicon products, according to solar market data provider Anza. The post US imported PV module prices spiked before tariff deadline appeared first on pv magazine Global .",
+          "根据太阳能市场数据提供者Anza的说法,美国进口的太阳能舱价格在12月4日前上涨了43%。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T14:45:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/01/enerparc-insolvency-proceedings-open-as-investor-talks-advance/",
+      "source": "pv magazine",
+      "title": "Enerparc insolvency proceedings open as investor talks advance",
+      "url": "https://www.pv-magazine.com/2026/12/01/enerparc-insolvency-proceedings-open-as-investor-talks-advance/",
+      "category": "capital",
+      "categoryLabel": "Capital & M&A",
+      "summary": "German solar developer Enerparc has entered formal insolvency proceedings, with its administrator negotiating with a shortlist of potential investors and aiming to finalize a sale of the business and project portfolio in December. The post Enerparc insolvency proceedings open as investor talks advance appeared first…",
+      "zh": {
+        "title": [
+          "Enerparc insolvency proceedings open as investor talks advance",
+          "Enerparc破产程序作为投资人会谈的先期启动"
+        ],
+        "summary": [
+          "German solar developer Enerparc has entered formal insolvency proceedings, with its administrator negotiating with a shortlist of potential investors and aiming to finalize a sale of the business and project portfolio in December. The post Enerparc insolvency proceedings open as investor talks advance appeared first…",
+          "德国太阳能开发商Enerparc已进入正式的破产程序,其管理人与潜在投资者的短名单进行了谈判,目的是在12月完成企业和项目投资组合的销售。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T15:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/01/hsbc-buys-ib-vogts-australian-business-with-4-gw-pipeline/",
+      "source": "pv magazine",
+      "title": "HSBC buys ib vogt’s Australian business with 4 GW pipeline",
+      "url": "https://www.pv-magazine.com/2026/12/01/hsbc-buys-ib-vogts-australian-business-with-4-gw-pipeline/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "HSBC Asset Management is acquiring German developer ib vogt’s Australian business, gaining a 4 GW pipeline of solar, battery energy storage system (BESS) and hybrid projects across New South Wales, Victoria and Tasmania. The post HSBC buys ib vogt’s Australian business with 4 GW pipeline appeared first on pv magazin…",
+      "zh": {
+        "title": [
+          "HSBC buys ib vogt’s Australian business with 4 GW pipeline",
+          "汇丰银行用4 GW输油管购买ib Vogt的澳大利亚业务"
+        ],
+        "summary": [
+          "HSBC Asset Management is acquiring German developer ib vogt’s Australian business, gaining a 4 GW pipeline of solar, battery energy storage system (BESS) and hybrid projects across New South Wales, Victoria and Tasmania. The post HSBC buys ib vogt’s Australian business with 4 GW pipeline appeared first on pv magazin…",
+          "汇丰银行资产管理公司正在收购德国开发商ib Vogt的澳大利亚业务,在新南威尔士州、维多利亚州和塔斯马尼亚州获得4个太阳能、电池能源储存系统和混合项目管道。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T18:00:00.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/news/the-mid-atlantic-needs-energy-solutions-pjms-proposed-mega-queue-would-in/875835/",
+      "source": "Utility Dive",
+      "title": "The Mid-Atlantic needs energy solutions. PJM’s proposed mega queue would inject chaos.",
+      "url": "https://www.utilitydive.com/news/the-mid-atlantic-needs-energy-solutions-pjms-proposed-mega-queue-would-in/875835/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "PJM&rsquo;s proposal will slow new generation deployment and customer interconnections across the region, writes&nbsp;John Miller, the director of transmission policy at the Corporate Energy Buyers Association.",
+      "zh": {
+        "title": [
+          "The Mid-Atlantic needs energy solutions. PJM’s proposed mega queue would inject chaos.",
+          "中大西洋需要能源解决方案。 PJM提出的超大型排队将会引发混乱。"
+        ],
+        "summary": [
+          "PJM&rsquo;s proposal will slow new generation deployment and customer interconnections across the region, writes&nbsp;John Miller, the director of transmission policy at the Corporate Energy Buyers Association.",
+          "PJM的提议将减缓新一代部署和客户在整个区域的互联,"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-01T18:30:34.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/news/seia-ups-5-year-us-energy-storage-forecast-amid-industry-tailwinds/876038/",
+      "source": "Utility Dive",
+      "title": "SEIA ups 5-year US energy storage forecast amid industry tailwinds",
+      "url": "https://www.utilitydive.com/news/seia-ups-5-year-us-energy-storage-forecast-amid-industry-tailwinds/876038/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "&nbsp;Eleven states have already exceeded annual storage deployment records, according to the trade group&rsquo;s latest report. A separate market outlook hints at higher pricing in 2027, however.",
+      "zh": {
+        "title": [
+          "SEIA ups 5-year US energy storage forecast amid industry tailwinds",
+          "SEIA 5年期美国能源储存预报 工业尾风"
+        ],
+        "summary": [
+          "&nbsp;Eleven states have already exceeded annual storage deployment records, according to the trade group&rsquo;s latest report. A separate market outlook hints at higher pricing in 2027, however.",
+          "根据贸易集团的最新报告,11个州已经超过年度储存部署记录。 但是,一个单独的市场前景暗示2027年的价格会更高。"
         ]
       }
     }
   ],
   "derived": {
     "authority": "derived",
-    "items": 44,
+    "items": 46,
     "sources": 4,
-    "sourcesReporting": 4,
+    "sourcesReporting": 3,
     "byCategory": {
-      "capital": 6,
       "grid": 27,
-      "policy": 7,
-      "technology": 4
+      "policy": 12,
+      "technology": 4,
+      "capital": 3
     },
     "sourceStatus": [
       {
@@ -922,20 +962,21 @@
       {
         "source": "Energy-Storage.news",
         "homepage": "https://www.energy-storage.news/",
-        "status": "ok",
-        "items": 20
+        "status": "retained-previous",
+        "items": 20,
+        "error": "HTTP 522 <none>"
       },
       {
         "source": "Utility Dive",
         "homepage": "https://www.utilitydive.com/",
         "status": "ok",
-        "items": 6
+        "items": 5
       },
       {
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 7
+        "items": 10
       }
     ]
   },
@@ -944,6 +985,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:c5b06a6ad9146d39e0f2f34a948b968315ef0310f9e402f3a94b8265a534b5a5",
-  "envelopeChecksum": "sha256:56d473aa330b480f646977e4176fbb480e5a1c18000f1a1b5063196b88b30fd0"
+  "contentChecksum": "sha256:346950a3f9a43ad2995bec9b535f6552acf3a2005840e6cfa7c93a2e40f68e85",
+  "envelopeChecksum": "sha256:404d7a4434f11cb59385f9e5ed42a34b8bd729c3c9c6b0102fe8f9484df8b9f1"
 }

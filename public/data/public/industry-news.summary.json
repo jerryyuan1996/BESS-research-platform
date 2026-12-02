@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-11-30T19:27:06.395Z",
+  "fetchedAt": "2026-12-02T02:55:35.164Z",
   "coverage": {
-    "from": "2026-05-26T06:00:25.000Z",
-    "to": "2026-11-30T17:00:00.000Z",
+    "from": "2026-06-02T06:00:26.000Z",
+    "to": "2026-12-01T18:30:34.000Z",
     "resolution": "event",
-    "points": 44
+    "points": 46
   },
   "units": {
     "record": "published article metadata"
@@ -30,14 +30,14 @@
   "staleAfterHours": 168,
   "derived": {
     "authority": "derived",
-    "items": 44,
+    "items": 46,
     "sources": 4,
-    "sourcesReporting": 4,
+    "sourcesReporting": 3,
     "byCategory": {
-      "capital": 6,
       "grid": 27,
-      "policy": 7,
-      "technology": 4
+      "policy": 12,
+      "technology": 4,
+      "capital": 3
     },
     "sourceStatus": [
       {
@@ -49,20 +49,21 @@
       {
         "source": "Energy-Storage.news",
         "homepage": "https://www.energy-storage.news/",
-        "status": "ok",
-        "items": 20
+        "status": "retained-previous",
+        "items": 20,
+        "error": "HTTP 522 <none>"
       },
       {
         "source": "Utility Dive",
         "homepage": "https://www.utilitydive.com/",
         "status": "ok",
-        "items": 6
+        "items": 5
       },
       {
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 7
+        "items": 10
       }
     ]
   },
@@ -70,8 +71,8 @@
   "daily": [],
   "sourceSnapshot": {
     "file": "industry-news.json",
-    "contentChecksum": "sha256:c5b06a6ad9146d39e0f2f34a948b968315ef0310f9e402f3a94b8265a534b5a5",
-    "points": 44
+    "contentChecksum": "sha256:346950a3f9a43ad2995bec9b535f6552acf3a2005840e6cfa7c93a2e40f68e85",
+    "points": 46
   },
-  "summaryChecksum": "sha256:7f2769ff257ad7cb1e69cb214eedd62a6cfca637b87310fba32939cb41503513"
+  "summaryChecksum": "sha256:f3b04f86f33b1d1b4012efb794578f189eef9feb8c3dc8408d6781918f0224e4"
 }

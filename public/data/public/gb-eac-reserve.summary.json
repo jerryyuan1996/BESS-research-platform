@@ -16,14 +16,14 @@
     "notice": "Supported by National Energy SO Open Data",
     "resourceId": "3c51a666-1c33-450e-a6eb-c9b4a0c91584",
     "downloadUrl": "https://api.neso.energy/dataset/291e3c28-75f2-4a8f-b5f5-008bebaac368/resource/3c51a666-1c33-450e-a6eb-c9b4a0c91584/download/neso-response-reserve-daily-results-summary.csv",
-    "inputSha256": "7b3891a19d18983d171699221e8a1c565dbd5b9bd86fe2ac43d1309e144d08ff"
+    "inputSha256": "ff7b045d9f4d30ecfd19457414c6881b9e12a3e53a395c98c2fae9beb46aa69c"
   },
-  "fetchedAt": "2026-11-30T19:27:06.395Z",
+  "fetchedAt": "2026-12-02T02:55:35.164Z",
   "coverage": {
     "from": "2026-11-06T23:00:00.000Z",
-    "to": "2026-12-01T23:00:00.000Z",
+    "to": "2026-12-02T23:00:00.000Z",
     "resolution": "PT30M",
-    "points": 6048
+    "points": 6336
   },
   "units": {
     "price": "GBP/MW/h",
@@ -44,16 +44,16 @@
     "authority": "derived",
     "basis": "auction-clearing",
     "coverageAudit": {
-      "completeObservedEfaDays": 21,
+      "completeObservedEfaDays": 22,
       "firstEfaDay": "2026-11-07",
-      "lastEfaDay": "2026-12-01",
+      "lastEfaDay": "2026-12-02",
       "missingDays": [
         "2026-11-09",
         "2026-11-12",
         "2026-11-16",
         "2026-11-23"
       ],
-      "intervalsPerProduct": 1008,
+      "intervalsPerProduct": 1056,
       "products": [
         "NBR",
         "NQR",
@@ -144,77 +144,77 @@
       "service": "NBR",
       "serviceType": "Balancing Reserve",
       "direction": "negative",
-      "intervals": 48,
-      "hours": 24,
+      "intervals": 96,
+      "hours": 48,
       "meanClearedMW": 0,
       "volumeWeightedPrice": null,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "to": "2026-12-02T23:00:00.000Z"
     },
     {
       "period": "2026-12",
       "service": "NQR",
       "serviceType": "Quick Reserve",
       "direction": "negative",
-      "intervals": 48,
-      "hours": 24,
-      "meanClearedMW": 301.6666666666667,
-      "volumeWeightedPrice": 3.2660593922651935,
+      "intervals": 96,
+      "hours": 48,
+      "meanClearedMW": 296.28125,
+      "volumeWeightedPrice": 4.010885630910945,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "to": "2026-12-02T23:00:00.000Z"
     },
     {
       "period": "2026-12",
       "service": "NSR",
       "serviceType": "Slow Reserve",
       "direction": "negative",
-      "intervals": 48,
-      "hours": 24,
+      "intervals": 96,
+      "hours": 48,
       "meanClearedMW": 0,
       "volumeWeightedPrice": null,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "to": "2026-12-02T23:00:00.000Z"
     },
     {
       "period": "2026-12",
       "service": "PBR",
       "serviceType": "Balancing Reserve",
       "direction": "positive",
-      "intervals": 48,
-      "hours": 24,
-      "meanClearedMW": 649.9583333333334,
-      "volumeWeightedPrice": 3.0819552535418935,
+      "intervals": 96,
+      "hours": 48,
+      "meanClearedMW": 650.7083333333334,
+      "volumeWeightedPrice": 5.067066177883076,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "to": "2026-12-02T23:00:00.000Z"
     },
     {
       "period": "2026-12",
       "service": "PQR",
       "serviceType": "Quick Reserve",
       "direction": "positive",
-      "intervals": 48,
-      "hours": 24,
-      "meanClearedMW": 452.1666666666667,
-      "volumeWeightedPrice": 2.0787569111684485,
+      "intervals": 96,
+      "hours": 48,
+      "meanClearedMW": 437.4166666666667,
+      "volumeWeightedPrice": 3.435334825681082,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "to": "2026-12-02T23:00:00.000Z"
     },
     {
       "period": "2026-12",
       "service": "PSR",
       "serviceType": "Slow Reserve",
       "direction": "positive",
-      "intervals": 48,
-      "hours": 24,
-      "meanClearedMW": 2002.0625,
-      "volumeWeightedPrice": 1.0239925493501494,
+      "intervals": 96,
+      "hours": 48,
+      "meanClearedMW": 2001.8958333333333,
+      "volumeWeightedPrice": 4.098796973702012,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "to": "2026-12-02T23:00:00.000Z"
     }
   ],
   "latest": [
     {
-      "period": "2026-12-01",
+      "period": "2026-12-02",
       "service": "NBR",
       "serviceType": "Balancing Reserve",
       "direction": "negative",
@@ -222,23 +222,23 @@
       "hours": 24,
       "meanClearedMW": 0,
       "volumeWeightedPrice": null,
-      "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "from": "2026-12-01T23:00:00.000Z",
+      "to": "2026-12-02T23:00:00.000Z"
     },
     {
-      "period": "2026-12-01",
+      "period": "2026-12-02",
       "service": "NQR",
       "serviceType": "Quick Reserve",
       "direction": "negative",
       "intervals": 48,
       "hours": 24,
-      "meanClearedMW": 301.6666666666667,
-      "volumeWeightedPrice": 3.2660593922651935,
-      "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "meanClearedMW": 290.8958333333333,
+      "volumeWeightedPrice": 4.783290123898876,
+      "from": "2026-12-01T23:00:00.000Z",
+      "to": "2026-12-02T23:00:00.000Z"
     },
     {
-      "period": "2026-12-01",
+      "period": "2026-12-02",
       "service": "NSR",
       "serviceType": "Slow Reserve",
       "direction": "negative",
@@ -246,53 +246,53 @@
       "hours": 24,
       "meanClearedMW": 0,
       "volumeWeightedPrice": null,
-      "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "from": "2026-12-01T23:00:00.000Z",
+      "to": "2026-12-02T23:00:00.000Z"
     },
     {
-      "period": "2026-12-01",
+      "period": "2026-12-02",
       "service": "PBR",
       "serviceType": "Balancing Reserve",
       "direction": "positive",
       "intervals": 48,
       "hours": 24,
-      "meanClearedMW": 649.9583333333334,
-      "volumeWeightedPrice": 3.0819552535418935,
-      "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "meanClearedMW": 651.4583333333334,
+      "volumeWeightedPrice": 7.047606331947553,
+      "from": "2026-12-01T23:00:00.000Z",
+      "to": "2026-12-02T23:00:00.000Z"
     },
     {
-      "period": "2026-12-01",
+      "period": "2026-12-02",
       "service": "PQR",
       "serviceType": "Quick Reserve",
       "direction": "positive",
       "intervals": 48,
       "hours": 24,
-      "meanClearedMW": 452.1666666666667,
-      "volumeWeightedPrice": 2.0787569111684485,
-      "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "meanClearedMW": 422.6666666666667,
+      "volumeWeightedPrice": 4.886595031545742,
+      "from": "2026-12-01T23:00:00.000Z",
+      "to": "2026-12-02T23:00:00.000Z"
     },
     {
-      "period": "2026-12-01",
+      "period": "2026-12-02",
       "service": "PSR",
       "serviceType": "Slow Reserve",
       "direction": "positive",
       "intervals": 48,
       "hours": 24,
-      "meanClearedMW": 2002.0625,
-      "volumeWeightedPrice": 1.0239925493501494,
-      "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-01T23:00:00.000Z"
+      "meanClearedMW": 2001.7291666666667,
+      "volumeWeightedPrice": 7.174113422769897,
+      "from": "2026-12-01T23:00:00.000Z",
+      "to": "2026-12-02T23:00:00.000Z"
     }
   ],
   "daily": [],
   "arbitrage": null,
   "sourceSnapshot": {
     "file": "gb-eac-reserve.json",
-    "contentChecksum": "sha256:91ad31780e609c316a607090d66fc17f2613633e044da491ead25fc1d52336c3",
-    "points": 6048
+    "contentChecksum": "sha256:e103da9d292dca7bb828a9eab0058d2c294849644f740eb26c064a113f44477a",
+    "points": 6336
   },
-  "contentChecksum": "sha256:303580a668d074fe23c8b3238ce8e16307220787bb885892b38a84430a1db075",
-  "summaryChecksum": "sha256:b0355f3fafa64c9340abc8786729a389f92ebd0d33152a4f8ab10b5ee747803b"
+  "contentChecksum": "sha256:470ddc303b57b30485a8f31cca2ffe7e5cee811aeba0253d4788a9f43429de8a",
+  "summaryChecksum": "sha256:2b177bdadc131d5b5ab6df27aa873f3178ab5ef7ab1c3117aa91808d0c258baf"
 }

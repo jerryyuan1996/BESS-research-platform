@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-11-30T19:27:15.332Z",
+  "fetchedAt": "2026-12-02T02:55:44.802Z",
   "coverage": {
-    "from": "2025-11-30T20:00:00.000Z",
-    "to": "2026-11-30T22:00:00.000Z",
+    "from": "2025-12-02T03:00:00.000Z",
+    "to": "2026-12-02T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8763
+    "points": 8780
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,34 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-11-30",
-      "n": 4,
-      "mean": 1.99,
-      "min": 1.5,
-      "max": 2.5,
-      "spread": 1.99,
-      "charge": null,
-      "discharge": 1.99
-    },
-    {
-      "d": "2025-12-01",
-      "n": 24,
-      "mean": 2.52,
-      "min": 1.64,
-      "max": 4.57,
-      "spread": 2.52,
-      "charge": null,
-      "discharge": 2.52
-    },
-    {
       "d": "2025-12-02",
-      "n": 24,
-      "mean": 2.06,
+      "n": 21,
+      "mean": 2.12,
       "min": 1.5,
       "max": 3.15,
-      "spread": 2.06,
+      "spread": 2.12,
       "charge": null,
-      "discharge": 2.06
+      "discharge": 2.12
     },
     {
       "d": "2025-12-03",
@@ -3683,19 +3663,39 @@
     },
     {
       "d": "2026-11-30",
-      "n": 23,
-      "mean": 2.63,
+      "n": 24,
+      "mean": 2.6,
       "min": 1.5,
       "max": 5,
-      "spread": 2.63,
+      "spread": 2.6,
       "charge": null,
-      "discharge": 2.63
+      "discharge": 2.6
+    },
+    {
+      "d": "2026-12-01",
+      "n": 24,
+      "mean": 2.75,
+      "min": 1.3,
+      "max": 5,
+      "spread": 2.75,
+      "charge": null,
+      "discharge": 2.75
+    },
+    {
+      "d": "2026-12-02",
+      "n": 23,
+      "mean": 2.13,
+      "min": 1.52,
+      "max": 2.71,
+      "spread": 2.13,
+      "charge": null,
+      "discharge": 2.13
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-up.json",
-    "contentChecksum": "sha256:5f6b75ec9279daee9d5cbce47f2e9ac7d4665e0d19b3627bfbeec0b44efbb900",
-    "points": 8763
+    "contentChecksum": "sha256:1dcce20f0ca5fd72c6cc7ac50f56075c5a32bcf5f445dd55e6367cbbfa50be69",
+    "points": 8780
   },
-  "summaryChecksum": "sha256:058b37760a08601569382716a1a0448cf6bafb3cef79d570d648800ad0fb131d"
+  "summaryChecksum": "sha256:84f88ec62f8ad3e35e1e0452548790bf4940febec7ab4fada11b25ead0220ff6"
 }

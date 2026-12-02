@@ -13,12 +13,12 @@
     "licence": "NESO Open Data Licence",
     "attribution": "Supported by National Energy SO Open Data"
   },
-  "fetchedAt": "2026-11-30T19:27:06.395Z",
+  "fetchedAt": "2026-12-02T02:55:35.164Z",
   "coverage": {
     "from": "2023-11-02T23:00:00.000Z",
-    "to": "2026-12-01T23:00:00.000Z",
+    "to": "2026-12-02T23:00:00.000Z",
     "resolution": "EFA-block",
-    "points": 40500
+    "points": 40536
   },
   "units": {
     "price": "GBP/MW/h",
@@ -405024,6 +405024,366 @@
       "batteryMW": 480,
       "otherMW": 0,
       "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-01T23:00:00.000Z",
+      "e": "2026-12-02T03:00:00.000Z",
+      "service": "DCH",
+      "v": 1.9,
+      "clearedMW": 1367,
+      "batteryMW": 1348,
+      "otherMW": 19,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-01T23:00:00.000Z",
+      "e": "2026-12-02T03:00:00.000Z",
+      "service": "DCL",
+      "v": 1.72,
+      "clearedMW": 1392,
+      "batteryMW": 1392,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-01T23:00:00.000Z",
+      "e": "2026-12-02T03:00:00.000Z",
+      "service": "DMH",
+      "v": -3.27,
+      "clearedMW": 590,
+      "batteryMW": 558,
+      "otherMW": 32,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-01T23:00:00.000Z",
+      "e": "2026-12-02T03:00:00.000Z",
+      "service": "DML",
+      "v": 6.57,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-01T23:00:00.000Z",
+      "e": "2026-12-02T03:00:00.000Z",
+      "service": "DRH",
+      "v": -19.9,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-01T23:00:00.000Z",
+      "e": "2026-12-02T03:00:00.000Z",
+      "service": "DRL",
+      "v": 8,
+      "clearedMW": 480,
+      "batteryMW": 458,
+      "otherMW": 22,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T03:00:00.000Z",
+      "e": "2026-12-02T07:00:00.000Z",
+      "service": "DCH",
+      "v": 2.67,
+      "clearedMW": 1419,
+      "batteryMW": 1419,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T03:00:00.000Z",
+      "e": "2026-12-02T07:00:00.000Z",
+      "service": "DCL",
+      "v": 1.71,
+      "clearedMW": 1425,
+      "batteryMW": 1425,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T03:00:00.000Z",
+      "e": "2026-12-02T07:00:00.000Z",
+      "service": "DMH",
+      "v": -0.98,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T03:00:00.000Z",
+      "e": "2026-12-02T07:00:00.000Z",
+      "service": "DML",
+      "v": 6.95,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T03:00:00.000Z",
+      "e": "2026-12-02T07:00:00.000Z",
+      "service": "DRH",
+      "v": -17.91,
+      "clearedMW": 500,
+      "batteryMW": 468,
+      "otherMW": 32,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T03:00:00.000Z",
+      "e": "2026-12-02T07:00:00.000Z",
+      "service": "DRL",
+      "v": 8.65,
+      "clearedMW": 480,
+      "batteryMW": 458,
+      "otherMW": 22,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T07:00:00.000Z",
+      "e": "2026-12-02T11:00:00.000Z",
+      "service": "DCH",
+      "v": 2,
+      "clearedMW": 1362,
+      "batteryMW": 1340,
+      "otherMW": 22,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T07:00:00.000Z",
+      "e": "2026-12-02T11:00:00.000Z",
+      "service": "DCL",
+      "v": 1.62,
+      "clearedMW": 1369,
+      "batteryMW": 1369,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T07:00:00.000Z",
+      "e": "2026-12-02T11:00:00.000Z",
+      "service": "DMH",
+      "v": -2.77,
+      "clearedMW": 530,
+      "batteryMW": 498,
+      "otherMW": 32,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T07:00:00.000Z",
+      "e": "2026-12-02T11:00:00.000Z",
+      "service": "DML",
+      "v": 8.6,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T07:00:00.000Z",
+      "e": "2026-12-02T11:00:00.000Z",
+      "service": "DRH",
+      "v": -20,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T07:00:00.000Z",
+      "e": "2026-12-02T11:00:00.000Z",
+      "service": "DRL",
+      "v": 8,
+      "clearedMW": 480,
+      "batteryMW": 458,
+      "otherMW": 22,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T11:00:00.000Z",
+      "e": "2026-12-02T15:00:00.000Z",
+      "service": "DCH",
+      "v": 1.18,
+      "clearedMW": 1306,
+      "batteryMW": 1286,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T11:00:00.000Z",
+      "e": "2026-12-02T15:00:00.000Z",
+      "service": "DCL",
+      "v": 1.5,
+      "clearedMW": 1297,
+      "batteryMW": 1297,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T11:00:00.000Z",
+      "e": "2026-12-02T15:00:00.000Z",
+      "service": "DMH",
+      "v": -2.08,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T11:00:00.000Z",
+      "e": "2026-12-02T15:00:00.000Z",
+      "service": "DML",
+      "v": 6.71,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T11:00:00.000Z",
+      "e": "2026-12-02T15:00:00.000Z",
+      "service": "DRH",
+      "v": -20,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T11:00:00.000Z",
+      "e": "2026-12-02T15:00:00.000Z",
+      "service": "DRL",
+      "v": 21.6,
+      "clearedMW": 480,
+      "batteryMW": 458,
+      "otherMW": 22,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T15:00:00.000Z",
+      "e": "2026-12-02T19:00:00.000Z",
+      "service": "DCH",
+      "v": 4,
+      "clearedMW": 1372,
+      "batteryMW": 1347,
+      "otherMW": 25,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T15:00:00.000Z",
+      "e": "2026-12-02T19:00:00.000Z",
+      "service": "DCL",
+      "v": 4.44,
+      "clearedMW": 1370,
+      "batteryMW": 1370,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T15:00:00.000Z",
+      "e": "2026-12-02T19:00:00.000Z",
+      "service": "DMH",
+      "v": -0.69,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T15:00:00.000Z",
+      "e": "2026-12-02T19:00:00.000Z",
+      "service": "DML",
+      "v": 15,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T15:00:00.000Z",
+      "e": "2026-12-02T19:00:00.000Z",
+      "service": "DRH",
+      "v": -17.92,
+      "clearedMW": 499,
+      "batteryMW": 499,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T15:00:00.000Z",
+      "e": "2026-12-02T19:00:00.000Z",
+      "service": "DRL",
+      "v": 26.33,
+      "clearedMW": 480,
+      "batteryMW": 463,
+      "otherMW": 17,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T19:00:00.000Z",
+      "e": "2026-12-02T23:00:00.000Z",
+      "service": "DCH",
+      "v": 0.52,
+      "clearedMW": 1301,
+      "batteryMW": 1264,
+      "otherMW": 37,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T19:00:00.000Z",
+      "e": "2026-12-02T23:00:00.000Z",
+      "service": "DCL",
+      "v": 4.36,
+      "clearedMW": 1329,
+      "batteryMW": 1329,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T19:00:00.000Z",
+      "e": "2026-12-02T23:00:00.000Z",
+      "service": "DMH",
+      "v": -3.42,
+      "clearedMW": 590,
+      "batteryMW": 590,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T19:00:00.000Z",
+      "e": "2026-12-02T23:00:00.000Z",
+      "service": "DML",
+      "v": 14.76,
+      "clearedMW": 530,
+      "batteryMW": 510,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T19:00:00.000Z",
+      "e": "2026-12-02T23:00:00.000Z",
+      "service": "DRH",
+      "v": -20,
+      "clearedMW": 499,
+      "batteryMW": 499,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-02T19:00:00.000Z",
+      "e": "2026-12-02T23:00:00.000Z",
+      "service": "DRL",
+      "v": 22.06,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
     }
   ],
   "derived": {
@@ -407949,79 +408309,79 @@
         "month": "2026-12",
         "service": "DCH",
         "basis": "clearing",
-        "blocks": 6,
-        "price": 0.8206873560431567,
-        "clearedMW": 1374.8333333333333,
-        "batteryMW": 1358.3333333333333,
-        "otherMW": 16.5,
+        "blocks": 12,
+        "price": 1.440246702491451,
+        "clearedMW": 1364.6666666666667,
+        "batteryMW": 1346.1666666666667,
+        "otherMW": 18.5,
         "missingTechnology": 0,
         "from": "2026-11-30T23:00:00.000Z",
-        "to": "2026-12-01T23:00:00.000Z"
+        "to": "2026-12-02T23:00:00.000Z"
       },
       {
         "month": "2026-12",
         "service": "DCL",
         "basis": "clearing",
-        "blocks": 6,
-        "price": 2.0165109559354684,
-        "clearedMW": 1384.3333333333333,
-        "batteryMW": 1384.3333333333333,
+        "blocks": 12,
+        "price": 2.281698811256671,
+        "clearedMW": 1374,
+        "batteryMW": 1374,
         "otherMW": 0,
         "missingTechnology": 0,
         "from": "2026-11-30T23:00:00.000Z",
-        "to": "2026-12-01T23:00:00.000Z"
+        "to": "2026-12-02T23:00:00.000Z"
       },
       {
         "month": "2026-12",
         "service": "DMH",
         "basis": "clearing",
-        "blocks": 6,
-        "price": -2.9455676988463875,
-        "clearedMW": 549,
-        "batteryMW": 527.6666666666666,
-        "otherMW": 21.333333333333332,
+        "blocks": 12,
+        "price": -2.594085532302093,
+        "clearedMW": 549.5,
+        "batteryMW": 533.5,
+        "otherMW": 16,
         "missingTechnology": 0,
         "from": "2026-11-30T23:00:00.000Z",
-        "to": "2026-12-01T23:00:00.000Z"
+        "to": "2026-12-02T23:00:00.000Z"
       },
       {
         "month": "2026-12",
         "service": "DML",
         "basis": "clearing",
-        "blocks": 6,
-        "price": 7.813800582712853,
-        "clearedMW": 514.8333333333334,
-        "batteryMW": 510.6666666666667,
-        "otherMW": 4.166666666666667,
+        "blocks": 12,
+        "price": 8.783464961967956,
+        "clearedMW": 514.9166666666666,
+        "batteryMW": 511.1666666666667,
+        "otherMW": 3.75,
         "missingTechnology": 0,
         "from": "2026-11-30T23:00:00.000Z",
-        "to": "2026-12-01T23:00:00.000Z"
+        "to": "2026-12-02T23:00:00.000Z"
       },
       {
         "month": "2026-12",
         "service": "DRH",
         "basis": "clearing",
-        "blocks": 6,
-        "price": -17.17449149716572,
-        "clearedMW": 499.8333333333333,
-        "batteryMW": 494.5,
+        "blocks": 12,
+        "price": -18.23134567283642,
+        "clearedMW": 499.75,
+        "batteryMW": 494.4166666666667,
         "otherMW": 5.333333333333333,
         "missingTechnology": 0,
         "from": "2026-11-30T23:00:00.000Z",
-        "to": "2026-12-01T23:00:00.000Z"
+        "to": "2026-12-02T23:00:00.000Z"
       },
       {
         "month": "2026-12",
         "service": "DRL",
         "basis": "clearing",
-        "blocks": 6,
-        "price": 12.278333333333332,
+        "blocks": 12,
+        "price": 14.025833333333335,
         "clearedMW": 480,
-        "batteryMW": 480,
-        "otherMW": 0,
+        "batteryMW": 471.25,
+        "otherMW": 8.75,
         "missingTechnology": 0,
         "from": "2026-11-30T23:00:00.000Z",
-        "to": "2026-12-01T23:00:00.000Z"
+        "to": "2026-12-02T23:00:00.000Z"
       }
     ],
     "missingTechnologyBlocks": 0
@@ -408034,6 +408394,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 72,
-  "contentChecksum": "sha256:77c9caa235fd48591bbcdc66bd577b644fc494eeeade8217875ec9a363f38577",
-  "envelopeChecksum": "sha256:dcbef06b6a55332f80e7192b684dfad969ee878c5f3a4769df13703948780f8e"
+  "contentChecksum": "sha256:fdcc9a784dc1040fcf485b31da891271b2f2d3194fc39cb616a152c7557c9e8c",
+  "envelopeChecksum": "sha256:603147fc186e1a8353f778fc2b19a4390bc5a14b64e5c2040bf846ef8a8bf9d4"
 }
