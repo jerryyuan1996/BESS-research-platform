@@ -1,3 +1,7 @@
+import OUTLOOK_tokyo from '../../../marketOutlook/data/jp_tokyo.js';
+import OUTLOOK_kyushu from '../../../marketOutlook/data/jp_kyushu.js';
+import OUTLOOK_hokkaido from '../../../marketOutlook/data/jp_hokkaido.js';
+const CURRENT_MARKET_OUTLOOKS = { tokyo: OUTLOOK_tokyo, kyushu: OUTLOOK_kyushu, hokkaido: OUTLOOK_hokkaido };
 /* Japan — the `home` section.
    Cut by line range from the single-file sections.js; the body below is verbatim.
    See docs/p1-sections-rollout.md and scripts/split-market-sections.mjs. */
@@ -65,8 +69,7 @@ export function create(api){
                                       '机构投资人导览 — 六个问题，一条决策路径'],
         badges: ['official'], live: false, blocks: [
         { t: 'band-story', b: ['Core storyline', '核心叙事'],
-          text: ['Japan gives a battery more monetization channels than any other market in this platform — day-ahead and intraday energy, five balancing products, an annual Capacity Market and a long-term decarbonization auction. That national optionality is not an underwriting argument. What decides the investment is area-price capture and grid deliverability, and those are regional. Tokyo, Kyushu and Hokkaido share one rulebook and present three different storage problems.',
-                 '日本为储能提供了本平台中最多的变现渠道 — 日前与日内电能量、五类调整力品种、年度容量市场以及长期脱碳电源拍卖。但这种全国层面的可选性并不构成承销依据。真正决定投资的是区域价格兑现与电网可交付性，而二者均属区域范畴。东京、九州与北海道共享同一规则体系，却呈现三种不同的储能问题。'] },
+          text: CURRENT_MARKET_OUTLOOKS[region()]?.summary || ['Tokyo, Kyushu and Hokkaido share national rules but differ in electricity demand, renewable surplus and charging access. Read each region separately before choosing a project.', '东京、九州与北海道共用全国规则，但用电需求、风光富余和充电条件各不相同。选择项目之前，需要分别判断各地区。'], outlook: CURRENT_MARKET_OUTLOOKS[region()] },
         { t: 'walk', items: [
           ['01', ['National architecture', '全国架构'], ['Which revenue markets can a Japanese BESS access?', '日本储能可进入哪些收入市场？'], 'capacity'],
           ['02', ['Regional economics', '区域经济性'], ['Is Tokyo, Kyushu or Hokkaido the better regime for this strategy?', '就该策略而言，东京、九州还是北海道更优？'], 'energy'],

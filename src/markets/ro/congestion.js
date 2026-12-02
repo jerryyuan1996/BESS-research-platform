@@ -105,14 +105,14 @@ export const RO_CONGESTION = {
       metrics: [
         { label: ['Storage needed to integrate planned renewables', '整合规划新能源所需储能'],
           value: ['10–20 GWh by 2030', '2030年前10–20GWh'], period: ['Transelectrica estimate', 'Transelectrica估算'] },
-        { label: ['Installed today', '当前已装机'],
+        { label: ['Installed at the August 2026 reference date', '2026年8月参考时点的安装容量'],
           value: ['≈2 GWh (989 MW / 1,975 MWh)', '约2GWh（989MW／1,975MWh）'], period: ['1 August 2026', '2026年8月1日'] },
       ],
       capture: {
         mechanism: CAPTURE.ACCESS_AUCTION,
         text: [
-          'A ten- to twenty-fold gap between what the operator says the system needs and what exists. That is the demand-side case for Romanian storage, and it is the operator\'s own number rather than a developer\'s.',
-          '运营商所述系统需求与现有装机之间存在十至二十倍的缺口。这构成罗马尼亚储能的需求侧论据，且该数字来自运营商本身而非开发商。',
+          'Transelectrica subsequently reported 2.312 GWh and 1,161.99 MW installed on 1 October 2026. The 2030 estimate concerns system integration. Assess remaining needs by duration, grid location and commercially qualified supply.',
+          'Transelectrica随后报告，2026年10月1日储能已安装2.312 GWh、1,161.99 MW。2030年估算针对系统消纳需求，应按时长、接网位置及已具备商业资格的供给评估剩余缺口。',
         ],
       },
       relief: {
@@ -127,8 +127,8 @@ export const RO_CONGESTION = {
         'Read this one against Romania\'s own services curve rather than as standalone upside. The platform already decays the ancillary leg to roughly a third by year five on a >9 GW pipeline; a 10–20 GWh storage requirement is the same buildout seen from the system\'s side. The requirement and the saturation are one forecast, not two, and only the saturation is currently priced.',
         '应将该数据与罗马尼亚自身的系统服务衰减曲线对照阅读，而非视为独立的上行空间。本平台已基于超过9GW的管线，将辅助服务收入在第五年衰减至约三分之一；10–20GWh的储能需求正是同一建设浪潮的系统侧视角。需求与饱和属同一预测的两面，而当前仅对饱和进行了定价。',
       ],
-      source: 'Transelectrica storage integration assessment',
-      sourceUrl: URL.anre,
+      source: 'Transelectrica Q3 2026 report — installed storage, 1 October (pp. 24–25)',
+      sourceUrl: 'https://www.transelectrica.ro/documents/10179/25023482/Raport_ASF_T3_2026_RO.pdf/f0c95559-4c63-4829-af55-888e5bfe67e3',
     },
   ],
 };

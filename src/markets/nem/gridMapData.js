@@ -31,7 +31,7 @@ const URL = {
   pec: 'https://www.aemo.com.au/initiatives/major-programs/nem-reform-program/nem-reform-program-initiatives/project-energyconnect-market-integration-project',
   marinus: 'https://www.marinuslink.com.au/',
   copperstring: 'https://www.powerlink.com.au/projects/copperstring',
-  snowy: 'https://www.snowyhydro.com.au/snowy-20/about/',
+  snowy: 'https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2026/december-2026-update-to-the-2026-esoo.pdf',
   atlas: 'https://github.com/topojson/world-atlas',
 };
 
@@ -106,11 +106,12 @@ const points = [
     'AEMO 2026 ISP', URL.isp, { operatingCapacity:['Brown-coal fleet, closure dates published by owners','褐煤机组，业主已公布关停日期'] }),
 
   labelled('snowy', ['Snowy 2.0', '雪山2.0'], [148.40, -35.90], 'generation', ['Pumped hydro', '抽水蓄能'], ['future'],
-    ['2,200 MW of pumped hydro currently stranded behind the southern NSW constraint that HumeLink is built to relieve.',
-     '2,200MW抽水蓄能目前受困于新南威尔士南部约束之后，而HumeLink正是为缓解该约束而建。'],
-    ['This is the competitor a southern NSW battery inherits when the constraint clears. Relief and new competition arrive on the same date.',
-     '这是约束解除后新南威尔士南部储能将面对的竞争者。缓解与新增竞争在同一天到来。'],
-    'Snowy Hydro', URL.snowy, { plannedCapacity:['2,200 MW, unlocked by HumeLink','2,200MW，由HumeLink释放'], size:1.2, labelAnchor:'end' }),
+    ['The 2,200 MW Snowy 2.0 pumped-hydro project is scheduled to commission six units progressively from March to September 2029.',
+     'Snowy 2.0抽蓄项目规划装机2,200兆瓦，六台机组计划在2029年3月至9月分批调试。'],
+    ['Competition in southern NSW depends on the output available from each unit and on HumeLink transfer capability during the relevant hours. Both schedules matter for a battery opening in winter 2029.',
+     '新州南部的实际竞争取决于各机组可用出力及相应时段HumeLink的输送能力。评估2029年冬季投运的电池，应分别核实两项工程的进度。'],
+    'AEMO December 2026 ESOO update', URL.snowy, { plannedCapacity:['2,200 MW planned in stages, effective transfer depends on HumeLink','规划2,200兆瓦，分批投产，外送能力受HumeLink约束'], size:1.2, labelAnchor:'end' }),
+
 
   point('cwo-renewables', ['Central-West Orana wind and solar', '中西部奥拉纳风电与光伏'], [149.10, -32.40], 'generation', ['Wind and solar', '风电与光伏'], ['current','future'],
     ['7.7 GW of wind and solar to be connected by the Central-West Orana REZ transmission project.',
@@ -568,7 +569,7 @@ const sourceCatalog = [
   { id:'nem-map-pec', owner:'AEMO', title:'Project EnergyConnect', url:URL.pec, format:'HTML', cadence:'Project milestones', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-01' },
   { id:'nem-map-marinus', owner:'Marinus Link Pty Ltd', title:'Marinus Link', url:URL.marinus, format:'HTML', cadence:'Project milestones', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-01' },
   { id:'nem-map-copperstring', owner:'Powerlink Queensland', title:'CopperString', url:URL.copperstring, format:'HTML', cadence:'Project milestones', licence:'Queensland Government reuse terms', automation:'C', checkedAt:'2026-08-01' },
-  { id:'nem-map-snowy', owner:'Snowy Hydro', title:'Snowy 2.0', url:URL.snowy, format:'HTML', cadence:'Project milestones', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-01' },
+  { id:'nem-map-snowy', owner:'AEMO', title:'December update to the 2026 NEM Electricity Statement of Opportunities', url:URL.snowy, format:'PDF', cadence:'Project milestones', licence:'AEMO reuse terms', automation:'C', checkedAt:'2026-12-01' },
   { id:'nem-map-boundary', owner:'Natural Earth via world-atlas', title:'Countries 110m', url:URL.atlas, format:'TopoJSON', cadence:'Periodic', licence:'Public domain (Natural Earth)', automation:'B', checkedAt:'2026-08-01' },
 ];
 

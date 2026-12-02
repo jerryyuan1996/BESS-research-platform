@@ -14,10 +14,10 @@ const M = {
   dataDate: HISTORY_DATA.dataDate,
   modelVersion: HISTORY_DATA.modelVersion,
   title: ['Spain Battery Investment Dashboard', '西班牙储能投资看板'],
-  sub: ['A solar evening spread a four-hour battery is built for, a fleet still under 0.2 GW, and a capacity market in law with no auction yet: what trading pays, how fast the fleet takes it back, and what the capacity market might add.',
-        '四小时储能正对应的光伏晚间价差、仍不足0.2GW的储能机组，以及已立法但尚未拍卖的容量市场：交易收入多少、机组增长会收回多少，以及容量市场可能增加什么。'],
-  nextMilestone: ['Next milestone: the first capacity auction\'s call, with battery firmness coefficients (expected Q1 2027), and REE\'s balancing prices (gate ES-3)',
-                  '下一里程碑：首次容量拍卖的公告及电池可靠性系数（预计2027年一季度），以及REE平衡服务价格（研究缺口ES-3）'],
+  sub: ['Midday solar and evening demand create a shifting opportunity. Project returns depend on the deliverable spread, competing storage and a separate mainland capacity award.',
+        '午间光伏与傍晚用电形成错峰机会，项目收入取决于可执行价差、同期储能竞争及半岛容量市场的单独授标。'],
+  nextMilestone: ['Track the mainland capacity-auction notice, the firm-capacity factors for batteries, and published auction results. The order leaves these to each call.',
+                  '跟踪半岛容量拍卖正式公告、电池可靠容量系数及中标结果。相关参数由每轮招标具体确定。'],
   footerNote: ['Public sources read 29 October 2026: OMIE\'s day-ahead files, the BOE order creating the capacity market, REE\'s system report and battery counts, and MITECO\'s PINALM award.',
                '公开来源于2026年10月29日核阅：OMIE日前电价文件、设立容量市场的BOE法令、REE系统报告与电池统计，以及MITECO的PINALM资助结果。'],
   seedWarn: ['The trading line is perfect foresight on day-ahead prices alone, restated along a fleet path fitted on another market. Intraday and balancing revenue are not counted, and the capacity market pays nothing until an auction clears.',
@@ -52,7 +52,7 @@ const M = {
   },
 
   /* ---- grants ---------------------------------------------------------------- */
-  pinalm: { aidM: 818.3, projects: 126, hybrid: 69, standalone: 39, thermal: 15, pumped: 3, gw: 2.2, gwh: 9.4, deadline: '2029-12-31', capKWh: 250, capKWhGridForming: 300 },
+  pinalm: { update: { aidM: 826, projects: 130 }, aidM: 818.3, projects: 126, hybrid: 69, standalone: 39, thermal: 15, pumped: 3, gw: 2.2, gwh: 9.4, deadline: '2029-12-31', capKWh: 250, capKWhGridForming: 300 },
   guaranteePerKW: 40,
 
   /* The dashboard Investment Lab. Reconciles to the comparison archetype: a

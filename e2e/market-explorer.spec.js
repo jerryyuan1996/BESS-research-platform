@@ -3,8 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import { markets } from '../src/markets/registry.js';
 import { readResearch } from '../scripts/research/coverage.mjs';
 import { gridMapForMarket } from '../src/markets/gridMapRegistry.js';
-import { CORE_STORYLINE } from '../src/markets/ro/coreStoryline.js';
-import { CORE_STORYLINE_TEXT as WA_STORYLINE } from '../src/markets/wa/coreStoryline.js';
+import { loadMarketOutlook } from '../src/marketOutlook/load.js';
 import { conciseResearchSpec } from '../src/markets/_shared/conciseResearch.js';
 import { SITE_VALUE } from '../src/acquisition/siteValue.js';
 
@@ -41,14 +40,11 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
     const narrative = overview.locator('.public-core-storyline');
     await expect(narrative).toHaveAttribute('aria-busy','false');
     await expect(narrative).toHaveAttribute('data-storyline-market',id);
-    if (id==='ro') {
-      for (const pair of Object.values(CORE_STORYLINE)) await expect(narrative).toContainText(text(pair));
-    } else {
-      const core = owner==='wa' ? WA_STORYLINE : walk(original[lang].find(r=>r.market===owner&&r.lens===(region||null)&&r.section==='home').units.flatMap(u=>u.blocks)).find(b=>b.t==='band-story')?.text
-        || (await import('../src/markets/'+owner+'/data.js')).M.overall?.rationale;
-      expect(core, id+' has its own core storyline').toBeTruthy();
-      expect(normalize(await narrative.innerText())).toContain(normalize(text(core)));
-    }
+    const record = await loadMarketOutlook(id);
+    await expect(narrative.locator('.outlook-headline')).toHaveText(text(record.headline));
+    await expect(narrative.locator('.outlook-summary')).toHaveText(text(record.summary));
+    const conclusions = overview.locator('[data-conclusions-market="' + id + '"]');
+    await expect(conclusions.locator('.outlook-finding dd')).toHaveText(record.logics.map(logic => text(logic.reading)));
     await expect(overview.locator('.public-history,.public-logic,.public-condition')).toHaveCount(0);
     const nav = page.locator('.market-reading-nav');
     await expect(nav).toBeVisible();
@@ -66,11 +62,13 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
       await expect(context).toHaveAttribute('data-context-map',map.id);
       for (const field of ['kicker','thesis','implication']) await expect(context).toContainText(text(current[field]));
     }
-    const contextBox=await context.boundingBox(), copyBox=await overview.locator('.public-overview-copy').boundingBox();
-    const triggerBox=await overview.locator('.public-story-trigger').boundingBox();
-    expect(contextBox.y-copyBox.y-copyBox.height).toBeLessThanOrEqual(25);
-    expect(triggerBox.y-contextBox.y-contextBox.height).toBeGreaterThanOrEqual(0);
-    expect(triggerBox.y-contextBox.y-contextBox.height).toBeLessThanOrEqual(21);
+    const [findingBox,copyBox,mapBox]=await overview.evaluate(section =>
+      ['[data-conclusions-market]', '.public-core-storyline', '.market-overview-geography']
+        .map(selector => section.querySelector(selector).getBoundingClientRect().toJSON()));
+    expect(Math.abs(findingBox.x-copyBox.x)).toBeLessThan(2);
+    expect(Math.abs(findingBox.x+findingBox.width-mapBox.x-mapBox.width)).toBeLessThan(2);
+    if (info.project.name==='desktop') expect(Math.abs(copyBox.y-mapBox.y)).toBeLessThan(2);
+    else expect(mapBox.y).toBeGreaterThanOrEqual(findingBox.y+findingBox.height);
     await expect(page.locator('#revenue-drivers .ix-research-context')).toHaveCount(0);
     {
       await expect(overview.locator('.public-history,.public-logic,.public-condition')).toHaveCount(0);

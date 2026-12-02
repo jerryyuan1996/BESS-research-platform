@@ -99,7 +99,7 @@ export function create(api){
         { t: 'sub', text: ['Hokkaido — HEPCO Network', '北海道 — 北海道电力网络'] },
         { t: 'list', items: [
           [['5 concurrent studies per operator from 1 Aug 2026 — the tightest in the set', '自2026年8月1日起每家业者5项并发检讨 — 为样本中最严'], null],
-          [['Charging-control early-connection scheme covered 27 specified systems as of 10 Apr 2026', '充电控制早期并网机制截至2026年4月10日覆盖27个指定系统'], null],
+          [['HEPCO listed 27 grid systems on 10 April 2026 and 28 on 23 October. Some systems await future energisation.', '北海道电力网络4月10日列有27个可限充提前接入的电网区域，10月23日更新为28个，其中部分区域尚待投运。'], null],
           [['Hokkaido–Honshu 0.9 GW today, approved 1.2 GW by FY2027-end', '北海道—本州现为0.9GW，已批准至2027财年末扩容至1.2GW'], null],
           [['Verified output control on 36 days, Mar–May 2026', '2026年3–5月已核验弃电36天'], null],
         ] },
@@ -113,16 +113,18 @@ export function create(api){
           num: [5],
           rows: M.reinforcements.map(x => {
             const k = M.planClasses.find(c => c.id === x.cls);
-            return [{ b: x.n }, x.region, [x.operator, x.operator], { chip: k.c, text: k.n }, x.scope, String(x.year), x.status];
+            return [{ b: x.n }, x.region, [x.operator, x.operator], { chip: k.c, text: k.n }, x.scope, x.year == null ? L(['Undated', '日期待定']) : String(x.year), x.status];
           }) },
         { t: 'cap', text: ['Every intertie reinforcement that bears on the three regions in this dashboard, by OCCTO planning stage. National rather than regional, because each region\'s curtailment sits behind a different intertie: Hokkaido behind the Hokkaido–Honshu links, Kyushu behind Kanmon, Tokyo behind the 50/60 Hz frequency converters.',
           '按OCCTO规划阶段列出的、与本看板三个区域相关的全部联络线增容工程。之所以按全国而非区域组织，是因为各区域的弃电对应不同的联络线：北海道对应北海道—本州各线路，九州对应关门断面，东京对应50/60赫兹变频设备。'] },
         { t: 'table', head: [['Planning stage', '规划阶段'], ['What it does and does not confer', '其赋予与不赋予的内容']],
           rows: M.planClasses.map(k => [{ chip: k.c, text: k.n }, k.d]) },
-        { t: 'why', text: ['Put this table next to the curtailment days and the regional ranking changes shape. Kyushu\'s ' + O.curtailKyushuDays + ' verified curtailment days are the worst in the set, and the reinforcement that would fix them — Kanmon — is planned for the end of FY2038, with an acceleration target of FY2036. That is beyond any reasonable holding period, so Kyushu curtailment should be modelled as a permanent feature of the asset rather than a window that closes. Hokkaido is the opposite case in the near term and the same case beyond it: the 0.9 to 1.2 GW uprate is approved and dated for FY2027, but the ~2 GW Japan Sea HVDC that would actually change Hokkaido economics has not even fixed its delivery entity. Tokyo is the least exposed, because the frequency-converter expansion is approved, dated and modest in what it changes. The ranking that matters is therefore not curtailment today but how far each region\'s relief sits from a date.',
-          '将本表与弃电天数并置，区域排序的形态就会改变。九州已核验的' + O.curtailKyushuDays + '天弃电为样本中最差，而能够解决该问题的增容工程 — 关门断面 — 计划于2038财年末投运，加速目标为2036财年。这已超出任何合理的持有期，因此九州弃电应作为资产的永久特征建模，而非一个会关闭的窗口。北海道在近期属相反情形，而在更长期则属相同情形：0.9GW至1.2GW的扩容已批准并定于2027财年，但真正能改变北海道经济性的约2GW日本海高压直流线路甚至尚未确定交付主体。东京敞口最小，因为变频设备扩容已获批准、有明确日期，且其改变的幅度有限。因此真正重要的排序，不是当下的弃电水平，而是各区域的缓解措施距离一个确定日期还有多远。'],
-          sig: ['Rank by distance to a date, not by curtailment', '按距离确定日期的远近排序，而非按弃电水平'] },
-        { t: 'src', src: SRC.occtoMasterPlan, use: ['Interconnector reinforcements by planning stage and their published in-service targets', '按规划阶段列示的联络线增容工程及其公布的投运目标'] },
+        { t: 'why', text: ['Kyushu’s planned 1 GW of additional Kanmon transfer targets March 2039. Through 2027–29, test actual export capacity, local charging rights and evening discharge opportunities. Hokkaido’s existing link targets a 300 MW uprate by March 2028. Tokyo–Chubu equipment enters in stages, with full works due in November 2031. Each project needs its own hourly comparison.',
+          '关门联络线规划增容1吉瓦，目标为2039年3月。在2027—2029年应逐时核对九州实际外送能力、站点充电条件及晚间放电机会。北海道既有联络线增容300兆瓦的目标为2028年3月。东京—中部设备分期投用，整体工程目标为2031年11月。各站点须按自身可运行时段比较。'],
+          sig: ['Regional transfer and site charging rights', '区域输电与站点充电条件'] },
+        { t: 'src', src: { file: 'OCCTO — Progress on regional grid reinforcement plans', status: ['Official progress report', '官方进展报告'], date: '26 Nov 2026', cy: 'Progress through September 2026, pp. 1–7', url: 'https://www.occto.or.jp/assets/iinkai/kouikikeitouseibi/106/seibi_106_04_01.pdf.pdf' }, use: ['Dated scope and delivery target of each approved intertie', '获批联络线的规模及工期目标'] },
+        { t: 'src', src: { file: 'OCCTO — Hokkaido–Honshu Japan Sea route proposal timetable', status: ['Official procurement notice', '官方征集公告'], date: '24 Dec 2025', cy: 'Submission deadline for the implementation proposal', url: 'https://www.occto.or.jp/news/kouikikeitou_seibikeikaku_higashi-area_20241030_renkeisetsubi_jissi_boshu_jisshian.html' }, use: ['Proposals due on 25 December 2026', '实施方案须在2026年12月25日前提交'] },
+        { t: 'src', src: { file: 'Hokkaido Electric Power Network — Early grid connection with charging control', status: ['Official network notice', '电网官方公告'], date: '23 Oct 2026', cy: 'Eligible grid systems and their energisation dates', url: 'https://www.hepco.co.jp/network/info/info2026/1253223_2078.html' }, use: ['Updated scope of charging controls', '限充提前接网的最新适用范围'] },
         { t: 'src', src: SRC.hokkaidoHonshu, use: ['The approved Hokkaido–Honshu uprate and its delivery year', '已批准的北海道—本州扩容工程及其交付年份'] },
       ] },
     ] };

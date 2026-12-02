@@ -8,7 +8,7 @@ test.beforeEach(async({page})=>{
  await mkdir(dir,{recursive:true});
 });
 test('quantified perspectives retain selection, show route-applicable limits and respond on mobile',async({page},info)=>{
- await page.goto('/');const panel=page.locator('.ix-perspectives');
+ await page.goto('/briefing');const panel=page.locator('.ix-perspectives');
  await expect(panel.locator('.ix-perspective-capital')).toHaveCount(4);
  await expect(panel.locator('article').filter({has:page.locator('[data-perspective=infraFund]')})).toContainText('$30m – $300m');
  const developer=panel.locator('article').filter({has:page.locator('[data-perspective=developer]')});

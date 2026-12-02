@@ -12,7 +12,7 @@ import boundary from './sa-boundary.json' with { type: 'json' };
 
 const URL = {
   group1: 'https://www.pv-magazine.com/2026/08/25/saudi-arabia-awards-1-16-billion-for-8-gwh-of-battery-storage/',
-  group2: 'https://www.ess-news.com/2026/07/03/saudi-arabia-qualifies-27-companies-for-second-bess-tender/',
+  group2: 'https://pb.com.sa/',
   acwa: 'https://www.zawya.com/en/sponsored-content/saudi-energy-acwa-sign-contracts-for-3-bess-projects-in-saudi-arabia-465213',
   engie: 'https://www.saudigulfprojects.com/2026/08/engie-and-haji-abdullah-alireza-sign-agreement-for-500-mw-al-khushaybi-battery-storage-project-in-saudi-arabia/',
   grid: 'https://reglobal.org/transmission-ties-saudi-arabias-regional-connections/',
@@ -54,24 +54,24 @@ const points = [
 
   point('madinah', ['Madinah province — one site', '麦地那省 — 一个场址'], [39.61, 24.47], 'generation',
     ['Tendered storage, 4 h', '招标中储能，4小时'], ['future'],
-    ['Group 2: Al-Henakiyah, 500 MW for four hours; bids due 12 November 2026. Marker at Madinah, not at the site.',
-     '第二组：Al-Henakiyah，500MW、四小时；2026年11月12日截标。标记位于麦地那市，并非场址位置。'],
-    ['Open to the 27 prequalified bidders.', '向27家通过资格预审的投标人开放。'],
-    'ESS News — 27 prequalified for Group 2', URL.group2,
+    ['Group 2 specifies 500 MW for four hours at Al-Henakiyah. The marker represents Madinah province.',
+     '第二批采购所列Al-Henakiyah为500兆瓦、四小时。地图标记用于表示麦地那省。'],
+    ['SPPC published a qualified-applicants notice. A site award still needs buyer confirmation.', 'SPPC已公布合格申请人公告，场址授标仍待采购方确认。'],
+    'SPPC — Group 2 qualification notice', URL.group2,
     { plannedCapacity: ['500 MW / 2,000 MWh', '500MW/2,000MWh'] }),
 
   point('eastern', ['Eastern Province — one site', '东部省 — 一个场址'], [50.10, 26.43], 'generation',
     ['Tendered storage, 4 h', '招标中储能，4小时'], ['future'],
     ['Group 2: Sadawi, 500 MW for four hours. Marker at Dammam, not at the site.',
      '第二组：Sadawi，500MW、四小时。标记位于达曼，并非场址位置。'],
-    ['The only SPPC storage site procured so far in the east.', 'SPPC迄今在东部采购的唯一储能场址。'],
-    'ESS News — 27 prequalified for Group 2', URL.group2,
+    ['The Group 2 procurement lists one site in Eastern Province.', '第二批采购在东部省列有一个场址。'],
+    'SPPC — Group 2 qualification notice', URL.group2,
     { plannedCapacity: ['500 MW / 2,000 MWh', '500MW/2,000MWh'] }),
 ];
 
 const sourceCatalog = [
   { id: 'sa-map-group1', owner: 'pv magazine', title: 'Saudi Arabia awards $1.16 billion for 8 GWh of battery storage', url: URL.group1, format: 'HTML', cadence: 'One-off', licence: 'Private use (publisher terms)', automation: 'C', checkedAt: '2026-10-29' },
-  { id: 'sa-map-group2', owner: 'ESS News', title: 'Saudi Arabia qualifies 27 companies for second BESS tender', url: URL.group2, format: 'HTML', cadence: 'One-off', licence: 'Private use (publisher terms)', automation: 'C', checkedAt: '2026-10-29' },
+  { id: 'sa-map-group2', owner: 'Saudi Power Procurement Company', title: 'Qualified applicants for Group 2 battery energy storage projects, 30 June 2026', url: URL.group2, format: 'HTML', cadence: 'Per procurement round', licence: 'Publisher reuse terms', automation: 'C', checkedAt: '2026-12-01' },
   { id: 'sa-map-acwa', owner: 'Zawya', title: 'Saudi Energy, ACWA sign contracts for 3 BESS projects', url: URL.acwa, format: 'HTML', cadence: 'One-off', licence: 'Publisher reuse terms', automation: 'C', checkedAt: '2026-10-29' },
   { id: 'sa-map-engie', owner: 'Saudi Gulf Projects', title: 'ENGIE and Haji Abdullah Alireza — Al Khushaybi', url: URL.engie, format: 'HTML', cadence: 'One-off', licence: 'Publisher reuse terms', automation: 'C', checkedAt: '2026-10-29' },
   { id: 'sa-map-grid', owner: 'REGlobal', title: 'Transmission ties: Saudi Arabia\'s regional connections', url: URL.grid, format: 'HTML', cadence: 'One-off', licence: 'Publisher reuse terms', automation: 'C', checkedAt: '2026-10-29' },
@@ -101,9 +101,9 @@ export const SA_GRID_MAP = {
     future: {
       label: ['Tendering · 2026–27', '招标中 · 2026–27'],
       kicker: ['Group 2: 3 GW / 12 GWh', '第二组：3GW/12GWh'],
-      thesis: ['Six more 500 MW sites, bids due 12 November 2026, against a national target of 48 GWh by 2030.',
-               '另外六个500MW场址，2026年11月12日截标，对应2030年全国48GWh目标。'],
-      implication: ['The likeliest place a fee is published.', '最可能公布付费之处。'],
+      thesis: ['Group 2 specifies six 500 MW sites. SPPC published a qualified-applicants notice on 30 June 2026.',
+               '第二批所列六个场址各500兆瓦。SPPC于2026年6月30日公布了合格申请人公告。'],
+      implication: ['An award, a signed fee and commercial operation are separate milestones to verify.', '授标、签署收费条款及投运是三个需分别核实的节点。'],
     },
   },
   layers: {

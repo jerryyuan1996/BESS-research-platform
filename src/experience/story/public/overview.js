@@ -44,16 +44,11 @@ export function renderPublicOverview(id, { name, open }) {
 		h(
 			'div',
 			{ class: 'public-overview-heading' },
-			h('p', { class: 'ix-eyebrow' }, L(['MARKET BACKGROUND · SHARED RESEARCH', '市场背景 · 公共研究'])),
-			h(
-				'h2',
-				{ id: 'public-overview-title' },
-				L(
-					c.historyOnly
-						? ['How this market developed.', '这个市场如何发展至今。']
-						: ['Why storage matters here.', '储能为何在这里有价值。'],
-				),
-			),
+			h('p', { class: 'ix-eyebrow' }, L(name)),
+			h('div', { class: 'market-overview-title-row' },
+				h('h2', { id: 'public-overview-title' }, L(['Market background', '市场背景'])),
+				h('a', { href: '#investment-conclusions', class: 'ix-text-link' },
+					L(['Jump to the seven conclusions ↓', '跳到七项投资结论 ↓']))),
 		),
 		h(
 			'div',
@@ -68,13 +63,13 @@ export function renderPublicOverview(id, { name, open }) {
 	);
 	{
 		section.classList.add('market-overview');
+		const heading = section.querySelector('.public-overview-heading');
+		const reading = section.querySelector('.public-overview-reading');
+		const conclusions = h('div', { class: 'market-overview-conclusions' });
 		const left = h(
 			'div',
 			{ class: 'market-overview-story' },
-			section.querySelector('.public-overview-heading'),
 			section.querySelector('.public-overview-copy'),
-			context,
-			section.querySelector('.public-overview-reading'),
 		);
 		const host = h('div', { class: 'market-overview-map', 'aria-busy': 'true' });
 		const load = async () => {
@@ -97,6 +92,7 @@ export function renderPublicOverview(id, { name, open }) {
 			}
 		};
 		section.replaceChildren(
+			heading,
 			left,
 			h(
 				'div',
@@ -115,6 +111,7 @@ export function renderPublicOverview(id, { name, open }) {
 				host,
 				marketResearchLink(id, 'grid'),
 			),
+			conclusions, context, reading,
 		);
 		// The host is connected by the caller before this import resolves.
 		load();
@@ -144,7 +141,7 @@ export function renderPublicOverview(id, { name, open }) {
 			copy.setAttribute('aria-busy', 'true');
 			try {
 				const { mountCoreStoryline } = await import('../../marketCoreStoryline.js');
-				if (copy.isConnected) await mountCoreStoryline(copy, id);
+				if (copy.isConnected) await mountCoreStoryline(copy, id, conclusions);
 			} catch {
 				if (copy.isConnected)
 					copy.replaceChildren(

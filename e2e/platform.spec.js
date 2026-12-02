@@ -79,7 +79,7 @@ test('the global matrix and investment brief load without browser errors',async(
   await expect(page.locator('.ix-results a[href*="saudi-arabia"]')).toHaveCount(0);
   expect(plotted).toBeGreaterThan(0);
   if(unpriced)await expect(page.locator('.ix-unpriced-market').first()).toContainText('N/M');
-  await page.goto('/');
+  await page.goto('/briefing');
   await expect(page.getByRole('heading',{name:'Capital priorities. Conditions first.',exact:true})).toBeVisible();
   await expect(page.getByRole('combobox',{name:'Investor profile',exact:true})).toBeVisible();
   await expect(page.locator('.bf-call-flag')).toHaveCount(0);

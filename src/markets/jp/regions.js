@@ -555,15 +555,15 @@ export const JP_REGIONS = {
              '春季逐月上升，源于风光出力与本地小负荷之间的失配。'],
     },
 
-    // ANCHORED: 5-study cap, 27 charging-control systems
+    // The October 2026 list expanded the April notice from 27 to 28 eligible grid systems.
     grid: {
       studyCap: 5,
       studyCapFrom: ['1 Aug 2026', '2026年8月1日'],
       depositPct: null,
       firstContributionPct: null,
       contributionFrom: ['Verify current HEPCO terms', '须核验北海道电力网络现行条款'],
-      chargingControlSystems: 27,
-      chargingControlAsOf: ['10 Apr 2026', '2026年4月10日'],
+      chargingControlSystems: 28,
+      chargingControlAsOf: ['23 Oct 2026', '2026年10月23日'],
       constraint: ['Renewable export, charging-side forward-flow headroom, Hokkaido–Honshu transfer, local congestion',
                    '新能源外送、充电侧正向潮流裕度、北海道—本州输电能力、局部拥塞'],
     },

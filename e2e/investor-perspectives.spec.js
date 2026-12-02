@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 test('first visit compares four perspectives, selection persists and follows the hero',async({page})=>{
  await page.addInitScript(()=>localStorage.removeItem('hub_lens'));
- await page.goto('/');
+ await page.goto('/briefing');
  const panel=page.locator('.ix-perspectives');await expect(panel).toHaveClass(/is-full/);
  await expect(panel.locator('[data-perspective]')).toHaveCount(4);
  for(const id of ['strategic','foreignFirstTimer','developer','infraFund']){
@@ -21,7 +21,7 @@ test('first visit compares four perspectives, selection persists and follows the
 });
 test('saved perspective starts compact, remains keyboard accessible without overflow',async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('hub_lens','developer'));
- await page.setViewportSize({width:390,height:844});await page.goto('/');
+ await page.setViewportSize({width:390,height:844});await page.goto('/briefing');
  const panel=page.locator('.ix-perspectives');await expect(panel).toHaveClass(/is-compact/);
  await panel.locator('.ix-perspective-compare').focus();await page.keyboard.press('Enter');
  await expect(panel).toHaveClass(/is-full/);await expect(panel.locator('[data-perspective="developer"]')).toHaveAttribute('aria-pressed','true');

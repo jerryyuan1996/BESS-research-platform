@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../marketOutlook/data/fi.js';
 import {researchHistory} from './history.js';
 /* ---------------------------------------------------------------------------
    Finland — declarative section specs.
@@ -30,6 +31,8 @@ export function buildSections(api){
   const { L, M, SRC, state, fmtN, fmtC, fmtCk, fmtCM, fmtPct, fmtIRR, fmtX, dilutionAt, labInputs, labModel } = api;
   const E = comparison.economics;
 
+  // The 2026 annual series has no clearing price because no FCR-N was procured.
+  const historicalFcrnPrices = M.fcrnPrice.filter(row => row.y !== '2026 annual');
   const SEC_B = {};
   function SECTIONS(){
     const o = {};
@@ -53,10 +56,7 @@ export function buildSections(api){
   // ---------------- Overview -----------------------------------------------
   SEC_B.home = () => ({ head: ['Finland at a glance', '芬兰概览'], blocks: [
     { t: 'card', badges: ['official'], live: false, blocks: [
-      { t: 'band-story', b: ['Core storyline', '核心叙事'], text: [
-        'Finland solved adequacy with nuclear and then created volatility with wind, so it pays batteries for flexibility rather than firm capacity. The reserve markets that paid for the first wave are saturated — connected storage now exceeds the fast-reserve need and FCR-N’s annual auction cleared at zero — so a new battery earns mostly from trading, and the secured part of its revenue is a floor an optimiser signs, not a contract the state offers.',
-        '芬兰以核电解决充裕度、又以风电制造波动性，因此为储能的灵活性付费，而非为确定性容量付费。曾支撑首批项目的备用市场已经饱和 — 并网储能已超过快速备用需求，FCR-N年度拍卖以零出清 — 因此新建储能的收入主要来自交易，而其锁定部分是优化商签署的保底，而非国家提供的合同。',
-      ] },
+      { t: 'band-story', b: ['Core storyline', '核心叙事'], text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
       { t: 'kpis', items: [
         { l: ['Merchant revenue, 2h', '市场化收入（2小时）'], v: kMW(E.merchGross), d: ['before a ' + E.feePct + '% optimiser fee', '扣除' + E.feePct + '%优化商费用前'], b: ['model'] },
         { l: ['Reserve revenue', '备用收入'], v: kMW(E.services), d: ['2026 annual FCR-D, shared across the fleet', '2026年度FCR-D出清按全部储能分摊'], b: ['official'] },
@@ -82,7 +82,7 @@ export function buildSections(api){
     ] },
     { t: 'g2', cards: [
       { title: ['Card A — Reserve Markets Signal', 'Card A — 备用市场信号'], live: false, blocks: [
-        { t: 'chip', cls: 'critical', text: ['Saturated — FCR-N annual cleared at zero for 2026', '已饱和 — 2026年度FCR-N以零出清'] },
+        { t: 'chip', cls: 'critical', text: ['FCR-N had no annual procurement in 2026', '2026年未通过年度市场采购FCR-N'] },
         { t: 'kpis', items: [
           { l: ['FCR-D up, annual 2026', '2026年度FCR-D上调'], v: '€3.50<small>/MW,h</small>', d: ['237 MW procured', '采购237MW'], b: ['official'] },
           { l: ['FCR-D down, annual 2026', '2026年度FCR-D下调'], v: '€6.00<small>/MW,h</small>', d: ['163 MW procured', '采购163MW'], b: ['official'] },
@@ -136,10 +136,10 @@ export function buildSections(api){
   SEC_B.story = () => ({ head: researchHistory(api).head, blocks: [
     researchHistory(api).cards[0],
     { t: 'card', title: ['What the reserve boom did to reserve prices', '备用收入高峰对备用价格的影响'], badges: ['tp'], blocks: [
-      { t: 'bar', cfg: { dataset: M, xs: M.fcrnPrice.map(p => p.y), bw: 40, labels: true, h: 230, yfmt: v => '€' + fmtN(v),
-        series: [{ name: ['FCR-N reservation price, €/MW,h', 'FCR-N预留价（€/MW,h）'], color: 'var(--s3)', vals: M.fcrnPrice.map(p => p.v) }] } },
-      { t: 'cap', text: ['FCR-N reservation price: 2023, 2024 and June 2025 averages from Clean Horizon; the 2026 annual auction cleared at zero (Fingrid).',
-                         'FCR-N预留价：2023、2024年及2025年6月均值来自Clean Horizon；2026年度拍卖以零出清（Fingrid）。'] },
+      { t: 'bar', cfg: { dataset: M, xs: historicalFcrnPrices.map(p => p.y), bw: 40, labels: true, h: 230, yfmt: v => '€' + fmtN(v),
+        series: [{ name: ['FCR-N reservation price, €/MW,h', 'FCR-N预留价（€/MW,h）'], color: 'var(--s3)', vals: historicalFcrnPrices.map(p => p.v) }] } },
+      { t: 'cap', text: ['The chart shows reservation-price averages for 2023, 2024 and June 2025. Fingrid did not procure FCR-N in its 2026 annual market. Hourly FCR-N prices are reported separately.',
+                         '图中列出2023年、2024年及2025年6月的预留价格均值。Fingrid在2026年未通过年度市场采购FCR-N，小时市场价格单独公布。'] },
       { t: 'table', head: [['Clean Horizon index, Finland', 'Clean Horizon指数（芬兰）'], ['When', '时间'], ['All-market revenue', '全市场收入']], num: [2], rows: [
         [{ b: ['One hour, peak', '1小时，高峰'] }, M.index.peak.when, kMW(M.index.peak.h1)],
         [{ b: ['Two hours', '2小时'] }, M.index.mid2025.when, kMW(M.index.mid2025.h2)],
@@ -212,7 +212,7 @@ export function buildSections(api){
       { t: 'table', head: [['2026 annual market', '2026年度市场'], ['MW procured', '采购MW'], ['€/MW,h', '€/MW,h'], ['€ a year', '年金额（欧元）']], num: [1, 2, 3], rows: [
         [{ b: ['FCR-D up', 'FCR-D上调'] }, '237', '3.50', fmtN(Math.round(237 * 3.50 * 8760))],
         [{ b: ['FCR-D down', 'FCR-D下调'] }, '163', '6.00', fmtN(Math.round(163 * 6.00 * 8760))],
-        [{ b: ['FCR-N', 'FCR-N'] }, '0', '0', '0'],
+        [{ b: ['FCR-N', 'FCR-N'] }, '0', '—', '0'],
         [{ b: ['Spread across 1,050 MW connected', '按1,050MW并网储能分摊'] }, '', '', fmtC(E.services) + '/MW'],
       ] },
       { t: 'why', text: [
@@ -249,10 +249,11 @@ export function buildSections(api){
         '根据Fingrid的2026–2036年预测，FFR、FCR-N与FCR-D合计采购量由约734MW升至约853MW，增幅约16%；而aFRR与mFRR合计采购量由约960MW升至约1,850MW，增幅约93%。因此快速品种的采购量是增长而非下降，只是增量主要集中于响应较慢的品种。此为Fingrid不具约束力的平均采购量预测，每年更新；它并非上方的需求表，二者口径不同，不得相减。',
       ] },
       { t: 'warn', text: [
-        'Saturation is why the reserve line is low. Against about ' + fmtN(M.reserves.fastTotalMW) + ' MW of fast-reserve obligation, connected storage passed ' + fmtN(M.fleet.connectedMW) + ' MW in February 2026. The obligation is a sum across distinct products with their own prequalification and clearing, and the fleet counts all storage of 1 MW and above with ' + M.fleet.distributionSharePct + '% distribution-connected, so this is a warning rather than a measurement — but it points one way, and the annual FCR-N result confirms it.',
-        '饱和正是备用收入偏低的原因。面对约' + fmtN(M.reserves.fastTotalMW) + 'MW的快速备用需求，已并网储能于2026年2月已超过' + fmtN(M.fleet.connectedMW) + 'MW。需求方为多个独立品种的合计，各有预审与出清；机组方涵盖1MW及以上所有储能类型，其中' + M.fleet.distributionSharePct + '%接入配电网，因此这是预警而非实测 — 但方向一致，而FCR-N年度结果已予以印证。',
+        'Fingrid reported 1,006.51 MW qualified for FCR-N on 30 November 2026. It forecasts 128 MW of average FCR-N purchases for 2027. The qualified pool spans technologies and hourly availability varies. Compare actual bids and awards within each product to assess competition.',
+        'Fingrid于2026年11月30日报告FCR-N合格容量为1,006.51 MW，预计2027年平均采购128 MW。合格资源涵盖多种技术，逐时可用性会变动，应按品种核对实际报价及中标量。',
       ] },
       { t: 'src', src: SRC.reserveForecast, use: ['The 2026–2036 requirement forecast, by product', '2026–2036年分品种需求预测'] },
+      { t: 'src', src: SRC.fcrQualification, use: ['Market-approved FCR-N capacity on 30 November 2026', '2026年11月30日FCR-N合格容量'] },
       { t: 'src', src: SRC.storageFleet, use: ['Connected storage aggregate', '已并网储能汇总'] },
     ] },
   ] });
@@ -400,7 +401,7 @@ export function buildSections(api){
         { t: 'gates', items: [
           { n: ['Gate 1 — Connection outside the restricted south', '门槛1 — 受限南部以外的并网'], d: ['A Fingrid or DSO connection offer with capacity and a date, at a site that does not wait for 2029.', '持有容量与日期明确的Fingrid或配电网并网方案，且场址无需等待2029年。'], c: 'critical', s: ['Decides whether there is a project', '决定项目是否存在'] },
           { n: ['Gate 2 — The floor, signed', '门槛2 — 已签署的保底'], d: ['An optimiser or offtaker floor covering the whole project for at least seven years, at a level the secured tranche can be sized on.', '覆盖整个项目至少七年的优化商或购电方保底，且水平足以测算锁定部分债务。'], c: 'serious', s: ['The only secured revenue', '唯一的锁定收入'] },
-          { n: ['Gate 3 — Reserves at the observed level', '门槛3 — 备用按观测水平计'], d: ['Confirm the case does not carry the 2023–2025 reserve prices. FCR-N annual cleared at zero for 2026.', '确认方案未沿用2023–2025年的备用价格。2026年度FCR-N以零出清。'], c: 'critical', s: ['The usual overstatement', '常见的高估之处'] },
+          { n: ['Gate 3 — Reserves at the observed level', '门槛3 — 备用按观测水平计'], d: ['Confirm the case does not carry the 2023–2025 reserve prices. Fingrid procured FCR-N outside its annual market in 2026.', '确认方案未沿用2023–2025年的备用价格。2026年度市场没有采购FCR-N。'], c: 'critical', s: ['The usual overstatement', '常见的高估之处'] },
           { n: ['Gate 4 — Downside coverage', '门槛4 — 下行覆盖'], d: ['Minimum DSCR of at least 1.30x with trading revenue 25% lower and reserves halved.', '在交易收入下降25%、备用收入减半的情况下，最低偿债覆盖率不低于1.30倍。'], c: 'warn', s: ['Read the Lab above', '见上方测算'] },
           { n: ['Gate 5 — Exit specification', '门槛5 — 退出规格'], d: ['A named buyer universe. Infrastructure funds bought Finnish projects at ready-to-build through 2026; the floor is what makes the asset theirs.', '明确的买家群体。基础设施基金在2026年持续收购可建设阶段的芬兰项目；保底使该资产符合其投资范围。'], c: 'good', s: ['A live exit market', '活跃的退出市场'] },
         ] },

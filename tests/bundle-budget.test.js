@@ -38,6 +38,7 @@ import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {assertOwnerIsolation} from './helpers/bundle-ownership.mjs';
+import {OUTLOOK_MARKETS} from '../src/marketOutlook/load.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCAN_REL = process.env.SCAN_DIR || 'dist';
@@ -88,7 +89,10 @@ const BUDGET = {
   // 167.98 with both, +11.35 for two markets (Ontario alone was +10.24).
   // R4 availability metadata adds 0.64 KiB to the complete entry graph.
   // Measured 170.33 KiB; retain the content rather than optimise for a cap.
-  entry: 170.5,
+  // 1 Dec: defer the data-status page and catalogue until needed. Transfer
+  // six KiB of the former entry allowance to the newly lazy dependencies
+  // below; the combined allowance falls, while the new landing stays light.
+  entry: 164.5,
 
   /* THE HOME PAGE'S FIRST VIEW: the entry chunk plus everything the verdict
      board loads — the board itself and the method layer (anchors, investor
@@ -144,6 +148,11 @@ const BUDGET = {
   // Measured 276.42 KiB; keep the complete bilingual content (+15 KiB cap).
   // The approved small-connection evidence and review events measure 281.21 KiB.
   home: 282,
+  // 1 Dec 2026: user-requested bilingual stage/demand review, seven evidence
+  // readings and primary sources for each of 18 allocation markets. These are
+  // additional content, separately capped and charged to the owning market.
+  // No existing financial/history allowance is increased. Japan owns 3 records.
+  outlookRecord: 10,
 
   /* Per-market chunks, ~12% above measured. Roughly proportional to how much
      analysis each market carries: WA is the largest because it is the one
@@ -313,7 +322,9 @@ const BUDGET = {
      it asks for (researchExcerpt in _shared/engine.js, with researchUnits.js).
      Measured 172.85 on main at 294f801 and 173.71 with it, +0.86. Bytes that
      were added, for all sixteen dashboards at once; 0.29 of room is left. */
-  sharedTotal: 140,
+  // 1 Dec: the current-reading mount adds a small shared async boundary, and
+  // the entry no longer prepays data-page helpers. Measured 140.92 KiB.
+  sharedTotal: 141.5,
 
   /* Chunks belonging to one feature, fetched only on that feature's route. */
   features: {
@@ -362,7 +373,9 @@ const BUDGET = {
     'story-wa': 40,
     'story-fi': 40,
     'story-de': 40,
-    'story-gb': 40,
+    // 1 Dec: the GB reader now pays the 3.22 KiB dataset catalogue that the
+    // entry used to preload. Keep its complete graph bounded at 44 KiB.
+    'story-gb': 44,
     'story-it': 40,
     'story-ie': 40,
     /* The Romania story: shell, kit, the fixed-vintage records, thirteen
@@ -475,7 +488,9 @@ const BUDGET = {
     'briefing-data': 47,
     /* The analyst desk with the briefing's queue. Rollup keeps only the fields
        the desk reads. Measured 3.44. */
-    'desk': 6,
+    // 1 Dec: the dated briefing queue now includes the November events that
+    // have become due. Measured 6.05 KiB; no queue item is removed to fit a cap.
+    'desk': 6.25,
     /* The /changes page with the whole changelog: every line, with the record
        before and after it. Fetched only on that route — the home page carries
        ten lines of five fields each and nothing else of it. Measured 20.63 at
@@ -620,7 +635,7 @@ async function readChunks(){
   const html = await readFile(path.join(DIST, 'index.html'), 'utf8');
   const entryName = /<script[^>]+src="\/assets\/([^"]+\.js)"/.exec(html)?.[1] ?? null;
 
-  const out = { entry: null, markets: new Map(), other: [], features: new Map(), byName: new Map(), researchData:new Map(), researchHistory:new Map(),researchEntries:new Map() };
+  const out = { entry: null, markets: new Map(), outlooks: new Map(), other: [], features: new Map(), byName: new Map(), researchData:new Map(), researchHistory:new Map(),researchEntries:new Map() };
   for (const name of files){
     const buf = await readFile(path.join(dir, name));
     const text = buf.toString('utf8');
@@ -649,8 +664,10 @@ async function readChunks(){
        and the market silently goes missing from this accounting, which is how
        this test first reported twelve chunks as ten. */
     const market = /^market-(.+?)-[A-Za-z0-9_-]{8}\.js$/.exec(name);
+    const outlook = /^outlook-(.+?)-[A-Za-z0-9_-]{8}\.js$/.exec(name);
     const feature = Object.keys(BUDGET.features).find(f => name.startsWith(f + '-'));
-    if (market) out.markets.set(market[1], entry);
+    if (outlook) out.outlooks.set(outlook[1], entry);
+    else if (market) out.markets.set(market[1], entry);
     else if (name === entryName) out.entry = entry;
     else if (feature) out.features.set(feature, entry);
     else out.other.push(entry);
@@ -677,7 +694,22 @@ function marketOwnedChunks(graph,id){
     return [...closure(graph.markets.get('wa'),graph.byName)].filter(chunk=>!shared.has(chunk)&&!delivery.has(chunk));
   }
   return [...new Set([graph.markets.get(id),graph.researchData.get(id),
+    ...outlookPayloadChunks(graph,id),
     id in BUDGET.sections?null:graph.researchHistory.get(id)].filter(Boolean))];
+}
+
+function outlookChunks(graph,id){
+  const ids=id==='jp'?['jp_tokyo','jp_kyushu','jp_hokkaido']:[id];
+  return ids.map(market=>graph.outlooks.get(market)).filter(Boolean);
+}
+
+// A single official notice is shared by Italy's outlook and current story.
+// Charge the COMPLETE record graph, including that notice, to its owner. The
+// isolation test below allows only that leaf, not arbitrary shared imports.
+function outlookPayloadChunks(graph,id){
+  const owned=new Set();
+  for(const chunk of outlookChunks(graph,id))closure(chunk,graph.byName,owned);
+  return [...owned];
 }
 
 /** A chunk and everything it statically imports, transitively: what a reader
@@ -719,7 +751,7 @@ test('the entry chunk is within its budget', async (t) => {
     'src/markets/registry.js, gridMapRegistry.js or congestionRegistry.js first.');
 });
 
-test('the home page\'s first view is within its budget', async (t) => {
+test('the investment brief\'s first view is within its budget', async (t) => {
   if (skipWithoutDist(t)) return;
   const { entry, features, byName } = await chunks();
   /* The three-page investment experience is now the first view. Measure its
@@ -734,9 +766,9 @@ test('the home page\'s first view is within its budget', async (t) => {
   const first=investorData.map(chunk=>closure(chunk,byName,new Set(common)))
     .sort((a,b)=>gzipOf(b)-gzipOf(a))[0];
   assert.ok(kB(gzipOf(first)) <= BUDGET.home,
-    `the home page's first view is ${kB(gzipOf(first))} kB gzipped across ${first.size} chunks ` +
+    `the investment brief's first view is ${kB(gzipOf(first))} kB gzipped across ${first.size} chunks ` +
     `(${[...first].map(c => c.name).join(', ')}), over its ${BUDGET.home} kB budget.\n` +
-    'This is what a reader arriving at / waits for: the shell, the briefing and the\n' +
+    'This is what a reader arriving at /briefing waits for: the shell, the briefing and the\n' +
     'method vocabulary it labels with. It grows with plays and with markets graded;\n' +
     'anything else that grows it is a module the briefing should not be importing.');
 
@@ -875,10 +907,49 @@ test('each split market has its own chunk, within budget', async (t) => {
     const owned=marketOwnedChunks(graph,id),bytes=gzipOf(owned);
     if(id==='caiso')t.diagnostic('CAISO complete owner payload: '+kB(bytes)+' KiB; cap '+budget);
     assertOwnerIsolation(chunk,id,graph.byName);
-    assert.ok(kB(bytes) <= budget,
+    const completeBudget=budget+BUDGET.outlookRecord*outlookChunks(graph,id).length;
+    assert.ok(kB(bytes) <= completeBudget,
       `market-${id} and ALL owner data/history are ${kB(bytes)} kB gzipped (${owned.map(c=>c.name).join(', ')}), over its ` +
-      `${budget} kB budget.`);
+      `${completeBudget} kB budget (${budget} existing research plus separately capped new outlook records).`);
   }
+});
+
+test('new market outlook bytes are bounded, owner-specific and absent from the entry', async (t) => {
+  if(skipWithoutDist(t))return;
+  const graph=await chunks(),eager=closure(graph.entry,graph.byName);
+  assert.deepEqual([...graph.outlooks.keys()].sort(),[...OUTLOOK_MARKETS].sort());
+  let total=0;
+  for(const [id,chunk] of graph.outlooks){
+    const complete=closure(chunk,graph.byName),bytes=gzipOf(complete);
+    for(const part of complete)assert.ok(!eager.has(part),id+' research must not load before the homepage');
+    assert.ok(kB(bytes)<=BUDGET.outlookRecord,`${id} complete record: ${kB(bytes)} KiB exceeds ${BUDGET.outlookRecord}`);
+    assert.equal(chunk.dynamics.size,0,id+' record must not fetch executable dependencies');
+    if(id==='it'){
+      assert.equal(chunk.imports.size,1,'Italy shares exactly one official notice with its current story');
+      const notice=graph.byName.get([...chunk.imports][0]);
+      assert.match(notice.name,/^macse2029FinalNotice-[A-Za-z0-9_-]{8}\.js$/);
+      assert.equal(notice.imports.size,0,'the official notice is a data leaf');
+      assert.equal(notice.dynamics.size,0,'the official notice cannot fetch another payload');
+      assert.ok(notice.text.includes('pubblicazione-esiti-definitivi-asta-macse-anno-consegna-2029'));
+    }else{
+      assert.equal(chunk.imports.size,0,id+' record must not pull in another market or a financial engine');
+    }
+    total+=bytes;
+  }
+  t.diagnostic(`18 new market records: ${kB(total)} KiB in total, fetched individually`);
+});
+
+test('the introductory homepage does not load investment projections or market evidence', async (t) => {
+  if(skipWithoutDist(t))return;
+  const graph=await chunks();
+  const landing=[...graph.byName.values()].find(chunk=>/^landing-/.test(chunk.name));
+  assert.ok(landing,'the introductory homepage has a lazy chunk');
+  const first=closure(landing,graph.byName,closure(graph.entry,graph.byName));
+  assert.ok(kB(gzipOf(first))<=BUDGET.entry+12,'homepage exceeds shell plus 12 KiB of bilingual framework and entry controls');
+  for(const id of ['investor-experience','infraFund','strategic','foreignFirstTimer','developer'])
+    assert.ok(!first.has(graph.features.get(id)),id+' must wait for the brief');
+  for(const chunk of graph.outlooks.values())assert.ok(!first.has(chunk),'market evidence loads after choosing a market');
+  t.diagnostic(`Homepage complete JavaScript: ${kB(gzipOf(first))} KiB`);
 });
 
 test('market payloads are absent from the entry chunk, not merely duplicated', async (t) => {
@@ -1130,7 +1201,7 @@ test('the Finland story remains lazy and its complete additional graph fits the 
     'Finland story, shell, kit and additional dependencies: '+kB(gzipOf(extra))+' KiB gzip, cap '+BUDGET.features['story-fi']);
 });
 
-test('the GB story, additional static graph and lazy styles stay below 40 KiB gzip',async t=>{
+test('the GB story, additional static graph and lazy styles stay within the reallocated cap',async t=>{
   if(skipWithoutDist(t))return;
   const {entry,features,byName}=await chunks();
   const first=closure(features.get('investor-experience'),byName,closure(entry,byName));
@@ -1146,7 +1217,7 @@ test('the GB story, additional static graph and lazy styles stay below 40 KiB gz
   assert.ok(storyStyles.some(c=>c.text.includes('.gb-scene')),'the local story stylesheet exists');
   const cssBytes=storyStyles.reduce((sum,c)=>sum+gzipSync(c.text).length,0);
   const total=gzipOf(extra)+cssBytes;
-  assert.ok(total<=40*1024,'GB story and additional static closure including CSS: '+kB(total)+' KiB gzip; cap 40');
+  assert.ok(total<=BUDGET.features['story-gb']*1024,'GB story and additional static closure including CSS: '+kB(total)+' KiB gzip; cap '+BUDGET.features['story-gb']);
 });
 
 test('the Italy story and its entire additional static graph stay lazy and below 40 KiB gzip',async t=>{

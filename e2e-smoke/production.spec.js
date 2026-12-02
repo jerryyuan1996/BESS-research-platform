@@ -75,20 +75,26 @@ function watchForBreakage(page){
 
 /** Routes chosen because each one exercises a different part of the shell. */
 const ROUTES = {
-  home: { path: '/', ready: '#app select[aria-label="Investor profile"]' },
+  home: { path: '/', ready: '.landing-enter' },
+  briefing: { path: '/briefing', ready: '#app select[aria-label="Investor profile"]' },
   gb: { path: '/markets/great-britain', ready: '#bankable' },
   wa: { path: '/markets/western-australia', ready: '#bankable' },
   news: { path: '/news', ready: '#radar' },
   returns: { path: '/returns', ready: '.ix-results tbody tr' },
 };
 
-test('the home page renders', async ({ page }) => {
+test('the homepage opens the investment brief with a selected perspective', async ({ page }) => {
   const problems = watchForBreakage(page);
 
   await page.goto(ROUTES.home.path);
   await expect(page.locator(ROUTES.home.ready)).toBeVisible();
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.locator('h1')).not.toBeEmpty();
+  await expect(page.locator('[data-logic]')).toHaveCount(7);
+  await page.locator('[data-investor-choice="infraFund"]').check();
+  await page.locator(ROUTES.home.ready).click();
+  await expect(page).toHaveURL(/\/briefing$/);
+  await expect(page.locator(ROUTES.briefing.ready)).toHaveValue('infraFund');
 
   expect(problems, problems.join('\n')).toEqual([]);
 });
@@ -162,7 +168,7 @@ test('a deep link is served directly rather than falling back to the home page',
 test('the layout does not overflow this viewport', async ({ page }) => {
   const problems = watchForBreakage(page);
 
-  for (const route of [ROUTES.home, ROUTES.wa]){
+  for (const route of [ROUTES.home, ROUTES.briefing, ROUTES.wa]){
     await page.goto(route.path);
     await expect(page.locator(route.ready)).toBeVisible();
     const overflows = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);

@@ -163,3 +163,10 @@ export const JP_STORY_VALUES = {
     "reformRationale": true
   }
 };
+
+// Scoped public grid facts for current displays, checked 1 December 2026.
+// The signed November vintage above retains the original FY2027 plan and April list of 27 systems.
+export const JP_CURRENT_GRID = {
+  tokyoConverter: { completionMonth: '2031-11', sourceRef: 'SRC-JP-GRID-20261126' },
+  hokkaidoCharging: { systemCount: 28, noticeDate: '2026-10-23', sourceRef: 'SRC-JP-CHARGE-20261023' },
+};

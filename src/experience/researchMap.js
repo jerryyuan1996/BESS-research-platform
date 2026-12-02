@@ -514,7 +514,7 @@ const ERCOT = {
 		'Why there is no capacity market': ['revenue-drivers:award', 'mechanism'],
 	},
 	energy: {
-		ORDC: ['revenue-drivers:merchant', 'mechanism'],
+		'How reserve scarcity enters real-time settlements': ['revenue-drivers:merchant', 'mechanism'],
 		'The disagreement': ['downside'],
 	},
 	services: {

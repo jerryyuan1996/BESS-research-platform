@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../marketOutlook/data/pjm.js';
 import {researchHistory} from './history.js';
 /* ---------------------------------------------------------------------------
    PJM — section specs for the shared block engine.
@@ -49,14 +50,15 @@ SEC_B.home = function (){
   cap: ['What is known with certainty, what is assumed, and why the merchant line the operating fleet earns is not available to a new build.',
         '哪些已确知、哪些属假设，以及在运机组所赚取的市场化收入为何对新建项目不可得。'],
   blocks: [
+    { t: 'band-story', b: ['Core storyline', '核心叙事'], text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
     { t:'warn', text:M.seedWarn },
     { t:'card', mt:false, title:['Position at a glance','总体判断'], badges:['calc','illus'], live:false, blocks:[
       { t:'kpis', items:[
         { l:['Target COD window','目标投运窗口'], v:M.overall.codWindow },
-        { l:['Capacity revenue, secured year','容量收入，已锁定年度'], v:kMW(69989) + '<small>/MW/yr</small>',
+        { l:['Reference capacity revenue, auction year','参考容量收入，拍卖年度'], v:kMW(69989) + '<small>/MW/yr</small>',
           d:[fmtC(O.braPrice) + '/MW-day × 365 × ' + O.elcc4h + '% ELCC — both published',
              '每MW每日' + fmtC(O.braPrice) + ' × 365 × ' + O.elcc4h + '% ELCC — 两项均已公布'], b:['official'] },
-        { l:['Years that revenue is secured for','该收入的锁定年限'], v:'1<small> yr</small>',
+        { l:['Auction delivery period','拍卖交付期限'], v:'1<small> yr</small>',
           d:['a Base Residual Auction procures one delivery year','基准剩余容量拍卖仅采购一个实需年度'], b:['official'] },
         { l:['Arbitrage, executable','可执行套利收入'], v:kMW(50336) + '<small>/MW/yr</small>',
           d:['TB4 ' + kMW(O.tb4_2025) + ' after the capture stack','TB4 ' + kMW(O.tb4_2025) + '，扣除捕获折减后'], b:['model'] },
@@ -72,7 +74,7 @@ SEC_B.home = function (){
         [{b:['Both halves of the capacity payment are published','容量收入的两个组成部分均已公布']},
          [fmtC(O.braPrice) + '/MW-day cleared ' + O.braDate + ' for ' + O.braDeliveryYear + ', and a ' + O.elcc4h + '% 4-hr ELCC class rating for the same delivery year',
           O.braDeliveryYear + '年度于' + O.braDate + '以每MW每日' + fmtC(O.braPrice) + '出清，同一实需年度的四小时储能ELCC等级为' + O.elcc4h + '%'],
-         ['Year one needs no estimate. No other market on this platform can say that.','第一年无需任何估算。本平台没有其他市场能做到这一点。']],
+         ['Verify the project’s accepted accredited MW and performance adjustments.','核对项目成交认定MW和履约调整。']],
         [{b:['It covers one delivery year','其仅覆盖一个实需年度']},
          ['A BRA procures a single delivery year; the next one (' + O.nextBraDeliveryYear + ') runs in ' + O.nextBraDate,
           '基准剩余容量拍卖仅采购单一实需年度；下一次（' + O.nextBraDeliveryYear + '年度）将于' + O.nextBraDate + '举行'],
@@ -80,15 +82,14 @@ SEC_B.home = function (){
         [{b:['The price collar ends, and the cap roughly doubles','价格上下限机制终止后上限将约翻倍']},
          ['The collar covers ' + O.collarAuctions + ' auctions through ' + O.collarLastDeliveryYear + '; PJM\'s uncapped ' + O.prevBraDeliveryYear + ' simulation cleared at ' + fmtC(O.uncappedSimRto) + ' and the cap reverts toward ' + fmtC(O.netConeEstimate),
           '上下限机制覆盖至' + O.collarLastDeliveryYear + '年度共' + O.collarAuctions + '次拍卖；PJM对' + O.prevBraDeliveryYear + '年度的无上限模拟出清价为' + fmtC(O.uncappedSimRto) + '，上限将回升至约' + fmtC(O.netConeEstimate)],
-         ['The renewal curve rises before it falls. See the capacity tab.','续期曲线先升后降。详见容量页。']],
+         ['The reference renewal scenario assumes a rise before a decline.','参考续拍情景假设收入先升后降。']],
         [{b:['The observed Regulation revenue is not available to you','已观测的调频收入对新进入者不可得']},
          ['The fleet earns ' + perKW(O.idxPerKWMonthToSep25) + ' to Sep 2025 and peaked at ' + perKW(O.peakPerKWMonthFeb26) + ' in Feb 2026 — on ~' + fmtN(O.fleetMW) + ' MW against a ' + fmtN(O.regMarketAfterMW) + ' MW requirement',
           '机组收入截至2025年9月为' + perKW(O.idxPerKWMonthToSep25) + '，2026年2月峰值达' + perKW(O.peakPerKWMonthFeb26) + ' — 而这是约' + fmtN(O.fleetMW) + 'MW机组对应' + fmtN(O.regMarketAfterMW) + 'MW系统需求的结果'],
          ['Carried as a band ceiling, never as a base case. See the Regulation tab.','仅作为区间上限，绝不作为基准情形。详见调频页。']],
       ] },
-      { t:'why', text:['These four are not independent, and the relationship between them is the PJM case. The capacity payment is high and fully published BECAUSE the RTO is short — ' + fmtN(O.braShortMW) + ' MW short of its reliability requirement in ' + O.braDeliveryYear + ', the second consecutive auction where the entire RTO fell short. The same shortage is what suppressed the price collar into existence and what makes its expiry a step up rather than down. And the same shortage is why 67 GW of storage is in the queue — which is precisely what closes the Regulation market that the operating fleet is currently being paid so well by. A PJM battery is being paid for scarcity twice, and only one of those payments survives the response to it.',
-        '这四点并非彼此独立，它们之间的关系正是PJM投资逻辑的核心。容量收入之所以高且完全公开，恰恰是因为该RTO处于短缺状态 — ' + O.braDeliveryYear + '年度低于可靠性需求' + fmtN(O.braShortMW) + 'MW，为连续第二次整个RTO出现缺口。正是这一短缺促成了价格上下限机制的出台，也使其到期意味着价格上台阶而非下台阶。同样是这一短缺，导致67GW储能进入排队 — 而这恰恰将关闭当前令在运机组获利丰厚的调频市场。PJM储能因稀缺而两次获得报酬，但其中只有一项能在市场对稀缺作出反应后存续。'],
-        sig:['Paid for scarcity twice; only one payment survives','因稀缺获得两份报酬，仅一份可存续'] },
+      { t:'why', text:["July’s 2028/29 auction finished 6,831 MW below its target after fixed-resource commitments. PJM’s November backstop proposal would update the target and deduct qualifying bilateral deals. Capacity prices in later auctions and competition for regulation depend on which resources clear, commission and qualify in time.", "7月举行的2028/29年度拍卖计入固定资源承诺后，仍比当次目标少6,831 MW。PJM在11月提交的兜底方案拟更新目标，并扣除合资格双边采购。后续容量价格与调频竞争取决于哪些资源能及时成交、投运并取得资格。"],
+        sig:["Recheck the procurement target and eligible supply", "复核采购目标与合格供给"] },
     ] },
 
     { t:'card', title:['What the operating fleet earns, and why this model publishes less','在运机组的实际收入，以及本模型为何发布更低数值'], badges:['tp'], blocks:[
@@ -96,9 +97,8 @@ SEC_B.home = function (){
         series:[{ name:['Observed fleet revenue, $/kW-month','已观测机组收入，$/kW-月'], color:'var(--s14)', vals:M.obsSeries }] } },
       { t:'cap', text:['Modo\'s PJM battery benchmark. ' + perKW(O.idxPerKWMonthToSep25) + ' through September 2025; ' + perKW(O.postRedesignAvgPerKWMonth) + ' on average after the October 2025 Regulation redesign; ' + perKW(O.peakPerKWMonthFeb26) + ' at the February 2026 peak, when Regulation prices averaged $' + O.regPriceFeb26 + '/MWh, over five times the year before.',
                        'Modo的PJM储能基准数据。截至2025年9月为' + perKW(O.idxPerKWMonthToSep25) + '；2025年10月调频市场重构后平均为' + perKW(O.postRedesignAvgPerKWMonth) + '；2026年2月峰值达' + perKW(O.peakPerKWMonthFeb26) + '，当月调频价格均值为每MWh $' + O.regPriceFeb26 + '，为上年同期五倍以上。'] },
-      { t:'why', text:['Read this chart as a scarcity rent, not a revenue level. Every bar on it belongs to a fleet of roughly ' + fmtN(O.fleetMW) + ' MW bidding into a Regulation requirement of about ' + fmtN(O.regMarketAfterMW) + ' MW — a market where the supply is smaller than the demand, which is why the price behaves the way the third bar does. The queue behind it holds ' + O.queueStorageGW + ' GW and Modo expects roughly ' + fmtN(O.expected2030MW) + ' MW operating by 2030. Publishing any of these bars as a fifteen-year base case would underwrite the absence of competitors, which is the one thing about PJM that is certain to change.',
-        '应将本图视为稀缺租金而非收入水平。图中每一根柱都属于约' + fmtN(O.fleetMW) + 'MW机组竞争约' + fmtN(O.regMarketAfterMW) + 'MW调频需求的结果 — 在这个市场中供给小于需求，这正是第三根柱所呈现的价格表现的成因。其身后排队量达' + O.queueStorageGW + 'GW，Modo预计到2030年在运规模约为' + fmtN(O.expected2030MW) + 'MW。若将其中任何一根柱作为十五年基准情形发布，实质上是在为“竞争者不存在”这一状态承销 — 而这恰恰是PJM唯一确定会改变的事情。'],
-        sig:['A scarcity rent, not a revenue level','这是稀缺租金，而非收入水平'] },
+      { t:'why', text:["The benchmark describes the battery sample in the periods shown. The regulation requirement can also be served by other qualified resources. Compare the total qualified supply, interval procurement and entrants reaching operation before using a historical price for a new project.", "该基准描述图示期间的电池样本，其他合格资源也能提供调频。为新项目测算收入前，须核对全部合格供给、逐时采购量和实际投运的竞争项目。"],
+        sig:["Battery fleet share measures one part of competition", "电池装机只反映部分竞争供给"] },
       { t:'src', src:SRC.modoStack, use:['Fleet revenue benchmark and the April 2026 stack decomposition','机组收入基准及2026年4月收入结构拆解'] },
     ] },
   ] };
@@ -117,8 +117,7 @@ SEC_B.story = function (){
           d:['The ' + O.nextBraDeliveryYear + ' Base Residual Auction. After it the cap reverts to a Net CONE-based figure PJM estimates near ' + fmtC(O.netConeEstimate) + '/MW-day, against the ' + fmtC(O.braPrice) + ' cap today and ' + fmtC(O.nextBraCap) + ' for this auction.',
              O.nextBraDeliveryYear + '年度基准剩余容量拍卖。此后价格上限将回归至PJM估算约每MW每日' + fmtC(O.netConeEstimate) + '的净新增成本基准，而当前上限为' + fmtC(O.braPrice) + '，本次拍卖上限为' + fmtC(O.nextBraCap) + '。'] },
         { n:[O.backstopMonth + ' 2026 — Reliability Backstop Procurement', '2026年' + O.backstopMonth + ' — 可靠性兜底采购'],
-          d:['A special procurement to address the near-term shortfall with costs allocated to state preferences. FERC suspended the filing on 29 September 2026 to ' + O.backstopSuspendedTo + ' and opened a paper hearing; the bid window did not open.',
-             '用于应对近期缺口的特别采购，成本按各州意愿分摊。FERC于2026年9月29日将该申请中止至' + O.backstopSuspendedTo + '并启动书面听证；投标窗口未开启。'] },
+          d:["After the September suspension, PJM amended the proposal on 29 October and refiled on 9 November 2026. The proposed March 2027 bid window requires a recalculated target, net of qualifying bilateral supply, and regulatory approval. These filings are not awards.","9月中止后，PJM于2026年10月29日修订方案，并于11月9日重新提交。拟议2027年3月报价窗口须重算目标、扣除合资格双边供给，并取得监管批准；申报不等于中标。"] },
         { n:[O.regPhase2Date + ' — Regulation Phase 2', O.regPhase2Date + ' — 调频市场第二阶段'],
           d:['The bidirectional signal splits into RegUp and RegDown. This lets a battery bid on state of charge and direction — but it splits the requirement rather than growing it.',
              '双向信号将拆分为RegUp与RegDown。这使储能可依据荷电状态与方向分别报价 — 但它拆分的是现有需求，而非扩大需求。'] },
@@ -141,28 +140,26 @@ SEC_B.capacity = function (){
   return {
   head: ['RPM Capacity & ELCC — two published numbers, and fourteen assumed years',
          'RPM容量市场与ELCC核证 — 两个已公布数值，与十四个假设年度'],
-  cap: ['The capacity payment is a product of a clearing price and an accreditation factor. PJM publishes both, separately, for every delivery year.',
-        '容量收入是出清价格与核证系数的乘积。PJM就每个实需年度分别公布这两项数据。'],
+  cap: ['PJM publishes the auction price and the class credit. A project’s settled amount depends on the accredited capacity it commits and its performance.', 'PJM公布出清价和类别认定系数。项目实收取决于其承诺交付的认定容量及实际履约表现。'],
   blocks: [
-    { t:'card', mt:false, title:['The secured year — nothing here is estimated','已锁定年度 — 此处无任何估算'], badges:['official'], blocks:[
+    { t:'card', mt:false, title:['The 2028/29 auction and the four-hour reference case','2028/29年度拍卖与四小时参考项目'], badges:['official'], blocks:[
       { t:'kpis', items:[
         { l:['Clearing price, ' + O.braDeliveryYear, O.braDeliveryYear + '年度出清价格'], v:fmtC(O.braPrice) + '<small>/MW-day</small>',
           d:['at the FERC-approved cap, RTO-wide, ' + O.braDate + '; ' + O.braChangePct + '% on ' + O.prevBraDeliveryYear,
              '以FERC批准的上限出清，全RTO统一，' + O.braDate + '；较' + O.prevBraDeliveryYear + '年度' + O.braChangePct + '%'], b:['official'] },
         { l:['4-hr storage ELCC class rating','四小时储能ELCC等级'], v:O.elcc4h + '<small>%</small>',
           d:['up from ' + O.elcc4hPrev + '% for ' + O.prevBraDeliveryYear, '较' + O.prevBraDeliveryYear + '年度的' + O.elcc4hPrev + '%上升'], b:['official'] },
-        { l:['Capacity revenue to a 4h battery','四小时储能可获容量收入'], v:kMW(69989) + '<small>/MW/yr</small>',
+        { l:['Four-hour reference capacity revenue','四小时参考项目容量收入'], v:kMW(69989) + '<small>/MW/yr</small>',
           d:[fmtC(O.braPrice) + ' × 365 × ' + O.elcc4h + '%', fmtC(O.braPrice) + ' × 365 × ' + O.elcc4h + '%'], b:['calc'] },
-        { l:['Years secured','锁定年限'], v:'1<small> yr</small>',
+        { l:['Auction delivery period','拍卖交付期限'], v:'1<small> yr</small>',
           d:['a BRA procures one delivery year — this is not a contract tenor','基准剩余容量拍卖仅采购一个实需年度 — 这不是合同期限'], b:['official'] },
         { l:['Shortfall against the reliability requirement','相对可靠性需求的缺口'], v:fmtN(O.braShortMW) + '<small> MW</small>',
           d:['second consecutive auction where the entire RTO fell short','连续第二次整个RTO出现缺口'], cls:'down', b:['official'] },
         { l:['Reserve margin','备用率'], v:O.braReserveMarginPct + '<small>%</small>',
           d:['for ' + O.braDeliveryYear + '; ' + fmtN(O.braUcapMW) + ' MW UCAP procured', O.braDeliveryYear + '年度；已采购' + fmtN(O.braUcapMW) + 'MW UCAP'], b:['official'] },
       ] },
-      { t:'why', text:['This is the only capacity figure on this platform that required no judgement to produce. Western Australia\'s RCM price needs a refund-exposure reading, Japan\'s needs an Expected Capacity factor nobody publishes, Poland\'s needs a de-rating factor and an FX rate, and the NEM has no capacity market to read at all. PJM posts the clearing price in a news release and the four-hour storage class rating in a separate PDF, and the product of the two is what the asset is paid. The uncertainty in PJM capacity revenue is real and it is large — but all of it lives after this year, not in it.',
-        '这是本平台唯一无需任何判断即可得出的容量数值。西澳的RCM价格需要对退款敞口作出解读，日本的需要一个从未公布的期待容量系数，波兰的需要折减系数与汇率，而NEM根本没有容量市场可供解读。PJM在新闻稿中公布出清价格，在另一份PDF中公布四小时储能等级评定，两者之积即为该资产所获报酬。PJM容量收入的不确定性真实且巨大 — 但它全部存在于本年度之后，而非本年度之内。'],
-        sig:['No judgement in year one; all of it after','第一年无需判断；不确定性全在其后'] },
+      { t:'why', text:["The 2028/29 auction cleared at $325 per accredited MW-day. Applying the four-hour class rating of 59% to 1 MW of nameplate capacity produces the annual reference figure above. For a particular plant, check its accredited MW, accepted commitment, delivery rights and performance adjustments.", "2028/29年度成交价为每认定MW每天325美元。将四小时类别认定系数59%应用于1 MW额定功率即可得到上列年化参考值。具体项目仍须核对认定容量、已接受承诺、送出权和履约调整。"],
+        sig:["Published inputs, project-specific settlement", "公开输入，按项目结算"] },
       { t:'src', src:SRC.bra2829, use:['Clearing price, volume procured and the reliability shortfall','出清价格、采购电量与可靠性缺口'] },
       { t:'src', src:SRC.elcc2829, use:['The 4-hr storage accreditation applied to that price','适用于该价格的四小时储能核证系数'] },
     ] },
@@ -194,9 +191,8 @@ SEC_B.capacity = function (){
           M.renewalYears.map((y, i) => [{b:[y, y]}, fmtC(M.renewalPrice[i]), M.renewalElcc[i] + '%',
             kMW(Math.round(M.renewalPrice[i] * 365 * M.renewalElcc[i] / 100)),
             {chip:'warn', text:['Analyst scenario','分析师情景假设']}])) },
-      { t:'why', text:['Note what the payment column does: it RISES above the secured year before it falls below it, peaking in 2030/31–2031/32. That is not a modelling artefact. The collar ends after ' + O.collarLastDeliveryYear + ' and PJM\'s own uncapped simulation for ' + O.prevBraDeliveryYear + ' cleared at ' + fmtC(O.uncappedSimRto) + ' RTO-wide — about 60% above the capped price — while four-hour ELCC has not yet begun eroding because the queue has not yet arrived. For two or three delivery years those two forces are both favourable at once. After that the accreditation decline runs alone. Any renewal model that forced a monotonic decline would have hidden the most investable feature of this market, which is why the platform\'s schema does not require one.',
-        '请注意收入一列的走势：它先升至已锁定年度之上，随后再降至其下，峰值出现在2030/31–2031/32年度。这并非建模产物。价格上下限机制在' + O.collarLastDeliveryYear + '年度后终止，而PJM自身对' + O.prevBraDeliveryYear + '年度的无上限模拟显示全RTO出清价为' + fmtC(O.uncappedSimRto) + '，比设限价格高约60%；与此同时，由于排队产能尚未到位，四小时ELCC也尚未开始下降。在两到三个实需年度内，这两股力量同时向好。此后，核证系数的下降便将单独发挥作用。任何强制单调递减的续期模型都会掩盖本市场最具投资价值的特征，这正是本平台的数据规范不作此要求的原因。'],
-        sig:['It rises before it falls, and that is the opportunity','先升后降，而机会正在于此'] },
+      { t:'why', text:["The displayed future payment path is an analyst scenario. The October 2026 ELCC study already reduces four-hour class credit from 59% in 2028/29 to 57% in 2029/30. A future rise in capacity price may offset lower accreditation, but neither result is assured. Reprice the project with the applicable delivery-year rating and auction outcome.","本页未来付款路径属于分析师情景。2026年10月的ELCC研究已将四小时类别容量认定从2028/29年度的59%降至2029/30年度的57%。未来容量价格上涨可能抵消认定下降，但两者均不能预先保证。应按适用交付年度的认定系数与拍卖结果重算项目。"],
+        sig:["Price and accreditation must be tested separately","分别检验价格与容量认定"] },
       { t:'src', src:SRC.collar, use:['The collar\'s scope and when it ends','上下限机制的适用范围及终止时点'] },
     ] },
   ] };
@@ -356,9 +352,8 @@ SEC_B.pipeline = function (){
     ] },
     { t:'card', title:['Announced versus probability-weighted','已公布容量与概率加权容量'], badges:['calc','illus'], blocks:[
       { t:'pipeChart', unit:'MW' },
-      { t:'why', text:['The gap between the two lines is the PJM investment question stated as a picture, and it points in the opposite direction to Germany\'s. In Germany a fast pipeline destroys the ancillary revenue the case rests on. In PJM a fast pipeline destroys the Regulation revenue — which this dashboard has already written down to ' + kMW(19200) + ' — while relieving the shortage that is holding the capacity price at its cap. A PJM investor is therefore not straightforwardly rooting for a slow queue: a slow queue protects the TB4 spread and the capacity price, and a fast queue is the only thing that gets the project built.',
-        '两条曲线之间的差距是PJM投资问题的图形化表达，且其方向与德国相反。在德国，管线推进过快会摧毁投资逻辑所依赖的辅助服务收入。而在PJM，管线推进过快摧毁的是调频收入 — 本看板已将其下调至' + kMW(19200) + ' — 同时也缓解了使容量价格维持在上限的短缺状态。因此PJM投资人并非简单地希望排队进程缓慢：排队缓慢保护TB4价差与容量价格，而排队加快才是项目得以建成的唯一途径。'],
-        sig:['A slow queue protects revenue; a fast queue builds the asset','排队缓慢保护收入，排队加快才能建成资产'] },
+      { t:'why', text:["The time between a connection request, a signed agreement and commercial operation can be long. A new entrant affects a delivery year only if it can qualify and supply the service on time. Utility upgrades and the pace of new competition can have different effects at different nodes.", "并网申请、签约和商业投运之间可能相隔多年。只有能按时取得资格并提供服务的项目，才会影响对应交付年度。不同节点的电网升级与新增竞争进度也可能不同。"],
+        sig:["Compare commercial-operation dates", "比较实际投运日期"] },
     ] },
     { t:'card', title:['Seed project register','种子项目登记表'], badges:['illus'], blocks:[
       { t:'table', head:[['Project','项目'],['LDA / zone','区位可交付区/区域'],['MW','MW'],['Hours','时长'],['COD','投运'],['Stage','阶段']],
@@ -400,9 +395,8 @@ SEC_B.grid = function (){
         }) },
       { t:'table', head:[['Class','类别'],['What it does and does not confer','其赋予与不赋予的内容']],
         rows: M.planClasses.map(k => [{ chip:k.c, text:k.n }, k.d]) },
-      { t:'why', text:['Every item on this register is a process rather than a wire, and that is a weaker form of evidence than the platform is used to. The NEM register can name Project EnergyConnect, its capacity, its cost and the month it energised; Germany\'s can name four HVDC corridors with approval decisions and target years. PJM\'s relief is a set of procedural reforms whose effect is real but unquantified — the reformed cycle has produced ' + O.tc1GW + ' GW of battery interconnection agreements, which is the only number on this table with a megawatt attached. Do not underwrite a PJM case on the assumption that the shortfall closes on a schedule, because nothing here has one.',
-        '本登记表中每一项都是流程而非实体线路，这是一种弱于本平台惯常所用的证据形式。NEM登记表可以具名Project EnergyConnect及其容量、成本与送电月份；德国的可以列出四条高压直流走廊及其核准决定与目标年份。而PJM的缓解措施是一组程序性改革，其效果真实但未经量化 — 改革后的周期流程已产生' + O.tc1GW + 'GW储能并网协议，这是本表中唯一带有兆瓦数的数字。切勿以“缺口将按时间表关闭”为前提承销PJM项目，因为此处没有任何一项有明确时间表。'],
-        sig:['Process, not wires — weaker evidence, and it says so','是流程而非线路 — 证据较弱，且已如实说明'] },
+      { t:'why', text:["Approval of a reliability process or an interconnection agreement is one milestone. In October 2026 PJM reported 51 GW across technologies with signed interconnection agreements that had yet to move fully into construction. Track construction, network upgrades and service dates before reducing the forecast gap.", "可靠性流程获批、并网协议签署，都是单个阶段。PJM于2026年10月公布，各类电源合计51 GW已签并网协议，尚未全部进入施工。调整缺口预测前，应核实开工、网架升级和商运日期。"],
+        sig:["Count supply by delivery stage", "按交付阶段统计供给"] },
       { t:'src', src:SRC.bra2829, use:['The shortfall the initiatives respond to','这些举措所应对的缺口'] },
     ] },
 
@@ -420,7 +414,7 @@ SEC_B.benchmark = function (){
     { t:'card', mt:false, title:['How the contracted line is produced, market by market','各市场合同化收入的形成方式'], badges:['calc'], blocks:[
       { t:'table', head:[['Market','市场'],['Mechanism','机制'],['What has to be estimated','须估算的内容']], rows:[
         [{b:['PJM','PJM']}, ['RPM Base Residual Auction, one delivery year','RPM基准剩余容量拍卖，一个实需年度'],
-         [{b:['Nothing, in the secured year','已锁定年度内无']}, {b:['第一年无需估算','第一年无需估算']}]],
+         ['Accepted project MW and performance adjustments','项目成交容量及履约调整']],
         [{b:['Japan (three areas)','日本（三个区域）']}, ['Capacity Market main auction, one delivery year','容量市场主拍卖，一个实需年度'],
          ['The Expected Capacity factor, which nobody publishes — the single highest-leverage open input in that build','期待容量系数，从未有人公布 — 是该市场建模中影响最大的未决输入']],
         [{b:['Western Australia','西澳']}, ['Reserve Capacity Mechanism, with a 10-yr fixed-price election','储备容量机制，含10年固定价选择权'],

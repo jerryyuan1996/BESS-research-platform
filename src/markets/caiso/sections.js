@@ -1,18 +1,12 @@
+import CURRENT_MARKET_OUTLOOK from '../../marketOutlook/data/caiso.js';
 import {researchHistory} from './history.js';
 /* ---------------------------------------------------------------------------
    CAISO — section specs for the shared block engine.
 
-   One organising argument runs through every tab: CAISO is the only US market
-   where the contracted line is most of the revenue, and the only market on this
-   platform where four hours is a ceiling rather than a floor. Resource Adequacy
-   averaged $8.77/kW-month against merchant nearer $2.5-3, and the CPUC tests net
-   qualifying capacity on four-hour sustained output and pays nothing beyond it.
-
-   The consequence runs backwards through the whole dashboard. If the contract is
-   most of the revenue then the counterparty, the tenor and the deliverability
-   status are the underwriting — not the spread. And if RA stops paying at four
-   hours then duration is a solved question rather than an open one, which is the
-   opposite of PJM's answer to the same question.
+   The reference asset earns a bilateral capacity payment on its qualified MW.
+   Duration can also matter for hourly reliability obligations. From 2027,
+   CPUC D.26-07-008 recognizes charging flexibility for eligible long-duration
+   storage in the buyer's portfolio. Contract payments are privately negotiated.
 
    Content is deliberately tighter than GB's. Every tab is complete and sourced;
    none is padded. The `data` tab lists all six coverage gaps.
@@ -32,6 +26,17 @@ function SECTIONS(){
   return o;
 }
 const O = M.official;
+const longDurationSource = {
+  t: 'src',
+  src: SRC.ra2026,
+  use: ['CPUC D.26-07-008, orders 9 and 10, charging sufficiency for qualifying long-duration storage from 2027',
+    'CPUC第D.26-07-008号决定第9、10项命令，自2027年起合格长时储能的充电充足性规则'],
+};
+const deliverabilitySource = {
+  t: 'src',
+  src: { ...SRC.summer, file: 'CAISO — 2026 Summer Loads and Resources Assessment, Technical Appendix', date: '4 May 2026', cy: 'Resource deliverability status, footnote 5', url: 'https://www.caiso.com/documents/2026-summer-loads-and-resources-assessment-technical-appendix.pdf#page=5' },
+  use: ['Full, partial, interim and energy-only delivery rights', '全额、部分、临时和仅电量的送出资格'],
+};
 const kMW = v => fmtCk(v);
 const perKW = v => fmtC(v) + '/kW-mo';
 
@@ -40,9 +45,10 @@ SEC_B.home = function (){
   return {
   head: ['CAISO — a capacity contract with a trading option attached',
          'CAISO — 一份附带交易期权的容量合约'],
-  cap: ['The only US market where the contracted line is most of the revenue, and the only market here where four hours is a ceiling rather than a floor.',
-        '这是美国唯一一个合同化收入构成收入主体的市场，也是本平台唯一一个四小时构成上限而非下限的市场。'],
+  cap: ['The four-hour reference earns most of its revenue through a bilateral capacity contract. The buyer’s hourly requirements also matter when pricing longer-duration storage.',
+        '四小时参考项目的收入主要来自双边容量合同。评估更长时长的项目时，还需要了解买方逐小时的履约需求。'],
   blocks: [
+    { t: 'band-story', b: ['Core storyline', '核心叙事'], text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
     { t:'warn', text:M.seedWarn },
     { t:'card', mt:false, title:['Position at a glance','总体判断'], badges:['calc','illus'], live:false, blocks:[
       { t:'kpis', items:[
@@ -51,13 +57,14 @@ SEC_B.home = function (){
           d:['H1 2025, up more than ' + O.raYoYPct + '% year on year', '2025年上半年，同比上涨逾' + O.raYoYPct + '%'], b:['tp'] },
         { l:['Merchant, same period','同期市场化收入'], v:perKW(O.merchPerKWMonth2025),
           d:['energy and ancillary combined — a third of the RA line','电能量与辅助服务合计 — 约为容量充裕度收入的三分之一'], b:['tp'] },
-        { l:['RA credit above four hours','四小时以上的容量充裕度信用'], v:'$0',
-          d:['NQC is tested on four-hour sustained output and pays nothing beyond it','净合格容量按四小时持续出力测定，超出部分不予支付'], b:['official'] },
+        { l:['Additional RA payment in the reference case','参考项目的额外容量费'], v:'$0',
+          d:['The reference contract keeps paid MW fixed above four hours. Actual prices depend on the contract.','参考合同在四小时以上维持相同付费MW。项目实际价格取决于签约条款。'], b:['calc'] },
         { l:['Interconnection queue','并网排队'], v:O.queueTotalGW + '<small> GW</small>',
           d:['batteries about ' + O.queueBatterySharePct + '% of it, against a fleet near ' + O.fleet2026GW + ' GW',
              '其中储能约占' + O.queueBatterySharePct + '%，而在运机组规模接近' + O.fleet2026GW + 'GW'], cls:'down', b:['tp'] },
       ] },
       { t:'ic', b:['House view: ','本方观点：'], text:M.overall.rationale },
+      longDurationSource,
     ] },
 
     { t:'card', title:['Where the revenue actually comes from','收入的真实来源'], badges:['tp'], blocks:[
@@ -82,18 +89,17 @@ SEC_B.home = function (){
          ['RA is negotiated bilaterally; reported range ' + perKW(O.raRangeLo) + ' to ' + perKW(O.raRangeHi) + ' in unconstrained areas',
           '容量充裕度采取双边协商；非受限区域已报告区间为' + perKW(O.raRangeLo) + '至' + perKW(O.raRangeHi)],
          ['The widest contracted band on this platform, and structurally so.','本平台最宽的合同化区间，且属结构性原因。']],
-        [{b:['Four hours is a ceiling','四小时构成上限']},
-         ['NQC is determined from tested sustained output over ' + O.nqcTestHours + ' hours, with no additional credit beyond it',
-          '净合格容量依据' + O.nqcTestHours + '小时持续出力测试结果确定，超出部分不予额外计入'],
-         ['The fifth hour earns spread only. The marginal-hour waterfall does not clear.','第五小时仅能获得价差收入。边际小时瀑布图无法实现盈亏平衡。']],
-        [{b:['Deliverability is binary','可交付性是非此即彼的']},
-         ['An energy-only interconnection cannot sell Resource Adequacy at all',
-          '仅电能量并网的项目完全无法出售容量充裕度'],
-         ['Losing it removes most of the revenue rather than reducing it.','丧失该资格将移除大部分收入，而非仅使其减少。']],
+        [{b:['Contract MW and duration','合同MW与储能时长']},
+         ['The short-duration case uses ' + O.nqcTestHours + ' hours of sustained output. A separate hourly rule applies to eligible storage of at least eight hours from 2027.',
+          '短时项目按' + O.nqcTestHours + '小时持续出力测算。自2027年起，至少八小时的合格储能另有逐时申报规则。'],
+         ['Test the buyer’s hourly shortfall and the price offered for longer delivery.','核对买方缺电的具体时段，以及它愿意为延长交付支付的价格。']],
+        [{b:['Deliverable capacity','可交付容量']},
+         ['CAISO assigns zero qualifying MW to energy-only projects. Partial and interim rights may support a positive amount.','仅电量接入的项目认可容量为零。部分或临时送出权也可能获得正的认可MW。'],
+         ['Check the MW in the current deliverability award and qualifying-capacity list.','核对现行送出资格及净合格容量名录中的实际MW。']],
       ] },
-      { t:'why', text:['The second and fourth rows are the ones that separate a CAISO underwriting from a PJM one. In PJM both halves of the capacity payment are published, every project in the RTO receives the same price, and the only question is whether the asset holds Capacity Interconnection Rights. Here the price is negotiated, the dispersion is threefold between the reported ends, and full-capacity deliverability is the gate. Two markets that both pay well for capacity, and almost nothing about the diligence transfers between them.',
-        '第二行与第四行正是CAISO与PJM承销工作的分野所在。在PJM，容量收入的两个组成部分均已公布，RTO内每个项目获得相同价格，唯一的问题是资产是否持有容量并网权。而在此处，价格由协商确定，已报告区间两端相差三倍，且全容量可交付性是准入门槛。两个市场都为容量支付可观对价，但尽职调查的方法几乎无法互通。'],
-        sig:['Both pay for capacity; almost no diligence transfers','两者都为容量付费，但尽调方法几乎无法互通'] },
+      { t:'why', text:["CAISO buyers negotiate a price for the capacity they can count at a specific location and time. A PJM auction publishes its clearing price, but a project there must also qualify, commit and deliver. In both markets, use the site’s accepted MW and binding payment terms to estimate cash.", "CAISO买方按具体位置和时段可认可的容量议价。PJM公布拍卖出清价，项目同样需要取得容量认定、获接纳并履约。两个市场都须用项目实际成交MW和有效付款条款测算现金。"],
+        sig:["Check price and eligible MW", "核对价格与认可MW"] },
+      deliverabilitySource,
     ] },
   ] };
 };
@@ -120,6 +126,7 @@ SEC_B.story = function (){
       { t:'why', text:['CPUC decision D.26-07-008 changes storage qualifying capacity for foldback from the 2027 RA year, with unit-specific UCAP from 2028. It sends the four-hour eligibility requirement to a later track and provides separate slice-of-day treatment for storage of at least eight hours from 2027. Verify the asset’s sellable MW and contract obligations as well as its connection rights.',
         'CPUC第D.26-07-008号决定自2027容量充裕度年度起按出力回落调整储能合格容量，并自2028年起采用机组专项UCAP。四小时资格要求留待后续阶段处理；自2027年起，至少八小时的储能另有分时段处理规则。须同时核实资产可出售MW、合同义务和接入权利。'],
         sig:['Accreditation and access both require review','核证与准入均须复核'] },
+      longDurationSource,
     ] },
   ] };
 };
@@ -143,7 +150,7 @@ SEC_B.capacity = function (){
           d:['band ' + O.raTenorLo + '–' + O.raTenorHi + '; longest publicly named is ' + O.ormatTenor + ' years',
              '区间' + O.raTenorLo + '–' + O.raTenorHi + '年；已具名公开的最长期限为' + O.ormatTenor + '年'], b:['tp'] },
         { l:['NQC test duration','净合格容量测试时长'], v:O.nqcTestHours + '<small> h</small>',
-          d:['sustained output; no additional credit beyond it','持续出力；超出部分不予额外计入'], b:['official'] },
+          d:['continuous discharge at the qualifying capacity','按认可功率持续不间断放电'], b:['official'] },
         { l:['Published clearing price','已公布的出清价格'], v:L(['None — RA is bilateral','无 — 容量充裕度为双边协商']),
           d:['no auction exists to clear one','不存在可供出清的拍卖机制'], b:['verify'] },
         { l:['CPUC observations above ' + perKW(100), 'CPUC记录的高于' + perKW(100) + '的情形'], v:String(O.raAbove100Count),
@@ -170,13 +177,19 @@ SEC_B.capacity = function (){
         [{b:['Storage excess-capacity test','储能富余容量测试']},
          ['Portfolios must hold surplus energy to charge storage over the critical net-peak hours, allowing for efficiency losses','投资组合须持有富余电量，以在关键净峰时段为储能充电，并计入效率损失'],
          ['A battery cannot be counted on unless the system can also fill it.','若系统无法为其充电，该储能即不可计入。']],
-        [{b:['Four-hour NQC test','四小时净合格容量测试']},
-         ['NQC determined from tested sustained output over ' + O.nqcTestHours + ' hours, with no additional credit beyond','净合格容量依据' + O.nqcTestHours + '小时持续出力测试结果确定，超出部分不予额外计入'],
-         ['Four hours captures the full contracted line. The fifth hour earns spread only.','四小时即可获得全部合同化收入。第五小时仅能获得价差收入。']],
+        [{b:['Four-hour storage capacity test','四小时储能容量测试']},
+         ['A battery must sustain its qualifying output for ' + O.nqcTestHours + ' hours. Grid deliverability can further limit the NQC.',
+          '电池须按认可功率连续供电' + O.nqcTestHours + '小时，电网送出能力还可能进一步限制净合格容量。'],
+         ['Check the facility’s MW, connection rights and contract.','核实项目认可MW、接入权与合同。']],
+        [{b:['Long-duration charging sufficiency from 2027','2027年起的长时储能充电充足性']},
+         ['At least eight continuous hours at maximum output qualifies for a forward charging period that varies with duration.',
+          '按最大功率连续放电至少八小时的储能，可按实际时长适用相应的前向充电周期。'],
+         ['A buyer can count this flexibility across its 24-hour portfolio. The parties negotiate the price.','买方可在全天24小时组合申报中计入这种灵活性，具体价格由双方协商。']],
       ] },
-      { t:'why', text:['Set the last row against PJM and the two markets give opposite instructions to the same developer. PJM\'s ELCC ladder pays nine points to move from four hours to six and nineteen to reach ten, so duration is a live commercial question there. CAISO stops at four and pays nothing after it, so duration is settled. A developer building in both markets is building two different machines, and the reason is not the physics of the battery or the shape of the load — it is two regulators making different choices about how to accredit the same asset.',
-        '将最后一行与PJM对照，两个市场对同一开发商给出了完全相反的指引。PJM的ELCC阶梯在四小时至六小时之间给予九个百分点、至十小时给予十九个百分点，因此在该市场时长是一个现实的商业问题。CAISO在四小时处终止、其后不再支付，因此时长问题已成定局。在两个市场同时建设的开发商，实际上是在建造两种不同的机器 — 其原因既非电池的物理特性，也非负荷形态，而是两家监管机构对同一资产的核证方式作出了不同选择。'],
-        sig:['Two regulators, one asset, opposite duration answers','两家监管机构，同一资产，相反的时长结论'] },
+      { t:'why', text:['A four-hour project and an eight-hour project may offer the same rated MW but meet different hourly needs. Ask which hours the buyer must cover, whether the asset can recharge and how the contract pays for availability.',
+        '四小时和八小时项目可能拥有相同额定MW，但可覆盖的时段不同。应核实买方需要覆盖哪些时段、资产何时能回充，以及合同如何为可用容量付费。'],
+        sig:['Test the delivery hours in the contract','核实合同要求的交付时段'] },
+      longDurationSource,
       { t:'src', src:SRC.sod, use:['The Slice of Day framework and the excess-capacity test','分时段框架与富余容量测试'] },
       { t:'src', src:SRC.nqc, use:['The NQC values and the four-hour basis','净合格容量数值与四小时基准'] },
     ] },
@@ -225,23 +238,22 @@ SEC_B.services = function (){
   return {
   head: ['Ancillary Services — the smallest leg, and it does not pay for duration',
          '辅助服务 — 最小的收入项，且不为时长付费'],
-  cap: ['About a fifth of an already-small merchant line, saturating against a 16.7 GW fleet.',
-        '约占本已较小的市场化收入的五分之一，且正在16.7GW的机组规模面前趋于饱和。'],
+  cap: ["The model’s estimated ancillary share remains a dated assumption. Current official evidence reports service competition separately from energy trading.","模型中的辅助服务占比仍是带日期的估算假设。现行官方资料已分别报告辅助服务竞争和电能量交易。"],
   blocks: [
     { t:'card', mt:false, title:['Where the ancillary seed comes from','辅助服务种子值的来源'], badges:['calc','verify'], blocks:[
       { t:'kpis', items:[
         { l:['Merchant benchmark, CY2025','市场化收入基准，2025日历年'], v:perKW(O.merchPerKWMonth2025),
           d:['energy and ancillary combined, as published','按公布口径为电能量与辅助服务合计'], b:['tp'] },
         { l:['Estimated ancillary share','估算的辅助服务占比'], v:O.asShareEstimatedPct + '<small>%</small>',
-          d:['no published decomposition exists','不存在已公布的拆解数据'], b:['verify'] },
+          d:["this particular third-party benchmark has no public split","该第三方基准本身没有公开分项"], b:['verify'] },
         { l:['Ancillary seed, year 1','辅助服务种子值，第1年'], v:kMW(6240) + '<small>/MW/yr</small>',
           d:['saturation after year 1 is carried by the services curve','第1年之后的饱和由服务曲线承载'], b:['calc'] },
       ] },
-      { t:'warn', text:['The ' + O.energyShareEstimatedPct + '/' + O.asShareEstimatedPct + ' split is ESTIMATED. The CAISO merchant benchmark is published as a single combined figure and no decomposition was located. The split is applied identically to all three forward cases, so it moves the two legs together and does not distort the comparison between them — but a reader who believes ancillary is a larger share should move both.',
-                        O.energyShareEstimatedPct + '/' + O.asShareEstimatedPct + '的拆分属估算值。CAISO市场化收入基准以单一合并数值公布，未找到相应拆解。该拆分对三种前瞻情形一致适用，因此两个收入项同步变动、不会扭曲彼此之间的比较 — 但若读者认为辅助服务占比更高，则应同时调整两者。'] },
-      { t:'why', text:['Ancillary services are procured in megawatts, so a longer battery earns no more of them per MW than a shorter one. Combined with the four-hour NQC ceiling on the contracted line, that means TWO of the three revenue legs in CAISO are indifferent to duration above four hours — only arbitrage responds, and the marginal-hour waterfall shows it does not respond enough. That is the cleanest duration answer on this platform, and it is negative.',
-        '辅助服务按兆瓦采购，因此更长时长的储能每MW所获收入并不高于较短时长者。结合合同化收入端四小时的净合格容量上限，这意味着在CAISO三项收入中有两项对四小时以上的时长无差别 — 仅套利收入有所响应，而边际小时瀑布图显示其响应幅度不足。这是本平台最清晰的时长结论，且为否定性结论。'],
-        sig:['Two of three legs are indifferent to duration','三项收入中有两项对时长无差别'] },
+      { t:'warn', text:["The reference model’s split remains an estimate for its specific third-party benchmark. CAISO DMM separately publishes energy and ancillary components for a defined 2025 battery sample in Figure 2.24. That sample cannot be substituted for the original index without reconciling assets, periods and costs.","参考模型的分项仍是针对该第三方基准的估算。CAISO DMM已在图2.24单列特定2025电池样本的电能量与辅助服务部分。更换原指数前，需对齐样本、期间和成本口径。"] },
+      { t:'why', text:['Reserve awards are measured in MW. Maintaining sufficient charge can change the hours a battery is available to bid. The reference model holds the ancillary and contracted capacity lines flat above four hours. Longer-duration portfolio value needs its own buyer and contract evidence.',
+        '备用服务按MW采购，剩余电量会影响电池在哪些时段能报价。参考测算将四小时以上的辅助服务和合同容量收入保持不变；更长时长对买方组合的价值需要另查合同依据。'],
+        sig:['Verify charge availability and buyer terms','核实可用电量与买方条款'] },
+      longDurationSource,
       { t:'src', src:SRC.splitGap, use:['The missing decomposition','缺失的拆解数据'] },
     ] },
   ] };
@@ -257,15 +269,16 @@ SEC_B.duration = function (){
   blocks: [
     { t:'card', mt:false, title:['Why the archetype is four hours','为何原型采用四小时'], badges:['official'], blocks:[
       { t:'table', head:[['Evidence','证据'],['Points to','指向']], rows:[
-        [['NQC is determined from tested sustained output over four hours','净合格容量依据四小时持续出力测试结果确定'], ['exactly 4h','恰好4小时']],
-        [['A battery with longer discharge receives no additional RA credit','放电时长更长的储能不获额外容量充裕度信用'], ['not more than 4h','不超过4小时']],
+        [['Short-duration storage is tested on continuous four-hour discharge','短时储能需验证四小时持续出力'], ['reference design','参考设计']],
+        [['Eight hours at maximum output qualifies for the longer forward charging period from 2027','自2027年起，按最大功率放电至少八小时可适用较长前向充电周期'], ['check the buyer’s hourly portfolio','核实买方逐时组合需求']],
         [['Ancillary services are procured in MW and do not scale with duration','辅助服务按MW采购，不随时长增长'], ['neutral','中性']],
         [['The midday trough is deep enough to fill four hours reliably','午间低谷足够深，可可靠地填满四小时'], ['not less than 4h','不少于4小时']],
         [['Degradation threatens the four-hour test itself, not just revenue','衰减威胁的是四小时测试本身，而不仅是收入'], ['4h plus augmentation headroom','4小时并预留增容裕度']],
       ] },
-      { t:'why', text:['The last row is the CAISO-specific one and it changes what augmentation is for. In most markets on this platform augmentation is about adding hours to chase more revenue. Here it is about keeping the four-hour NQC test passable as the battery fades — because failing it does not reduce the contracted revenue proportionally, it reduces the accredited capacity the whole RA contract is written against. Augmentation in California is a defensive expenditure, and the augmentation scorecard on this tab is weighted accordingly.',
-        '最后一行是CAISO特有的，它改变了增容的目的。在本平台多数市场中，增容是为增加时长以获取更多收入。而在此处，增容是为在电池衰减后仍能通过四小时净合格容量测试 — 因为未通过该测试并不会按比例减少合同化收入，而是会减少整份容量充裕度合约所依据的核证容量。在加州，增容是一项防御性支出，本页的增容记分卡也据此加权。'],
-        sig:['Augmentation here is defensive, not expansionary','此处的增容是防御性而非扩张性的'] },
+      { t:'why', text:['A fixed-MW commitment can lose qualifying capacity as the battery fades. For the reference four-hour asset, augmentation protects the promised output. A longer-duration proposal also needs a charging plan and an agreement that values the hours it can cover.',
+        '电池衰减可能导致可兑现的合同MW下降。四小时参考项目通过补容维持承诺出力。更长时长的项目还需落实回充方案，并核实合同对额外交付时段如何定价。'],
+        sig:['Size and cost augmentation against the delivery obligation','按合同交付义务确定补容规模与成本'] },
+      longDurationSource,
       { t:'src', src:SRC.nqc, use:['The four-hour NQC basis','四小时净合格容量基准'] },
     ] },
     { t:'card', title:['Duration-Need Index','时长需求指数'], badges:['calc','illus'], live:true, blocks:[
@@ -273,16 +286,17 @@ SEC_B.duration = function (){
     ] },
     { t:'card', title:['Marginal value of the fifth and sixth hour','第五、六小时的边际价值'], badges:['calc','illus'], blocks:[
       { t:'wf', cfg:{ dataset: M, steps:M.marginalHour, yfmt:v => fmtC(v) + 'k', h:250 } },
-      { t:'cap', text:['Incremental value of moving from four hours to six, per MW per year, in $ thousands. The Resource Adequacy line is ZERO — not small, zero — because net qualifying capacity is tested on four hours and pays nothing beyond it. In PJM the same step is worth nine ELCC points.',
-                       '由四小时提升至六小时的增量价值，单位为每MW每年千美元。容量充裕度一项为零 — 不是较小，而是零 — 因为净合格容量按四小时测定，超出部分不予支付。在PJM，同样的一步价值九个ELCC百分点。'] },
-      { t:'why', text:['This is the largest negative marginal hour on the platform, at about ' + kMW(40000) + '/MW/yr, and it is the most confidently negative because the zero on the RA line is a published rule rather than an estimate. Everywhere else the duration question turns on a spread forecast or an accreditation projection. Here it turns on a CPUC test that is written down.',
-        '这是本平台最大的负边际小时值，约为每MW每年' + kMW(40000) + '，同时也是最具确定性的负值 — 因为容量充裕度一项的零值是已公布的规则而非估算。在其他各处，时长问题取决于价差预测或核证系数预测。而在此处，它取决于一项白纸黑字的CPUC测试标准。'],
-        sig:['The zero is a published rule, not an estimate','该零值是已公布的规则，而非估算'] },
+      { t:'cap', text:['The chart compares four and six hours in thousands of dollars per MW per year. Both designs have the same paid capacity in this reference contract. Added energy capacity changes the trading opportunity and project cost.',
+                       '图中按每MW每年千美元比较四小时与六小时配置。两者在本参考合同中拥有相同付费容量；增加电量会改变交易机会和项目成本。'] },
+      { t:'why', text:['Added trading income falls short of the extra cost in this example. For an eight-hour proposal, ask the buyer to price the charging flexibility recognized from 2027 and compare the offered premium with the added cost.',
+        '在该参考项目中，增加的交易收入不足以覆盖延长时长的成本。评估八小时方案时，可请买方为2027年起可计入的充电灵活性报价，再与新增成本比较。'],
+        sig:['Compare a buyer’s actual offer with the added cost','用买方实际报价对比延长时长的成本'] },
+      longDurationSource,
     ] },
     { t:'card', title:['Augmentation readiness','扩容准备度'], badges:['illus'], live:true, blocks:[
       { t:'aug' },
-      { t:'cap', text:['Note the fifth row, which scores high by default: in CAISO augmentation is about restoring the four-hour NQC test as the asset degrades, not about adding hours. That is a different purpose from every other market on this platform.',
-                       '请注意第五行，其默认评分较高：在CAISO，增容的目的是在资产衰减后恢复四小时净合格容量测试结果，而非增加时长。这与本平台其他任何市场的目的都不同。'] },
+      { t:'cap', text:['The fifth row tracks whether augmentation will restore the project’s sustained qualifying output after degradation. Check the date, cost and MW required by the signed contract.',
+                       '第五项检查衰减后补容能否恢复项目的持续认可出力。需要按已签合同核对时间、成本及所需MW。'] },
     ] },
   ] };
 };
@@ -297,14 +311,13 @@ SEC_B.pipeline = function (){
   blocks: [
     { t:'card', mt:false, title:['Development stage probabilities','开发阶段概率'], badges:['illus'], blocks:[
       { t:'stageProb' },
-      { t:'cap', text:['Illustrative weighting. The step that matters most is full-capacity deliverability: an energy-only interconnection cannot sell Resource Adequacy at all, which removes most of the revenue on this dashboard rather than reducing it. It is scored below the executed RA agreement because the contract is what converts deliverability into cash.',
-                       '示意性权重。最关键的步骤是全容量可交付性：仅电能量并网的项目完全无法出售容量充裕度，这将移除本看板大部分收入而非仅使其减少。其评分低于已签署的容量充裕度协议，因为正是该合约将可交付性转化为现金流。'] },
+      { t:'cap', text:['The reference weights are illustrative. Full, partial and interim deliverability can support different qualifying MW. Energy-only status gives zero. A signed RA contract determines what the project earns on eligible output.', '参考权重用于情景分析。全额、部分或临时送出资格对应的认可MW各异，纯电量接入为零。已签RA合同决定合资格出力能获得的收入。'] },
+      deliverabilitySource,
     ] },
     { t:'card', title:['Announced versus probability-weighted','已公布容量与概率加权容量'], badges:['calc','illus'], blocks:[
       { t:'pipeChart', unit:'MW' },
-      { t:'why', text:['The gap between the two lines means something different here than in Texas. In ERCOT a fast pipeline destroys the revenue, because connection is easy and the margin is what is scarce. In CAISO the pipeline is largely stuck — ' + O.queueTotalGW + ' GW queued against a fleet near ' + O.fleet2026GW + ' GW — and that congestion in the queue is part of what protects the Resource Adequacy price. A CAISO investor holding a queue position is holding the scarce thing.',
-        '两条曲线之间的差距在此处的含义不同于德州。在ERCOT，管线推进过快会摧毁收入，因为并网容易、稀缺的是margin。而在CAISO，管线大体处于停滞状态 — ' + O.queueTotalGW + 'GW排队对应接近' + O.fleet2026GW + 'GW的在运机组 — 且排队环节的拥堵正是保护容量充裕度价格的因素之一。在CAISO持有排队位置的投资人，所持有的正是稀缺资源本身。'],
-        sig:['Here the queue position IS the scarce asset','在此处，排队位置本身就是稀缺资产'] },
+      { t:'why', text:["These lines apply illustrative weights to projects at different stages. Check the network upgrade, delivery rights and commercial-operation date for each project competing for the buyer’s local capacity need.", "这两条曲线对不同开发阶段的项目采用示意权重。对同一地区争取容量合同的项目，应逐站核对电网升级、送出资格与商业投运日期。"],
+        sig:["Compare deliverable MW by date", "按日期比较可交付MW"] },
     ] },
     { t:'card', title:['Seed project register','种子项目登记表'], badges:['illus'], blocks:[
       { t:'table', head:[['Project','项目'],['Region','区域'],['MW','MW'],['Hours','时长'],['COD','投运'],['Stage','阶段']],
@@ -328,9 +341,9 @@ SEC_B.grid = function (){
   blocks: [
     { t:'card', mt:false, title:['Interactive CAISO grid — past, current and planned','CAISO电网交互地图 — 过去、当前与规划'], badges:['official','public'], blocks:[
       { t:'geo-grid-map', data:gridMapById('caiso-grid-map') },
-      { t:'why', text:['The map shows a system whose constraint is not geographic in the way Germany\'s or the NEM\'s is. Solar in the Central Valley and the desert south, load in the coastal metros, and a midday trough deep enough that curtailment and negative prices are routine — but the thing stopping a battery being built is not a missing wire. It is a queue.',
-        '地图所呈现的系统，其约束并不像德国或NEM那样具有地理属性。光伏位于中央谷地与南部沙漠，负荷集中于沿海都会区，午间低谷之深使限电与负电价成为常态 — 但阻碍储能建成的并非某条缺失的输电线，而是排队。'],
-        sig:['The constraint is procedural, not geographic','该约束属程序性而非地理性'] },
+      { t:'why', text:["A queue position identifies a proposal. The location determines which reliability need a project can serve. In November, CAISO found the 2027 system filings sufficient across the five summer months, while a collective local deficiency in the PG&E area could range from zero to 1,472.57 MW, depending on the resources secured.", "排队位置反映项目所处阶段，场址决定能满足哪一处可靠性需求。CAISO在11月审核中确认，2027年五个夏月的系统容量合计达标；PG&E地区的集体本地容量缺口则随实际签约资源不同，在0至1,472.57 MW之间。"],
+        sig:["Test local capacity and grid access", "核查本地容量与接网条件"] },
+      { t:'src', src:{ file:CURRENT_MARKET_OUTLOOK.sources.local.title, url:CURRENT_MARKET_OUTLOOK.sources.local.url, date:CURRENT_MARKET_OUTLOOK.sources.local.publishedOn, cy:CURRENT_MARKET_OUTLOOK.sources.local.locator, status:['Official assessment','官方评估'] }, use:['2027 aggregate and local capacity filings','2027年全区及本地容量申报情况'] },
       { t:'src', src:SRC.fleet, use:['Queue size and composition','排队规模与构成'] },
     ] },
 
@@ -356,7 +369,7 @@ SEC_B.benchmark = function (){
         [{b:['How long is it secured for?','锁定期限多长？']},
          ['5–15 years, negotiated','5–15年，协商确定'], ['1 delivery year','1个实需年度'], ['7 years, by private toll','7年，通过私下租赁']],
         [{b:['Does duration above 4h pay?','4小时以上的时长是否有回报？']},
-         ['No — NQC caps at four hours','否 — 净合格容量以四小时封顶'], ['Yes — nine ELCC points to six hours','是 — 至六小时可获九个ELCC百分点'], ['Only through the toll, unquantified','仅通过租赁，且无法量化']],
+         ['Flat RA fee in the reference case. Check hourly value for qualifying 8h+ assets.','参考项目的容量费不变。合格的八小时及以上资产需另查逐时价值。'], ['Four to six hours gains nine class-rating points in 2028/29.','2028/29年度四至六小时的类别容量认定提高九个百分点。'], ['Only through the toll, unquantified','仅通过租赁，且无法量化']],
         [{b:['What is scarce?','稀缺的是什么？']},
          ['Interconnection','并网'], ['Interconnection','并网'], ['Margin','margin']],
         [{b:['Contracted share of revenue','合同化收入占比']},
@@ -385,18 +398,17 @@ SEC_B.portfolio = function (){
   blocks: [
     { t:'card', mt:false, title:['Investment Committee gates','投委会门槛'], badges:['calc'], blocks:[
       { t:'gates', items:[
-        { n:['Gate 1 — Full-capacity deliverability, not just an interconnection','门槛1 — 全容量可交付性，而非仅有并网'],
-          d:['An energy-only interconnection cannot sell Resource Adequacy at all. Losing this removes most of the revenue on this dashboard rather than reducing it.',
-             '仅电能量并网的项目完全无法出售容量充裕度。丧失该资格将移除本看板大部分收入，而非仅使其减少。'],
-          c:'critical', s:['Binary — no deliverability, no RA revenue','非此即彼 — 无可交付性即无容量充裕度收入'] },
+        { n:['Gate 1 — Verify deliverable MW','门槛1 — 核定可交付MW'],
+          d:['Check the awarded MW under full, partial or interim deliverability and the effective dates. An energy-only interconnection has zero net qualifying capacity.', '核对全额、部分或临时送出资格下获准的MW及生效日期。纯电量接入的净合格容量为零。'],
+          c:'critical', s:['Tie contracted MW to delivery rights','按送出资格核定合同MW'] },
         { n:['Gate 2 — The RA price, the counterparty and the tenor','门槛2 — 容量充裕度价格、交易对手与合约期限'],
           d:['There is no clearing price. Reported RA runs ' + perKW(O.raRangeLo) + ' to ' + perKW(O.raRangeHi) + ' in unconstrained areas, a threefold spread, and where a project lands is a commercial outcome. Tenors run ' + O.raTenorLo + '–' + O.raTenorHi + ' years and mostly are not published.',
              '不存在出清价格。非受限区域已报告的容量充裕度价格自' + perKW(O.raRangeLo) + '至' + perKW(O.raRangeHi) + '，相差三倍，项目最终落点属商业谈判结果。合约期限为' + O.raTenorLo + '–' + O.raTenorHi + '年，且多数未公开。'],
           c:'critical', s:['The widest contracted band on the platform','本平台最宽的合同化区间'] },
         { n:['Gate 3 — Four hours, and the augmentation plan behind it','门槛3 — 四小时，及其背后的增容计划'],
-          d:['NQC is tested on four-hour sustained output. Build to four and plan the augmentation that keeps the test passable as the asset degrades — failing it reduces accredited capacity, not just revenue.',
-             '净合格容量按四小时持续出力测定。应按四小时建设，并规划增容以确保资产衰减后仍能通过该测试 — 未通过将减少核证容量，而不仅是收入。'],
-          c:'serious', s:['Augmentation is defensive here','此处的增容属防御性'] },
+          d:['Size augmentation to maintain contracted MW as the battery fades. For longer-duration projects, verify charging access and the buyer’s hourly use of the qualified resource.',
+             '按电池衰减后的合同MW确定补容需求。对更长时长的项目，还须核查充电条件和买方如何在各时段使用认可容量。'],
+          c:'serious', s:['Match the design to the contract','按合同核实设计'] },
         { n:['Gate 4 — Queue position and study timeline','门槛4 — 排队位置与研究周期'],
           d:['Roughly ' + O.queueTotalGW + ' GW queued with batteries about ' + O.queueBatterySharePct + '% of it. Interconnection has overtaken technology cost as the binding constraint, and the reform has no completion date.',
              '排队量约' + O.queueTotalGW + 'GW，其中储能约占' + O.queueBatterySharePct + '%。并网已取代技术成本成为约束性瓶颈，且相关改革没有完成日期。'],
@@ -407,8 +419,8 @@ SEC_B.portfolio = function (){
           c:'critical', s:['A cliff, not a slope','断崖式，而非递减式'] },
       ] },
       { t:'ic', b:['Screening conclusion: ','筛选结论：'],
-        text:['CAISO rewards diligence on the contract and punishes diligence on the spread, which is the opposite of where most storage underwriting effort goes. The merchant band on this dashboard — the whole of it — is smaller than the gap between the reported high and low ends of Resource Adequacy, so an hour spent on the RA counterparty is worth more than a week spent on the arbitrage forecast. And none of it matters without full-capacity deliverability, which is binary and sits behind a queue with no completion date. A CAISO case that arrives at investment committee with a detailed spread model, a benchmark RA price taken as given and deliverability described as "expected" has done the easy work and skipped all three hard parts.',
-              'CAISO奖励对合约的尽职调查，惩罚对价差的尽职调查 — 而这与多数储能承销工作投入精力的方向恰恰相反。本看板的市场化收入区间 — 其全部范围 — 都小于容量充裕度已报告高低两端之间的差距，因此在容量充裕度交易对手上花费一小时，其价值高于在套利预测上花费一周。而若没有全容量可交付性，上述一切都无意义 — 该资格非此即彼，且其背后是一个没有完成日期的排队队列。若一份CAISO方案在提交投委会时附有详尽的价差模型、将基准容量充裕度价格视为既定、并将可交付性描述为“预期可获得”，那么它完成的是容易的工作，而跳过了全部三个困难环节。'] },
+        text:['Check how many MW the grid will recognize, when the rights take effect and which buyer will pay for them. Use the signed price, tenor, performance obligations and retained trading share to compare the contract with the cost of the site.', '核实电网可认可多少MW、何时生效、由哪一方付款。用已签价格、期限、履约义务和业主留存的交易收益，评估合同能否覆盖该场址成本。'] },
+      deliverabilitySource,
     ] },
   ] };
 };
@@ -450,8 +462,8 @@ SEC_B.data = function (){
          ['Carried by `servicesCurve`, not folded into the seed.','由`servicesCurve`承载，而非并入种子值。'],
          ['A seed is a level at a stated year and a curve is what happens after it. The same treatment PJM, Ireland and Romania use.','种子值是特定年度的水平，曲线是其后的演变路径。与PJM、爱尔兰及罗马尼亚采用相同处理方式。']],
         [{b:['Duration derating','时长折减']},
-         ['Flat at and above four hours.','四小时及以上保持不变。'],
-         ['The CPUC tests NQC on four-hour sustained output and gives no additional credit beyond it. This is a published rule, not an estimate.','CPUC按四小时持续出力测定净合格容量，超出部分不予额外计入。这是已公布的规则而非估算。']],
+         ['The reference contract pays the same MW at four hours and above.','参考合同对四小时及以上设计采用相同付费MW。'],
+         ['The model holds this capacity curve flat. Under D.26-07-008, the buyer may recognize additional charging flexibility for 8h+ storage from 2027. Any agreed premium is project-specific.','模型将该容量曲线保持平坦。按D.26-07-008，自2027年起，买方可计入八小时及以上储能的额外充电灵活性，实际溢价由项目合同约定。']],
         [{b:['The full-stack residual','全口径收入残差']},
          ['Recorded, not allocated.','予以记录，不作分摊。'],
          ['Assigning roughly ' + perKW(O.fullStackResidual) + ' to either leg on no evidence would move the modelled return by more than most assumptions on this page.','在毫无证据的情况下将约' + perKW(O.fullStackResidual) + '归入任一收入项，其对建模回报的影响将超过本页多数假设。']],
@@ -476,6 +488,7 @@ SEC_B.data = function (){
         [{b:['IRC §48E and the OBBBA','美国税法典§48E与OBBBA法案']}, {chip:'good', text:SRC.itc.status}, SRC.itc.date, SRC.itc.cy],
       ] },
       { t:'src', src:SRC.nqc, use:['The NQC values and the four-hour basis','净合格容量数值与四小时基准'] },
+      longDurationSource,
       { t:'src', src:SRC.itc, use:['The tax credit and the rules that gate it','税收抵免及作为其前置条件的规则'] },
     ] },
 

@@ -360,8 +360,8 @@ const M = {
      reforms alongside the physical projects — and says which is which. */
   reinforcements: [
     { n: ['Reliability Backstop Procurement', '可靠性兜底采购'], operator: 'PJM, subject to FERC approval', region: ['RTO-wide', '全RTO'], gw: null,
-      cls: 'process', scope: ['A special procurement to address the near-term shortfall, with costs allocated consistently with state preferences. PJM filed it; on 29 September 2026 FERC suspended the filing to 28 February 2027 and opened a paper hearing, and PJM did not open the bid window.', '针对近期缺口的特别采购，成本按各州意愿分摊。PJM已提交申请；2026年9月29日FERC将该申请中止至2027年2月28日并启动书面听证，PJM未开启投标窗口。'],
-      year: 2027, status: ['Filed; suspended by FERC to 28 February 2027', '已提交；被FERC中止至2027年2月28日'], c: 'serious' },
+      cls: 'process', scope: ["PJM amended the backstop proposal on 29 October and refiled on 9 November 2026 after the earlier suspension. It proposes a March 2027 bid window, a recalculated target and deductions for qualifying bilateral supply. Regulatory approval and awards remain separate milestones.","早先申请被中止后，PJM于2026年10月29日修订补充采购方案，11月9日重新提交，拟于2027年3月接受报价、重算采购目标并扣除合资格双边供给。监管批准和实际授标仍是分别需要核实的节点。"],
+      year: 2027, status: ["Amended and refiled; regulatory decision pending","已修订并重新提交，待监管裁定"], c: 'serious' },
     { n: ['Reformed interconnection cycle', '改革后的并网周期流程'], operator: 'PJM', region: ['RTO-wide', '全RTO'], gw: 1.9,
       cls: 'process', scope: ['Transition Cycle 1 issued interconnection agreements to 21 battery projects totalling 1.9 GW; the reopened queue holds 67 GW of storage and 14 GW of solar.', '过渡周期一向21个储能项目签发并网协议，合计1.9GW；重开的排队队列中有67GW储能与14GW光伏。'],
       year: 2026, status: ['Operating; first cycle complete, queue reopened April 2026', '运行中；首个周期已完成，队列于2026年4月重开'], c: 'warn' },

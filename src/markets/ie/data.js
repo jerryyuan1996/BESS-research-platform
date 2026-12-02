@@ -105,7 +105,7 @@ const M = {
     { l: ['Incremental arbitrage (deeper cycle)', '增量套利（更深循环）'], v: 17, t: 'd' },
     { l: ['Capacity de-rating uplift (0.41 → 0.66)', '容量折减系数提升(0.41→0.66)'], v: 30, t: 'd' },
     { l: ['Curtailment / constraint capture', '弃电/约束捕获'], v: 5, t: 'd' },
-    { l: ['LDES eligibility option (consultation)', '长时储能资格期权（征询阶段）'], v: 3, t: 'd' },
+    { l: ['LDES eligibility option (project award required)', '长时储能资格期权（须取得项目授标）'], v: 3, t: 'd' },
     { l: ['Annualised incremental capex', '年化增量资本开支'], v: -42, t: 'd' },
     { l: ['Degradation & opex', '衰减与运维'], v: -4, t: 'd' },
     { l: ['Net marginal value, hours 3–4', '第3–4小时净边际价值'], v: 9, t: 'total' },
@@ -146,9 +146,9 @@ const M = {
   ],
   augDefaults: [2, 1, 1, 1, 2, 1, 1, 1, 1, 1],
   ldesScore: [
-    { n: ['Duration ≥ 4h (804 MWh / 201 MW concept)', '时长≥4小时（804 MWh/201 MW概念）'], c: 'good', s: ['Met in concept', '概念上满足'] },
-    { n: ['Procurement stage: consultation / pre-procurement', '采购阶段：征询/预采购'], c: 'warn', s: ['Not yet a market', '尚未形成市场'] },
-    { n: ['Revenue floor plus upside sharing — not final', '收入下限加超额分成 — 未最终确定'], c: 'warn', s: ['Design open', '设计未定'] },
+    { n: ['Minimum four-hour charge and discharge capability', '至少四小时的充放电能力'], c: 'good', s: ['Approved requirement', '已批准的要求'] },
+    { n: ['Procurement approved for up to 500 MW in the Republic of Ireland', '爱尔兰共和国获准采购最多500 MW'], c: 'warn', s: ['Project award pending', '须核实项目授标'] },
+    { n: ['Ten-year service term with a revenue floor and upside sharing', '十年服务期，设保底及超额收益分成'], c: 'warn', s: ['Detailed contract terms to be consulted on', '具体合同条款待征询'] },
     { n: ['Award evidence required for any base-case floor', '任何基准情景下限须有授标证据'], c: 'serious', s: ['Award only', '仅以授予为准'] },
   ],
 

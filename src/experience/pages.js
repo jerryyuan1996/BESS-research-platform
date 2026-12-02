@@ -205,7 +205,7 @@ export async function renderExperience(container, route, market) {
 	container.classList.add('ix-app');
 	const rows = opportunities(lens());
 	container.append(siteHeader(route.name));
-	if (route.name === 'home') renderHome(container, rows);
+	if (route.name === 'briefing') renderHome(container, rows);
 	else if (route.name === 'returns') {
 		try {
 			const module = await import('./comparisonPage.js');
@@ -229,6 +229,7 @@ export async function renderExperience(container, route, market) {
 			});
 			comparisonRenderer(container, rows);
 		} catch {
+			if (version !== renderVersion || window.location.pathname !== pathname || lens() !== investor) return;
 			container.append(button(['Reload global markets', '重新载入全球市场'], () => window.location.reload()));
 		}
 	} else {
@@ -264,6 +265,7 @@ export async function renderExperience(container, route, market) {
 			}
 			marketRenderer(container, row, route);
 		} catch {
+			if (version !== renderVersion || window.location.pathname !== pathname || lens() !== investor) return;
 			container.append(button(['Reload market case', '重新载入市场方案'], () => window.location.reload()));
 		}
 	}
@@ -357,6 +359,23 @@ function renderHome(container, rows) {
 		),
 	);
 	content.append(hero);
+	if (lead) {
+		const context = h('div', { class: 'briefing-outlook-loading', 'aria-busy': 'true' });
+		content.append(context);
+		const loadContext = async () => {
+			context.setAttribute('aria-busy', 'true');
+			try {
+				const [{ loadMarketOutlook }, { renderBriefingOutlook }] = await Promise.all([
+					import('../marketOutlook/load.js'), import('../marketOutlook/render.js'),
+				]);
+				const outlook = await loadMarketOutlook(lead.id);
+				if (context.isConnected) context.replaceChildren(renderBriefingOutlook(outlook, caseUrl(lead)));
+			} catch {
+				if (context.isConnected) context.replaceChildren(button(['Retry market context', '重试市场背景'], loadContext, 'ix-outline'));
+			} finally { context.setAttribute('aria-busy', 'false'); }
+		};
+		loadContext();
+	}
 
 	const picks = rows.filter((r) => r.play && canPromote(r)).slice(0, 3);
 	content.append(

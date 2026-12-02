@@ -191,7 +191,7 @@ const economics = {
      actually paid, spread across the fleet that competes for it:
 
         FCR-D up    237 MW × €3.50/MW,h      FCR-N annual   0 MW, €0
-        FCR-D down  163 MW × €6.00/MW,h      (cleared at zero; all hourly)
+        FCR-D down  163 MW × €6.00/MW,h      (no yearly purchase; hourly market separate)
 
         (237 × 3.50 + 163 × 6.00) × 8,760 h ÷ 1,050 MW connected = €15,080/MW/yr
 
@@ -270,8 +270,8 @@ const ranges = {
      end: one MW holding both FCR-D products in the annual market all year at the
      2026 prices, (3.50 + 6.00) × 8,760 = €83,220. */
   services: limits(economics.services, 0, Math.round((3.50 + 6.00) * 8760), {
-    basis: ['From nothing — FCR-N annual cleared at zero for 2026 and the hourly markets are saturating — to one MW holding both FCR-D products in the annual market all year at the 2026 prices. The seed is the 2026 annual clearing spread across the 1,050 MW connected fleet.',
-            '下限为零 — 2026年度FCR-N以零出清，小时级市场趋于饱和；上限为1MW全年在年度市场同时持有FCR-D上下调两个品种、按2026年价格计算。种子值为2026年度出清收入按1,050MW并网储能分摊。'],
+    basis: ['From nothing — Fingrid did not buy FCR-N in the 2026 annual market and hourly awards depend on competing bids — to one MW holding both FCR-D products in the annual market all year at the 2026 prices. The seed is the 2026 annual clearing spread across the 1,050 MW connected fleet.',
+            '下限为零 — 2026年度市场未采购FCR-N，小时市场的中标取决于竞争报价；上限为1MW全年在年度市场同时持有FCR-D上下调两个品种、按2026年价格计算。种子值为2026年度出清收入按1,050MW并网储能分摊。'],
     source: 'Fingrid, yearly reserve market results for delivery year 2026',
     gate: 'FI-2',
   }),
@@ -366,8 +366,8 @@ export const comparison = {
   narrative: {
     archetype: ['50 MW · 2h · trading under a floor', '50MW · 2小时 · 保底下的交易'],
     thesis: [
-      'Europe\'s clearest fast-reserve market, and the clearest test of whether a reserve-led thesis survives its own buildout. Wind is the swing producer, the day-ahead market moved to 15-minute settlement in October 2025, and the strategic reserve has been dormant since 2022 because Olkiluoto 3 removed the adequacy problem. Connected storage passed 1,050 MW in February 2026 against about 795 MW of fast-reserve obligation and FCR-N’s annual auction cleared at zero, so reserves are priced at what the 2026 annual market paid across the fleet, trading carries the case, and a negotiated floor secures half of it for seven years.',
-      '欧洲最典型的快速备用市场，也是"备用主导"投资逻辑能否经受住自身装机扩张考验的最清晰样本。风电为边际调节电源，日前市场已于2025年10月转为15分钟结算，而战略备用自2022年起处于休眠状态 — 原因是Olkiluoto 3核电机组投运后充裕度问题已消失。2026年2月已并网储能超过1,050MW，而快速备用需求合计约795MW，FCR-N年度拍卖以零出清，因此备用收入按2026年度市场在全部储能间分摊的水平计价，交易支撑投资逻辑，协商保底锁定其一半、为期七年。',
+      'Europe\'s clearest fast-reserve market, and the clearest test of whether a reserve-led thesis survives its own buildout. Wind is the swing producer, the day-ahead market moved to 15-minute settlement in October 2025, and the strategic reserve has been dormant since 2022 because Olkiluoto 3 removed the adequacy problem. Connected storage passed 1,050 MW in February 2026 against about 795 MW of fast-reserve obligation and Fingrid did not buy FCR-N in its 2026 annual market, so reserves are priced at what the 2026 annual market paid across the fleet, trading carries the case, and a negotiated floor secures half of it for seven years.',
+      '欧洲最典型的快速备用市场，也是"备用主导"投资逻辑能否经受住自身装机扩张考验的最清晰样本。风电为边际调节电源，日前市场已于2025年10月转为15分钟结算，而战略备用自2022年起处于休眠状态 — 原因是Olkiluoto 3核电机组投运后充裕度问题已消失。2026年2月已并网储能超过1,050MW，而快速备用需求合计约795MW，Fingrid在2026年度市场未采购FCR-N，因此备用收入按2026年度市场在全部储能间分摊的水平计价，交易支撑投资逻辑，协商保底锁定其一半、为期七年。',
     ],
     /* PIPELINE TO OPERATING, which is what this field means everywhere else on
        the platform — not the saturation ratio, which an earlier draft put here.

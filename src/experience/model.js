@@ -7,6 +7,7 @@ import { sizeProjectDebt, riskClassFor } from '../economics/projectDebt.js';
 import { OPPORTUNITY_SUMMARY } from '../opportunities/summaryData.js';
 import { passLast, canPromote } from './traceability.js';
 import { formatPercent } from '../utils/locale.js';
+export { LENSES } from './investorLabels.js';
 
 export const CALLS = {
 	reference: ['Reference alternative', '备选测算'],
@@ -23,12 +24,6 @@ export const REGIONS = {
 	mea: ['Middle East', '中东'],
 	apac: ['Asia Pacific', '亚太'],
 	americas: ['North America', '北美'],
-};
-export const LENSES = {
-	infraFund: ['Infrastructure fund', '基础设施基金'],
-	strategic: ['Strategic investor', '战略投资者'],
-	foreignFirstTimer: ['New market entrant', '首次进入者'],
-	developer: ['Developer', '开发商'],
 };
 export const snapshotDate = HOME_BRIEFING.on;
 export function regionFor(market) {

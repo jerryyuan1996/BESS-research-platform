@@ -90,8 +90,15 @@ export const SRC = {
   },
 
   // ---- grants and tax -----------------------------------------------------------
+  pinalmUpdate: {
+    file: 'MITECO — PINALM updated awards and substitutions', status: ['Official — Final', '官方 — 最终'], provenance: OFFICIAL,
+    date: '25 Nov 2026', cy: '€826m to 130 projects, totalling 2.2 GW / 9.4 GWh if delivered. Hybrid, standalone, thermal and pumped storage are included. Three waitlisted projects replaced two withdrawing beneficiaries.',
+    url: 'https://www.miteco.gob.es/es/prensa/ultimas-noticias/2026/noviembre/el-miteco-adjudica-56-millones-a-tres-nuevos-proyectos-de-almace.html',
+    authority: 'observed', historical: 'PINALM award list at 25 November 2026', forecast: 'Completion required by 31 December 2029',
+    frequency: 'Per decision', format: 'HTML', machineReadable: 'Yes', automation: 'D — read', lastChecked: '2026-12-01', freshness: 'Revised awards',
+  },
   pinalm: {
-    file: 'MITECO — PINALM final award: €818m to 126 storage projects',
+    file: 'MITECO — original December 2025 PINALM award, €818m to 126 projects',
     status: ['Official — Final', '官方 — 最终'], provenance: OFFICIAL,
     date: '30 Dec 2025',
     cy: '€818.3m of FEDER 2021–27 funds to 126 projects — 69 hybrid, 39 standalone batteries, 15 thermal, 3 pumped hydro — adding 2.2 GW / 9.4 GWh. Built within 36 months of the award and by 31 December 2029. Eligible cost capped at €250/kWh standalone, €300 grid-forming (Order TED/535/2025).',

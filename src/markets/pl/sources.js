@@ -9,6 +9,8 @@ import { QUOTE_SOURCES } from '../../comparison/supplierQuote.js';
 
 const SRC = {
   /* The supplier quotation and its MSA — capex DC block and the service package (2026-10-17). */
+  supplementary2027: { file:'URE — final 2027 supplementary auction, notice 43/2026', status:['Official — Final','官方 — 最终'], provenance:{authority:'official',publication:'final',availability:'public',verification:'verified'}, date:'24 Sep 2026', cy:'7,480.733 MW of obligations, PLN 325.55/kW-year domestic closing price', url:'https://www.ure.gov.pl/download/9/16485/08-54-014350KW685436UREplik3.pdf' },
+  additional2028: { file:'Polish Ministry of Energy — 2028 additional-auction regulation', status:['Official — Final','官方 — 最终'], provenance:{authority:'official',publication:'final',availability:'public',verification:'verified'}, date:'20 Oct 2026', cy:'Dziennik Ustaw 2026 poz. 1359, §8(9), battery group factor 95%', url:'https://dziennikustaw.gov.pl/D2026000135901.pdf' },
   ...QUOTE_SOURCES,
   pse:    { file:'PSE — capacity market auction results and certification register', status:['Verify against current documents','须以现行文件核验'], provenance:{authority:'unclassified',publication:'final',availability:'public',verification:'requires-reverification'}, date:'2026', cy:'Delivery years to 2030', url:'https://www.pse.pl/' },
   corr:   { file:'Capacity market correction (de-rating) factors by technology and duration', status:['Verify against current documents','须以现行文件核验'], provenance:{authority:'unclassified',publication:'final',availability:'public',verification:'requires-reverification'}, date:'2026', cy:'Auction-specific', url:'https://www.pse.pl/' },

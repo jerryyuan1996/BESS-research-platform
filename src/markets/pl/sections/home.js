@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../../marketOutlook/data/pl.js';
 /* Poland — the `home` section.
    Cut by line range from the single-file sections.js; the body below is verbatim.
    See docs/p1-sections-rollout.md and scripts/split-market-sections.mjs. */
@@ -19,8 +20,7 @@ SEC_B.home = function (){
     { t:'card', mt:false, title:['Institutional Investor Walkthrough — six questions, one decision path','机构投资人导览 — 六个问题，一条决策路径'],
       badges:['verify'], live:false, blocks:[
       { t:'band-story', b:['Core storyline','核心叙事'],
-        text:['Poland is retiring the most coal-heavy generation stack in the European Union into the fastest solar build in the region, and it has chosen to procure the resulting flexibility through a capacity market with long new-build contracts. That makes Polish storage conventionally financeable — a rarity in Central and Eastern Europe. The binding constraints are upstream of revenue: whether the project can obtain connection conditions at all, and what correction factor the auction assigns to its duration.',
-              '波兰正将欧盟中煤电占比最高的电源结构，退役进入本区域增长最快的光伏体系，并选择通过设有长期新建合同的容量市场采购由此产生的灵活性。这使波兰储能具备常规可融资性 — 在中东欧实属罕见。关键约束位于收入之上游：项目能否取得并网条件，以及拍卖为其时长指定何种折减系数。'] },
+        text:CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
       { t:'p', text:['Target COD window: ' + M.overall.codWindow, '目标投运窗口：' + M.overall.codWindow] },
       { t:'walk', items:[
         ['01', ['Overview','总览'], ['What is the house view today?','当前总体判断是什么？'], 'home'],

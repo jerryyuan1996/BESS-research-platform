@@ -31,9 +31,12 @@ function coverage(){for(const [id,slug] of Object.entries(slugs))test(id+' · sh
       await expect(context.locator('.market-context-card')).toBeVisible();
       const narrative=overview.locator('.public-core-storyline');
       await expect(narrative).toHaveAttribute('aria-busy','false');
-      const bound=await trigger.boundingBox(),card=await context.boundingBox();
+      const [bound,card]=await overview.evaluate(section =>
+        ['.public-story-trigger', '.market-overview-context']
+          .map(selector => section.querySelector(selector).getBoundingClientRect().toJSON()));
       expect(bound.y).toBeGreaterThanOrEqual(card.y+card.height);
-      expect(bound.y-card.y-card.height).toBeLessThanOrEqual(21);
+      expect(bound.y-card.y-card.height).toBeLessThanOrEqual(await overview.evaluate(el=>parseFloat(getComputedStyle(el).rowGap)+2));
+      expect(Math.abs(card.x-bound.x)).toBeLessThan(2);
       await expect(narrative).toHaveAttribute('data-storyline-market',id);
       await expect(narrative.locator('h3')).not.toBeEmpty();
       await expect(overview.locator('.public-history,.public-logic,.public-condition')).toHaveCount(0);

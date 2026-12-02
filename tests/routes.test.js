@@ -17,11 +17,38 @@ import assert from 'node:assert/strict';
 
 import { markets, comparableMarkets } from '../src/markets/registry.js';
 import { runCase, runBaseCase } from '../src/comparison/engine.js';
-import { parseRoute } from '../src/app/router.js';
+import { parseRoute, navigate } from '../src/app/router.js';
 import { STRATEGIES, supportedStrategies, baseStrategy, securedTenor } from '../src/comparison/strategies.js';
+
+test('a damaged market or project link opens the not-found page and valid escapes decode once', () => {
+  for (const path of ['/markets/%', '/markets/finland/%C3', '/projects/%E0%A4']) {
+    assert.deepEqual(parseRoute(path, '?region=compare'), { name: 'notFound', path, region: 'compare' });
+  }
+  assert.equal(parseRoute('/markets/a%252Db').slug, 'a%2Db');
+});
 
 test('the Investment Lab has its own route', () => {
   assert.deepEqual(parseRoute('/investment-lab'), { name:'investmentLab', region:null });
+});
+
+test('same-page absolute links can change and clear a fragment', () => {
+  const previous = globalThis.window;
+  const writes = [];
+  let current = new URL('https://example.test/');
+  const write = (_state, _title, url) => { current = new URL(url); writes.push(current.href); };
+  globalThis.window = { get location() { return current; }, history: { pushState: write, replaceState: write } };
+  try {
+    navigate('/#investment-logics');
+    assert.equal(current.hash, '#investment-logics');
+    navigate('/#investor-perspectives');
+    assert.equal(current.hash, '#investor-perspectives');
+    navigate('/');
+    assert.equal(current.hash, '');
+    assert.equal(writes.length, 3);
+  } finally {
+    if (previous === undefined) delete globalThis.window;
+    else globalThis.window = previous;
+  }
 });
 
 test('the Returns view has its own route, and the home page is still the root', () => {
@@ -30,6 +57,10 @@ test('the Returns view has its own route, and the home page is still the root', 
   assert.deepEqual(parseRoute('/returns'), { name:'returns', region:null });
   assert.deepEqual(parseRoute('/returns/'), { name:'returns', region:null });
   assert.deepEqual(parseRoute('/'), { name:'home', region:null });
+  assert.deepEqual(parseRoute('/briefing'), { name:'briefing', region:null });
+  assert.deepEqual(parseRoute('/briefing/'), { name:'briefing', region:null });
+  assert.deepEqual(parseRoute('/markets'), { name:'briefing', region:null });
+  assert.equal(parseRoute('/briefing/extra').name, 'notFound');
   assert.equal(parseRoute('/returns/extra').name, 'notFound');
   assert.equal(parseRoute('/markets/returns').name, 'market');
 });

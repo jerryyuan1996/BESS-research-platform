@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../../marketOutlook/data/nem.js';
 // ============================== OVERVIEW ==============================
 import { createShared } from './shared.js';
 import '../gridMapData.js';   // side effect: registers this market's grid map
@@ -17,8 +18,7 @@ export function create(api){
       { t:'card', mt:false, title:['Institutional Investor Walkthrough — six questions, one decision path','机构投资人导览 — 六个问题，一条决策路径'],
         badges:['official'], live:false, blocks:[
         { t:'band-story', b:['Core storyline','核心叙事'],
-          text:['The NEM is energy-only and is staying that way: the Nelson Review\'s final report of ' + O.reviewDate + ' explicitly kept the model, and every jurisdiction except Queensland had agreed the remaining recommendations by March 2026. So a battery here earns from arbitrage — more than ' + O.arbitrageShareOfLifePct + '% of forecast merchant revenue over asset life — plus a thin and saturating FCAS line, and nothing de-risks either. Certainty exists but must be bought: a Capacity Investment Scheme collar whose floor nobody publishes, or a virtual toll whose price nobody discloses. Meanwhile the merchant leg fell to ' + kMW(O.monMayK) + '/MW/yr in May 2026, the lowest month since the index launched in July 2022.',
-                'NEM是单一电能量市场，且将维持这一设计：' + O.reviewDate + '发布的Nelson评估最终报告明确保留了该模式，除昆士兰外所有辖区已于2026年3月前同意其余建议。因此储能收入来自套利 — 占资产全寿命预测市场化收入的' + O.arbitrageShareOfLifePct + '%以上 — 加上一条薄且趋于饱和的FCAS收入，两者均无任何去风险机制。确定性存在，但必须购买：或是保底价从不公布的容量投资计划双向保底—分成协议，或是价格从不披露的虚拟租赁。与此同时，市场化收入于2026年5月跌至' + kMW(O.monMayK) + '/MW/年，为该指数2022年7月推出以来的最低月份。'] },
+          text:CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
         { t:'p', text:['Target COD window: ' + M.overall.codWindow, '目标投运窗口：' + M.overall.codWindow] },
         { t:'walk', items:[
           ['01', ['Overview','总览'], ['What is the house view today?','当前总体判断是什么？'], 'home'],

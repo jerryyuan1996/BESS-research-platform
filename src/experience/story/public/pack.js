@@ -260,6 +260,11 @@ export function open(ctx) {
 					},
 				},
 			);
+			if (chapter === 'system' && data.currentOutlook) {
+				const { renderMarketOutlook } = await import('../../../marketOutlook/render.js');
+				if (closed || run !== version) return;
+				node.append(renderMarketOutlook(data.currentOutlook, { compact: true }));
+			}
 			const restoreMaterial = integration.integrateChapter(node, chapter, {
 				alive: () => alive() && run === version,
 				hasMaterials: ctx.hasMaterials,

@@ -6,7 +6,7 @@ import {playTitle} from '../../governance/playTitle.js';
 import {fmtUSD} from '../../utils/formatting.js';
 import {MARKERS,isStale,tokensIn} from '../../experience/story/contract.js';
 import {JP_LTDA_MERCHANT_RETENTION} from './regions.js';
-import {JP_STORY_VALUES as V} from './data/storyEvidenceValues.js';
+import {JP_STORY_VALUES as V, JP_CURRENT_GRID} from './data/storyEvidenceValues.js';
 import {JP_STORY_SOURCES} from './data/storyEvidenceSources.js';
 import {composeStory,REGION_IDS,REGIONAL_SENTENCES} from './story.js';
 
@@ -82,7 +82,7 @@ export function storyValues(row,ui={}){
     designValue:finite(econ?.value)?fmtUSD(econ.value):null,purchaseCeiling:jpy(base?.pricePerMW),
     purchaseTarget:pct(base?.targetReturn),buildCostPerMW:jpy(own?.buildCostPerMW),
     triggerDate:datePair(expected),bidCloseDate:datePair(expected),
-    eastFrequency:number(n.eastFrequency),westFrequency:number(n.westFrequency),converterYear:fiscalEnd(n.converterYear),
+    eastFrequency:number(n.eastFrequency),westFrequency:number(n.westFrequency),converterYear:datePair(JP_CURRENT_GRID.tokyoConverter.completionMonth),
     h01Year:number(n.h01Year),earthquakeDate:datePair(n.earthquakeDate),outageDate:datePair(n.outageDate),
     earthquakeMonth:datePair(n.earthquakeMonth),earthquakeYear:number(n.earthquakeYear),
     reformStep1:datePair(n.reformStep1),reformStep2:datePair(n.reformStep2),reformStep3:datePair(n.reformStep3),
@@ -94,7 +94,7 @@ export function storyValues(row,ui={}){
     studyCap:number(r?.studyCap),studyCapDate:datePair(r?.studyCapDate),
     fitDate:datePair(n.fitDate),suspensionDate:datePair(n.suspensionDate),firstCurtailmentDate:datePair(n.firstCurtailmentDate),
     transferTripDate:datePair(n.transferTripDate),blackoutDate:datePair(n.blackoutDate),blackoutMonth:datePair(n.blackoutMonth),
-    newKitahonYear:number(n.newKitahonYear),linkYear:fiscalEnd(n.linkYear),chargingControlSystems:number(n.chargingControlSystems),
+    newKitahonYear:number(n.newKitahonYear),linkYear:fiscalEnd(n.linkYear),chargingControlSystems:number(JP_CURRENT_GRID.hokkaidoCharging.systemCount),
     sourceCheckedDate:datePair(V.checkedOn),researchCheckDate:datePair(n.researchCheckDate),
   };
 }
@@ -137,5 +137,16 @@ export function storyWithAvailableValues(story,values){
     }
     return out;
   };
-  return {...story,opening:adapt(story.opening),chapters:story.chapters.map(c=>({...c,shots:c.shots.map(adapt)})),missingBindings:[...missing]};
+  const additions = {
+    jp_tokyo: ['CL-JP-02', JP_CURRENT_GRID.tokyoConverter.sourceRef],
+    jp_hokkaido: ['CL-JP-21', JP_CURRENT_GRID.hokkaidoCharging.sourceRef],
+  };
+  const update = additions[story.marketId];
+  let claims = story.claims;
+  if (update) {
+    const [id, source] = update;
+    const original = claims[id];
+    claims = { ...claims, [id]: { ...original, sources: [...original.sources, source] } };
+  }
+  return {...story,claims,opening:adapt(story.opening),chapters:story.chapters.map(c=>({...c,shots:c.shots.map(adapt)})),missingBindings:[...missing]};
 }

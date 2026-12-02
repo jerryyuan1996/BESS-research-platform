@@ -9,6 +9,7 @@
    --------------------------------------------------------------------------- */
 import { h } from '../../utils/dom.js';
 import { L } from '../../app/i18n.js';
+import { mountOutlook } from '../../marketOutlook/mount.js';
 import { card } from '../../components/card.js';
 import { badge, statusBadge as statusBadgeBase } from '../../components/badge.js';
 import { chip } from '../../components/chip.js';
@@ -81,7 +82,13 @@ function B(parent, b){
     case 'reco':   parent.append(h('div', { class: 'reco' }, b.b ? h('b', {}, L(b.b)) : null, L(b.text))); break;
     case 'warn':   parent.append(h('div', { class: 'warnbox' }, L(b.text))); break;
     case 'proto':  parent.append(h('div', { class: 'proto' }, L(b.text))); break;
-    case 'band-story': parent.append(h('div', { class: 'story-band' }, h('b', {}, L(b.b)), h('p', {}, L(b.text)))); break;
+    case 'band-story': {
+      const host = h('div', { class: 'story-band' });
+      parent.append(host);
+      if (b.outlook) mountOutlook(host, b.outlook);
+      else host.append(h('b', {}, L(b.b)), h('p', {}, L(b.text)));
+      break;
+    }
     case 'p':      parent.append(h('div', { class:'research-paragraph', style: 'font-size:var(--fs-xs);color:var(--ink2);margin:8px 0;' }, L(b.text))); break;
     case 'cap':    parent.append(h('div', { class: 'cap' }, L(b.text))); break;
     case 'sub':    parent.append(h('div', { style: 'font-size:var(--fs-2xs);color:var(--muted);margin:8px 0 4px;' }, L(b.text))); break;

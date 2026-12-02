@@ -10,18 +10,23 @@ One experience shell supplies navigation, language controls, header, footer and 
 
 | Address | Current behavior |
 | --- | --- |
-| `/` | Investment brief and priorities for the selected investor |
+| `/` | Seven investment logics and selection of one of four investor perspectives |
+| `/briefing` (also `/markets`) | Existing investment brief and priorities for the selected investor |
 | `/returns` | Global opportunity matrix and comparison table |
 | `/markets/:slug` | Investment case, narrative, revenue, execution, downside and research |
 | `/markets/:slug/:tab[/:section]` | Research routes; grid/entry and revenue-related links open the corresponding research dialog |
 | `/investment-lab` | Current investment calculator and a disclosure containing the older operating-model lab |
 | `/policy`, `/policy/compare`, `/policy/dossiers/:id`, `/policy/stories/:id` | Policy and industry intelligence and its evidence |
 | `/news` | Compatibility address rewritten to the intelligence radar's news filter |
-| `/data` | Dataset status and provenance |
+| `/data` | Dataset status, provenance and evidence availability for seven logics across 18 markets |
 | `/changes`, `/scout`, `/desk` | Published decision history, scouting and analyst review resources |
 | `/projects/:slug[/:tab]` | Local dossier route; production contains no dossiers and shows not found |
 
 The parser is [src/app/router.js](src/app/router.js); [src/app/app.js](src/app/app.js) owns rendering and compatibility routing. [src/experience/](src/experience/) supplies the public investment experience. Research uses the market modules and shared block renderer.
+
+The homepage illustrates seven investment questions and lets readers open the brief from one of four investor perspectives. Each question links to the conclusions for all 18 markets. The site remembers the selected perspective on the next visit.
+
+Market narratives load per market. The brief, market overview, system reading and research home share dated records. At `/data#market-conclusions`, select a question to compare all markets and follow the indicator or original publication. Each market background combines its current position, electricity network, demand outlook and seven investment conclusions. [Market records](src/marketOutlook/data/) · [Seven-question review](docs/seven-logic-market-review.md)
 
 ## Two models
 

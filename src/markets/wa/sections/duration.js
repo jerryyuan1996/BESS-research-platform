@@ -26,13 +26,13 @@ import { waDesign, waDesignText } from '../lib/design.js';
 function renderDuration(main){
   const dni = dniScore(), dband = bandFor(SEED.dniBands, dni);
   sectionHead(main, ['Storage Duration — what will the system require at your COD?', '储能时长 — 项目投运时系统需要多长时长？'],
-    ['WA transmits duration value directly through the RCM: the ESR Duration Requirement has moved 4h → 6h → 7h for the 2028-29 Capacity Year. Duration at expected COD is a hard underwriting input, not a background policy note.',
-     '西澳通过RCM直接传导时长价值：ESR时长要求已由4小时经6小时升至2028-29容量年度的7小时。预计投运时的时长要求是硬性测算输入，而非背景政策说明。']);
+    ['For the 2028/29 capacity year, the required discharge duration depends on when storage first received Peak Capacity Credits. The 2026 cycle requires seven hours, the 2025 cycle six hours, and the 2024 or earlier cycles four hours.',
+     '在2028/29容量年度，持续出力时长取决于储能首次获得峰值容量额度的周期。2026周期适用7小时，2025周期适用6小时，2024及更早周期适用4小时。']);
   main.append(h('div', { class: 'kpis' },
-    kpi(L(['ESR requirement at COD (' + state.codYear + ')', '投运时ESR要求（' + state.codYear + '）']), esrAtYear(state.codYear) + '<small> h</small>', null, [badge('official'), statusBadge(true)]),
+    kpi(L(['New entrant in selected capacity year (' + state.codYear + ')', '选定容量年度的新进入项目（' + state.codYear + '）']), esrAtYear(state.codYear) + '<small> h</small>', null, [badge('official'), statusBadge(true)]),
     kpi(L(['ESR Obligation Interval', 'ESR义务时段']), '17:30–21:30<small> AWST</small>', { text: L(['illustrative — verify official file', '示例 — 以官方文件为准']) }, [badge('illus')]),
     kpi(L(['Duration-Need Index', '时长需求指数']), dni + '<small> / 100</small>', { text: L(dband.n) }, [badge('calc')]),
-    kpi(L(['Fleet weighted-average duration', '存量加权平均时长']), NF1.format(SEED.fleetAvgHours) + '<small> h</small>', { text: L(['gap to 7 h requirement', '与7小时要求的缺口']) }, [badge('calc')])));
+    kpi(L(['Fleet weighted-average duration', '存量加权平均时长']), NF1.format(SEED.fleetAvgHours) + '<small> h</small>', { text: L(['fleet comparison with first-credit 2026 cohort', '与2026周期首次获配额度的批次比较']) }, [badge('calc')])));
   main.append(why(['Duration is the one requirement in the WA revenue stack that is set administratively, moves in steps, and cannot be retrofitted cheaply. That combination makes it the highest-leverage design decision on this dashboard: it determines the de-rating applied to Capacity Credits, eligibility for the long-dated fixed-price election, and how much of the merchant tail is contestable. Read this tab as answering one question — how many hours must be physically deliverable at COD, and what is the last hour worth on its own?',
     '时长是西澳收入结构中唯一由行政设定、以阶跃方式变动、且难以低成本事后加装的要求。这一组合使其成为本看板杠杆最高的设计决策：它决定容量信用的折减幅度、长期固定价选择权的资格，以及市场化尾部中可竞争部分的比例。本页应被读作回答一个问题 — 投运时须实际可交付多少小时，以及最后一小时自身价值多少？'],
     ['Highest-leverage design decision', '杠杆最高的设计决策']));
@@ -83,7 +83,7 @@ function kemertonDurationCard(){
 function durationBody(main, g){
   const dni = dniScore(), dband = bandFor(SEED.dniBands, dni);
 
-  const c1 = card(['ESR Duration Requirement trajectory', 'ESR时长要求轨迹'], [badge('official'), statusBadge(true)]);
+  const c1 = card(['Duration for new credit cohorts', '首次获容量额度的各批次时长'], [badge('official'), statusBadge(true)]);
   const codIdx = SEED.esrYears.indexOf(state.codYear);
   const fit = waDesign(), dText = waDesignText(), esr = esrAtYear('2028-29');
   lineChart(c1, { dataset: SEED,
@@ -91,11 +91,12 @@ function durationBody(main, g){
     series: [{ name: ['ESR requirement', 'ESR时长要求'], color: 'var(--s1)', vals: SEED.esrPath, step: true }],
     ann: codIdx >= 0 ? [{ si: 0, i: codIdx, text: L(['your COD', '你的投运年度']) }] : [], h: 220,
   });
-  c1.append(h('div', { class: 'cap' }, L(['The 4h → 6h → 7h path is per the specification; exact transition vintages and grandfathering must be verified against WEM ESOO / rule publications before underwriting.',
-    '4h→6h→7h路径依据规范；具体过渡年度及祖父条款须在测算前以WEM ESOO及规则文件核验。'])));
+  c1.append(h('div', { class: 'cap' },
+    L(['The 2026 Reserve Capacity Information Pack assigns seven, six or four hours according to the first peak-credit cycle. Check the project’s own award cycle and sustainable MW. ', '2026年容量信息包按首次获得峰值额度的周期确定7、6或4小时要求。应核对项目自身的获配周期及可持续交付功率。']),
+    h('a', { href: 'https://www.aemo.com.au/-/media/files/electricity/wem/planning_and_forecasting/esoo/2026/2026-reserve-capacity-information-pack.pdf' }, L(['AEMO information pack, Table 1', 'AEMO容量信息包表1']))));
   c1.append(h('div', { class: 'reco' }, h('b', {}, L(['Recommendation: ', '建议：'])),
-    L(['Build ' + dText[0] + ' for projects reaching COD in 2028–29: the engine’s best capacity design, priced against the ' + esr + '-hour ESR requirement with credits de-rated linearly as the battery fades. FCESS is not the justification for incremental MWh.',
-       '对于2028–29年投运的项目，建议按' + dText[1] + '建设：即引擎的最佳容量设计，按' + esr + '小时ESR要求定价，且信用随电池衰减线性折减。FCESS不构成新增MWh的理由。'])));
+    L(['Build ' + dText[0] + ' for the modelled entrant first credited in the 2026 cycle. Its design uses the ' + esr + '-hour ESR requirement with credits de-rated linearly as the battery fades. FCESS is not the justification for incremental MWh.',
+       '对于模型中首次在2026周期获额度的项目，建议按' + dText[1] + '建设：即引擎的最佳容量设计，按' + esr + '小时ESR要求定价，且信用随电池衰减线性折减。FCESS不构成新增MWh的理由。'])));
   c1.append(why(['The step shape is why the requirement, not dispatch, sizes the asset. Requirements have only ever ratcheted up, they apply to the cycle in which credits are allocated, and a shortfall de-rates credits linearly, so a build at exactly ' + esr + ' h loses credit as it fades. The engine prices that loss over the credit term and puts the design at ' + dText[0] + '. Hold a documented augmentation right for the next step rather than building it now.',
     '阶梯形态正是由要求而非调度决定资产规模的原因。该要求历来只上调，适用于信用获配所在周期，且时长不足会导致信用线性折减，因此恰好按' + esr + '小时建设的资产会随衰减逐步损失信用。引擎在信用期内为这一损失定价，给出的设计为' + dText[1] + '。应持有成文的增容权以应对下一阶段，而非现在就建。'],
     ['Build to the engine’s band, hold the option', '按引擎区间建设，持有增容权']));

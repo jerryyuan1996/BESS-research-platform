@@ -69,25 +69,27 @@ export function siteHeader(active = 'home') {
 	const marketPath = active === 'market' ? window.location.pathname.split('/').slice(0, 3).join('/') : '/returns';
 	const nav = h(
 		'nav',
-		{ class: 'ix-nav', 'aria-label': L(['Main navigation', '主导航']) },
+		{ class: 'ix-nav', id: 'ix-primary-nav', 'aria-label': L(['Main navigation', '主导航']) },
 		link(
 			'/',
-			['Investment brief', '投资简报'],
+			['Investment framework', '投资框架'],
 			active === 'home' ? 'is-active' : '',
 			active === 'home' ? { 'aria-current': 'page' } : {},
 		),
+		link('/briefing', ['Investment brief', '投资简报'], active === 'briefing' ? 'is-active' : '',
+			active === 'briefing' ? { 'aria-current': 'page' } : {}),
 		link(
 			'/returns',
 			['Global markets', '全球市场'],
 			active === 'returns' ? 'is-active' : '',
 			active === 'returns' ? { 'aria-current': 'page' } : {},
 		),
-		link(
-			active === 'market' ? marketPath + marketPlaySearch() : marketPath,
-			active === 'market' ? ['Market intelligence', '市场详情'] : ['Choose a market', '选择市场'],
-			active === 'market' ? 'is-active' : '',
-			active === 'market' ? { 'aria-current': 'page' } : {},
-		),
+		active === 'market' ? link(
+			marketPath + marketPlaySearch(),
+			['Market intelligence', '市场详情'],
+			'is-active',
+			{ 'aria-current': 'page' },
+		) : null,
 		link(
 			active === 'market' ? marketPath + '/policy' : '/policy',
 			['Policy & industry intelligence', '政策与行业情报'],
@@ -102,17 +104,25 @@ export function siteHeader(active = 'home') {
 			type: 'button',
 			'aria-label': L(['Toggle navigation', '展开导航']),
 			'aria-expanded': 'false',
+			'aria-controls': 'ix-primary-nav',
 			onclick: () => {
 				const open = toggle.getAttribute('aria-expanded') !== 'true';
 				toggle.setAttribute('aria-expanded', String(open));
 				nav.classList.toggle('is-open', open);
+				if (open) nav.querySelector('a').focus();
 			},
 		},
 		'☰',
 	);
 	return h(
 		'header',
-		{ class: 'ix-header' },
+		{ class: 'ix-header', onkeydown: event => {
+			if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+				nav.classList.remove('is-open');
+				toggle.setAttribute('aria-expanded', 'false');
+				toggle.focus();
+			}
+		} },
 		link('#ix-main', ['Skip to content', '跳到正文'], 'ix-skip'),
 		h(
 			'div',

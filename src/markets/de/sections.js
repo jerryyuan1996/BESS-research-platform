@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../marketOutlook/data/de.js';
 import {researchHistory} from './history.js';
 /* ---------------------------------------------------------------------------
    Germany — section specs for the shared block engine.
@@ -41,6 +42,7 @@ SEC_B.home = function (){
   cap: ['Where the money is, what it is exposed to, and why a four-hour battery cannot contract its way out of that exposure.',
         '收入来源何在、面临何种敞口，以及四小时储能为何无法通过签约摆脱该敞口。'],
   blocks: [
+    { t: 'band-story', b: ['Core storyline', '核心叙事'], text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
     { t:'warn', text:M.seedWarn },
     { t:'card', mt:false, title:['Position at a glance','总体判断'], badges:['calc','illus'], live:false, blocks:[
       { t:'kpis', items:[

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const routes = ['/', '/returns', '/markets/italy', '/data', '/changes', '/scout', '/investment-lab', '/desk', '/policy'];
+const routes = ['/', '/briefing', '/returns', '/markets/italy', '/data', '/changes', '/scout', '/investment-lab', '/desk', '/policy'];
 const resources = new Set(['/data', '/changes', '/scout', '/investment-lab', '/desk']);
 
 for (const lang of ['en', 'zh']) {

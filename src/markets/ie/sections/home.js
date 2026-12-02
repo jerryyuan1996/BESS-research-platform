@@ -1,3 +1,4 @@
+import CURRENT_MARKET_OUTLOOK from '../../../marketOutlook/data/ie.js';
 /* Ireland — the `home` section.
    Cut by line range from the single-file sections.js; the body below is verbatim.
    See docs/p1-sections-rollout.md and scripts/split-market-sections.mjs. */
@@ -19,8 +20,7 @@ SEC_B.home = function (){
     { t:'card', mt:false, title:['Institutional Investor Walkthrough — six questions, one decision path','机构投资人导览 — 六个问题，一条决策路径'],
       badges:['official'], live:false, blocks:[
       { t:'band-story', b:['Core storyline','核心叙事'],
-        text:['Ireland is a small, wind-dominated, weakly interconnected island system that pays more for firm capacity than almost any market in Europe — and it is now adding interconnection and data-centre demand at the same time. Storage is structurally required to absorb dispatch-down and firm the evening peak, but the two revenue lines that built the existing fleet (DS3 system services and wide uncontested spreads) are both being repriced. The investment case now rests on de-rated capacity value, connection readiness and duration, not on legacy ancillary economics.',
-              '爱尔兰是一个规模小、风电主导、互联薄弱的岛屿系统，其对可靠容量的支付水平高于欧洲几乎所有市场；同时正在增加互联能力与数据中心需求。储能在结构上是吸纳限发电量、支撑晚高峰所必需的，但支撑既有机组建设的两条收入线（DS3系统服务与宽而无竞争的价差）正同时被重新定价。当前投资逻辑立足于折减后容量价值、并网准备度与时长，而非既往的辅助服务经济性。'] },
+        text:CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
       { t:'p', text:['Target COD window: ' + M.overall.codWindow, '目标投运窗口：' + M.overall.codWindow] },
       { t:'walk', items:[
         ['01', ['Overview','总览'], ['What is the house view today?','当前总体判断是什么？'], 'home'],
@@ -84,7 +84,7 @@ SEC_B.home = function (){
             d:['worth ' + fmtCk(perNameplate(4) - perNameplate(2)) + '/MW/yr','价值' + fmtCk(perNameplate(4) - perNameplate(2)) + '/MW/年'], b:['calc'] },
           { l:['Wind dispatch-down (ROI, 2025)','风电限发（爱尔兰共和国，2025）'], v:fmt1(O.windDispatchDownPct) + '<small>%</small>', d:['storage absorbs what the system cannot take','储能吸纳系统无法接纳的电量'], b:['official','verify'] },
           { l:['High-price event length (P90)','高价事件时长（P90）'], v:fmt1(M.eventDist[0].p90) + '<small> h</small>', d:['dispatch-down events P90 ' + fmt1(M.eventDist[2].p90) + ' h','限发事件P90 ' + fmt1(M.eventDist[2].p90) + '小时'], b:['illus'] },
-          { l:['LDES procurement concept','长时储能采购概念'], v:fmtN(O.ldesMW) + ' MW / ' + fmtN(O.ldesMWh) + '<small> MWh</small>', d:['consultation stage — not a market yet','征询阶段 — 尚未形成市场'], b:['consult'] },
+          { l:['Approved LDES procurement ceiling','获批长时储能采购上限'], v:fmtN(O.ldesAmbitionMW) + '<small> MW</small>', d:['Republic of Ireland, at least four hours. Check the project award.', '爱尔兰共和国，至少四小时，须另核实单站授标。'], b:['official'] },
         ] },
         { t:'flow', items:[
           ['High wind share & dispatch-down','高风电占比与限发'],
@@ -96,6 +96,7 @@ SEC_B.home = function (){
         { t:'why', text:['Unlike GB, where the fourth hour is a marginal capacity decision, in Ireland it is the dominant one: the de-rating factor moves from ' + fmtPct(M.deratingCurve[2] * 100, 0) + ' to ' + fmtPct(M.deratingCurve[4] * 100, 0) + ', worth ' + fmtCk(perNameplate(4) - perNameplate(2)) + '/MW/yr at the current clearing price. That is larger than the entire system-services line for a short asset. In a market that pays this much for firm capacity, duration is not an optimisation — it is the product.',
           '与英国不同 — 在英国第4小时是边际性的容量决策 — 在爱尔兰它是主导性决策：折减系数由' + fmtPct(M.deratingCurve[2] * 100, 0) + '升至' + fmtPct(M.deratingCurve[4] * 100, 0) + '，按当前出清价值' + fmtCk(perNameplate(4) - perNameplate(2)) + '/MW/年，高于短时资产的整个系统服务收入。在一个为可靠容量支付如此之多的市场中，时长不是优化项 — 它就是产品本身。'],
           sig:['In Ireland, duration is the product','在爱尔兰，时长即产品'] },
+        { t:'src', src:SRC.ldesDecision, use:['Republic of Ireland LDES procurement decision','爱尔兰共和国长时储能采购决议'] },
       ] },
       { title:['Card E — Grid & Connection Signal','Card E — 并网信号'], badges:['illus'], live:false, blocks:[
         { t:'kpis', items:[
