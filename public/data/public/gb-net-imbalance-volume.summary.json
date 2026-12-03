@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/",
     "attribution": "Contains BMRS data © Elexon Limited copyright and database right 2026."
   },
-  "fetchedAt": "2026-12-02T02:55:35.164Z",
+  "fetchedAt": "2026-12-03T07:43:43.949Z",
   "coverage": {
-    "from": "2026-07-18T23:00:00.000Z",
-    "to": "2026-12-01T23:30:00.000Z",
+    "from": "2026-07-14T23:00:00.000Z",
+    "to": "2026-12-02T23:30:00.000Z",
     "resolution": "PT30M",
-    "points": 6530
+    "points": 6770
   },
   "units": {
     "energy": "MWh"
@@ -45,6 +45,42 @@
   },
   "dailyTimezone": "Europe/London",
   "daily": [
+    {
+      "d": "2026-07-15",
+      "n": 48,
+      "expected": 48,
+      "mean": -74.1225,
+      "min": -684.6508903342706,
+      "max": 390.70139326038935,
+      "netMWh": -3557.8809
+    },
+    {
+      "d": "2026-07-16",
+      "n": 48,
+      "expected": 48,
+      "mean": -60.1316,
+      "min": -607.2715004924243,
+      "max": 419.28309523809526,
+      "netMWh": -2886.3149
+    },
+    {
+      "d": "2026-07-17",
+      "n": 48,
+      "expected": 48,
+      "mean": -15.3667,
+      "min": -524.3347479166666,
+      "max": 737.7985226219306,
+      "netMWh": -737.6027
+    },
+    {
+      "d": "2026-07-18",
+      "n": 48,
+      "expected": 48,
+      "mean": 132.9309,
+      "min": -395.68586737099866,
+      "max": 713.7154407264333,
+      "netMWh": 6380.6808
+    },
     {
       "d": "2026-07-19",
       "n": 48,
@@ -1264,17 +1300,26 @@
       "d": "2026-12-01",
       "n": 48,
       "expected": 48,
-      "mean": -1.9194,
+      "mean": -6.3397,
       "min": -878.8902105881292,
       "max": 674.7890855511176,
-      "netMWh": -92.1308
+      "netMWh": -304.3055
+    },
+    {
+      "d": "2026-12-02",
+      "n": 48,
+      "expected": 48,
+      "mean": 30.3314,
+      "min": -551.5651850130557,
+      "max": 743.4438150198413,
+      "netMWh": 1455.9066
     }
   ],
   "sourceSnapshot": {
     "file": "gb-net-imbalance-volume.json",
-    "contentChecksum": "sha256:778d5b3024d0ec813f90ec46de3e2e97f270ae4a8afcc489e1ea835182eeb18e",
-    "points": 6530
+    "contentChecksum": "sha256:e4f8c04e17b405eaabc373ccb50dfcfc429a88ddb9cb58ef32e1196092851644",
+    "points": 6770
   },
-  "contentChecksum": "sha256:70f39d2581566e3260f86c24ad5d4072d2ea160d4312695b092a0676c9a880ca",
-  "summaryChecksum": "sha256:2c56bd589ad9926cd2f4715d47723432b8d746a130e07a7e144a6f72741a5039"
+  "contentChecksum": "sha256:f2adb846704d858e89b7b52c2862bbe4c4d9beb32fa95e52bc4c131c82d63aae",
+  "summaryChecksum": "sha256:85bacb156cb036d71193da603a1153d7002987482bbad550a41b4b4ece8aba42"
 }

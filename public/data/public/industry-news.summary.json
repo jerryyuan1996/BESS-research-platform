@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-02T02:55:35.164Z",
+  "fetchedAt": "2026-12-03T07:43:43.949Z",
   "coverage": {
     "from": "2026-06-02T06:00:26.000Z",
-    "to": "2026-12-01T18:30:34.000Z",
+    "to": "2026-12-03T07:30:00.000Z",
     "resolution": "event",
-    "points": 46
+    "points": 45
   },
   "units": {
     "record": "published article metadata"
@@ -30,14 +30,14 @@
   "staleAfterHours": 168,
   "derived": {
     "authority": "derived",
-    "items": 46,
+    "items": 45,
     "sources": 4,
-    "sourcesReporting": 3,
+    "sourcesReporting": 4,
     "byCategory": {
-      "grid": 27,
-      "policy": 12,
-      "technology": 4,
-      "capital": 3
+      "grid": 30,
+      "policy": 10,
+      "technology": 3,
+      "capital": 2
     },
     "sourceStatus": [
       {
@@ -49,9 +49,8 @@
       {
         "source": "Energy-Storage.news",
         "homepage": "https://www.energy-storage.news/",
-        "status": "retained-previous",
-        "items": 20,
-        "error": "HTTP 522 <none>"
+        "status": "ok",
+        "items": 20
       },
       {
         "source": "Utility Dive",
@@ -63,7 +62,7 @@
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 10
+        "items": 9
       }
     ]
   },
@@ -71,8 +70,8 @@
   "daily": [],
   "sourceSnapshot": {
     "file": "industry-news.json",
-    "contentChecksum": "sha256:346950a3f9a43ad2995bec9b535f6552acf3a2005840e6cfa7c93a2e40f68e85",
-    "points": 46
+    "contentChecksum": "sha256:a1250c3b41ba397d865227f5ef01e020f0230b9d46319c3a8c5f96d132d37fe0",
+    "points": 45
   },
-  "summaryChecksum": "sha256:f3b04f86f33b1d1b4012efb794578f189eef9feb8c3dc8408d6781918f0224e4"
+  "summaryChecksum": "sha256:ea86ac18bdd186d28e11a350abd63ead07565f14d5cf86bce3f538fede4b9651"
 }

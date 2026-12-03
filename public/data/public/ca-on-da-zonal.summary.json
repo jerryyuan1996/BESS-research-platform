@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.ieso.ca/Terms-of-Use",
     "notice": "Copyright © 2004-2022 Independent Electricity System Operator, all rights reserved.\nThis information is subject to the Terms of Use set out in the IESO’s website (www.ieso.ca)"
   },
-  "fetchedAt": "2026-12-02T02:55:35.164Z",
+  "fetchedAt": "2026-12-03T07:43:43.949Z",
   "coverage": {
     "from": "2026-08-08T05:00:00.000Z",
-    "to": "2026-12-03T05:00:00.000Z",
+    "to": "2026-12-04T05:00:00.000Z",
     "resolution": "PT1H",
-    "points": 2808
+    "points": 2832
   },
   "units": {
     "price": "CAD/MWh"
@@ -39,16 +39,16 @@
   "arbitrage": null,
   "zonal": {
     "coverageAudit": {
-      "archiveReports": 117,
-      "archiveDeliveryDays": 117,
+      "archiveReports": 118,
+      "archiveDeliveryDays": 118,
       "archiveFirst": "2026-08-08",
-      "archiveLast": "2026-12-02",
-      "availableDeliveryDays": 92,
-      "archivedAvailableDeliveryDays": 92,
+      "archiveLast": "2026-12-03",
+      "availableDeliveryDays": 91,
+      "archivedAvailableDeliveryDays": 91,
       "pendingReportFiles": [],
-      "completeRollingDays": 117,
-      "expectedIntervalsBetweenObservedEndpoints": 2808,
-      "actualIntervals": 2808,
+      "completeRollingDays": 118,
+      "expectedIntervalsBetweenObservedEndpoints": 2832,
+      "actualIntervals": 2832,
       "missingDays": [],
       "windowDays": 365
     },
@@ -1224,25 +1224,35 @@
           "DSO-RD": 24
         },
         "meanPrice": 60.20583333333334
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 24,
+        "min": 28.29,
+        "max": 76.51,
+        "flags": {
+          "DSO-RD": 24
+        },
+        "meanPrice": 42.57333333333333
       }
     ],
     "latest": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "hours": 24,
-      "min": 39.88,
-      "max": 98.7,
+      "min": 28.29,
+      "max": 76.51,
       "flags": {
         "DSO-RD": 24
       },
-      "meanPrice": 60.20583333333334
+      "meanPrice": 42.57333333333333
     }
   },
   "sourceSnapshot": {
     "file": "ca-on-da-zonal.json",
-    "contentChecksum": "sha256:117480efc0b02fe2b8119d3b576e729fc7223325024fbed2ca93fe90e4f7c09f",
-    "archiveChecksum": "sha256:ea41b301d81f39810d9f926f3fa44721a62306bee9ec2603bcf39ef2c5a24d8d",
-    "points": 2808
+    "contentChecksum": "sha256:4c1eb5af99ed378bb2fb45830b1fc402095894291d8774577035c15ecda3151d",
+    "archiveChecksum": "sha256:301ef2c453220d21d9e569eb730c0e2e5bbc96ab8bd871887aec4ee089503337",
+    "points": 2832
   },
-  "contentChecksum": "sha256:66014c5c7dbaf3ed730f8d2f077e59f7b9d039b207cdb217e79e150a734e0b16",
-  "summaryChecksum": "sha256:f556dbaaeda7815586fa553864b351f71189f6d03344d71646060ee891f24822"
+  "contentChecksum": "sha256:7c8eed6a4516324d807bef27ce3dd2080e186835fbfe8c23e9864eb28f73b2b5",
+  "summaryChecksum": "sha256:26f13630513f23e7ae5bacd150efe872eafe3c7d0034f6b3ffc1777d778b4ac6"
 }
