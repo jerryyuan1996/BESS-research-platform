@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-03T07:43:52.966Z",
+  "fetchedAt": "2026-12-04T15:00:11.816Z",
   "coverage": {
-    "from": "2025-12-03T08:00:00.000Z",
-    "to": "2026-12-03T22:00:00.000Z",
+    "from": "2025-12-04T16:00:00.000Z",
+    "to": "2026-12-04T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8775
+    "points": 8767
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-03",
-      "n": 16,
-      "mean": 6.2,
-      "min": 5.86,
-      "max": 6.52,
-      "spread": 6.2,
-      "charge": null,
-      "discharge": 6.2
-    },
-    {
       "d": "2025-12-04",
-      "n": 24,
-      "mean": 6.63,
-      "min": 5.97,
-      "max": 7.18,
-      "spread": 6.63,
+      "n": 8,
+      "mean": 6.51,
+      "min": 6.43,
+      "max": 6.52,
+      "spread": 6.51,
       "charge": null,
-      "discharge": 6.63
+      "discharge": 6.51
     },
     {
       "d": "2025-12-05",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-03",
-      "n": 23,
-      "mean": 5.24,
+      "n": 24,
+      "mean": 5.48,
       "min": 4.6,
-      "max": 5.88,
-      "spread": 5.24,
+      "max": 10.9,
+      "spread": 5.48,
       "charge": null,
-      "discharge": 5.24
+      "discharge": 5.48
+    },
+    {
+      "d": "2026-12-04",
+      "n": 23,
+      "mean": 15.84,
+      "min": 8,
+      "max": 29.97,
+      "spread": 15.84,
+      "charge": null,
+      "discharge": 15.84
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:110338780a921fc7e0ab62d3d6286484d97225fc14c5c25c06ba86ab2586ebab",
-    "points": 8775
+    "contentChecksum": "sha256:b70f192bd2654c892a5f9933cb634b7f945a6b252132d23f0e9aba3250bfd627",
+    "points": 8767
   },
-  "summaryChecksum": "sha256:9356642fc03675a58a8b5b081c7b63dee7456770a310d91e7723e250c752a0ab"
+  "summaryChecksum": "sha256:d43422001c5d0647107d1ea287ebc54b16fd3eae98e9af77c5d1ae15e3a89b15"
 }

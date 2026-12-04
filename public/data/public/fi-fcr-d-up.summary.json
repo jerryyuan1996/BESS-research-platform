@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-03T07:43:55.777Z",
+  "fetchedAt": "2026-12-04T15:00:15.860Z",
   "coverage": {
-    "from": "2025-12-03T08:00:00.000Z",
-    "to": "2026-12-03T22:00:00.000Z",
+    "from": "2025-12-04T16:00:00.000Z",
+    "to": "2026-12-04T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8775
+    "points": 8767
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-03",
-      "n": 16,
-      "mean": 3.87,
-      "min": 1.5,
-      "max": 6.01,
-      "spread": 3.87,
-      "charge": null,
-      "discharge": 3.87
-    },
-    {
       "d": "2025-12-04",
-      "n": 24,
-      "mean": 3.05,
-      "min": 1.54,
-      "max": 8,
-      "spread": 3.05,
+      "n": 8,
+      "mean": 3.79,
+      "min": 2.09,
+      "max": 6.01,
+      "spread": 3.78,
       "charge": null,
-      "discharge": 3.05
+      "discharge": 3.78
     },
     {
       "d": "2025-12-05",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-03",
-      "n": 23,
-      "mean": 1.93,
+      "n": 24,
+      "mean": 1.91,
       "min": 1.5,
       "max": 3,
-      "spread": 1.93,
+      "spread": 1.91,
       "charge": null,
-      "discharge": 1.93
+      "discharge": 1.91
+    },
+    {
+      "d": "2026-12-04",
+      "n": 23,
+      "mean": 2.46,
+      "min": 1.5,
+      "max": 5,
+      "spread": 2.46,
+      "charge": null,
+      "discharge": 2.46
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-up.json",
-    "contentChecksum": "sha256:1aaacbd4414cd623333ac083bd6090d05042badbfa4c4e7b9ddad4172220d88c",
-    "points": 8775
+    "contentChecksum": "sha256:22ff4e6109d1c8c0f6e1bfa5fc0b008150cb1b8bc74c79cf7201ff6789514ca3",
+    "points": 8767
   },
-  "summaryChecksum": "sha256:2223979aa556f745d0e00903f82c79b538c7b480e19d96344cd16475c0afac19"
+  "summaryChecksum": "sha256:10a7973eb93cc5be5756bb11f816c67a8f0b845a512a4ff734bdf2aa110b8039"
 }

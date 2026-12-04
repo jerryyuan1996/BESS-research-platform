@@ -13,12 +13,12 @@
     "licence": "PSE public reporting data — reuse with attribution to PSE S.A.",
     "attribution": "Source: PSE S.A.; ECB reference rates"
   },
-  "fetchedAt": "2026-12-03T07:43:48.571Z",
+  "fetchedAt": "2026-12-04T15:00:10.396Z",
   "coverage": {
-    "from": "2025-12-03T08:00:00.000Z",
-    "to": "2026-12-03T22:00:00.000Z",
+    "from": "2025-12-04T16:00:00.000Z",
+    "to": "2026-12-05T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8775
+    "points": 8791
   },
   "units": {
     "price": "EUR/MWh"
@@ -31,37 +31,37 @@
   "staleAfterHours": 72,
   "derived": {
     "authority": "derived",
-    "points": 8775,
-    "coverageDays": 366,
+    "points": 8791,
+    "coverageDays": 367,
     "pointsPerHour": 1,
-    "mean": 133.29,
-    "median": 121.67,
-    "stdev": 84.71,
-    "p5": 1.55,
-    "p95": 280.29,
-    "negativeHoursPct": 0.03487179487179487,
-    "spreadMean": 145.52,
-    "spreadMedian": 139.52,
-    "spreadP25": 83.61,
-    "spreadP75": 181.97,
-    "spreadDays": 365,
-    "chargeMean": 62.87,
-    "dischargeMean": 208.39,
+    "mean": 134.53,
+    "median": 121.88,
+    "stdev": 87.43,
+    "p5": 1.58,
+    "p95": 287.17,
+    "negativeHoursPct": 0.03480832669775907,
+    "spreadMean": 146.71,
+    "spreadMedian": 140.46,
+    "spreadP25": 83.82,
+    "spreadP75": 182.75,
+    "spreadDays": 366,
+    "chargeMean": 63.53,
+    "dischargeMean": 210.23,
     "durationHours": 4
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 133260,
-    "marginPerCycle": 537.7,
+    "revenuePerMW": 134322,
+    "marginPerCycle": 541.98,
     "inputs": {
-      "chargeMean": 62.869417808219175,
-      "dischargeMean": 208.38779452054797,
+      "chargeMean": 63.528381147540976,
+      "dischargeMean": 210.2346516393443,
       "durationHours": 4,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
       "availability": 0.97,
       "spreadRealisation": 0.7,
-      "spreadDays": 365
+      "spreadDays": 366
     },
     "claim": [
       "Wholesale arbitrage only — excludes capacity, ancillary and balancing revenue",
@@ -70,24 +70,14 @@
   },
   "daily": [
     {
-      "d": "2025-12-03",
-      "n": 15,
-      "mean": 187.97,
-      "min": 104.55,
-      "max": 315.31,
-      "spread": 138.26,
-      "charge": 122.3,
-      "discharge": 260.57
-    },
-    {
       "d": "2025-12-04",
-      "n": 24,
-      "mean": 141.57,
+      "n": 7,
+      "mean": 125.96,
       "min": 105.37,
-      "max": 214,
-      "spread": 83.61,
-      "charge": 108.59,
-      "discharge": 192.2
+      "max": 146.86,
+      "spread": null,
+      "charge": null,
+      "discharge": null
     },
     {
       "d": "2025-12-05",
@@ -3728,12 +3718,32 @@
       "spread": 676.4,
       "charge": 203.57,
       "discharge": 879.97
+    },
+    {
+      "d": "2026-12-04",
+      "n": 24,
+      "mean": 462.88,
+      "min": 178.17,
+      "max": 730.54,
+      "spread": 512.34,
+      "charge": 183.54,
+      "discharge": 695.88
+    },
+    {
+      "d": "2026-12-05",
+      "n": 24,
+      "mean": 301.01,
+      "min": 182.22,
+      "max": 408.12,
+      "spread": 151.56,
+      "charge": 229.1,
+      "discharge": 380.66
     }
   ],
   "sourceSnapshot": {
     "file": "pl-day-ahead.json",
-    "contentChecksum": "sha256:9cebc586ab90fd203a6d2fc6ed600141392f28ec6245cebb59564326b0095f3c",
-    "points": 8775
+    "contentChecksum": "sha256:e0bc444f5f1037efbc1fe0509110f9b8740e3d2e26936eefa9e911972f844f75",
+    "points": 8791
   },
-  "summaryChecksum": "sha256:44dbe787c0f7570c8aab17d5a35f014d2d22fd17f921a6f0da5f301ad2d27fe8"
+  "summaryChecksum": "sha256:d80a2893a723489e7ba83624c71241e78f7206490eceef376188634d54ecc04a"
 }

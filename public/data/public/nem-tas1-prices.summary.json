@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
     "attribution": "Source: Australian Energy Market Operator, regional reference prices from NEMWEB DISPATCHIS."
   },
-  "fetchedAt": "2026-12-03T07:43:43.949Z",
+  "fetchedAt": "2026-12-04T15:00:05.427Z",
   "coverage": {
-    "from": "2026-03-05T14:00:00.000Z",
-    "to": "2026-12-01T13:55:00.000Z",
+    "from": "2026-01-22T14:00:00.000Z",
+    "to": "2026-12-02T13:55:00.000Z",
     "resolution": "PT5M",
-    "points": 78027
+    "points": 90411
   },
   "units": {
     "price": "AUD/MWh"
@@ -32,37 +32,37 @@
   "staleAfterHours": 96,
   "derived": {
     "authority": "derived",
-    "points": 77760,
-    "coverageDays": 270,
+    "points": 90144,
+    "coverageDays": 313,
     "pointsPerHour": 12,
-    "mean": 73.25,
-    "median": 82.62,
-    "stdev": 182.99,
-    "p5": -6.18,
-    "p95": 122.2,
-    "negativeHoursPct": 0.07881944444444444,
-    "spreadMean": 82.09,
-    "spreadMedian": 64.86,
-    "spreadP25": 35.86,
-    "spreadP75": 102.1,
-    "spreadDays": 270,
-    "chargeMean": 37.07,
-    "dischargeMean": 119.16,
+    "mean": 76.19,
+    "median": 86.95,
+    "stdev": 171.9,
+    "p5": -4.88,
+    "p95": 121.41,
+    "negativeHoursPct": 0.06932241746538871,
+    "spreadMean": 77.89,
+    "spreadMedian": 56.87,
+    "spreadP25": 31.32,
+    "spreadP75": 98.8,
+    "spreadDays": 313,
+    "chargeMean": 42.15,
+    "dischargeMean": 120.04,
     "durationHours": 4
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 74898,
-    "marginPerCycle": 302.21,
+    "revenuePerMW": 69844,
+    "marginPerCycle": 281.81,
     "inputs": {
-      "chargeMean": 37.06550058333331,
-      "dischargeMean": 119.15911842438265,
+      "chargeMean": 42.145254508785925,
+      "dischargeMean": 120.03640220380713,
       "durationHours": 4,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
       "availability": 0.97,
       "spreadRealisation": 0.7,
-      "spreadDays": 270
+      "spreadDays": 313
     },
     "claim": [
       "Wholesale arbitrage only — excludes capacity, ancillary and balancing revenue",
@@ -70,6 +70,426 @@
     ]
   },
   "daily": [
+    {
+      "d": "2026-01-23",
+      "n": 288,
+      "mean": 116.5,
+      "min": 105.06,
+      "max": 161.04,
+      "spread": 31.84,
+      "charge": 106.31,
+      "discharge": 138.16
+    },
+    {
+      "d": "2026-01-24",
+      "n": 288,
+      "mean": 106.21,
+      "min": 85.02,
+      "max": 151.14,
+      "spread": 20.91,
+      "charge": 93,
+      "discharge": 113.91
+    },
+    {
+      "d": "2026-01-25",
+      "n": 288,
+      "mean": 109.69,
+      "min": 85.65,
+      "max": 188.21,
+      "spread": 19.04,
+      "charge": 99.64,
+      "discharge": 118.68
+    },
+    {
+      "d": "2026-01-26",
+      "n": 288,
+      "mean": 113.32,
+      "min": 105.06,
+      "max": 368.33,
+      "spread": 27.55,
+      "charge": 105.06,
+      "discharge": 132.61
+    },
+    {
+      "d": "2026-01-27",
+      "n": 288,
+      "mean": 161.08,
+      "min": 85.06,
+      "max": 1519.64,
+      "spread": 337.56,
+      "charge": 96.26,
+      "discharge": 433.81
+    },
+    {
+      "d": "2026-01-28",
+      "n": 288,
+      "mean": 128.86,
+      "min": 60.06,
+      "max": 6000.18,
+      "spread": 164.78,
+      "charge": 79.91,
+      "discharge": 244.68
+    },
+    {
+      "d": "2026-01-29",
+      "n": 288,
+      "mean": 105.56,
+      "min": 85.08,
+      "max": 139.59,
+      "spread": 23.04,
+      "charge": 95.19,
+      "discharge": 118.22
+    },
+    {
+      "d": "2026-01-30",
+      "n": 288,
+      "mean": 104.23,
+      "min": 85.2,
+      "max": 105.08,
+      "spread": 5.04,
+      "charge": 100.04,
+      "discharge": 105.08
+    },
+    {
+      "d": "2026-01-31",
+      "n": 288,
+      "mean": 98.59,
+      "min": 80.06,
+      "max": 484.23,
+      "spread": 55.02,
+      "charge": 83.96,
+      "discharge": 138.98
+    },
+    {
+      "d": "2026-02-01",
+      "n": 288,
+      "mean": 65.52,
+      "min": 30.02,
+      "max": 95.12,
+      "spread": 52.84,
+      "charge": 34.1,
+      "discharge": 86.94
+    },
+    {
+      "d": "2026-02-02",
+      "n": 288,
+      "mean": 87.96,
+      "min": 58.59,
+      "max": 174.63,
+      "spread": 58.11,
+      "charge": 63.17,
+      "discharge": 121.28
+    },
+    {
+      "d": "2026-02-03",
+      "n": 288,
+      "mean": 96.86,
+      "min": 85.06,
+      "max": 171.72,
+      "spread": 20.97,
+      "charge": 89.89,
+      "discharge": 110.86
+    },
+    {
+      "d": "2026-02-04",
+      "n": 288,
+      "mean": 98.73,
+      "min": 85.1,
+      "max": 219.28,
+      "spread": 23.72,
+      "charge": 90.47,
+      "discharge": 114.19
+    },
+    {
+      "d": "2026-02-05",
+      "n": 288,
+      "mean": 86.39,
+      "min": -58.55,
+      "max": 163.76,
+      "spread": 61.96,
+      "charge": 49.74,
+      "discharge": 111.7
+    },
+    {
+      "d": "2026-02-06",
+      "n": 288,
+      "mean": 90.98,
+      "min": -58.91,
+      "max": 182.37,
+      "spread": 62.5,
+      "charge": 55.68,
+      "discharge": 118.19
+    },
+    {
+      "d": "2026-02-07",
+      "n": 288,
+      "mean": 95.61,
+      "min": 65.04,
+      "max": 135.21,
+      "spread": 28.42,
+      "charge": 79.46,
+      "discharge": 107.88
+    },
+    {
+      "d": "2026-02-08",
+      "n": 288,
+      "mean": 104.77,
+      "min": 95.08,
+      "max": 139.81,
+      "spread": 27.45,
+      "charge": 95.08,
+      "discharge": 122.53
+    },
+    {
+      "d": "2026-02-09",
+      "n": 288,
+      "mean": 103.94,
+      "min": 95.12,
+      "max": 139.86,
+      "spread": 27.61,
+      "charge": 95.12,
+      "discharge": 122.73
+    },
+    {
+      "d": "2026-02-10",
+      "n": 288,
+      "mean": 94.6,
+      "min": 65.08,
+      "max": 172.15,
+      "spread": 59.42,
+      "charge": 65.09,
+      "discharge": 124.51
+    },
+    {
+      "d": "2026-02-11",
+      "n": 288,
+      "mean": 92.99,
+      "min": 63.53,
+      "max": 179.31,
+      "spread": 31.32,
+      "charge": 75.18,
+      "discharge": 106.5
+    },
+    {
+      "d": "2026-02-12",
+      "n": 288,
+      "mean": 88.16,
+      "min": -15,
+      "max": 163.25,
+      "spread": 44.31,
+      "charge": 62.1,
+      "discharge": 106.41
+    },
+    {
+      "d": "2026-02-13",
+      "n": 288,
+      "mean": 95.66,
+      "min": 74.52,
+      "max": 131.05,
+      "spread": 25.55,
+      "charge": 85.1,
+      "discharge": 110.65
+    },
+    {
+      "d": "2026-02-14",
+      "n": 288,
+      "mean": 93.21,
+      "min": 62.14,
+      "max": 127.49,
+      "spread": 35.57,
+      "charge": 73.04,
+      "discharge": 108.61
+    },
+    {
+      "d": "2026-02-15",
+      "n": 288,
+      "mean": 94.89,
+      "min": 78.67,
+      "max": 125.32,
+      "spread": 20.07,
+      "charge": 85.73,
+      "discharge": 105.8
+    },
+    {
+      "d": "2026-02-16",
+      "n": 288,
+      "mean": 99.28,
+      "min": 85.5,
+      "max": 189.67,
+      "spread": 23.54,
+      "charge": 94.06,
+      "discharge": 117.6
+    },
+    {
+      "d": "2026-02-17",
+      "n": 288,
+      "mean": 102.6,
+      "min": 83.89,
+      "max": 350.14,
+      "spread": 76.03,
+      "charge": 84.73,
+      "discharge": 160.76
+    },
+    {
+      "d": "2026-02-18",
+      "n": 288,
+      "mean": 76.3,
+      "min": 42.47,
+      "max": 119.89,
+      "spread": 56.75,
+      "charge": 44.75,
+      "discharge": 101.51
+    },
+    {
+      "d": "2026-02-19",
+      "n": 288,
+      "mean": 79.98,
+      "min": 45.12,
+      "max": 144.91,
+      "spread": 61.02,
+      "charge": 45.15,
+      "discharge": 106.17
+    },
+    {
+      "d": "2026-02-20",
+      "n": 288,
+      "mean": 95.62,
+      "min": 88.18,
+      "max": 164.93,
+      "spread": 21.05,
+      "charge": 88.18,
+      "discharge": 109.23
+    },
+    {
+      "d": "2026-02-21",
+      "n": 288,
+      "mean": 94.15,
+      "min": 88.08,
+      "max": 196.05,
+      "spread": 15.94,
+      "charge": 88.08,
+      "discharge": 104.02
+    },
+    {
+      "d": "2026-02-22",
+      "n": 288,
+      "mean": 91.89,
+      "min": 65.08,
+      "max": 101.08,
+      "spread": 18.18,
+      "charge": 82.86,
+      "discharge": 101.04
+    },
+    {
+      "d": "2026-02-23",
+      "n": 288,
+      "mean": 97.82,
+      "min": 88.04,
+      "max": 350.3,
+      "spread": 27.73,
+      "charge": 88.04,
+      "discharge": 115.77
+    },
+    {
+      "d": "2026-02-24",
+      "n": 288,
+      "mean": 91.78,
+      "min": 86.12,
+      "max": 118.59,
+      "spread": 13.91,
+      "charge": 87.54,
+      "discharge": 101.45
+    },
+    {
+      "d": "2026-02-25",
+      "n": 288,
+      "mean": 71.31,
+      "min": 40.1,
+      "max": 110.33,
+      "spread": 55.05,
+      "charge": 40.12,
+      "discharge": 95.16
+    },
+    {
+      "d": "2026-02-26",
+      "n": 288,
+      "mean": 68,
+      "min": 40.02,
+      "max": 138.39,
+      "spread": 53.59,
+      "charge": 40.08,
+      "discharge": 93.67
+    },
+    {
+      "d": "2026-02-27",
+      "n": 288,
+      "mean": 90.1,
+      "min": 50.06,
+      "max": 209.75,
+      "spread": 47.91,
+      "charge": 61.99,
+      "discharge": 109.9
+    },
+    {
+      "d": "2026-02-28",
+      "n": 288,
+      "mean": 78.68,
+      "min": 47.96,
+      "max": 156.55,
+      "spread": 55.15,
+      "charge": 49.95,
+      "discharge": 105.1
+    },
+    {
+      "d": "2026-03-01",
+      "n": 288,
+      "mean": 73.34,
+      "min": 37.59,
+      "max": 92.51,
+      "spread": 43.87,
+      "charge": 44.56,
+      "discharge": 88.43
+    },
+    {
+      "d": "2026-03-02",
+      "n": 288,
+      "mean": 87.32,
+      "min": 65,
+      "max": 112.24,
+      "spread": 7.61,
+      "charge": 82.07,
+      "discharge": 89.68
+    },
+    {
+      "d": "2026-03-03",
+      "n": 288,
+      "mean": 104.76,
+      "min": 73.92,
+      "max": 174.6,
+      "spread": 47.3,
+      "charge": 85.07,
+      "discharge": 132.37
+    },
+    {
+      "d": "2026-03-04",
+      "n": 288,
+      "mean": 92.8,
+      "min": 41.44,
+      "max": 174.96,
+      "spread": 38.37,
+      "charge": 81.19,
+      "discharge": 119.56
+    },
+    {
+      "d": "2026-03-05",
+      "n": 288,
+      "mean": 80.85,
+      "min": -15,
+      "max": 128.3,
+      "spread": 42.56,
+      "charge": 56.44,
+      "discharge": 99
+    },
     {
       "d": "2026-03-06",
       "n": 288,
@@ -2769,20 +3189,30 @@
       "spread": 134.48,
       "charge": -11.48,
       "discharge": 123.01
+    },
+    {
+      "d": "2026-12-02",
+      "n": 288,
+      "mean": 58.44,
+      "min": -30.36,
+      "max": 551.82,
+      "spread": 244.5,
+      "charge": -19.42,
+      "discharge": 225.08
     }
   ],
   "sourceSnapshot": {
     "file": "nem-tas1-prices.json",
-    "contentChecksum": "sha256:b89fbd8d6b3ae82eb48ded018a2a321aaf1feec687eb50206ffc4eeb40ad251f",
-    "points": 78027
+    "contentChecksum": "sha256:f5e3e38ea56382289804b9b4679526c27580eb6219b6866af48593ee165706b6",
+    "points": 90411
   },
   "dispatch": {
     "region": "TAS1",
     "calendar": "AEST UTC+10",
-    "completeDays": 270,
-    "underReviewAtIssue": 4800
+    "completeDays": 313,
+    "underReviewAtIssue": 5141
   },
   "storageTariffs": {},
-  "contentChecksum": "sha256:5126177c2ca1f55c9013fbc8611aee8eddc16726ef86fb244d911a1bfd4b7d54",
-  "summaryChecksum": "sha256:379c27044c7281114a765185bcc3cdc0079820d353451445526a955194d9b3fd"
+  "contentChecksum": "sha256:8cfb427328aa6d8bff758dcd9b0ec4d8c76f0c87b7721c8a8980c505494ca7a5",
+  "summaryChecksum": "sha256:87e1a49c48c3d1523be13d98ab32b963b36abaf13c71ea04aad75d3f3c51ec40"
 }

@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/",
     "attribution": "Contains BMRS data © Elexon Limited copyright and database right 2026."
   },
-  "fetchedAt": "2026-12-03T07:43:43.949Z",
+  "fetchedAt": "2026-12-04T15:00:05.427Z",
   "coverage": {
-    "from": "2026-07-14T23:00:00.000Z",
-    "to": "2026-12-02T23:30:00.000Z",
+    "from": "2026-07-10T23:00:00.000Z",
+    "to": "2026-12-03T23:30:00.000Z",
     "resolution": "PT30M",
-    "points": 6770
+    "points": 7010
   },
   "units": {
     "energy": "MWh"
@@ -45,6 +45,42 @@
   },
   "dailyTimezone": "Europe/London",
   "daily": [
+    {
+      "d": "2026-07-11",
+      "n": 48,
+      "expected": 48,
+      "mean": 105.8237,
+      "min": -176.5823344438136,
+      "max": 554.9240238723414,
+      "netMWh": 5079.5386
+    },
+    {
+      "d": "2026-07-12",
+      "n": 48,
+      "expected": 48,
+      "mean": 82.3934,
+      "min": -813.6161111111111,
+      "max": 770.5842141744864,
+      "netMWh": 3954.8832
+    },
+    {
+      "d": "2026-07-13",
+      "n": 48,
+      "expected": 48,
+      "mean": 70.4501,
+      "min": -255.75972416666667,
+      "max": 435.8459285750115,
+      "netMWh": 3381.6065
+    },
+    {
+      "d": "2026-07-14",
+      "n": 48,
+      "expected": 48,
+      "mean": 17.7165,
+      "min": -756.4591613888889,
+      "max": 652.6255010387488,
+      "netMWh": 850.3936
+    },
     {
       "d": "2026-07-15",
       "n": 48,
@@ -1309,17 +1345,26 @@
       "d": "2026-12-02",
       "n": 48,
       "expected": 48,
-      "mean": 30.3314,
+      "mean": 36.9241,
       "min": -551.5651850130557,
       "max": 743.4438150198413,
-      "netMWh": 1455.9066
+      "netMWh": 1772.3566
+    },
+    {
+      "d": "2026-12-03",
+      "n": 48,
+      "expected": 48,
+      "mean": -41.8417,
+      "min": -457.80020420922233,
+      "max": 529.526240873,
+      "netMWh": -2008.3996
     }
   ],
   "sourceSnapshot": {
     "file": "gb-net-imbalance-volume.json",
-    "contentChecksum": "sha256:e4f8c04e17b405eaabc373ccb50dfcfc429a88ddb9cb58ef32e1196092851644",
-    "points": 6770
+    "contentChecksum": "sha256:75fe9680904dc0fa195de775244d411ec564bf270dc5ca2298c113343af1f7cc",
+    "points": 7010
   },
-  "contentChecksum": "sha256:f2adb846704d858e89b7b52c2862bbe4c4d9beb32fa95e52bc4c131c82d63aae",
-  "summaryChecksum": "sha256:85bacb156cb036d71193da603a1153d7002987482bbad550a41b4b4ece8aba42"
+  "contentChecksum": "sha256:fbd4b1a6ac26727a32f05e0900a3112510a91d169c1d5852efa92f0fa6a5a9b1",
+  "summaryChecksum": "sha256:d2622b264d99320a5352ef9795c6c14062dae1c7286b112c2fe6d14af9348eee"
 }
