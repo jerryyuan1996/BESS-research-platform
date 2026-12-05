@@ -13,12 +13,12 @@
     "licence": "NESO Open Data Licence",
     "attribution": "Supported by National Energy SO Open Data"
   },
-  "fetchedAt": "2026-12-04T15:00:05.427Z",
+  "fetchedAt": "2026-12-05T15:45:27.245Z",
   "coverage": {
     "from": "2023-11-02T23:00:00.000Z",
-    "to": "2026-12-05T23:00:00.000Z",
+    "to": "2026-12-06T23:00:00.000Z",
     "resolution": "EFA-block",
-    "points": 40644
+    "points": 40680
   },
   "units": {
     "price": "GBP/MW/h",
@@ -2958,88 +2958,88 @@
       "month": "2026-12",
       "service": "DCH",
       "basis": "clearing",
-      "blocks": 30,
-      "price": 4.123322072072071,
-      "clearedMW": 1361.6,
-      "batteryMW": 1342.8333333333333,
-      "otherMW": 18.766666666666666,
+      "blocks": 36,
+      "price": 3.745782433422916,
+      "clearedMW": 1364.3333333333333,
+      "batteryMW": 1342.861111111111,
+      "otherMW": 21.47222222222222,
       "missingTechnology": 0,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-05T23:00:00.000Z"
+      "to": "2026-12-06T23:00:00.000Z"
     },
     {
       "month": "2026-12",
       "service": "DCL",
       "basis": "clearing",
-      "blocks": 30,
-      "price": 8.457833001021253,
-      "clearedMW": 1370.8666666666666,
-      "batteryMW": 1370.4666666666667,
-      "otherMW": 0.4,
+      "blocks": 36,
+      "price": 7.447979614124501,
+      "clearedMW": 1373.5,
+      "batteryMW": 1373.1666666666667,
+      "otherMW": 0.3333333333333333,
       "missingTechnology": 0,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-05T23:00:00.000Z"
+      "to": "2026-12-06T23:00:00.000Z"
     },
     {
       "month": "2026-12",
       "service": "DMH",
       "basis": "clearing",
-      "blocks": 30,
-      "price": -0.47804101926662546,
-      "clearedMW": 536.3333333333334,
-      "batteryMW": 527,
-      "otherMW": 9.333333333333334,
+      "blocks": 36,
+      "price": -0.6806455611217272,
+      "clearedMW": 537.8611111111111,
+      "batteryMW": 528.1111111111111,
+      "otherMW": 9.75,
       "missingTechnology": 0,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-05T23:00:00.000Z"
+      "to": "2026-12-06T23:00:00.000Z"
     },
     {
       "month": "2026-12",
       "service": "DML",
       "basis": "clearing",
-      "blocks": 30,
-      "price": 17.81160049225986,
-      "clearedMW": 514.6333333333333,
-      "batteryMW": 510.8333333333333,
-      "otherMW": 3.8,
+      "blocks": 36,
+      "price": 16.5124183712019,
+      "clearedMW": 514.6944444444445,
+      "batteryMW": 506.9166666666667,
+      "otherMW": 7.777777777777778,
       "missingTechnology": 0,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-05T23:00:00.000Z"
+      "to": "2026-12-06T23:00:00.000Z"
     },
     {
       "month": "2026-12",
       "service": "DRH",
       "basis": "clearing",
-      "blocks": 30,
-      "price": -16.592589273772905,
-      "clearedMW": 498.46666666666664,
-      "batteryMW": 496.3333333333333,
-      "otherMW": 2.1333333333333333,
+      "blocks": 36,
+      "price": -16.979256990085776,
+      "clearedMW": 498.72222222222223,
+      "batteryMW": 496.94444444444446,
+      "otherMW": 1.7777777777777777,
       "missingTechnology": 0,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-05T23:00:00.000Z"
+      "to": "2026-12-06T23:00:00.000Z"
     },
     {
       "month": "2026-12",
       "service": "DRL",
       "basis": "clearing",
-      "blocks": 30,
-      "price": 38.30653934460446,
-      "clearedMW": 479.1,
-      "batteryMW": 468.1666666666667,
-      "otherMW": 10.933333333333334,
+      "blocks": 36,
+      "price": 34.740432968179434,
+      "clearedMW": 479.25,
+      "batteryMW": 466.0833333333333,
+      "otherMW": 13.166666666666666,
       "missingTechnology": 0,
       "from": "2026-11-30T23:00:00.000Z",
-      "to": "2026-12-05T23:00:00.000Z"
+      "to": "2026-12-06T23:00:00.000Z"
     }
   ],
   "daily": [],
   "arbitrage": null,
   "sourceSnapshot": {
     "file": "gb-eac-response.json",
-    "contentChecksum": "sha256:223d565ca37b829232039c9a275a68d99c8880471e73df30aeb0574148210ee1",
-    "points": 40644
+    "contentChecksum": "sha256:861886ec882c4db683de67910c685bfdf44748c18986b573ad1883f96e25ba24",
+    "points": 40680
   },
-  "contentChecksum": "sha256:4ea80e85fd652251e01f21f7ebf7a2ce44485817c2e506a40ef7da839e7f6fa7",
-  "summaryChecksum": "sha256:d77d75339d63b5f6e0c1dc23c08ac9a8762384e40b994c6d4cd804ba7164607d"
+  "contentChecksum": "sha256:634b2ee532d01eeb1a2f21390813ed3c4c6923b6886f8befcc4d0f45470364d5",
+  "summaryChecksum": "sha256:548e786c31c14f80d2bc78b988949e5ebcc88593a9831bb4c9bdf19257ed7258"
 }

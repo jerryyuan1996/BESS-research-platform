@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-04T15:00:05.427Z",
+  "fetchedAt": "2026-12-05T15:45:27.245Z",
   "coverage": {
     "from": "2026-06-02T06:00:26.000Z",
-    "to": "2026-12-04T14:02:22.000Z",
+    "to": "2026-12-05T10:00:00.000Z",
     "resolution": "event",
-    "points": 47
+    "points": 46
   },
   "units": {
     "record": "published article metadata"
@@ -221,26 +221,6 @@
       }
     },
     {
-      "t": "2026-12-01T00:11:58.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/fluence-to-retrofit-408mwh-ac-coupled-bess-at-victorias-glenrowan-solar-pv-plant-in-australia/",
-      "source": "Energy-Storage.news",
-      "title": "Fluence to retrofit 408MWh AC-coupled BESS at Victoria’s Glenrowan solar PV plant in Australia",
-      "url": "https://www.energy-storage.news/fluence-to-retrofit-408mwh-ac-coupled-bess-at-victorias-glenrowan-solar-pv-plant-in-australia/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Fluence will supply a 408MWh battery energy storage system (BESS) to be retrofitted to an operating solar PV plant in Victoria, Australia.",
-      "zh": {
-        "title": [
-          "Fluence to retrofit 408MWh AC-coupled BESS at Victoria’s Glenrowan solar PV plant in Australia",
-          "在澳大利亚的Victoria Glenrowan太阳能光电池厂改装408MWh AC 组合的BESS"
-        ],
-        "summary": [
-          "Fluence will supply a 408MWh battery energy storage system (BESS) to be retrofitted to an operating solar PV plant in Victoria, Australia.",
-          "流体将提供一个408兆瓦电池能源储存系统(BESS),用于改装澳大利亚维多利亚一个运行中的太阳能光电池厂。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-01T02:48:31.000Z",
       "id": "Energy-Storage.news:https://www.energy-storage.news/australian-energy-market-operator-says-10-4gwh-of-battery-energy-storage-would-close-snowy-2-0-reliability-gaps/",
       "source": "Energy-Storage.news",
@@ -377,26 +357,6 @@
         "summary": [
           "RE+ 2026, North America’s largest renewable energy conference and expo, took place on 16-19 November in Las Vegas, Nevada, US, offering unique insights into the current renewables and energy storage market. Among multiple deals, product announcements, and conference education sessions from some of the biggest names…",
           "RE+ 2026是北美最大的可再生能源会议和博览会,于11月16日至19日在美国内华达州拉斯维加斯举行,为当前可再生能源和能源储存市场提供了独特的洞察力。 在多项交易、产品公告和一些最大名称的会议教育会议中..."
-        ]
-      }
-    },
-    {
-      "t": "2026-12-01T18:00:00.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/the-mid-atlantic-needs-energy-solutions-pjms-proposed-mega-queue-would-in/875835/",
-      "source": "Utility Dive",
-      "title": "The Mid-Atlantic region needs energy solutions. PJM’s proposed mega queue would inject chaos.",
-      "url": "https://www.utilitydive.com/news/the-mid-atlantic-needs-energy-solutions-pjms-proposed-mega-queue-would-in/875835/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "PJM&rsquo;s proposal will slow new generation deployment and customer interconnections across the region, writes&nbsp;John Miller, the director of transmission policy at the Corporate Energy Buyers Association.",
-      "zh": {
-        "title": [
-          "The Mid-Atlantic region needs energy solutions. PJM’s proposed mega queue would inject chaos.",
-          "中大西洋地区需要能源解决方案。 PJM提出的超大型排队将会引发混乱。"
-        ],
-        "summary": [
-          "PJM&rsquo;s proposal will slow new generation deployment and customer interconnections across the region, writes&nbsp;John Miller, the director of transmission policy at the Corporate Energy Buyers Association.",
-          "PJM的提议将减缓新一代部署和客户在整个区域的互联,"
         ]
       }
     },
@@ -544,19 +504,19 @@
       "t": "2026-12-02T15:46:32.000Z",
       "id": "Utility Dive:https://www.utilitydive.com/news/permitting-bill-heads-to-trumps-desk-as-democrats-eye-additional-reforms/876143/",
       "source": "Utility Dive",
-      "title": "Permitting bill heads to Trump’s desk as Democrats eye additional reforms",
+      "title": "Trump signs BAAJA into law, Senate approves revisions",
       "url": "https://www.utilitydive.com/news/permitting-bill-heads-to-trumps-desk-as-democrats-eye-additional-reforms/876143/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
       "summary": "&ldquo;The administration is going to pay a very high price if they try to do what they've done over the last couple years and have a political vendetta against solar and wind projects,&rdquo;&nbsp;Rep. Josh Harder, D-Calif., told Utility Dive.",
       "zh": {
-        "title": [
-          "Permitting bill heads to Trump’s desk as Democrats eye additional reforms",
-          "允许法案头部进入特朗普的办公桌,作为民主党人看待更多的改革"
-        ],
         "summary": [
           "&ldquo;The administration is going to pay a very high price if they try to do what they've done over the last couple years and have a political vendetta against solar and wind projects,&rdquo;&nbsp;Rep. Josh Harder, D-Calif., told Utility Dive.",
           "D-Calif的Josh Harder Rep."
+        ],
+        "title": [
+          "Trump signs BAAJA into law, Senate approves revisions",
+          "特朗普将BAAJA签署为法律,参议院批准修订案"
         ]
       }
     },
@@ -624,19 +584,19 @@
       "t": "2026-12-03T13:50:29.000Z",
       "id": "Utility Dive:https://www.utilitydive.com/news/not-every-planned-data-center-reliable-infrastructure-investment-nextera/875467/",
       "source": "Utility Dive",
-      "title": "Not every planned data center is a reliable infrastructure investment: NextEra business manager",
+      "title": "Not every planned data center is a reliable infrastructure investment",
       "url": "https://www.utilitydive.com/news/not-every-planned-data-center-reliable-infrastructure-investment-nextera/875467/",
       "category": "capital",
       "categoryLabel": "Capital & M&A",
-      "summary": "With capital increasingly deployed to accommodate concentrated loads, utilities must become more sophisticated in evaluating the commercial durability of demand, writes NextEra&rsquo;s&nbsp;Oladolapo Bello.",
+      "summary": "With capital increasingly deployed to accommodate concentrated loads, utilities must become more sophisticated in evaluating the commercial durability of demand, the author writes.",
       "zh": {
         "title": [
-          "Not every planned data center is a reliable infrastructure investment: NextEra business manager",
-          "并非每个计划的数据中心都是可靠的基础设施投资:下一个Era企业经理"
+          "Not every planned data center is a reliable infrastructure investment",
+          "并不是每一个计划的数据中心都是可靠的基础设施投资"
         ],
         "summary": [
-          "With capital increasingly deployed to accommodate concentrated loads, utilities must become more sophisticated in evaluating the commercial durability of demand, writes NextEra&rsquo;s&nbsp;Oladolapo Bello.",
-          "NextEra的Oladolapo Bello 写道, 随着资本越来越多地用于容纳集中的负荷, 公用事业在评估商业需求耐久性时必须变得更为复杂。"
+          "With capital increasingly deployed to accommodate concentrated loads, utilities must become more sophisticated in evaluating the commercial durability of demand, the author writes.",
+          "作者写道,随着资金越来越多地用于集中的负荷,公用事业在评估需求的商业持久性时必须更加精密。"
         ]
       }
     },
@@ -741,162 +701,22 @@
       }
     },
     {
-      "t": "2026-12-04T10:37:02.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/04/november-irradiance-rises-in-northern-europe-as-storms-cloud-the-south/",
-      "source": "pv magazine",
-      "title": "November irradiance rises in northern Europe as storms cloud the south",
-      "url": "https://www.pv-magazine.com/2026/12/04/november-irradiance-rises-in-northern-europe-as-storms-cloud-the-south/",
+      "t": "2026-12-04T13:32:04.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/",
+      "source": "Utility Dive",
+      "title": "Texas PUC approves El Paso Electric’s $500M gas plant to serve Meta data center",
+      "url": "https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "In a new weekly update for pv magazine , Solcast, a DNV company, reports that November saw a sharp north–south divide in European solar irradiance, with clear skies driving levels 20–30% above average across northern Europe. Persistent cloud and rain reduced irradiance by 20% or more across Italy, the Alps and weste…",
+      "summary": "The approval requires Meta to pay for all costs associated with the plant. It&rsquo;s slated to begin operation as an islanded generation resource in 2027, but it could connect to the grid later. Regulators called on state lawmakers to address the cost issue.",
       "zh": {
         "title": [
-          "November irradiance rises in northern Europe as storms cloud the south",
-          "11月的辐射在北欧上升 随着暴风雨在南面笼罩"
+          "Texas PUC approves El Paso Electric’s $500M gas plant to serve Meta data center",
+          "得克萨斯州PUC批准El Paso Electric的五千米天然气厂为Meta数据中心服务"
         ],
         "summary": [
-          "In a new weekly update for pv magazine , Solcast, a DNV company, reports that November saw a sharp north–south divide in European solar irradiance, with clear skies driving levels 20–30% above average across northern Europe. Persistent cloud and rain reduced irradiance by 20% or more across Italy, the Alps and weste…",
-          "在一家DNV公司的PV杂志的每周更新中,Solcast报道说11月欧洲太阳辐照度出现了尖锐的南北鸿沟,天空的驱动水平比北欧的平均水平高出20-30 % 。 持续云和雨使意大利、阿尔卑斯山脉和西部地区的辐照率降低了20 % 。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-04T10:39:18.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/04/researchers-use-historical-cloud-patterns-to-improve-solar-forecasting/",
-      "source": "pv magazine",
-      "title": "Researchers use historical cloud patterns to improve solar forecasting",
-      "url": "https://www.pv-magazine.com/2026/12/04/researchers-use-historical-cloud-patterns-to-improve-solar-forecasting/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Research from Greece developed a new solar forecasting model that achieved 15% to 30% lower day-ahead forecasting errors than established approaches across 26 stations spanning polar, temperate, desert, subtropical and tropical climates. The post Researchers use historical cloud patterns to improve solar forecasting…",
-      "zh": {
-        "title": [
-          "Researchers use historical cloud patterns to improve solar forecasting",
-          "研究人员利用历史云层模式改进太阳预报"
-        ],
-        "summary": [
-          "Research from Greece developed a new solar forecasting model that achieved 15% to 30% lower day-ahead forecasting errors than established approaches across 26 stations spanning polar, temperate, desert, subtropical and tropical climates. The post Researchers use historical cloud patterns to improve solar forecasting…",
-          "希腊的研究开发了一个新的太阳预报模型,该模型的日头预报误差比超过26个观测站在极地、温带、沙漠、亚热带和热带气候方面的既定方法低15%至30%。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-04T11:32:31.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/04/distributed-solar-gains-traction-in-bangladesh-amid-attractive-incentives/",
-      "source": "pv magazine",
-      "title": "Distributed solar gains traction in Bangladesh amid attractive incentives",
-      "url": "https://www.pv-magazine.com/2026/12/04/distributed-solar-gains-traction-in-bangladesh-amid-attractive-incentives/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "Government incentives and pressure from global apparel buyers are accelerating rooftop PV adoption in Bangladesh. Industry estimates put industrial rooftop solar capacity at more than 1 GW, with EPC contractors forecasting significant growth over the next three to four years. The post Distributed solar gains tractio…",
-      "zh": {
-        "title": [
-          "Distributed solar gains traction in Bangladesh amid attractive incentives",
-          "在孟加拉国,在有吸引力的激励下,分配太阳能收益牵引力"
-        ],
-        "summary": [
-          "Government incentives and pressure from global apparel buyers are accelerating rooftop PV adoption in Bangladesh. Industry estimates put industrial rooftop solar capacity at more than 1 GW, with EPC contractors forecasting significant growth over the next three to four years. The post Distributed solar gains tractio…",
-          "政府激励和全球服装购买者的压力正在加速孟加拉国的屋顶光电装置的采用。 据工业估计,工业屋顶太阳能容量超过1千兆瓦,而欧洲电电站承包商预测未来三至四年将大幅增长。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-04T11:49:07.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/04/denmark-increases-solar-subsidies-for-multi-storey-residential-buildings/",
-      "source": "pv magazine",
-      "title": "Denmark increases solar subsidies for multi-storey residential buildings",
-      "url": "https://www.pv-magazine.com/2026/12/04/denmark-increases-solar-subsidies-for-multi-storey-residential-buildings/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Denmark plans to allocate an additional DKK 20 million ($2.9 million) annually from 2027 to 2030 to support solar installations on multi-storey residential buildings. The post Denmark increases solar subsidies for multi-storey residential buildings appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Denmark increases solar subsidies for multi-storey residential buildings",
-          "丹麦增加多层住宅的太阳能补贴"
-        ],
-        "summary": [
-          "Denmark plans to allocate an additional DKK 20 million ($2.9 million) annually from 2027 to 2030 to support solar installations on multi-storey residential buildings. The post Denmark increases solar subsidies for multi-storey residential buildings appeared first on pv magazine Global .",
-          "丹麦计划从2027年到2030年每年增拨2 000万丹麦克朗(290万美元),以支持多层住宅的太阳能装置。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-04T11:52:15.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/04/jinkosolar-files-patent-suit-against-tongwei-ja-solar-takes-legal-action-against-longi-in-europe/",
-      "source": "pv magazine",
-      "title": "JinkoSolar files patent suit against Tongwei, JA Solar takes legal action against Longi in Europe",
-      "url": "https://www.pv-magazine.com/2026/12/04/jinkosolar-files-patent-suit-against-tongwei-ja-solar-takes-legal-action-against-longi-in-europe/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "JinkoSolar and JA have initiated separate patent proceedings against Tongwei and Longi, respectively, at Europe’s Unified Patent Court (UPC), marking a renewed wave of intellectual property disputes among Chinese solar manufacturers following a series of settlements in 2025. The post JinkoSolar files patent suit aga…",
-      "zh": {
-        "title": [
-          "JinkoSolar files patent suit against Tongwei, JA Solar takes legal action against Longi in Europe",
-          "JinkoSolar向Tongwei提出专利诉讼,JA Solar对欧洲的Longi提出法律诉讼"
-        ],
-        "summary": [
-          "JinkoSolar and JA have initiated separate patent proceedings against Tongwei and Longi, respectively, at Europe’s Unified Patent Court (UPC), marking a renewed wave of intellectual property disputes among Chinese solar manufacturers following a series of settlements in 2025. The post JinkoSolar files patent suit aga…",
-          "JinkoSolar和JA分别在欧洲统一专利法院(UPC)对Tongwei和Longi分别提起了专利诉讼,这标志着2025年一系列解决方案解决后中国太阳能制造商之间知识产权纠纷的再次浪潮。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-04T12:05:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/04/totalenergies-closes-purchase-of-shells-dutch-solar-and-wind-parks/",
-      "source": "pv magazine",
-      "title": "TotalEnergies closes purchase of Shell’s Dutch solar and wind parks",
-      "url": "https://www.pv-magazine.com/2026/12/04/totalenergies-closes-purchase-of-shells-dutch-solar-and-wind-parks/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "TotalEnergies has taken over solar and wind assets in the Netherlands from Shell. The post TotalEnergies closes purchase of Shell’s Dutch solar and wind parks appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "TotalEnergies closes purchase of Shell’s Dutch solar and wind parks",
-          "壳牌石油公司荷兰太阳能和风能园区的总能源关闭"
-        ],
-        "summary": [
-          "TotalEnergies has taken over solar and wind assets in the Netherlands from Shell. The post TotalEnergies closes purchase of Shell’s Dutch solar and wind parks appeared first on pv magazine Global .",
-          "能源总公司从壳牌公司接管了荷兰的太阳能和风能资产。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-04T12:14:48.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/04/chinese-pv-industry-brief-power-giants-advance-14-24-gw-of-solar-module-procurement/",
-      "source": "pv magazine",
-      "title": "Chinese PV Industry Brief: Power giants advance 14.24 GW of solar module procurement",
-      "url": "https://www.pv-magazine.com/2026/12/04/chinese-pv-industry-brief-power-giants-advance-14-24-gw-of-solar-module-procurement/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "CHN Energy has launched supplier prequalification for 6 GW of solar modules, while China Three Gorges and China Longyuan Power have shortlisted suppliers for 5.24 GW and 3 GW of modules, respectively. The three procurement programs total 14.24 GW, with increasing emphasis on high-efficiency modules. The post Chinese…",
-      "zh": {
-        "title": [
-          "Chinese PV Industry Brief: Power giants advance 14.24 GW of solar module procurement",
-          "中国光电池工业简报:太阳能舱采购14.24千兆瓦"
-        ],
-        "summary": [
-          "CHN Energy has launched supplier prequalification for 6 GW of solar modules, while China Three Gorges and China Longyuan Power have shortlisted suppliers for 5.24 GW and 3 GW of modules, respectively. The three procurement programs total 14.24 GW, with increasing emphasis on high-efficiency modules. The post Chinese…",
-          "CHN能源公司为6个太阳元件模块启动了供应商资格预审,而中国三峡和中国长泉电力公司分别为5.24个全球元和3个全球元件模块的供应商入围。 三个采购方案共14.24个全球元,日益强调高效模块。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-04T12:34:47.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/04/china-connects-100-mw-400-mwh-grid-forming-vanadium-flow-battery-storage-plant/",
-      "source": "pv magazine",
-      "title": "China connects 100 MW/400 MWh grid-forming vanadium flow battery storage plant",
-      "url": "https://www.pv-magazine.com/2026/12/04/china-connects-100-mw-400-mwh-grid-forming-vanadium-flow-battery-storage-plant/",
-      "category": "technology",
-      "categoryLabel": "Technology",
-      "summary": "The project combines four-hour energy storage with grid-forming capabilities and an electrolyte leasing model to reduce upfront investment costs. The post China connects 100 MW/400 MWh grid-forming vanadium flow battery storage plant appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "China connects 100 MW/400 MWh grid-forming vanadium flow battery storage plant",
-          "中国连接了100 MW/400 MWh电网成型的 ⁇ 流电池储存厂"
-        ],
-        "summary": [
-          "The project combines four-hour energy storage with grid-forming capabilities and an electrolyte leasing model to reduce upfront investment costs. The post China connects 100 MW/400 MWh grid-forming vanadium flow battery storage plant appeared first on pv magazine Global .",
-          "该项目将4小时的能源储存与电网成型能力和电解租赁模型结合起来,以减少前期投资费用。"
+          "The approval requires Meta to pay for all costs associated with the plant. It&rsquo;s slated to begin operation as an islanded generation resource in 2027, but it could connect to the grid later. Regulators called on state lawmakers to address the cost issue.",
+          "批准要求梅塔支付与工厂有关的所有费用。 它预定于2027年开始作为岛上的发电资源运行,但以后可以连接到电网。 监管者呼吁州立法者解决成本问题。"
         ]
       }
     },
@@ -959,17 +779,177 @@
           "OCI能源公司总裁Sabah Bayatli在RE+ 2026上听到关于互联延迟、税收抵免和数据中心的Premium。"
         ]
       }
+    },
+    {
+      "t": "2026-12-04T16:01:05.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/trump-signs-baaja-into-law-bess-renewables-oil-and-gas-industries-all-claim-victory/",
+      "source": "Energy-Storage.news",
+      "title": "Trump signs BAAJA into law: BESS, renewables, oil, and gas industries all claim victory",
+      "url": "https://www.energy-storage.news/trump-signs-baaja-into-law-bess-renewables-oil-and-gas-industries-all-claim-victory/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "US President Donald Trump has signed the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA) into law.",
+      "zh": {
+        "title": [
+          "Trump signs BAAJA into law: BESS, renewables, oil, and gas industries all claim victory",
+          "Trump将BAAJA视为法律:BESS、可再生能源、石油和天然气工业都声称是胜利者"
+        ],
+        "summary": [
+          "US President Donald Trump has signed the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA) into law.",
+          "美国总统唐纳德·特朗普签署了2026年《美国两党经济适用性和就业法》(BAAJA)成为法律。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-05T06:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/05/new-platform-to-predict-prices-and-optimize-bess-systems/",
+      "source": "pv magazine",
+      "title": "New platform to predict prices and optimize BESS systems",
+      "url": "https://www.pv-magazine.com/2026/12/05/new-platform-to-predict-prices-and-optimize-bess-systems/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "New Greening presents Enflexa, a platform specializing in price forecasting, BESS optimization, and access to electricity markets. The tool will be offered as a service to third parties and is designed to operate with both standalone BESS systems and hybrid installations that combine storage and renewable generation…",
+      "zh": {
+        "title": [
+          "New platform to predict prices and optimize BESS systems",
+          "预测价格和优化BESS系统的新平台"
+        ],
+        "summary": [
+          "New Greening presents Enflexa, a platform specializing in price forecasting, BESS optimization, and access to electricity markets. The tool will be offered as a service to third parties and is designed to operate with both standalone BESS systems and hybrid installations that combine storage and renewable generation…",
+          "新绿化展示了Enflexa,这是一个专门处理价格预测、BESS优化和电力市场准入的平台。 该工具将作为向第三方提供的服务提供,其设计既包括独立的BESS系统,也包括将储存和可再生发电相结合的混合设施。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-05T07:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/05/emerging-solar-markets-are-being-built-from-the-rooftop-down/",
+      "source": "pv magazine",
+      "title": "Emerging solar markets are being built from the rooftop down",
+      "url": "https://www.pv-magazine.com/2026/12/05/emerging-solar-markets-are-being-built-from-the-rooftop-down/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "In its latest column for pv magazine , Becquerel Institute examines the growth of emerging solar markets across Asia, Africa, the Middle East and small island states, highlighting gaps in official deployment statistics. It argues that grid infrastructure, energy storage, access to affordable financing and quality as…",
+      "zh": {
+        "title": [
+          "Emerging solar markets are being built from the rooftop down",
+          "新兴的太阳能市场正在从屋顶下建"
+        ],
+        "summary": [
+          "In its latest column for pv magazine , Becquerel Institute examines the growth of emerging solar markets across Asia, Africa, the Middle East and small island states, highlighting gaps in official deployment statistics. It argues that grid infrastructure, energy storage, access to affordable financing and quality as…",
+          "Becquerel Institute在其Pv杂志的最新专栏中审查了亚洲、非洲、中东和小岛屿国家新兴太阳能市场的增长,强调了官方部署统计数据的差距。 它认为,电网基础设施、能源储存、获得负担得起的融资和质量是..."
+        ]
+      }
+    },
+    {
+      "t": "2026-12-05T08:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/05/france-seeks-to-terminate-feed-in-tariff-contracts-for-3-7-gw-of-solar/",
+      "source": "pv magazine",
+      "title": "France seeks to terminate feed-in tariff contracts for 3.7 GW of solar",
+      "url": "https://www.pv-magazine.com/2026/12/05/france-seeks-to-terminate-feed-in-tariff-contracts-for-3-7-gw-of-solar/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "The French government plans to prematurely terminate 20-year solar feed-in tariff contracts awarded under its 2006 and 2010 incentive schemes. The measure could affect 225,000 PV installations, including residential systems, with renewable energy associations warning of bankruptcies and higher financing costs. The p…",
+      "zh": {
+        "title": [
+          "France seeks to terminate feed-in tariff contracts for 3.7 GW of solar",
+          "法国试图终止3.7千兆瓦太阳能的上网收费合同"
+        ],
+        "summary": [
+          "The French government plans to prematurely terminate 20-year solar feed-in tariff contracts awarded under its 2006 and 2010 incentive schemes. The measure could affect 225,000 PV installations, including residential systems, with renewable energy associations warning of bankruptcies and higher financing costs. The p…",
+          "法国政府计划提前终止根据2006年和2010年奖励计划授予的20年太阳能上网服务合同。 这一措施可能影响到22.5万个光电装置,包括住宅系统,可再生能源协会会警告破产和更高的融资成本。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-05T08:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/05/chile-to-supply-japan-with-synthetic-gasoline-produced-from-green-hydrogen/",
+      "source": "pv magazine",
+      "title": "Chile to supply Japan with synthetic gasoline produced from green hydrogen",
+      "url": "https://www.pv-magazine.com/2026/12/05/chile-to-supply-japan-with-synthetic-gasoline-produced-from-green-hydrogen/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "HIF Chile and Idemitsu Kosan have signed an agreement to supply synthetic gasoline produced at the Haru Oni demonstration plant in Chile’s Magallanes region. The facility features a 1.2 MW electrolyzer and a 3.4 MW wind turbine. The post Chile to supply Japan with synthetic gasoline produced from green hydrogen appe…",
+      "zh": {
+        "title": [
+          "Chile to supply Japan with synthetic gasoline produced from green hydrogen",
+          "智利向日本供应由绿色氢生产的合成汽油"
+        ],
+        "summary": [
+          "HIF Chile and Idemitsu Kosan have signed an agreement to supply synthetic gasoline produced at the Haru Oni demonstration plant in Chile’s Magallanes region. The facility features a 1.2 MW electrolyzer and a 3.4 MW wind turbine. The post Chile to supply Japan with synthetic gasoline produced from green hydrogen appe…",
+          "智利HIF公司和AIDITSU Kosan公司签署了一份协议,为智利马加兰斯地区的Haru Oni示范厂生产的合成汽油供应。 该设施装有1.2兆瓦电解器和3.4兆瓦风涡轮机。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-05T09:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/05/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-power-price-spikes/",
+      "source": "pv magazine",
+      "title": "Fraunhofer ISE says 2 GW of batteries could curb German power price spikes",
+      "url": "https://www.pv-magazine.com/2026/12/05/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-power-price-spikes/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Fraunhofer ISE says 2 GW of four-hour battery storage could have reduced Germany’s record day-ahead price to €660 ($715)/MWh during a period of low wind generation, highlighting the role of short-duration storage in managing price spikes. The post Fraunhofer ISE says 2 GW of batteries could curb German power price s…",
+      "zh": {
+        "title": [
+          "Fraunhofer ISE says 2 GW of batteries could curb German power price spikes",
+          "法兰霍费尔 ISE说,2GW电池 能够抑制德国电力价格的上涨"
+        ],
+        "summary": [
+          "Fraunhofer ISE says 2 GW of four-hour battery storage could have reduced Germany’s record day-ahead price to €660 ($715)/MWh during a period of low wind generation, highlighting the role of short-duration storage in managing price spikes. The post Fraunhofer ISE says 2 GW of batteries could curb German power price s…",
+          "Fraunhofer ISE说,在低风发电期间,两个四小时电池储存的GW可以将德国创纪录的日头价格降至660欧元(715美元)/MWh,这凸显了短期储存在控制价格飙升方面的作用。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-05T09:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/05/we-can-prevent-a-solar-chernobyl/",
+      "source": "pv magazine",
+      "title": "‘We can prevent a solar Chernobyl’",
+      "url": "https://www.pv-magazine.com/2026/12/05/we-can-prevent-a-solar-chernobyl/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Cybersecurity experts speaking at pv magazine Week Europe 2026 warned that AI-driven cyberattacks, ransomware and geopolitical tensions could increasingly threaten solar assets in 2027. They called for stronger cybersecurity standards, tighter control of remote access and greater investment in protecting PV infrastr…",
+      "zh": {
+        "title": [
+          "‘We can prevent a solar Chernobyl’",
+          "`我们可以防止太阳切尔诺贝利 '"
+        ],
+        "summary": [
+          "Cybersecurity experts speaking at pv magazine Week Europe 2026 warned that AI-driven cyberattacks, ransomware and geopolitical tensions could increasingly threaten solar assets in 2027. They called for stronger cybersecurity standards, tighter control of remote access and greater investment in protecting PV infrastr…",
+          "网络安全专家在pv杂志《欧洲周 2026 》 ( Week Europe 2026)上发言警告说,在2027 年,AI 驱动的网络攻击、赎金软件和地缘政治紧张局势可能日益威胁到太阳能资产。 他们呼吁加强网络安全标准,更严格地控制远程接入,加大对保护光电红外线的投资。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-05T10:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/05/standalone-pv-is-pretty-much-dead-in-germany/",
+      "source": "pv magazine",
+      "title": "‘Standalone PV is pretty much dead in Germany’",
+      "url": "https://www.pv-magazine.com/2026/12/05/standalone-pv-is-pretty-much-dead-in-germany/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Industry experts speaking at pv magazine Week Europe 2026 warned that falling solar capture prices, rising financing costs and regulatory uncertainty are fundamentally reshaping Europe’s PV market. Hybrid power purchase agreements, battery storage, financial discipline and diversified business models are emerging as…",
+      "zh": {
+        "title": [
+          "‘Standalone PV is pretty much dead in Germany’",
+          "独立光电池在德国几乎已死亡。"
+        ],
+        "summary": [
+          "Industry experts speaking at pv magazine Week Europe 2026 warned that falling solar capture prices, rising financing costs and regulatory uncertainty are fundamentally reshaping Europe’s PV market. Hybrid power purchase agreements, battery storage, financial discipline and diversified business models are emerging as…",
+          "工业专家在pv杂志《欧洲周 2026 》 ( Week Europe 2026)上发言警告说,太阳能捕获价格的下降、融资成本的上升和监管不确定性正在从根本上改变欧洲的光电市场。 混合电力购买协议、电池储存、金融纪律和多样化的商业模式正在逐渐成为..."
+        ]
+      }
     }
   ],
   "derived": {
     "authority": "derived",
-    "items": 47,
+    "items": 46,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "grid": 29,
-      "policy": 11,
-      "technology": 3,
+      "grid": 30,
+      "policy": 10,
+      "technology": 2,
       "capital": 4
     },
     "sourceStatus": [
@@ -995,7 +975,7 @@
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 9
+        "items": 8
       }
     ]
   },
@@ -1004,6 +984,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:7a06c0cee0e397ef0c7114cd0c18e2af1d89ebcedd71c4a8e2747d834c600e66",
-  "envelopeChecksum": "sha256:a498e421f416726c9140dbe4f003289c75767d511573c5c83074cc60f9b77555"
+  "contentChecksum": "sha256:8754102bd31584bb0d851ab7bf4316d49a71adc3e017e0540bd8acffff0d6388",
+  "envelopeChecksum": "sha256:8067a9721f5c2262d2c8614049a42622d3e45c6208d3dd5778866af3d5837d9b"
 }

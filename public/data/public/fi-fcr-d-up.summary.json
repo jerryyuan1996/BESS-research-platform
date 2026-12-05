@@ -13,10 +13,10 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-04T15:00:15.860Z",
+  "fetchedAt": "2026-12-05T15:45:35.976Z",
   "coverage": {
-    "from": "2025-12-04T16:00:00.000Z",
-    "to": "2026-12-04T22:00:00.000Z",
+    "from": "2025-12-05T16:00:00.000Z",
+    "to": "2026-12-05T22:00:00.000Z",
     "resolution": "PT60M",
     "points": 8767
   },
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-04",
-      "n": 8,
-      "mean": 3.79,
-      "min": 2.09,
-      "max": 6.01,
-      "spread": 3.78,
-      "charge": null,
-      "discharge": 3.78
-    },
-    {
       "d": "2025-12-05",
-      "n": 24,
-      "mean": 10.91,
-      "min": 1.92,
-      "max": 38.33,
-      "spread": 10.91,
+      "n": 8,
+      "mean": 16.4,
+      "min": 2.5,
+      "max": 35.83,
+      "spread": 16.4,
       "charge": null,
-      "discharge": 10.91
+      "discharge": 16.4
     },
     {
       "d": "2025-12-06",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-04",
-      "n": 23,
-      "mean": 2.46,
-      "min": 1.5,
+      "n": 24,
+      "mean": 2.41,
+      "min": 1.21,
       "max": 5,
-      "spread": 2.46,
+      "spread": 2.41,
       "charge": null,
-      "discharge": 2.46
+      "discharge": 2.41
+    },
+    {
+      "d": "2026-12-05",
+      "n": 23,
+      "mean": 1.19,
+      "min": 1,
+      "max": 1.83,
+      "spread": 1.19,
+      "charge": null,
+      "discharge": 1.19
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-up.json",
-    "contentChecksum": "sha256:22ff4e6109d1c8c0f6e1bfa5fc0b008150cb1b8bc74c79cf7201ff6789514ca3",
+    "contentChecksum": "sha256:c06bd1c2815a7f5d2ee93d78c06fcc537c1f719b8a452eb30acc630d306ac81b",
     "points": 8767
   },
-  "summaryChecksum": "sha256:10a7973eb93cc5be5756bb11f816c67a8f0b845a512a4ff734bdf2aa110b8039"
+  "summaryChecksum": "sha256:a6cc6642d9bda4844501920b22d83d66c17dd97c61e8e71cf93457b1bee8cc9e"
 }

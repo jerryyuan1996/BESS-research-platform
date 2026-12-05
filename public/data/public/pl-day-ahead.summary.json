@@ -13,10 +13,10 @@
     "licence": "PSE public reporting data — reuse with attribution to PSE S.A.",
     "attribution": "Source: PSE S.A.; ECB reference rates"
   },
-  "fetchedAt": "2026-12-04T15:00:10.396Z",
+  "fetchedAt": "2026-12-05T15:45:30.762Z",
   "coverage": {
-    "from": "2025-12-04T16:00:00.000Z",
-    "to": "2026-12-05T22:00:00.000Z",
+    "from": "2025-12-05T16:00:00.000Z",
+    "to": "2026-12-06T22:00:00.000Z",
     "resolution": "PT60M",
     "points": 8791
   },
@@ -34,28 +34,28 @@
     "points": 8791,
     "coverageDays": 367,
     "pointsPerHour": 1,
-    "mean": 134.53,
-    "median": 121.88,
-    "stdev": 87.43,
+    "mean": 134.82,
+    "median": 121.98,
+    "stdev": 87.66,
     "p5": 1.58,
-    "p95": 287.17,
+    "p95": 288.35,
     "negativeHoursPct": 0.03480832669775907,
-    "spreadMean": 146.71,
-    "spreadMedian": 140.46,
-    "spreadP25": 83.82,
+    "spreadMean": 146.93,
+    "spreadMedian": 140.82,
+    "spreadP25": 84.28,
     "spreadP75": 182.75,
     "spreadDays": 366,
-    "chargeMean": 63.53,
-    "dischargeMean": 210.23,
+    "chargeMean": 63.72,
+    "dischargeMean": 210.65,
     "durationHours": 4
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 134322,
-    "marginPerCycle": 541.98,
+    "revenuePerMW": 134513,
+    "marginPerCycle": 542.75,
     "inputs": {
-      "chargeMean": 63.528381147540976,
-      "dischargeMean": 210.2346516393443,
+      "chargeMean": 63.718517759562836,
+      "dischargeMean": 210.65132513661206,
       "durationHours": 4,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
@@ -70,24 +70,14 @@
   },
   "daily": [
     {
-      "d": "2025-12-04",
+      "d": "2025-12-05",
       "n": 7,
-      "mean": 125.96,
-      "min": 105.37,
-      "max": 146.86,
+      "mean": 120.81,
+      "min": 96.53,
+      "max": 157.39,
       "spread": null,
       "charge": null,
       "discharge": null
-    },
-    {
-      "d": "2025-12-05",
-      "n": 24,
-      "mean": 136.28,
-      "min": 96.53,
-      "max": 185.23,
-      "spread": 77.1,
-      "charge": 99.67,
-      "discharge": 176.77
     },
     {
       "d": "2025-12-06",
@@ -3738,12 +3728,22 @@
       "spread": 151.56,
       "charge": 229.1,
       "discharge": 380.66
+    },
+    {
+      "d": "2026-12-06",
+      "n": 24,
+      "mean": 244.27,
+      "min": 162.82,
+      "max": 334.45,
+      "spread": 160.01,
+      "charge": 169.26,
+      "discharge": 329.27
     }
   ],
   "sourceSnapshot": {
     "file": "pl-day-ahead.json",
-    "contentChecksum": "sha256:e0bc444f5f1037efbc1fe0509110f9b8740e3d2e26936eefa9e911972f844f75",
+    "contentChecksum": "sha256:ae49a49a37f51a17add27a13e5549628f018881011082402b87e9d24e12bdad4",
     "points": 8791
   },
-  "summaryChecksum": "sha256:d80a2893a723489e7ba83624c71241e78f7206490eceef376188634d54ecc04a"
+  "summaryChecksum": "sha256:cfbb50c17af92a2013f6f615728fb7416892bba00aeb126eeaf63d67b2860e32"
 }
