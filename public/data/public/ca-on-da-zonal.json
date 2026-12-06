@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.ieso.ca/Terms-of-Use",
     "notice": "Copyright © 2004-2022 Independent Electricity System Operator, all rights reserved.\nThis information is subject to the Terms of Use set out in the IESO’s website (www.ieso.ca)"
   },
-  "fetchedAt": "2026-12-05T15:45:27.245Z",
+  "fetchedAt": "2026-12-06T15:47:10.444Z",
   "coverage": {
     "from": "2026-08-08T05:00:00.000Z",
-    "to": "2026-12-06T05:00:00.000Z",
+    "to": "2026-12-07T05:00:00.000Z",
     "resolution": "PT1H",
-    "points": 2880
+    "points": 2904
   },
   "units": {
     "price": "CAD/MWh"
@@ -31704,23 +31704,287 @@
       "flag": "DSO-RD",
       "deliveryDate": "2026-12-05",
       "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T05:00:00.000Z",
+      "e": "2026-12-06T06:00:00.000Z",
+      "hourEnding": 1,
+      "v": 32.75,
+      "lossPrice": 0.25,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T06:00:00.000Z",
+      "e": "2026-12-06T07:00:00.000Z",
+      "hourEnding": 2,
+      "v": 30.02,
+      "lossPrice": 0.29,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T07:00:00.000Z",
+      "e": "2026-12-06T08:00:00.000Z",
+      "hourEnding": 3,
+      "v": 26.96,
+      "lossPrice": 0.24,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T08:00:00.000Z",
+      "e": "2026-12-06T09:00:00.000Z",
+      "hourEnding": 4,
+      "v": 27,
+      "lossPrice": 0.23,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T09:00:00.000Z",
+      "e": "2026-12-06T10:00:00.000Z",
+      "hourEnding": 5,
+      "v": 28.14,
+      "lossPrice": 0.19,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T10:00:00.000Z",
+      "e": "2026-12-06T11:00:00.000Z",
+      "hourEnding": 6,
+      "v": 29.44,
+      "lossPrice": 0.26,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T11:00:00.000Z",
+      "e": "2026-12-06T12:00:00.000Z",
+      "hourEnding": 7,
+      "v": 29.36,
+      "lossPrice": 0.19,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T12:00:00.000Z",
+      "e": "2026-12-06T13:00:00.000Z",
+      "hourEnding": 8,
+      "v": 32.21,
+      "lossPrice": 0.21,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T13:00:00.000Z",
+      "e": "2026-12-06T14:00:00.000Z",
+      "hourEnding": 9,
+      "v": 29.98,
+      "lossPrice": 0.16,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T14:00:00.000Z",
+      "e": "2026-12-06T15:00:00.000Z",
+      "hourEnding": 10,
+      "v": 30.61,
+      "lossPrice": 0.13,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T15:00:00.000Z",
+      "e": "2026-12-06T16:00:00.000Z",
+      "hourEnding": 11,
+      "v": 35.11,
+      "lossPrice": 0.11,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T16:00:00.000Z",
+      "e": "2026-12-06T17:00:00.000Z",
+      "hourEnding": 12,
+      "v": 42.26,
+      "lossPrice": 0.14,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T17:00:00.000Z",
+      "e": "2026-12-06T18:00:00.000Z",
+      "hourEnding": 13,
+      "v": 41.65,
+      "lossPrice": 0.06,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T18:00:00.000Z",
+      "e": "2026-12-06T19:00:00.000Z",
+      "hourEnding": 14,
+      "v": 37.29,
+      "lossPrice": 0.08,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T19:00:00.000Z",
+      "e": "2026-12-06T20:00:00.000Z",
+      "hourEnding": 15,
+      "v": 40.04,
+      "lossPrice": 0.1,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T20:00:00.000Z",
+      "e": "2026-12-06T21:00:00.000Z",
+      "hourEnding": 16,
+      "v": 38.01,
+      "lossPrice": 0.05,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T21:00:00.000Z",
+      "e": "2026-12-06T22:00:00.000Z",
+      "hourEnding": 17,
+      "v": 38.91,
+      "lossPrice": 0,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T22:00:00.000Z",
+      "e": "2026-12-06T23:00:00.000Z",
+      "hourEnding": 18,
+      "v": 46.01,
+      "lossPrice": -0.01,
+      "congestionPrice": -0.22,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-06T23:00:00.000Z",
+      "e": "2026-12-07T00:00:00.000Z",
+      "hourEnding": 19,
+      "v": 38.88,
+      "lossPrice": 0,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-07T00:00:00.000Z",
+      "e": "2026-12-07T01:00:00.000Z",
+      "hourEnding": 20,
+      "v": 32.79,
+      "lossPrice": 0,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-07T01:00:00.000Z",
+      "e": "2026-12-07T02:00:00.000Z",
+      "hourEnding": 21,
+      "v": 33.42,
+      "lossPrice": -0.04,
+      "congestionPrice": 0,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-07T02:00:00.000Z",
+      "e": "2026-12-07T03:00:00.000Z",
+      "hourEnding": 22,
+      "v": 33.85,
+      "lossPrice": 0.01,
+      "congestionPrice": -1.76,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-07T03:00:00.000Z",
+      "e": "2026-12-07T04:00:00.000Z",
+      "hourEnding": 23,
+      "v": 37.08,
+      "lossPrice": 0.12,
+      "congestionPrice": -3.22,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
+    },
+    {
+      "t": "2026-12-07T04:00:00.000Z",
+      "e": "2026-12-07T05:00:00.000Z",
+      "hourEnding": 24,
+      "v": 30.45,
+      "lossPrice": 0.15,
+      "congestionPrice": -1.63,
+      "flag": "DSO-RD",
+      "deliveryDate": "2026-12-06",
+      "reportVersion": 1
     }
   ],
   "derived": {
     "authority": "derived",
     "basis": "coverage-and-archive-integrity",
-    "archiveChecksum": "sha256:0b7def9384968479ec25fb63e719347db7618e4a4cb63f77c0026163557b0003",
+    "archiveChecksum": "sha256:53756eb1f54fb837689570ab83d13649dc9c92bae8de74b6fb81821120c0d029",
     "coverageAudit": {
-      "archiveReports": 120,
-      "archiveDeliveryDays": 120,
+      "archiveReports": 121,
+      "archiveDeliveryDays": 121,
       "archiveFirst": "2026-08-08",
-      "archiveLast": "2026-12-05",
+      "archiveLast": "2026-12-06",
       "availableDeliveryDays": 91,
       "archivedAvailableDeliveryDays": 91,
       "pendingReportFiles": [],
-      "completeRollingDays": 120,
-      "expectedIntervalsBetweenObservedEndpoints": 2880,
-      "actualIntervals": 2880,
+      "completeRollingDays": 121,
+      "expectedIntervalsBetweenObservedEndpoints": 2904,
+      "actualIntervals": 2904,
       "missingDays": [],
       "windowDays": 365
     }
@@ -31734,8 +31998,8 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 72,
-  "contentChecksum": "sha256:1bcbb7d1cce9760fb2d9fdeab785d3981f95aa3c654724cb598dcdaa4331daa8",
-  "envelopeChecksum": "sha256:3b24a8aaac918a8856ae16b8672cd74f589c356527972bb2b39fdc8e59a582d3",
+  "contentChecksum": "sha256:2f65a28d22a204be2e586a04674c859e090b5fcb5c95dd873d57d9c0114757e2",
+  "envelopeChecksum": "sha256:64fc3698a49298f47cba812fbe471d923f3237f465563a31e7b8ce0ca7cb85b9",
   "archive": {
     "schemaVersion": 1,
     "reports": [
@@ -53218,6 +53482,185 @@
           }
         ],
         "retrievedAt": "2026-12-05T15:45:27.245Z"
+      },
+      {
+        "file": "PUB_DAHourlyOntarioZonalPrice_20261206_v1.xml",
+        "deliveryDate": "2026-12-06",
+        "version": 1,
+        "schemaRevision": 1,
+        "createdAtSourceText": "2026-12-05T13:31:14",
+        "sourceSha256": "96b6ef70ef143e9c5c3d7b1c23864042be24f71bfe1c8d830f56cd361f019470",
+        "rows": [
+          {
+            "hourEnding": 1,
+            "v": 32.75,
+            "lossPrice": 0.25,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 2,
+            "v": 30.02,
+            "lossPrice": 0.29,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 3,
+            "v": 26.96,
+            "lossPrice": 0.24,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 4,
+            "v": 27,
+            "lossPrice": 0.23,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 5,
+            "v": 28.14,
+            "lossPrice": 0.19,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 6,
+            "v": 29.44,
+            "lossPrice": 0.26,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 7,
+            "v": 29.36,
+            "lossPrice": 0.19,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 8,
+            "v": 32.21,
+            "lossPrice": 0.21,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 9,
+            "v": 29.98,
+            "lossPrice": 0.16,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 10,
+            "v": 30.61,
+            "lossPrice": 0.13,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 11,
+            "v": 35.11,
+            "lossPrice": 0.11,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 12,
+            "v": 42.26,
+            "lossPrice": 0.14,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 13,
+            "v": 41.65,
+            "lossPrice": 0.06,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 14,
+            "v": 37.29,
+            "lossPrice": 0.08,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 15,
+            "v": 40.04,
+            "lossPrice": 0.1,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 16,
+            "v": 38.01,
+            "lossPrice": 0.05,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 17,
+            "v": 38.91,
+            "lossPrice": 0,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 18,
+            "v": 46.01,
+            "lossPrice": -0.01,
+            "congestionPrice": -0.22,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 19,
+            "v": 38.88,
+            "lossPrice": 0,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 20,
+            "v": 32.79,
+            "lossPrice": 0,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 21,
+            "v": 33.42,
+            "lossPrice": -0.04,
+            "congestionPrice": 0,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 22,
+            "v": 33.85,
+            "lossPrice": 0.01,
+            "congestionPrice": -1.76,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 23,
+            "v": 37.08,
+            "lossPrice": 0.12,
+            "congestionPrice": -3.22,
+            "flag": "DSO-RD"
+          },
+          {
+            "hourEnding": 24,
+            "v": 30.45,
+            "lossPrice": 0.15,
+            "congestionPrice": -1.63,
+            "flag": "DSO-RD"
+          }
+        ],
+        "retrievedAt": "2026-12-06T15:47:10.444Z"
       }
     ]
   }

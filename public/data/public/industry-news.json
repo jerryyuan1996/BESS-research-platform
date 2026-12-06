@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-05T15:45:27.245Z",
+  "fetchedAt": "2026-12-06T15:47:10.444Z",
   "coverage": {
     "from": "2026-06-02T06:00:26.000Z",
     "to": "2026-12-05T10:00:00.000Z",
     "resolution": "event",
-    "points": 46
+    "points": 45
   },
   "units": {
     "record": "published article metadata"
@@ -361,26 +361,6 @@
       }
     },
     {
-      "t": "2026-12-01T18:30:34.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/seia-ups-5-year-us-energy-storage-forecast-amid-industry-tailwinds/876038/",
-      "source": "Utility Dive",
-      "title": "SEIA ups 5-year US energy storage forecast amid industry tailwinds",
-      "url": "https://www.utilitydive.com/news/seia-ups-5-year-us-energy-storage-forecast-amid-industry-tailwinds/876038/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "Eleven states have already exceeded annual storage deployment records, according to the trade group&rsquo;s latest report. A separate market outlook hints at higher pricing in 2027, however.",
-      "zh": {
-        "title": [
-          "SEIA ups 5-year US energy storage forecast amid industry tailwinds",
-          "SEIA 5年期美国能源储存预报 工业尾风"
-        ],
-        "summary": [
-          "Eleven states have already exceeded annual storage deployment records, according to the trade group&rsquo;s latest report. A separate market outlook hints at higher pricing in 2027, however.",
-          "根据贸易集团的最新报告,11个州已经超过年度储存部署记录。 但是,一个单独的市场前景暗示2027年的价格会更高。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-02T04:14:38.000Z",
       "id": "Energy-Storage.news:https://www.energy-storage.news/australias-cis-tender-9-backs-6-5gwh-of-bess-in-seven-solar-plus-storage-hybrids/",
       "source": "Energy-Storage.news",
@@ -510,13 +490,13 @@
       "categoryLabel": "Grid & markets",
       "summary": "&ldquo;The administration is going to pay a very high price if they try to do what they've done over the last couple years and have a political vendetta against solar and wind projects,&rdquo;&nbsp;Rep. Josh Harder, D-Calif., told Utility Dive.",
       "zh": {
-        "summary": [
-          "&ldquo;The administration is going to pay a very high price if they try to do what they've done over the last couple years and have a political vendetta against solar and wind projects,&rdquo;&nbsp;Rep. Josh Harder, D-Calif., told Utility Dive.",
-          "D-Calif的Josh Harder Rep."
-        ],
         "title": [
           "Trump signs BAAJA into law, Senate approves revisions",
           "特朗普将BAAJA签署为法律,参议院批准修订案"
+        ],
+        "summary": [
+          "&ldquo;The administration is going to pay a very high price if they try to do what they've done over the last couple years and have a political vendetta against solar and wind projects,&rdquo;&nbsp;Rep. Josh Harder, D-Calif., told Utility Dive.",
+          "D-Calif的Josh Harder Rep."
         ]
       }
     },
@@ -943,12 +923,12 @@
   ],
   "derived": {
     "authority": "derived",
-    "items": 46,
+    "items": 45,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
       "grid": 30,
-      "policy": 10,
+      "policy": 9,
       "technology": 2,
       "capital": 4
     },
@@ -969,7 +949,7 @@
         "source": "Utility Dive",
         "homepage": "https://www.utilitydive.com/",
         "status": "ok",
-        "items": 7
+        "items": 6
       },
       {
         "source": "pv magazine",
@@ -984,6 +964,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:8754102bd31584bb0d851ab7bf4316d49a71adc3e017e0540bd8acffff0d6388",
-  "envelopeChecksum": "sha256:8067a9721f5c2262d2c8614049a42622d3e45c6208d3dd5778866af3d5837d9b"
+  "contentChecksum": "sha256:deaa7db165ff690db891b137c167e4ee588dcc0eaaff82ffa1bd8fcdd7f834be",
+  "envelopeChecksum": "sha256:a4cdab15d3053be2a89452d79c5e1ed06da0beb9fe092a3d8244209785d477ca"
 }
