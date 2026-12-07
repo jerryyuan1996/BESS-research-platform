@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-06T15:47:16.753Z",
+  "fetchedAt": "2026-12-07T19:52:37.130Z",
   "coverage": {
-    "from": "2025-12-06T16:00:00.000Z",
-    "to": "2026-12-06T22:00:00.000Z",
+    "from": "2025-12-07T20:00:00.000Z",
+    "to": "2026-12-07T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8767
+    "points": 8763
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-06",
-      "n": 8,
-      "mean": 5.81,
-      "min": 5.29,
-      "max": 6.2,
-      "spread": 5.81,
-      "charge": null,
-      "discharge": 5.81
-    },
-    {
       "d": "2025-12-07",
-      "n": 24,
-      "mean": 6.22,
+      "n": 4,
+      "mean": 6.03,
       "min": 5.39,
-      "max": 6.7,
-      "spread": 6.22,
+      "max": 6.33,
+      "spread": 6.03,
       "charge": null,
-      "discharge": 6.22
+      "discharge": 6.03
     },
     {
       "d": "2025-12-08",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-06",
-      "n": 23,
-      "mean": 4.34,
+      "n": 24,
+      "mean": 4.37,
       "min": 4,
       "max": 5.18,
-      "spread": 4.34,
+      "spread": 4.37,
       "charge": null,
-      "discharge": 4.34
+      "discharge": 4.37
+    },
+    {
+      "d": "2026-12-07",
+      "n": 23,
+      "mean": 5.44,
+      "min": 4.29,
+      "max": 6.26,
+      "spread": 5.44,
+      "charge": null,
+      "discharge": 5.44
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:94de239a7c06fc878a98b9ee8c33c1b9cc203d6f9f6e9dd57741943829198365",
-    "points": 8767
+    "contentChecksum": "sha256:ed8cf934808e8ff9b79c48be00ae81a1efd106ae7f80ee5be5c152a37476209a",
+    "points": 8763
   },
-  "summaryChecksum": "sha256:22443192b1880c886de98fb3c654798996ab6c0ef30b91631a37549bc6fb9a5e"
+  "summaryChecksum": "sha256:521e30b4064f050fdc7ff82a306177b329d19f27f949246f12215d1eb0f75488"
 }

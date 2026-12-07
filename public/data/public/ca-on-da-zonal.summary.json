@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.ieso.ca/Terms-of-Use",
     "notice": "Copyright © 2004-2022 Independent Electricity System Operator, all rights reserved.\nThis information is subject to the Terms of Use set out in the IESO’s website (www.ieso.ca)"
   },
-  "fetchedAt": "2026-12-06T15:47:10.444Z",
+  "fetchedAt": "2026-12-07T19:52:27.725Z",
   "coverage": {
     "from": "2026-08-08T05:00:00.000Z",
-    "to": "2026-12-07T05:00:00.000Z",
+    "to": "2026-12-09T05:00:00.000Z",
     "resolution": "PT1H",
-    "points": 2904
+    "points": 2952
   },
   "units": {
     "price": "CAD/MWh"
@@ -39,16 +39,16 @@
   "arbitrage": null,
   "zonal": {
     "coverageAudit": {
-      "archiveReports": 121,
-      "archiveDeliveryDays": 121,
+      "archiveReports": 123,
+      "archiveDeliveryDays": 123,
       "archiveFirst": "2026-08-08",
-      "archiveLast": "2026-12-06",
-      "availableDeliveryDays": 91,
-      "archivedAvailableDeliveryDays": 91,
+      "archiveLast": "2026-12-08",
+      "availableDeliveryDays": 92,
+      "archivedAvailableDeliveryDays": 92,
       "pendingReportFiles": [],
-      "completeRollingDays": 121,
-      "expectedIntervalsBetweenObservedEndpoints": 2904,
-      "actualIntervals": 2904,
+      "completeRollingDays": 123,
+      "expectedIntervalsBetweenObservedEndpoints": 2952,
+      "actualIntervals": 2952,
       "missingDays": [],
       "windowDays": 365
     },
@@ -1264,25 +1264,45 @@
           "DSO-RD": 24
         },
         "meanPrice": 34.259166666666665
+      },
+      {
+        "date": "2026-12-07",
+        "hours": 24,
+        "min": 14.74,
+        "max": 66.9,
+        "flags": {
+          "DSO-RD": 24
+        },
+        "meanPrice": 35.131666666666675
+      },
+      {
+        "date": "2026-12-08",
+        "hours": 24,
+        "min": 28.81,
+        "max": 76.26,
+        "flags": {
+          "DSO-RD": 24
+        },
+        "meanPrice": 40.718333333333334
       }
     ],
     "latest": {
-      "date": "2026-12-06",
+      "date": "2026-12-08",
       "hours": 24,
-      "min": 26.96,
-      "max": 46.01,
+      "min": 28.81,
+      "max": 76.26,
       "flags": {
         "DSO-RD": 24
       },
-      "meanPrice": 34.259166666666665
+      "meanPrice": 40.718333333333334
     }
   },
   "sourceSnapshot": {
     "file": "ca-on-da-zonal.json",
-    "contentChecksum": "sha256:2f65a28d22a204be2e586a04674c859e090b5fcb5c95dd873d57d9c0114757e2",
-    "archiveChecksum": "sha256:53756eb1f54fb837689570ab83d13649dc9c92bae8de74b6fb81821120c0d029",
-    "points": 2904
+    "contentChecksum": "sha256:455e7e143475d9de770ed656b0a91e753fffef8b235b5b49e468ba068488b43b",
+    "archiveChecksum": "sha256:4fdb62e7579e7e208141e672435479181eb39e9705c7a0b3a2519d37e5af136a",
+    "points": 2952
   },
-  "contentChecksum": "sha256:e3fd8e6100c0c143dc04c6cf5c2bfe4fadb3d7ae796c899de9f1bb2ffdb8892d",
-  "summaryChecksum": "sha256:afd1adfed45355e1502a08392406540e1dd708322d918f99883b9b7852c0997c"
+  "contentChecksum": "sha256:4f8ad1fc88df25804290dea7d6106eb4d34a136c78a90b04279fc2fd3a6d0ab5",
+  "summaryChecksum": "sha256:8dd51fc85355260ddbef3698c662c68e15e2c136560a71eb68952e8181793f52"
 }

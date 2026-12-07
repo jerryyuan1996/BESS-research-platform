@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-06T15:47:18.847Z",
+  "fetchedAt": "2026-12-07T19:52:39.198Z",
   "coverage": {
-    "from": "2025-12-06T16:00:00.000Z",
-    "to": "2026-12-06T22:00:00.000Z",
+    "from": "2025-12-07T20:00:00.000Z",
+    "to": "2026-12-07T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8767
+    "points": 8763
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-06",
-      "n": 8,
-      "mean": 2.12,
-      "min": 1.91,
-      "max": 2.5,
-      "spread": 2.12,
-      "charge": null,
-      "discharge": 2.12
-    },
-    {
       "d": "2025-12-07",
-      "n": 24,
-      "mean": 2.02,
-      "min": 1.5,
-      "max": 2.97,
-      "spread": 2.02,
+      "n": 4,
+      "mean": 1.93,
+      "min": 1.71,
+      "max": 2,
+      "spread": 1.93,
       "charge": null,
-      "discharge": 2.02
+      "discharge": 1.93
     },
     {
       "d": "2025-12-08",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-06",
-      "n": 23,
-      "mean": 1.24,
+      "n": 24,
+      "mean": 1.25,
       "min": 1,
       "max": 1.52,
-      "spread": 1.24,
+      "spread": 1.25,
       "charge": null,
-      "discharge": 1.24
+      "discharge": 1.25
+    },
+    {
+      "d": "2026-12-07",
+      "n": 23,
+      "mean": 1.82,
+      "min": 1.21,
+      "max": 2.59,
+      "spread": 1.82,
+      "charge": null,
+      "discharge": 1.82
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-up.json",
-    "contentChecksum": "sha256:34c5ef240541a99797811c2bc0c2da31ac941d78431344acf13ba6af0f1fd3aa",
-    "points": 8767
+    "contentChecksum": "sha256:0e62921623b46a4d1c7fa3749cda56f4f0d7a74f2e023c1320626b087a0992d3",
+    "points": 8763
   },
-  "summaryChecksum": "sha256:f6cb71a4b03987fcda9fc3c3ab7a3950b5f4d402117fceaa560d1458b73c6da5"
+  "summaryChecksum": "sha256:528b60413bad0cc8efd9320ce6b52f5b05041a7dffda9097560a065d40405b34"
 }
