@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-07T19:52:37.130Z",
+  "fetchedAt": "2026-12-08T18:42:49.242Z",
   "coverage": {
-    "from": "2025-12-07T20:00:00.000Z",
-    "to": "2026-12-07T22:00:00.000Z",
+    "from": "2025-12-08T19:00:00.000Z",
+    "to": "2026-12-08T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8763
+    "points": 8764
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-07",
-      "n": 4,
-      "mean": 6.03,
-      "min": 5.39,
-      "max": 6.33,
-      "spread": 6.03,
-      "charge": null,
-      "discharge": 6.03
-    },
-    {
       "d": "2025-12-08",
-      "n": 24,
-      "mean": 5.81,
-      "min": 5.29,
-      "max": 8,
-      "spread": 5.81,
+      "n": 5,
+      "mean": 5.75,
+      "min": 5.43,
+      "max": 5.86,
+      "spread": 5.75,
       "charge": null,
-      "discharge": 5.81
+      "discharge": 5.75
     },
     {
       "d": "2025-12-09",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-07",
-      "n": 23,
-      "mean": 5.44,
+      "n": 24,
+      "mean": 5.4,
       "min": 4.29,
       "max": 6.26,
-      "spread": 5.44,
+      "spread": 5.4,
       "charge": null,
-      "discharge": 5.44
+      "discharge": 5.4
+    },
+    {
+      "d": "2026-12-08",
+      "n": 23,
+      "mean": 5.02,
+      "min": 4.29,
+      "max": 5.73,
+      "spread": 5.02,
+      "charge": null,
+      "discharge": 5.02
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:ed8cf934808e8ff9b79c48be00ae81a1efd106ae7f80ee5be5c152a37476209a",
-    "points": 8763
+    "contentChecksum": "sha256:e627d943032c70526e80f5a05891138853c352d5f90032f04a3f427a877cccef",
+    "points": 8764
   },
-  "summaryChecksum": "sha256:521e30b4064f050fdc7ff82a306177b329d19f27f949246f12215d1eb0f75488"
+  "summaryChecksum": "sha256:f416f3e60efdf8ceb922cebade6f44ea3cf6d41c2e4c34f566e515f0f27923b8"
 }

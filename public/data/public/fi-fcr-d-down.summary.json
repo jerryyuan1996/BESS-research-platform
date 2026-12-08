@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-07T19:52:41.690Z",
+  "fetchedAt": "2026-12-08T18:42:54.720Z",
   "coverage": {
-    "from": "2025-12-07T20:00:00.000Z",
-    "to": "2026-12-07T22:00:00.000Z",
+    "from": "2025-12-08T19:00:00.000Z",
+    "to": "2026-12-08T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8763
+    "points": 8764
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-07",
-      "n": 4,
-      "mean": 2.14,
-      "min": 2,
-      "max": 2.56,
-      "spread": 2.14,
-      "charge": null,
-      "discharge": 2.14
-    },
-    {
       "d": "2025-12-08",
-      "n": 24,
-      "mean": 2.33,
+      "n": 5,
+      "mean": 2.04,
       "min": 2,
-      "max": 3.65,
-      "spread": 2.33,
+      "max": 2.2,
+      "spread": 2.04,
       "charge": null,
-      "discharge": 2.33
+      "discharge": 2.04
     },
     {
       "d": "2025-12-09",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-07",
-      "n": 23,
-      "mean": 2.08,
+      "n": 24,
+      "mean": 2.11,
       "min": 1,
       "max": 4.06,
-      "spread": 2.08,
+      "spread": 2.11,
       "charge": null,
-      "discharge": 2.08
+      "discharge": 2.11
+    },
+    {
+      "d": "2026-12-08",
+      "n": 23,
+      "mean": 5.17,
+      "min": 2.85,
+      "max": 6.4,
+      "spread": 5.17,
+      "charge": null,
+      "discharge": 5.17
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-down.json",
-    "contentChecksum": "sha256:276ae1aa8abff49a7238dc6b4d69d0d75b3a374ebd6a5f93ce1f86fd1d1c5621",
-    "points": 8763
+    "contentChecksum": "sha256:31eb1e1126bdb8ce88184d1d36f1f5bb2f083c81b96cb2791964473c62dbf120",
+    "points": 8764
   },
-  "summaryChecksum": "sha256:26171015ed19e64e028de1788832418f787f0bd22842c16a2a348c98468507af"
+  "summaryChecksum": "sha256:ad80ad9a728d6862fd9a26fa63a4a925a2ea9627849cf79cd74d6504332fb5cf"
 }

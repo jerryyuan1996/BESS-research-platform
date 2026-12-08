@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-07T19:52:39.198Z",
+  "fetchedAt": "2026-12-08T18:42:52.668Z",
   "coverage": {
-    "from": "2025-12-07T20:00:00.000Z",
-    "to": "2026-12-07T22:00:00.000Z",
+    "from": "2025-12-08T19:00:00.000Z",
+    "to": "2026-12-08T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8763
+    "points": 8764
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-07",
-      "n": 4,
-      "mean": 1.93,
-      "min": 1.71,
-      "max": 2,
-      "spread": 1.93,
-      "charge": null,
-      "discharge": 1.93
-    },
-    {
       "d": "2025-12-08",
-      "n": 24,
-      "mean": 3.61,
-      "min": 1.5,
-      "max": 25.48,
-      "spread": 3.61,
+      "n": 5,
+      "mean": 2.88,
+      "min": 2,
+      "max": 4.5,
+      "spread": 2.88,
       "charge": null,
-      "discharge": 3.61
+      "discharge": 2.88
     },
     {
       "d": "2025-12-09",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-07",
-      "n": 23,
-      "mean": 1.82,
+      "n": 24,
+      "mean": 1.81,
       "min": 1.21,
       "max": 2.59,
-      "spread": 1.82,
+      "spread": 1.81,
       "charge": null,
-      "discharge": 1.82
+      "discharge": 1.81
+    },
+    {
+      "d": "2026-12-08",
+      "n": 23,
+      "mean": 2.14,
+      "min": 1.53,
+      "max": 2.94,
+      "spread": 2.14,
+      "charge": null,
+      "discharge": 2.14
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-up.json",
-    "contentChecksum": "sha256:0e62921623b46a4d1c7fa3749cda56f4f0d7a74f2e023c1320626b087a0992d3",
-    "points": 8763
+    "contentChecksum": "sha256:0185d5c72511cafaaef3994c951b7cb1a8dc772dc870bded2c59ead0d17fa5d7",
+    "points": 8764
   },
-  "summaryChecksum": "sha256:528b60413bad0cc8efd9320ce6b52f5b05041a7dffda9097560a065d40405b34"
+  "summaryChecksum": "sha256:1807c7cfd47784b9fb4ef7fa5bda1207b1704b83cafd3ef486eac9054c8e244e"
 }
