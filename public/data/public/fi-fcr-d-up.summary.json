@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-08T18:42:52.668Z",
+  "fetchedAt": "2026-12-09T21:17:10.230Z",
   "coverage": {
-    "from": "2025-12-08T19:00:00.000Z",
-    "to": "2026-12-08T22:00:00.000Z",
+    "from": "2025-12-09T22:00:00.000Z",
+    "to": "2026-12-10T20:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8764
+    "points": 8783
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-08",
-      "n": 5,
-      "mean": 2.88,
-      "min": 2,
-      "max": 4.5,
-      "spread": 2.88,
-      "charge": null,
-      "discharge": 2.88
-    },
-    {
       "d": "2025-12-09",
-      "n": 24,
-      "mean": 5.78,
+      "n": 2,
+      "mean": 2.25,
       "min": 2,
-      "max": 21.95,
-      "spread": 5.78,
+      "max": 2.5,
+      "spread": 2.25,
       "charge": null,
-      "discharge": 5.78
+      "discharge": 2.25
     },
     {
       "d": "2025-12-10",
@@ -3683,19 +3673,39 @@
     },
     {
       "d": "2026-12-08",
-      "n": 23,
-      "mean": 2.14,
+      "n": 24,
+      "mean": 2.13,
       "min": 1.53,
       "max": 2.94,
-      "spread": 2.14,
+      "spread": 2.13,
       "charge": null,
-      "discharge": 2.14
+      "discharge": 2.13
+    },
+    {
+      "d": "2026-12-09",
+      "n": 24,
+      "mean": 13.36,
+      "min": 2,
+      "max": 41.47,
+      "spread": 13.36,
+      "charge": null,
+      "discharge": 13.36
+    },
+    {
+      "d": "2026-12-10",
+      "n": 21,
+      "mean": 2.15,
+      "min": 1.53,
+      "max": 3,
+      "spread": 2.15,
+      "charge": null,
+      "discharge": 2.15
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-up.json",
-    "contentChecksum": "sha256:0185d5c72511cafaaef3994c951b7cb1a8dc772dc870bded2c59ead0d17fa5d7",
-    "points": 8764
+    "contentChecksum": "sha256:ed6049ec67ed341978921732b5fb295874ec56c8be07289120ef73967fed6d63",
+    "points": 8783
   },
-  "summaryChecksum": "sha256:1807c7cfd47784b9fb4ef7fa5bda1207b1704b83cafd3ef486eac9054c8e244e"
+  "summaryChecksum": "sha256:1c91292ad83a3328994048189118989ed30540fb06f8f19938e56c1fba92f4d8"
 }
