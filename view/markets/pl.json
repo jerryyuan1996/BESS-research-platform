@@ -341,8 +341,8 @@
       "kind": "event",
       "market": "pl",
       "label": [
-        "A successor to the capacity market's main auctions is legislated",
-        "容量市场主拍卖的接续机制完成立法"
+        "Successor capacity-market framework",
+        "后续容量市场机制"
       ],
       "expected": null,
       "watches": [
@@ -350,16 +350,24 @@
         "policyStability"
       ],
       "direction": "up",
-      "source": "decision-profile",
-      "effect": null
+      "source": {
+        "publisher": "PSE",
+        "url": "https://www.pse.pl/documents/20182/51490/MAPRE.pdf/50b71108-7bd0-4c4e-8596-61dc3eb3028c?safeargs=646f776e6c6f61643d74727565",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "The transmission operator’s roadmap discusses a successor framework. An investable new award needs published delivery years, auction terms and accreditation. Look for the operative legal text and the system operator’s auction notice.",
+        "输电运营商路线图讨论了后续容量机制。新增项目须待交付年度、拍卖条款及认证规则公布后才能定价。 等待正式法律文本及运营商的招标公告。"
+      ]
     },
     {
       "id": "pl-grant-project-terms-review",
       "kind": "event",
       "market": "pl",
       "label": [
-        "Analyst checkpoint: grant project and terms",
-        "分析师复核：补贴项目及条款"
+        "Grant-backed acquisition review remains open",
+        "补助项目收购仍待核对合同"
       ],
       "expected": "2026-11-30",
       "watches": [
@@ -367,10 +375,14 @@
         "revenueCertainty"
       ],
       "direction": "either",
-      "source": "decision-profile",
+      "source": {
+        "publisher": "NFOŚiGW",
+        "url": "https://www.gov.pl/web/funduszmodernizacyjny/magazyny-energii-elektrycznej-i-zwiazana-z-nimi-infrastruktura-dla-poprawy-stabilnosci-polskiej-sieci-elektroenergetycznej2",
+        "access": "opened"
+      },
       "note": [
-        "Internal checkpoint, not an official award date. Obtain grant/payment/transfer evidence and executable cost and contract terms. At the 31 January 2027 stop review, no identifiable target and executable terms means submit Pass for this route; any change requires analyst approval.",
-        "此为内部复核日，并非官方授予日期。取得补贴、支付、转让证据及可执行成本和合同条款。2027年1月31日截止复核时，如仍无明确目标和可执行条款，提交该路线的放弃建议；任何判断变更均须分析师批准。"
+        "Internal checkpoint, not an official award date. Obtain grant/payment/transfer evidence and executable cost and contract terms. At the 31 January 2027 stop review, no identifiable target and executable terms means submit Pass for this route; any change requires analyst approval. The November date was an internal checkpoint. The fund’s published rankings distinguish priority within the allocation from a binding project agreement.",
+        "此为内部复核日，并非官方授予日期。取得补贴、支付、转让证据及可执行成本和合同条款。2027年1月31日截止复核时，如仍无明确目标和可执行条款，提交该路线的放弃建议；任何判断变更均须分析师批准。 11 月日期属于内部复核节点。基金公布的排序只说明预算内的优先次序，项目权利仍需以协议核实。"
       ],
       "effect": null
     }

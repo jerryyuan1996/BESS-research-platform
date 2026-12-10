@@ -322,20 +322,45 @@
   },
   "triggers": [
     {
-      "id": "nem-exemption-guide-draft",
+      "id": "nem-cis-tender-ten-results",
       "market": "nem",
-      "expected": "2026-12",
+      "kind": "event",
+      "direction": "either",
       "watches": [
         "revenueCertainty",
+        "debtAvailability"
+      ],
+      "effect": null,
+      "label": [
+        "CIS Tender 10 results targeted for February",
+        "CIS 第 10 轮预计 2 月公布中标项目"
+      ],
+      "expected": "2027-02",
+      "source": {
+        "publisher": "Tender administrator",
+        "url": "https://asl.org.au/tenders/cis-tender-10-nem-dispatchable",
+        "access": "opened"
+      },
+      "note": [
+        "Bids for NEM dispatchable capacity closed on 18 August. The administrator now lists February 2027 for results and targets 16 GWh, equivalent to 4 GW for four hours. Check the selected projects, executed support terms, sharing thresholds and milestones.",
+        "NEM 可调度容量投标已于 8 月 18 日截止。管理方目前将结果列于 2027 年 2 月，采购目标为 16 GWh，相当于 4 GW 持续四小时。 核对入选名单、已签支持条款、收益分享门槛及里程碑。"
+      ]
+    },
+    {
+      "id": "nem-exemption-guide-draft",
+      "market": "nem",
+      "expected": "2026-12-18",
+      "watches": [
+        "timeToRevenue",
         "policyStability"
       ],
       "label": [
-        "AEMO registration exemption guide draft",
-        "AEMO 注册豁免指南草案"
+        "Draft registration-exemption report expected 18 December",
+        "注册豁免指南草案预计 12 月 18 日发布"
       ],
       "note": [
-        "Read the draft expected on 18 December, then the final report. Check the proposed battery threshold before revising the small route.",
-        "查阅预计 12 月 18 日发布的草案，并跟进最终报告。核实拟议的储能门槛后再调整小型项目范围。"
+        "AEMO’s timetable targets 18 December for the draft, 28 January for comments and 8 April for the final report. Eligibility and technical conditions remain under consultation. Read the battery-specific thresholds and exclusions in the draft and final guide, then confirm the site with its network.",
+        "AEMO 预计 12 月 18 日发布草案，1 月 28 日结束意见征集，4 月 8 日发布最终报告。资格及技术条件仍在征询。 核查草案和最终指南内专门适用于电池的门槛与例外，并向配网商确认站点适用性。"
       ],
       "source": {
         "publisher": "AEMO",
@@ -354,15 +379,15 @@
         "assetReturn"
       ],
       "label": [
-        "FY2027–28 distribution storage tariffs",
-        "2027–28 财年配网储能费率"
+        "FY2027/28 distribution tariffs",
+        "2027/28 财年配网费率"
       ],
       "note": [
-        "Check the new price lists effective 1 July at the six reference distributors and recalculate dispatch against eligible tariff windows.",
-        "核实六家样本配网商于 7 月 1 日生效的新价表，并按适用的费率时段重算充放电。"
+        "The AER publishes approved schedules by distributor. The relevant 2027/28 schedule and the site’s tariff class still have to be matched. Obtain the approved schedule and a written tariff classification, then rerun the site dispatch profile.",
+        "AER 按配网商发布批准价表，需匹配站点归属的 2027/28 年度价表及费率类别。 取得获批价表及站点书面分类后，按项目充放电曲线复算。"
       ],
       "source": {
-        "publisher": "Australian Energy Regulator",
+        "publisher": "AER",
         "url": "https://www.aer.gov.au/industry/networks/pricing-proposals",
         "access": "opened"
       },
@@ -375,8 +400,8 @@
       "kind": "event",
       "market": "nem",
       "label": [
-        "First procurement round under the successor to the Capacity Investment Scheme, indicatively late 2027",
-        "容量投资计划后继机制的首轮采购，暂定2027年底"
+        "First ESEM procurement targeted for Q4 2027",
+        "替代机制 ESEM 首轮招标目标为 2027 年第四季度"
       ],
       "expected": "2027-12",
       "watches": [
@@ -384,8 +409,16 @@
         "policyStability"
       ],
       "direction": "either",
-      "source": "decision-profile",
-      "effect": null
+      "source": {
+        "publisher": "Energy ministers",
+        "url": "https://www.dcceew.gov.au/sites/default/files/documents/84172.pdf",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "The ministers’ implementation timetable targets Q4 2027 for the first Electricity Services Entry Mechanism tender. December is the end of the planning quarter. Check the enacted design, tender notice, service length and compatibility with existing support.",
+        "部长级实施时间表将电力服务准入机制（ESEM）首轮招标列为 2027 年第四季度目标。12 月仅为该季度末。 核对正式制度、招标公告、服务期限及与既有支持机制的兼容性。"
+      ]
     }
   ],
   "plays": {

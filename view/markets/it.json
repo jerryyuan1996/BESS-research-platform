@@ -343,8 +343,8 @@
       "kind": "event",
       "market": "it",
       "label": [
-        "An executed Italian toll discloses its price and term",
-        "已签意大利租赁披露价格与期限"
+        "Eight-year Italian toll provides a contract reference",
+        "意大利出现八年期储能租赁合同参照"
       ],
       "expected": null,
       "watches": [
@@ -352,24 +352,47 @@
         "revenueCertainty"
       ],
       "direction": "either",
-      "source": "tollPriceGap",
-      "effect": null
+      "source": {
+        "publisher": "Contracting party",
+        "url": "https://zelestra.energy/en/news/zelestra-statkraft-battery-tolling-agreement-italy",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "The 26 November announcement covers a 175 MW / 700 MWh physical toll in central Italy for eight years. The fee is undisclosed. Obtain the fee, indexation, cycling rights, security and termination terms.",
+        "11 月 26 日披露的意大利中部实体租赁覆盖 175 MW／700 MWh，期限八年，公告未披露租金。 取得租金、调价、循环权、增信及提前终止条款。"
+      ]
     },
     {
       "id": "it-macse-second-auction",
       "kind": "event",
       "market": "it",
       "label": [
-        "Second MACSE auction, with a lower price cap",
-        "第二轮MACSE拍卖，价格上限下调"
+        "Second MACSE auction confirmed for 2029 delivery",
+        "2029 年交付的第二轮 MACSE 中标结果已确认"
       ],
       "expected": "2026-11-24",
       "watches": [
         "revenueCertainty"
       ],
       "direction": "either",
-      "source": "decision-profile",
-      "effect": null
+      "source": {
+        "publisher": "Terna",
+        "url": "https://download.terna.it/terna/Terna_second_Macse_auction_completed_8df4a51b02d63b2.pdf",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "Verify awarded MWh, premium, delivery obligations and residual dispatch rights in the contract.",
+        "核对合同的中标 MWh、单价、交付义务及剩余调度权。"
+      ],
+      "outcome": {
+        "on": "2026-11-26",
+        "text": [
+          "Terna awarded 16 GWh on 24 November and confirmed the result on 26 November. The weighted premium was €11,382 per MWh of awarded storage per year, 12% below the first auction.",
+          "11 月 24 日中标 16 GWh，26 日确认为最终结果。加权平均年度溢价为每中标 MWh 每年 11,382 欧元，较首轮低 12%。"
+        ]
+      }
     }
   ],
   "plays": {

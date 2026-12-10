@@ -1,0 +1,40 @@
+{
+  "marketId": "es",
+  "thesis": null,
+  "grades": {},
+  "verdicts": {},
+  "triggers": [
+    {
+      "id": "es-pinalm-reserve-awards",
+      "market": "es",
+      "kind": "event",
+      "direction": "up",
+      "watches": [
+        "capitalAtRisk",
+        "assetReturn"
+      ],
+      "effect": null,
+      "label": [
+        "Spain allocates grants to three reserve-list projects",
+        "西班牙向三项候补储能项目分配补助"
+      ],
+      "expected": null,
+      "source": {
+        "publisher": "IDAE",
+        "url": "https://www.idae.es/noticias/el-idae-adjudica-56-millones-tres-nuevos-proyectos-de-almacenamiento-energetico",
+        "access": "opened"
+      },
+      "note": [
+        "Match the project to the decision and verify payment, milestones and transferability.",
+        "将标的与决定书逐一匹配，并查验付款、里程碑及可转让性。"
+      ],
+      "outcome": {
+        "on": "2026-11-25",
+        "text": [
+          "On 25 November IDAE announced €56 million of FEDER-backed PINALM aid for three previously waitlisted storage projects in Andalusia.",
+          "11 月 25 日，IDAE 宣布向安达卢西亚此前处于候补名单的三个储能项目分配 5,600 万欧元 PINALM 补助，资金由 FEDER 共同支持。"
+        ]
+      }
+    }
+  ]
+}

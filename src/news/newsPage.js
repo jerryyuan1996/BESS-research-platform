@@ -36,7 +36,7 @@ import { isResolved, byExpected } from '../governance/triggers.js';
 import { playTitle } from '../governance/playTitle.js';
 import { CALLS, LENSES } from '../experience/model.js';
 import { link, eyebrow, sectionTitle } from '../experience/chrome.js';
-import { policyShiftFor, CHANNEL, SHIFT_TYPE, EVIDENCE_LABEL } from './policyShift.js';
+import { policyShiftFor, CHANNEL, SHIFT_TYPE, EVIDENCE_LABEL, WATCH_MODE, WATCH_SOURCES } from './policyShift.js';
 
 const DAY = 86_400_000;
 const RING_DAYS = 45, PREPARE_DAYS = 120, WARN_DAYS = 365;
@@ -59,7 +59,16 @@ function dateText(expected){
   if (zh()) return d ? `${y}年${m}月${d}日` : `${y}年${m}月`;
   return d ? `${d} ${MONTHS[m - 1]} ${y}` : `${MONTHS[m - 1]} ${y}`;
 }
-const countdown = e => L(eventCountdown(e));
+function eventDate(e){
+  const period = policyShiftFor(e.id)?.period;
+  if (period) { const [year, quarter] = period.split('-Q'); return L([year + ' Q' + quarter, year + ' 年第' + quarter + '季度']); }
+  return dateText(e.outcome?.on || e.expected);
+}
+const countdown = e => {
+  const entry = policyShiftFor(e.id);
+  if (['indicative', 'proposed'].includes(entry?.mode)) return L(WATCH_MODE[entry.mode]);
+  return L(eventCountdown(e));
+};
 /* ---- events ---------------------------------------------------------------- */
 
 const marketName = id => { const m = byId(id); return m ? L(m.manifest.shortName || m.manifest.name) : id; };
@@ -93,8 +102,11 @@ export function upcomingEvents(today = todayISO()){
       actions.push({ play: p, text: p.action.text, due: p.action.due || null });
     }
     const opens = t.direction === 'up' || t.direction === 'either';
-    const bell = !opens || days === null || days > WARN_DAYS ? null
-      : days <= RING_DAYS && t.expected?.length === 10 ? 'ring' : days <= PREPARE_DAYS ? 'prepare' : 'warn';
+    const mode = policyShiftFor(t.id)?.mode;
+    const inWindow = days !== null && days >= 0 && days <= WARN_DAYS;
+    const datedOpportunity = opens && inWindow && mode !== 'internal';
+    const fixedDay = t.expected?.length === 10 && (!mode || mode === 'scheduled');
+    const bell = !datedOpportunity ? null : fixedDay && days <= RING_DAYS ? 'ring' : days <= PREPARE_DAYS ? 'prepare' : 'warn';
     return { ...t, calls, actions, due, days, bell };
   });
 }
@@ -136,18 +148,20 @@ function callChips(e){
 function shiftBlock(e){
   const a = policyShiftFor(e.id);
   const channel = (e.watches || []).map(id => CHANNEL[id]).filter(Boolean);
-  const title = eyebrow(['THE POLICY SHIFT', '政策变化']);
+  const title = eyebrow(['MARKET IMPACT', '市场影响']);
   if (!a) return channel.length ? h('section', { class: 'nw-shift is-derived', 'aria-label': L(['The policy shift', '政策变化']) }, title,
     h('p', { class: 'nw-shift-what' }, h('b', {}, L(['How it reaches the case: ', '如何影响方案：'])), channel.map(c => L(c)).join(L(['; ', '；'])), L(['.', '。']))) : null;
   return h('section', { class: 'nw-shift', 'data-shift-type': a.type, 'aria-label': L(['The policy shift', '政策变化']) },
-    h('div', { class: 'nw-shift-head' }, title,
+    h('div', { class: 'nw-shift-head' }, title, h('span', { class: 'nw-evidence' }, L(WATCH_MODE[a.mode])),
       h('span', { class: `nw-evidence ${a.evidence}`, 'data-evidence': a.evidence }, L(['Evidence · ', '证据 · ']), L(EVIDENCE_LABEL[a.evidence]))),
     h('p', { class: 'nw-shift-what' }, L(a.shift)),
     h('dl', { class: 'nw-shift-grid' },
       h('div', { class: 'is-channel' }, h('dt', {}, L(['How it reaches the case', '如何影响方案'])), h('dd', {}, L(a.channel))),
-      h('div', { class: 'is-for' }, h('dt', {}, L(e.direction === 'up' ? ['If it opens', '若市场打开'] : ['If it lands for storage', '若结果利好储能'])), h('dd', {}, L(a.forStorage))),
-      h('div', { class: 'is-against' }, h('dt', {}, L(e.direction === 'up' ? ['If it stays shut', '若未能打开'] : ['If it lands against', '若结果不利'])), h('dd', {}, L(a.against)))),
-    h('p', { class: 'nw-shift-change' }, h('b', {}, L(['What would change it: ', '什么会改变判断：'])), L(a.changeIt)));
+      h('div', { class: 'is-for' }, h('dt', {}, L(['Potential benefit', '有利条件'])), h('dd', {}, L(a.forStorage))),
+      h('div', { class: 'is-against' }, h('dt', {}, L(['Downside or limit', '下行风险或适用限制'])), h('dd', {}, L(a.against)))),
+    h('p', { class: 'nw-shift-change' }, h('b', {}, L(['What would change it: ', '什么会改变判断：'])), L(a.changeIt)),
+    h('p', { class: 'nw-reviewed-sources' }, h('b', {}, L(['Sources', '来源'])), ' · ',
+      a.refs.flatMap((key, i) => { const source = WATCH_SOURCES[key]; return [i ? ' · ' : '', h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, L(source.label))]; })));
 }
 
 const LEAD_TEXT = {
@@ -187,33 +201,35 @@ function bellCard(e, headlines){
   return h('article', { class: `nw-bell nw-${e.bell}`, 'data-market': e.market },
     h('div', { class: 'nw-bell-top' },
       h('span', { class: 'nw-bell-badge' }, h('span', { class: 'nw-bell-icon', 'aria-hidden': 'true' }), L(BELL_LABEL[e.bell])),
-      h('span', { class: 'nw-when' }, h('strong', {}, dateText(e.expected)), h('span', {}, countdown(e)))),
+      h('span', { class: 'nw-when' }, h('strong', {}, eventDate(e)), h('span', {}, countdown(e)))),
     h('div', { class: 'nw-bell-market' }, link(marketHref(e.market), marketFull(e.market), 'nw-market-link'),
       h('span', { class: `nw-direction nw-${e.direction}` }, L(DIRECTION_TEXT[e.direction]))),
     h('h3', {}, L(e.label)),
     e.watches?.length ? h('p', { class: 'nw-moves' }, h('b', {}, L(['Would move: ', '将影响：'])), watchText(e)) : null,
     shiftBlock(e),
     callChips(e),
-    h('div', { class: 'nw-position' }, eyebrow(['POSITION BEFORE IT LANDS', '落地前的布局']),
+    !policyShiftFor(e.id) ? h('div', { class: 'nw-position' }, eyebrow(['POSITION BEFORE IT LANDS', '落地前的布局']),
       e.actions.length
         ? h('ul', {}, e.actions.map(a => h('li', {},
           h('b', {}, L(playTitle(a.play))), a.due ? h('span', { class: 'nw-due' }, L(['Action target ', '行动目标 ']), dateText(a.due)) : null,
           h('p', {}, L(a.text)))))
-        : h('p', {}, L(HOW_TO_POSITION[e.direction]))),
+        : h('p', {}, L(HOW_TO_POSITION[e.direction]))) : null,
     related.length ? h('div', { class: 'nw-related' }, h('span', { class: 'ix-mono' }, L(['OTHER NEWS FROM THIS MARKET', '该市场其他动态'])),
       related.map(n => h('a', { href: n.url, target: '_blank', rel: 'noopener noreferrer' }, L(newsTextPair(n)), ' ↗'))) : null,
     h('div', { class: 'nw-bell-foot' }, link(marketHref(e.market)+(e.actions[0]?.play?.id?'?play='+encodeURIComponent(e.actions[0].play.id)+'#route-options':''), ['Open the affected investment route ↗', '查看受影响的投资路线 ↗'], 'ix-text-link')));
 }
 
+function watchDetails(e){
+  const review = policyShiftFor(e.id);
+  return h('details', { class: 'nw-review-detail' },
+    h('summary', {}, L(review ? ['Market impact and evidence', '市场影响与依据'] : ['Event details', '事件详情'])),
+    review ? shiftBlock(e) : e.outcome ? h('p', {}, L(e.outcome.text)) : shiftBlock(e));
+}
+
 function riskRow(e){
-  return h('li', { class: 'nw-risk' },
-    h('span', { class: 'nw-when' }, h('strong', {}, dateText(e.expected)), e.days !== null ? h('span', {}, countdown(e)) : null),
-    h('div', {},
-      h('div', { class: 'nw-risk-head' }, link(marketHref(e.market), marketName(e.market), 'nw-market-link'), ' · ', L(e.label)),
-      h('p', { class: 'nw-moves' }, e.watches?.length ? [h('b', {}, L(['Would weaken: ', '将削弱：'])), watchText(e), ' · '] : null,
-        e.calls.length ? L([`Named in ${new Set(e.calls.map(c => c.lens)).size} investor ${new Set(e.calls.map(c => c.lens)).size === 1 ? 'call' : 'calls'}. Re-test the case before committing capital.`,
-          `被${new Set(e.calls.map(c => c.lens)).size}项投资结论引用。投入资本前请重新测试方案。`])
-          : L(['Re-test the case before committing capital.', '投入资本前请重新测试方案。']))));
+  return h('li', { class: 'nw-risk', 'data-market': e.market },
+    h('span', { class: 'nw-when' }, h('strong', {}, eventDate(e))),
+    h('div', {}, h('div', { class: 'nw-risk-head' }, link(marketHref(e.market), marketName(e.market), 'nw-market-link'), ' · ', L(e.label)), watchDetails(e)));
 }
 
 function calendar(events, today){
@@ -223,17 +239,21 @@ function calendar(events, today){
     const d = new Date(Date.UTC(y0, m0 - 1 + i, 1));
     return d.toISOString().slice(0, 7);
   });
-  const dated = events.filter(e => e.expected && e.days !== null && e.days >= 0);
+  const future = events.filter(e => e.expected && e.days !== null && e.days >= 0);
+  const quarters = future.filter(e => policyShiftFor(e.id)?.period);
+  const dated = future.filter(e => !policyShiftFor(e.id)?.period);
   const cols = months.map(month => ({ month, items: dated.filter(e => e.expected.slice(0, 7) === month) })).filter(c => c.items.length);
   const later = dated.filter(e => e.expected.slice(0, 7) > months[months.length - 1]);
   const undated = events.filter(e => !e.expected && e.direction !== 'down');
   const item = e => h('li', { class: `nw-cal-item nw-${e.direction}` + (e.bell ? ' has-bell' : '') },
-    h('span', { class: 'nw-cal-date' }, dateText(e.expected)),
+    h('span', { class: 'nw-cal-date' }, eventDate(e)),
     h('span', {}, link(marketHref(e.market), marketName(e.market), 'nw-market-link'), ' — ', L(e.label)),
-    e.bell ? h('span', { class: 'nw-cal-bell', title: L(BELL_LABEL[e.bell]) }, L(BELL_LABEL[e.bell])) : null);
+    e.bell ? h('span', { class: 'nw-cal-bell', title: L(BELL_LABEL[e.bell]) }, L(BELL_LABEL[e.bell])) : null,
+    !e.bell ? watchDetails(e) : null);
   const monthName = key => { const [y, m] = key.split('-').map(Number); return zh() ? `${y}年${m}月` : `${MONTHS[m - 1]} ${y}`; };
   return h('div', { class: 'nw-calendar' },
     cols.map(c => h('div', { class: 'nw-cal-month' }, h('h4', {}, monthName(c.month)), h('ul', {}, c.items.map(item)))),
+    quarters.length ? h('div', { class: 'nw-cal-month' }, h('h4', {}, L(['Quarterly targets', '按季度预计'])), h('ul', {}, quarters.map(item))) : null,
     later.length ? h('div', { class: 'nw-cal-month' }, h('h4', {}, L(['Beyond twelve months', '十二个月之后'])), h('ul', {}, later.map(item))) : null,
     undated.length ? h('div', { class: 'nw-cal-month nw-cal-undated' }, h('h4', {}, L(['Announced, not yet dated', '已宣布、日期未定'])), h('ul', {}, undated.map(item))) : null,
     h('p', { class: 'nw-legend' },
@@ -252,7 +272,10 @@ function metaBar(){
 
 export function renderEventWatch(container,{headlines=[],marketId=null}={}){
   const today=todayISO();
-  const events=upcomingEvents(today).filter(e=>!marketId||e.market===marketId);
+  const scoped=upcomingEvents(today).filter(e=>!marketId||e.market===marketId);
+  const events=scoped.filter(e=>policyShiftFor(e.id)?.mode!=='internal');
+  const internal=scoped.filter(e=>policyShiftFor(e.id)?.mode==='internal');
+  const resolved=boardTriggers().filter(e=>isResolved(e)&&(!marketId||e.market===marketId)).sort((a,b)=>b.outcome.on.localeCompare(a.outcome.on));
   const bells=events.filter(e=>e.bell);
   const risks=events.filter(e=>e.direction==='down'&&(e.days===null||(e.days>=0&&e.days<=WARN_DAYS)));
   const overdue=events.filter(e=>e.days!==null&&e.days<0);
@@ -269,6 +292,13 @@ export function renderEventWatch(container,{headlines=[],marketId=null}={}){
       overdue.length ? h('div', { class: 'nw-overdue' }, eyebrow(['DATE PASSED — OUTCOME TO CONFIRM', '日期已过 — 结果待确认']),
         h('ul', { class: 'nw-risks' }, overdue.map(riskRow))) : null),
     h('div', { id: 'calendar' }, sectionTitle(['POLICY & MARKET CALENDAR', '政策与市场日历'], ['The next twelve months.', '未来十二个月。']), calendar(events, today))));
+
+  for (const [id, title, subtitle, rows] of [
+    ['outcomes', ['VERIFIED OUTCOMES', '已核实结果'], ['What changed for storage investors', '已发生事项对储能投资的影响'], resolved],
+    ['internal-review', ['INTERNAL REVIEW', '内部复核'], ['Items awaiting project or procurement evidence', '仍待核实项目或采购文件的事项'], internal],
+  ]) {
+    if (rows.length) content.append(h('section', { id, class: 'ix-section' }, sectionTitle(title, subtitle), h('ul', { class: 'nw-risks' }, rows.map(riskRow))));
+  }
 
   if(bells.length>1)bellHost.before(shiftOverview(bells));
   bellHost.replaceChildren(...(bells.length?bells.map(e=>bellCard(e,headlines)):[h('p',{class:'nw-quiet'},L(['No opportunity event is dated inside twelve months.','十二个月内暂无已定日期的机会事件。']))]));

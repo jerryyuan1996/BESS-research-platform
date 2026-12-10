@@ -1,0 +1,33 @@
+{
+  "marketId": "ca_on",
+  "thesis": null,
+  "grades": {},
+  "verdicts": {},
+  "triggers": [
+    {
+      "id": "ca-on-lt2-capacity-window-two",
+      "market": "ca_on",
+      "kind": "event",
+      "direction": "either",
+      "watches": [
+        "revenueCertainty",
+        "gridScarcity"
+      ],
+      "effect": null,
+      "label": [
+        "Ontario LT2 capacity window 2 tender documents",
+        "安大略 LT2 第二窗口容量招标文件"
+      ],
+      "expected": null,
+      "source": {
+        "publisher": "IESO",
+        "url": "https://www.ieso.ca/en/Sector-Participants/Resource-Acquisition-and-Contracts/Long-Term-2-RFP",
+        "access": "opened"
+      },
+      "note": [
+        "IESO reports three executed contracts totalling 640 MW in the first capacity window and has published draft capacity documents for the second. Check the final capacity RFP, deadline, deliverability test and binding contract terms.",
+        "IESO 披露第一容量窗口已签三份合同，合计 640 MW。第二容量窗口已发布招标及合同草案。 核对最终容量招标文件、截止日、可交付性测试及约束性合同条款。"
+      ]
+    }
+  ]
+}

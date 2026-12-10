@@ -356,46 +356,83 @@
       "kind": "event",
       "market": "wa",
       "label": [
-        "Capacity Credits assigned and network access quantities notified for the 2027 cycle",
-        "2027年周期容量信用分配及网络接入量通知"
+        "2027 cycle capacity credits and site access quantities",
+        "2027 周期容量信用与站点接入量"
       ],
-      "expected": "2027-09",
+      "expected": "2027-09-30",
       "watches": [
         "gridScarcity",
         "revenueCertainty"
       ],
       "direction": "either",
-      "source": "crc",
-      "effect": null
+      "source": {
+        "publisher": "AEMO",
+        "url": "https://www.aemo.com.au/-/media/files/electricity/wem/reserve_capacity_mechanism/timetable/2027/2027-reserve-capacity-cycle-timetable.pdf?rev=05387b1de19248b085d3cbef8f50ec04&sc_lang=en",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "AEMO schedules peak and flexible credit assignments and facility network access notices for 30 September 2027 in the cycle serving 2029/30. Obtain peak credits, flexible credits, access notice and facility class for the correct cycle.",
+        "AEMO 将 2029/30 容量年对应的峰值、灵活容量信用分配及站点网络接入量通知列于 2027 年 9 月 30 日。 核对同一周期的峰值信用、灵活信用、接入通知及站点类别。"
+      ]
     },
     {
       "id": "wa-access-arrangement-2027",
       "kind": "event",
       "market": "wa",
       "label": [
-        "New network access arrangement takes effect, with its contributions policy",
-        "新的电网接入安排及其出资政策生效"
+        "AA6 network revisions take effect in July 2028",
+        "AA6 接入安排修订计划于 2028 年 7 月生效"
       ],
-      "expected": "2027-07-01",
+      "expected": "2028-07-01",
       "watches": [
         "policyStability",
         "capitalAtRisk"
       ],
       "direction": "either",
       "source": {
-        "publisher": "Economic Regulation Authority — access arrangement AA5 (2022 to 2027)",
-        "url": "https://www.erawa.com.au/AA5",
+        "publisher": "ERA",
+        "url": "https://www.erawa.com.au/sites/default/files/wp-aa6-review-framework-and-approach-final-decision-explanatory-statement.PDF",
         "access": "opened"
       },
-      "effect": null
+      "effect": null,
+      "note": [
+        "The ERA’s final framework sets 1 February 2027 for the operator’s proposal and 1 July 2028 for revised access terms. Target revenue is measured from 1 July 2027. Review the February proposal, final decision expected by March 2028 and the project’s connection offer.",
+        "ERA 最终框架列明，运营商于 2027 年 2 月 1 日提交方案，修订后的接入条款于 2028 年 7 月 1 日生效。目标收入期自 2027 年 7 月 1 日起算。 跟踪 2 月方案、预计 2028 年 3 月前后的最终决定及项目接入要约。"
+      ]
+    },
+    {
+      "id": "wa-access-arrangement-proposal",
+      "market": "wa",
+      "kind": "event",
+      "direction": "either",
+      "watches": [
+        "capitalAtRisk",
+        "gridScarcity"
+      ],
+      "effect": null,
+      "label": [
+        "AA6 proposal due from the network operator",
+        "电网运营商拟提交 AA6 方案"
+      ],
+      "expected": "2027-02-01",
+      "source": {
+        "publisher": "ERA",
+        "url": "https://www.erawa.com.au/sites/default/files/wp-aa6-review-framework-and-approach-final-decision-explanatory-statement.PDF",
+        "access": "opened"
+      },
+      "note": [
+        "The ERA requires the operator’s AA6 proposal by 1 February 2027. It will be reviewed before implementation in July 2028. Compare the proposed contributions policy with the project offer and the regulator’s final determination.",
+        "按 ERA 时间表，运营商应于 2027 年 2 月 1 日提交 AA6 方案，审查后计划于 2028 年 7 月实施。 将拟议分摊政策与项目报价、监管最终裁定逐项对照。"
+      ]
     },
     {
       "id": "wa-benchmark-price-2029-30",
       "kind": "event",
       "market": "wa",
       "label": [
-        "Benchmark capacity price determined for the 2029-30 Capacity Year",
-        "2029-30容量年度基准容量价格裁定"
+        "2029/30 peak and flexible benchmark prices due in March",
+        "2029/30 峰值及灵活容量基准价预计 3 月公布"
       ],
       "expected": "2027-03",
       "watches": [
@@ -404,16 +441,24 @@
         "capitalAtRisk"
       ],
       "direction": "either",
-      "source": "brcp",
-      "effect": null
+      "source": {
+        "publisher": "AEMO",
+        "url": "https://www.aemo.com.au/-/media/files/electricity/wem/reserve_capacity_mechanism/timetable/2027/2027-reserve-capacity-cycle-timetable.pdf?rev=05387b1de19248b085d3cbef8f50ec04&sc_lang=en",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "The technology decision refers to 15 March. The published AEMO cycle timetable lists 16 March 2027. Keep month precision until the issuing authority reconciles the dates. Read the final determination, cycle pricing rules and the facility’s peak and flexible assignments.",
+        "技术裁定提及 3 月 15 日，AEMO 周期日程列为 2027 年 3 月 16 日。两份文件相差一天，日历暂按月列示。 核对最终裁定、该周期结算规则以及站点峰值和灵活信用分配。"
+      ]
     },
     {
       "id": "wa-benchmark-technology-review",
       "kind": "event",
       "market": "wa",
       "label": [
-        "Regulator's review of the benchmark technology behind the capacity price",
-        "监管机构对容量价格所依据的基准技术进行复审"
+        "Peak and flexible capacity reference technologies determined",
+        "峰值与灵活容量的基准技术已确定"
       ],
       "expected": "2026-10",
       "watches": [
@@ -421,16 +466,31 @@
         "policyStability"
       ],
       "direction": "either",
-      "source": "brcp",
-      "effect": null
+      "source": {
+        "publisher": "WA Coordinator of Energy",
+        "url": "https://www.wa.gov.au/system/files/2026-11/2026_benchmark_technology_review_coordinator_of_energy_determination.pdf",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "Follow the separate 2029/30 price determination and each facility’s credited MW.",
+        "跟踪独立的 2029/30 定价裁定及各站获配 MW。"
+      ],
+      "outcome": {
+        "on": "2026-11-20",
+        "text": [
+          "On 20 November the Coordinator selected E-class simple-cycle gas turbines for both benchmarks, using gross cost of new entry. The prior October watch can close.",
+          "能源协调官于 11 月 20 日确定，峰值及灵活容量均采用 E 级简单循环燃气轮机，以新增容量总成本为基础计算。原 10 月观察项可结案。"
+        ]
+      }
     },
     {
       "id": "wa-capacity-credits-assigned",
       "kind": "event",
       "market": "wa",
       "label": [
-        "Capacity Credits assigned for the 2028-29 Capacity Year",
-        "2028-29容量年度的容量信用分配"
+        "2028/29 capacity-credit register published",
+        "2028/29 容量信用名单已公布"
       ],
       "expected": null,
       "watches": [
@@ -438,24 +498,47 @@
         "capitalAtRisk"
       ],
       "direction": "either",
-      "source": "crc",
-      "effect": null
+      "source": {
+        "publisher": "AEMO",
+        "url": "https://www.aemo.com.au/energy-systems/electricity/wholesale-electricity-market-wem/wa-reserve-capacity-mechanism/assignment-of-capacity-credits",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "Reconcile the facility ID, peak and flexible quantities, access and settlement notices.",
+        "核对站点编号、两类信用数量、接入及结算通知。"
+      ],
+      "outcome": {
+        "on": "2026-10-20",
+        "text": [
+          "AEMO published the public capacity-credit workbook covering 2028/29 on 20 October. The publication settles the market-level watch.",
+          "AEMO 于 10 月 20 日发布涵盖 2028/29 容量年的公开信用表，市场层面的公布事项可结案。"
+        ]
+      }
     },
     {
       "id": "wa-clean-energy-link-east",
       "kind": "event",
       "market": "wa",
       "label": [
-        "Clean Energy Link — East expected operational",
-        "清洁能源联络线东段预计投运"
+        "East network reinforcement remains a longer-term planning milestone",
+        "东部电网增容仍属远期规划节点"
       ],
       "expected": "2029-12",
       "watches": [
         "gridScarcity"
       ],
       "direction": "up",
-      "source": "celProgram",
-      "effect": null
+      "source": {
+        "publisher": "Western Power",
+        "url": "https://letstalkpower.westernpower.com.au/clean-energy-link-east/clean-energy-link-east-moves-closer-construction",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "The network operator has announced delivery contracts. The December 2029 entry is a planning assumption and does not give an individual facility access. Verify energisation stages and obtain a site-specific access study or notice.",
+        "电网运营商已公布工程合同。2029 年 12 月按规划节点跟踪，不代表站点届时获分配接入容量。 核查分段送电进度，并取得站点接入研究或正式通知。"
+      ]
     },
     {
       "id": "wa-wem-spread-compression",

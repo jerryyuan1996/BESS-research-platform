@@ -353,12 +353,37 @@
   },
   "triggers": [
     {
+      "id": "gb-commitment-fee-implementation",
+      "market": "gb",
+      "kind": "event",
+      "direction": "down",
+      "watches": [
+        "capitalAtRisk",
+        "gridScarcity"
+      ],
+      "effect": null,
+      "label": [
+        "CMP470 takes effect on 15 December",
+        "CMP470 定于 12 月 15 日实施"
+      ],
+      "expected": "2026-12-15",
+      "source": {
+        "publisher": "Ofgem",
+        "url": "https://www.ofgem.gov.uk/sites/default/files/2026-11/ofgem-decision-to-approve-cmp470.pdf",
+        "access": "opened"
+      },
+      "note": [
+        "Ofgem approved the code change on 1 December. The implementation date is 15 December. Activation of securities is a later step, subject to the security freeze through 31 March 2027. Verify the project’s designation, effective security notice, exemptions and actual amount.",
+        "Ofgem 于 12 月 1 日批准规则修订，实施日为 12 月 15 日。担保启动为后续步骤，需考虑截至 2027 年 3 月 31 日的担保冻结期。 核查项目适用性、正式担保通知、豁免及实际金额。"
+      ]
+    },
+    {
       "id": "gb-gate-2-battery-progression-limit",
       "kind": "event",
       "market": "gb",
       "label": [
-        "Possible limit on Gate 2 progression to batteries with revenue support",
-        "可能将Gate 2推进资格限于有收入支持的电池项目"
+        "Gate 2 battery access remains project-specific",
+        "英国电池项目的 Gate 2 接入仍需逐站核查"
       ],
       "expected": null,
       "watches": [
@@ -366,15 +391,47 @@
       ],
       "direction": "down",
       "source": {
-        "publisher": "DESNZ and Ofgem — open letter, 16 April 2026",
+        "publisher": "DESNZ / Ofgem",
         "url": "https://www.gov.uk/government/publications/connections-reform-delivery-update-and-battery-capacity/open-letter-from-desnz-and-ofgem-on-connections-reform-delivery",
         "access": "opened"
       },
       "effect": null,
       "note": [
-        "Ofgem's CMP470 minded-to consultation of 17 September 2026 proposes a commitment fee for oversubscribed technologies; the decision is pending.",
-        "Ofgem于2026年9月17日发布CMP470倾向性咨询，拟对超额申请的技术类别收取承诺费；决定尚未作出。"
+        "The joint letter considered limits for oversubscribed batteries. The separate approved CMP470 decision introduces a commitment fee mechanism. Obtain the signed offer, technology designation, security notice and any applicable exemption.",
+        "主管部门曾讨论限制过度申报的电池项目。另行批准的 CMP470 引入了承诺费用机制。 核对签署的要约、技术类别认定、担保通知及适用豁免。"
       ]
+    },
+    {
+      "id": "gb-ldes-window-one-decisions",
+      "market": "gb",
+      "kind": "event",
+      "direction": "up",
+      "watches": [
+        "revenueCertainty",
+        "debtAvailability"
+      ],
+      "effect": null,
+      "label": [
+        "First long-duration cap-and-floor awards",
+        "首轮长时储能收益上下限机制已选定项目"
+      ],
+      "expected": null,
+      "source": {
+        "publisher": "Ofgem",
+        "url": "https://www.ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects",
+        "access": "opened"
+      },
+      "note": [
+        "Request the project decision, milestones and the final cap-and-floor terms.",
+        "核对项目决定书、里程碑和最终上下限条款。"
+      ],
+      "outcome": {
+        "on": "2026-12-04",
+        "text": [
+          "Ofgem selected 16 projects totalling 7.65 GW on 4 December. Future windows depend on system needs and consultation.",
+          "Ofgem 于 12 月 4 日确认 16 个项目入选，合计 7.65 GW。后续轮次取决于系统需求与进一步征询。"
+        ]
+      }
     }
   ],
   "plays": {

@@ -25,14 +25,23 @@ test('the new Spain case states its execution assumptions and retains a downside
   await expect(page.locator('#bankable')).toContainText('capacity and balancing receipts excluded');
   await expect(page.locator('#downside .ix-downside-table')).not.toContainText('N/M');
 });
-test('a month-only event keeps its uncertainty in both languages',async({page})=>{
+test('the approved calendar distinguishes a month, a quarter and a scheduled date in both languages',async({page})=>{
+  await page.clock.setFixedTime(new Date('2026-12-10T12:00:00Z'));
+  await page.route('**/data/public/industry-news.json', route => route.fulfill({json:{series:[
+    {id:'calendar-news',source:'Test feed',title:'PJM battery auction',summary:'PJM capacity market news.',url:'https://example.org/pjm',t:'2026-12-09T12:00:00Z',category:'policy'}
+  ]}}));
   await page.goto('/news');
   await page.locator('#event-watch>summary').click();
-  await expect(page.getByText('Expected month; exact date unconfirmed').first()).toBeVisible();
+  const calendar = page.locator('#calendar');
+  const row = label => calendar.locator('.nw-cal-item').filter({hasText:label}).locator('.nw-cal-date');
+  await expect(row('Recheck 2030/31 storage accreditation in January')).toHaveText('Jan 2027');
+  await expect(calendar.getByText('2027 Q4',{exact:true})).toBeVisible();
+  await expect(row('Tokyo · national LTDA bids close on 26 January')).toHaveText('26 Jan 2027');
   await expect(page.getByText('Due by tomorrow',{exact:true})).toHaveCount(0);
-  await expect(page.getByText('OTHER NEWS FROM THIS MARKET').first()).toBeVisible();
+  await expect(page.locator('.nw-bell[data-market="pjm"] .nw-related').first()).toContainText('PJM battery auction');
   await page.getByRole('button',{name:'Switch to Chinese',exact:true}).click();
-  await expect(page.getByText('预计月份，具体日期待确认').first()).toBeVisible();
+  await expect(row('1 月复核 2030/31 交付年储能有效容量认证')).toHaveText('2027年1月');
+  await expect(calendar.getByText('2027 年第4季度',{exact:true})).toBeVisible();
 });
 test('risk analysis keeps baseline debt and exposes the twenty-year contract tail',async({page},info)=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));

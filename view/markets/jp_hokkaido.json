@@ -348,12 +348,37 @@
   },
   "triggers": [
     {
+      "id": "jp-hokkaido-ltda-expected-capacity",
+      "market": "jp_hokkaido",
+      "kind": "event",
+      "direction": "either",
+      "watches": [
+        "revenueCertainty",
+        "supplyChainOrigin"
+      ],
+      "effect": null,
+      "label": [
+        "Hokkaido · expected-capacity registration closes 15 December",
+        "北海道 · 预期容量登记 12 月 15 日截止"
+      ],
+      "expected": "2026-12-15",
+      "source": {
+        "publisher": "OCCTO",
+        "url": "https://www.occto.or.jp/news/013615.html",
+        "access": "opened"
+      },
+      "note": [
+        "The 9–15 December window is for expected-capacity registration by participants whose earlier registration is in place. The bid window follows in January. Obtain the local operator’s delivery date and export limit before setting the bid or purchase price.",
+        "12 月 9 至 15 日是已完成前序登记的参与方申报预期容量的窗口，正式投标在次年 1 月。 确定投标价或收购价前，取得本地电网的接入日期和送出上限。"
+      ]
+    },
+    {
       "id": "jp-hokkaido-ltda-round-4-bids",
       "kind": "event",
       "market": "jp_hokkaido",
       "label": [
-        "Long-term decarbonisation auction Round 4 bidding closes (results targeted about three months later); certified-cell lithium-ion projects clear first inside a hard 400 MW cap; battery awards have cleared at about ¥12,000–25,000 per awarded kW (trade press)",
-        "长期脱碳电源拍卖第四轮投标截止（结果预计约三个月后公布）；使用认定电芯的锂离子项目在40万kW硬性上限内优先中标；据行业媒体，蓄电池中标价约为每中标千瓦¥12,000–25,000"
+        "Hokkaido · national LTDA bids close on 26 January",
+        "北海道 · 全国长期脱碳电源拍卖 1 月 26 日截止投标"
       ],
       "expected": "2027-01-26",
       "watches": [
@@ -368,8 +393,8 @@
       },
       "effect": null,
       "note": [
-        "OCCTO's schedule of 9 October 2026: bidding 19–26 January 2027; registration of capacity-calculation particulars 27 January–3 February 2027; results targeted about three months after bidding ends, which may shift.",
-        "电力广域的运营推进机关2026年10月9日日程：投标期为2027年1月19日至26日；容量计算参数登记期为2027年1月27日至2月3日；结果预计在投标结束约三个月后公布，时间可能调整。"
+        "Round 4 bids run from 19 to 26 January. The 400 MW lithium-ion ceiling is shared nationwide. OCCTO targets results about three months after bidding. Obtain the local operator’s delivery date and export limit before setting the bid or purchase price. Validate cell documentation and bidder eligibility against the current OCCTO rules.",
+        "第四轮投标期为 1 月 19 至 26 日。锂离子电池 400 MW 上限由全国共用，OCCTO 预计截止后约三个月公布结果。 确定投标价或收购价前，取得本地电网的接入日期和送出上限。 按 OCCTO 现行招标规则核验电芯文件及投标资格。"
       ]
     }
   ],

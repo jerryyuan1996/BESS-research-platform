@@ -40,7 +40,8 @@ const load = (root, file) => import(pathToFileURL(path.resolve(root, file)).href
 export async function briefingModule(root, now = new Date(), watch = () => {}){
   const { briefingFromDisk } = await load(root, 'src/briefing/disk.js');
   const data = await briefingFromDisk({ root, now, watch });
-  return `export const BRIEFING = ${JSON.stringify(data)};\n`;
+  const { deskProjection } = await load(root, 'src/briefing/model.js');
+  return `export const BRIEFING = ${JSON.stringify(data)};\nexport const DESK = ${JSON.stringify(deskProjection(data))};\n`;
 }
 
 /** The module text a build serves in place of the home stub. */

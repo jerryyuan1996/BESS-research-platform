@@ -36,12 +36,16 @@ import nem from '../../view/markets/nem.json' with { type: 'json' };
 import pjm from '../../view/markets/pjm.json' with { type: 'json' };
 import pl from '../../view/markets/pl.json' with { type: 'json' };
 
+import caOn from '../../view/markets/ca_on.json' with { type: 'json' };
+import es from '../../view/markets/es.json' with { type: 'json' };
+import sa from '../../view/markets/sa.json' with { type: 'json' };
+
 const VIEWS = [wa, fi, gb, ro, de, it, pl, ie, nem, pjm, ercot, caiso, jpTokyo, jpKyushu, jpHokkaido];
 
 /* Every market file in view/markets, graded or not. tests/view.test.js checks
    this list against the directory, so a new file cannot be left out of the
    calendar by forgetting to import it. */
-const FILES = [...VIEWS];
+const FILES = [...VIEWS, caOn, es, sa];
 
 const byMarket = new Map(VIEWS.map(v => [v.marketId, v]));
 

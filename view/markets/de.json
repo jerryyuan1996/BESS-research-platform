@@ -359,16 +359,24 @@
       "kind": "event",
       "market": "de",
       "label": [
-        "First capacity round storage can enter without a long-duration test",
-        "储能无需满足长时要求即可参加的首轮容量招标"
+        "18 May generation-capacity tender open to eligible storage",
+        "5 月 18 日发电容量招标向符合条件的储能开放"
       ],
-      "expected": "2027-05",
+      "expected": "2027-05-18",
       "watches": [
         "revenueCertainty"
       ],
       "direction": "up",
-      "source": "decision-profile",
-      "effect": null
+      "source": {
+        "publisher": "Bundesnetzagentur",
+        "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Kapazitaetsmarkt/Ausschreibung/artikel.html",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "The regulator lists 2 GW of nominal generation capacity for 18 May 2027. The ten-hour delivery test belongs to the separate long-duration tenders. Check site eligibility, the technology factor, bid security and ownership of capacity rights.",
+        "监管机构公布 2027 年 5 月 18 日的发电容量招标规模为 2 GW 名义容量。十小时连续供电测试适用于另一类长时容量招标。 核查站点资格、技术折减系数、投标担保及容量权益归属。"
+      ]
     }
   ],
   "plays": {

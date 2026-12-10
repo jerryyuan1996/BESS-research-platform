@@ -53,13 +53,14 @@ const briefing = async () => (cached ??= briefingFromDisk({ now: NOW, overlay: a
 const isPair = (v) => Array.isArray(v) && v.length === 2 && v.every(s => typeof s === 'string' && s.trim().length > 0);
 // Generated dates use day-month-year; May in that format is a month, not a hedge.
 const hedges = (text) => {
-  const prose = text.replace(/\b(?:0?[1-9]|[12]\d|3[01]) May \d{4}\b/g, 'calendar date');
+  const prose = text.replace(/\b(?:0?[1-9]|[12]\d|3[01]) May(?: \d{4})?\b/g, 'calendar date');
   return HEDGE_WORDS.filter(w => new RegExp(`\\b${w}\\b`, 'i').test(prose));
 };
 
 test('the prose check distinguishes the month May from a modal hedge', () => {
   assert.deepEqual(hedges('Proposed results publication (10 May 2027).'), []);
   assert.deepEqual(hedges('Results may arrive on 10 May 2027.'), ['may']);
+  assert.deepEqual(hedges('A tender on 18 May opens on 18 May 2027.'), []);
   assert.deepEqual(hedges('May qualify after review.'), ['may']);
 });
 
@@ -264,7 +265,9 @@ test('a stored return grade the model no longer gives is queued, and the analyst
 
 test('the page and the digest read one computation', async () => {
   const text = await briefingModule(REPO, NOW);
-  const fromPlugin = JSON.parse(text.replace(/^export const BRIEFING = /, '').replace(/;\n$/, ''));
+  const { BRIEFING: fromPlugin, DESK } = await import('data:text/javascript;base64,' + Buffer.from(text).toString('base64'));
+  assert.deepEqual(DESK.queue.map(q => q.text), fromPlugin.queue.map(q => q.text));
+  assert.deepEqual(DESK.reviewStatus.map(r => r.status), fromPlugin.reviewStatus.map(r => r.status));
   assert.deepEqual(fromPlugin, JSON.parse(JSON.stringify(await briefingFromDisk({ now: NOW }))));
   const digest = renderDigest(await briefing());
   for (const heading of ['## What changed in the last 7 days', '## What\'s coming in 90 days', '## What to build', '## Your next actions', '## Analyst queue',
@@ -308,6 +311,10 @@ test('the home page carries the briefing less the queue\'s words, and /desk is a
   assert.equal(home.queueSummary.total, b.queue.length);
   assert.equal(Object.values(home.queueSummary.byKind).reduce((a, c) => a + c, 0), b.queue.length);
   assert.deepEqual(home.lenses, b.lenses);
+  for (const id of Object.keys(b.markets)) {
+    const forMarket = c => c.market === id || c.markets?.includes(id);
+    assert.deepEqual(home.changes.filter(forMarket).slice(0, 5), b.changes.filter(forMarket).slice(0, 5));
+  }
   assert.deepEqual(parseRoute('/desk'), { name: 'desk', region: null });
 });
 

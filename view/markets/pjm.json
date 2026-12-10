@@ -373,8 +373,8 @@
       "kind": "event",
       "market": "pjm",
       "label": [
-        "Requested RBP effective date; verify final order",
-        "RBP申请生效日：核实最终裁定"
+        "Requested effective date for amended backstop rules",
+        "修订后兜底采购规则申请生效日"
       ],
       "expected": "2027-02-28",
       "watches": [
@@ -388,8 +388,8 @@
       },
       "effect": null,
       "note": [
-        "The 9 November filing requests this date for most amendments; no target award or price is confirmed.",
-        "11月9日申请要求多数修订于此日生效；尚未确认目标中标或价格。"
+        "PJM requested 28 February for most amendments in docket ER27-454. The earlier framework order and this filing concern different steps. Read the FERC order in ER27-454 and the effective tariff before underwriting any payment.",
+        "PJM 在 ER27-454 案中申请大部分修订于 2 月 28 日生效，先前框架裁定与本次修订属于不同阶段。 核对该案的 FERC 裁定和生效费率规则后，再考虑计入付款。"
       ]
     },
     {
@@ -397,39 +397,47 @@
       "kind": "event",
       "market": "pjm",
       "label": [
-        "Capacity auction for the 2029/30 delivery year",
-        "2029/30交付年度容量拍卖"
+        "2029/30 capacity auction results due 22 December",
+        "2029/30 容量拍卖定于 12 月 22 日公布结果"
       ],
-      "expected": "2026-12",
+      "expected": "2026-12-22",
       "watches": [
         "revenueCertainty"
       ],
       "direction": "either",
-      "source": "decision-profile",
-      "effect": null
+      "source": {
+        "publisher": "PJM",
+        "url": "https://insidelines.pjm.com/pjm-capacity-auction-for-2029-2030-delivery-year-opens/",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "PJM opened bids on 9 December. Bids close on 15 December, with results scheduled after 16:00 US Eastern time on 22 December. Read the zonal results and procurement shortfall, then apply the project’s accredited MW.",
+        "12 月 9 日开始接受投标，15 日截止，计划于美国东部时间 22 日 16:00 后公布结果。 取得分区出清结果与采购缺口，再乘以项目获认证的容量。"
+      ]
     },
     {
       "id": "pjm-elcc-2030-31-rating",
       "kind": "event",
       "market": "pjm",
       "label": [
-        "2030/31 ELCC class ratings posted: the next four-hour storage accreditation",
-        "2030/31交付年ELCC分类评级公布：下一次四小时储能认证系数"
+        "Recheck 2030/31 storage accreditation in January",
+        "1 月复核 2030/31 交付年储能有效容量认证"
       ],
-      "expected": "2027-01-11",
+      "expected": "2027-01",
       "watches": [
         "assetReturn",
         "revenueCertainty"
       ],
       "direction": "either",
       "source": {
-        "publisher": "PJM — RPM auction schedule",
-        "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/rpm-auction-schedule.xlsx",
+        "publisher": "PJM",
+        "url": "https://www.pjm.com/planning/resource-adequacy-planning/effective-load-carrying-capability.aspx",
         "access": "opened"
       },
       "note": [
-        "PJM publishes preliminary ELCC class ratings before each Base Residual Auction. The 2029/30 ratings were posted on 6–7 August 2026; the 2030/31 posting is scheduled for 11 January 2027.",
-        "PJM在每次基础剩余容量拍卖前公布初步ELCC分类评级。2029/30交付年评级已于2026年8月6–7日公布；2030/31交付年评级计划于2027年1月11日公布。"
+        "PJM publishes BRA-specific class ratings separately from forward studies. The platform’s prior 11 January date could not be reconfirmed in the current workbook. Use the 2030/31 BRA class table and unit accreditation when published.",
+        "年度拍卖采用专门的分类认证系数，长期研究另行发布。本轮未从最新日程表复核平台原列的 1 月 11 日，暂按月跟踪。 待 2030/31 拍卖专用系数表及项目认证结果发布后复算。"
       ],
       "effect": null
     },
@@ -438,8 +446,8 @@
       "kind": "event",
       "market": "pjm",
       "label": [
-        "Analyst checkpoint: verify an actionable RBP participation path",
-        "分析师复核：核实可执行的RBP参与路径"
+        "Internal review of a binding backstop participation path",
+        "内部复核是否存在可执行的兜底采购路径"
       ],
       "expected": "2027-03-31",
       "watches": [
@@ -447,10 +455,14 @@
         "revenueCertainty"
       ],
       "direction": "either",
-      "source": "decision-profile",
+      "source": {
+        "publisher": "PJM",
+        "url": "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf",
+        "access": "opened"
+      },
       "note": [
-        "Internal review, not an award deadline. Verify rules, target eligibility and executable participation. An established path requires analyst-approved continuation to May results; otherwise propose scoped Pass.",
-        "内部复核，并非中标截止日。核实规则、目标资格及可执行参与路径。路径成立后须由分析师批准继续跟进5月结果，否则提交该范围的放弃建议。"
+        "Internal review, not an award deadline. Verify rules, target eligibility and executable participation. An established path requires analyst-approved continuation to May results; otherwise propose scoped Pass. 31 March is the analyst’s review date. The proposed bid close is earlier, on 28 March.",
+        "内部复核，并非中标截止日。核实规则、目标资格及可执行参与路径。路径成立后须由分析师批准继续跟进5月结果，否则提交该范围的放弃建议。 3 月 31 日为内部复核日，拟议的投标截止日更早，为 3 月 28 日。"
       ],
       "effect": null
     },
@@ -459,8 +471,8 @@
       "kind": "event",
       "market": "pjm",
       "label": [
-        "Proposed RBP results; confirm final schedule",
-        "拟议RBP结果：核实最终时间表"
+        "Proposed backstop result date",
+        "兜底采购拟议结果日"
       ],
       "expected": "2027-05-10",
       "watches": [
@@ -474,8 +486,8 @@
         "access": "opened"
       },
       "note": [
-        "This is not a confirmed target award date. Watch does not extend automatically: an eligible project path and analyst approval are required at the March review.",
-        "此非已确认的目标中标日。观察不自动延长：3月复核须明确合资格项目路径，并获分析师批准。"
+        "PJM’s amended schedule proposes 10 May for results. A binding calendar, winning volumes and prices still need verification. Obtain the final order, project award, price, duration and compatibility with other payments.",
+        "PJM 修订方案将 5 月 10 日列为拟议结果日，最终日程、中标量和价格仍待核实。 取得最终裁定、项目授标、单价和期限，并核对与其他收入的兼容性。"
       ],
       "effect": null
     }

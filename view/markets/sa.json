@@ -1,0 +1,33 @@
+{
+  "marketId": "sa",
+  "thesis": null,
+  "grades": {},
+  "verdicts": {},
+  "triggers": [
+    {
+      "id": "sa-group-two-storage-awards",
+      "market": "sa",
+      "kind": "event",
+      "direction": "either",
+      "watches": [
+        "revenueCertainty",
+        "foreignEntry"
+      ],
+      "effect": null,
+      "label": [
+        "Saudi Group 2 standalone storage procurement",
+        "沙特第二批独立储能采购"
+      ],
+      "expected": null,
+      "source": {
+        "publisher": "Principal Buyer",
+        "url": "https://www.spb.com.sa/media-center/news/qualified-applicants-list-for-the-second-group-of-battery-energy-storage-system-projects/",
+        "access": "search-summary"
+      },
+      "note": [
+        "The principal buyer published a qualification list for Group 2. Six four-hour projects total 3 GW / 12 GWh. A binding award or tariff for this group was not verified. Obtain the buyer’s latest notice, preferred bidder or signed agreement, tariff, availability obligations and guarantees.",
+        "主购电方已公布第二批资格名单，六个四小时项目合计 3 GW／12 GWh。本轮未核实该批次的正式授标或服务费率。 取得买方最新公告、优先投标人通知或已签协议，并核查费率、可用率义务及担保。"
+      ]
+    }
+  ]
+}

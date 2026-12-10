@@ -1,3 +1,4 @@
+import { viewFor } from '../src/markets/viewRegistry.js';
 import { test, expect } from '@playwright/test';
 
 const cases = [
@@ -32,12 +33,13 @@ for (const [code, slug, id, investor] of cases) {
         ? (id === 'pjm' ? '31 March' : '31 January')
         : (id === 'pjm' ? '3月31日' : '1月31日'));
       await expect(action).toContainText(lang === 'en' ? 'scoped Pass' : '放弃建议');
+      const triggerLabel = key => viewFor(id).triggers.find(t => t.id === key).label[lang === 'en' ? 0 : 1];
       if (id === 'pjm') {
-        await expect(trace).toContainText(lang === 'en' ? 'actionable RBP participation path' : '可执行的RBP参与路径');
-        await expect(trace).toContainText(lang === 'en' ? 'Proposed RBP results' : '拟议RBP结果');
+        await expect(trace).toContainText(triggerLabel('pjm-rbp-participation-review'));
+        await expect(trace).toContainText(triggerLabel('pjm-rbp-proposed-results'));
       } else {
         await expect(trace.locator('time')).toHaveAttribute('datetime', '2026-11-30');
-        await expect(trace).toContainText(lang === 'en' ? 'Analyst checkpoint' : '分析师复核');
+        await expect(trace).toContainText(triggerLabel(id === 'pl' ? 'pl-grant-project-terms-review' : 'ro-grant-status-review'));
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)).toBe(false);
       await page.locator('#decision').screenshot({ path: info.outputPath(`${code}-${lang}.png`) });

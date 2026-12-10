@@ -355,12 +355,12 @@
         "revenueCertainty"
       ],
       "label": [
-        "CPUC Rule 21 Screen Q decision",
-        "加州公用事业委员会 Rule 21 Screen Q 决定"
+        "Rule 21 distribution-interconnection screening",
+        "Rule 21 配网接入筛查"
       ],
       "note": [
-        "Review the commission’s decision in R.25-08-004 for any change to the distribution review threshold for wholesale exports.",
-        "跟进 R.25-08-004 程序的裁定，核查批发送电项目的配网审查门槛有无调整。"
+        "The CPUC docket records work on interconnection screens. A current site study and utility tariff are needed to establish the applicable Screen Q outcome. Read the current utility tariff and the written site study before changing the connection budget.",
+        "CPUC 案卷记录了接入筛查的修订工作，具体站点的 Screen Q 结果仍取决于适用费率规则及接网研究。 取得现行配网规则及书面站点研究后再调整接网预算。"
       ],
       "source": {
         "publisher": "CPUC",
@@ -376,16 +376,24 @@
       "kind": "event",
       "market": "caiso",
       "label": [
-        "Storage qualifying capacity is cut for foldback from 2027",
-        "自2027年起因出力回落下调储能合格容量"
+        "Apply unit-specific foldback to 2027 capacity accreditation",
+        "2027 年容量认证应按单站持续放电能力调整"
       ],
       "expected": "2027-01",
       "watches": [
         "revenueCertainty"
       ],
       "direction": "down",
-      "source": "decision-profile",
-      "effect": null
+      "source": {
+        "publisher": "CPUC",
+        "url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M610/K575/610575803.PDF",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "CPUC decision D.26-07-008 adopted the storage calculation for the 2027 compliance year. CAISO has published its final 2027 net qualifying capacity report. Match the resource ID to the final NQC report, test curves and any supplier guarantee.",
+        "CPUC 决定 D.26-07-008 确立了 2027 合规年的储能计算规则。CAISO 已公布该年度最终净合格容量名单。 将机组编号与最终净合格容量名单、放电测试曲线及供货保证相互核对。"
+      ]
     }
   ],
   "plays": {

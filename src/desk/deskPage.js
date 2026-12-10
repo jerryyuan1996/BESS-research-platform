@@ -13,9 +13,11 @@ import { resourcePage } from '../experience/chrome.js';
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { navigate } from '../app/router.js';
-import { BRIEFING } from '../briefing/briefingData.js';
+import { DESK } from '../briefing/briefingData.js';
 import { QUEUE_ORDER } from '../briefing/queue.js';
 import { ARCHETYPES } from '../governance/archetypes.js';
+import { byId } from '../markets/registry.js';
+import { marketName } from '../briefing/sentences.js';
 
 const KIND = {
   overdue:        [['Catalysts that passed with no outcome recorded', '已过期但尚未录入结果的触发事件'], ['Record what happened, or move the date.', '录入发生了什么，或调整日期。']],
@@ -40,7 +42,7 @@ const REVIEW_LABELS = {
 const reviewStateLabel = status => REVIEW_LABELS[status] || [status, status];
 
 export function renderDeskPage(app){
-  const b = BRIEFING;
+  const b = DESK;
   const main = resourcePage(app, {
     page: 'desk', className: 'desk',
     sub: ['The calls that reality has moved past, and the record to change for each. The briefing is for the investor; this is for keeping it true.',
@@ -53,7 +55,7 @@ export function renderDeskPage(app){
   if (b.reviewStatus?.length) main.append(h('section', { class: 'card bf-card', 'data-review-status': '' },
     h('h2', { class: 'bf-h' }, L(['Observation and strategy review', '数据观察与策略复核'])),
     h('ul', { class: 'bf-list' }, b.reviewStatus.map(r => h('li', { class: 'bf-li' },
-      h('strong', {}, L(b.markets[r.market]?.name || [r.market, r.market])),
+      h('strong', {}, L(marketName(r.market, byId(r.market)?.manifest.name))),
       h('div', {}, L(['Latest observation: ', '最近观察：']), r.latestObservation || '—'),
       h('div', {}, L(['Last analysed snapshot: ', '最近分析快照：']), r.lastAnalysedSnapshot || '—'),
       h('div', {}, L(['Approved strategy version: ', '已批准策略版本：']), h('code', {}, r.approvedStrategyVersion || '—')),
@@ -71,7 +73,7 @@ export function renderDeskPage(app){
         lastLens = q.archetype;
         list.append(h('li', { class: 'desk-lens' }, L(ARCHETYPES[q.archetype]?.label || [q.archetype, q.archetype])));
       }
-      const slug = b.markets[q.market]?.slug;
+      const slug = byId(q.market)?.manifest.slug;
       list.append(h('li', { class: 'bf-li desk-item' },
         h('div', {}, L(q.text)),
         h('div', { class: 'desk-path' },

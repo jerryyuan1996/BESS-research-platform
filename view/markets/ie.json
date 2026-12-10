@@ -354,8 +354,8 @@
       "kind": "event",
       "market": "ie",
       "label": [
-        "DS3 system-services long-stop date, with no go-live date set for the successor",
-        "DS3系统服务最终截止日，而后继机制尚无上线日期"
+        "DS3 tariffs expire by 30 September 2027",
+        "DS3 受监管费率最迟于 2027 年 9 月 30 日结束"
       ],
       "expected": "2027-09-30",
       "watches": [
@@ -363,8 +363,16 @@
         "revenueCertainty"
       ],
       "direction": "either",
-      "source": "decision-profile",
-      "effect": null
+      "source": {
+        "publisher": "SEM Committee",
+        "url": "https://www.semcommittee.com/news/future-arrangements-system-services-gap-decision-paper",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "The SEM Committee extends existing tariffs until the earlier of DASSA go-live and the long-stop. Products initially outside DASSA retain tariffs only to the long-stop. Confirm product go-live, qualification tests and any binding backstop procurement.",
+        "按监管决定，现有费率持续至 DASSA 上线与最晚截止日两者中较早者。首批未纳入 DASSA 的产品按现行费率过渡至截止日。 核对各产品上线日期、资格测试和已生效的兜底采购安排。"
+      ]
     }
   ],
   "plays": {
