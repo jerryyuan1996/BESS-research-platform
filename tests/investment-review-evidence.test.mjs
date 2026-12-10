@@ -59,7 +59,7 @@ test('WA baseline, fade-aware designs and tax/financing card retain their own ba
   assert.notEqual(row.investmentCard.holdIRR, row.designs.find(p => p.hours === 8).holdIRR);
 });
 
-test('PJM historical rationale is retained; January ERCOT is closed and February is still a watch', () => {
+test('PJM historical rationale is retained; the January and February ERCOT reports both have published outcomes', () => {
   assert.match(rationaleUpdate('pjm', 'assetReturn').from.reason[0], /2.4%/);
   assert.equal(rationaleUpdate('pjm', 'assetReturn').from.asOf, '2026-10-23');
   /* The 10 November rationale is history: the 16 November regrade on the
@@ -68,7 +68,8 @@ test('PJM historical rationale is retained; January ERCOT is closed and February
   assert.equal(report.markets.pjm.storedGrades.assetReturn.grade, rationaleUpdate('pjm', 'assetReturn').to.grade);
   assert.equal(report.ercot.january.outcome.on, '2026-11-06');
   assert.equal(report.ercot.february.expected, '2026-12-04');
-  assert.equal(report.ercot.february.outcome, undefined);
+  assert.equal(report.ercot.february.outcome.on, '2026-12-04');
+  for (const text of report.ercot.february.outcome.text) assert.match(text, /1\.46%/);
 });
 
 

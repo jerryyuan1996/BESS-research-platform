@@ -305,10 +305,16 @@ test('the stored review events are idempotent and never change the model or crea
     ['nem','nem-storage-tariffs-fy28','2027-07',['assetReturn']],['caiso','caiso-rule21-screen-q',null,['revenueCertainty']]];
   const fresh=await smallConnectionChanges({read:async()=>({triggers:[]})});
   assert.deepEqual(fresh.map(c=>[c.market,c.to.id]),expected.map(([market,id])=>[market,id]));
-  for(const [market,id,when,watches] of expected){
+  const originalStore = {read:async market=>({triggers:fresh.filter(c=>c.market===market).map(c=>c.to)})};
+  assert.deepEqual(await smallConnectionChanges(originalStore),[]);
+  const signed = [
+    ['nem','nem-exemption-guide-draft','2026-12-18',['timeToRevenue','policyStability']],
+    ...expected.slice(1)
+  ];
+  for(const [market,id,when,watches] of signed){
     const record=(await store.read(market)).triggers.find(t=>t.id===id);
     assert.equal(record.kind,'event');assert.equal(record.effect,null);assert.equal(record.expected,when);
     assert.deepEqual(record.watches,watches);assert.equal(record.label.length,2);
   }
-  assert.deepEqual(await smallConnectionChanges(store),[]);
+  await assert.rejects(smallConnectionChanges(store), /Existing trigger differs: nem-exemption-guide-draft/);
 });

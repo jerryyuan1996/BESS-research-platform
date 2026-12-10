@@ -93,7 +93,10 @@ test('every figure is a token: no typed digits in copy, en and zh share tokens, 
       for (const t of tokensIn(pair[0])) assert.ok(FIELD_BINDINGS[t], t);
     }
   }
-  for (const token of story.tokens) assert.ok(values[token] !== null && values[token] !== undefined, token);
+  for (const token of story.tokens) {
+    if (token === 'nextEventDate' && !row.decision.event.expected) assert.equal(values[token], null);
+    else assert.ok(values[token] !== null && values[token] !== undefined, token);
+  }
   assert.deepEqual(values.call, CALLS[row.call]);
   assert.equal(values.holdIrr, returnPct(row.investment.holdIRR));
   assert.deepEqual(values.marginToTarget, marginText(row));
@@ -102,7 +105,9 @@ test('every figure is a token: no typed digits in copy, en and zh share tokens, 
   assert.equal(values.playDuration, String(row.play.hours));
   assert.deepEqual(values.nextAction, row.play.action.text);
   assert.deepEqual(values.nextEvent, row.decision.event.label);
-  assert.ok(values.nextEventDate[0].endsWith(row.decision.event.expected.slice(0, 4)));
+  const dated = { ...row, decision: { ...row.decision, event: { ...row.decision.event, expected: '2027-03-18' } } };
+  const datedValues = storyValues(dated, ui);
+  assert.deepEqual(datedValues.nextEventDate, ['18 March 2027', '2027年3月18日']);
   assert.equal(values.dcTieCapacity, `${R.dcTies.totalTransferMW.toLocaleString('en-US')} MW`);
   assert.deepEqual(values.offerCap, [`$${R.offerCap.currentUSDPerMWh.toLocaleString('en-US')}/MWh`, `${R.offerCap.currentUSDPerMWh.toLocaleString('en-US')}美元/MWh`]);
   assert.deepEqual(values.revenuePerKwChange, [`almost ${R.revenuePerKW2025.declineMagnitudePct}%`, `近${R.revenuePerKW2025.declineMagnitudePct}%`]);
