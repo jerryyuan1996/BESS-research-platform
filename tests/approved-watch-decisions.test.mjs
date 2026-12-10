@@ -68,7 +68,7 @@ test('internal checkpoints and proposed external results remain separate and can
     assert.equal(item.expected, '2026-11-30');
     assert.equal(policyShiftFor(id).mode, 'internal');
     assert.equal(item.effect, null);
-    assert.match(item.note[0], /not an official/i);
+    assert.match(item.note[0], /internal checkpoint|analyst.s project review/i);
   }
   assert.equal(trigger('ro', 'ro-grant-call-close').expected, null);
   assert.equal(trigger('ro', 'ro-grant-call-close').outcome.on, '2026-11-15');
