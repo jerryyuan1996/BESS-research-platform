@@ -14,10 +14,10 @@
     "licenceUrl": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
     "attribution": "Source: Australian Energy Market Operator, regional reference prices from NEMWEB DISPATCHIS."
   },
-  "fetchedAt": "2026-12-09T21:17:01.663Z",
+  "fetchedAt": "2026-12-10T23:00:50.978Z",
   "coverage": {
-    "from": "2025-12-06T14:00:00.000Z",
-    "to": "2026-12-08T13:55:00.000Z",
+    "from": "2025-12-07T14:00:00.000Z",
+    "to": "2026-12-09T13:55:00.000Z",
     "resolution": "PT5M",
     "points": 105675
   },
@@ -35,28 +35,28 @@
     "points": 104832,
     "coverageDays": 364,
     "pointsPerHour": 12,
-    "mean": 51.94,
-    "median": 48.64,
-    "stdev": 99.36,
-    "p5": -15.44,
+    "mean": 51.81,
+    "median": 48.39,
+    "stdev": 99.44,
+    "p5": -15.64,
     "p95": 142.5,
-    "negativeHoursPct": 0.22365308302808304,
-    "spreadMean": 109.88,
+    "negativeHoursPct": 0.22429220085470086,
+    "spreadMean": 110.02,
     "spreadMedian": 100.99,
     "spreadP25": 72.8,
-    "spreadP75": 129.12,
+    "spreadP75": 129.16,
     "spreadDays": 364,
-    "chargeMean": 2.69,
-    "dischargeMean": 112.57,
+    "chargeMean": 2.48,
+    "dischargeMean": 112.5,
     "durationHours": 4
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 108460,
-    "marginPerCycle": 437.63,
+    "revenuePerMW": 108633,
+    "marginPerCycle": 438.33,
     "inputs": {
-      "chargeMean": 2.685637244162083,
-      "dischargeMean": 112.56740451007327,
+      "chargeMean": 2.484068918269227,
+      "dischargeMean": 112.50448440819599,
       "durationHours": 4,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
@@ -70,16 +70,6 @@
     ]
   },
   "daily": [
-    {
-      "d": "2025-12-09",
-      "n": 288,
-      "mean": 43.07,
-      "min": -17.38,
-      "max": 116.23,
-      "spread": 106.79,
-      "charge": -9.2,
-      "discharge": 97.59
-    },
     {
       "d": "2025-12-10",
       "n": 288,
@@ -3709,27 +3699,37 @@
       "spread": 133.29,
       "charge": -36.66,
       "discharge": 96.63
+    },
+    {
+      "d": "2026-12-09",
+      "n": 288,
+      "mean": -4.48,
+      "min": -892.58,
+      "max": 87.45,
+      "spread": 157.26,
+      "charge": -82.57,
+      "discharge": 74.69
     }
   ],
   "sourceSnapshot": {
     "file": "nem-vic1-prices.json",
-    "contentChecksum": "sha256:22546e6c09ddbc62e6060c4f6e00c0ac529b1a63ea2163b1a905fc2f3e707522",
+    "contentChecksum": "sha256:7a0329d65b0234e3df395b4ce147ec35f36b58d04af30cf97b5f87e1d9410b07",
     "points": 105675
   },
   "dispatch": {
     "region": "VIC1",
     "calendar": "AEST UTC+10",
     "completeDays": 364,
-    "underReviewAtIssue": 5309
+    "underReviewAtIssue": 5300
   },
   "storageTariffs": {
     "powercor": {
       "status": "observed-prices",
       "days": 364,
-      "from": "2025-12-09",
-      "to": "2026-12-08",
-      "merchantPerMWYear": 106035.38551327778,
-      "variableNetworkPerMWYear": -99.12598981900452,
+      "from": "2025-12-10",
+      "to": "2026-12-09",
+      "merchantPerMWYear": 106186.98817440917,
+      "variableNetworkPerMWYear": -110.47374622926093,
       "fixedPerMWYear": 0,
       "demandPerMWYearAtUnity": null,
       "needsPowerFactor": false,
@@ -3740,6 +3740,6 @@
       "durationHours": 4
     }
   },
-  "contentChecksum": "sha256:47fc70fb2757c877418162f92a40eab7bdb813a1f39962bef02f1899764600b3",
-  "summaryChecksum": "sha256:37feace20e1d573356fa56a3837be20216545eefd5b90bbb1d0ff1143450f2ff"
+  "contentChecksum": "sha256:b30be32307928274ecae2ec2ebdbb14934c9e0d7db0f9471084c761aefbb8762",
+  "summaryChecksum": "sha256:9a4a1fe04847400feb47aa0a6aed412af3ce6e7fb4752d3a9518b5bc7495e229"
 }

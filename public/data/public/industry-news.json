@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-09T21:17:01.663Z",
+  "fetchedAt": "2026-12-10T23:00:50.978Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-09T15:29:08.000Z",
+    "to": "2026-12-10T16:15:00.000Z",
     "resolution": "event",
-    "points": 40
+    "points": 41
   },
   "units": {
     "record": "published article metadata"
@@ -217,106 +217,6 @@
         "summary": [
           "Clean energy investors spent years learning how to build solar cheaply. Now, with capture rates falling and negative power prices spreading across southern Europe, the assets that were easiest to build are the hardest to make pay. Ed Porter is joined by Jordi Francesch, Managing Director and Global Head of Asset Man…",
           "清洁能源投资者花了几年时间学习如何廉价建造太阳能。 现在,随着捕获率下降和负电价蔓延到整个南欧,最容易建造的资产最难赚钱。 投资经理兼全球资产主管约迪·弗朗西奇(Jordi Francsch)也加入了其中。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-03T11:45:32.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/verse-claims-industry-first-as-nvidia-grid-signal-triggers-dispatch-of-battery-storage-for-ai-data-centre-application/",
-      "source": "Energy-Storage.news",
-      "title": "Verse claims industry first as NVIDIA grid signal triggers dispatch of battery storage for AI data centre application",
-      "url": "https://www.energy-storage.news/verse-claims-industry-first-as-nvidia-grid-signal-triggers-dispatch-of-battery-storage-for-ai-data-centre-application/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Verse, an energy intelligence platform focused on power provisioning for AI infrastructure, has reported dispatching a battery energy storage system (BESS) in response to a grid signal sent over NVIDIA DSX Exchange using the NVIDIA DSX Flex protocol.",
-      "zh": {
-        "title": [
-          "Verse claims industry first as NVIDIA grid signal triggers dispatch of battery storage for AI data centre application",
-          "作为NVIDIA网格信号,Verse公司首先要求企业为AI数据中心应用程序发送电池储存信号"
-        ],
-        "summary": [
-          "Verse, an energy intelligence platform focused on power provisioning for AI infrastructure, has reported dispatching a battery energy storage system (BESS) in response to a grid signal sent over NVIDIA DSX Exchange using the NVIDIA DSX Flex protocol.",
-          "Verse是一个侧重于AI基础设施供电的能源情报平台,它报告说,它利用NVIDIA DSX Flex协议,对通过NVIDIA DSX Exchange发送的电网信号发出一个电池能源储存系统(BESS)。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-03T14:48:09.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/us-startup-group14-positions-silicon-carbon-composite-anodes-for-ai-data-centre-stationary-bess-applications/",
-      "source": "Energy-Storage.news",
-      "title": "US startup Group14 positions silicon carbon composite anodes for AI data centre stationary BESS applications",
-      "url": "https://www.energy-storage.news/us-startup-group14-positions-silicon-carbon-composite-anodes-for-ai-data-centre-stationary-bess-applications/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Liam Critchley takes a deep dive into US-based startup Group 14's silicon anode technology, now being produced at commercial scale.",
-      "zh": {
-        "title": [
-          "US startup Group14 positions silicon carbon composite anodes for AI data centre stationary BESS applications",
-          "美国启动组 14 定位为 AI 数据中心固定应用的硅碳复合阳极"
-        ],
-        "summary": [
-          "Liam Critchley takes a deep dive into US-based startup Group 14's silicon anode technology, now being produced at commercial scale.",
-          "Liam Critchley 深入地潜入了 以美国为基地的14号启动集团的硅阳极技术, 现正在商业规模上生产。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-03T15:35:06.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/us-roundup-enphase-franklinwh-vpps-evos-domestic-content-midsize-bess-and-ormats-us340-million-acquisition/",
-      "source": "Energy-Storage.news",
-      "title": "US ROUNDUP: Enphase & FranklinWh VPPs, EVO’s domestic content ‘midsize’ BESS and Ormat’s US$340 million acquisition",
-      "url": "https://www.energy-storage.news/us-roundup-enphase-franklinwh-vpps-evos-domestic-content-midsize-bess-and-ormats-us340-million-acquisition/",
-      "category": "capital",
-      "categoryLabel": "Capital & M&A",
-      "summary": "In this US news roundup, Enphase Energy and Vistra; FranklinWH and MMWEC; EVO Power USA; and Ormat Technologies and Atlantica are advancing BESS deployment across the country.",
-      "zh": {
-        "title": [
-          "US ROUNDUP: Enphase & FranklinWh VPPs, EVO’s domestic content ‘midsize’ BESS and Ormat’s US$340 million acquisition",
-          "US ROUNDUP: Enstage & FranklinWh VPPs, EVO 国内内容 \" 微小 \" BESS和Ormat 的3.4亿美元收购"
-        ],
-        "summary": [
-          "In this US news roundup, Enphase Energy and Vistra; FranklinWH and MMWEC; EVO Power USA; and Ormat Technologies and Atlantica are advancing BESS deployment across the country.",
-          "在美国新闻综述中,Enstage Energy and Vestra; Franklin WH和MMWEC; EVO Power US; Ormat Technologies 和 Atlantia 正在推动BESS在全国的部署。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-04T01:34:19.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/ai-data-centre-boom-fuels-interest-in-emerging-solid-state-transformer-technologies-bnef-panel-hears/",
-      "source": "Energy-Storage.news",
-      "title": "AI data centre boom fuels interest in emerging solid-state transformer technologies, BNEF panel hears",
-      "url": "https://www.energy-storage.news/ai-data-centre-boom-fuels-interest-in-emerging-solid-state-transformer-technologies-bnef-panel-hears/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "An industry panel at an event in Shanghai this week agreed solid-state transformer (SST) technology is already moving from the technical validation stage to early adoption in data centre power systems.",
-      "zh": {
-        "title": [
-          "AI data centre boom fuels interest in emerging solid-state transformer technologies, BNEF panel hears",
-          "AI数据中心繁荣燃料对新兴固态变压器技术的兴趣,BNEF小组听取"
-        ],
-        "summary": [
-          "An industry panel at an event in Shanghai this week agreed solid-state transformer (SST) technology is already moving from the technical validation stage to early adoption in data centre power systems.",
-          "本周在上海举行的一次活动上,一个行业小组商定了固态变压器技术,该技术已经从技术验证阶段转向数据中心动力系统的早期采用。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-04T03:44:13.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/philippines-regulator-sets-comprehensive-rules-for-energy-storage-as-nation-targets-65gwh-of-deployments-by-2030/",
-      "source": "Energy-Storage.news",
-      "title": "Philippines regulator sets ‘comprehensive rules’ for energy storage as nation targets 65GWh of deployments by 2030",
-      "url": "https://www.energy-storage.news/philippines-regulator-sets-comprehensive-rules-for-energy-storage-as-nation-targets-65gwh-of-deployments-by-2030/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "The Philippines now has its “first comprehensive rules” for energy storage in the electric power industry, governing licensing, connection, remuneration and operation.",
-      "zh": {
-        "title": [
-          "Philippines regulator sets ‘comprehensive rules’ for energy storage as nation targets 65GWh of deployments by 2030",
-          "菲律宾监管机构将能源储存的 \" 全面规则 \" 定为到2030年部署的国家目标65GWh"
-        ],
-        "summary": [
-          "The Philippines now has its “first comprehensive rules” for energy storage in the electric power industry, governing licensing, connection, remuneration and operation.",
-          "菲律宾现在拥有关于电力工业能源储存的“第一套全面规则”,涉及许可证发放、连接、报酬和运营。"
         ]
       }
     },
@@ -561,106 +461,6 @@
       }
     },
     {
-      "t": "2026-12-09T11:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/09/swiss-lawmakers-move-to-preserve-minimum-payments-for-solar/",
-      "source": "pv magazine",
-      "title": "Swiss lawmakers move to preserve minimum payments for solar",
-      "url": "https://www.pv-magazine.com/2026/12/09/swiss-lawmakers-move-to-preserve-minimum-payments-for-solar/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Switzerland's Council of States has voted to retain minimum remuneration for solar installations up to 150 kW, while rejecting an electricity agreement with the European Union that would deepen the country's integration into the European power market. The post Swiss lawmakers move to preserve minimum payments for so…",
-      "zh": {
-        "title": [
-          "Swiss lawmakers move to preserve minimum payments for solar",
-          "瑞士立法者采取行动,维持太阳能最低支付额"
-        ],
-        "summary": [
-          "Switzerland's Council of States has voted to retain minimum remuneration for solar installations up to 150 kW, while rejecting an electricity agreement with the European Union that would deepen the country's integration into the European power market. The post Swiss lawmakers move to preserve minimum payments for so…",
-          "瑞士国务委员会已投票决定保留太阳能装置的最低报酬,最高可达150千瓦,同时反对与欧洲联盟签订电力协定,以深化该国融入欧洲电力市场。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-09T11:38:50.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/09/dualsun-showcases-residential-solar-module-resistant-to-5-cm-hailstones/",
-      "source": "pv magazine",
-      "title": "Dualsun showcases residential solar module resistant to 5 cm hailstones",
-      "url": "https://www.pv-magazine.com/2026/12/09/dualsun-showcases-residential-solar-module-resistant-to-5-cm-hailstones/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "The 500 W all-black TOPCon module features reinforced glass supplied by French manufacturer Aurys and a guaranteed minimum efficiency of 22.15%. It is undergoing certification to qualify for France’s reduced VAT rate of 5.5%, with commercial availability expected in February 2027. The post Dualsun showcases resident…",
-      "zh": {
-        "title": [
-          "Dualsun showcases residential solar module resistant to 5 cm hailstones",
-          "两光显示耐5厘米冰雹的住宅太阳能模块"
-        ],
-        "summary": [
-          "The 500 W all-black TOPCon module features reinforced glass supplied by French manufacturer Aurys and a guaranteed minimum efficiency of 22.15%. It is undergoing certification to qualify for France’s reduced VAT rate of 5.5%, with commercial availability expected in February 2027. The post Dualsun showcases resident…",
-          "由法国制造商Aurys提供的500瓦全黑色TOPCon模块装有加固玻璃和22.15%的保证最低效率。 正在接受认证,以获得法国降低的增值税率5.5 % , 预计2027年2月有商业供应。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-09T11:57:39.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/09/work-underway-on-262-mw-solar-plus-storage-project-in-romania/",
-      "source": "pv magazine",
-      "title": "Work underway on 262 MW solar-plus-storage project in Romania",
-      "url": "https://www.pv-magazine.com/2026/12/09/work-underway-on-262-mw-solar-plus-storage-project-in-romania/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Eurowind Energy and Enevo have started construction of a 262 MW solar project to be paired with a 110 MW/440 MWh battery energy storage system in southern Romania. The post Work underway on 262 MW solar-plus-storage project in Romania appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Work underway on 262 MW solar-plus-storage project in Romania",
-          "罗马尼亚262兆瓦太阳能加储存项目正在进行的工作"
-        ],
-        "summary": [
-          "Eurowind Energy and Enevo have started construction of a 262 MW solar project to be paired with a 110 MW/440 MWh battery energy storage system in southern Romania. The post Work underway on 262 MW solar-plus-storage project in Romania appeared first on pv magazine Global .",
-          "欧洲风能公司和Enevo公司已开始在罗马尼亚南部建造一个262兆瓦太阳能项目,配以110兆瓦/440兆瓦电池能源储存系统。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-09T12:27:16.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/09/peru-unveils-11-1-billion-power-and-grid-investment-pipeline/",
-      "source": "pv magazine",
-      "title": "Peru unveils $11.1 billion power and grid investment pipeline",
-      "url": "https://www.pv-magazine.com/2026/12/09/peru-unveils-11-1-billion-power-and-grid-investment-pipeline/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Peru's Ministry of Energy and Mines has presented an investment pipeline worth $11.083 billion, including 11 solar plants, five wind farms and 115 additional solar and wind projects with approved pre-operational studies. The post Peru unveils $11.1 billion power and grid investment pipeline appeared first on pv maga…",
-      "zh": {
-        "title": [
-          "Peru unveils $11.1 billion power and grid investment pipeline",
-          "秘鲁公布了111亿美元的电力和电网投资管道"
-        ],
-        "summary": [
-          "Peru's Ministry of Energy and Mines has presented an investment pipeline worth $11.083 billion, including 11 solar plants, five wind farms and 115 additional solar and wind projects with approved pre-operational studies. The post Peru unveils $11.1 billion power and grid investment pipeline appeared first on pv maga…",
-          "秘鲁能源和矿产部提出了价值11.083亿美元的投资管道,包括11个太阳能工厂、5个风力农场和115个新增的太阳能和风力项目,并核准了业务前研究。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-09T13:10:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/09/egypt-launches-1-gw-rooftop-solar-initiative-targeting-7000-factories/",
-      "source": "pv magazine",
-      "title": "Egypt launches 1 GW rooftop solar initiative targeting 7,000 factories",
-      "url": "https://www.pv-magazine.com/2026/12/09/egypt-launches-1-gw-rooftop-solar-initiative-targeting-7000-factories/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Egypt’s new five-year financing initiative for rooftop solar at factories offers subsidized loans and a 20-year power purchase agreement option through qualified energy developers. The post Egypt launches 1 GW rooftop solar initiative targeting 7,000 factories appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Egypt launches 1 GW rooftop solar initiative targeting 7,000 factories",
-          "埃及以7 000个工厂为目标的1个GW屋顶太阳能倡议"
-        ],
-        "summary": [
-          "Egypt’s new five-year financing initiative for rooftop solar at factories offers subsidized loans and a 20-year power purchase agreement option through qualified energy developers. The post Egypt launches 1 GW rooftop solar initiative targeting 7,000 factories appeared first on pv magazine Global .",
-          "埃及新的工厂屋顶太阳能五年融资倡议通过合格的能源开发商提供补贴贷款和20年电力购买协议选择。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-09T13:26:24.000Z",
       "id": "Utility Dive:https://www.utilitydive.com/news/heres-a-plan-to-save-texas-ratepayers-up-to-22-billion-in-transmission-co/876650/",
       "source": "Utility Dive",
@@ -677,46 +477,6 @@
         "summary": [
           "Texans deserve an answer to a simple question: Are we getting the best price for new infrastructure? Under current law, we never ask, says former PUCT chair Barry Smitherman.",
           "德克萨斯人应该回答一个简单的问题:我们是否得到了新基础设施的最佳价格? 根据现行法律,我们从来不问,前民联主席巴里·史密斯曼(Barry Smithrman)说。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-09T13:45:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/09/south-korean-utility-rewards-households-for-using-power-in-solar-hours/",
-      "source": "pv magazine",
-      "title": "South Korean utility rewards households for using power in solar hours",
-      "url": "https://www.pv-magazine.com/2026/12/09/south-korean-utility-rewards-households-for-using-power-in-solar-hours/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "Korea Electric Power Corp. (Kepco) says it will extend its midday appliance-cashback pilot into spring 2027, after launching a tariff that halves Jeju island's power prices during renewable surpluses. The post South Korean utility rewards households for using power in solar hours appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "South Korean utility rewards households for using power in solar hours",
-          "韩国公用事业奖励使用太阳能的家庭"
-        ],
-        "summary": [
-          "Korea Electric Power Corp. (Kepco) says it will extend its midday appliance-cashback pilot into spring 2027, after launching a tariff that halves Jeju island's power prices during renewable surpluses. The post South Korean utility rewards households for using power in solar hours appeared first on pv magazine Global .",
-          "韩国电力公司(Kepco)表示, 在推出将济州岛电力价格在可再生盈余期间减半的关税后,"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-09T14:05:07.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/09/voltec-unveils-framed-solar-module-weighing-just-7-5-kg/",
-      "source": "pv magazine",
-      "title": "Voltec unveils framed solar module weighing just 7.5 kg",
-      "url": "https://www.pv-magazine.com/2026/12/09/voltec-unveils-framed-solar-module-weighing-just-7-5-kg/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Voltec Solar’s new bifacial module weighs just 7.5 kg, including its beveled aluminum frame, and offers a power output of 160 W to 170 W. It measures 1,970 mm x 405 mm, features 36 G12R monocrystalline half-cut cells, and is available with RG4 or RG5 hail resistance ratings. The post Voltec unveils framed solar modu…",
-      "zh": {
-        "title": [
-          "Voltec unveils framed solar module weighing just 7.5 kg",
-          "伏特加揭开仅7.5公斤重的装饰太阳能舱"
-        ],
-        "summary": [
-          "Voltec Solar’s new bifacial module weighs just 7.5 kg, including its beveled aluminum frame, and offers a power output of 160 W to 170 W. It measures 1,970 mm x 405 mm, features 36 G12R monocrystalline half-cut cells, and is available with RG4 or RG5 hail resistance ratings. The post Voltec unveils framed solar modu…",
-          "伏尔特克太阳号的新双晶体模组只有7.5公斤,包括其贝形铝框架,输出功率为160 W至170 W。 它的功率为1 970毫米x405毫米,具有36个G12R单晶体半切细胞,并有RG4或RG5的抗力评分。"
         ]
       }
     },
@@ -781,26 +541,6 @@
       }
     },
     {
-      "t": "2026-12-09T15:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/09/germany-expects-renewables-to-supply-59-of-electricity-in-2026-2/",
-      "source": "pv magazine",
-      "title": "Germany expects renewables to supply 59% of electricity in 2026",
-      "url": "https://www.pv-magazine.com/2026/12/09/germany-expects-renewables-to-supply-59-of-electricity-in-2026-2/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "The German government forecasts 314.5 TWh of renewable electricity generation in 2026, up 7.9% year over year, with solar power output expected to reach 105.6 TWh and photovoltaic installations to add 18.5 GW. The post Germany expects renewables to supply 59% of electricity in 2026 appeared first on pv magazine Glob…",
-      "zh": {
-        "title": [
-          "Germany expects renewables to supply 59% of electricity in 2026",
-          "德国预计2026年可再生能源能提供59%的电力"
-        ],
-        "summary": [
-          "The German government forecasts 314.5 TWh of renewable electricity generation in 2026, up 7.9% year over year, with solar power output expected to reach 105.6 TWh and photovoltaic installations to add 18.5 GW. The post Germany expects renewables to supply 59% of electricity in 2026 appeared first on pv magazine Glob…",
-          "德国政府预测,2026年可再生能源发电为314.5 TW小时,年增长率为7.9%,预计太阳能发电量将达到105.6 TW小时,光伏发电装置将增加18.5 GW。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-09T15:29:08.000Z",
       "id": "Energy-Storage.news:https://www.energy-storage.news/monsson-on-romania-and-cee-bess-market-development-supplier-dynamics-and-building-in-house-capabilities/",
       "source": "Energy-Storage.news",
@@ -819,17 +559,297 @@
           "罗马尼亚的电网规模市场在过去几年中已成为欧洲最繁忙的市场之一,但是其早期的市场之一有什么观点和战略?"
         ]
       }
+    },
+    {
+      "t": "2026-12-10T03:49:02.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/new-south-wales-picks-7-1gw-renewables-12-3gwh-long-duration-storage-in-australian-states-record-breaking-tenders/",
+      "source": "Energy-Storage.news",
+      "title": "New South Wales picks 7.1GW renewables, 12.3GWh long-duration storage in Australian state’s ‘record-breaking’ tenders",
+      "url": "https://www.energy-storage.news/new-south-wales-picks-7-1gw-renewables-12-3gwh-long-duration-storage-in-australian-states-record-breaking-tenders/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "New South Wales selected record volumes of wind and solar PV alongside 12.3GWh of long-duration energy storage for support in its most recent tenders.",
+      "zh": {
+        "title": [
+          "New South Wales picks 7.1GW renewables, 12.3GWh long-duration storage in Australian state’s ‘record-breaking’ tenders",
+          "新南威尔士州在澳大利亚州 \" 破纪录 \" 招标书中挑选7.1GW可再生能源,12.3GWh长期储存"
+        ],
+        "summary": [
+          "New South Wales selected record volumes of wind and solar PV alongside 12.3GWh of long-duration energy storage for support in its most recent tenders.",
+          "新南威尔士州在最近的投标中选择了风能和太阳能光电池与长期能源储存12.3千兆瓦时作为支持。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T06:03:27.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/global-energy-storage-cost-reductions-slow-sharply-in-2026-as-lithium-ion-prices-rise-bnef/",
+      "source": "Energy-Storage.news",
+      "title": "Global energy storage cost reductions slow sharply in 2026 as lithium-ion prices rise: BNEF",
+      "url": "https://www.energy-storage.news/global-energy-storage-cost-reductions-slow-sharply-in-2026-as-lithium-ion-prices-rise-bnef/",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "summary": "Global average prices for turnkey battery energy storage systems (BESS) fell by just 9% year-on-year in 2026.",
+      "zh": {
+        "title": [
+          "Global energy storage cost reductions slow sharply in 2026 as lithium-ion prices rise: BNEF",
+          "随着锂离子价格上涨,2026年全球能源储存成本大幅下降:"
+        ],
+        "summary": [
+          "Global average prices for turnkey battery energy storage systems (BESS) fell by just 9% year-on-year in 2026.",
+          "全球统包电池能源储存系统(BESS)的平均价格在2026年同比仅下降了9%。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T09:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/10/nicaragua-targets-100-mw-of-battery-storage-capacity-by-june-2027/",
+      "source": "pv magazine",
+      "title": "Nicaragua targets 100 MW of battery storage capacity by June 2027",
+      "url": "https://www.pv-magazine.com/2026/12/10/nicaragua-targets-100-mw-of-battery-storage-capacity-by-june-2027/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "Nicaragua plans to install 100 MW of battery energy storage systems (BESS) by June 2027, with six-and-a-half-hour discharge duration, as the government also targets nearly 400 MW of installed solar capacity by 2027-28. The post Nicaragua targets 100 MW of battery storage capacity by June 2027 appeared first on pv ma…",
+      "zh": {
+        "title": [
+          "Nicaragua targets 100 MW of battery storage capacity by June 2027",
+          "到2027年6月,尼加拉瓜的目标是100兆瓦电池储存容量"
+        ],
+        "summary": [
+          "Nicaragua plans to install 100 MW of battery energy storage systems (BESS) by June 2027, with six-and-a-half-hour discharge duration, as the government also targets nearly 400 MW of installed solar capacity by 2027-28. The post Nicaragua targets 100 MW of battery storage capacity by June 2027 appeared first on pv ma…",
+          "尼加拉瓜计划到2027年6月安装100兆瓦电池能源储存系统,并有6个半小时的放电时间,因为政府也的目标是到2027-28年安装近400兆瓦的太阳能能力。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T10:13:24.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/kyon-starts-building-200mwh-battery-in-germany-alight-building-60mwh-in-finland/",
+      "source": "Energy-Storage.news",
+      "title": "Kyon starts building 200MWh battery in Germany; Alight building 60MWh in Finland",
+      "url": "https://www.energy-storage.news/kyon-starts-building-200mwh-battery-in-germany-alight-building-60mwh-in-finland/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "IPPs Kyon Energy and Alight have launched construction on large-scale BESS projects in Germany and Finland.",
+      "zh": {
+        "title": [
+          "Kyon starts building 200MWh battery in Germany; Alight building 60MWh in Finland",
+          "Kyon开始在德国建造200兆瓦电池; Aight 建筑在芬兰建造60兆瓦电池"
+        ],
+        "summary": [
+          "IPPs Kyon Energy and Alight have launched construction on large-scale BESS projects in Germany and Finland.",
+          "IPPs Kyon能源和灯光公司在德国和芬兰启动了大规模BESS项目的建设。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T10:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/10/german-study-puts-co-located-battery-revenues-within-4-of-standalone/",
+      "source": "pv magazine",
+      "title": "German study puts co-located battery revenues within 4% of standalone",
+      "url": "https://www.pv-magazine.com/2026/12/10/german-study-puts-co-located-battery-revenues-within-4-of-standalone/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "German energy marketer Suena Energy found that co-located solar-plus-storage projects generated revenues just 3.9% below those of standalone batteries in the 12 months to June 2026, with real-time generation data helping improve returns. The post German study puts co-located battery revenues within 4% of standalone…",
+      "zh": {
+        "title": [
+          "German study puts co-located battery revenues within 4% of standalone",
+          "德国的研究将共用电池收入置于独立发电收入的4%之内。"
+        ],
+        "summary": [
+          "German energy marketer Suena Energy found that co-located solar-plus-storage projects generated revenues just 3.9% below those of standalone batteries in the 12 months to June 2026, with real-time generation data helping improve returns. The post German study puts co-located battery revenues within 4% of standalone…",
+          "德国能源销售商Suena Energy发现,在2026年6月之前的12个月里,共用太阳能加储存项目的收益仅比独立电池的收益低3.9%,实时发电数据有助于提高回报率。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T10:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/10/masdar-inks-ppa-for-400-mw-floating-pv-project-in-malaysia/",
+      "source": "pv magazine",
+      "title": "Masdar inks PPA for 400 MW floating PV project in Malaysia",
+      "url": "https://www.pv-magazine.com/2026/12/10/masdar-inks-ppa-for-400-mw-floating-pv-project-in-malaysia/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The floating solar array will be built on the reservoir home to the 944 MW Murum hydropower plant in the Malaysian state of Sarawak. The post Masdar inks PPA for 400 MW floating PV project in Malaysia appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Masdar inks PPA for 400 MW floating PV project in Malaysia",
+          "马来西亚400兆瓦浮动光电池项目的Masdar油墨PPA"
+        ],
+        "summary": [
+          "The floating solar array will be built on the reservoir home to the 944 MW Murum hydropower plant in the Malaysian state of Sarawak. The post Masdar inks PPA for 400 MW floating PV project in Malaysia appeared first on pv magazine Global .",
+          "漂浮太阳能阵列将建在马来西亚沙捞越州944兆瓦穆鲁姆水电站的水库内。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T11:05:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/10/swiss-manufacturer-installs-115-kwp-adaptive-solar-facade-at-new-factory/",
+      "source": "pv magazine",
+      "title": "Swiss manufacturer installs 115 kW adaptive solar facade at new factory",
+      "url": "https://www.pv-magazine.com/2026/12/10/swiss-manufacturer-installs-115-kwp-adaptive-solar-facade-at-new-factory/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Swiss pressure measurement technology company Keller Pressure has installed a 115 kWp adaptive solar facade at its new production facility in Winterthur, Switzerland, featuring 3,488 movable back-contact photovoltaic modules across up to 1,300 m². The post Swiss manufacturer installs 115 kW adaptive solar facade at…",
+      "zh": {
+        "title": [
+          "Swiss manufacturer installs 115 kW adaptive solar facade at new factory",
+          "瑞士制造商在新工厂安装了115千瓦适应性太阳能外观"
+        ],
+        "summary": [
+          "Swiss pressure measurement technology company Keller Pressure has installed a 115 kWp adaptive solar facade at its new production facility in Winterthur, Switzerland, featuring 3,488 movable back-contact photovoltaic modules across up to 1,300 m². The post Swiss manufacturer installs 115 kW adaptive solar facade at…",
+          "瑞士压力测量技术公司Keller Storage在其位于瑞士Winterthur的新生产设施安装了一个115千瓦普适应性太阳能外观,其外观有3 488个可移动的后接触光伏模块,范围高达1 300平方米。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T11:08:38.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/utility-ppc-group-brings-greeces-first-4-hour-duration-large-scale-bess-online/",
+      "source": "Energy-Storage.news",
+      "title": "Utility PPC Group brings Greece’s first 4-hour duration large-scale BESS online",
+      "url": "https://www.energy-storage.news/utility-ppc-group-brings-greeces-first-4-hour-duration-large-scale-bess-online/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Greece’s largest electric utility company has brought the southern European country’s first 4-hour duration large-scale battery energy storage system (BESS) into operation.",
+      "zh": {
+        "title": [
+          "Utility PPC Group brings Greece’s first 4-hour duration large-scale BESS online",
+          "将希腊第一个四小时的大规模BESS连线"
+        ],
+        "summary": [
+          "Greece’s largest electric utility company has brought the southern European country’s first 4-hour duration large-scale battery energy storage system (BESS) into operation.",
+          "希腊最大的电力公用事业公司使南欧国家的第一个4小时的大规模电池能源储存系统投入运行。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T11:35:37.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/10/eu-targets-solar-inverters-in-push-to-cut-high-risk-dependencies/",
+      "source": "pv magazine",
+      "title": "EU targets solar inverters in push to cut high-risk dependencies",
+      "url": "https://www.pv-magazine.com/2026/12/10/eu-targets-solar-inverters-in-push-to-cut-high-risk-dependencies/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The European Commission has named inverters as one of two supply chains needing faster action under its new DiversifyEU package, citing dependency of 80% for solar inverters and 60% for battery storage inverters. The post EU targets solar inverters in push to cut high-risk dependencies appeared first on pv magazine…",
+      "zh": {
+        "title": [
+          "EU targets solar inverters in push to cut high-risk dependencies",
+          "欧盟的目标是太阳能反向器,以降低高风险依赖度"
+        ],
+        "summary": [
+          "The European Commission has named inverters as one of two supply chains needing faster action under its new DiversifyEU package, citing dependency of 80% for solar inverters and 60% for battery storage inverters. The post EU targets solar inverters in push to cut high-risk dependencies appeared first on pv magazine…",
+          "欧盟委员会将反向转换器命名为两个供应链之一,需要在其新的多样化欧盟一揽子计划下采取更快的行动,理由是对太阳能反向转换器的依赖率为80%,对电池反向储存器的依赖率为60%。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T11:45:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/10/chile-receives-11-bids-in-2-6-twh-annual-electricity-tender-2/",
+      "source": "pv magazine",
+      "title": "Chile receives 11 bids in 2.6 TWh annual electricity tender",
+      "url": "https://www.pv-magazine.com/2026/12/10/chile-receives-11-bids-in-2-6-twh-annual-electricity-tender-2/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "Chile's 2026/01 electricity supply tender seeks 2,625 GWh per year for regulated customers under 15-year contracts starting in 2029 and 2030, with battery storage eligible to back supply obligations. The post Chile receives 11 bids in 2.6 TWh annual electricity tender appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Chile receives 11 bids in 2.6 TWh annual electricity tender",
+          "智利在2.6 TWH年度电力招标中收到11份投标"
+        ],
+        "summary": [
+          "Chile's 2026/01 electricity supply tender seeks 2,625 GWh per year for regulated customers under 15-year contracts starting in 2029 and 2030, with battery storage eligible to back supply obligations. The post Chile receives 11 bids in 2.6 TWh annual electricity tender appeared first on pv magazine Global .",
+          "智利2026/01年电力供应招标每年为2029年和2030年开始的15年合同下的受监管客户寻求2 625千兆瓦小时,电池储存有资格背负供应义务。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T13:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/10/australias-edify-energy-wins-3-8-gwh-across-state-tenders/",
+      "source": "pv magazine",
+      "title": "Australia’s Edify Energy wins 3.8 GWh across state tenders",
+      "url": "https://www.pv-magazine.com/2026/12/10/australias-edify-energy-wins-3-8-gwh-across-state-tenders/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Australian renewable energy developer Edify Energy has secured four long-term energy service agreements in New South Wales, covering 540 MW of solar and battery projects with 3,785 MWh of storage capacity. The post Australia’s Edify Energy wins 3.8 GWh across state tenders appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Australia’s Edify Energy wins 3.8 GWh across state tenders",
+          "澳大利亚的爱迪菲能源公司在各州招标中赢得3.8千兆瓦"
+        ],
+        "summary": [
+          "Australian renewable energy developer Edify Energy has secured four long-term energy service agreements in New South Wales, covering 540 MW of solar and battery projects with 3,785 MWh of storage capacity. The post Australia’s Edify Energy wins 3.8 GWh across state tenders appeared first on pv magazine Global .",
+          "澳大利亚可再生能源开发商Edify Energy在新南威尔士签订了四项长期能源服务协议,涵盖540兆瓦太阳能和电池项目,储存容量为3 785兆瓦。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T13:32:52.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/otero-county-approves-up-to-us468-million-in-bonds-for-two-nextera-bess-projects-in-new-mexico/",
+      "source": "Energy-Storage.news",
+      "title": "Otero County approves up to US$468 million in bonds for two NextEra BESS projects in New Mexico",
+      "url": "https://www.energy-storage.news/otero-county-approves-up-to-us468-million-in-bonds-for-two-nextera-bess-projects-in-new-mexico/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The Otero County Commission has approved industrial revenue bonds worth up to US$468 million to support construction of two energy storage projects south of Alamogordo, New Mexico, US, both developed by NextEra Energy.",
+      "zh": {
+        "title": [
+          "Otero County approves up to US$468 million in bonds for two NextEra BESS projects in New Mexico",
+          "Otero县批准为新墨西哥州的两个FextEra BESS项目提供高达4.68亿美元的债券"
+        ],
+        "summary": [
+          "The Otero County Commission has approved industrial revenue bonds worth up to US$468 million to support construction of two energy storage projects south of Alamogordo, New Mexico, US, both developed by NextEra Energy.",
+          "Otero县委员会批准了价值高达4.68亿美元的工业收入债券,以支持美国新墨西哥州Alamogordo以南的两个能源储存项目,这两个项目都是由NextEra能源公司开发的。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T15:21:52.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/10/masdar-secures-0-02485-kwh-tariff-for-dubai-solar-plus-storage-project/",
+      "source": "pv magazine",
+      "title": "Masdar secures $0.02485/kWh tariff for Dubai solar-plus-storage project",
+      "url": "https://www.pv-magazine.com/2026/12/10/masdar-secures-0-02485-kwh-tariff-for-dubai-solar-plus-storage-project/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "The seventh phase of the Mohammed bin Rashid Al Maktoum Solar Park will combine 3.2 GW of solar capacity with a 1.6 GW battery energy storage system. The post Masdar secures $0.02485/kWh tariff for Dubai solar-plus-storage project appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Masdar secures $0.02485/kWh tariff for Dubai solar-plus-storage project",
+          "Masdar公司为迪拜太阳能加储存项目提供0.02485/kWh的关税"
+        ],
+        "summary": [
+          "The seventh phase of the Mohammed bin Rashid Al Maktoum Solar Park will combine 3.2 GW of solar capacity with a 1.6 GW battery energy storage system. The post Masdar secures $0.02485/kWh tariff for Dubai solar-plus-storage project appeared first on pv magazine Global .",
+          "Mohammed bin Rashid Al Maktoum太阳能园区第七阶段将把3.2千兆瓦太阳能与1.6千兆瓦电池能源储存系统结合起来。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-10T16:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/10/rystad-forecasts-159-gw-of-new-battery-storage-and-462-gw-of-solar-in-2027/",
+      "source": "pv magazine",
+      "title": "Rystad forecasts 159 GW of new battery storage and 462 GW of solar in 2027",
+      "url": "https://www.pv-magazine.com/2026/12/10/rystad-forecasts-159-gw-of-new-battery-storage-and-462-gw-of-solar-in-2027/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Rystad Energy says it expects 159 GW of new battery storage and 462 GW of solar capacity additions worldwide in 2027, while rising battery penetration reshapes electricity price patterns and data centers drive two-thirds of new US power demand. The post Rystad forecasts 159 GW of new battery storage and 462 GW of so…",
+      "zh": {
+        "title": [
+          "Rystad forecasts 159 GW of new battery storage and 462 GW of solar in 2027",
+          "Rystad预测2027年新电池储存159千兆瓦,太阳能462千兆瓦"
+        ],
+        "summary": [
+          "Rystad Energy says it expects 159 GW of new battery storage and 462 GW of solar capacity additions worldwide in 2027, while rising battery penetration reshapes electricity price patterns and data centers drive two-thirds of new US power demand. The post Rystad forecasts 159 GW of new battery storage and 462 GW of so…",
+          "Rystad Energy说,它预计2027年全世界有159个新电池储存和462个太阳能容量增加,而不断上升的电池渗透则改变了电力价格模式,数据中心驱动美国新电力需求的三分之二。"
+        ]
+      }
     }
   ],
   "derived": {
     "authority": "derived",
-    "items": 40,
+    "items": 41,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 8,
-      "technology": 3,
-      "capital": 7,
+      "policy": 9,
+      "technology": 4,
+      "capital": 6,
       "grid": 22
     },
     "sourceStatus": [
@@ -855,7 +875,7 @@
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 8
+        "items": 9
       }
     ]
   },
@@ -864,6 +884,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:821524c8fbed72afa85aa940b88a9c863b7a5b316d9a586752e64dee1bde46d9",
-  "envelopeChecksum": "sha256:bbcca166adc62a4e338748e4f77e55e713710b0867f6bae3d152575ebded4889"
+  "contentChecksum": "sha256:67ead10bb3bfdaf5b9d0319665f43e81a2a057c9491f7fc10b7c6376c67f2f9b",
+  "envelopeChecksum": "sha256:0f1140873a176dbfef023908c325381a22abc9505828834548e5697bf4bf671c"
 }
