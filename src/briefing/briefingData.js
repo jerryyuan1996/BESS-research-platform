@@ -11,5 +11,7 @@
    of the moment it is imported.
    --------------------------------------------------------------------------- */
 import { briefingFromDisk } from './disk.js';
+import { deskProjection } from './model.js';
 
 export const BRIEFING = await briefingFromDisk();
+export const DESK = deskProjection(BRIEFING);

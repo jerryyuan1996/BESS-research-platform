@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { POLICY_SHIFT, SHIFT_TYPE, CHANNEL, EVIDENCE_LABEL } from '../src/news/policyShift.js';
+import { POLICY_SHIFT, SHIFT_TYPE, CHANNEL, EVIDENCE_LABEL, WATCH_MODE, WATCH_SOURCES } from '../src/news/policyShift.js';
 import { viewFiles } from '../src/markets/viewRegistry.js';
 import { DIMENSIONS } from '../src/governance/investability.js';
 
@@ -13,8 +13,10 @@ test('every policy-shift entry names a real trigger and is complete in both lang
 		assert.ok(SHIFT_TYPE[entry.type], id + ': known shift type');
 		assert.ok(EVIDENCE_LABEL[entry.evidence], id + ': evidence is strong, fair or thin');
 		for (const field of ['shift', 'channel', 'forStorage', 'against', 'changeIt']) assert.ok(pair(entry[field]), id + '.' + field);
-		/* A closing event sits on the risk watch, not the bell. */
-		assert.notEqual(triggers.get(id).direction, 'down', id + ' is not a closing event');
+		assert.ok(WATCH_MODE[entry.mode], id + ': known review state');
+		assert.equal(Boolean(triggers.get(id).outcome), entry.mode === 'result', id);
+		assert.ok(entry.refs.length > 0, id + ': source required');
+		for (const ref of entry.refs) { assert.ok(pair(WATCH_SOURCES[ref].label)); assert.equal(new URL(WATCH_SOURCES[ref].url).protocol, 'https:'); }
 	}
 });
 

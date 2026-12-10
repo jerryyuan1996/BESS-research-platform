@@ -370,8 +370,8 @@
       "kind": "event",
       "market": "ercot",
       "label": [
-        "Verified executable toll, cost or acquisition terms that justify a fresh target test",
-        "取得可核验、可执行的租赁、成本或收购条件，足以支持重新测算是否达标"
+        "Reprice a site when a firm toll, build cost or acquisition price is available",
+        "取得可执行的租金、建设成本或收购价后再重估站点"
       ],
       "expected": null,
       "watches": [
@@ -379,16 +379,24 @@
         "revenueCertainty"
       ],
       "direction": "up",
-      "source": "decision-profile",
-      "effect": null
+      "source": {
+        "publisher": "ERCOT",
+        "url": "https://www.ercot.com/files/docs/2026/11/06/MORA_February_2027.pdf",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "The winter report measures system adequacy. No executable project terms accompany this review. Obtain project-specific terms, net node revenues, fees and credit support.",
+        "冬季报告衡量系统充裕度，本轮未取得可执行的项目商务条款。 取得项目条款、节点净收入、各项费用及对手方增信。"
+      ]
     },
     {
       "id": "ercot-february-2027-mora",
       "kind": "event",
       "market": "ercot",
       "label": [
-        "February 2027 MORA: review winter adequacy and battery availability",
-        "2027年2月资源充裕度月报：复核冬季供需与电池可用性"
+        "February winter adequacy outlook published",
+        "2027 年 2 月冬季充裕度报告已发布"
       ],
       "expected": "2026-12-04",
       "watches": [
@@ -398,14 +406,21 @@
       "direction": "either",
       "source": {
         "publisher": "ERCOT",
-        "url": "https://www.ercot.com/files/docs/2026/11/06/MORA_January_2027.pdf",
+        "url": "https://www.ercot.com/files/docs/2026/11/06/MORA_February_2027.pdf",
         "access": "opened"
       },
       "note": [
-        "ERCOT targets each MORA for the first Friday of the month, two months ahead of the reporting month, as the January 2027 MORA states; the first Friday of December 2026 is 4 December. It informs demand and saturation; it is not evidence of a toll price.",
-        "据2027年1月资源充裕度月报所述，ERCOT计划于每月第一个星期五发布月报，提前两个月覆盖报告月份；2026年12月的第一个星期五为12月4日。该报告反映需求与饱和程度，但不能作为租赁价格的依据。"
+        "Compare node-level net spreads and replenishment costs with a firm toll quote.",
+        "对比节点净价差、两次放电之间的补电成本和实盘租赁报价。"
       ],
-      "effect": null
+      "effect": null,
+      "outcome": {
+        "on": "2026-12-04",
+        "text": [
+          "ERCOT’s 4 December report puts February’s highest emergency-alert probability at 1.46% in the hour ending 08:00 CST, followed by 1.30% at 22:00.",
+          "12 月 4 日发布的报告预计，2 月触发紧急警报概率最高的是美国中部标准时间早上 8 点结束的时段，为 1.46%；晚上 10 点结束的时段为 1.30%。"
+        ]
+      }
     },
     {
       "id": "ercot-january-2027-mora",

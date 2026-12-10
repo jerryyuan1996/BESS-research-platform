@@ -364,8 +364,8 @@
       "kind": "event",
       "market": "ro",
       "label": [
-        "A new regulatory order on connection allocation or guarantees",
-        "关于并网分配或保函的新监管法令"
+        "Network allocation and connection guarantees",
+        "电网容量分配及接入担保"
       ],
       "expected": null,
       "watches": [
@@ -373,36 +373,55 @@
         "capitalAtRisk"
       ],
       "direction": "either",
-      "source": "anre",
-      "effect": null
+      "source": {
+        "publisher": "Transelectrica",
+        "url": "https://www.transelectrica.ro/documents/10179/22805497/Procedur%C4%83%20privind%2Balocarea%2Bcapacit%C4%83%C5%A3ii%2Bre%C5%A3elei%2Belectrice%2Bactualizat%C4%83_iunie%2B2026.pdf/a169cf30-2534-4d75-80dd-cc52d86dc9e3",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "The transmission operator publishes an allocation procedure. The next material change is an operative order affecting a target’s allocation or guarantee. Verify the latest operator notice, guarantee expiry and individual connection agreement.",
+        "输电运营商已公布分配程序。后续应跟踪会改变站点容量或担保责任的生效指令。 核查运营商最新通知、担保到期日及站点接入协议。"
+      ]
     },
     {
       "id": "ro-grant-call-close",
       "kind": "event",
       "market": "ro",
       "label": [
-        "Confirm the amended storage-grant call closing date",
-        "确认储能补贴申报的修订截止日期"
+        "Standalone battery grant applications closed on 15 November",
+        "独立储能补助申请已于 11 月 15 日截止"
       ],
       "expected": null,
       "watches": [
         "assetReturn"
       ],
       "direction": "either",
-      "source": "decision-profile",
+      "source": {
+        "publisher": "Energy Minister",
+        "url": "https://www.g4media.ro/wp-content/uploads/2026/12/Raport-de-activitate-Ministrul-Energiei-21-oct-4-dec.pdf",
+        "access": "opened"
+      },
       "effect": null,
       "note": [
-        "The previously stored 30 October 2026 closing date may have been amended. The official amendment was not verified in this review; no replacement date or award is asserted.",
-        "此前记录的2026年10月30日截止日期可能已被修订；本轮尚未核实官方修订，不断言新的截止日期或授予结果。"
-      ]
+        "Match the official award and payment schedule to the project, then verify change-of-control consent.",
+        "将正式授标与拨款计划对应到具体项目，并核查控制权变更同意。"
+      ],
+      "outcome": {
+        "on": "2026-11-15",
+        "text": [
+          "The minister’s activity report confirms that applications for the €150 million programme were extended to 15 November 2026.",
+          "能源部长工作报告确认，1.5 亿欧元独立储能补助计划的申报期限已延至 2026 年 11 月 15 日。"
+        ]
+      }
     },
     {
       "id": "ro-grant-status-review",
       "kind": "event",
       "market": "ro",
       "label": [
-        "Analyst checkpoint: grant rules and eligibility",
-        "分析师复核：补贴规则及资格"
+        "Project eligibility review remains open",
+        "目标项目的补助资格仍待复核"
       ],
       "expected": "2026-11-30",
       "watches": [
@@ -411,13 +430,13 @@
       ],
       "direction": "either",
       "source": {
-        "publisher": "Ministry of Energy",
-        "url": "https://energie.gov.ro/lansare-apel-sprijinirea-investitiilor-in-dezvoltarea-instalatiilor-autonome-stand-alone-de-stocare-in-baterii-a-energiei-electrice-cu-finantare-din-fondul-pentru-modernizare-p/",
-        "access": "search-summary"
+        "publisher": "Energy Minister",
+        "url": "https://www.g4media.ro/wp-content/uploads/2026/12/Raport-de-activitate-Ministrul-Energiei-21-oct-4-dec.pdf",
+        "access": "opened"
       },
       "note": [
-        "Internal review date, not an official closing or result date. The original 30 October closing date and a reported extension require an accessible official amendment; retrieval failures do not prove no award exists. Confirm target award and payment separately.",
-        "此为内部复核日，并非官方截止或结果日期。原10月30日截止日期及所传延期须由可读取的官方修订文件核实；读取失败不能证明没有授予。另行确认目标项目授予和支付。"
+        "The national filing deadline is now evidenced. The 30 November entry is the analyst’s project review, and this review contains no award for a specific target. Check the beneficiary, eligible spend, payment dates, clawbacks and change of control.",
+        "全国申报截止日已有依据。11 月 30 日记录是内部项目复核，本轮未取得目标项目的授标文件。 核对受益人、合格支出、付款日期、追缴及控制权变更条款。"
       ],
       "effect": null
     },
@@ -426,8 +445,8 @@
       "kind": "event",
       "market": "ro",
       "label": [
-        "Verify target grant eligibility and a priced floor agreement",
-        "核实目标补贴资格及已报价的保底协议"
+        "Project grant and executable revenue floor",
+        "项目补助及可执行的收入保底"
       ],
       "expected": null,
       "watches": [
@@ -436,13 +455,13 @@
       ],
       "direction": "either",
       "source": {
-        "publisher": "Contract counterparty",
-        "url": "https://www.gen-igroup.com/news/gen-i-and-rpower-sign-long-term-optimisation-agreement-for-one-of-romania-s-largest-battery-energy-storage-projects/",
+        "publisher": "Energy Minister",
+        "url": "https://www.g4media.ro/wp-content/uploads/2026/12/Raport-de-activitate-Ministrul-Energiei-21-oct-4-dec.pdf",
         "access": "opened"
       },
       "note": [
-        "Seek the actual award and complete floor amount, term, share, fees, credit, performance and termination terms. The 31 January 2027 analyst stop review requires an identifiable target and executable terms; otherwise submit Pass for this route.",
-        "取得实际补贴授予及完整保底金额、期限、分成、费用、信用、履约和终止条款。2027年1月31日分析师截止复核须有明确目标和可执行条款，否则提交该路线的放弃建议。"
+        "The grant programme subsidises investment. A commercial revenue floor requires a separate counterparty commitment. Obtain the executed grant and offtake terms, security, performance deductions and termination rights.",
+        "补助针对投资支出，经营收入保底需由交易对手另行承诺。 取得已签补助及承购条款、增信、履约扣减与解约安排。"
       ],
       "effect": null
     }

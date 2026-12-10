@@ -375,7 +375,9 @@ function closing(shot, { values }) {
     station({ title: W(shot.question, values), time: 'dusk', batteries: 2, future: 3 }),
     h('ul', { class: 'ercot-cards' },
       [lb.more, lb.quantities, lb.drrs, lb.queue].map(p => h('li', { class: 'ercot-card ercot-future' }, h('small', {}, W(lb.pending, values)), h('br', {}), W(p, values))),
-      lb.event ? h('li', { class: 'ercot-card ercot-next', 'data-step': 'trigger' }, h('small', {}, W(lb.next, values)), h('br', {}), W(lb.event, values)) : null));
+      values.nextEvent ? h('li', { class: 'ercot-card ercot-next', 'data-step': 'trigger' },
+        h('small', {}, values.nextEventDate ? W(lb.next, values) : L(['Next evidence to check', '下一项待核证据'])),
+        h('br', {}), values.nextEventDate && lb.event ? W(lb.event, values) : L(values.nextEvent)) : null));
 }
 
 export const scenes = {

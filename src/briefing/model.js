@@ -262,8 +262,25 @@ export function designProjection(briefing){
   };
 }
 
+export function deskProjection({ builtAt, queue, reviewStatus = [] }){
+  return {
+    builtAt,
+    queue: queue.map(({ kind, market, text, path, archetype }) => ({
+      kind, market, text, path, ...(kind === 'disagreement' ? { archetype } : {}),
+    })),
+    reviewStatus: reviewStatus.map(({ market, latestObservation, lastAnalysedSnapshot, approvedStrategyVersion, lastApprovedChange, status }) => ({
+      market, latestObservation, lastAnalysedSnapshot, approvedStrategyVersion, lastApprovedChange, status,
+    })),
+  };
+}
+
 export function homeProjection(briefing){
   const { queue, reviewStatus = [], returnGrades = {}, ...rest } = briefing;
+  // Market briefs display the five newest changes for each market. Keep their
+  // shared news items once. The full chronology stays in the analyst briefing.
+  const displayedChanges = new Set(Object.keys(briefing.markets).flatMap(marketId =>
+    briefing.changes.filter(c => c.market === marketId || c.markets?.includes(marketId)).slice(0, 5)));
+  rest.changes = briefing.changes.filter(c => displayedChanges.has(c));
   /* A page prints the grade and its rank; the return ranked is already on the card. */
   rest.returnGrades = Object.fromEntries(Object.entries(returnGrades).map(([id, by]) => [id, Object.fromEntries(
     Object.entries(by).map(([investor, g]) => [investor, { grade: g.grade, rank: g.rank, count: g.count }]))]));

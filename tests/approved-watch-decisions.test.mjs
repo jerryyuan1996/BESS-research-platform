@@ -1,3 +1,4 @@
+import { policyShiftFor } from '../src/news/policyShift.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -65,10 +66,12 @@ test('internal checkpoints and proposed external results remain separate and can
   ]) {
     const item = trigger(market, id);
     assert.equal(item.expected, '2026-11-30');
-    assert.match(item.label[0], /Analyst checkpoint/);
+    assert.equal(policyShiftFor(id).mode, 'internal');
+    assert.equal(item.effect, null);
     assert.match(item.note[0], /not an official/i);
   }
   assert.equal(trigger('ro', 'ro-grant-call-close').expected, null);
+  assert.equal(trigger('ro', 'ro-grant-call-close').outcome.on, '2026-11-15');
   const review = trigger('pjm', 'pjm-rbp-participation-review');
   const results = trigger('pjm', 'pjm-rbp-proposed-results');
   assert.equal(review.expected, '2027-03-31');
@@ -76,8 +79,8 @@ test('internal checkpoints and proposed external results remain separate and can
   assert.match(review.note[0], /analyst-approved continuation/);
   assert.equal(results.expected, '2027-05-10');
   assert.match(results.label[0], /Proposed/);
-  assert.match(results.note[0], /not a confirmed target award date/);
-  assert.match(results.note[0], /automatically/);
+  assert.equal(policyShiftFor(results.id).mode, 'proposed');
+  assert.equal(results.effect, null);
   for (const entry of approved.filter(entry => entry.path.startsWith('triggers.'))) {
     assert.equal(entry.to.effect, null);
     assert.equal(isRule(entry.to), false);

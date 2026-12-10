@@ -158,3 +158,10 @@
   .nw-shift-bar { flex-direction:column; min-height:0; }
   .nw-shift-seg { flex-grow:0!important; }
 }
+
+.nw-review-detail { margin-block: .4rem; }
+.nw-review-detail summary { cursor: pointer; font-size: .88em; }
+.nw-cal-item .nw-review-detail { grid-column: 1 / -1; }
+.nw-reviewed-sources { line-height: 1.6; overflow-wrap: anywhere; }
+.nw-reviewed-sources a { text-decoration: underline; text-underline-offset: .15em; }
+.nw-review-detail .nw-shift { margin-block: .6rem; }

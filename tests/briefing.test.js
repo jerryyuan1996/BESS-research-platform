@@ -264,7 +264,9 @@ test('a stored return grade the model no longer gives is queued, and the analyst
 
 test('the page and the digest read one computation', async () => {
   const text = await briefingModule(REPO, NOW);
-  const fromPlugin = JSON.parse(text.replace(/^export const BRIEFING = /, '').replace(/;\n$/, ''));
+  const { BRIEFING: fromPlugin, DESK } = await import('data:text/javascript;base64,' + Buffer.from(text).toString('base64'));
+  assert.deepEqual(DESK.queue.map(q => q.text), fromPlugin.queue.map(q => q.text));
+  assert.deepEqual(DESK.reviewStatus.map(r => r.status), fromPlugin.reviewStatus.map(r => r.status));
   assert.deepEqual(fromPlugin, JSON.parse(JSON.stringify(await briefingFromDisk({ now: NOW }))));
   const digest = renderDigest(await briefing());
   for (const heading of ['## What changed in the last 7 days', '## What\'s coming in 90 days', '## What to build', '## Your next actions', '## Analyst queue',
@@ -308,6 +310,10 @@ test('the home page carries the briefing less the queue\'s words, and /desk is a
   assert.equal(home.queueSummary.total, b.queue.length);
   assert.equal(Object.values(home.queueSummary.byKind).reduce((a, c) => a + c, 0), b.queue.length);
   assert.deepEqual(home.lenses, b.lenses);
+  for (const id of Object.keys(b.markets)) {
+    const forMarket = c => c.market === id || c.markets?.includes(id);
+    assert.deepEqual(home.changes.filter(forMarket).slice(0, 5), b.changes.filter(forMarket).slice(0, 5));
+  }
   assert.deepEqual(parseRoute('/desk'), { name: 'desk', region: null });
 });
 
