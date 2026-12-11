@@ -13,10 +13,10 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-10T23:01:10.662Z",
+  "fetchedAt": "2026-12-11T23:43:08.790Z",
   "coverage": {
-    "from": "2025-12-11T00:00:00.000Z",
-    "to": "2026-12-11T22:00:00.000Z",
+    "from": "2025-12-12T00:00:00.000Z",
+    "to": "2026-12-12T22:00:00.000Z",
     "resolution": "PT60M",
     "points": 8783
   },
@@ -31,16 +31,6 @@
   "derived": null,
   "arbitrage": null,
   "daily": [
-    {
-      "d": "2025-12-11",
-      "n": 24,
-      "mean": 6.28,
-      "min": 4.32,
-      "max": 9.9,
-      "spread": 6.28,
-      "charge": null,
-      "discharge": 6.28
-    },
     {
       "d": "2025-12-12",
       "n": 24,
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-11",
-      "n": 23,
-      "mean": 3.87,
+      "n": 24,
+      "mean": 3.8,
       "min": 1.97,
       "max": 5,
-      "spread": 3.87,
+      "spread": 3.8,
       "charge": null,
-      "discharge": 3.87
+      "discharge": 3.8
+    },
+    {
+      "d": "2026-12-12",
+      "n": 23,
+      "mean": 2.98,
+      "min": 2.09,
+      "max": 3.87,
+      "spread": 2.98,
+      "charge": null,
+      "discharge": 2.98
     }
   ],
   "sourceSnapshot": {
     "file": "fi-afrr-up.json",
-    "contentChecksum": "sha256:a409f0bd20f53d24223f0905313dd06ca03c17e71dfc7bb62212564566753808",
+    "contentChecksum": "sha256:06f24beabee323c93d8887c19b8808ddd1322ba15cae677ba9b6048e0b1026ee",
     "points": 8783
   },
-  "summaryChecksum": "sha256:1e1d79c04cf23bfd783b5cdd79a63e441ac2c04fe890255aea3b0be0088f15f0"
+  "summaryChecksum": "sha256:90081cfaf91d3fd13fe9b0543b081a80ed388a7dda26a9a9c2acb4d48f4a86dd"
 }
