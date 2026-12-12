@@ -395,9 +395,9 @@
 .capital-item summary span{overflow-wrap:anywhere}
 .capital-item small{display:block;color:var(--ix-muted);font-size:.8rem}
 .capital-item summary span:last-of-type{text-align:right;font-variant-numeric:tabular-nums}
-.capital-item summary b:before{content:'+ ';font-weight:400}
+.capital-item summary b:before{content:'+ ';font-weight:var(--fw-normal)}
 .capital-item[open] summary b:before{content:'− '}
 .capital-item dl{margin:12px 0;background:rgba(102,144,116,.08);padding:12px}
 .capital-item dl>div{display:grid;grid-template-columns:minmax(90px,18%) 1fr;gap:10px;font-size:.92rem;line-height:1.6;padding:4px}
 .capital-item dd{margin:0;overflow-wrap:anywhere}
-@media(max-width:600px){.capital-item summary{grid-template-columns:1fr;gap:6px}.capital-item summary span:last-of-type{text-align:left}.capital-item dl>div{display:block}.capital-item dt{font-weight:600}}
+@media(max-width:720px){.capital-item summary{grid-template-columns:1fr;gap:6px}.capital-item summary span:last-of-type{text-align:left}.capital-item dl>div{display:block}.capital-item dt{font-weight:var(--fw-medium)}}

@@ -96,7 +96,8 @@ test('the deep tabs read what to build from the briefing the Brief reads', () =>
   for (const rel of ['src/markets/gb/sections.js', 'src/markets/jp/sections.js', 'src/markets/wa/lib/design.js']){
     assert.match(marketSections(rel), /_shared\/designAnswer\.js/, `${rel} names durations through designAnswer.js`);
   }
-  for (const rel of ['src/markets/wa/sections/home.js', 'src/markets/wa/sections/duration.js', 'src/markets/wa/sections/story.js']){
+  assert.equal(existsSync(path.join(ROOT, 'src/markets/wa/sections/home.js')), false, 'the retired WA home must stay out of the public build');
+  for (const rel of ['src/markets/wa/sections/duration.js', 'src/markets/wa/sections/story.js']){
     assert.match(file(rel), /lib\/design\.js/, `${rel} reads WA's design from the engine`);
   }
 });
