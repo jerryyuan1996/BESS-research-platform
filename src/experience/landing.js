@@ -1,5 +1,6 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
+import { app } from '../app/state.js';
 import { siteHeader, siteFooter, link, eyebrow } from './chrome.js';
 import { INVESTMENT_LOGICS } from '../marketOutlook/framework.js';
 import { FUND_SCREEN } from './fundScreen.js';
@@ -80,7 +81,8 @@ export function renderLanding(container) {
      '先看已取得早期容量合同的项目。电站按约保持可用，就能收取容量费。相比未来的电价差，这笔收入更容易核实。'] : lead.action)):null,
     lead?h('p',{class:'fund-evidence'},L(evidence[lead.evidence]||evidence.thin),' · ',L(['Verify the contract and the right to transfer it.','出资前核实合同及其转让条件。'])):null,
     h('div',{class:'ix-actions'},link('/briefing',['Open fund brief →','查看基金简报 →'],'ix-button landing-enter'),
-    link('/returns',['Compare markets','比较所有市场'],'ix-text-link'),link('/policy#event-watch',['Calendar','政策日历'],'ix-text-link')));
+    link('/returns',['Compare markets','比较所有市场'],'ix-text-link'),link('/policy#event-watch',['Calendar','政策日历'],'ix-text-link'),
+    h('a',{class:'ix-text-link',href:'/storage.html?lang='+app.lang},L(['Explore storage in 3D →','储能交易 3D 演示 →']))));
   const main=h('main',{id:'ix-main',class:'ix-container landing',tabindex:-1},
     h('section',{class:'landing-hero'},intro,chart(rows)),
     h('section',{class:'fund-overview'},h('h2',{},L(['How we set priorities','基金为什么这样排'])),
@@ -89,6 +91,8 @@ export function renderLanding(container) {
       h('div',{class:'fund-counts'},Object.entries(labels).filter(([k])=>counts[k]).map(([key,title])=>link('/returns?call='+key,[title[0]+' · '+counts[key],title[1]+' · '+counts[key]],'fund-count')))),
     h('section',{id:'investment-logics',class:'landing-framework'},h('h2',{},L(['How a battery earns its return','一座储能电站如何赚钱'])),
       h('p',{class:'framework-intro'},L(['Start with these three questions. Expand any step to compare the evidence across markets.','从三个问题开始。展开每一步，可以比较各市场的证据。'])),
+      h('a',{class:'ix-text-link',href:'/storage.html?lang='+app.lang+'&product=fi-fcr'},
+        L(['Why pay a battery that stays idle? Explore 11 examples →','电池没有放电，为什么还能收费？体验 11 个交易场景 →'])),
       groups.map(([q,ids],n)=>h('section',{class:'fund-question'},h('h3',{},'0'+(n+1)+'  ',L(q)),ids.map(id=>frameworkQuestion(INVESTMENT_LOGICS.find(x=>x.id===id),id==='L1'?0:1))))));
   container.replaceChildren(siteHeader('home'),main,siteFooter());
   const hash=window.location.hash;

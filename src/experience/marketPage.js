@@ -12,6 +12,7 @@ import {
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { app } from '../app/state.js';
+import { marketLesson } from '../storage/entry.js';
 import { fundAction } from './fundReading.js';
 import { capitalPanel } from './fundCapital.js';
 import { markets } from '../markets/registry.js';
@@ -172,6 +173,7 @@ export function createMarketRenderer(ui) {
 					'div',
 					{ class: 'ix-market-controls' },
 					select,
+					marketLesson(mf.id),
 					button(['Print investment brief ↗', '打印投资简报 ↗'], () => window.print(), 'ix-outline'),
 				),
 			),

@@ -1,0 +1,79 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { products } from '../src/storage/products.js';
+import { example, choices } from '../src/storage/cases.js';
+import { refs } from '../src/storage/sources.js';
+import { readings } from '../src/storage/evidence.js';
+import { sample } from '../src/storage/sample.js';
+
+const zh = (s) => s,
+	en = (_, s) => s;
+const row = (id, choice = choices[id], t = zh) => example(id, choice, t);
+const num = (c) => Number(c.value.replaceAll(',', '').replace('−', '-'));
+
+test('the teaching samples stay separate from returns and retain the observed price periods', () => {
+	assert.equal(sample.sourceCommit, 'c1c397dd0b260059fff4cc66d865a603a4f2212f');
+	assert.deepEqual(
+		sample.week.map((d) => d.length),
+		Array(7).fill(24),
+	);
+	assert.equal(sample.powe * sample.dur, sample.ener);
+	assert.equal(sample.countries.length, 13);
+	assert.equal(sample.raw.dc.length, 6);
+	for (const [name, n, step, first, last, mwh] of [
+		['sa', 288, 5, 156, 228, 1],
+		['jp', 48, 30, 24, 36, 5],
+	]) {
+		assert.deepEqual(
+			sample.raw[name].map((v) => v.day),
+			[22, 23, 24, 25],
+		);
+		for (const [k, day] of sample.raw[name].entries()) {
+			assert.equal(day.a.length, n);
+			assert.equal(day.flag.length, n);
+			const c = row(name === 'sa' ? 0 : 1, k);
+			assert.ok(Math.abs(num(c) - mwh * (0.9 * day.a[last] - day.a[first])) < 0.051);
+			assert.equal((c.frame(first).p * step) / 60, -mwh);
+			assert.ok(Math.abs((c.frame(last).p * step) / 60 - 0.9 * mwh) < 1e-9);
+		}
+	}
+	assert.deepEqual([num(row(0, 1)), num(row(0, 3))], [130.97, -168.88]);
+});
+test('both languages expose the same eleven products, data and research references', () => {
+	assert.equal(new Set(products).size, 11);
+	for (let id = 0; id < products.length; id++) {
+		for (let k = 0; k < row(id).options.length; k++) {
+			const a = row(id, k),
+				b = row(id, k, en);
+			assert.equal(a.value, b.value);
+			assert.deepEqual(a.plot.y, b.plot.y);
+			assert.equal(a.flow.length, 3);
+			assert.notEqual(a.title, b.title);
+			for (const key of [a.refs, readings(zh)[a.finding][4]].join(' ').split(' ').filter(Boolean))
+				assert.match(refs[key][1], /^https:\/\//);
+			for (const [i, y] of a.plot.y.entries()) {
+				assert.ok(Number.isFinite(y));
+				assert.ok(Number.isFinite(a.frame(i).p));
+			}
+		}
+	}
+});
+test('availability, activation, congestion, reactive headroom and tolls retain distinct settlement bases', () => {
+	const options = (id) => row(id).options.map((_, k) => num(row(id, k)));
+	assert.deepEqual(options(2), [0, 120, 240]);
+	assert.deepEqual(options(3), [261, 261, 261]);
+	assert.ok(row(3, 0).frame(16).p > 0 && row(3, 2).frame(16).p < 0);
+	assert.equal(Math.abs(row(3, 1).frame(16).p), 0);
+	assert.deepEqual(options(4), [93.2, 230, 178.8]);
+	assert.deepEqual(options(5), [234.9, 215, 34.9]);
+	assert.deepEqual(options(6), [10, 8, 6, 0]);
+	assert.deepEqual(options(7), [10, 11, 11]);
+	assert.equal(row(7, 1).account.paid, 0);
+	assert.deepEqual(options(8).slice(0, 3), [33.3, 66.7, 100]);
+	assert.equal(row(8, 3).value, '—');
+	assert.deepEqual(options(9), [4000, 2000, 0]);
+	assert.deepEqual(options(10), [-20, 10, 40]);
+	assert.equal(row(10, 0).account.toll, row(10, 2).account.toll);
+	assert.ok(readFileSync(new URL('../public/licenses/three.txt', import.meta.url), 'utf8').includes('MIT License'));
+});
