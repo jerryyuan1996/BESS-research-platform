@@ -153,7 +153,7 @@ function debtBreakdown(row) {
 		h(
 			'div',
 			{ class: 'ic-debt-heading' },
-			h('h3', {}, L(['Size each income stream, then add the debt', '各收入分别测算，再加总债务'])),
+			h('h3', {}, L(['How much borrowing can each revenue stream support?', '各项收入分别能支持多少贷款？'])),
 			h('span', {}, L(['One loan · one capex denominator', '同一笔贷款 · 统一以建设及并网预算为分母'])),
 		),
 		h(
@@ -337,7 +337,7 @@ export function bankableInvestmentCase(row) {
 					finite(l.reserve) && finite(i.powerMW) ? money(l.reserve * i.powerMW, i.currency) : null,
 				],
 				[
-					['Legal / amortisation term', '法定／摊还期限'],
+					['Legal / amortisation term', '合同期限／还本测算期限'],
 					finite(l.legalYears) && finite(l.notionalYears)
 						? [`${l.legalYears} / ${l.notionalYears} years`, `${l.legalYears} / ${l.notionalYears} 年`]
 						: null,
@@ -411,8 +411,8 @@ export function bankableInvestmentCase(row) {
 			'p',
 			{ class: 'ic-case-footnote' },
 			L([
-				'Reference underwriting assumptions · actual contract terms determine financing. The thresholds size the loan; minimum annual DSCR is the resulting cash-flow coverage.',
-				'参考承销假设 · 实际合同条款决定融资条件。DSCR 门槛用于测算贷款额；最低年度 DSCR 是该贷款方案下算出的现金流覆盖倍数。',
+				'The debt service coverage ratio (DSCR) compares cash available for debt payments with the principal and interest due. Lenders use the required ratio to size the loan. The lowest annual ratio shows how much cover remains in the tightest year. Actual loan terms depend on the contracts.',
+				'偿债覆盖倍数（DSCR）等于可用于还款的现金流除以当期应还本息。银行按要求的最低倍数测算可贷金额。表中的最低年度 DSCR 显示在现金流最紧张的一年，项目能覆盖多少倍的应还本息。实际融资条件取决于合同。',
 			]),
 		),
 	);

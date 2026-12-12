@@ -1,5 +1,5 @@
-// Chinese editorial translations of the current 12 November 2026 public-feed snapshot.
-// Exact original strings bind each field; changed publisher text never inherits an old translation.
+// Editorial Chinese translations. Keep the publisher's title, excerpt and URL intact.
+// A changed title or summary must be reviewed on its own merits.
 export const NEWS_ZH = {
   "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=2dqapfzrlc": {
     "title": [
@@ -54,11 +54,11 @@ export const NEWS_ZH = {
   "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=gvcgcyn80i": {
     "title": [
       "How Thermal Storage Decarbonises Industrial Heat - ENERGYNEST",
-      "热储能如何降低工业供热排放？｜ENERGYNEST"
+      "储热怎样帮工厂减少供热排放？｜ENERGYNEST"
     ],
     "summary": [
       "Two thirds of industrial energy demand is heat, not electricity, and most of it still runs on gas. Thermal storage converts cheap electricity into heat, stores it in concrete, and dispatches it when the factory needs it, undercutting the gas bill even though gas is cheaper per unit on average. Alex Robertson, CEO of…",
-      "工业能源需求约三分之二用于供热，且仍主要依靠天然气。热储能将低价电力转为热量、储存在混凝土中，并按工厂需求释放，以降低燃气账单。"
+      "工业用能约有三分之二用于供热，目前主要依靠天然气。工厂可以在电价低时把电转成热，储存在混凝土中，等到需要时再用，从而节省燃气开支。"
     ]
   },
   "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=dymytru20k": {
@@ -68,23 +68,23 @@ export const NEWS_ZH = {
     ],
     "summary": [
       "Many people picture a power purchase agreement as a 15-year mega-deal between a tech giant and a solar farm. In reality, 99% of UK PPAs look nothing like that. Power purchase agreements now sit behind a growing chunk of how the UK's electricity supply is sourced, and getting the price wrong could mean getting locked…",
-      "购电协议并不都像科技巨头与光伏电站签订的 15 年大单；英国约 99% 的协议并非这种形式。随着购电协议覆盖更多电力供应，定价失误带来的锁价风险愈发重要。"
+      "节目介绍，英国约 99% 的购电协议都与科技巨头和光伏电站签订的 15 年大单不同。越来越多的电力通过购电协议供应，定价失误可能让买卖双方长期受制于不利的价格。"
     ]
   },
   "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=gecyu229bo": {
     "title": [
       "What Happens When The State Take Risks Private Capital Won't? - GB Energy",
-      "当政府承担私人资本不愿承担的风险｜GB Energy"
+      "私人资本不愿承担的风险，政府如何接手？｜GB Energy"
     ],
     "summary": [
       "GB Energy's £1 million solar investment freed up savings a Hull hospital had left on the table for years. It's an example of what can happen when a state-backed investor takes risks the market won't. GB Energy calls itself an activist investor, built to put public money behind the frontiers where private capital mov…",
-      "GB Energy 向赫尔一家医院投入 100 万英镑建设光伏，释放了此前未实现的节省空间。这一案例展示了公共资本进入私人资本较少涉足领域的作用。"
+      "GB Energy 向英国赫尔一家医院的光伏项目投资 100 万英镑，帮助医院降低用电成本。节目借此讨论公共资金可以在哪些环节承担私人资本不愿承担的风险。"
     ]
   },
   "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=zdljso9mhh": {
     "title": [
       "Trailer: Transmission",
-      "预告片：《输电》"
+      "《Transmission》节目预告"
     ],
     "summary": [
       "",
@@ -94,21 +94,21 @@ export const NEWS_ZH = {
   "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=ai0jcb4oa9": {
     "title": [
       "How Poland Is Building a Renewable Power System - R.Power Renewables",
-      "波兰如何建设可再生电力系统？｜R.Power Renewables"
+      "波兰如何建设以可再生能源为主的电力系统？｜R.Power Renewables"
     ],
     "summary": [
       "Poland has cut coal's share of power generation from 95% to roughly 55% in a decade, with renewables generating over 30% of the country's power last year. That mismatch is already producing negative prices and turning battery storage into one of the country's biggest investment opportunities. Ed is joined by Tomasz…",
-      "波兰煤电占比在十年间从 95% 降至约 55%，可再生能源去年发电占比超过 30%。电力系统的不匹配已带来负电价，并推动电池储能投资机会。"
+      "节目介绍，波兰煤电占比在十年内从 95% 降至约 55%，上一年可再生能源发电占比超过 30%。供需错配已导致部分时段出现负电价，也带来了储能投资机会。"
     ]
   },
   "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=2dk8hlnaev": {
     "title": [
       "Battery Storage in Germany: A Grid Operator’s View - 50Hertz",
-      "德国电池储能：电网运营商的视角｜50Hertz"
+      "德国电网运营商如何看待电池储能？｜50Hertz"
     ],
     "summary": [
       "Battery storage in Germany has a grid connection problem: far more projects want to connect than the grid can take, so Germany has scrapped first come, first served and moved to a maturity-based allocation scheme that rewards projects that are ready to build. But for 50Hertz and Germany's other transmission system o…",
-      "德国申请并网的储能项目远超电网承载能力，因此从先到先得转向按项目成熟度分配容量，优先支持已具备开工条件的项目。"
+      "德国储能项目申请的接入容量远超电网承载能力。节目介绍了并网排队规则的变化，以及运营商如何按项目成熟度优先安排具备开工条件的项目。"
     ]
   },
   "https://www.energy-storage.news/bloombergnef-us-midterm-results-likely-a-net-positive-for-bess-despite-data-centre-headwinds/": {
@@ -429,6 +429,346 @@ export const NEWS_ZH = {
     "summary": [
       "As data centre demand surges, utilities and developers are turning to distributed energy resources (DERs) to ease grid strain.",
       "随着数据中心需求快速增长，公用事业公司和开发商正借助分布式能源资源（DER）缓解电网压力。"
+    ]
+  },
+  "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=0n23mvi67p": {
+    "title": [
+      "How Battery Traders Actually Make Money - Statkraft",
+      "电池交易员靠什么赚钱？｜Statkraft"
+    ],
+    "summary": [
+      "Most battery revenue projections stop at the day-ahead auction. But the optimisers running multi-gigawatt BESS portfolios argue that's where the money is being left on the table - re-trading a battery through intraday, balancing, and ancillary services can add 50% or more to revenue, and battery offtake structures l…",
+      "多数电池收入预测只考虑日前市场。管理数吉瓦储能资产的交易团队认为，如果根据日内、平衡和辅助服务市场的机会调整交易，收入有可能再增加 50% 以上。"
+    ]
+  },
+  "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=7xnb9rolyn": {
+    "title": [
+      "Where The Value Is In European Renewables Today - OX2",
+      "欧洲风电、光伏和储能项目的价值在哪里？｜OX2"
+    ],
+    "summary": [
+      "For a renewable energy developer, the hardest call isn't which project to build, it's which one to walk away from. In Europe, wind, solar and battery storage returns now hinge on 20-plus commercial levers, from offtake to financing, and knowing which to back is where the value sits. Mehmet Energin, Chief Commercial…",
+      "开发商如何判断哪些项目值得继续投入？节目从售电合同到项目融资，讨论影响欧洲风电、光伏和储能项目回报的二十多项商业条件。"
+    ]
+  },
+  "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=wet7w3yzq4": {
+    "title": [
+      "How Batteries Could Unlock Hidden Grid Capacity in Germany - ECO STOR",
+      "灵活接入如何让德国电网容纳更多电池？｜ECO STOR"
+    ],
+    "summary": [
+      "Germany's grid operators are facing a flood of battery storage connection requests. At Bollingstedt, one of the country's largest BESS projects, grid constraints came up within weeks of it switching on. How developers and grid operators build trust through flexible connection agreements will decide how fast batterie…",
+      "德国电网运营商收到大量储能并网申请。一座大型电站在投运后数周就遇到电网限制。节目讨论开发商和电网运营商如何通过灵活接入协议约定运行条件。"
+    ]
+  },
+  "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=cikeg9zxtj": {
+    "title": [
+      "Batteries Are Rescuing Europe's Solar Economics - Nuveen",
+      "电池储能如何改善欧洲光伏项目的收益？｜Nuveen"
+    ],
+    "summary": [
+      "Clean energy investors spent years learning how to build solar cheaply. Now, with capture rates falling and negative power prices spreading across southern Europe, the assets that were easiest to build are the hardest to make pay. Ed Porter is joined by Jordi Francesch, Managing Director and Global Head of Asset Man…",
+      "南欧负电价时段增多，光伏电站实际售电价格相对市场均价走低。节目讨论在建设成本已经下降的情况下，投资人如何用储能改善光伏项目的收益。"
+    ]
+  },
+  "https://www.energy-storage.news/energy-vault-nhoa-progress-nem-connected-large-scale-bess-projects-in-australia/": {
+    "title": [
+      "Energy Vault, NHOA progress NEM-connected large-scale BESS projects in Australia",
+      "Energy Vault 和 NHOA 推进澳大利亚大型储能项目"
+    ],
+    "summary": [
+      "Global battery storage system integrators Energy Vault and NHOA Energy have celebrated progress at their respective project sites in Australia.",
+      "两家储能系统集成商分别披露了澳大利亚项目的现场进展。这些项目拟接入澳大利亚国家电力市场（NEM）。"
+    ]
+  },
+  "https://www.energy-storage.news/utility-ameren-missouri-files-request-for-675mw-of-bess-and-550mw-of-solar/": {
+    "title": [
+      "Utility Ameren Missouri files request for 675MW of BESS and 550MW of solar",
+      "密苏里州公用事业公司申请建设 675 MW 储能和 550 MW 光伏项目"
+    ],
+    "summary": [
+      "Utility Ameren Missouri has filed a request with the Missouri Public Service Commission (MoPSC) to develop four battery energy storage system (BESS) projects and two solar generation projects across the US state.",
+      "Ameren Missouri 已向州公共服务委员会提交申请，拟开发四个电池储能项目和两个光伏项目。"
+    ]
+  },
+  "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=hf7ctsn1zt": {
+    "title": [
+      "Access, Not Assets: Managing Risk Through Battery Offtake - ENGIE",
+      "储能企业如何通过容量租赁合同管理风险？｜ENGIE"
+    ],
+    "summary": [
+      "Battery storage offtake in Germany is changing fast. As BESS revenues fall and tolling prices drop, the hedge a developer signs now decides how much risk they really carry and how much debt they can raise. Ed Porter is joined by Martin Daronnat, Head of Flexibility & Structured Origination at ENGIE. He's back on Tra…",
+      "德国储能交易收入和容量租赁价格下行。开发商签订的合同将影响其承担的市场风险，以及银行愿意提供的贷款额度。"
+    ]
+  },
+  "https://www.energy-storage.news/the-rise-of-sodium-ion-for-bess-applications-technology-market-and-bankability-outlook/": {
+    "title": [
+      "The rise of sodium-ion for BESS applications: technology, market and bankability outlook",
+      "钠离子电池用于储能，还要跨过哪些融资门槛？"
+    ],
+    "summary": [
+      "Sodium-ion is considered the next-most commercially-ready battery chemistry, but there are still gaps to close, writes market analyst Charlotte Gisbourne of PV Tech Research.",
+      "分析师认为，钠离子电池是接近商业化应用的下一代电池技术之一。文章讨论其技术进展、市场前景及项目获得融资前仍需解决的问题。"
+    ]
+  },
+  "https://www.energy-storage.news/uk-regulator-makes-final-decision-to-fund-16-ldes-projects-paving-way-for-137gwh-of-new-capacity/": {
+    "title": [
+      "UK regulator makes ‘Final Decision’ to fund 16 LDES projects, paving way for 137GWh of new capacity",
+      "英国监管机构决定支持 16 个长时储能项目，涉及 137 GWh 新增储能容量"
+    ],
+    "summary": [
+      "UK energy regulator Ofgem has confirmed its Final Decision to award 16 long-duration energy storage (LDES) projects with long-term cap-and-floor support.",
+      "英国能源监管机构 Ofgem 确认，将通过长期收入上限和下限机制支持这 16 个长时储能项目。"
+    ]
+  },
+  "https://www.energy-storage.news/finlands-merus-power-raises-revenue-guidance-100mw-bess-deal-further-strengthens-outlook/": {
+    "title": [
+      "Finland’s Merus Power raises revenue guidance; 100MW BESS deal ‘further strengthens outlook’",
+      "芬兰 Merus Power 上调营收预期，新增 100 MW 储能订单"
+    ],
+    "summary": [
+      "Finland-headquartered Merus Power announced its biggest project deal to date and raised its 2026 revenue guidance last week.",
+      "公司宣布签下迄今规模最大的项目订单，并上调了 2026 年营收预期。"
+    ]
+  },
+  "https://www.energy-storage.news/maine-launches-first-competitive-energy-storage-solicitation-for-360mw-of-bess/": {
+    "title": [
+      "Maine launches first competitive energy storage solicitation for 360MW of BESS",
+      "美国缅因州首次竞争性招标采购 360 MW 电池储能"
+    ],
+    "summary": [
+      "The Maine Department of Energy Resources (DOER) has launched its first competitive solicitation for battery energy storage system (BESS) projects in the US state.",
+      "缅因州能源资源部门启动该州首轮电池储能项目竞争性采购。"
+    ]
+  },
+  "https://www.energy-storage.news/indonesias-state-electricity-company-signs-wind-plus-battery-ppas-with-developer-vena-energy/": {
+    "title": [
+      "Indonesia’s state electricity company signs wind-plus-battery PPAs with developer Vena Energy",
+      "印尼国家电力公司与 Vena Energy 签署风电配储购电协议"
+    ],
+    "summary": [
+      "Indonesia’s national electric utility, PT Perusahaan Listrik Negara (PLN), has signed power purchase agreements (PPAs) to support hybrid wind power and battery storage.",
+      "印尼国家电力公司 PLN 已签署多份购电协议，支持风电与电池储能联合开发。"
+    ]
+  },
+  "https://www.energy-storage.news/germany-leag-sungrow-agree-4gwh-project-tsos-complete-first-grid-connection-overhaul/": {
+    "title": [
+      "Germany: LEAG and Sungrow agree 4GWh project, TSOs complete first grid connection overhaul",
+      "德国签约 4 GWh 储能项目，电网运营商完成首轮新版接入评估"
+    ],
+    "summary": [
+      "Power firm LEAG has agreed a deal with inverter and BESS firm Sungrow for a 1GW/4GWh project in Germany, shortly after the country’s TSOs offered new grid connections following a new project maturity assessment process.",
+      "LEAG 与阳光电源就德国一个 1 GW / 4 GWh 项目达成协议。此前，德国输电运营商已按新的项目成熟度评估流程提出一批并网接入方案。"
+    ]
+  },
+  "https://www.utilitydive.com/news/heres-a-plan-to-save-texas-ratepayers-up-to-22-billion-in-transmission-co/876650/": {
+    "title": [
+      "Competition could save Texas ratepayers up to $22B on transmission",
+      "前监管机构主席称，引入竞争或可为得州电力用户节省至多 220 亿美元输电费用"
+    ],
+    "summary": [
+      "Texans deserve an answer to a simple question: Are we getting the best price for new infrastructure? Under current law, we never ask, says former PUCT chair Barry Smitherman.",
+      "得州公用事业委员会前主席撰文指出，按现行法律，新建输电设施的价格是否最优，很难通过竞争得到验证。"
+    ]
+  },
+  "https://www.energy-storage.news/canadian-solar-bess-backlog-hits-us3-1-billion-shipments-rise-29-but-developer-subsidiarys-challenges-take-toll/": {
+    "title": [
+      "Canadian Solar BESS backlog hits US$3.1 billion, shipments rise 29% but developer subsidiary’s challenges take toll",
+      "阿特斯储能在手订单达 31 亿美元，出货量增长 29%，项目开发业务承压"
+    ],
+    "summary": [
+      "Solar cell and module manufacturer Canadian Solar has reported a 31% year-on-year decline in solar module sales in Q3 2026 and highlighted a liquidity crunch in its project subsidiary, Recurrent Energy.",
+      "公司披露，2026 年第三季度光伏组件销量同比下降 31%，旗下项目开发公司 Recurrent Energy 面临流动性压力。"
+    ]
+  },
+  "https://www.energy-storage.news/italy-based-bess-operator-plt-energia-reaches-financial-close-on-480mwh-texas-project/": {
+    "title": [
+      "Italy-based BESS operator PLT energia reaches financial close on 480MWh Texas project",
+      "PLT energia 在美国得州的 480 MWh 储能项目完成融资交割"
+    ],
+    "summary": [
+      "Italian independent energy storage operator PLT energia has announced financial close of a 240MW/480MWh energy storage project in Fisher County, Texas, US.",
+      "意大利独立储能运营商 PLT energia 宣布，其位于美国得克萨斯州费希尔县的 240 MW / 480 MWh 储能项目已完成融资交割。"
+    ]
+  },
+  "https://www.energy-storage.news/nextpower-energy-storage-targets-20-30-growth-standalone-division-gaining-traction-post-acquisition/": {
+    "title": [
+      "NextPower Energy Storage targets 20-30% growth, standalone division gaining traction post-acquisition",
+      "NextPower 将储能业务增长目标定为 20% 至 30%"
+    ],
+    "summary": [
+      "Energy-Storage.news Premium catches up with Tom Cornell, CEO of Energy Storage at solar and battery energy storage system (BESS) solutions provider NextPower, at RE+ 2026, in Las Vegas, Nevada, US.",
+      "在 2026 年美国 RE+ 展会上，NextPower 储能业务负责人介绍了收购后独立储能部门的业务进展。"
+    ]
+  },
+  "https://www.energy-storage.news/monsson-on-romania-and-cee-bess-market-development-supplier-dynamics-and-building-in-house-capabilities/": {
+    "title": [
+      "Monsson on Romania and CEE BESS market development, supplier dynamics, and building in-house capabilities",
+      "Monsson 谈罗马尼亚及中东欧储能市场、供应商选择和团队建设"
+    ],
+    "summary": [
+      "The Romanian grid-scale market has emerged as one of Europe’s busiest in the past few years, but what are the views and strategy of one of its early-movers?",
+      "罗马尼亚已成为欧洲大型储能项目较活跃的市场之一。文章从较早进入当地的开发商视角，介绍市场变化与业务策略。"
+    ]
+  },
+  "https://www.energy-storage.news/new-south-wales-picks-7-1gw-renewables-12-3gwh-long-duration-storage-in-australian-states-record-breaking-tenders/": {
+    "title": [
+      "New South Wales picks 7.1GW renewables, 12.3GWh long-duration storage in Australian state’s ‘record-breaking’ tenders",
+      "澳大利亚新南威尔士州选定 7.1 GW 风光项目和 12.3 GWh 长时储能项目"
+    ],
+    "summary": [
+      "New South Wales selected record volumes of wind and solar PV alongside 12.3GWh of long-duration energy storage for support in its most recent tenders.",
+      "该州在最新一轮招标中选出一批拟获支持的项目，其中风电和光伏项目的入选规模创下新高。"
+    ]
+  },
+  "https://www.energy-storage.news/global-energy-storage-cost-reductions-slow-sharply-in-2026-as-lithium-ion-prices-rise-bnef/": {
+    "title": [
+      "Global energy storage cost reductions slow sharply in 2026 as lithium-ion prices rise: BNEF",
+      "彭博新能源财经称，锂离子电池涨价使 2026 年全球储能系统降价幅度收窄"
+    ],
+    "summary": [
+      "Global average prices for turnkey battery energy storage systems (BESS) fell by just 9% year-on-year in 2026.",
+      "2026 年全球电池储能系统交钥匙工程的平均价格同比下降 9%，降幅明显收窄。"
+    ]
+  },
+  "https://www.energy-storage.news/kyon-starts-building-200mwh-battery-in-germany-alight-building-60mwh-in-finland/": {
+    "title": [
+      "Kyon starts building 200MWh battery in Germany; Alight building 60MWh in Finland",
+      "德国 200 MWh、芬兰 60 MWh 两个储能项目开工"
+    ],
+    "summary": [
+      "IPPs Kyon Energy and Alight have launched construction on large-scale BESS projects in Germany and Finland.",
+      "两家独立发电商分别启动项目建设。Kyon Energy 负责德国项目，Alight 负责芬兰项目。"
+    ]
+  },
+  "https://www.energy-storage.news/utility-ppc-group-brings-greeces-first-4-hour-duration-large-scale-bess-online/": {
+    "title": [
+      "Utility PPC Group brings Greece’s first 4-hour duration large-scale BESS online",
+      "希腊首座可连续放电四小时的大型储能电站投运"
+    ],
+    "summary": [
+      "Greece’s largest electric utility company has brought the southern European country’s first 4-hour duration large-scale battery energy storage system (BESS) into operation.",
+      "希腊公用事业公司 PPC 集团已将该国首座四小时大型电池储能电站投入运行。"
+    ]
+  },
+  "https://www.energy-storage.news/otero-county-approves-up-to-us468-million-in-bonds-for-two-nextera-bess-projects-in-new-mexico/": {
+    "title": [
+      "Otero County approves up to US$468 million in bonds for two NextEra BESS projects in New Mexico",
+      "美国新墨西哥州两座储能项目获批发行至多 4.68 亿美元债券"
+    ],
+    "summary": [
+      "The Otero County Commission has approved industrial revenue bonds worth up to US$468 million to support construction of two energy storage projects south of Alamogordo, New Mexico, US, both developed by NextEra Energy.",
+      "奥特罗县委员会批准发行工业收入债券，为 NextEra Energy 在阿拉莫戈多以南开发的两个储能项目提供建设资金。"
+    ]
+  },
+  "https://www.energy-storage.news/catl-opens-6-9gwh-battery-cell-factory-in-indonesia-serving-ev-and-bess-markets/": {
+    "title": [
+      "CATL opens 6.9GWh battery cell factory in Indonesia serving EV and BESS markets",
+      "宁德时代在印尼启用 6.9 GWh 电芯工厂，面向电动汽车和储能市场"
+    ],
+    "summary": [
+      "CATL has inaugurated a cell manufacturing plant in Indonesia, with a ceremony attended by the Southeast Asian country’s president, Prabowo Subianto.",
+      "宁德时代在印尼举行电芯工厂启用仪式，印尼总统出席。"
+    ]
+  },
+  "https://www.energy-storage.news/saft-signs-200mwh-battery-storage-supply-deal-in-japan-with-rs-asset-advisors/": {
+    "title": [
+      "Saft signs 200MWh battery storage supply deal in Japan with RS Asset Advisors",
+      "Saft 签约向日本两个储能项目供应 200 MWh 设备"
+    ],
+    "summary": [
+      "Battery manufacturer and system integrator Saft will supply battery energy storage system (BESS) equipment for two projects in Japan totalling 100MW/200MWh.",
+      "Saft 与 RS Asset Advisors 签订供货协议，两个项目合计规模为 100 MW / 200 MWh。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/11/finnish-solar-park-starts-building-30-mw-60-mwh-battery/": {
+    "title": [
+      "Finnish solar park starts building 30 MW/60 MWh battery",
+      "芬兰一座光伏电站开工建设 30 MW / 60 MWh 配套储能"
+    ],
+    "summary": [
+      "Alight’s first co-located battery project in Finland will share an existing grid connection with its 101 MW solar park. Commercial operation is targeted for the final quarter of next year. The post Finnish solar park starts building 30 MW/60 MWh battery appeared first on pv magazine Global .",
+      "这是 Alight 在芬兰的首个光储共址项目。电池将与现有的 101 MW 光伏电站共用并网点，计划于 2027 年第四季度投入商业运营。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/11/urbanchain-signs-200-gwh-ppa-for-uk-solar-and-wind/": {
+    "title": [
+      "UrbanChain signs 200 GWh PPA for UK solar and wind",
+      "UrbanChain 签署英国风电和光伏购电协议，涉及 200 GWh 电量"
+    ],
+    "summary": [
+      "Energy supplier inks five-year power purchase agreement (PPA) with Dankse Commodities following a tender by Renewabl. The tender called for a winter shaped profile to more closely match generation to offtaker requirements. The post UrbanChain signs 200 GWh PPA for UK solar and wind appeared first on pv magazine Glob…",
+      "这份购电协议为期五年。招标要求冬季交付的电量分布更贴合买方的用电需求。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/11/the-next-evolution-for-solar-cells/": {
+    "title": [
+      "The next evolution for solar cells",
+      "太阳能电池技术的下一步是什么？"
+    ],
+    "summary": [
+      "Despite tough market conditions and talk of perovskite tandem technology coming to the market, cell and module manufacturers are still pushing for higher performance from silicon modules. And, as was made clear at this week’s Global BC Workshop in Berlin, many now see back contact cells as the most effective way to…",
+      "尽管市场承压，钙钛矿叠层电池也在推进商业化，厂商仍在提高硅基组件的效率。柏林行业会议上，多家厂商看好背接触电池技术。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/11/taiwan-eases-permitting-requirements-for-building-mounted-solar/": {
+    "title": [
+      "Taiwan eases permitting requirements for building-mounted solar",
+      "台湾放宽建筑外墙光伏项目的许可要求"
+    ],
+    "summary": [
+      "The Taiwanese government is exempting exterior wall-mounted solar PV systems from miscellaneous building licenses providing installations meet clearance and structural safety rules. The post Taiwan eases permitting requirements for building-mounted solar appeared first on pv magazine Global .",
+      "符合净空和结构安全要求的建筑外墙光伏系统可免办杂项执照。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/11/eu-reforms-electricity-grid-tariffs-and-connection-rules/": {
+    "title": [
+      "EU reforms electricity grid tariffs and connection rules",
+      "欧盟能源部长同意调整电网收费和并网规则"
+    ],
+    "summary": [
+      "EU energy ministers have agreed to revise electricity network charges and connection rules, allowing targeted tariffs for large consumers and prioritizing projects ready to connect, while setting targets for smart meter deployment across the bloc. The post EU reforms electricity grid tariffs and connection rules app…",
+      "改革方案允许对大型用电户实行有针对性的电价，优先安排具备并网条件的项目接入，并设定智能电表推广目标。"
+    ]
+  },
+  "https://www.energy-storage.news/from-macse-to-merchant-how-italian-bess-industry-has-matured-through-the-cold-shower-of-state-backed-auctions/": {
+    "title": [
+      "From MACSE to merchant?: How Italian BESS industry has matured through the ‘cold shower’ of state-backed auctions",
+      "意大利储能从 MACSE 拍卖转向市场交易了吗？"
+    ],
+    "summary": [
+      "How has the BESS sector in Italy adapted through the two MACSE auctions last year and last month, and what is the picture looking forward?",
+      "文章回顾两轮政府支持的 MACSE 储能拍卖，讨论开发商如何调整策略，以及未来可能面临的市场风险。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/11/eu-cross-border-tender-backs-eight-solar-projects-in-finland-bulgaria/": {
+    "title": [
+      "EU cross-border tender backs eight solar projects in Finland, Bulgaria",
+      "欧盟跨境招标支持芬兰和保加利亚的八个光伏项目"
+    ],
+    "summary": [
+      "The third round of the EU’s cross-border renewable energy program is investing €31.2 million ($33.8 million) across seven solar projects in Finland and one solar-plus-storage project in Bulgaria with a combined PV capacity of 500 MW. The post EU cross-border tender backs eight solar projects in Finland, Bulgaria app…",
+      "欧盟第三轮跨境可再生能源计划将投入 3,120 万欧元，支持芬兰七个光伏项目和保加利亚一个光储项目，光伏装机合计 500 MW。"
+    ]
+  },
+  "https://www.utilitydive.com/news/ferc-to-flex-new-transmission-powers-but-staffing-limits-pose-challenge-o/876930/": {
+    "title": [
+      "FERC to flex new transmission powers, but staffing could pose challenge",
+      "美国联邦能源监管委员会获更多输电监管权限，人手或成制约"
+    ],
+    "summary": [
+      "The new law requires FERC to take actions in the coming months on rulemaking, coordination with other federal agencies and collecting data from transmission providers.",
+      "新法律要求美国联邦能源监管委员会（FERC）在未来数月推进规则制定，与其他联邦机构协调，并向输电运营商收集数据。"
+    ]
+  },
+  "https://www.utilitydive.com/news/most-data-centers-planned-texas-no-end-use-customer-under-contract-ercot/877057/": {
+    "title": [
+      "Most data centers planned in Texas ‘have no end-use customer under contract’",
+      "得州电网运营商称，多数拟建数据中心尚未与最终用电客户签约"
+    ],
+    "summary": [
+      "The Texas grid operator&rsquo;s much-anticipated audit of data center projects paints a picture of a speculative buildout that will largely depend on grid-supplied power.",
+      "审查结果显示，许多拟建项目的实际用电需求仍有不确定性。项目若落地，预计将主要依赖电网供电。"
     ]
   }
 };

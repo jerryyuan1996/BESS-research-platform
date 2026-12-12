@@ -1719,7 +1719,7 @@ export const POLICY_SHIFT = {
   }
 };
 
-export const EVIDENCE_LABEL = { strong: ['Strong', '充分'], fair: ['Fair', '尚可'], thin: ['Thin', '单薄'] };
+export const EVIDENCE_LABEL = { strong: ['Strong', '充分'], fair: ['Fair', '尚可'], thin: ['Thin', '有限'] };
 
 /** The analysis for a trigger, or null when none is written. */
 export const policyShiftFor = (triggerId) => POLICY_SHIFT[triggerId] || null;

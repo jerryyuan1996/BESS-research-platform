@@ -226,13 +226,6 @@ export function renderChapter(data, id, ctx) {
 				'div',
 				{ class: 'ix-actions' },
 				h('button', { type: 'button', class: 'ix-button', onclick: ctx.research }, L(['View market sources', '查看市场资料来源'])),
-				ctx.legacy
-					? h(
-							'button',
-							{ type: 'button', class: 'ix-button ix-outline', onclick: ctx.legacy },
-							L(['Investor-specific story', '投资人专项叙事']),
-						)
-					: null,
 			),
 		);
 	if (id === 'research' && Object.keys(data.internalReferences).length)

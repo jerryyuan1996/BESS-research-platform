@@ -24,6 +24,31 @@ test('every reviewed news title and non-empty summary has a source-bound Chinese
     if(item[field])assert.match(pair[1],/[\u3400-\u9fff]/);
   }
 });
+test('reviewed financing and energy-unit translations override cached machine text only for the reviewed source', async () => {
+  const reviewed = pattern => {
+    const [url,record] = Object.entries(NEWS_ZH).find(([,r])=>pattern.test(r.title[0]));
+    return {url,title:record.title[0],summary:record.summary[0]};
+  };
+  const financing = reviewed(/financial close on 480MWh Texas project/);
+  const cached = {...financing, zh:{
+    title:[financing.title,'财务结算'], summary:[financing.summary,'关闭资金'],
+  }};
+  assert.match(newsTextPair(cached)[1],/融资交割/);
+  assert.match(newsTextPair(cached,'summary')[1],/240 MW \/ 480 MWh.*融资交割/);
+  const incoming = {...financing};
+  await localizeNews([incoming],{series:[cached]},assert.fail,assert.fail);
+  assert.deepEqual(incoming.zh.title,newsTextPair(cached));
+  assert.deepEqual(incoming.zh.summary,newsTextPair(cached,'summary'));
+  const updated = {...incoming,title:'Contract amended'};
+  assert.deepEqual(newsTextPair(updated),[updated.title,updated.title]);
+  assert.deepEqual(newsTextPair(updated,'summary'),incoming.zh.summary);
+  const supply = reviewed(/200MWh battery storage supply deal in Japan/);
+  assert.match(newsTextPair(supply)[1],/200 MWh/);
+  assert.match(newsTextPair(supply,'summary')[1],/100 MW \/ 200 MWh/);
+  const tender = reviewed(/16 LDES projects/);
+  assert.match(newsTextPair(tender)[1],/137 GWh/);
+  assert.match(newsTextPair(tender,'summary')[1],/长.*储能/);
+});
 test('changed or unknown source text cannot inherit an old translation',()=>{
   const item=reviewedArticle;
   assert.deepEqual(newsTextPair({...item,title:'Updated headline'}),['Updated headline','Updated headline']);

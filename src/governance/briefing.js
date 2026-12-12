@@ -109,7 +109,7 @@ export const EVIDENCE = { STRONG: 'strong', FAIR: 'fair', THIN: 'thin' };
 export const EVIDENCE_LABEL = {
   [EVIDENCE.STRONG]: ['Strong evidence', '证据充分'],
   [EVIDENCE.FAIR]:   ['Fair evidence', '证据尚可'],
-  [EVIDENCE.THIN]:   ['Thin evidence', '证据单薄'],
+  [EVIDENCE.THIN]:   ['Thin evidence', '证据有限'],
 };
 
 /** A design input on one of these bases is a placeholder, not an observation. */

@@ -25,7 +25,7 @@ export const CHAPTERS = ['origins', 'choices', 'tensions', 'battery', 'payment',
 export const MARKERS = {
 	strong: ['Strong evidence', '证据充分'],
 	fair: ['Fair evidence', '证据尚可'],
-	thin: ['Thin evidence', '证据单薄'],
+	thin: ['Thin evidence', '证据有限'],
 };
 
 const TOKEN = /\{([a-zA-Z][a-zA-Z0-9]*)\}/g;

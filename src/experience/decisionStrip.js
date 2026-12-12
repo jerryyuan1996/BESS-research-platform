@@ -44,12 +44,12 @@ export function hurdleSummary(row) {
       h('small',{class:'ix-stated-price'},L(['Price ceiling ','最高买价 ']),money(op.maxPricePerMW,i.currency),'/MW'),
       terms(['Operating hurdle breakdown','在运目标构成'],op.targetBuildUp,
         h('small',{},L(['Newly commissioned, debt-free. Reprice at the seller’s quote.', '按刚投运、无存量债务测算。取得卖方报价后再算实际回报。'])))):null,
-    h('span',{class:'fund-rtb'},L(['Ready to build · hold IRR / hurdle','可开工 · 全股权持有 IRR / 目标'])),
+    h('span',{class:'fund-rtb'},L(['Ready to build · all-equity hold IRR / target','可开工 · 全股权持有 IRR / 目标'])),
     h('strong',{},rate(i.holdIRR),' / ',rate(i.test.target)),
     h('span',{class:'fund-gap'},gap),
     terms(['Hurdle breakdown & debt','目标构成与融资'],i.targetBuildUp,
       h('small',{}, L(['Levered IRR / hurdle ','杠杆后 IRR / 目标 ']),rate(i.leveredIRR),' / ',rate(i.test.leveredTarget),
-        h('br'),L(['Zero project-rights price. Construction is paid separately. Nominal, after project tax.', '项目权对价按零计，另付建设费用。回报采用税后名义口径。']))));
+        h('br'),L(['IRR is the annualised return implied by project cash flows. The all-equity case assumes no borrowing and no payment for project rights. Construction costs are included. Returns are nominal and after project tax.', '内部收益率（IRR）是按现金流测算的年化回报率。全股权方案不借款，项目权收购价按零计算，建设成本已计入。这里显示项目税后的名义回报。']))));
 }
 
 /** The same six-part reading order on brief cards, comparison rows and decisions. */
@@ -75,7 +75,7 @@ export function decisionStrip(row) {
 		),
 		item(
 			'target',
-      ['Return and required target','回报与门槛'],
+      ['Return and target','回报与目标'],
       hurdleSummary(row),
       price && !price.operating && situationalQualifier(row) === 'price'
 				? h(
@@ -91,7 +91,7 @@ export function decisionStrip(row) {
 			'debt',
 			['Debt effect', '债务影响'],
 			h('strong', { class: 'ix-debt-effect ' + trace.debt, 'data-debt-effect': trace.debt }, L(DEBT_LABEL[trace.debt])),
-			h('small', {}, L(['Levered IRR ', '杠杆后 IRR ']), returnPct(i?.leveredIRR)),
+			Number.isFinite(i?.leveredIRR) ? h('small', {}, L(['Levered IRR ', '杠杆后 IRR ']), returnPct(i.leveredIRR)) : null,
 		),
 		item('gate', ['Before committing', '投入前核验'], L(trace.gate)),
 		trace.event
@@ -102,7 +102,7 @@ export function decisionStrip(row) {
 					' · ',
 					L(trace.event.label),
 					trace.event.expected.length === 7
-						? h('small', {}, L(['Expected month; exact date unconfirmed', '预计月份，具体日期待确认']))
+						? h('small', {}, L(['Expected month. Exact date unconfirmed', '预计月份，具体日期待确认']))
 						: null,
 				)
 			: null,

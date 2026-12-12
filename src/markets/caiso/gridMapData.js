@@ -148,7 +148,7 @@ export const CAISO_GRID_MAP = {
       label: ['Current · 2026', '当前 · 2026'],
       kicker: ['A capacity contract with a trading option', '一份附带交易期权的容量合约'],
       thesis: ['The fleet reached 16.7 GW and Resource Adequacy became most of the revenue — $8.77/kW-month against merchant nearer $2.5–3. Slice of Day redefined RA obligations across 24 hourly slices, and the four-hour NQC test caps duration credit.','机组规模达到16.7GW，容量充裕度成为收入主体 — 每kW每月$8.77，而市场化收入约为$2.5–3。分时段机制将容量充裕度义务按24个小时时段重新定义，四小时净合格容量测试则为时长信用设定了上限。'],
-      implication: ['Underwrite the counterparty, the tenor and the deliverability status. The spread is the small part.','承销依据应为交易对手、合约期限与可交付性状态。价差只是较小的部分。'],
+      implication: ['Check the buyer’s credit, the contract term and how much capacity the grid can deliver. Trading spreads play a smaller role.','先核实买方的信用、合同期限，以及电网能承认多少可交付容量。电价差对项目价值的影响较小。'],
     },
     future: {
       label: ['Planned · 2030s', '规划 · 2030年代'],
