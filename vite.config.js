@@ -29,6 +29,9 @@ export default defineConfig({
        after the bundle itself was clean, so this is off for production. */
     sourcemap: false,
     rollupOptions: {
+      // The interactive lab is a separate document. Ordinary research routes
+      // load neither its renderer nor its historical market samples.
+      input: {index: 'index.html', storage: 'storage.html'},
       output: {
         // Keep the reused projection/factory/symbols together. Splitting each
         // tiny helper into its own shared response increased the original GB

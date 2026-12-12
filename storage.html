@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light" />
+		<meta name="referrer" content="no-referrer" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; img-src data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+		/>
+		<title>GLOBAL BESS · 储能如何创造价值</title>
+		<link rel="license" href="/licenses/three.txt" />
+	</head>
+	<body>
+		<header>
+			<div class="wrap bar">
+				<a href="/" class="brand" id="home"
+					><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+						<path d="M1 10 17 2l16 8-16 8Z" fill="#235942" />
+						<path d="m1 14 16 8 16-8v5l-16 8-16-8Z" fill="#548e6e" />
+						<path d="m1 23 16 8 16-8v5l-16 8-16-8Z" fill="#a7b77a" /></svg
+					><span id="back">GLOBAL BESS</span></a
+				>
+				<nav id="nav"></nav>
+				<div class="utility"><button id="lang"></button><button id="ideas"></button></div>
+			</div>
+		</header>
+		<main class="wrap">
+			<div id="labmenu" hidden></div>
+			<div class="heading">
+				<div>
+					<div class="kicker" id="crumb"></div>
+					<h1 id="title"></h1>
+				</div>
+				<div id="switch" class="group"></div>
+			</div>
+			<div id="fallback" hidden role="status"></div>
+			<article>
+				<div class="left">
+					<section id="stage" tabindex="0" aria-label="交互图">
+						<canvas id="webgl" aria-hidden="true"></canvas>
+						<div id="flat" hidden></div>
+						<div id="pins"></div>
+						<div id="hud"></div>
+					</section>
+					<div id="lower"></div>
+				</div>
+				<aside id="side"></aside>
+			</article>
+			<div id="money" hidden></div>
+			<footer><button id="method"></button><button id="next"></button></footer>
+		</main>
+		<dialog>
+			<div class="dialoghead">
+				<h2 id="topic"></h2>
+				<button id="close"></button>
+			</div>
+			<div id="notes"></div>
+		</dialog>
+		<noscript>请打开 JavaScript 查看储能交易演示。 / Enable JavaScript to explore storage markets.</noscript>
+		<script type="module" src="/src/storage/start.js"></script>
+	</body>
+</html>

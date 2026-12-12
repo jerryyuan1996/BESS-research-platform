@@ -167,6 +167,7 @@ export function siteFooter() {
 				'nav',
 				{ 'aria-label': L(['Research resources', '研究资源']) },
 				link('/returns', ['Global comparison', '全球比较']),
+				h('a', { href: '/storage.html?lang=' + app.lang }, L(['Storage markets in 3D', '储能交易 3D 演示'])),
 				link('/data', ['Data & methodology', '数据与方法']),
 				link('/policy', ['Policy & industry intelligence', '政策与行业情报']),
 				link('/changes', ['View changes', '观点变更']),
