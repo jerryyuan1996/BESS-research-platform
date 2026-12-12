@@ -28,7 +28,6 @@ const LOADERS = {
   entry:     () => import('./entry.js'),
   portfolio: () => import('./portfolio.js'),
   data:      () => import('./data.js'),
-  benchmark: () => import('./benchmark.js'),
 };
 
 /** id → the section's factory, created once the module has arrived. */

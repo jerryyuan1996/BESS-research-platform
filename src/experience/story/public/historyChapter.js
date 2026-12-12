@@ -130,7 +130,6 @@ export function renderHistoryProvenance(history, researchUrl) {
 				'各历程内的来源抽屉保留原引用。原卡没有独立引用时，下列市场来源登记仍作为背景，不代表新增的逐事件核验。',
 			]),
 		),
-		h('a', { href: researchUrl }, L(['Full market research ↗', '完整市场研究 ↗'])),
-		h('a', { href: researchUrl?.replace(/\/home$/, '/data') }, L(['Market data & sources ↗', '市场数据与来源 ↗'])),
+    h('a', { href: researchUrl }, L(['Market sources ↗', '市场资料来源 ↗'])),
 	);
 }

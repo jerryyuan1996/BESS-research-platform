@@ -1,5 +1,6 @@
 import { evidenceOf } from '../governance/briefing.js';
 import { gateLabel } from './labels.js';
+import { currentEvent } from './fundEvents.js';
 import { eventDue } from '../news/eventDates.js';
 
 const finite = Number.isFinite;
@@ -45,12 +46,16 @@ export const canPromote = (row) => !['avoid', 'not-accessible'].includes(row.cal
 
 /** The existing before-committing item, shared with the full decision rationale. */
 export function commitmentGates(row) {
-	const gates =
+	if (row.id === 'fi') return [['Check the signed minimum payment and test how lower reserve prices affect cash flow.', '核对合同约定的最低付款额，测算备用服务降价对现金流的影响。']];
+  if (row.id === 'ie') return [['Compare the extra capacity payments and costs of six versus four hours', '比较六小时与四小时方案的容量收入和成本差额']];
+  if (row.id === 'ro') return [['Verify the binding revenue floor and the right to transfer it', '核实收入保底是否有约束力以及能否随项目转让']];
+  if (row.id === 'pl' && row.play?.route === 'cap') return [['Verify the capacity agreement and any subsidy deductions', '核实容量合同及补助抵扣规则']];
+  const gates =
 		row.id === 'it' && row.play?.route === 'cap'
 			? [
 					[
 						'Verify the earlier capacity award, credited MW, price and transfer rights',
-						'核验早先容量合同、计入 MW、价格与转让权利',
+						'核对原容量合同、获认可的容量、单价和转让条件',
 					],
 					['Check zonal grid access and trading assumptions', '核验分区并网条件与交易收入假设'],
 				]
@@ -60,19 +65,13 @@ export function commitmentGates(row) {
 
 const dated = (value) => typeof value === 'string' && /^\d{4}-\d{2}(?:-\d{2})?$/.test(value);
 const periodEnd = eventDue;
-/** Keep month precision. A review or unresolved overdue event retains its real date. */
+/** Keep month precision. Only dated market events belong in this calendar. */
 export function nextDatedEvent(row, triggers, on) {
-	const named = new Set([...(row.changesIf || []), row.next].filter(Boolean));
-	const relevant = triggers.filter(
-		(t) => t.market === row.id && !t.outcome && dated(t.expected) && (!named.size || named.has(t.id)),
-	);
-	const reviewBy = row.reviewBy || row.decision?.reviewBy;
-	const events = [
-		...relevant,
-		...(dated(reviewBy) ? [{ expected: reviewBy, label: ['Review the investment call', '复核投资判断'] }] : []),
-	];
-	events.sort((a, b) => a.expected.localeCompare(b.expected));
-	const event = events.find((t) => periodEnd(t.expected) >= on) || events.at(-1);
+	// Calendar dates and analyst review dates have distinct meanings.
+  const events = triggers.map(currentEvent)
+    .filter(t => t.market === row.id && !t.outcome && !t.internal && dated(t.expected))
+    .sort((a,b) => a.expected.localeCompare(b.expected));
+  const event = events.find(t => periodEnd(t.expected) >= on) || events.at(-1);
 	return event ? { ...event, overdue: periodEnd(event.expected) < on } : null;
 }
 export function decisionTrace(row, triggers = [], on = new Date().toISOString().slice(0, 10)) {
@@ -80,7 +79,7 @@ export function decisionTrace(row, triggers = [], on = new Date().toISOString().
 		'Verify project contracts, grid access and remaining costs',
 		'核验项目合同、并网条件及剩余成本',
 	];
-	const changes = triggers.filter((t) => !t.outcome && (row.changesIf || [row.next]).includes(t.id));
+	const changes = triggers.map(currentEvent).filter((t) => !t.outcome && (row.changesIf || [row.next]).includes(t.id));
 	return {
 		gate,
 		event: nextDatedEvent(row, triggers, on),
@@ -88,7 +87,7 @@ export function decisionTrace(row, triggers = [], on = new Date().toISOString().
 		evidence: row.evidence || evidenceOf(row.play?.econ || row.legacyEcon || row.econ, []),
 		changes: changes.length
 			? changes.map((t) => t.label)
-			: [['Verified project evidence resolves this gate: ' + gate[0], '项目证据经核验并满足此项条件：' + gate[1]]],
+			: [['Written project terms confirm the assumptions.', '取得与假设一致的书面项目条款。']],
 	};
 }
 

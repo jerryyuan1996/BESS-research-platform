@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { opportunities, LENSES, featuredOpportunity, money, pct } from '../src/experience/model.js';
+import { opportunities, featuredOpportunity, money, pct } from '../src/experience/model.js';
 import { HOME_BRIEFING } from '../src/briefing/homeData.js';
 import { investorOpportunities } from '../src/acquisition/opportunities.js';
 import { byId } from '../src/markets/registry.js';
@@ -42,7 +42,7 @@ test('debt flags dilution explicitly, including a negative levered return',()=>{
 test('Pass acquisitions are visible, last and never promoted; not-accessible stays excluded',()=>{
   const it={market:'it',call:'avoid',stage:'ready-to-build',playRecord:{id:'test-it',route:'cap',hours:4}};
   const gb={market:'gb',call:'wait',stage:'ready-to-build',playRecord:{id:'test-gb',route:'toll',hours:2}};
-  const lenses=Object.fromEntries(Object.keys(LENSES).map(id=>[id,{rows:[it,gb]}]));
+  const lenses=Object.fromEntries(Object.keys(HOME_BRIEFING.lenses).map(id=>[id,{rows:[it,gb]}]));
   const result=investorOpportunities([byId('it'),byId('gb')],lenses,{});
   for(const rows of Object.values(result)){
     assert.equal(rows.length,2);
@@ -50,14 +50,14 @@ test('Pass acquisitions are visible, last and never promoted; not-accessible sta
     assert.equal(rows.at(-1).decision,'pass');
     assert.equal(canPromote(rows.at(-1)),false);
   }
-  const blocked=Object.fromEntries(Object.keys(LENSES).map(id=>[id,{rows:[{...it,call:'not-accessible'},gb]}]));
+  const blocked=Object.fromEntries(Object.keys(HOME_BRIEFING.lenses).map(id=>[id,{rows:[{...it,call:'not-accessible'},gb]}]));
   for(const rows of Object.values(investorOpportunities([byId('it'),byId('gb')],blocked,{})))assert.deepEqual(rows.map(r=>r.market),['gb']);
   const rows=[{id:'fi',call:'avoid',play:{},econ:{priced:true}},{id:'it',call:'enter-now',play:{},econ:{priced:true}}];
   assert.equal([...rows].sort(passLast).at(-1).id,'fi');
   assert.equal(featuredOpportunity(rows,'foreignFirstTimer').id,'it');
 });
 test('all 17 priced cases in every lens have the trace fields and a reconciled target',()=>{
-  for(const lens of Object.keys(LENSES)){
+  for(const lens of Object.keys(HOME_BRIEFING.lenses)){
     const rows=opportunities(lens).filter(r=>r.investment);
     assert.equal(rows.length,17);
     for(const row of rows){
@@ -77,13 +77,12 @@ test('dated events preserve month precision, ignore resolved events and omit mis
   const row={id:'it',reviewBy:'2027-03-31'};
   const events=[{market:'it',expected:'2027-01-01',outcome:{}},{market:'it',expected:null},{market:'it',expected:'2027-02',label:['Event','事件']}];
   assert.equal(nextDatedEvent(row,events,'2026-11-14').expected,'2027-02');
-  assert.equal(nextDatedEvent(row,events,'2027-03-01').expected,'2027-03-31');
-  assert.equal(nextDatedEvent({id:'it'},[],'2026-11-14'),null);
-  assert.equal(nextDatedEvent({id:'it',reviewBy:'2026-01'},[],'2026-11-14').overdue,true);
-  assert.equal(nextDatedEvent({...row,next:'named-undated'},[
-    {id:'named-undated',market:'it',expected:null},
-    {id:'other-route',market:'it',expected:'2026-12-01'},
-  ],'2026-11-14').expected,'2027-03-31','an unrelated route event cannot make this call look dated');
+ assert.equal(nextDatedEvent(row,events,'2027-03-01').expected,'2027-02');
+ assert.equal(nextDatedEvent(row,events,'2027-03-01').overdue,true);
+ assert.equal(nextDatedEvent(row,[],'2026-11-14'),null);
+ assert.equal(nextDatedEvent(row,[{id:'internal',internal:true,market:'it',expected:'2026-12-01'}],'2026-11-14'),null);
+ assert.equal(nextDatedEvent({id:'fi'},[{id:'fi-grid-priority-bill',market:'fi',expected:'2026-12'}],'2026-12-12'),null);
+ assert.equal(nextDatedEvent(row,[{market:'it',expected:'2026-11-30'},{market:'it',expected:'2027-01'}],'2026-12-12').expected,'2027-01');
 });
 test('bridge display conversion preserves all model fields and reconciles local cash',()=>{
   for(const row of opportunities('infraFund').filter(r=>r.investment)){

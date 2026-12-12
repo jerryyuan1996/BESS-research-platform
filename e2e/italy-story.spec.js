@@ -50,11 +50,11 @@ test('Italy story code and stylesheet load only on opening, with no Italian pric
  expect(requests.some(u=>/story-it-/.test(u))).toBe(true);
  expect(requests.some(u=>/it-day-ahead|mercatoelettrico|entsoe|it-auction-results\.json/.test(u))).toBe(false);
 });
-test('Italy opens normally and keeps research for a different lens',async({page})=>{
+test('Italy opens normally and keeps the fund story with a stale saved preference',async({page})=>{
  await page.goto('/markets/italy');await openLegacyStory(page);await expect(page.locator('.ix-story-dialog')).toBeVisible();await page.keyboard.press('Escape');
  await page.evaluate(()=>localStorage.setItem('hub_lens','developer'));
  await page.goto('/markets/italy');await openLegacyStory(page);
- await expect(page.locator('.ix-research-dialog')).toBeVisible();await expect(page.locator('.ix-story-dialog')).toHaveCount(0);
+ await expect(page.locator('.ix-research-dialog')).toHaveCount(0);await expect(page.locator('.ix-story-dialog')).toBeVisible();
 });
 test('Italy direct links, refresh, Back and section handoffs retain the reading place',async({page})=>{
  const {dialog}=await open(page);await dialog.getByRole('button',{name:'Next →',exact:true}).click();await expect(dialog.locator('#ix-shot-it-01')).toBeFocused();

@@ -352,43 +352,6 @@ SEC_B.grid = function (){
   ] };
 };
 
-// ============================== BENCHMARK ==============================
-SEC_B.benchmark = function (){
-  return {
-  head: ['CAISO vs PJM vs ERCOT — three answers to one question',
-         'CAISO、PJM与ERCOT对比 — 对同一问题的三种答案'],
-  cap: ['Three US markets under one federal tax regime, differing on whether capacity should be centrally cleared, bilaterally negotiated, or not paid for at all.',
-        '三个美国市场适用同一联邦税制，其差异在于容量应当集中出清、双边协商，还是完全不予支付。'],
-  blocks: [
-    { t:'card', mt:false, title:['The three bargains','三种取舍'], badges:['calc'], blocks:[
-      { t:'table', head:[['Question','问题'],['CAISO','CAISO'],['PJM','PJM'],['ERCOT','ERCOT']], rows:[
-        [{b:['How is capacity paid for?','容量如何获得支付？']},
-         ['Bilateral RA contract','双边容量充裕度合约'], ['Central auction','集中拍卖'], ['Not at all','完全不支付']],
-        [{b:['Is the price observable?','价格是否可观测？']},
-         ['No — benchmarks and ranges only','否 — 仅有基准与区间'], ['Completely','完全可观测'], ['No — and no price exists','否 — 且不存在价格']],
-        [{b:['How long is it secured for?','锁定期限多长？']},
-         ['5–15 years, negotiated','5–15年，协商确定'], ['1 delivery year','1个实需年度'], ['7 years, by private toll','7年，通过私下租赁']],
-        [{b:['Does duration above 4h pay?','4小时以上的时长是否有回报？']},
-         ['Flat RA fee in the reference case. Check hourly value for qualifying 8h+ assets.','参考项目的容量费不变。合格的八小时及以上资产需另查逐时价值。'], ['Four to six hours gains nine class-rating points in 2028/29.','2028/29年度四至六小时的类别容量认定提高九个百分点。'], ['Only through the toll, unquantified','仅通过租赁，且无法量化']],
-        [{b:['What is scarce?','稀缺的是什么？']},
-         ['Interconnection','并网'], ['Interconnection','并网'], ['Margin','margin']],
-        [{b:['Contracted share of revenue','合同化收入占比']},
-         ['Most of it','大部分'], ['About half','约一半'], ['All or none, depending on the toll','取决于租赁，要么全部要么没有']],
-      ] },
-      { t:'why', text:['The last two rows are the ones that matter for an allocation. CAISO and PJM both make interconnection the scarce thing and both keep a contracted revenue line worth having; ERCOT makes entry easy and lets the margin be competed away instead. So CAISO and PJM are closer to each other than either is to ERCOT — which is worth knowing before treating "US storage" as one exposure. A portfolio holding CAISO and PJM is holding one bet on queue scarcity twice; a portfolio holding either alongside ERCOT is holding genuinely different risks.',
-        '最后两行对配置决策最为重要。CAISO与PJM都使并网成为稀缺要素，且都保有值得持有的合同化收入；而ERCOT使准入变得容易，转而任由margin被竞争消解。因此CAISO与PJM之间的相似度，高于二者中任一方与ERCOT的相似度 — 在将“美国储能”视为单一敞口之前，这一点值得了解。同时持有CAISO与PJM的组合，实际上是对排队稀缺性下了两次同样的注；而将其中任一与ERCOT同时持有的组合，所承担的才是真正不同的风险。'],
-        sig:['CAISO and PJM are the same bet twice','CAISO与PJM是同一注下了两次'] },
-    ] },
-    { t:'card', title:['What the federal layer does not differentiate','联邦层面不产生区分的部分'], badges:['official'], blocks:[
-      { t:'note', text:['The §48E investment tax credit is 30% of eligible basis in all three markets, is voided by the same Material Assistance Cost Ratio in all three, and is seeded at zero in all three. NREL\'s $334/kWh four-hour capex benchmark is the same source for CAISO and PJM, and is decomposed and re-assembled at two hours for ERCOT. So a reader turning the ITC on in the Investment Lab moves all three US markets by the same proportion and changes nothing about which ranks higher.',
-                        '§48E投资税收抵免在三个市场均为合格投资基础的30%，均因同一实质协助成本比率而失效，且在三者中种子值均为零。NREL每kWh $334的四小时造价基准对CAISO与PJM为同一来源，对ERCOT则经拆解后在两小时口径下重组。因此，读者在投资测算模块中启用ITC，将使三个美国市场按相同比例变动，完全不改变其排序。'] },
-      { t:'why', text:['That is the point of carrying three US markets rather than one. Everything federal is held constant by construction — tax, tariffs, the capex benchmark, the opex convention — so every difference the league table shows between CAISO, PJM and ERCOT is a difference in market design and nothing else. It is the cleanest controlled comparison on this platform.',
-        '这正是纳入三个美国市场而非一个的意义所在。所有联邦层面因素在建模上均保持恒定 — 税收、关税、造价基准、运维成本惯例 — 因此排行榜中CAISO、PJM与ERCOT之间显示的每一处差异，都仅仅是市场机制的差异。这是本平台最纯粹的受控比较。'],
-        sig:['Federal held constant, so every difference is market design','联邦层面保持恒定，故所有差异均源于市场机制'] },
-    ] },
-  ] };
-};
-
 // ============================== PORTFOLIO ==============================
 SEC_B.portfolio = function (){
   return {

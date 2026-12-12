@@ -65,22 +65,8 @@ export function create(api){
         ], sig: ['Official need anchors scenarios; it does not guarantee returns', '官方需求锚定情景，但不保证回报'] },
       ] },
 
-      { t: 'card', mt: false, title: ['Institutional Investor Walkthrough — six questions, one decision path',
-                                      '机构投资人导览 — 六个问题，一条决策路径'],
-        badges: ['official'], live: false, blocks: [
-        { t: 'band-story', b: ['Core storyline', '核心叙事'],
+      { t: 'band-story', b: ['Core storyline', '核心叙事'],
           text: CURRENT_MARKET_OUTLOOKS[region()]?.summary || ['Tokyo, Kyushu and Hokkaido share national rules but differ in electricity demand, renewable surplus and charging access. Read each region separately before choosing a project.', '东京、九州与北海道共用全国规则，但用电需求、风光富余和充电条件各不相同。选择项目之前，需要分别判断各地区。'], outlook: CURRENT_MARKET_OUTLOOKS[region()] },
-        { t: 'walk', items: [
-          ['01', ['National architecture', '全国架构'], ['Which revenue markets can a Japanese BESS access?', '日本储能可进入哪些收入市场？'], 'capacity'],
-          ['02', ['Regional economics', '区域经济性'], ['Is Tokyo, Kyushu or Hokkaido the better regime for this strategy?', '就该策略而言，东京、九州还是北海道更优？'], 'energy'],
-          ['03', ['Revenue durability', '收入持久性'], ['Which cash flows are secured, auction-renewed or merchant?', '哪些现金流已锁定、属拍卖续约或纯市场化？'], 'capacity'],
-          ['04', ['Asset design', '资产设计'], ['What duration matches each region?', '各区域适配何种时长？'], 'duration'],
-          ['05', ['Execution', '执行'], ['Can the site charge, discharge, connect and reach COD?', '场址能否充电、放电、并网并如期投运？'], 'grid'],
-          ['06', ['Portfolio decision', '组合决策'], ['Which project clears the fund gates?', '哪个项目能通过基金门槛？'], 'portfolio'],
-        ] },
-        { t: 'why', text: ['The order matters. Japan\'s national framework is genuinely attractive and is the same everywhere, so it cannot differentiate one project from another. Every question that can actually change an investment decision is regional or site-specific, which is why this dashboard is one national rulebook with three lenses rather than three dashboards.',
-                           '顺序很重要。日本的全国框架确有吸引力，但各地一致，因而无法区分项目优劣。所有真正能改变投资决策的问题都是区域性或场址性的 — 这正是本看板采用“一套全国规则、三个区域视角”而非三个独立看板的原因。'],
-          sig: ['National optionality does not differentiate', '全国可选性无法构成差异'] } ] },
 
       // ---- national market stack (once, full width) ----
       { t: 'card', title: ['Card A — Japan national market stack', 'A卡 — 日本全国市场结构'],

@@ -26,7 +26,7 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { newsTextPair } from '../news/localization.js';
-import { app, requestRender, setLens, DEFAULT_LENS } from '../app/state.js';
+import { requestRender } from '../app/state.js';
 import { navigate } from '../app/router.js';
 import { homeState } from '../home/state.js';
 import { HOME_BRIEFING } from '../briefing/homeData.js';
@@ -43,7 +43,6 @@ import { acquisitionList } from '../acquisition/view.js';
 const DAY = 86_400_000;
 const ARROW = { up: '↗', down: '↘', either: '↔' };
 
-const lensOf = () => (ARCHETYPE_IDS.includes(app.lens) ? app.lens : DEFAULT_LENS);
 const playOf = (marketId, playId) => HOME_BRIEFING.plays[`${marketId}/${playId}`];
 
 function go(href, before = null){
@@ -98,11 +97,8 @@ function whatToBuild(marketId, view){
       h('div', { class: 'cap' }, L(['Each cell: value per MW at the platform\'s yields, then hold IRR. Bold is the best design; shaded is inside the band.',
         '每格：按平台收益率计算的每MW价值，其下为持有期IRR。粗体为最佳设计，底色为区间内设计。'])));
   }
-  return card(['What to build and why', '应建什么，为什么'], ...kids,
-    h('div', { class: 'bf-more-links' }, h('a', { href: `${base(marketId)}/revenue/duration`, onclick: go(`${base(marketId)}/revenue/duration`) },
-      L(['The duration evidence ▸', '时长依据 ▸']))));
+  return card(['What to build and why', '如何选择项目方案'], ...kids);
 }
-
 /* ---- risks ------------------------------------------------------------------------ */
 
 function risks(view, lens, rows, assessment){
@@ -154,70 +150,7 @@ function catalysts(marketId, view){
 
 /* ---- the other investors, the other plays ---------------------- */
 
-function otherViews(marketId, view, lens){
-  const rowsFor = (a) => HOME_BRIEFING.lenses[a].rows.filter(r => r.market === marketId);
-  const others = ARCHETYPE_IDS.filter(a => a !== lens);
-  const list = h('ul', { class: 'bf-list' }, others.map(a => {
-    const r = rowsFor(a).find(x => !x.own) || rowsFor(a)[0];
-    if (!r) return null;
-    const p = playOf(marketId, r.play);
-    return h('li', { class: 'bf-li' },
-      h('button', { class: 'btn lens-btn mb-lens', type: 'button', onclick: () => { const y = window.scrollY; setLens(a); requestRender(); window.scrollTo(0, y); } }, L(ARCHETYPES[a].label)),
-      ' ', verdictGlyph(r.call, 14), ' ', h('b', {}, L(VERDICT_LABEL[r.call] || [r.call, r.call])), ' · ', L(ROUTE_LABEL[r.stage] || [r.stage, r.stage]),
-      h('span', { class: 'bf-label' }, ' · ', L(p.label)));
-  }));
-  const shown = new Set(ARCHETYPE_IDS.flatMap(a => rowsFor(a).map(r => r.play)));
-  const alternatives = Object.values(view.plays || {}).filter(p => !shown.has(p.id));
-  return card(['The other investors', '其他投资者'], list,
-    alternatives.length ? h('div', { class: 'mb-sub' }, L(['Plays no investor\'s call names', '未被任何结论引用的方案'])) : null,
-    alternatives.length ? h('ul', { class: 'bf-list' }, alternatives.map(p => h('li', { class: 'bf-li' }, h('b', {}, L(playTitle(p))), h('div', { class: 'bf-why' }, L(p.why))))) : null);
-}
-
-/* ---- go deeper ----------------------------------------------------------------------- */
-
-const base = (marketId) => `/markets/${HOME_BRIEFING.markets[marketId]?.slug}`;
-
-function goDeeper(marketId){
-  const link = (path, label) => h('a', { class: 'btn', href: base(marketId) + path, onclick: go(base(marketId) + path) }, L(label));
-  return h('div', { class: 'mb-deeper' },
-    h('span', { class: 'lens-label' }, L(['Go deeper', '深入'])),
-    link('/story', ['Market story', '市场演进']),
-    link('/revenue', ['Revenue & design', '收入与设计']),
-    link('/grid/connection', ['Grid & connection', '电网与并网']),
-    link('/competition', ['Competition & demand', '竞争与需求']),
-    link('/capital', ['Capital & exit', '资本与退出']),
-    link('/evidence', ['Evidence', '证据']));
-}
-
-/**
- * The brief, as an array of nodes for the landing tab.
- *
- * @param marketId    the market (one Japanese area at a time)
- * @param view        the market's whole view record, from its own dashboard
- * @param assessment  assessMarket's result, for barriers
- * @param folded      the cards the tab used to open on, to fold beneath
- */
-export function marketBrief(marketId, view, assessment, folded = []){
-  const lens = lensOf();
-  const rows = HOME_BRIEFING.lenses[lens]?.rows.filter(r => r.market === marketId) || [];
-  const acquisition=acquisitionList((HOME_BRIEFING.acquisitions?.[lens]||[]).filter(r=>r.market===marketId),{
-    referenceData:HOME_BRIEFING.acquisitionReferenceData,
-    marketName:()=>L(HOME_BRIEFING.markets[marketId]?.name||[marketId,marketId]),selectedStage:homeState.acquisitionStage,
-    onStage:stage=>{homeState.acquisitionStage=stage;requestRender();},
-  });
-  if (!rows.length) return [acquisition,...folded].filter(Boolean);
-  const fold = h('details', { class: 'bf-fold' },
-    h('summary', {}, L(['All four investors\' verdicts, the pillar scores and the fourteen grades', '四类投资者的结论、支柱得分与十四项评级'])),
-    h('div', { class: 'bf-fold-body' }, folded));
-  /* The call, the thesis, the economics and the next action lead the market's
-     front page (experience/pages.js), so the brief here carries only what that
-     page does not: the acquisition reference, the design grid, the risks, the
-     catalysts and the other investors. */
-  return [
-    acquisition,
-    h('div', { class: 'grid g2 bf-pair' }, whatToBuild(marketId, view), risks(view, lens, rows, assessment)),
-    h('div', { class: 'grid g2 bf-pair' }, catalysts(marketId, view), otherViews(marketId, view, lens)),
-    goDeeper(marketId),
-    fold,
-  ];
+export function marketBrief(marketId, view, assessment) {
+  const rows = HOME_BRIEFING.lenses.infraFund?.rows.filter(r => r.market === marketId) || [];
+  return rows.length ? [risks(view, 'infraFund', rows, assessment)] : [];
 }

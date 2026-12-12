@@ -45,16 +45,17 @@ async function tabTo(page, selector, reverse = false) {
 for (const language of ['en', 'zh']) {
   for (const [slug, section, kind] of [
     ['great-britain', 'revenue/capacity', 'line'],
-    ['finland', 'story', 'bar'],
     ['nem', 'revenue/energy', 'band'],
   ]) {
-    test(`legacy chart keyboard and exact table at 375px: ${slug} ${language}`, async ({ page }, testInfo) => {
+    test(`inline chart keyboard and exact table at 375px: ${slug} ${language}`,async({page},testInfo)=>{
       test.setTimeout(180_000);
       await page.setViewportSize({ width: 375, height: 812 });
       await page.addInitScript(lang => localStorage.setItem('hub_lang', lang), language);
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto(`/markets/${slug}/${section}`);
+      await page.goto('/markets/'+slug);
+      const anchor=page.locator('#'+section.replace('/','-')+' > summary');
+      await anchor.click();
       const selector = `.chart[data-chart-type="${kind}"]`;
       const chart = page.locator(selector).first();
       await expect(chart).toBeVisible();
@@ -62,7 +63,8 @@ for (const language of ['en', 'zh']) {
       await expect(chart.locator('svg > title')).not.toBeEmpty();
       await expect(chart.locator('svg > desc')).toContainText('Escape');
       await expect(chart.locator('details')).not.toHaveAttribute('open', '');
-      await tabTo(page, `${selector} .chart-point`);
+      await anchor.focus();
+      await tabTo(page, selector+' .chart-point');
       const label = await page.locator(':focus').getAttribute('aria-label');
       await expect(page.locator('#tip')).toBeVisible();
       expect((await page.locator('#tip').innerText()).replace(/\s+/g, ' ').trim()).toBe(label);

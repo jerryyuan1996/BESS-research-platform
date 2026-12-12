@@ -209,9 +209,7 @@ test('an investor switch behind a closed story leaves it closed, and Back reopen
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(`${WA}`);
 
-  const investor = page.getByRole('combobox', { name: 'Investor profile' });
-  const other = await investor.evaluate(s => [...s.options].map(o => o.value).find(v => v !== s.value));
-  await investor.selectOption(other);
+  await expect(page.locator('#decision [data-investor="infraFund"]')).toBeVisible();
   await expect(page.locator('.public-story-trigger')).toBeVisible();
   await expect(page.locator('.ix-story-dialog')).toHaveCount(0);
   await expect(page).toHaveURL(`${WA}`);
@@ -594,8 +592,8 @@ test('Ireland opens publicly, shows no withheld figure, and follows the lens', a
   await page.addInitScript(() => localStorage.setItem('hub_lens', 'strategic'));
   await page.goto('/markets/ireland?story=preview');
   await openLegacyStory(page);
-  await expect(page.locator('.ix-research-dialog')).toBeVisible();
-  await expect(page.locator('.ix-story-dialog')).toHaveCount(0);
+  await expect(page.locator('.ix-research-dialog')).toHaveCount(0);
+  await expect(page.locator('.ix-story-dialog')).toBeVisible();
 });
 
 /* The six-case Watch approval does not re-approve the historical Polish story.

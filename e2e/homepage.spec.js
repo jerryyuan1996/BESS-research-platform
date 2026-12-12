@@ -2,35 +2,33 @@ import { test, expect } from '@playwright/test';
 import { loadMarketOutlook } from '../src/marketOutlook/load.js';
 
 for (const lang of ['en', 'zh']) {
-  test(`framework explains seven logics and carries all four perspectives into the brief (${lang})`, async ({ page }) => {
+  test(`fund framework links all seven questions to a single brief (${lang})`, async ({ page }) => {
     test.setTimeout(150000);
     await page.addInitScript(language => localStorage.setItem('hub_lang', language), lang);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto('/');
-    await expect(page.locator('main h1')).toContainText(lang === 'en' ? 'Which storage markets' : '哪些储能市场');
+    await expect(page.locator('main h1')).not.toBeEmpty();
     await expect(page.locator('[data-logic]')).toHaveCount(7);
-    await expect(page.locator('[data-investor-choice]')).toHaveCount(4);
+    await expect(page.locator('[data-investor-choice]')).toHaveCount(0);
     for (const detail of await page.locator('[data-logic]').all()) {
       if (!await detail.evaluate(node => node.open)) await detail.locator('summary').click();
       await expect(detail.locator('dl')).toBeVisible();
       expect(await detail.locator('dd').count()).toBe(2);
     }
-    for (const id of ['infraFund', 'strategic', 'foreignFirstTimer', 'developer']) {
-      const radio = page.locator(`[data-investor-choice="${id}"]`);
-      await radio.check();
-      await expect(radio).toBeChecked();
-      await page.locator('.landing-enter').click();
-      await expect(page).toHaveURL(/\/briefing$/);
-      await expect(page.locator('.ix-featured')).toBeVisible();
-      await expect(page.locator('select').filter({ has: page.locator(`option[value="${id}"]`) }).first()).toHaveValue(id);
-      expect(await page.evaluate(() => localStorage.getItem('hub_lens'))).toBe(id);
-      await page.goBack();
-      await expect(page.locator(`[data-investor-choice="${id}"]`)).toBeChecked();
+    const rows=page.locator('[data-fund-row]');
+    await expect(rows).toHaveCount(3);
+    for (const row of await rows.all()) {
+      await row.focus();
+      await page.keyboard.press('Enter');
+      await expect(row).toHaveAttribute('aria-pressed','true');
+      await expect(page.locator('.fund-explain strong')).toContainText(await row.locator('strong').innerText());
+      await expect(page.locator('.fund-parts')).toContainText('=');
+      await expect(page.locator('.fund-explain a')).toHaveAttribute('href',/\/markets\/.+\?play=.+/);
     }
-    await page.reload();
-    await expect(page.locator('[data-investor-choice="developer"]')).toBeChecked();
+    await expect(page.locator('.fund-question')).toHaveCount(3);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     await page.locator('.landing-enter').focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/briefing$/);
@@ -90,7 +88,8 @@ test('landing stays light and the seven questions link to conclusions across 18 
 test('a saved obsolete perspective defaults correctly and a diagram opens the corresponding market comparison', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hub_lens', 'constructor'));
   await page.goto('/');
-  await expect(page.locator('[data-investor-choice="infraFund"]')).toBeChecked();
+  await expect(page.locator('.fund-row').first()).toBeVisible();
+  expect(await page.evaluate(()=>localStorage.getItem('hub_lens'))).toBe('infraFund');
   const question = page.locator('[data-logic="L4"]');
   await question.locator('summary').focus();
   await page.keyboard.press('Enter');

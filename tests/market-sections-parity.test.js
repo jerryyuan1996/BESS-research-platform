@@ -92,12 +92,13 @@ for (const id of MARKETS){
     const previousOverview = await beforeOutlookRefresh(sections, id);
     const now = digests(beforeEuropeanOutlookRefresh(previousOverview, id));
 
-    assert.deepEqual(Object.keys(now).sort(), Object.keys(FIXTURE.sections).sort(),
+    assert.deepEqual(Object.keys(now).sort(), Object.keys(FIXTURE.sections).filter(key=>key!=='benchmark').sort(),
       `${id}: a section has appeared or disappeared since the fixture was taken`);
 
     const moved = [];
     for (const [sectionId, was] of Object.entries(FIXTURE.sections)){
-      const is = now[sectionId];
+      if (sectionId==='benchmark') continue;
+    const is = now[sectionId];
       if (was.sha !== is.sha || was.bytes !== is.bytes)
         moved.push(`${sectionId}: ${was.bytes} B → ${is.bytes} B`);
     }

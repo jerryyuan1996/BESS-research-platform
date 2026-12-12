@@ -1,8 +1,9 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { HOME_BRIEFING } from '../briefing/homeData.js';
-import { CALLS, LENSES, money, returnPct } from './model.js';
-import { STAGE_LABEL } from '../acquisition/parameters.js';
+import { CALLS, money, returnPct } from './model.js';
+import { RATE_SNAPSHOT } from '../acquisition/parameters.js';
+import { fundAction, fundReview } from './fundReading.js';
 import { decisionTrace, situationalQualifier, QUALIFIER_LABEL, DEBT_LABEL, statedPrice } from './traceability.js';
 
 export function callTag(row) {
@@ -17,7 +18,39 @@ export function callTag(row) {
 	);
 }
 const rate = (value) => (Number.isFinite(value) ? ((Math.abs(value) < 1e-12 ? 0 : value) * 100).toFixed(2) + '%' : '—');
-const evidenceLabel = { strong: ['Strong', '充分'], fair: ['Fair', '尚可'], thin: ['Thin', '单薄'] };
+const evidenceLabel = { strong: ['Strong', '充分'], fair: ['Fair', '尚可'], thin: ['Thin', '有限'] };
+
+export function hurdleSummary(row) {
+  const i=row.investment;
+  if (!Number.isFinite(i?.test?.target)) return h('p',{class:'ix-unpriced'},L(['Awaiting payment terms','待核实付费条件']));
+  const op=i.operatingPurchase;
+  const delta=(i.holdIRR-i.test.target)*100;
+  const gap=Number.isFinite(i.holdIRR) ? (delta>=0?'+':'')+delta.toFixed(2)+L([' pp',' 个百分点']) : '—';
+  const showParts = (parts) => {
+    if (!parts) return null;
+    const source = RATE_SNAPSHOT[i.currency];
+    return h('small',{class:'ix-target-build-up'},
+      h('span',{},L(['Base rate','基准利率']),' ',rate(parts.government)),' + ',
+      h('span',{},L(['Stage','阶段加点']),' ',rate(parts.investorStage)),' + ',
+      h('span',{},L(['Market exposure','市场风险加点']),' ',rate(parts.merchant)),
+      h('span',{class:'ix-target-basis'},i.currency,' · ',source?.source ?
+        h('a',{href:source.source, target:'_blank',rel:'noopener noreferrer'}, L(['Rate observed ','利率观察日 ']),source.observed):null));
+  };
+  const terms=(label,parts,more)=>h('details',{class:'fund-target-detail'},
+    h('summary',{},L(label)),showParts(parts),more);
+  return h('div',{class:'fund-hurdle'},
+    op?h('div',{class:'fund-operating'},
+      h('b',{},L(['Operating asset · hurdle ','在运收购 · 目标 ']),rate(op.targetReturn)),
+      h('small',{class:'ix-stated-price'},L(['Price ceiling ','最高买价 ']),money(op.maxPricePerMW,i.currency),'/MW'),
+      terms(['Operating hurdle breakdown','在运目标构成'],op.targetBuildUp,
+        h('small',{},L(['Newly commissioned, debt-free. Reprice at the seller’s quote.', '按刚投运、无存量债务测算。取得卖方报价后再算实际回报。'])))):null,
+    h('span',{class:'fund-rtb'},L(['Ready to build · hold IRR / hurdle','可开工 · 全股权持有 IRR / 目标'])),
+    h('strong',{},rate(i.holdIRR),' / ',rate(i.test.target)),
+    h('span',{class:'fund-gap'},gap),
+    terms(['Hurdle breakdown & debt','目标构成与融资'],i.targetBuildUp,
+      h('small',{}, L(['Levered IRR / hurdle ','杠杆后 IRR / 目标 ']),rate(i.leveredIRR),' / ',rate(i.test.leveredTarget),
+        h('br'),L(['Zero project-rights price. Construction is paid separately. Nominal, after project tax.', '项目权对价按零计，另付建设费用。回报采用税后名义口径。']))));
+}
 
 /** The same six-part reading order on brief cards, comparison rows and decisions. */
 export function decisionStrip(row) {
@@ -26,19 +59,6 @@ export function decisionStrip(row) {
 		price = statedPrice(row);
 	const item = (key, label, ...content) =>
 		h('div', { class: 'ix-strip-item', 'data-strip-element': key }, h('dt', {}, L(label)), h('dd', {}, ...content));
-	const b = i?.targetBuildUp;
-	const breakdown = b
-		? h(
-				'small',
-				{ class: 'ix-target-build-up' },
-				h('span', {}, L(['Government rate', '政府利率']), ' ', rate(b.government)),
-				' + ',
-				h('span', {}, L(['Investor / stage premium', '投资者／阶段溢价']), ' ', rate(b.investorStage)),
-				' + ',
-				h('span', {}, L(['Merchant premium', '市场化收入溢价']), ' ', rate(b.merchant)),
-				h('span', { class: 'ix-target-basis' }, L(STAGE_LABEL[i.stage]), ' · ', i.currency),
-			)
-		: null;
 	return h(
 		'dl',
 		{
@@ -49,24 +69,19 @@ export function decisionStrip(row) {
 		},
 		item(
 			'call',
-			['Call / investor', '建议／投资者'],
+      ['Fund decision', '基金建议'],
 			callTag(row),
-			h('small', {}, L(LENSES[row.investor] || LENSES.infraFund)),
+      h('small', {class:'fund-action'}, L(fundAction(row))),
 		),
 		item(
 			'target',
-			['All-equity IRR / target', '全股权 IRR／目标'],
-			h('strong', {}, returnPct(i?.holdIRR), ' / ', rate(i?.test?.target)),
-			breakdown,
-			price && situationalQualifier(row) === 'price'
+      ['Return and required target','回报与门槛'],
+      hurdleSummary(row),
+      price && !price.operating && situationalQualifier(row) === 'price'
 				? h(
 						'small',
 						{ class: 'ix-stated-price' },
-						L(
-							price.operating
-								? ['Operating purchase ceiling: ', '在运资产收购上限：']
-								: ['Project-rights ceiling: ', '项目权利收购上限：'],
-						),
+            L(['Project rights ceiling · ', '项目权买价上限 · ']),
 						money(price.amount, i.currency),
 						'/MW',
 					)
@@ -82,7 +97,7 @@ export function decisionStrip(row) {
 		trace.event
 			? item(
 					'event',
-					trace.event.overdue ? ['Dated event · overdue', '已定日期事件 · 已逾期'] : ['Next dated event', '下一已定日期事件'],
+          trace.event.overdue ? ['Market event awaiting confirmation', '市场事件待核实'] : ['Next market event', '下一项市场事件'],
 					h('time', { datetime: trace.event.expected }, trace.event.expected),
 					' · ',
 					L(trace.event.label),
@@ -91,7 +106,9 @@ export function decisionStrip(row) {
 						: null,
 				)
 			: null,
-		item(
+    fundReview(row) ? item('review',['Fund review', '基金复核'],h('time',{datetime:fundReview(row)},fundReview(row)),
+      fundReview(row) < new Date().toISOString().slice(0,10) ? L([' · pending',' · 待复核']) : null) : null,
+    item(
 			'evidence',
 			['Evidence', '证据'],
 			h(
@@ -99,7 +116,7 @@ export function decisionStrip(row) {
 				{ class: 'ix-evidence-marker ' + trace.evidence, 'data-evidence': trace.evidence },
 				L(evidenceLabel[trace.evidence]),
 			),
-			h('small', {}, h('b', {}, L(['What would change it: ', '什么会改变判断：'])), trace.changes.map(L).join(' · ')),
+      h('small', {}, h('b', {}, L(['Reassess when · ', '复核条件 · '])), trace.changes.map(L).join(' · ')),
 		),
 	);
 }

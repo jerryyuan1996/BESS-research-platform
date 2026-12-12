@@ -111,12 +111,11 @@ function card(row){
       ])));
   }
 
-  const grad = row.graduation;
   return h('section', { class: 'sc-card', id: m.id, 'data-scout': m.id },
     head,
     row.lastPass ? h('div', { class: 'vb-sub' }, L(['Last reviewed ', '最近复核 ']) + row.lastPass.slice(0, 10)) : null,
 
-    h('div', { class: 'sc-four' }, ARCHETYPE_IDS.map(a => verdictCell(row.cells[a]))),
+    h('div', { class: 'sc-fund' }, verdictCell(row.cells.infraFund)),
 
     h('div', { class: 'sc-return' },
       h('b', {}, L(PILLAR_LABEL.return) + L([': ', '：'])),
@@ -141,12 +140,6 @@ function card(row){
       h('b', {}, L(['Not graded — no listed page could be quoted: ', '尚未评级（所列页面无可引用内容）：'])),
       row.ungraded.map(l => L(l)).join(' · ')) : null,
 
-    h('div', { class: 'vb-line vb-aside' },
-      h('b', {}, L(['Graduation: ', '升级进度：'])),
-      L([`${grad.passes} of ${grad.needed} consecutive reviews with an investor at Build position or Enter now`,
-         `连续${grad.needed}次复核中，已有${grad.passes}次出现“建立仓位”或“现在进入”`]),
-      grad.archetype ? L([` (${ARCHETYPES[grad.archetype].label[0]})`, `（${ARCHETYPES[grad.archetype].label[1]}）`]) : ''),
-
     h('div', { class: 'vb-line' }, internal('/changes?market=' + m.id, L(['Every change to this card →', '该卡片的全部变更 →']))));
 }
 
@@ -156,8 +149,8 @@ export function renderScoutPage(app){
   const main = resourcePage(app, {
     page: 'scout',
     sub: [
-      `${page.total} markets in three regions. A card is a first screen, not an underwriting case.`,
-      `三个区域共${page.total}个市场。卡片只是初筛，不是承销结论。`,
+      `Initial fund screening for ${page.total} markets across three regions. Project returns require further analysis.`,
+      `覆盖三个地区的 ${page.total} 个市场。基金先评估进入条件，项目回报需另行测算。`,
     ],
   });
 
@@ -166,7 +159,6 @@ export function renderScoutPage(app){
     'Scouting proposals are drafted by an AI agent from public pages the analyst listed, then reviewed and applied only by the analyst. Automatic analysis and publication are disabled. Every grade and verdict rests on a quotation that was found, word for word, in a page fetched in that run. No return is modelled: a card grades how a market can be entered, how durable the case is and how capital behaves, and says nothing about what an asset earns.',
     '观察卡片提案由AI智能体依据分析师列出的公开页面起草，仅由分析师审核并应用。自动分析与发布均已关闭。每一项评级和结论都以当次运行所抓取页面中逐字找到的引文为依据。本层不对回报建模：卡片只评估市场如何进入、投资逻辑是否持久以及资本条件如何，不涉及资产能赚多少。',
   ])));
-  intro.append(h('div', { class: 'vb-line' }, L(GRADUATION_RULE)));
   intro.append(h('div', { class: 'vb-line vb-aside' },
     L([`${page.writtenCount} of ${page.total} cards written. `, `${page.total}张卡片中已写成${page.writtenCount}张。`]),
     L([`Consecutive clean passes by the agent: ${page.streak} of ${page.streakNeeded}. `, `智能体连续无拒绝的运行次数：${page.streak}/${page.streakNeeded}。`]),

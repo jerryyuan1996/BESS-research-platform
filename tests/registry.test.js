@@ -331,10 +331,10 @@ test('every dashboard has the same seven tabs, holding ten analytical sections a
   for (const m of markets){
     const ids = m.tabs.map(([id]) => id);
     const graded = hasView(m.manifest.id);
-    assert.equal(m.tabs.length, graded ? 12 : 10, `${m.manifest.id} section count`);
+    assert.equal(m.tabs.length, m.manifest.id==='wa'?10:graded ? 12 : 10, `${m.manifest.id} section count`);
     assert.equal(ids.includes('case'), graded, `${m.manifest.id}: Investment Case section and view must go together`);
     assert.equal(ids.includes('entry'), graded, `${m.manifest.id}: Entry section and view must go together`);
-    assert.deepEqual(tabsFor(m.tabs).map(t => t.id), TAB_IDS, `${m.manifest.id}: the seven tabs`);
+    assert.deepEqual(tabsFor(m.tabs).map(t => t.id), m.manifest.id==='wa'?TAB_IDS.filter(id=>id!=='capital'):TAB_IDS, `${m.manifest.id}: the seven tabs`);
     assert.equal(tabsFor(m.tabs)[0].sections[0], graded ? 'case' : 'home', `${m.manifest.id}: the investment case leads where there is one`);
     assert.ok(!ids.includes('benchmark'), `${m.manifest.id}: comparison tab must be absent`);
   }

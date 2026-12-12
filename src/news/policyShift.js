@@ -275,7 +275,7 @@ export const WATCH_SOURCES = {
       "Finnish Government · grid priority bill",
       "芬兰政府 · 并网优先顺序法案进度"
     ],
-    "url": "https://valtioneuvosto.fi/en/-/1410877/more-than-200-views-received-on-priority-procedure-for-electricity-network-connections-legislative-drafting-to-continue"
+    "url": "https://valtioneuvosto.fi/en/-/1410877/government-proposes-priority-procedure-for-electricity-network-connections"
   },
   "fiF": {
     "label": [
@@ -719,13 +719,13 @@ export const POLICY_SHIFT = {
   "fi-grid-priority-bill": {
     "type": "grid",
     "evidence": "fair",
-    "mode": "indicative",
+    "mode": "proposed",
     "refs": [
       "fi"
     ],
     "shift": [
-      "Following consultation, the ministry expected to submit the bill in December. A separate working group is due to report in spring 2027.",
-      "征求意见后，主管部门预计 12 月向议会提交法案，另一个工作组计划在 2027 年春季提出建议。"
+      "The government submitted the grid priority bill to Parliament on 10 December 2026. The next questions are its final scope and the treatment of existing applications.",
+      "政府已于 2026 年 12 月 10 日将并网优先法案提交议会。下一步核实最终适用范围和存量申请的过渡安排。"
     ],
     "channel": [
       "At congested nodes, a change in queue order could bring forward or delay first revenue.",

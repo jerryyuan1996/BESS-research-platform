@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {restoreMenu} from './retired-menu-parity.mjs';
 import { readFile } from 'node:fs/promises';
 import { loadMarketOutlook } from '../../src/marketOutlook/load.js';
 
@@ -38,5 +39,5 @@ export async function beforeOutlookRefresh(sections, owner, region) {
   };
   const home = reverse(sections.home);
   assert.equal(replaced, 1, owner + ': only one core paragraph is exempted');
-  return { ...sections, home };
+  return restoreMenu({ ...sections, home },owner);
 }

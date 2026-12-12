@@ -11,11 +11,12 @@ import {
 } from './decision.js';
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
-import { app, setLens, requestRender } from '../app/state.js';
+import { app } from '../app/state.js';
+import { fundAction } from './fundReading.js';
+import { capitalPanel } from './fundCapital.js';
 import { markets } from '../markets/registry.js';
 import {
 	CALLS,
-	LENSES,
 	REGIONS,
 	opportunities,
 	caseFor,
@@ -175,7 +176,6 @@ export function createMarketRenderer(ui) {
 				),
 			),
 		);
-		// Lightweight public reading precedes every investor-specific decision/card.
 		const publicHost = publicEntry
 			? h(
 					'div',
@@ -183,7 +183,6 @@ export function createMarketRenderer(ui) {
 					L(['Loading market background…', '正在加载市场背景…']),
 				)
 			: null;
-		if (publicHost) content.append(publicHost);
 		if (row.play) {
 			const choices = h('div', { 'data-case-selector': '' });
 			const focusOption = window.location.hash === '#investment-options';
@@ -222,18 +221,6 @@ export function createMarketRenderer(ui) {
 				if (focusOption) content.removeAttribute('aria-busy');
 			});
 		}
-		const openLinkedResearch = () => {
-			if (!route?.research || route.research.kind === 'revenue') return;
-			const { kind, section } = route.research;
-			import('./marketResearchDialog.js')
-				.then(({ openMarketResearch }) => {
-					if (content.isConnected)
-						openMarketResearch(mf.id, kind, content.querySelector('[data-market-research="' + kind + '"]'), section);
-				})
-				.catch(() => {
-					if (content.isConnected) content.append(button(['Retry research', '重试研究'], () => requestRender(), 'ix-outline'));
-				});
-		};
 		if (isSaDistribution) {
 			stopStoryPlace?.();
 			stopStoryPlace = null;
@@ -245,7 +232,6 @@ export function createMarketRenderer(ui) {
 					.then(({ nemDistributionCase }) => {
 						if (!host.isConnected) return;
 						host.replaceWith(nemDistributionCase(row));
-						openLinkedResearch();
 					})
 					.catch(() => {
 						if (host.isConnected)
@@ -261,14 +247,16 @@ export function createMarketRenderer(ui) {
 			return;
 		}
 		const data = caseFor(row);
-		content.append(decisionPanel(row, { identity: investmentCaseIdentity, metrics: investmentDecisionMetrics }));
+    const panel = decisionPanel(row, { identity: investmentCaseIdentity, metrics: investmentDecisionMetrics });
+    content.insertBefore(panel,content.querySelector('[data-case-selector]'));
+    if (publicHost) content.append(publicHost);
 		content.append(
 			h(
 				'section',
 				{ id: publicEntry ? 'investment-overview' : 'overview', class: 'ix-section ix-overview' },
 				sectionTitle(
 					['THE INVESTMENT VIEW', '市场投资判断'],
-					['Understand what drives the case.', '先理解这项投资，为什么成立。'],
+					['What would justify investing?', '项目满足哪些条件才值得投？'],
 				),
 				h(
 					'div',
@@ -277,13 +265,12 @@ export function createMarketRenderer(ui) {
 						'div',
 						{},
 						h('p', { class: 'ix-thesis' }, L(currentThesis(row))),
-						link(`${caseUrl(row)}/home`, ['Explore the full market research ↗', '阅读完整市场研究 ↗'], 'ix-text-link'),
 					),
 					h(
 						'aside',
-						{ class: 'ix-next-action' },
-						eyebrow(['NEXT INVESTMENT ACTION', '下一项投资行动']),
-						h('p', {}, L(row.play?.action?.text || m.comparison.refinement?.currentUpdate || m.comparison.narrative.thesis)),
+            { class: 'ix-next-action' },
+            eyebrow(['BEFORE PRICING', '报价前先核实']),
+            h('p', {}, L(fundAction(row))),
 					),
 				),
 			),
@@ -358,7 +345,7 @@ export function createMarketRenderer(ui) {
 						trigger,
 						place,
 						openResearch,
-						researchUrl: `${caseUrl(row)}/home`,
+            researchUrl: `${caseUrl(row)}#sources`,
 						hasMaterials: Boolean(storyFor(mf.id)),
 						currentCase: () =>
 							h(
@@ -378,7 +365,7 @@ export function createMarketRenderer(ui) {
 											]),
 										),
 								h('p', {}, L(currentThesis(row))),
-								h('p', {}, L(row.play?.action?.text || m.comparison.narrative.thesis)),
+                h('p', {}, L(fundAction(row))),
 							),
 						researchSummary: () => {
 							const host = h('div', { class: 'unified-research-summary' });
@@ -430,7 +417,7 @@ export function createMarketRenderer(ui) {
 							module.renderPublicOverview(mf.id, {
 								name: marketName(row),
 								open: (trigger, chapter) => openPublicFrom(chapter ? { chapter } : null, trigger),
-								researchUrl: `${caseUrl(row)}/home`,
+                researchUrl: `${caseUrl(row)}#sources`,
 							}),
 						);
 						if (route?.story && !storyOpen()) {
@@ -443,7 +430,6 @@ export function createMarketRenderer(ui) {
 						if (publicHost.isConnected)
 							publicHost.replaceChildren(
 								button(['Retry market background', '重试市场背景'], loadOverview, 'ix-outline'),
-								link(`${caseUrl(row)}/home`, ['Full research ↗', '完整研究 ↗'], 'ix-text-link'),
 							);
 					});
 			loadOverview();
@@ -474,10 +460,7 @@ export function createMarketRenderer(ui) {
 		content.append(opportunityHost);
 		const investor = lens();
 		const dropSpecial = () => specialHost.remove();
-		const initialRevenue =
-			route?.research?.kind === 'revenue'
-				? route.research.section || m.tabs.find(([id]) => ['capacity', 'rcm'].includes(id))?.[0]
-				: null;
+    const initialRevenue = window.location.hash.match(/^#revenue-(capacity|rcm|services|energy|duration|fcess)$/)?.[1] || null;
 		const loadOpportunity = () =>
 			import('../opportunities/ui.js')
 				.then(async (module) => {
@@ -510,7 +493,6 @@ export function createMarketRenderer(ui) {
 					opportunityHost.setAttribute('aria-busy', 'false');
 				});
 		loadOpportunity();
-		openLinkedResearch();
 		if (!data.unavailable) {
 			content.append(bankableSection(data), revenueSection(data));
 		} else
@@ -531,7 +513,7 @@ export function createMarketRenderer(ui) {
 				),
 			);
 		const execution = executionSection(row);
-		content.append(smallHost, execution, specialHost);
+    content.append(smallHost, capitalPanel(row), execution, specialHost);
 		let timelineVersion = 0;
 		async function drawTimeline() {
 			const version = ++timelineVersion;
@@ -569,9 +551,9 @@ export function createMarketRenderer(ui) {
 		);
 		container.append(content);
 		mountMarketReadingNav(content, [
-			['overview', ['Market background', '市场背景']],
-			['investment-options', ['Investment options', '投资方案']],
-			['decision', ['Investment decision', '投资判断']],
+      ['decision', ['Investment decision', '投资判断']],
+      ['investment-options', ['Investment options', '投资方案']],
+      ['overview', ['Market background', '市场背景']],
 			['investment-overview', ['Investment logic', '投资逻辑']],
 			['revenue-drivers', ['Revenue drivers', '收入动因']],
 			...[
@@ -585,7 +567,8 @@ export function createMarketRenderer(ui) {
 			['bankable', ['Bankable case', '可融资方案']],
 			['revenue', ['Cash flow', '现金流拆解']],
 			['small-route', ['Small-connection route', '小规模接入路径']],
-			['execution', ['Execution', '执行步骤']],
+      ['capital-at-risk', ['Capital and fees', '资金占用与收费']],
+      ['execution', ['Execution', '执行步骤']],
 			['opportunity-comparison', ['Special opportunity', '特殊机会']],
 			['downside', ['Downside', '下行风险']],
 			['sources', ['Sources', '来源与证据']],
@@ -621,7 +604,7 @@ export function createMarketRenderer(ui) {
 		return h(
 			'section',
 			{ id: 'revenue', class: 'ix-section' },
-			sectionTitle(['REVENUE BREAKDOWN', '收益拆解'], ['Every return has a source.', '每一分收益，都有清晰来源。']),
+			sectionTitle(['REVENUE BREAKDOWN', '收益拆解'], ['Where does project cash flow come from?', '电站的钱从哪里来？']),
 			h(
 				'div',
 				{ class: 'ix-revenue-layout' },
@@ -923,7 +906,7 @@ export function createMarketRenderer(ui) {
 		return h(
 			'section',
 			{ id: 'downside', class: 'ix-section' },
-			sectionTitle(['DOWNSIDE RISK', '下行风险'], ['Know what can weaken the case.', '看清风险，才能守住回报。']),
+			sectionTitle(['DOWNSIDE RISK', '下行风险'], ['What could reduce the return?', '哪些风险会拉低回报？']),
 			fold,
 		);
 	}
@@ -934,7 +917,7 @@ export function createMarketRenderer(ui) {
 		return h(
 			'section',
 			{ id: 'sources', class: 'ix-section' },
-			sectionTitle(['RESEARCH & PROVENANCE', '研究与来源'], ['The evidence stays with the number.', '让证据，始终跟随数字。']),
+			sectionTitle(['RESEARCH & PROVENANCE', '研究与来源'], ['Sources and review dates', '数据来源与复核日期']),
 			h(
 				'div',
 				{ class: 'ix-source-meta' },
@@ -960,10 +943,10 @@ export function createMarketRenderer(ui) {
 			h(
 				'div',
 				{ class: 'ix-actions' },
-				link(`${caseUrl(row)}/data`, ['Full market data & methodology ↗', '完整市场数据与方法 ↗'], 'ix-text-link'),
+        link('/data#market-conclusions', ['Data & methodology ↗', '数据与方法 ↗'], 'ix-text-link'),
 				row.investment
 					? button(['Model this market ↗', '进入本市场测算 ↗'], () => openUnderwriting(row), 'ix-outline')
-					: link(`${caseUrl(row)}/data`, ['Evidence required before pricing ↗', '查看定价前证据缺口 ↗'], 'ix-text-link'),
+          : null,
 			),
 			researchDisclosure(row.market, 'sources'),
 		);

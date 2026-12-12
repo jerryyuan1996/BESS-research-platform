@@ -467,56 +467,6 @@ SEC_B.grid = function (){
   ] };
 };
 
-// ============================== BENCHMARK ==============================
-SEC_B.benchmark = function (){
-  /* Compared against Germany rather than Great Britain: the two are the mirror
-     image of each other on the one variable that decides both markets — whether
-     congestion becomes a price a battery can trade. Germany rejected the zonal
-     split in December 2025; Italy kept zonal pricing and then added a zonal
-     procurement on top of it. Everything else follows from that. */
-  return {
-  head: ['Italy vs Germany — the same constraint, opposite answers',
-         '意大利与德国对比 — 相同的约束，相反的答案'],
-  cap: ['Both markets have renewable generation far from industrial load. Germany decided congestion should stay socialised; Italy decided to buy storage where the constraint binds. Every difference below follows from that one decision.',
-        '两个市场的新能源发电均远离工业负荷。德国决定拥塞成本继续社会化分摊；意大利决定在约束发生处采购储能。以下所有差异均源于这一项决定。'],
-  blocks: [
-    { t:'card', mt:false, title:['One variable, isolated','隔离出的单一变量'], badges:['calc'], blocks:[
-      { t:'table', head:[['','' ],['Italy','意大利'],['Germany','德国']], rows:[
-        [{b:['Zonal pricing','分区电价']},
-         [{chip:'good', text:['Six bidding zones, retained','六个报价区，予以保留']}],
-         [{chip:'critical', text:['Rejected December 2025; single zone kept','2025年12月否决；维持单一报价区']}]],
-        [{b:['Locational procurement','区位化采购']},
-         [{chip:'good', text:['MACSE — requirement set by zone, zero in the North','MACSE — 按区域设定需求，北部为零']}],
-         [{chip:'critical', text:['None','无']}]],
-        [{b:['Observable price of one constraint','单一约束的可观测价格']},
-         ['Sicily cleared 30% above Sud e Calabria for the same product','西西里同一产品出清价较南部及卡拉布里亚高30%'],
-         ['None — congestion cost is socialised','无 — 拥塞成本社会化分摊']],
-        [{b:['Capacity route for a 4h battery','四小时储能的容量路径']},
-         [{chip:'good', text:[fmtC(O.cmPremium) + '/MW/yr at ' + fmtPct(O.cmDerate4h * 100) + ' de-rating, 15-yr contracts', '每MW每年' + fmtC(O.cmPremium) + '，折减系数' + fmtPct(O.cmDerate4h * 100) + '，15年期合同']}],
-         [{chip:'critical', text:['Ineligible — 10-hour minimum discharge','不具备资格 — 最低放电10小时']}]],
-        [{b:['Routes to market','售电路径数量']},
-         [{chip:'good', text:['Four — MACSE, capacity, toll, merchant','四条 — MACSE、容量、租赁、市场化']}],
-         [{chip:'warn', text:['Two — toll and merchant','两条 — 租赁与市场化']}]],
-        [{b:['Forward merchant view','远期市场化预测']},
-         ['Roughly flat in real terms to ' + O.modoFlatTo, '按实际价值计至' + O.modoFlatTo + '年大致持平'],
-         ['Cut 16% across the curve; ancillary from 55% to ~5% by 2030','全曲线下调16%；辅助服务占比由55%降至2030年约5%']],
-        [{b:['The weak half of the evidence','证据薄弱的一半']},
-         [{chip:'warn', text:['Cost — capex spans a factor of ' + O.capexSpreadX, '成本 — 造价跨度达' + O.capexSpreadX + '倍']}],
-         [{chip:'warn', text:['Revenue — a realised book moved 2.5x in a quarter','收入 — 实际运营账簿单季度波动2.5倍']}]],
-      ] },
-      { t:'why', text:['The comparison isolates one variable and the answer is unusually clean. Both markets face renewable generation far from industrial load. Germany was told by ENTSO-E that every bidding-zone split would be more efficient, rejected it, and now has €3.1bn of annual congestion cost that no battery can reach through siting — so tolling is doing all the structural work and no German toll price has ever been published. Italy kept its zones and then went further, having the TSO buy storage where the constraint binds, at a price it publishes by zone. The result is that an Italian developer chooses between four routes on published numbers while a German one negotiates a toll in the dark.',
-        '该对比隔离出单一变量，结论异常清晰。两个市场均面临新能源发电远离工业负荷的问题。ENTSO-E告知德国任何报价区拆分方案都更具效率，德国予以否决，如今每年承担31亿欧元拥塞成本，而储能无法通过选址触达 — 因此租赁承担了全部结构性作用，且德国从未公布过任何租赁价格。意大利保留了分区并更进一步，由电网运营商在约束发生处采购储能，并按区域公布价格。结果是意大利开发商可依据公开数据在四条路径中作出选择，而德国开发商只能在不透明的环境中议定租赁条件。'],
-        sig:['Italy publishes the price of its constraint; Germany does not have one','意大利公布其约束的价格；德国则不存在这一价格'] },
-    ] },
-
-    { t:'card', title:['And the mirror-image weakness','以及镜像式的弱点'], badges:['calc'], blocks:[
-      { t:'note', b:['Do not read this as Italy winning. ','不应将此解读为意大利胜出。'],
-        text:['Germany publishes revenue with unusual precision and contracts with none: realised monthly books, per-product ancillary clearing prices, published 2h and 4h IRRs — and not one toll fee. Italy publishes contracts with unusual precision and cost with none: MACSE clearing prices to the euro by zone, capacity premiums, four dated relief projects — and no fixed opex figure, no toll price, and a capex band spanning a factor of ' + O.capexSpreadX + '. Each market is opaque exactly where the other is transparent, which is why the two dashboards fail differently and why neither one\'s method transfers cleanly to the other.',
-              '德国以异常的精度公布收入，却完全不公布合同：月度实际运营账簿、分产品辅助服务出清价格、已公布的2小时与4小时内部收益率 — 唯独没有任何租赁费用。意大利以异常的精度公布合同，却完全不公布成本：按区域精确至欧元的MACSE出清价格、容量溢价、四项有明确日期的缓解工程 — 却没有固定运维数据、没有租赁价格，造价区间跨度达' + O.capexSpreadX + '倍。两个市场恰好在对方透明之处不透明，这正是两个看板失效方式不同的原因，也是任一市场的方法无法直接移植到另一市场的原因。'] },
-    ] },
-  ] };
-};
-
 // ============================== PORTFOLIO ==============================
 SEC_B.portfolio = function (){
   return {

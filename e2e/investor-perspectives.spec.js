@@ -1,29 +1,15 @@
 import {test,expect} from '@playwright/test';
-test('first visit compares four perspectives, selection persists and follows the hero',async({page})=>{
- await page.addInitScript(()=>localStorage.removeItem('hub_lens'));
- await page.goto('/briefing');
- const panel=page.locator('.ix-perspectives');await expect(panel).toHaveClass(/is-full/);
- await expect(panel.locator('[data-perspective]')).toHaveCount(4);
- for(const id of ['strategic','foreignFirstTimer','developer','infraFund']){
-  await panel.locator(`[data-perspective="${id}"]`).click();
-  await expect(panel).toHaveClass(/is-compact/);
-  await expect(panel.locator(`[data-perspective="${id}"]`)).toHaveAttribute('aria-pressed','true');
-  await expect(panel.locator(`[data-perspective="${id}"]`)).toBeFocused();
-  await expect(page.locator('select[aria-label="Investor profile"]')).toHaveValue(id);
-  const lead=await panel.locator('article.is-active .ix-perspective-lead').textContent();
-  expect(lead).toContain(await page.locator('.ix-feature-market h2').innerText());
-  expect(await page.evaluate(()=>localStorage.getItem('hub_lens'))).toBe(id);
-  await panel.locator('.ix-perspective-compare').click();await expect(panel).toHaveClass(/is-full/);
- }
- await page.locator('select[aria-label="Investor profile"]').selectOption('developer');
- await expect(panel.locator('[data-perspective="developer"]')).toHaveAttribute('aria-pressed','true');
- expect(await panel.locator('article.is-active .ix-perspective-lead').textContent()).toContain(await page.locator('.ix-feature-market h2').innerText());
-});
-test('saved perspective starts compact, remains keyboard accessible without overflow',async({page})=>{
- await page.addInitScript(()=>localStorage.setItem('hub_lens','developer'));
- await page.setViewportSize({width:390,height:844});await page.goto('/briefing');
- const panel=page.locator('.ix-perspectives');await expect(panel).toHaveClass(/is-compact/);
- await panel.locator('.ix-perspective-compare').focus();await page.keyboard.press('Enter');
- await expect(panel).toHaveClass(/is-full/);await expect(panel.locator('[data-perspective="developer"]')).toHaveAttribute('aria-pressed','true');
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-});
+for(const old of ['developer','foreignFirstTimer','strategic','constructor']){
+ test(`old preference ${old} resolves to the fund across pages`,async({page})=>{
+  await page.addInitScript(lens=>localStorage.setItem('hub_lens',lens),old);
+  await page.goto('/briefing');
+  await expect(page.locator('.ix-featured [data-investor=infraFund]')).toBeVisible();
+  await expect(page.locator('.ix-perspectives,[data-perspective],select[aria-label="Investor profile"]')).toHaveCount(0);
+  await page.locator('.ix-feature-foot a').first().click();
+  await expect(page.locator('#decision [data-investor=infraFund]')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#capital-at-risk [aria-busy=false]')).toBeVisible();
+  expect(await page.evaluate(()=>localStorage.getItem('hub_lens'))).toBe('infraFund');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ });
+}

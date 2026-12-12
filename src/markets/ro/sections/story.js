@@ -101,16 +101,6 @@ SEC_B.story = function (){
         sig:['Structuring is what makes it financeable','结构安排是可融资的前提'] },
     ] },
 
-    { t:'card', title:['Bridge to the detailed dashboard — the investor’s question map','进入详细看板 — 投资人的问题地图'], badges:['calc'], blocks:[
-      { t:'walk', items:[
-        ['03', ['Support & Adequacy','支持机制与充裕度'], ['What does the state actually pay for?','国家究竟为什么付费？'], 'capacity'],
-        ['04', ['Wholesale & Intraday','批发与日内'], ['How much of the spread is executable?','价差中有多少可执行？'], 'energy'],
-        ['05', ['Balancing & Reserves','平衡与备用'], ['What evidence tier has this project reached?','该项目达到了哪一证据层级？'], 'services'],
-        ['06', ['Storage Duration','储能时长'], ['Is 2h or 4h right for this price shape?','对当前价格形态，2小时还是4小时正确？'], 'duration'],
-        ['07', ['Pipeline','项目管线'], ['Who else arrives in my COD year?','投运年度还有谁会到场？'], 'pipeline'],
-        ['08', ['Grid & Permitting','并网与许可'], ['Is there an ATR and an executed connection agreement?','是否具备ATR及已签并网合同？'], 'grid'],
-      ] },
-    ] },
   ] };
 };
 

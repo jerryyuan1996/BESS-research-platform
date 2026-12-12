@@ -14,7 +14,6 @@ import { setRenderer } from './state.js';
 import { applyTheme } from './theme.js';
 import { currentRoute, onRouteChange, startRouter, navigate } from './router.js';
 import { markets, bySlug } from '../markets/registry.js';
-import { renderMarketPage, invalidateMarketRender } from '../markets/marketPage.js';
 import { resourcePage, RESOURCE_TITLES } from '../experience/chrome.js';
 import { validateRegistry } from '../utils/validation.js';
 import { navigationFocus } from './navigationFocus.js';
@@ -92,7 +91,6 @@ function renderPolicy(app,route,market=null){
 /** Renders the current route into #app. This is the app's only render entry point. */
 export function render(){
   ++dossierToken;
-  invalidateMarketRender();
   const route = currentRoute();
   if (route.name === 'news') {
     const params = new URLSearchParams(location.search);
@@ -100,30 +98,18 @@ export function render(){
     history.replaceState(history.state, '', `/policy?${params}${location.hash === '#headlines' ? '#radar' : location.hash}`);
     route.name = 'policy'; route.kind = 'radar';
   }
-  if (route.name === 'market' && bySlug(route.slug) && ['grid','entry','revenue','rcm','capacity','energy','fcess','services','duration'].includes(route.tab)) {
-    route.research = { kind: ['grid','entry'].includes(route.tab) ? 'grid' : 'revenue', section: route.sub || (route.tab === 'revenue' ? '' : route.tab) };
-    route.tab = null;
-  }
   document.documentElement.lang = htmlLang();
   const title = RESOURCE_TITLES[route.name] || (route.name === 'market' ? bySlug(route.slug)?.manifest.name : {
-    home: ['Investment framework', '投资框架'], briefing: ['Investment brief', '投资简报'], returns: ['Global opportunities', '全球投资机会'],
+    home: ['Infrastructure fund outlook', '基础设施基金投资简报'], briefing: ['Investment brief', '投资简报'], returns: ['Global opportunities', '全球投资机会'],
     policy: ['Policy & industry intelligence', '政策与行业情报'],
   }[route.name]) || ['Page not found', '页面不存在'];
   document.title = `${L(['Global BESS', '全球储能'])} | ${L(title)}`;
 
   const app = $id('app');
   app.innerHTML = '';
-  /* A market's tab route is a research page and carries `.ix-app`, which takes
-     the padding and the max-width off #app (styles/experience.css). Setting it
-     here — on the frame the container is emptied, before any of the page's own
-     content exists — is what stops it being set later, under 800 px of finished
-     dashboard, where the width change is a layout shift (0.042 on the GB grid
-     page before Phase A3). The same condition the research shell below uses. */
-  app.classList.toggle('ix-app', ['data','investmentLab','changes','scout','desk','policy'].includes(route.name)
-    || (route.name === 'market' && Boolean(route.tab)));
+  app.classList.toggle('ix-app', ['data','investmentLab','changes','scout','desk','policy'].includes(route.name));
   const experience = ['home', 'briefing', 'returns'].includes(route.name) || (route.name === 'market' && !route.tab && bySlug(route.slug));
   document.body.classList.toggle('ix-experience', Boolean(experience) || ['market','news','data','investmentLab','changes','scout','desk','policy'].includes(route.name));
-  document.body.classList.toggle('ix-research', route.name === 'market' && Boolean(route.tab));
   ++experienceToken;
   if(route.name === 'home') {
     return loadExperiencePage(app, () => import('../experience/landing.js'), module => module.renderLanding(app), 'home');
@@ -140,11 +126,7 @@ export function render(){
     return void renderExperiencePage(app, route, market);
   }
 
-  if (route.name === 'market'){
-    const market = bySlug(route.slug);
-    if (market) return void renderMarketPage(app, market, route.tab, route.region, route.sub);
-    return void renderNotFound(app, { path: '/markets/' + route.slug });
-  }
+  if (route.name === 'market') return void renderNotFound(app, { path: '/markets/' + route.slug });
   /* LOADED ON DEMAND, and for this route that matters more than for a market.
      In a published build no dossier exists, so the shell's only job is to render
      a 404 — and shipping the block engine, the structure renderer and the

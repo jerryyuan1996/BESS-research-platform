@@ -32,7 +32,6 @@ const LOADERS = {
   duration:  () => import('./duration.js'),
   pipeline:  () => import('./pipeline.js'),
   grid:      () => import('./grid.js'),
-  benchmark: () => import('./benchmark.js'),
   portfolio: () => import('./portfolio.js'),
   data:      () => import('./methodology.js'),
 };

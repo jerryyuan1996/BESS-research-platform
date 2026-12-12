@@ -7,7 +7,7 @@ test('policy routes are lazy, expose honest empty coverage and preserve market s
   // snapshot is installed. Published content has separate browser coverage.
   await page.route('**/data/public/policy/index.json',route=>route.fulfill({status:404,body:''}));
   const policyRequests=[];page.on('request',r=>{if(/policy-page|policy-map|\/data\/public\/policy\//.test(r.url()))policyRequests.push(r.url());});
-  await page.goto('/briefing');await expect(page.getByRole('heading',{name:'Capital priorities. Conditions first.'})).toBeVisible();expect(policyRequests).toEqual([]);
+  await page.goto('/briefing');await expect(page.locator('.ix-featured [data-investor=infraFund]')).toBeVisible();expect(policyRequests).toEqual([]);
   await page.goto('/policy');await expect(page.getByRole('heading',{name:'Global intelligence radar'})).toBeVisible();await expect(page.getByText('No verified policy snapshot has been published.',{exact:false})).toBeVisible();await expect(page.locator('.policy-event')).toHaveCount(0);
   await page.goto('/markets/great-britain/policy');await expect(page.getByRole('heading',{name:'Great Britain · Intelligence radar'})).toBeVisible();
   await page.goto('/markets/great-britain/revenue');await expect(page.locator('.policy-page')).toHaveCount(0);await expect(page.locator('.dash-skeleton')).toHaveCount(0);
@@ -64,7 +64,7 @@ test('reviewed scene templates draw distinct sourced relationships, comparisons 
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 
-for(const path of ['/markets/great-britain','/markets/great-britain/revenue'])test(`material review stays outside approved content without policy maps: ${path}`,async({page})=>{
+for(const path of ['/markets/great-britain','/markets/great-britain#revenue'])test(`material review stays outside approved content without policy maps: ${path}`,async({page})=>{
   const requests=[];page.on('request',r=>{if(/policy-page|policy-map/.test(r.url()))requests.push(r.url());});
   await servePolicy(page);await page.goto(path);
   const notice=page.locator('[data-policy-review-notice]');await expect(notice).toBeVisible();await expect(notice.getByRole('link',{name:'Inspect the policy evidence'})).toHaveAttribute('href',/^\/policy\/dossiers\/gb-test-instrument\?version=[a-f0-9]{64}$/);

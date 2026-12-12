@@ -387,61 +387,6 @@ SEC_B.grid = function (){
   ] };
 };
 
-// ============================== BENCHMARK ==============================
-SEC_B.benchmark = function (){
-  return {
-  head: ['ERCOT vs PJM — the same country, opposite bargains',
-         'ERCOT与PJM对比 — 同一个国家，两种相反的取舍'],
-  cap: ['Both are US markets under one federal tax regime. On every question this platform\'s comparison engine asks, they answer differently.',
-        '两者同属美国市场、适用同一联邦税制。但对本平台比较引擎所提出的每一个问题，它们的答案都不同。'],
-  blocks: [
-    { t:'card', mt:false, title:['The two bargains, side by side','两种取舍的并列对照'], badges:['calc'], blocks:[
-      { t:'table', head:[['Question','问题'],['ERCOT','ERCOT'],['PJM','PJM']], rows:[
-        [{b:['Is there a capacity mechanism?','是否存在容量机制？']},
-         ['No, and there is not going to be one','没有，未来也不会有'],
-         ['Yes — $325.00/MW-day at a 59% four-hour rating','有 — 四小时核证59%，每MW每日$325.00']],
-        [{b:['How long is the contracted revenue secured for?','合同化收入锁定多久？']},
-         ['7 years, by private toll','7年，通过私下租赁'],
-         ['1 year, by public auction','1年，通过公开拍卖']],
-        [{b:['Can you observe the contracted price?','合同价格是否可观测？']},
-         ['Never — zero disclosed across ten agreements','从不 — 十份协议中零个披露'],
-         ['Completely — two primary documents','完全可观测 — 两份官方原始文件']],
-        [{b:['How long to connect?','并网需时多久？']},
-         [O.interconnectYears + ' years at minimal cost', O.interconnectYears + '年，成本极低'],
-         [O.pjmInterconnectYears + '+ years at ' + fmtC(O.pjmUpgradePerKW) + '/kW', O.pjmInterconnectYears + '年以上，每kW ' + fmtC(O.pjmUpgradePerKW)]],
-        [{b:['What is the archetype duration?','原型时长为多少？']},
-         ['2 hours — the fleet averages ' + O.fleetHours + 'h','2小时 — 机组平均' + O.fleetHours + '小时'],
-         ['4 hours — the shortest ELCC class published','4小时 — 已公布ELCC等级中的最短时长']],
-        [{b:['Does location change the contracted revenue?','区位是否影响合同化收入？']},
-         ['There is none to change','不存在可受影响的合同化收入'],
-         ['No — the auction clears RTO-wide','否 — 拍卖按全RTO统一出清']],
-      ] },
-      { t:'why', text:['Read the third and fourth rows together and the trade-off is exact. PJM makes a project wait ' + O.pjmInterconnectYears + '-plus years and pay ' + fmtC(O.pjmUpgradePerKW) + '/kW to connect, and the scarcity that creates is what pays a fully-published capacity price. ERCOT connects in ' + O.interconnectYears + ' years at almost no cost, and the abundance that creates is what removed the revenue. Neither market is giving anything away. They are charging for the same thing — scarcity — at different points in the process, and an allocator holding both is buying the same underlying risk through two mechanisms that fail at different times.',
-        '将第三行与第四行对照阅读，这一权衡关系便十分精确。PJM让项目等待' + O.pjmInterconnectYears + '年以上并支付每kW ' + fmtC(O.pjmUpgradePerKW) + '才能并网，而由此产生的稀缺正是支撑完全公开的容量价格的原因。ERCOT在' + O.interconnectYears + '年内以几乎零成本完成并网，而由此产生的过剩正是收入消失的原因。两个市场都没有做出让步 — 它们只是在流程的不同环节，为同一样东西（稀缺）收费。同时配置两者的投资人，实际上是在通过两种在不同时点失效的机制，购买同一项底层风险。'],
-        sig:['Both charge for scarcity, at different points','两者都在为稀缺定价，只是环节不同'] },
-    ] },
-    { t:'card', title:['What that means for an allocation','这对配置决策意味着什么'], badges:['calc'], blocks:[
-      { t:'table', head:[['If you believe…','若你认为…'],['…then','…那么']], rows:[
-        [['US load growth arrives and scarcity returns','美国负荷增长将兑现、稀缺将回归'],
-         ['ERCOT has the higher beta: no contracted floor, and an energy price that goes where scarcity goes. The ' + O.largeLoadQueueGW + ' GW large-load queue is the mechanism.',
-          'ERCOT的beta更高：没有合同化保底，电能量价格随稀缺程度波动。' + O.largeLoadQueueGW + 'GW的大负荷排队即为其传导机制。']],
-        [['Load growth disappoints or connects slowly','负荷增长不及预期或接入缓慢'],
-         ['PJM has the floor: a published capacity payment that is re-auctioned annually but does not depend on a spread. ERCOT has nothing underneath the toll.',
-          'PJM具备保底：一项每年重新拍卖、但不依赖价差的公开容量收入。ERCOT在租赁之下则一无所有。']],
-        [['Storage buildout continues at present rates','储能建设按当前速度持续'],
-         ['Both compress, at different points. ERCOT\'s ancillary leg has already gone; PJM\'s Regulation leg and its four-hour ELCC have not.',
-          '两者都会被压缩，只是环节不同。ERCOT的辅助服务收入已经消失；PJM的调频收入与四小时ELCC尚未。']],
-        [['The §48E credit survives FEOC in your supply chain','§48E抵免在你的供应链下可通过FEOC审查'],
-         ['Both improve by the same amount, because the credit is federal. It is the one input on this platform that does not differentiate the two markets at all.',
-          '两者改善幅度相同，因为该抵免属联邦层面。这是本平台唯一完全不区分这两个市场的输入项。']],
-      ] },
-      { t:'why', text:['The last row is worth stating explicitly because it is easy to miss when comparing two US markets. Every other input on this platform differentiates: capacity mechanisms, connection regimes, ancillary design, currency. The investment tax credit does not. It is 30% of eligible basis in both markets, it is voided by the same Material Assistance Cost Ratio in both, and it is seeded at zero in both — so a reader turning it on in the Investment Lab moves ERCOT and PJM by the same proportion and changes nothing about which one ranks higher.',
-        '最后一行值得明确指出，因为在比较两个美国市场时很容易忽略。本平台其他每一项输入都会产生区分：容量机制、并网制度、辅助服务设计、货币。而投资税收抵免不会。两个市场均为合格投资基础的30%，均因同一实质协助成本比率而失效，且在两者中种子值均为零 — 因此在投资测算模块中启用该抵免，将使ERCOT与PJM按相同比例变动，完全不改变两者的排序。'],
-        sig:['The ITC moves both equally and reorders nothing','ITC对两者影响相同，不改变排序'] },
-    ] },
-  ] };
-};
-
 // ============================== PORTFOLIO ==============================
 SEC_B.portfolio = function (){
   return {

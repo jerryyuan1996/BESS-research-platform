@@ -17,23 +17,9 @@ SEC_B.home = function (){
   return {
   warn: M.seedWarn,
   blocks: [
-    { t:'card', mt:false, title:['Institutional Investor Walkthrough — six questions, one decision path','机构投资人导览 — 六个问题，一条决策路径'],
-      badges:['official'], live:false, blocks:[
       { t:'band-story', b:['Core storyline','核心叙事'],
         text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
       { t:'p', text:['Target COD window: ' + M.overall.codWindow, '目标投运窗口：' + M.overall.codWindow] },
-      { t:'walk', items:[
-        ['01', ['Overview','总览'], ['What is the house view today?','当前总体判断是什么？'], 'home'],
-        ['02', ['Market evolution','市场演进'], ['Why did BESS become necessary — and what changed after entry?','为何储能成为必需？进入后发生了什么？'], 'story'],
-        ['03', ['Revenue stack','收入结构'], ['What actually pays, given there is no capacity market?','在没有容量市场的情况下，究竟靠什么获得报酬？'], 'capacity'],
-        ['04', ['Asset design','资产设计'], ['Is 2h or 4h the right build for this price shape?','对当前价格形态而言，2小时还是4小时是正确配置？'], 'duration'],
-        ['05', ['Underwriting','项目承销'], ['Can the project connect, qualify and finance?','项目能否并网、取得资格并融资？'], 'grid'],
-        ['06', ['Portfolio application','组合应用'], ['Which screened Romanian opportunity passes the gates?','所筛选的罗马尼亚机会中哪一个能通过门槛？'], 'portfolio'],
-      ] },
-      { t:'why', text:['The six questions are sequenced so each one can veto the next. A market with wide spreads (02) is not the same as a revenue stack that a lender will size against (03), a design that suits the price shape (04), an asset that can actually connect and prequalify (05), or a specific opportunity worth committing capital to (06). In Romania the veto usually falls at step 05, which is why it must be tested before the model is built rather than after.',
-        '六个问题按“逐级否决”排序：价差宽的市场（02）不等于贷款人愿据以安排规模的收入结构（03），不等于契合价格形态的设计（04），不等于能真正并网并取得预认证的资产（05），也不等于某个具体机会值得投入资本（06）。在罗马尼亚，否决通常发生在第05步 — 因此它必须在建模之前而非之后检验。'],
-        sig:['The veto usually falls at connection','否决通常发生在并网环节'] },
-    ] },
 
     { t:'g2', cards:[
       { title:['Card A — Support & Adequacy Signal','Card A — 支持机制与充裕度信号'], live:false, blocks:[

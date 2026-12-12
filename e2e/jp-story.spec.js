@@ -111,7 +111,7 @@ for(const area of areas){
     expect(new URL(page.url()).searchParams.get('region')).toBe('compare');
   });
 
-  test(`${area.region}: all four section handoffs and the wrong-profile fallback stay on its own page`,async({page})=>{
+  test(`${area.region}: all four section handoffs and the fund reader stay on its own page`,async({page})=>{
     test.setTimeout(120000);
     for(const anchor of ['bankable','revenue','execution','downside']){
       await page.goto(preview+'&view=story&chapter=investment&shot=jp-'+area.region+'-13');
@@ -119,8 +119,8 @@ for(const area of areas){
       await dialog.locator('.ix-story-exits a[href="#'+anchor+'"]').click();
       await expect(dialog).toHaveCount(0);await expect(page.locator('#'+anchor)).toBeFocused();expect(new URL(page.url()).pathname).toBe(base);
     }
-    await page.goto(preview);await page.getByRole('combobox',{name:'Investor profile',exact:true}).selectOption('developer');
-    await openLegacyStory(page);await expect(page.locator('.ix-research-dialog')).toBeVisible();await expect(page.locator('.ix-story-dialog')).toHaveCount(0);
+    await page.goto(preview);  await expect(page.locator('#decision [data-investor="infraFund"]')).toBeVisible();
+    await openLegacyStory(page);await expect(page.locator('.ix-research-dialog')).toHaveCount(0);await expect(page.locator('.ix-story-dialog')).toBeVisible();
   });
 
   test(`${area.region}: normal entry opens the released story lazily and reduced-motion outage teaching is static`,async({page})=>{

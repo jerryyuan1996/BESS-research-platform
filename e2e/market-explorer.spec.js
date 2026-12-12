@@ -174,34 +174,24 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
       await mkdir('.tmp/market-demo',{recursive:true});
       await overview.screenshot({path:`.tmp/market-demo/${id}-${info.project.name}.png`});
     }
-    await page.goto('/markets/'+slug+'/home');
-    const tabs = page.locator('.ix-research-inner .tabs .tab-btn');
-    await expect(tabs.first()).toBeVisible();
-    await expect(tabs.filter({hasText:/^(Revenue & Design|Entry & Delivery|收入与设计|进入与交付)$/})).toHaveCount(0);
-    await expect(page.locator('.tab-section[data-section="grid"],.tab-section[data-section="entry"],.tab-section[data-section="capacity"]')).toHaveCount(0);
-    await expect(page.locator('.ix-research-inner')).not.toContainText(lang === 'zh' ? '时长需求指数' : 'Duration-Need Index');
-    await expect(page.locator('.ix-research-inner .meta-illus,.ix-research-inner .badge.verify,.ix-research-inner .badge.etl')).toHaveCount(0);
-    if (id === 'ro') {
-      await page.goto('/markets/romania/data');
-      await expect(page.getByRole('heading', { name: lang === 'zh' ? '核心公式' : 'Core formulas', exact: false })).toBeVisible();
-      await expect(page.locator('.ix-research-inner')).not.toContainText(lang === 'zh' ? '时长评分卡' : 'Duration scorecard');
-    }
-  }
-  // Existing bookmarks open their exact section inside the new reader.
-  await page.goto('/markets/'+slug+'/revenue/duration');
-  const reader=page.locator('.market-research-dialog');
-  {
-    await expect(page.locator('#revenue-duration')).toHaveAttribute('open','');
-    await expect(page.locator('#revenue-duration .market-revenue-body')).toHaveAttribute('aria-busy','false');
-    await expect(reader).toHaveCount(0);
+    const links=await page.locator('a[href^="/markets/"]').evaluateAll(a=>a.map(x=>x.pathname));
+    expect(links.filter(p=>/^\/markets\/[^/]+\/(?!policy$)/.test(p))).toEqual([]);
+    const fees=page.locator('#capital-at-risk');
+    await expect(fees.locator('[aria-busy=false]')).toBeVisible();
+    await expect(fees.locator('button')).toHaveCount(0);
+    if(id!=='sa'){
+      await fees.locator('summary').first().click();
+      await expect(fees.locator('details[open] dd').first()).toBeVisible();
+    }else await expect(fees).toContainText(lang==='zh'?'暂未取得收费依据':'Charges have not been confirmed');
   }
   expect(errors).toEqual([]);
 });
 
-test('legacy grid address and Back retain the destination and release the modal',async({page})=>{
+test('retired grid bookmarks do not open a hidden dashboard or reader',async({page})=>{
   await page.goto('/returns');
   await page.goto('/markets/great-britain/entry/grid');
-  await expect(page.locator('.market-research-dialog')).toHaveAttribute('data-kind','grid');
+  await expect(page.locator('h1')).toHaveText('Page not found');
+  await expect(page.locator('.market-research-dialog,.ix-research-inner')).toHaveCount(0);
   await page.goBack();
   await expect(page).toHaveURL(/\/returns$/);
   await expect(page.locator('.market-research-dialog')).toHaveCount(0);

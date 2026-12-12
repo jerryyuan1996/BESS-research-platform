@@ -1,3 +1,4 @@
+import { OPPORTUNITY_SUMMARY } from '../opportunities/summaryData.js';
 import { investmentRowsFor } from './investmentRows.js';
 import { referenceInvestment, investmentMetrics } from '../opportunities/investment.js';
 import { SPECIAL_OPPORTUNITIES } from '../opportunities/catalog.js';
@@ -49,7 +50,7 @@ export function selectedInvestmentCase(row, investor, requested, supply = null) 
 		...selected,
 		investor,
 		region: row.region,
-		decision: row.decision,
+		decision: selected.referenceOnly ? null : (primary ? row.decision : OPPORTUNITY_SUMMARY[investor]?.playDecisions?.[selected.play?.id]),
 		investment,
 		legacyEcon,
 		econ: {

@@ -15,23 +15,9 @@ export function create(api){
     return {
     warn: M.seedWarn,
     blocks: [
-      { t:'card', mt:false, title:['Institutional Investor Walkthrough — six questions, one decision path','机构投资人导览 — 六个问题，一条决策路径'],
-        badges:['official'], live:false, blocks:[
-        { t:'band-story', b:['Core storyline','核心叙事'],
+      { t:'band-story', b:['Core storyline','核心叙事'],
           text:CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
         { t:'p', text:['Target COD window: ' + M.overall.codWindow, '目标投运窗口：' + M.overall.codWindow] },
-        { t:'walk', items:[
-          ['01', ['Overview','总览'], ['What is the house view today?','当前总体判断是什么？'], 'home'],
-          ['02', ['Market evolution','市场演进'], ['How did the NEM get to 9 GW of storage and a record-low revenue year at the same time?','NEM如何同时达到9GW储能装机与收入创新低？'], 'story'],
-          ['03', ['Contracted revenue','合同化收入'], ['What does the Capacity Investment Scheme actually pay, and to whom?','容量投资计划究竟支付什么、支付给谁？'], 'capacity'],
-          ['04', ['Asset design','资产设计'], ['Is 4h right, and what does the fourth hour actually earn?','4小时是否正确？第四小时究竟赚多少？'], 'duration'],
-          ['05', ['Underwriting','项目承销'], ['Can the project connect, and what does the loss factor cost?','项目能否并网？损耗系数的代价是多少？'], 'grid'],
-          ['06', ['Portfolio application','组合应用'], ['Which screened NEM opportunity passes the gates?','所筛选的NEM机会中哪一个能通过门槛？'], 'portfolio'],
-        ] },
-        { t:'why', text:['The six questions are sequenced so each one can veto the next. A market building storage faster than anywhere outside the US and China (02) is not the same as a revenue stack a lender will size against (03), a duration that pays for its own capex (04), a connection point whose loss factor and curtailment history you have actually read (05), or a specific opportunity worth committing capital to (06). In the NEM the veto usually falls at step 03 — the merchant case alone does not clear a lender\'s coverage test at current spreads, which is why the contracted layer decides the deal.',
-          '六个问题按“逐级否决”排序：一个储能建设速度仅次于美国与中国的市场（02），不等于贷款人愿据以安排规模的收入结构（03），不等于能自行偿付造价的时长配置（04），不等于你确已查阅过损耗系数与限电历史的并网点（05），也不等于某个具体机会值得投入资本（06）。在NEM，否决通常发生在第03步 — 按当前价差，仅靠市场化收入无法通过贷款人的偿债覆盖检验，因此合同层决定交易成败。'],
-          sig:['The veto usually falls at the contracted layer','否决通常发生在合同层'] },
-      ] },
 
       { t:'g2', cards:[
         { title:['Card A — Contracted Revenue Signal','Card A — 合同化收入信号'], live:false, blocks:[

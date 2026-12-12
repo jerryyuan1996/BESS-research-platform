@@ -17,23 +17,9 @@ SEC_B.home = function (){
   return {
   warn: M.seedWarn,
   blocks: [
-    { t:'card', mt:false, title:['Institutional Investor Walkthrough — six questions, one decision path','机构投资人导览 — 六个问题，一条决策路径'],
-      badges:['official'], live:false, blocks:[
       { t:'band-story', b:['Core storyline','核心叙事'],
         text:CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
       { t:'p', text:['Target COD window: ' + M.overall.codWindow, '目标投运窗口：' + M.overall.codWindow] },
-      { t:'walk', items:[
-        ['01', ['Overview','总览'], ['What is the house view today?','当前总体判断是什么？'], 'home'],
-        ['02', ['Market evolution','市场演进'], ['Why did BESS become necessary — and what changed after entry?','为何储能成为必需？进入后发生了什么？'], 'story'],
-        ['03', ['Revenue stack','收入结构'], ['Is capacity, wholesale and DS3/FASS durable at COD?','投运时容量、批发与DS3/FASS是否可持续？'], 'capacity'],
-        ['04', ['Asset design','资产设计'], ['What duration clears the de-rating band and the LDES threshold?','什么时长能达到折减档位与长时储能门槛？'], 'duration'],
-        ['05', ['Underwriting','项目承销'], ['Can the project connect, finance and withstand downside?','项目能否并网、融资并承受下行情景？'], 'grid'],
-        ['06', ['Portfolio application','组合应用'], ['Which screened Irish opportunity actually passes the gates?','所筛选的爱尔兰机会中哪一个能通过门槛？'], 'portfolio'],
-      ] },
-      { t:'why', text:['The six questions are sequenced so each one can veto the next. A market that needs storage (02) is not the same as a revenue stack that survives FASS repricing to your COD (03), a design that clears the de-rating band (04), an asset that can actually connect with documented MEC and MIC (05), or a specific opportunity worth committing capital to (06). Any single failure ends the case, so the decision is made in this order rather than on a blended score.',
-        '六个问题按“逐级否决”排序：市场需要储能（02）不等于收入结构能在FASS重新定价后延续至投运（03），不等于设计能达到折减档位（04），不等于资产能以书面MEC与MIC真正并网（05），也不等于某个具体机会值得投入资本（06）。任一环节不成立即终止，因此决策按此顺序作出，而非依赖综合评分。'],
-        sig:['Sequential veto, not a scorecard','逐级否决，而非评分卡'] },
-    ] },
 
     { t:'g2', cards:[
       { title:['Card A — Capacity Mechanism Signal','Card A — 容量机制信号'], live:false, blocks:[

@@ -3,6 +3,7 @@ import { L } from '../app/i18n.js';
 import { NEM_SUB5_REFERENCE } from '../opportunities/nemDistributionReference.js';
 import { networkReplay, sa1CycleReplay } from '../opportunities/nemNetworkReplay.js';
 import { link, metric, sectionTitle } from './chrome.js';
+import { marketResearchLink } from './marketResearchLink.js';
 
 const SA_SOURCES = {
 	prices: 'https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data',
@@ -19,7 +20,6 @@ const source = (url, label) => h('a', { href: url, target: '_blank', rel: 'noope
 export function nemDistributionCase(row) {
 	const { powerMW, hours } = NEM_SUB5_REFERENCE;
 	const size = `${powerMW} MW / ${powerMW * hours} MWh`;
-	const grid = `/markets/${row.market.manifest.slug}/grid?play=${row.play.id}`;
 	return h(
 		'div',
 		{ id: 'overview' },
@@ -38,10 +38,7 @@ export function nemDistributionCase(row) {
 				]),
 			),
 			h('p', {}, L(row.play.action.text)),
-			link(grid, ['Grid connection, charges and regional constraints ↗', '并网、费用与区域约束 ↗'], 'ix-text-link', {
-				'data-market-research': 'grid',
-				'data-market': row.id,
-			}),
+      marketResearchLink(row.id,'grid'),
 		),
 		h(
 			'section',

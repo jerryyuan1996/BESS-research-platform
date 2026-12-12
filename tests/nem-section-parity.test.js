@@ -76,11 +76,12 @@ test('NEM sections preserve pre-split content and the sourced EnergyConnect upda
   assert.deepEqual(pec.plannedCapacity, ['Up to 800 MW subject to tests', '最高800 MW，取决于测试结果']);
   assert.match(pec.sourceUrl, /^https:\/\/www\.aemo\.com\.au\//);
 
-  assert.deepEqual(Object.keys(now).sort(), Object.keys(FIXTURE.sections).sort(),
+  assert.deepEqual(Object.keys(now).sort(), Object.keys(FIXTURE.sections).filter(key=>key!=='benchmark').sort(),
     'a section has appeared or disappeared since the fixture was taken');
 
   const moved = [];
   for (const [id, was] of Object.entries({ ...FIXTURE.sections, grid: STAGED_GRID })){
+    if (id==='benchmark') continue;
     const is = now[id];
     if (was.sha !== is.sha || was.bytes !== is.bytes) moved.push(`${id}: ${was.bytes} B → ${is.bytes} B`);
   }

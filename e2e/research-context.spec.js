@@ -56,14 +56,12 @@ test('every chapter of the NEM page carries its research, closed, and opening on
   await expect(closed.locator('.ix-research-card-body')).not.toBeEmpty();
   /* The heading is the line the reader pressed, not repeated inside the card. */
   await expect(closed.locator('.ix-research-card-body > .card > h3')).toHaveCount(0);
-  /* Existing section links remain valid, including migrated readers. */
-  const link=body.locator('.ix-research-tab-link').last();
-  await expect(link).toHaveAttribute('href','/markets/nem/'+picks.at(-1).section);
+  await expect(body.locator('.ix-research-tab-link')).toHaveCount(0);
   const count=fetched.length;
   await bankable.locator('summary').first().click();await bankable.locator('summary').first().click();
   await expect(body.locator('.ix-research-kind')).toBeVisible();
   expect(fetched.length,'reopening fetches nothing').toBe(count);
-  await link.click();await expect(page).toHaveURL(/\/markets\/nem\/[a-z]+$/);await expect(page.locator('.sect').first()).toBeVisible();
+  await expect(page).toHaveURL(/\/markets\/nem$/);
   expect(errors).toEqual([]);
 });
 
@@ -94,7 +92,7 @@ test('Japan shows each area its own research, in Chinese as in English',async({p
   await expect(body).toHaveAttribute('aria-busy','false');
   await expect(body.locator('.ix-research-kind')).toContainText('研究摘录');
   expect(await body.locator('.ix-research-card').count()).toBeGreaterThan(0);
-  await expect(body.locator('.ix-research-tab-link').first()).toHaveAttribute('href',/^\/markets\/japan-kyushu\//);
+  await expect(body.locator('.ix-research-tab-link')).toHaveCount(0);
   expect(await body.innerText()).toMatch(/[一-鿿]/);
 });
 
@@ -177,10 +175,7 @@ for (const [owner, slug] of ROLLOUT) for (const locale of ['en','zh']){
         await card.evaluate(node=>{node.open=true;});
         await expect(card.locator('.ix-research-card-body')).not.toBeEmpty();
       }
-      const links=body.locator('.ix-research-tab-link');
-      expect(await links.count()).toBeGreaterThan(0);
-      for (const href of await links.evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))))
-        expect(href).toMatch(new RegExp('^/markets/'+slug+'/'));
+      await expect(body.locator('.ix-research-tab-link')).toHaveCount(0);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)).toBe(true);
       await panel.locator(':scope > summary').click();
     }

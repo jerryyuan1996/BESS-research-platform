@@ -59,36 +59,26 @@ test('WA reader controls stay in sync with connected research and survive eviden
   await reader.getByRole('button', {name:'Nominal A$', exact:true}).click();
   await expect(tab(bankable,'rcm').getByRole('button',{name:'Nominal A$', exact:true})).toHaveClass(/active/);
   await reader.locator(':scope > .ix-text-link').click();
-  await expect(page).toHaveURL(/\/markets\/western-australia\/evidence$/);
-  await expect(reader).toHaveCount(0);
-  await page.goBack();
-  await expect(page).toHaveURL(/\/markets\/western-australia$/);
+  await expect(page).toHaveURL(/\/markets\/western-australia#sources$/);
+  await expect(page.locator('#sources')).toBeVisible();
   await open(context(page,'bankable'));
   await expect(tab(context(page,'bankable'),'rcm').getByRole('button',{name:'Nominal A$',exact:true})).toHaveClass(/active/);
 });
 
-test('WA unified reading reaches the research bridge and Back restores its chapter', async({page}) => {
+test('WA sources and duration are available on the same market page',async({page})=>{
   await visit(page);
   await page.locator('.public-story-trigger').click();
   const dialog = page.locator('.public-story-dialog');
   await dialog.locator('.public-story-nav button[data-chapter="research"]').click();
   await expect(dialog.locator('.ix-research-summary')).toHaveAttribute('aria-busy', 'false');
-  await dialog.getByRole('button', {name: 'Open full research', exact: true}).click();
-  await expect(page).toHaveURL(/\/markets\/western-australia\/(?:home|story)$/);
+  await dialog.getByRole('button',{name:'View market sources',exact:true}).click();
+  await expect(page).toHaveURL(/\/markets\/western-australia#sources$/);
   await expect(dialog).toHaveCount(0);
-  await page.locator('.walk-step').filter({hasText: 'Storage Duration'}).click();
-  await expect(page).toHaveURL(/\/markets\/western-australia\/duration$/);
-  await expect(page.locator('.public-story-dialog')).toHaveCount(0);
+  await page.locator('#revenue-duration > summary').click();
   await expect(page.locator('#revenue-duration')).toHaveAttribute('open','');
   await expect(page.locator('#revenue-duration .market-revenue-body')).toHaveAttribute('aria-busy','false');
   await expect(page.locator('#revenue-duration select.inp')).toHaveCount(0);
   await expect(page.locator('#revenue-duration')).toContainText('Duration for new credit cohorts');
   await expect(page.locator('#revenue-duration')).toContainText('The 2026 cycle requires seven hours');
-  await page.goBack();
-  await expect(page).toHaveURL(/\/markets\/western-australia\/story$/);
-  await expect(page.locator('.walk-step').filter({hasText: 'Storage Duration'})).toBeVisible();
-  await page.goBack();
-  await expect(page).toHaveURL(/\/markets\/western-australia(?:\?|$)/);
-  await expect(page.locator('.public-story-dialog')).toBeVisible();
-  await expect(page.locator('.public-story-nav [data-chapter="research"]')).toHaveAttribute('aria-current', 'step');
+  await expect(page.locator('.walk-step,.ix-research-inner')).toHaveCount(0);
 });

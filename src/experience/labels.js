@@ -1,5 +1,13 @@
 // Translations of existing market checks; this layer does not change the checks.
 const gates = {
+ 'SSA price disclosed': '取得储能服务协议中的费率表',
+ 'SSA indexation and payment formula': '核对费率调整方式和付款公式',
+ 'Consortium seat in an SPPC round': '确认能否加入本轮投标联合体',
+ 'Dividend withholding and treaty relief': '核实股息预提税和税收协定优惠',
+ 'Fleet path re-read on REE counts': '按电网运营商数据核对已投运储能规模及增速',
+ 'First capacity auction and battery firmness': '核实首次容量拍卖规则和电池可计入的容量',
+ 'Balancing prices from REE': '查阅电网运营商发布的平衡市场价格',
+ 'Connection right at a node with capacity': '核实接入点可用容量和书面并网权',
 	'Confirmed Capacity Credits': '确认容量信用',
 	'Confirmed NAQ and access rights': '确认NAQ与接入权',
 	'Merchant downside at zero or below': '核查零或负市场化收入下行',
@@ -60,4 +68,6 @@ const gates = {
 	'CT-ITC eligibility confirmed': '确认CT-ITC资格',
 	'Trading re-read on a full year': '采用完整年度重新评估交易收益',
 };
-export const gateLabel = (text) => [text, gates[text] || text];
+export const gateLabel = (text) => text === 'Four-hour capacity-backed case'
+ ? ['Compare four- and six-hour capacity contracts and incremental costs', '对比四小时和六小时的容量合同与增量成本']
+ : [text, gates[text] || text];

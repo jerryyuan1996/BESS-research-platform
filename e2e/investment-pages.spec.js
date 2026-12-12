@@ -1,19 +1,19 @@
 import { test,expect } from '@playwright/test';
-test('the first-timer focus uses Finland with map watermark, capex and RTB dates',async({page},info)=>{
+test('the fund lead uses the correct map, cost and RTB dates',async({page},info)=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/briefing');
-  await page.getByRole('combobox',{name:'Investor profile',exact:true}).selectOption('foreignFirstTimer');
-  await expect(page.locator('.ix-feature-market h2')).toHaveText('Finland');
-  await expect(page.locator('.ix-featured')).toHaveAttribute('data-country','finland');
+ await expect(page.locator('.ix-featured [data-investor=infraFund]')).toBeVisible();
+  await expect(page.locator('.ix-feature-market h2')).toHaveText('Italy');
+  await expect(page.locator('.ix-featured')).toHaveAttribute('data-country','italy');
   for(const card of await page.locator('.ix-featured,.ix-pick,.ix-special-pick').all()){
     await expect(card.locator('.ix-project-facts')).toContainText('Capex');
     await expect(card.locator('.ix-project-facts')).toContainText('RTB → COD');
   }
   const image=await page.locator('.ix-featured').evaluate(el=>getComputedStyle(el,'::before').backgroundImage);
-  expect(image).toContain('finland.svg');
+  expect(image).toContain('italy.svg');
   await page.getByRole('button',{name:'Switch to Chinese',exact:true}).click();
-  await expect(page.locator('.ix-feature-market h2')).toHaveText('芬兰');
-  await page.locator('.ix-home-hero').screenshot({path:info.outputPath('finland-focus-zh.png')});
+  await expect(page.locator('.ix-feature-market h2')).toHaveText('意大利');
+  await page.locator('.ix-home-hero').screenshot({path:info.outputPath('italy-focus-zh.png')});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)).toBe(false);
   expect(errors).toEqual([]);
 });

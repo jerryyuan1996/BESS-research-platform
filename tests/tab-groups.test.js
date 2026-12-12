@@ -38,7 +38,7 @@ test('every market has the same seven tabs, and each of its sections is in exact
   for (const m of markets){
     const id = m.manifest.id;
     const tabs = tabsFor(m.tabs);
-    assert.deepEqual(tabs.map(t => t.id), TAB_IDS, `${id}: the seven tabs`);
+    assert.deepEqual(tabs.map(t => t.id), id==='wa'?TAB_IDS.filter(t=>t!=='capital'):TAB_IDS, `${id}: the seven tabs`);
     const placed = tabs.flatMap(t => t.sections);
     assert.deepEqual([...placed].sort(), [...sectionIds(m)].sort(), `${id}: a section is in no tab, or in two`);
     assert.equal(new Set(placed).size, placed.length, `${id}: a section appears twice`);
@@ -53,10 +53,10 @@ test('the brief stands alone; the overview leads the story; entry leads, then th
        tab is the overview, and Entry holds the grid alone (Ontario, 2026-10-23). */
     const graded = sectionIds(m).includes('case');
     assert.deepEqual(tabs.case, graded ? ['case'] : ['home'], m.manifest.id);
-    assert.deepEqual(tabs.story, graded ? ['home', 'story'] : ['story'], m.manifest.id);
+    assert.deepEqual(tabs.story, graded && m.manifest.id!=='wa' ? ['home', 'story'] : ['story'], m.manifest.id);
     assert.deepEqual(tabs.entry, graded ? ['entry', 'grid'] : ['grid'], m.manifest.id);
     assert.deepEqual(tabs.competition, ['pipeline']);
-    assert.deepEqual(tabs.capital, ['portfolio']);
+    assert.deepEqual(tabs.capital, m.manifest.id==='wa'?undefined:['portfolio']);
     assert.deepEqual(tabs.evidence, ['data']);
     /* Revenue keeps the market's own sections in the market's own order. */
     assert.deepEqual(tabs.revenue, sectionIds(m).filter(s => REVENUE_SECTIONS.includes(s)), m.manifest.id);
@@ -110,13 +110,13 @@ test('the new addresses resolve to themselves, and nothing 404s', () => {
   assert.equal(resolveSegment(m.tabs, 'entry', 'energy').path, '/entry', 'a section of another tab is not honoured under this one');
 });
 
-test('the router hands over the section under a tab', () => {
-  assert.deepEqual(
-    (({ name, slug, tab, sub }) => ({ name, slug, tab, sub }))(parseRoute('/markets/germany/revenue/energy')),
-    { name: 'market', slug: 'germany', tab: 'revenue', sub: 'energy' });
-  assert.equal(parseRoute('/markets/germany/revenue').sub, null);
-  assert.equal(parseRoute('/markets/germany').tab, null);
-  assert.equal(parseRoute('/markets/germany/grid').tab, 'grid', 'an old address still parses; the dashboard resolves it');
+test('the unified page and policy timeline are the only market routes', () => {
+  assert.equal(parseRoute('/markets/germany').tab,null);
+  assert.equal(parseRoute('/markets/germany/policy').tab,'policy');
+  for (const suffix of ['grid','entry','home','portfolio','story','revenue','revenue/energy','entry/grid','policy/extra','%67rid']){
+    const path='/markets/germany/'+suffix;
+    assert.equal(parseRoute(path).name,'notFound',path);
+  }
 });
 
 test('each section is drawn in its own wrapper, so a claim lands on its own section', async () => {

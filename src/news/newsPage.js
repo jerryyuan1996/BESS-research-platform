@@ -28,7 +28,9 @@ import '../styles/news.css';
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { newsTextPair } from './localization.js';
-import { app, setLens, requestRender } from '../app/state.js';
+import { app } from '../app/state.js';
+import { fundAction } from '../experience/fundReading.js';
+import { currentEvent } from '../experience/fundEvents.js';
 import { byId } from '../markets/registry.js';
 import { boardTriggers, boardViewFor } from '../markets/viewBoard.js';
 import { dimension } from '../governance/investability.js';
@@ -41,7 +43,7 @@ import { policyShiftFor, CHANNEL, SHIFT_TYPE, EVIDENCE_LABEL, WATCH_MODE, WATCH_
 const DAY = 86_400_000;
 const RING_DAYS = 45, PREPARE_DAYS = 120, WARN_DAYS = 365;
 
-const lens = () => (LENSES[app.lens] ? app.lens : 'infraFund');
+const lens = () => 'infraFund';
 const zh = () => app.lang === 'zh';
 
 /* ---- dates ---------------------------------------------------------------- */
@@ -77,15 +79,15 @@ const marketHref = id => { const m = byId(id); return m ? `/markets/${m.manifest
 
 /** Every unresolved trigger, with the calls that name it, the plays behind them and the time left. */
 export function upcomingEvents(today = todayISO()){
-  return byExpected(boardTriggers().filter(t => !isResolved(t))).map(t => {
+  return byExpected(boardTriggers().map(currentEvent).filter(t => !isResolved(t))).map(t => {
     const view = boardViewFor(t.market);
     const calls = [];
     for (const [id, v] of Object.entries(view?.verdicts || {})){
-      if ((v.changesIf || []).includes(t.id)) calls.push({ lens: id, call: v.call, play: v.play || null, own: false });
+      if (id === 'infraFund' && (v.changesIf || []).includes(t.id)) calls.push({ lens: id, call: v.call, play: v.play || null, own: false });
     }
     for (const p of Object.values(view?.plays || {})){
       for (const [id, c] of Object.entries(p.calls || {})){
-        if ((c.changesIf || []).includes(t.id)) calls.push({ lens: id, call: c.call, play: p.id, own: true });
+        if (id === 'infraFund' && (c.changesIf || []).includes(t.id)) calls.push({ lens: id, call: c.call, play: p.id, own: true });
       }
     }
     const due = dueOf(t.expected);
@@ -97,9 +99,8 @@ export function upcomingEvents(today = todayISO()){
     for (const c of [...calls.filter(x => x.own), ...calls.filter(x => !x.own)]){
       const p = c.play && view?.plays?.[c.play];
       if (!p?.action || seen.has(p.id)) continue;
-      if (!c.own && due && p.action.due && p.action.due > due) continue;
       seen.add(p.id);
-      actions.push({ play: p, text: p.action.text, due: p.action.due || null });
+      actions.push({ play: p, text: fundAction({id:t.market,play:p}), due: p.action.due >= today ? p.action.due : null });
     }
     const opens = t.direction === 'up' || t.direction === 'either';
     const mode = policyShiftFor(t.id)?.mode;
@@ -118,20 +119,18 @@ const BELL_LABEL = {
 };
 const DIRECTION_TEXT = {
   up: ['Could open the market', '可能打开市场'],
-  either: ['Outcome decides the call', '结果决定投资结论'],
+  either: ['Review after the result', '结果公布后复核'], 
   down: ['Could close the market', '可能收紧市场'],
 };
 const HOW_TO_POSITION = {
-  up: ['Line up sites, grid positions and price talks before it lands: the first movers price the opening.',
-    '在事件落地前锁定场址、并网排位和价格谈判：先行者决定开放后的定价。'],
-  either: ['Prepare both outcomes: the case re-runs on the result, and the call moves with it.',
-    '为两种结果都做好准备：方案将按结果重新测算，投资结论随之调整。'],
+  up: ['Check site eligibility, connection rights and the contract before pricing.', '先查站点资格、接入权和合同，再决定是否报价。'],
+  either: ['Review both outcomes and reassess the investment case once the result is known.', '分别评估两种结果，公布后复核投资判断。'],
 };
 
 const watchText = e => (e.watches || []).map(id => L(dimension(id)?.label || [id, id])).join(L([', ', '、']));
 
 function callChips(e){
-  if (!e.calls.length) return h('p', { class: 'nw-quiet' }, L(['No investor call names this event yet; it is tracked for the market view.', '尚无投资结论引用此事件；作为市场观点跟踪。']));
+  if (!e.calls.length) return h('p', { class: 'nw-quiet' }, L(['The fund tracks this market event without changing its call.', '基金跟踪此项市场事件，投资判断暂时不变。']));
   const mine = lens();
   const byLens = new Map();
   for (const c of e.calls) if (!byLens.has(c.lens) || c.own) byLens.set(c.lens, c);
@@ -258,16 +257,12 @@ function calendar(events, today){
     undated.length ? h('div', { class: 'nw-cal-month nw-cal-undated' }, h('h4', {}, L(['Announced, not yet dated', '已宣布、日期未定'])), h('ul', {}, undated.map(item))) : null,
     h('p', { class: 'nw-legend' },
       h('span', { class: 'nw-up' }, L(['could open', '可能打开'])),
-      h('span', { class: 'nw-either' }, L(['outcome decides', '结果决定'])),
+      h('span', { class: 'nw-either' }, L(['review after results', '结果公布后复核'])), 
       h('span', { class: 'nw-down' }, L(['could close', '可能收紧']))));
 }
 
 function metaBar(){
-  const select = h('select', { 'aria-label': L(['Investor profile', '投资者类型']), onchange: e => { setLens(e.target.value); requestRender(); } },
-    Object.entries(LENSES).map(([id, label]) => h('option', { value: id }, L(label))));
-  select.value = lens();
-  return h('div', { class: 'ix-meta-bar' }, h('span', { class: 'ix-mono' }, L(['MARKET WATCH', '市场观察'])),
-    h('label', { class: 'ix-select-label' }, h('span', {}, L(['INVESTOR VIEW', '投资者视角'])), select));
+  return h('div', {class:'ix-meta-bar'}, h('span',{class:'ix-mono'},L(['FUND MARKET WATCH','基金市场观察'])));
 }
 
 export function renderEventWatch(container,{headlines=[],marketId=null}={}){
@@ -275,7 +270,7 @@ export function renderEventWatch(container,{headlines=[],marketId=null}={}){
   const scoped=upcomingEvents(today).filter(e=>!marketId||e.market===marketId);
   const events=scoped.filter(e=>policyShiftFor(e.id)?.mode!=='internal');
   const internal=scoped.filter(e=>policyShiftFor(e.id)?.mode==='internal');
-  const resolved=boardTriggers().filter(e=>isResolved(e)&&(!marketId||e.market===marketId)).sort((a,b)=>b.outcome.on.localeCompare(a.outcome.on));
+  const resolved=boardTriggers().map(currentEvent).filter(e=>isResolved(e)&&(!marketId||e.market===marketId)).sort((a,b)=>b.outcome.on.localeCompare(a.outcome.on));
   const bells=events.filter(e=>e.bell);
   const risks=events.filter(e=>e.direction==='down'&&(e.days===null||(e.days>=0&&e.days<=WARN_DAYS)));
   const overdue=events.filter(e=>e.days!==null&&e.days<0);
@@ -284,7 +279,7 @@ export function renderEventWatch(container,{headlines=[],marketId=null}={}){
   const bellHost = h('div', { class: 'nw-bells' });
   content.append(h('section', { class: 'ix-section', id: 'bell' },
     h('div', { class: 'ix-heading-row' }, sectionTitle(['THE OPPORTUNITY BELL', '机会提示'], ['Events that could open a market.', '可能打开市场的事件。'],
-      ['Rings when an event that could open a market, or decide its call, is dated inside twelve months. Louder as the date gets closer.', '当可能打开市场或决定投资结论的事件在十二个月内有确定日期时提示；越临近，提示级别越高。'])),
+      ['Events due within a year that could affect eligibility, revenue or timing. The closest dates are highlighted.', '关注未来一年内可能影响项目资格、收入或投运时间的事件。临近日期会特别标出。'])),
     bellHost));
   content.append(h('section', { class: 'ix-section nw-two-col' },
     h('div', { id: 'risk-watch' }, sectionTitle(['RISK WATCH', '风险观察'], ['Events that could close one.', '可能收紧市场的事件。']),

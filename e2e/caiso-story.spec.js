@@ -44,8 +44,8 @@ test('CAISO restores shared story URLs and hands off through the existing invest
  }
 });
 
-test('CAISO keeps research for another lens',async({page})=>{
- await page.addInitScript(()=>localStorage.setItem('hub_lens','developer'));await page.goto(PREVIEW);await openLegacyStory(page);await expect(page.getByRole('dialog')).toBeVisible();await expect(page.locator('.ix-story-dialog')).toHaveCount(0);
+test('CAISO keeps the fund story with a stale saved preference',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('hub_lens','developer'));await page.goto(PREVIEW);await openLegacyStory(page);await expect(page.getByRole('dialog')).toBeVisible();await expect(page.locator('.ix-story-dialog')).toBeVisible();
 });
 
 test('CAISO fits four widths in both languages',async({page})=>{

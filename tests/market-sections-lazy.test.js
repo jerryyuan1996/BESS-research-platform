@@ -64,10 +64,7 @@ for (const id of MARKETS){
 
     assert.deepEqual(routed.filter(sectionId => !SECTION_IDS.includes(sectionId)), [],
       `${id}: a tab names a section the loader cannot fetch — it would render an empty wrapper`);
-    /* Every market in this lineage wrote a peer benchmark section that no tab
-       routes. It is kept, not deleted: deleting content is not a loader refactor. */
-    assert.deepEqual(SECTION_IDS.filter(sectionId => !routed.includes(sectionId)), ['benchmark'],
-      `${id}: the peer benchmark is the one section with no tab, as before the split`);
+    assert.deepEqual(SECTION_IDS.filter(sectionId=>!routed.includes(sectionId)),[],id+' has no orphan sections');
 
     const files = (await readdir(sectionsDir)).filter(f => f.endsWith('.js') && !['shared.js', 'registry.js'].includes(f));
     assert.equal(files.length, SECTION_IDS.length, `${id}: a section has no module, or a module has no section`);

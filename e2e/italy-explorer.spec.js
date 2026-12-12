@@ -111,6 +111,6 @@ test('revenue reader exposes all four original sections and opens the evidence l
   await chapters.first().locator(':scope > summary').click();
   await chapters.first().locator('.market-revenue-body > .ix-text-link').click();
   await expect(page.locator('.market-research-dialog')).toHaveCount(0);
-  await expect(page).toHaveURL(/\/markets\/italy\/evidence/);
+  await expect(page).toHaveURL(/\/markets\/italy#sources/);
   expect(errors).toEqual([]);
 });

@@ -53,7 +53,8 @@ export function opportunitySummary(briefing, views = []) {
         const operating=referenceInvestment(market,investor,play,{stage:'operating'});
         const ceiling=operating?.result.ceiling;
         metrics.operatingPurchase=ceiling?.status==='priced'
-          ?{maxPricePerMW:ceiling.pricePerMW,targetReturn:ceiling.targetReturn}:null;
+          ?{maxPricePerMW:ceiling.pricePerMW,targetReturn:ceiling.targetReturn,
+            targetBuildUp:investmentMetrics(operating.result).targetBuildUp}:null;
       }
       return [id,metrics];
     }));
@@ -72,7 +73,21 @@ export function opportunitySummary(briefing, views = []) {
           buildBudget:c.alternative?.assumptions.buildBudget,buildChange:c.inputs?.buildPremiumPct,
           playHours:c.alternative?.input.durationHours}};
     });
-    return [investor,{markets:marketMetrics,decisions,picks,
+    // Match the reason and review date to the chosen contract. Do not borrow a different play's call.
+    const playDecisions={};
+    for(const view of views){
+      for(const [id,p] of Object.entries(view.plays||{})){
+        const base=view.verdicts?.[investor];
+        const c=p.calls?.[investor] || (base?.play===id ? base : null);
+        if (!c) continue;
+        const clean=x=>Array.isArray(x)&&!x.some(t=>/IRR|hold return|持有期|回报.{0,8}\d|收益率.{0,8}\d/i.test(t));
+        playDecisions[id]={
+          reason:c.because?.find(x=>!['assetReturn','revenueCertainty'].includes(x.dimension)&&clean(x.text))?.text,
+          counterpoint:clean(c.despite)?c.despite:null,asOf:c.asOf,reviewBy:c.reviewBy
+        };
+      }
+    }
+    return [investor,{markets:marketMetrics,decisions,playDecisions,picks,
       scouts:SCOUT_OPPORTUNITIES}];
   }));
 }

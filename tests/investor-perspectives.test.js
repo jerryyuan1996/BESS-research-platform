@@ -6,22 +6,32 @@ import {HOME_BRIEFING} from '../src/briefing/homeData.js';
 import {opportunities,featuredOpportunity,LENSES} from '../src/experience/model.js';
 import {PUBLIC_READING_CATALOG} from '../src/experience/story/public/historyCatalog.js';
 const source=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
-test('home perspective entry stages and audience are projected from canonical archetypes',()=>{
- assert.deepEqual(Object.keys(HOME_BRIEFING.investorPerspectives).sort(),Object.keys(LENSES).sort());
- for(const id of Object.keys(LENSES)){
-  const a=ARCHETYPES[id];
-  assert.deepEqual(HOME_BRIEFING.investorPerspectives[id],{who:a.who,entersAt:a.entersAt,chequeUSD:a.chequeUSD,returnReads:a.returnReads,limits:a.limits.map(({metric,max,routes})=>({metric,max,routes}))});
-  assert.ok(featuredOpportunity(opportunities(id),id)?.id);
+test('the public mandate and the fund screen use approved infrastructure inputs',async()=>{
+ assert.deepEqual(Object.keys(LENSES),['infraFund']);
+ const a=ARCHETYPES.infraFund;
+ assert.deepEqual(HOME_BRIEFING.investorPerspectives.infraFund,{who:a.who,entersAt:a.entersAt,chequeUSD:a.chequeUSD,returnReads:a.returnReads,limits:a.limits.map(({metric,max,routes})=>({metric,max,routes}))});
+ const {projectFundScreen}=await import('../src/briefing/fundScreen.js');
+ const {markets}=await import('../src/markets/registry.js');
+ const {OPPORTUNITY_SUMMARY}=await import('../src/opportunities/summaryData.js');
+ const screen=projectFundScreen(HOME_BRIEFING,OPPORTUNITY_SUMMARY.infraFund,markets);
+ const rows=opportunities();
+ assert.equal(screen.total,18);
+ assert.equal(screen.priced,17);
+ assert.equal(screen.rows.length,3);
+ assert.equal(screen.rows[0].id,featuredOpportunity(rows,'infraFund').id);
+ assert.equal(Object.values(screen.counts).reduce((a,b)=>a+b,0),screen.total);
+ for(const r of screen.rows){
+  const row=rows.find(a=>a.id===r.id);
+  assert.equal(row.investment.test.target,r.target);
+  assert.equal(row.econ.hold,r.hold);
+  assert.equal(row.call,r.call);
+  assert.ok(r.action.every(Boolean));
  }
- assert.ok(!HOME_BRIEFING.investorPerspectives.developer.entersAt.includes('operating'));
 });
-test('perspective controls reuse current lead and existing state, not separate scores',async()=>{
- const s=await source('src/experience/perspectives.js');
- assert.match(s,/featuredOpportunity\(opportunities\(id\),id\)/);
- assert.match(s,/setLens\(id\);requestRender\(\)/);
- assert.match(s,/aria-pressed/);assert.match(s,/aria-expanded/);assert.match(s,/hub_lens/);assert.match(s,/focus\(/);
- assert.doesNotMatch(s,/from .*archetypes|from .*method|IRR|\bscore\s*:/);
- const css=await source('src/experience/perspectives.css');assert.match(css,/repeat\(4/);assert.match(css,/repeat\(2/);assert.match(css,/focus-visible/);
+test('no picker can restore a retired mandate',async()=>{
+ for(const file of ['src/experience/landing.js','src/experience/pages.js','src/app/state.js','src/acquisition/lab.js']){
+  assert.doesNotMatch(await source(file),/setLens\(|data-investor-choice|Investor profile|Buyer type/);
+ }
 });
 test('each market keeps its public reading entrance and history-only boundary',async()=>{
  assert.equal(Object.keys(PUBLIC_READING_CATALOG).length,18);

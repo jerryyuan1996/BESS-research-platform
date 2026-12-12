@@ -15,7 +15,7 @@
    public and belongs in a build.
 
    The /changes route receives a lightweight complete filter index. Full
-   before/after records live in lazy eight-record modules, emitted as normal
+   before/after records live in lazy five-record modules, emitted as normal
    content-hashed build assets and scanned by the same publishing pipeline.
    Every record is preserved; only visible pages are downloaded.
 
@@ -36,7 +36,9 @@ const FULL_STUB = 'src/markets/viewChangelog.js';
 const CHANGELOG = 'view/changelog.jsonl';
 const PAGE_MODULE = 'virtual:bess-view-history/';
 // Smaller pages limit unrelated records downloaded for a market filter.
-export const HISTORY_PAGE_SIZE = 8;
+// A filtered page can span dozens of archive files. Smaller blocks prevent
+// one country's updates from downloading adjacent records for other markets.
+export const HISTORY_PAGE_SIZE = 5;
 
 /** How many changes the page shows. */
 export const RECENT_CHANGES = 10;
@@ -108,16 +110,22 @@ const norm = (p) => p.split(path.sep).join('/');
 
 export default function viewChanges(){
   let root = process.cwd();
+  // All virtual pages in a build must use the same index. Drop it when the
+  // underlying log changes in watch mode.
+  let cache;
+  const readArchive = file => cache ??= (existsSync(file) ? readFile(file, 'utf8') : Promise.resolve('')).then(text => archiveChangelog(text));
   return {
     name: 'bess-view-changes',
     configResolved(config){ root = config.root || root; },
+    buildStart(){ cache = undefined; },
+    watchChange(file){ if (norm(file) === norm(path.resolve(root, CHANGELOG))) cache = undefined; },
     resolveId(id){ if (id.startsWith(PAGE_MODULE)) return '\0' + id; },
 
     async load(id){
       if (id.startsWith('\0' + PAGE_MODULE)) {
         const source = path.resolve(root, CHANGELOG);
         this.addWatchFile(source);
-        const archive = archiveChangelog(existsSync(source) ? await readFile(source,'utf8') : '');
+        const archive = await readArchive(source);
         const page = Number(id.slice(PAGE_MODULE.length + 1));
         if (!Number.isInteger(page) || !archive.pages[page]) throw new Error('Unknown history page');
         return `export default ${JSON.stringify(archive.pages[page])};\n`;
@@ -128,7 +136,7 @@ export default function viewChanges(){
       const source = path.resolve(root, CHANGELOG);
       this.addWatchFile(source);
       if (full){
-        const archive = archiveChangelog(existsSync(source) ? await readFile(source, 'utf8') : '');
+        const archive = await readArchive(source);
         const loaders = archive.pages.map((_,i) => `()=>import(${JSON.stringify(PAGE_MODULE+i)})`).join(',');
         return `export const VIEW_CHANGELOG = ${JSON.stringify(archive.index)};\n` +
           `export const VIEW_TRIGGER_LABELS = ${JSON.stringify(archive.labels)};\n` +

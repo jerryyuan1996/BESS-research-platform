@@ -95,8 +95,8 @@ test('GB research access and all four handoffs use the existing market sections'
     await openLegacyStory(page);dialog=page.locator('.ix-story-dialog');await expect(dialog).toBeVisible();
     await dialog.locator('.ix-story-exits a[href="#'+anchor+'"]').click();await expect(page.locator('.ix-story-dialog')).toHaveCount(0);await expect(page.locator('#'+anchor)).toBeFocused();
   }
-  await page.goto(PREVIEW);await page.getByRole('combobox',{name:'Investor profile',exact:true}).selectOption('developer');await openLegacyStory(page);
-  await expect(page.locator('.ix-research-dialog')).toBeVisible();await expect(page.locator('.ix-story-dialog')).toHaveCount(0);
+  await page.goto(PREVIEW);  await expect(page.locator('#decision [data-investor="infraFund"]')).toBeVisible();await openLegacyStory(page);
+  await expect(page.locator('.ix-research-dialog')).toHaveCount(0);await expect(page.locator('.ix-story-dialog')).toBeVisible();
 });
 
 test('GB fits phone, tablet and desktop in both languages and keeps keyboard controls visible',async({page},info)=>{

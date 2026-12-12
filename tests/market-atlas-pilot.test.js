@@ -6,13 +6,19 @@ import {publicChapters,resolvePublicChapter} from '../src/experience/story/publi
 import {deliveryState,REVENUE_ROUTES} from '../src/experience/story/public/logicChapterContent.js';
 import italy from '../src/experience/story/public/content/it.js';
 
-test('atlas counts each country once and excludes Saudi even through an old filter',()=>{
+test('atlas counts each country once and includes Saudi even though project terms remain unpriced',()=>{
  const countries=atlasCountries(marketIds());
- assert.equal(countries.length,12);assert.ok(!countries.some(c=>c.id==='sa'));
+ assert.equal(countries.length,13);assert.ok(countries.some(c=>c.id==='sa'));
  assert.deepEqual(atlasCountries(['pjm','ercot','caiso']).map(c=>c.id),['us']);
- assert.deepEqual(atlasCountries(['sa']),[]);
+ assert.deepEqual(atlasCountries(['sa']).map(c=>c.id),['sa']);
  // The published country tables round totals and sectors independently.
- for(const c of countries)for(const key of ['generation','demand'])assert.ok(Math.abs(mixEntries(c[key]).reduce((a,b)=>a+b.share,0)-1)<1e-7);
+ for(const c of countries)for(const key of ['generation','demand']){
+   if(c.id==='sa'&&key==='generation'){
+     assert.equal(c.generation,undefined);
+     assert.ok(c.gridSent.total>0);
+     assert.deepEqual(mixEntries(c.generation),[]);
+   }else assert.ok(Math.abs(mixEntries(c[key]).reduce((a,b)=>a+b.share,0)-1)<1e-7);
+ }
 });
 test('battery comparisons preserve missing units, observations and separate geographic scopes',()=>{
  assert.equal(installedBatteries('it','gw')[0].current.gw,1.0555);
