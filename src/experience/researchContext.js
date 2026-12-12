@@ -27,20 +27,11 @@
    --------------------------------------------------------------------------- */
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
-import { navigate } from '../app/router.js';
 import { byId } from '../markets/registry.js';
 import { picksFor } from './researchMap.js';
 import './researchContext.css';
 
 const loaders = import.meta.glob(['../markets/*/dashboard.js', '!../markets/_template/**']);
-
-/** A link inside the site that keeps the page's own navigation. */
-function inside(href, label, cls){
-  return h('a', { href, class: cls, onclick: (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault(); navigate(href); window.scrollTo({ top: 0, behavior: 'instant' });
-  } }, L(label));
-}
 
 /* The research tab draws a card under its own heading. Here the heading is the
    line the reader pressed, so the card keeps what the heading carried besides
@@ -73,11 +64,10 @@ function groupNode(group, market, openCard){
   const title = lead.querySelector('.sect > h2');
   const heading = h('h4', { class: 'ix-research-group-title' }, title?.textContent || (group.label ? L(group.label) : ''));
   title?.remove();
-  const path = '/markets/' + market.manifest.slug + '/' + group.section;
   return h('section', { class: 'ix-research-group', 'data-research-section': group.section },
     heading, lead,
     h('div', { class: 'ix-research-cards' }, group.cards.map(card => cardNode(card, card === openCard, group.label))),
-    group.label ? inside(path, [`Open “${group.label[0]}” in the full research ↗`, `在完整研究中打开“${group.label[1]}” ↗`], 'ix-text-link ix-research-tab-link') : null);
+    null);
 }
 
 /**
@@ -104,8 +94,7 @@ export async function mountResearchContext(body, marketId, { chapter, slot = nul
       : [];
     if (!body.isConnected) return;
     if (!groups.length){
-      body.replaceChildren(h('p', { class: 'ix-caption' }, L(['The full research for this market is in its research tabs.', '本市场的完整研究见研究标签页。'])),
-        inside('/markets/' + market.manifest.slug + '/home', ['Full market research ↗', '完整市场研究 ↗'], 'ix-text-link'));
+      body.replaceChildren(h('p', { class: 'ix-caption' }, L(['No further evidence for this section.', '本节暂无补充资料。'])));
       return;
     }
     /* The picture first: the earliest chart, map or timeline opens with the

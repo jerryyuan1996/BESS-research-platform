@@ -28,7 +28,7 @@ test('story parameters are whitelisted ids, and other routes keep their shape', 
   assert.equal(r.region, 'compare');
   assert.deepEqual(parseRoute('/returns', '?view=story'), { name: 'returns', region: null });
   // the research tab paths are untouched: /story is a tab, ?view=story is the dialog
-  assert.equal(parseRoute('/markets/western-australia/story').tab, 'story');
+  assert.equal(parseRoute('/markets/western-australia/story').name, 'notFound');
 });
 
 test('a known shot wins, an unknown shot falls back to its chapter, anything else to the start', () => {

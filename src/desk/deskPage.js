@@ -42,11 +42,11 @@ const REVIEW_LABELS = {
 const reviewStateLabel = status => REVIEW_LABELS[status] || [status, status];
 
 export function renderDeskPage(app){
-  const b = DESK;
+  const b = { ...DESK, queue: DESK.queue.filter(q => !q.archetype || q.archetype === 'infraFund') };
   const main = resourcePage(app, {
     page: 'desk', className: 'desk',
     sub: ['The calls that reality has moved past, and the record to change for each. The briefing is for the investor; this is for keeping it true.',
-      '现实已越过的结论，以及每一项需要修改的记录。简报面向投资者，分析台用于保持简报的真实性。'],
+      '对照最新数据，逐项核实基金判断和待更新的记录。'],
   });
 
   main.append(h('div', { class: 'cap bf-asof' }, L([`${b.queue.length} items. Built ${b.builtAt.slice(0, 10)}.`, `${b.queue.length}项。生成于${b.builtAt.slice(0, 10)}。`])));

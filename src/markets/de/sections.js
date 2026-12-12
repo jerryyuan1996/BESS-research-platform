@@ -395,61 +395,6 @@ SEC_B.grid = function (){
   ] };
 };
 
-// ============================== BENCHMARK ==============================
-SEC_B.benchmark = function (){
-  /* Switched from Great Britain to Italy when Italy landed in the 2026-08 round,
-     which is what the previous note said to do. GB was the right comparator while
-     the question was "who else rejected zonal pricing"; Italy is the right one now
-     that the question is "what does a market get for keeping it". The two are the
-     mirror image of each other on the single variable that decides both: whether
-     congestion becomes a price a battery can trade. Italy's own benchmark tab
-     runs the same comparison from the other side. */
-  return {
-  head: ['Germany vs Italy — the same constraint, opposite answers',
-         '德国与意大利对比 — 相同的约束，相反的答案'],
-  cap: ['Both markets put renewable generation far from industrial load. Germany kept one bidding zone and socialised the congestion; Italy kept six and had its TSO buy storage inside them.',
-        '两个市场的新能源发电均远离工业负荷。德国维持单一报价区并将拥塞成本社会化；意大利保留六个报价区，并由电网运营商在区内采购储能。'],
-  blocks: [
-    { t:'card', mt:false, title:['One variable, isolated','隔离出的单一变量'], badges:['calc'], blocks:[
-      { t:'table', head:[['','' ],['Germany','德国'],['Italy','意大利']], rows:[
-        [{b:['Zonal pricing','分区电价']},
-         [{chip:'critical', text:['Rejected December 2025; ENTSO-E had found every split more efficient','2025年12月否决；ENTSO-E曾认为任何拆分均更具效率']}],
-         [{chip:'good', text:['Six bidding zones, retained','六个报价区，予以保留']}]],
-        [{b:['Locational procurement','区位化采购']},
-         [{chip:'critical', text:['None','无']}],
-         [{chip:'good', text:['MACSE — requirement set by zone, zero in the North','MACSE — 按区域设定需求，北部为零']}]],
-        [{b:['Congestion pool','拥塞资金池']},
-         ['≈€3.1bn congestion management, 2025','2025年拥塞管理成本约31亿欧元'],
-         ['Not published as a national total; priced instead, by zone','未公布全国总量；改以分区方式定价']],
-        [{b:['Observable price of one constraint','单一约束的可观测价格']},
-         [{chip:'critical', text:['None — congestion cost is socialised','无 — 拥塞成本社会化分摊']}],
-         ['Sicily cleared MACSE 30% above Sud e Calabria for the same product','西西里MACSE同一产品出清价较南部及卡拉布里亚高30%']],
-        [{b:['Capacity route for a 4h battery','四小时储能的容量路径']},
-         [{chip:'critical', text:['Ineligible — 10-hour minimum discharge','不具备资格 — 最低放电10小时']}],
-         [{chip:'good', text:['€47,000/MW/yr at 67% de-rating, 15-yr contracts','每MW每年€47,000，折减系数67%，15年期合同']}]],
-        [{b:['Routes to market','售电路径数量']},
-         [{chip:'warn', text:['Two — toll and merchant','两条 — 租赁与市场化']}],
-         [{chip:'good', text:['Four — MACSE, capacity, toll, merchant','四条 — MACSE、容量、租赁、市场化']}]],
-        [{b:['The weak half of the evidence','证据薄弱的一半']},
-         [{chip:'warn', text:['Revenue — a realised book moved 2.5x in a quarter','收入 — 实际运营账簿单季度波动2.5倍']}],
-         [{chip:'warn', text:['Cost — capex evidence spans a factor of 2.4','成本 — 造价证据跨度达2.4倍']}]],
-      ] },
-      { t:'why', text:['The comparison isolates one variable and the answer is unflattering to Germany. Both markets face renewable generation far from industrial load. Germany was told by ENTSO-E that every bidding-zone split would be more efficient, rejected it, and now carries €3.1bn of annual congestion cost that no battery can reach through siting — so tolling is doing all the structural work, and no German toll price has ever been published. Italy kept its zones and went further, having Terna buy storage where the constraint binds at a price it publishes by zone. An Italian developer chooses between four routes on published numbers; a German one negotiates a toll in the dark.',
-        '该对比隔离出单一变量，而答案对德国并不有利。两个市场均面临新能源发电远离工业负荷的问题。ENTSO-E告知德国任何报价区拆分方案都更具效率，德国予以否决，如今每年承担31亿欧元拥塞成本，而储能无法通过选址触达 — 因此租赁承担了全部结构性作用，且德国从未公布过任何租赁价格。意大利保留了分区并更进一步，由Terna在约束发生处采购储能，并按区域公布价格。意大利开发商可依据公开数据在四条路径中作出选择；德国开发商则只能在不透明的环境中议定租赁条件。'],
-        sig:['Italy publishes the price of its constraint; Germany does not have one','意大利公布其约束的价格；德国则不存在这一价格'] },
-    ] },
-
-    { t:'card', title:['And the mirror-image weakness','以及镜像式的弱点'], badges:['calc'], blocks:[
-      { t:'note', b:['Do not read this as Italy winning. ','不应将此解读为意大利胜出。'],
-        text:['Germany publishes revenue with unusual precision and contracts with none: realised monthly books, per-product ancillary clearing prices, published 2h and 4h IRRs — and not one toll fee. Italy publishes contracts with unusual precision and cost with none: MACSE clearing prices to the euro by zone, capacity premiums, four dated relief projects — and no fixed opex figure, no toll price, and a capex band spanning a factor of 2.4. Each market is opaque exactly where the other is transparent, which is why the two dashboards fail differently and why neither one\'s method transfers cleanly to the other.',
-              '德国以异常的精度公布收入，却完全不公布合同：月度实际运营账簿、分产品辅助服务出清价格、已公布的2小时与4小时内部收益率 — 唯独没有任何租赁费用。意大利以异常的精度公布合同，却完全不公布成本：按区域精确至欧元的MACSE出清价格、容量溢价、四项有明确日期的缓解工程 — 却没有固定运维数据、没有租赁价格，造价区间跨度达2.4倍。两个市场恰好在对方透明之处不透明，这正是两个看板失效方式不同的原因，也是任一市场的方法无法直接移植到另一市场的原因。'] },
-      { t:'why', text:['Great Britain was the comparator on this tab until Italy landed, and the reason for the swap is worth stating. Against GB the question was "who else rejected zonal pricing", and the answer was that both did and Britain kept more instruments — a Balancing Mechanism that dispatches batteries, a Capacity Market a four-hour asset can enter. Against Italy the question is sharper: what does a market actually get for keeping zonal pricing? Four routes instead of two, a published price for one named constraint, and a developer who can pick a zone on evidence. That is the cost of the German decision, stated as a number rather than as a principle.',
-        '在意大利加入之前，本页的对比对象是英国，此次更换的理由值得说明。与英国对比时，问题是“还有谁否决了分区电价”，答案是两国均已否决，而英国保留了更多工具 — 可调度储能的平衡机制，以及四小时资产可进入的容量市场。与意大利对比时，问题更为尖锐：保留分区电价究竟能为一个市场带来什么？四条路径而非两条，一项具名约束的公开价格，以及可依据证据选择区域的开发商。这就是德国那项决定的代价，以数字而非原则的形式呈现。'],
-        sig:['The cost of the German decision, stated as a number','德国那项决定的代价，以数字形式呈现'] },
-    ] },
-  ] };
-};
-
 // ============================== PORTFOLIO ==============================
 SEC_B.portfolio = function (){
   return {

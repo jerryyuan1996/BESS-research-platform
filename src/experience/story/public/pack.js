@@ -176,7 +176,7 @@ export function open(ctx) {
 				h(
 					'p',
 					{ class: 'public-story-meta' },
-					L(['All investors · Market background & investment logic', '所有投资人 · 市场背景与投资逻辑']),
+					L(['Infrastructure fund · Market background', '基础设施基金 · 市场背景']),
 					' · ',
 					PUBLIC_VERSION,
 				),
@@ -189,7 +189,7 @@ export function open(ctx) {
 				h(
 					'button',
 					{ type: 'button', class: 'ix-button ix-outline public-research-button', onclick: research },
-					L(['Full research ↗', '完整研究 ↗']),
+					L(['Sources ↗', '查看资料来源 ↗']),
 				),
 				closeBtn,
 			),
@@ -346,7 +346,7 @@ export function open(ctx) {
 					{ type: 'button', class: 'ix-button', onclick: () => window.location.reload() },
 					L(['Retry chapter', '重试本章']),
 				),
-				h('a', { class: 'ix-text-link', href: ctx.researchUrl }, L(['Read the existing research ↗', '阅读既有研究 ↗'])),
+				h('a', { class: 'ix-text-link', href: ctx.researchUrl }, L(['Market sources ↗', '市场资料来源 ↗'])),
 			);
 		} finally {
 			if (!closed && run === version) body.setAttribute('aria-busy', 'false');

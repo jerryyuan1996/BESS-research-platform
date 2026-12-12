@@ -199,10 +199,10 @@ export const story = {
       "checkedOn": "2026-10-31"
     },
     "SRC-FI-25": {
-      "title": "Same ministry, Legislative drafting to continue after consultation",
-      "url": "https://valtioneuvosto.fi/en/-/1410877/more-than-200-views-received-on-priority-procedure-for-electricity-network-connections-legislative-drafting-to-continue",
-      "locator": "23 October 2026, 16:36, opening and paragraph ending “December 2026”",
-      "checkedOn": "2026-10-31"
+      "title": "Finnish Government, Government proposes priority procedure for electricity network connections",
+      "url": "https://valtioneuvosto.fi/en/-/1410877/government-proposes-priority-procedure-for-electricity-network-connections",
+      "locator": "10 December 2026, opening paragraph on submission to Parliament",
+      "checkedOn": "2026-12-12"
     },
     "SRC-FI-26": {
       "title": "Parliament library, Sähköverkkoon liittymisen priorisointi",
@@ -1328,8 +1328,8 @@ export const story = {
             "什么变化会让这条投资路线失去吸引力？"
           ],
           "copy": [
-            "More competing storage, lower reserve prices or a weaker floor can erode the case. Domestic FCR procurement moves to hourly auctions in {fcrHourlyYear}; later yearly-market policy is undecided. The ministry now expects the grid-priority proposal in {billSubmissionMonth}. Check the signed floor and connection before pricing. Then {nextAction}.",
-            "更多储能竞争、更低备用价格或更弱保底，都可能侵蚀投资逻辑。{fcrHourlyYear}年，芬兰国内FCR转为小时采购；此后年度市场是否继续尚未决定。主管部门目前预计于{billSubmissionMonth}提交并网优先顺序提案。定价前，先核验已签保底与并网条件。随后显示{nextAction}。"
+            "More competing storage, lower reserve prices or a weaker floor can erode the case. Domestic FCR procurement moves to hourly auctions in {fcrHourlyYear}; later yearly-market policy is undecided. The government submitted its grid priority bill in {billSubmissionMonth}. Parliament is reviewing it. Check the signed floor and connection before pricing. Then {nextAction}.",
+            "更多储能竞争、更低备用价格或更弱保底，都可能侵蚀投资逻辑。{fcrHourlyYear}年，芬兰国内FCR转为小时采购；此后年度市场是否继续尚未决定。政府已于{billSubmissionMonth}向议会提交并网优先法案，仍待审议。定价前，先核验已签保底与并网条件。下一步，{nextAction}。"
           ],
           "meaning": [
             "The entry price must work with the signed floor, connection conditions and downside.",

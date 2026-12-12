@@ -184,7 +184,7 @@ export const MARKET_DECISION_PROFILES = {
     reviewDate: '2026-10-29',
     confidenceScore: 3,
     consensus: { status:'stale', summary:['A state buyer, a fifteen-year availability fee and no merchant leg: the structure an infrastructure fund wants. The price is not published, so no return can be shown.', '国有买方、十五年可用性付费且无市场化收入：正是基础设施基金所需的结构。价格未公布，因此无法展示回报。'], sources:['SPPC Group 1 award, Aug 2026', 'Saudi Energy / ACWA Power disclosure', 'MEED, Group 2'] },
-    currentUpdate: ['SPPC signed 2 GW / 8 GWh of 15-year Storage Services Agreements in August 2026 for SAR 4.35bn of investment. Group 2, 3 GW / 12 GWh, closes bids on 12 November 2026 with 27 prequalified bidders.', 'SPPC于2026年8月签署2GW/8GWh、为期15年的储能服务协议，投资额43.5亿里亚尔。第二组3GW/12GWh将于2026年11月12日截标，共27家资格预审通过。'],
+    currentUpdate: ['The second round has a published shortlist. Confirm the winning consortium and signed storage services fee schedule before modelling income.', '第二批已公布资格名单。取得中标通知和储能服务协议的费率表后，再测算收入。'],
     currentRunRateFactor: 0.5,
     investmentGate: ['SSA price disclosed', 'SSA indexation and payment formula', 'Consortium seat in an SPPC round', 'Dividend withholding and treaty relief'],
     revenueEvidence: {
@@ -213,7 +213,7 @@ export const MARKET_DECISION_PROFILES = {
   ro: profile({
     confidenceScore: 4,
     consensus: { status:'more_bullish', summary:['High opportunity / low evidence confidence; observed prices and spreads are not captured project revenue.', '高机会/低证据置信度；已观测价格与价差并非项目捕获收入。'], sources:['OPCOM FY2025', 'IC consolidated review'] },
-    currentUpdate: ['The case needs a named grant, captured-spread backtest and rapid FCR saturation downside. Operating storage roughly doubled to about 2 GWh by August 2026, and the €150m grant call closes 30 October 2026.', '该案例需要具名补贴、捕获价差回测及快速FCR饱和下行情景。至2026年8月在运储能约翻倍至2GWh左右，1.5亿欧元补贴申报于2026年10月30日截止。'],
+    currentUpdate: ['The €150m storage grant deadline was extended to 15 November 2026. Verify the named beneficiary, transfer consent and a binding floor. Stress-test reserve prices and realised trading margins.', '1.5 亿欧元储能补助申报延期至 2026 年 11 月 15 日。核对受益人、转让同意和保底合同，并对备用价格和实际交易价差做压力测试。'],
     currentRunRateFactor: 0.7,
     investmentGate: ['Named grant award', 'Captured-spread backtest', 'Balancing prequalification', 'Rapid FCR saturation downside'],
     revenueEvidence: {

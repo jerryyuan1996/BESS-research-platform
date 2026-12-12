@@ -119,10 +119,10 @@ test('route links select the corresponding investment and financing case',async(
 });
 test('responsive decision cards, shared navigation and comparison margins remain usable',async({page},info)=>{
   await page.goto('/returns');
-  await expect(page.locator('.ix-opportunity-set tbody tr')).toHaveCount(17);
+  await expect(page.locator('.ix-opportunity-set tbody tr')).toHaveCount(18);
   await expect(page.locator('.ix-matrix-svg')).toContainText('All-equity IRR (%)');
   await expect(page.locator('.ix-matrix-svg')).not.toContainText('minus target');
-  await expect(page.locator('[data-market-row=sa]')).toHaveCount(0);
+  await expect(page.locator('[data-market-row=sa]')).toHaveCount(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)).toBe(false);
   await page.screenshot({path:info.outputPath('comparison-margin.png'),fullPage:true});
   await page.goto('/data');
@@ -148,19 +148,18 @@ test('traceable calls cover every comparison case and matrix targets follow the 
   test.setTimeout(120000);
   await page.goto('/returns');
   const strips=page.locator('.ix-opportunity-set .ix-decision-strip');
-  for(const lens of ['strategic','foreignFirstTimer','developer','infraFund']){
-    await page.getByRole('combobox',{name:'Investor profile',exact:true}).selectOption(lens);
-    await expect(page.locator(`.ix-opportunity-set .ix-decision-strip[data-investor=${lens}]`)).toHaveCount(17);
+ await expect(page.locator('.ix-opportunity-set .ix-decision-strip[data-investor=infraFund]')).toHaveCount(18);
     const complete=await strips.evaluateAll(nodes=>nodes.every(n=>['call','target','debt','gate','evidence'].every(k=>n.querySelector(`[data-strip-element=${k}]`))&&!/NaN|undefined/.test(n.textContent)));
     expect(complete).toBe(true);
-  }
-  await expect(strips).toHaveCount(17);
+ await expect(strips).toHaveCount(18);
   for(const strip of await strips.all()){
     const keys=await strip.locator('[data-strip-element]').evaluateAll(nodes=>nodes.map(n=>n.dataset.stripElement));
-    expect(keys.filter(k=>k!=='event')).toEqual(['call','target','debt','gate','evidence']);
-    expect([5,6]).toContain(keys.length);
-    await expect(strip.locator('.ix-target-build-up')).toContainText('Government rate');
-    await expect(strip.locator('[data-strip-element=evidence]')).toContainText('What would change it');
+  expect(keys.filter(k=>!['event','review'].includes(k))).toEqual(['call','target','debt','gate','evidence']);
+  expect(new Set(keys).size).toBe(keys.length);
+  if(await strip.getAttribute('data-market')==='sa')
+    await expect(strip.locator('.ix-unpriced')).toContainText('Awaiting payment terms');
+  else await expect(strip.locator('.ix-target-build-up').last()).toContainText('Base rate');
+  await expect(strip.locator('[data-strip-element=evidence]')).toContainText('Reassess when');
   }
   await expect(page.locator('[data-market-row=de] .ix-call-qualifier')).toHaveText(' · below target');
   await expect(page.locator('[data-market-row=ro] .ix-call-qualifier')).toHaveText(' · at a price');
@@ -201,13 +200,13 @@ test('built decision strip and local-currency bridge work bilingually at 375px',
       const strips=page.locator('.ix-decision-strip');await expect(strips.first()).toBeVisible();
       if(route.startsWith('/markets/')){
         const strip=page.locator('#decision .ix-decision-strip');await expect(strip).toHaveCount(1);
-        await expect(strip.locator('[data-strip-element]')).toHaveCount(6);
-        await expect(strip).toContainText(lang==='en'?'What would change it':'什么会改变判断');
+    await expect(strip.locator('[data-strip-element=target]')).toHaveCount(1);
+    await expect(strip).toContainText(lang==='en'?'Reassess when':'复核条件');
         await expect(page.locator('#revenue')).toContainText('EUR');
         await expect(page.locator('#revenue')).not.toContainText('USD');
         await expect(page.locator('#downside .ix-downside-table')).not.toContainText('USD');
         await expect(page.locator('.public-overview')).toBeVisible();
-        const order=await page.locator('#decision').evaluate(n=>Boolean(n.compareDocumentPosition(document.querySelector('.public-overview'))&Node.DOCUMENT_POSITION_PRECEDING));
+        const order=await page.locator('#decision').evaluate(n=>Boolean(n.compareDocumentPosition(document.querySelector('.public-overview'))&Node.DOCUMENT_POSITION_FOLLOWING));
         expect(order).toBe(true);
         await strip.scrollIntoViewIfNeeded();
         await page.locator('#decision').screenshot({path:info.outputPath(`${route.split('/').pop()}-${lang}-decision-375.png`)});

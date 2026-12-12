@@ -5,10 +5,10 @@ import {loadPublicContent} from '../src/experience/story/public/content.js';
 import {expectCompleteHistory} from './helpers/research-history.js';
 import {expectInvestorLayout,expectCountryOverview} from './helpers/investor-rollout.js';
 const slugs={wa:'western-australia',nem:'nem',gb:'great-britain',de:'germany',it:'italy',ie:'ireland',ro:'romania',pl:'poland',jp_tokyo:'japan-tokyo',jp_kyushu:'japan-kyushu',jp_hokkaido:'japan-hokkaido',pjm:'pjm',ercot:'ercot',caiso:'caiso',fi:'finland'};
-const investors=['infraFund','strategic','foreignFirstTimer','developer'];
+const investors=['infraFund'];
 test.beforeEach(async({page})=>{await page.route(/^https:\/\//,r=>r.abort());});
 
-function coverage(){for(const [id,slug] of Object.entries(slugs))test(id+' · shared content for every investor and language',async({page},info)=>{
+function coverage(){for(const [id,slug] of Object.entries(slugs))test(id+' · fund research in both languages',async({page},info)=>{
   test.setTimeout(180000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/');
@@ -25,7 +25,8 @@ function coverage(){for(const [id,slug] of Object.entries(slugs))test(id+' · sh
         await expect(overview.locator('.geo-map-pane svg')).toBeVisible();
       }
       const profile=page.getByRole('combobox',{name:locale==='en'?'Investor profile':'投资者类型',exact:true});
-      await expect(profile).toBeVisible();await expect(profile).toHaveValue(investor);
+  await expect(profile).toHaveCount(0);
+  await expect(page.locator('#decision [data-investor="infraFund"]')).toBeVisible();
       const context=page.locator('.market-overview-context');
       await expect(context).toHaveAttribute('aria-busy','false');
       await expect(context.locator('.market-context-card')).toBeVisible();
@@ -192,7 +193,7 @@ test('all eighteen markets expose clean bilingual reader copy and same-market re
         await expect(dialog.locator('.public-chapter')).toHaveAttribute('data-chapter',chapter);
         expect(await dialog.innerText(),id+'/'+locale+'/'+chapter).not.toMatch(internal);
         await expect(dialog.locator('a[href*="github.com/jerryyuan1996/BESS-research-platform"]')).toHaveCount(0);
-        await expect(dialog.locator('a[href="/markets/'+slug+'/home"]').first()).toBeAttached();
+        await expect(dialog.locator('a[href="/markets/'+slug+'#sources"]').first()).toBeAttached();
       }
       await page.keyboard.press('Escape');
       await expect(page.locator('.public-story-trigger')).toBeFocused();

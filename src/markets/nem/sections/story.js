@@ -112,16 +112,6 @@ export function create(api){
           sig:['Two of the three are market-wide, not project-specific','三者中有两项属全市场而非项目层面'] },
       ] },
 
-      { t:'card', title:['Bridge to the detailed dashboard — the investor\'s question map','进入详细看板 — 投资人的问题地图'], badges:['calc'], blocks:[
-        { t:'walk', items:[
-          ['03', ['Capacity Investment Scheme','容量投资计划'], ['What does the Commonwealth actually underwrite?','联邦政府究竟承销什么？'], 'capacity'],
-          ['04', ['Spot & Cap Contracts','现货与价格上限合约'], ['How much of the spread is executable?','价差中有多少可执行？'], 'energy'],
-          ['05', ['FCAS','频率控制辅助服务'], ['Is there anything left in ancillary services?','辅助服务还剩下什么？'], 'services'],
-          ['06', ['Storage Duration','储能时长'], ['What does the fourth hour actually earn?','第四小时究竟赚多少？'], 'duration'],
-          ['07', ['Project Pipeline','项目管线'], ['Who else arrives in my COD year?','投运年度还有谁会到场？'], 'pipeline'],
-          ['08', ['Grid, MLF & Congestion','并网、边际损耗与拥塞'], ['What does this connection point cost me every year?','这个并网点每年让我损失多少？'], 'grid'],
-        ] },
-      ] },
     ] };
   };
 }

@@ -13,7 +13,6 @@ import { kpi } from '../../../components/metricCard.js';
 import { sectionHead } from '../../../components/sectionHeader.js';
 import { sourceDrawer } from '../../../components/sourceDrawer.js';
 import { lineChart } from '../../../charts/index.js';
-import { navigate } from '../../../app/router.js';
 import { NF1, fmtN, fmtA } from '../ui.js';
 import { SRC } from '../sources.js';
 import { SEED } from '../data/seed.js';
@@ -201,31 +200,6 @@ function renderStory(main, { summaryOnly = false } = {}){
     ['None of the three is diversifiable', '三者均不可分散']));
   unc.style.marginTop = '14px';
   main.append(unc);
-
-  const bridge = card(['Bridge to the detailed dashboard — the investor’s question map', '进入详细看板 — 投资人的问题地图'], [badge('calc')]);
-  const map = [
-    ['RCM & Capacity', '容量机制', 'Is the Capacity Year short, balanced or surplus — and what is a realistic RCP?', 'rcm'],
-    ['Energy Arbitrage', '现货套利', 'What remains after charging cost, losses, degradation and cannibalisation?', 'energy'],
-    ['FCESS', '辅助服务', 'Is system-service revenue scarce, saturated or contracted?', 'fcess'],
-    ['Storage Duration', '储能时长', 'What duration is accredited, economic and expandable?', 'duration'],
-    ['Project Pipeline', '项目管线', 'Which competing projects are real and likely to reach COD?', 'pipeline'],
-    ['Grid Connection', '并网与电网约束', 'Can nameplate MW become registered, deliverable and revenue-producing MW?', 'grid'],
-    ['Portfolio', '组合与基金视图', 'Which screened opportunity clears every gate at asset level?', 'portfolio'],
-  ];
-  bridge.append(h('div', { class:'walk' }, map.map(x => h('button', { class:'walk-step', onclick:()=>{navigate('/markets/western-australia/'+x[3]);window.scrollTo(0,0);} },
-    h('span', { class:'n' }, L([x[0],x[1]])), h('b', {}, L([x[2], ({'容量机制':'容量年度是短缺、均衡还是过剩，合理RCP是多少？','现货套利':'扣除充电成本、损耗、衰减及收益蚕食后还剩多少？','辅助服务':'系统服务收入处于稀缺、饱和还是已合约化状态？','储能时长':'什么时长可认证、具经济性且可扩展？','项目管线':'哪些竞争项目真实且可能按期投运？','并网与电网约束':'铭牌MW能否转化为已注册、可交付及产生收入的MW？','投资测算':'项目能否承受综合下行情景及融资约束？','组合与基金视图':'所筛选机会中哪一个在资产层面通过全部门槛？'})[x[1]]]))))));
-  bridge.append(h('div', { class:'cap', style:'margin-top:10px;' }, L(['Official history / outlook sources: Energy Policy WA, ERA (BRCP determinations and WEM Procedures), AEMO WEM ESOO and Quarterly Energy Dynamics. Market-structure, transaction and holder observations are compiled from public project and transaction disclosures and are badged as public-source, not official.',
-    '官方历史及展望来源：西澳能源政策部门、ERA（BRCP决定及WEM程序）、AEMO WEM ESOO及季度能源动态。市场结构、交易及持有方信息汇编自公开项目与交易披露，标注为公开来源而非官方数据。'])));
-  bridge.append(h('div', { class:'flow' },
-    h('a', { class:'fbox', href:'https://www.wa.gov.au/organisation/energy-policy-wa/wholesale-electricity-market', target:'_blank', rel:'noopener' }, 'WA WEM'),
-    h('a', { class:'fbox', href:'https://www.wa.gov.au/organisation/energy-policy-wa/energy-transformation-strategy', target:'_blank', rel:'noopener' }, 'Energy Transformation Strategy'),
-    h('a', { class:'fbox', href:'https://www.wa.gov.au/organisation/energy-policy-wa/new-market-implementation', target:'_blank', rel:'noopener' }, 'New WEM'),
-    h('a', { class:'fbox', href:'https://www.aemo.com.au/energy-systems/electricity/wholesale-electricity-market-wem/wem-forecasting-and-planning/wem-electricity-statement-of-opportunities-wem-esoo', target:'_blank', rel:'noopener' }, '2026 WEM ESOO'),
-    h('a', { class:'fbox', href:'https://www.aemo.com.au/energy-systems/major-publications/quarterly-energy-dynamics-qed', target:'_blank', rel:'noopener' }, 'AEMO QED')));
-  bridge.append(why(['The eight questions are ordered by how much each one can move the answer, and the first four are all about revenue durability rather than project quality. That ordering is the argument for the sequence itself: there is no point diligencing a site before establishing that the revenue stack survives to its COD. Work the map top-down and stop at the first question the project cannot answer — that is the cheapest possible diligence outcome.',
-    '这八个问题按各自对结论的影响程度排序，且前四个均关乎收入的持续性而非项目质量。这一排序正是该顺序本身的论据：在确认收入结构能延续至投运之前，对场址进行尽调并无意义。应自上而下推进，并在项目无法回答的第一个问题处停止 — 这是成本最低的尽调结果。'],
-    ['Stop at the first unanswered question', '在首个无法回答处停止']));
-  main.append(bridge);
 }
 
 export { renderStory };

@@ -49,6 +49,15 @@ export async function homeModule(root, now = new Date(), watch = () => {}){
   const { briefingFromDisk } = await load(root, 'src/briefing/disk.js');
   const { homeProjection } = await load(root, 'src/briefing/model.js');
   const data = homeProjection(await briefingFromDisk({ root, now, watch }));
+  const {policyShiftFor} = await load(root,'src/news/policyShift.js');
+  const {currentEvent} = await load(root,'src/experience/fundEvents.js');
+  data.lenses = {infraFund:data.lenses.infraFund};
+  data.investorPerspectives={infraFund:data.investorPerspectives.infraFund};
+  data.triggers=Object.fromEntries(Object.entries(data.triggers).map(([k,t])=>[k,{
+    ...currentEvent(t),internal:policyShiftFor(k)?.mode==='internal'
+  }]));
+  for (const [id,grades] of Object.entries(data.returnGrades)) data.returnGrades[id]={infraFund:grades.infraFund};
+
   return `export const HOME_BRIEFING = ${JSON.stringify(data)};\n`;
 }
 
@@ -62,9 +71,20 @@ export async function designModule(root, now = new Date(), watch = () => {}){
 
 export default function briefing(){
   let root = process.cwd();
-  const investors=['infraFund','strategic','foreignFirstTimer','developer'];
+  const investors=['infraFund'];
   const prefix='virtual:bess-investor-data/';
   let prepared=null;
+  function fundData(watch){
+    return prepared ??= (async()=>{
+      const { briefingFromDisk, readBriefingInputs } = await load(root,'src/briefing/disk.js');
+      const { homeProjection } = await load(root,'src/briefing/model.js');
+      const { opportunitySummary } = await load(root,'src/opportunities/summary.js');
+      const b=homeProjection(await briefingFromDisk({root,now:new Date(),watch}));
+      const fund={...b,lenses:{infraFund:b.lenses.infraFund}};
+      const {views}=await readBriefingInputs(root,{watch});
+      return {b:fund,summary:opportunitySummary(fund,views).infraFund};
+    })().catch(error=>{prepared=null;throw error});
+  }
   return {
     name: 'bess-briefing',
     configResolved(config){ root = config.root || root; },
@@ -74,6 +94,12 @@ export default function briefing(){
     async load(id){
       const file = norm(id.split('?')[0]);
       const watch = (f) => this.addWatchFile(f);
+      if (file.endsWith('/src/experience/fundScreen.js')) {
+        const {projectFundScreen}=await load(root,'src/briefing/fundScreen.js');
+        const {markets}=await load(root,'src/markets/registry.js');
+        const {b,summary}=await fundData(watch);
+        return 'export const FUND_SCREEN='+JSON.stringify(projectFundScreen(b,summary,markets))+';';
+      }
       if (file.endsWith('/' + FULL)) return briefingModule(root, new Date(), watch);
       if (file.endsWith('/' + HOME)) return homeModule(root, new Date(), watch);
       if (file.endsWith('/' + DESIGN)) return designModule(root, new Date(), watch);
@@ -86,14 +112,8 @@ export default function briefing(){
       if(id.startsWith('\0'+prefix)){
         const lens=id.slice(('\0'+prefix).length);
         if(!investors.includes(lens))return null;
-        if(!prepared)prepared=(async()=>{
-          const { briefingFromDisk, readBriefingInputs } = await load(root,'src/briefing/disk.js');
-          const { homeProjection } = await load(root,'src/briefing/model.js');
-          const { opportunitySummary } = await load(root,'src/opportunities/summary.js');
-          return opportunitySummary(homeProjection(await briefingFromDisk({root,now:new Date(),watch})),(await readBriefingInputs(root,{watch})).views);
-        })();
-        const data=await prepared;
-        return 'export default '+JSON.stringify(data[lens])+';';
+        const {summary}=await fundData(watch);
+        return 'export default '+JSON.stringify(summary)+';';
       }
       return null;
     },

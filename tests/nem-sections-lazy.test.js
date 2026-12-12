@@ -45,8 +45,7 @@ test('every section a tab names has a module, and every module a tab could name'
   const { TABS } = await import('../src/markets/nem/tabs.js');
 
   const routed = TABS.map(([id]) => id);
-  assert.deepEqual(SECTION_IDS.filter(id => !routed.includes(id)), ['benchmark'],
-    'the peer benchmark is the one section with no tab — as it was before the split');
+  assert.deepEqual(SECTION_IDS.filter(id => !routed.includes(id)), [], 'all remaining sections have a reader');
   assert.deepEqual(routed.filter(id => !SECTION_IDS.includes(id)), [],
     'a tab names a section the loader cannot fetch: the tab would render an empty wrapper');
 
@@ -74,7 +73,7 @@ test('no market file imports a section statically', async () => {
      thunk: `import('./x.js')` inside a function. */
   const registry = await readFile(path.join(SECTIONS, 'registry.js'), 'utf8');
   const dynamic = [...registry.matchAll(/import\('\.\/([\w-]+)\.js'\)/g)].map(m => m[1]);
-  assert.equal(dynamic.length, 13, 'the loader has lost an entry');
+  assert.equal(dynamic.length, 12, 'the loader has lost an entry');
   assert.deepEqual(importsOf(registry).filter(s => s !== './shared.js' && !s.startsWith('./')), [],
     'the loader imports something from outside the market');
 });

@@ -8,6 +8,7 @@ import './marketAtlas.css';
 const num = (v) => new Intl.NumberFormat('en-GB', { maximumFractionDigits: v < 1 ? 3 : 1 }).format(v);
 const pc = (v) => (v * 100).toFixed(1) + '%';
 const text = (value) => h('p', {}, L(value));
+const missingMix=['Generation mix unavailable','暂无可比发电结构'];
 function mix(series, palette, labels = {}) {
 	const entries = mixEntries(series);
 	return h(
@@ -32,10 +33,11 @@ function sources(country, unit) {
 		{},
 		h('h4', {}, L(country.name), ' · ', country.period),
 		text(country.scope),
+    country.gridSent ? h('p',{},L(['Power delivered to the grid','上网电量']),' · ',num(country.gridSent.total),' TWh. ',L(country.gridSent.basis)) : null,
 		...[
 			['generation', GEN],
 			['demand', USE],
-		].map(([key, palette]) =>
+		].filter(([key])=>country[key]).map(([key, palette]) =>
 			h(
 				'section',
 				{},
@@ -107,7 +109,7 @@ export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUni
 		active = countries.find((c) => c.markets.includes(selected)) || countries[0];
 	const root = h('div', { class: 'market-atlas', 'data-unit': unit });
 	const maxPower = Math.max(1, ...countries.flatMap((c) => installedBatteries(c.id, unit).map((r) => r.current[unit])));
-	const maxScale = Math.max(1, ...countries.flatMap((c) => [c.generation.total, c.demand.total]));
+	const maxScale = Math.max(1, ...countries.flatMap((c) => [c.generation?.total??0, c.demand.total]));
 	const detail = h('aside', { class: 'atlas-insight', 'aria-live': 'polite' });
 	const select = (country) => {
 		const row =
@@ -132,8 +134,8 @@ export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUni
 			h(
 				'div',
 				{},
-				h('strong', {}, pc(gen.share)),
-				text([GEN[gen.key].label[0] + ' · largest generation source', GEN[gen.key].label[1] + ' · 最大发电来源']),
+				h('strong', {}, gen ? pc(gen.share) : '—'),
+				text(gen ? [GEN[gen.key].label[0] + ' · largest generation source', GEN[gen.key].label[1] + ' · 最大发电来源'] : missingMix),
 			),
 			h(
 				'div',
@@ -237,8 +239,8 @@ export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUni
 					h(
 						'td',
 						{},
-						mix(c.generation, GEN),
-						h('small', {}, L(c.generation.kind === 'net' ? ['Net generation', '净发电'] : ['Gross generation', '毛发电'])),
+						c.generation ? mix(c.generation, GEN) : null,
+						h('small', {}, L(!c.generation?missingMix:c.generation.kind === 'net' ? ['Net generation', '净发电'] : ['Gross generation', '毛发电'])),
 					),
 					h(
 						'td',
@@ -254,9 +256,9 @@ export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUni
 						'td',
 						{ class: 'atlas-scale' },
 						...[
-							[c.generation.total, 'supply', ['Generation', '发电']],
+							[c.generation?.total, 'supply', ['Generation', '发电']],
 							[c.demand.total, 'use', ['Final use', '终端用电']],
-						].map(([v, key, label]) =>
+						].filter(([value])=>Number.isFinite(value)).map(([v, key, label]) =>
 							h(
 								'div',
 								{ class: key, title: L(label) + ' · ' + num(v) + ' TWh' },
@@ -264,7 +266,7 @@ export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUni
 								h('b', {}, num(v)),
 							),
 						),
-						h('small', {}, L(['Generation / final use', '发电／终端用电'])),
+						h('small', {}, L(c.generation?['Generation / final use', '发电／终端用电']:['Final use only','仅终端用电量'])),
 					),
 					h(
 						'td',

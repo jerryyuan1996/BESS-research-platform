@@ -76,14 +76,14 @@ function watchForBreakage(page){
 /** Routes chosen because each one exercises a different part of the shell. */
 const ROUTES = {
   home: { path: '/', ready: '.landing-enter' },
-  briefing: { path: '/briefing', ready: '#app select[aria-label="Investor profile"]' },
+  briefing: { path: '/briefing', ready: '.ix-featured [data-investor="infraFund"]' },
   gb: { path: '/markets/great-britain', ready: '#bankable' },
   wa: { path: '/markets/western-australia', ready: '#bankable' },
   news: { path: '/news', ready: '#radar' },
   returns: { path: '/returns', ready: '.ix-results tbody tr' },
 };
 
-test('the homepage opens the investment brief with a selected perspective', async ({ page }) => {
+test('the homepage opens the infrastructure fund brief', async ({ page }) => {
   const problems = watchForBreakage(page);
 
   await page.goto(ROUTES.home.path);
@@ -91,10 +91,11 @@ test('the homepage opens the investment brief with a selected perspective', asyn
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.locator('h1')).not.toBeEmpty();
   await expect(page.locator('[data-logic]')).toHaveCount(7);
-  await page.locator('[data-investor-choice="infraFund"]').check();
+  await expect(page.locator('[data-investor-choice]')).toHaveCount(0);
+  await expect(page.locator('[data-fund-row]').first()).toBeVisible();
   await page.locator(ROUTES.home.ready).click();
   await expect(page).toHaveURL(/\/briefing$/);
-  await expect(page.locator(ROUTES.briefing.ready)).toHaveValue('infraFund');
+  await expect(page.locator(ROUTES.briefing.ready)).toBeVisible();
 
   expect(problems, problems.join('\n')).toEqual([]);
 });
@@ -152,13 +153,11 @@ test('the legacy news link opens the shared radar and the cross-market investmen
 test('a deep link is served directly rather than falling back to the home page', async ({ page }) => {
   const problems = watchForBreakage(page);
 
-  /* A market section, not a market root: this is the path that only works when
-     the production rewrite and the client router both behave. The router
-     canonicalises a section to its containing tab, so the address bar may end up
-     as /markets/great-britain/entry/grid — what matters is the market and the
-     section, not the exact segment count. */
-  await page.goto('/markets/great-britain/grid');
-  await expect(page.locator('.geo-grid-map svg')).toBeVisible();
+  await page.goto('/markets/great-britain#overview');
+  await expect(page.locator('.market-overview-map .geo-map-pane svg')).toBeVisible();
+  await page.locator('[data-market-research="grid"]').first().click();
+  await expect(page.locator('.market-research-dialog [role=tabpanel]')).toHaveAttribute('aria-busy','false');
+  await page.keyboard.press('Escape');
   await expect(page.locator('h1')).toContainText('Great Britain');
   expect(new URL(page.url()).pathname).toContain('/markets/great-britain');
 

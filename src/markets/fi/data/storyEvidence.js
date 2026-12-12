@@ -5,7 +5,7 @@ export const FI_EVIDENCE = {
   ol3: { name: 'OL3', regularDate: '2023-04-16', outputMW: 1600, netStepMW: 1300, sources: ['SRC-FI-18','SRC-FI-19','SRC-FI-20'] },
   annualDeliveryYear: { value: 2026, source: 'SRC-FI-22' },
   hourlyDeliveryYear: { value: 2027, source: 'SRC-FI-23', announcedOn: '2026-09-08' },
-  billSubmission: { month: '2026-12', source: 'SRC-FI-25', announcedOn: '2026-10-23', status: 'official-plan' },
+  billSubmission: { month: '2026-12', source: 'SRC-FI-25', announcedOn: '2026-12-10', status: 'submitted' },
   vision: { origin: '2025-10', horizon: 2040, source: 'SRC-FI-02', status: 'scenario' },
 };
 

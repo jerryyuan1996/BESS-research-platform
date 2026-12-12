@@ -2,21 +2,18 @@
    Lightweight History-API router.
 
    Routes
-     /                          investment framework and perspective selection
-     /briefing                  verdicts by investor
+     /                          fund priorities and investment framework
+     /briefing                  fund briefing
      /returns                   the cross-market returns view (the old home page)
      /changes                   every change to the view, by market and author
      /scout                     scouting cards for markets with no dashboard
      /investment-lab             dedicated cross-market underwriting workspace
      /projects/:slug            a project dossier, absent from every build
      /projects/:slug/:tab       a dossier, deep-linked tab
-     /markets/:slug             a market dashboard, default tab
-     /markets/:slug/:tab        a market dashboard, deep-linked tab
+     /markets/:slug             the unified market page
+     /markets/:slug/policy      the current policy timeline
 
-   The :tab segment is an addition, not a requirement of the brief. It costs one
-   line of matching and gives every market tab a shareable URL, which the
-   prototype's overlay could not do. A market that does not recognise the tab id
-   falls back to its default tab rather than 404ing.
+   Retired dashboard paths are intentionally unavailable, including nested sections.
 
    Future routes named in the brief (/compare, /methodology) are not built.
    Adding one is a single entry in the table below.
@@ -144,13 +141,14 @@ export function parseRoute(pathname, search = ''){
 
   if (parts[0] === 'markets'){
     if (parts.length === 1) return { name: 'briefing', ...view }; // retain the old brief shortcut
+    // Only the current market and its policy timeline are public destinations.
+    if (parts.length > 3 || (parts.length === 3 && parts[2] !== 'policy'))
+      return { name: 'notFound', path: pathname, ...view };
     return {
       name: 'market',
       slug: parts[1],
       tab: parts[2] || null,
-      /* A section under a tab: /markets/<slug>/revenue/energy. A tab is a
-         container of sections since the merge to seven (markets/tabGroups.js). */
-      sub: parts[3] || null,
+      sub: null,
       story: storyPlace(params),
       ...view,
     };

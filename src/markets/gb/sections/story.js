@@ -176,16 +176,6 @@ SEC_B.story = function (){
         sig:['Structure it, don’t forecast it','以结构应对，而非预测'] },
     ] },
 
-    { t:'card', title:['Bridge to the detailed dashboard — the investor’s question map','进入详细看板 — 投资人的问题地图'], badges:['calc'], blocks:[
-      { t:'walk', items:[
-        ['03', ['Capacity Market','容量市场'], ['How much de-rated MW will actually be paid?','实际获得付费的折减MW有多少？'], 'capacity'],
-        ['04', ['Wholesale & BM','批发与平衡'], ['What spread will actually be realised, not modelled?','实际可实现的价差是多少，而非模型值？'], 'energy'],
-        ['05', ['System Services','系统服务'], ['How far can this line still fall?','这项收入还能下跌多少？'], 'services'],
-        ['06', ['Duration & LDES','时长与长时储能'], ['Is the fourth hour worth its capex?','第4小时是否值其造价？'], 'duration'],
-        ['07', ['Pipeline','项目管线'], ['Who else arrives in my COD year?','投运年度还有谁会到场？'], 'pipeline'],
-        ['08', ['Grid Connection','并网'], ['Can this project actually energise on time?','项目能否按时送电？'], 'grid'],
-      ] },
-    ] },
   ] };
 };
 

@@ -26,7 +26,6 @@ import { renderFooter } from '../../components/footer.js';
 import { enhanceMarketPage, pairOverviewMap } from '../../components/pageEnhancements.js';
 import { gridMapForMarket } from '../gridMapRegistry.js';
 import { drawTab } from '../../components/tabSections.js';
-import { sectionHead } from '../../components/sectionHeader.js';
 import { resolveSegment } from '../tabGroups.js';
 import { WA_GRID_MAP } from './gridMapData.js';
 import { markets } from '../registry.js';
@@ -37,7 +36,6 @@ import { state, LS } from './state.js';
 import { T } from './text.js';
 import { SEED } from './data/seed.js';
 
-import { renderHome } from './sections/home.js';
 import { renderStory } from './sections/story.js';
 import { renderRcm } from './sections/rcm.js';
 import { renderEnergy } from './sections/energy.js';
@@ -45,7 +43,6 @@ import { renderFcess } from './sections/fcess.js';
 import { renderDuration } from './sections/duration.js';
 import { renderPipeline } from './sections/pipeline.js';
 import { renderGrid } from './sections/grid.js';
-import { renderPortfolio } from './sections/portfolio.js';
 import { renderData } from './sections/data.js';
 import { renderCase, renderEntry } from './sections/case.js';
 import { CLAIMS } from './claims.js';
@@ -78,7 +75,6 @@ export function researchSummary(container) {
    the dashboard for the home page, where one model now serves every market — see
    src/home/investmentLab.js. */
 const SECTIONS = {
-  home: renderHome,
   case: renderCase,
   entry: renderEntry,
   story: renderStory,
@@ -88,7 +84,6 @@ const SECTIONS = {
   duration: renderDuration,
   pipeline: renderPipeline,
   grid: renderGrid,
-  portfolio: renderPortfolio,
   data: renderData,
 };
 
@@ -139,15 +134,10 @@ export function dashboard(container, { tabId, subId, basePath }){
   drawTab(main, where, {
     basePath, marketId: manifest.id,
     draw: (id, el) => {
-      /* The overview drew no heading of its own while it was the landing page.
-         Stacked under the investment case it takes one. */
-      if (id === 'home') sectionHead(el, ['Market at a glance', '市场概览']);
       SECTIONS[id](el);
       finishConciseResearch(el);
     },
     after: (id, el) => { enhanceMarketPage(el, {
-      /* The map is paired with the overview, wherever the overview is drawn. */
-      overviewMap: id === 'home' ? WA_GRID_MAP : null,
       marketId: manifest.id,
       tabId: id,
     }); finishConciseResearch(el); },

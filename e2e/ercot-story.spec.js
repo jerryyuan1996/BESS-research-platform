@@ -166,11 +166,11 @@ for (const action of ['language', 'close']) test(`ERCOT ignores pending source c
   expect(errors).toEqual([]);
 });
 
-test('ERCOT falls back to research for another lens', async ({ page }) => {
+test('ERCOT keeps the fund story with a stale saved preference', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hub_lens', 'strategic'));
   await page.goto(PREVIEW); await openLegacyStory(page);
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.locator('.ix-story-dialog')).toHaveCount(0);
+  await expect(page.locator('.ix-story-dialog')).toBeVisible();
 });
 
 test('ERCOT fits phone to desktop widths in both languages with no sideways scroll', async ({ page }) => {

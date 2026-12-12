@@ -144,16 +144,6 @@ SEC_B.story = function (){
         sig:['Structure it, don’t forecast it','以结构应对，而非预测'] },
     ] },
 
-    { t:'card', title:['Bridge to the detailed dashboard — the investor’s question map','进入详细看板 — 投资人的问题地图'], badges:['calc'], blocks:[
-      { t:'walk', items:[
-        ['03', ['Capacity Mechanism','容量机制'], ['How much de-rated MW will actually be paid?','实际获得付费的折减MW有多少？'], 'capacity'],
-        ['04', ['Wholesale & Balancing','批发与平衡'], ['How much of the published spread is executable?','公布价差中有多少可执行？'], 'energy'],
-        ['05', ['DS3, FASS & DASSA','DS3、FASS与DASSA'], ['How far can this line still fall?','这项收入还能下跌多少？'], 'services'],
-        ['06', ['Duration & LDES','时长与长时储能'], ['Is the fourth hour worth its capex?','第4小时是否值其造价？'], 'duration'],
-        ['07', ['Pipeline','项目管线'], ['Who else arrives in my COD year?','投运年度还有谁会到场？'], 'pipeline'],
-        ['08', ['Grid & Connection','并网'], ['Does the project have MEC and MIC in an executed agreement?','项目是否在已签协议中载明MEC与MIC？'], 'grid'],
-      ] },
-    ] },
   ] };
 };
 

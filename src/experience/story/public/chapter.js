@@ -102,7 +102,7 @@ export function renderChapter(data, id, ctx) {
 			node.append(
 				renderHistoryProvenance(data.historyResearch, ctx.researchUrl),
 				P(['Market development history from the existing research.', '既有研究中的市场发展历程。']),
-				h('button', { type: 'button', class: 'ix-button', onclick: ctx.research }, L(['Open full research', '打开完整研究'])),
+				h('button', { type: 'button', class: 'ix-button', onclick: ctx.research }, L(['View market sources', '查看市场资料来源'])),
 			);
 		return node;
 	}
@@ -216,7 +216,7 @@ export function renderChapter(data, id, ctx) {
 				? h('p', { 'data-date-kind': 'source-check' }, L(['Sources last checked: ', '来源最近核对：']), data.latestCheckedOn)
 				: null,
 			renderedSources,
-			h('a', { href: ctx.researchUrl }, L(['Full market research ↗', '完整市场研究 ↗'])),
+			h('a', { href: ctx.researchUrl }, L(['Market sources ↗', '市场资料来源 ↗'])),
 		),
 	);
 
@@ -225,7 +225,7 @@ export function renderChapter(data, id, ctx) {
 			h(
 				'div',
 				{ class: 'ix-actions' },
-				h('button', { type: 'button', class: 'ix-button', onclick: ctx.research }, L(['Open full research', '打开完整研究'])),
+				h('button', { type: 'button', class: 'ix-button', onclick: ctx.research }, L(['View market sources', '查看市场资料来源'])),
 				ctx.legacy
 					? h(
 							'button',

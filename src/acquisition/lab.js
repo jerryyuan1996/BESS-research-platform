@@ -1,6 +1,6 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
-import { app, requestRender, setLens } from '../app/state.js';
+import { app, requestRender } from '../app/state.js';
 import { homeState } from '../home/state.js';
 import { ARCHETYPES } from '../governance/archetypes.js';
 import { STAGES, STAGE_LABEL } from './parameters.js';
@@ -34,7 +34,7 @@ const reasons={
 export function renderAcquisitionLab(parent,market,strategyId,economicOverrides={},requestedOpportunity=null){
   const id=market.manifest.id;
   if(!inputs.has(id))inputs.set(id,{stage:homeState.acquisitionStage,useDebt:true,...(market.comparison.acquisition||{})});
-  const state=inputs.get(id),investor=app.lens&&ARCHETYPES[app.lens]?app.lens:'infraFund';
+  const state=inputs.get(id),investor='infraFund';
   const selection=homeState.acquisitionSelection;
   if(selection?.market===id&&selection.key!==state.selectionKey){
     Object.assign(state,{selectionKey:selection.key,stage:selection.stage,play:selection.play,
@@ -68,9 +68,7 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
   const change=(key,value)=>{state[key]=value;if(key==='stage')homeState.acquisitionStage=value;requestRender();};
   const stage=h('select',{'aria-label':L(['Acquisition stage','收购阶段']),onchange:event=>change('stage',event.target.value)},STAGES.filter(s=>ARCHETYPES[investor].entersAt.includes(s)).map(s=>h('option',{value:s},L(STAGE_LABEL[s]))));
   stage.value=state.stage;
-  const buyer=h('select',{'aria-label':L(['Buyer type','买方类型']),onchange:event=>{setLens(event.target.value);requestRender();}},
-    Object.keys(ARCHETYPES).map(key=>h('option',{value:key},L(ARCHETYPES[key].label))));buyer.value=investor;
-  card.append(h('label',{},L(['Buyer type ','买方类型 ']),buyer),' ',h('label',{},L(['Acquisition stage ','收购阶段 ']),stage),fields);
+  card.append(h('label',{},L(['Acquisition stage ','收购阶段 ']),stage),fields);
   const income=h('select',{'aria-label':L(['Income arrangement','收入方案']),onchange:e=>change('incomeScenario',e.target.value)},incomeOptions(market).map(o=>h('option',{value:o.id},L(o.label))));income.value=selectedIncome;
   const incomeHelp=explanation(L(['How income contracts change the return','收入合同怎样改变回报']),['Income assumptions','收入条件说明'],h('p',{},L(['Compare the market route with a negotiated floor or fixed income contract. Assumed contracts are conditional scenarios, not offers from an offtaker. A fixed fee replaces trading income for its term; a floor keeps only trading income above the floor.','可对比市场交易、谈判保底与固定收入合同。假设合同是条件情景，不代表已有交易对手报价。固定付费在合同期内替代交易收入；保底只另计超过底线的交易收入。'])));
   card.append(h('label',{class:'acq-source'},L(['Income arrangement ','收入方案 ']),income),incomeHelp);

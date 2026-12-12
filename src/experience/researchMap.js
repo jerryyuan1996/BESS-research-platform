@@ -96,7 +96,6 @@ const NONE = [];
 /* ---- National Electricity Market ------------------------------------------ */
 const NEM = {
 	home: {
-		'Institutional Investor Walkthrough': NONE,
 		'Card A — Contracted Revenue Signal': ['revenue-drivers:award'],
 		'Card B — Merchant Signal': ['revenue-drivers:merchant'],
 		'Card C — FCAS Signal': ['revenue-drivers:ancillary'],
@@ -113,7 +112,6 @@ const NEM = {
 		'Near-term outlook': ['downside'],
 		'Long-term outlook': ['downside'],
 		'What breaks this storyline': ['downside'],
-		'Bridge to the detailed dashboard': NONE,
 	},
 	capacity: {
 		'The support stack': ['revenue-drivers:award', 'mechanism'],
@@ -139,13 +137,6 @@ const NEM = {
 		'The 2026 ISP optimal development path': ['system'],
 		'The ISP register, project by project': ['system'],
 	},
-	benchmark: {
-		'Market design — the same asset earns differently': NONE,
-		'Revenue certainty compared': NONE,
-		'Cost and scale': NONE,
-		'Where the constraint sits in each market': NONE,
-		'What transfers from the WEM to a NEM decision': NONE,
-	},
 };
 
 /* ---- Japan: one research dashboard, read through Tokyo, Kyushu or Hokkaido -- */
@@ -155,7 +146,6 @@ const JP = {
 		'Governed first pass': ['revenue'],
 		'Capacity and competition coverage': ['sources'],
 		'Official system evolution': ['system'],
-		'Institutional Investor Walkthrough': NONE,
 		'Card A — Japan national market stack': ['revenue-drivers', 'mechanism'],
 		' — investment signal': ['system'],
 		'Card C — Regional market snapshot': ['revenue-drivers:merchant'],
@@ -183,24 +173,12 @@ const JP = {
 		' — physical grid, supply and demand': ['system'],
 		'The interconnector build behind the curtailment': ['system'],
 	},
-	benchmark: {
-		'One-page comparison matrix': NONE,
-	},
 };
 
 /* Remaining dashboards: placements refer to the existing public research only.
-   Unrouted comparisons stay on the decision list, not on the market page. */
+   The retired peer comparisons are excluded. */
 const GB = {
-	benchmark: {
-		'Market design — the same asset earns differently in each market': [],
-		'Capacity economics compared — the single largest structural difference': [],
-		'Scale — the GB sponsor is not competing in the same market size': [],
-		'What actually constrains delivery in each market': [],
-		'System services in both markets — the same saturation story, four years apart': [],
-		'What transfers from Ireland to a GB decision — and what does not': [],
-	},
 	home: {
-		'Institutional Investor Walkthrough': [],
 		'Card A': ['revenue-drivers:award'],
 		'Card B': ['revenue-drivers:merchant'],
 		'Card C': ['revenue-drivers:ancillary'],
@@ -223,7 +201,6 @@ const GB = {
 		'Near-term outlook — 2026 to 2029: execution decides returns': ['downside'],
 		'Long-term outlook — 2030 to 2035: policy demand meets delivery reality': ['downside'],
 		'What breaks this storyline — three monitored uncertainties': ['downside'],
-		'Bridge to the detailed dashboard': [],
 	},
 	grid: {
 		'Interactive GB grid — past structure, current pressure and future plan': ['system'],
@@ -247,10 +224,6 @@ const GB = {
 };
 
 const DE = {
-	benchmark: {
-		'One variable, isolated': [],
-		'And the mirror-image weakness': [],
-	},
 	home: {
 		'Position at a glance': ['bankable'],
 		'The four facts': ['system'],
@@ -278,10 +251,6 @@ const DE = {
 };
 
 const IT = {
-	benchmark: {
-		'One variable, isolated': [],
-		'And the mirror-image weakness': [],
-	},
 	home: {
 		'Position at a glance': ['bankable'],
 		'The four facts': ['system'],
@@ -307,16 +276,7 @@ const IT = {
 };
 
 const IE = {
-	benchmark: {
-		'Market design — the same asset earns differently in each market': [],
-		'Capacity economics compared — the single largest structural difference': [],
-		'Scale and saturation — a ratio, not a level': [],
-		'Route to market — self-dispatch versus central scheduling': [],
-		'System services in both markets — the same saturation story, four years apart': [],
-		'What transfers from GB to an Irish decision — and what does not': [],
-	},
 	home: {
-		'Institutional Investor Walkthrough': [],
 		'Card A': ['revenue-drivers:award'],
 		'Card B': ['revenue-drivers:merchant'],
 		'Card C': ['revenue-drivers:ancillary'],
@@ -340,7 +300,6 @@ const IE = {
 		'Near-term outlook — 2026 to 2029: two compressions, one support': ['downside'],
 		'Long-term outlook — 2030 to 2035: adequacy, ambition and augmentation': ['downside'],
 		'What breaks this storyline — three monitored uncertainties': ['downside'],
-		'Bridge to the detailed dashboard': [],
 	},
 	grid: {
 		'#geo-grid-map': ['system'],
@@ -362,15 +321,7 @@ const IE = {
 };
 
 const RO = {
-	benchmark: {
-		'Market design — the same asset earns differently in each market': [],
-		'Revenue certainty compared — what a capacity mechanism is worth': [],
-		'Scale and fundamentals — similar problem, different size': [],
-		'Where the constraint sits in each market': [],
-		'What transfers from Poland to a Romanian decision — and what does not': [],
-	},
 	home: {
-		'Institutional Investor Walkthrough': [],
 		'Card A': ['revenue-drivers:award'],
 		'Card B': ['revenue-drivers:merchant'],
 		'Card C': ['revenue-drivers:ancillary'],
@@ -391,7 +342,6 @@ const RO = {
 		'Near-term outlook — 2026 to 2029: convert or lose the window': ['downside'],
 		'Long-term outlook — 2030 to 2035: coal exit and the second window': ['downside'],
 		'What breaks this storyline — three monitored uncertainties': ['downside'],
-		'Bridge to the detailed dashboard': [],
 	},
 	grid: {
 		'Interactive Romania grid — past, current and planned': ['system'],
@@ -413,15 +363,7 @@ const RO = {
 };
 
 const PL = {
-	benchmark: {
-		'Market design — the same asset earns differently in each market': [],
-		'Revenue certainty compared — what the capacity mechanism is worth': [],
-		'Scale and fundamentals — same problem, different size': [],
-		'Where value is created in each market': [],
-		'What transfers from Romania to a Polish decision — and what does not': [],
-	},
 	home: {
-		'Institutional Investor Walkthrough': [],
 		'Card A': ['revenue-drivers:award'],
 		'Card B': ['revenue-drivers:merchant'],
 		'Card C': ['revenue-drivers:ancillary'],
@@ -443,7 +385,6 @@ const PL = {
 		'Near-term outlook — 2026 to 2029: auction position decides returns': ['downside'],
 		'Long-term outlook — 2030 to 2035: obligation, replacement and the second window': ['downside'],
 		'What breaks this storyline — three monitored uncertainties': ['downside'],
-		'Bridge to the detailed dashboard': [],
 	},
 	grid: {
 		'Interactive Poland grid — past, current and planned': ['system'],
@@ -464,10 +405,6 @@ const PL = {
 };
 
 const PJM = {
-	benchmark: {
-		'How the contracted line is produced, market by market': [],
-		'Where PJM sits on the two things it is worst at': [],
-	},
 	home: {
 		'Position at a glance': ['bankable'],
 		'The four facts': ['system'],
@@ -493,10 +430,6 @@ const PJM = {
 };
 
 const ERCOT = {
-	benchmark: {
-		'The two bargains, side by side': [],
-		'What that means for an allocation': [],
-	},
 	home: {
 		'Position at a glance': ['bankable'],
 		'The four facts': ['system'],
@@ -524,10 +457,6 @@ const ERCOT = {
 };
 
 const CAISO = {
-	benchmark: {
-		'The three bargains': [],
-		'What the federal layer does not differentiate': [],
-	},
 	home: {
 		'Position at a glance': ['bankable'],
 		'Where the revenue actually comes from': ['revenue'],
@@ -638,9 +567,6 @@ const ES = {
 };
 
 const WA = {
-	home: {
-		'#tab-home': [],
-	},
 	story: {
 		'#tab-story': ['system'],
 	},
@@ -655,9 +581,6 @@ const WA = {
 	},
 	pipeline: {
 		'#tab-pipeline': ['execution', 'downside'],
-	},
-	portfolio: {
-		'#tab-portfolio': [],
 	},
 };
 
@@ -681,472 +604,8 @@ export const MARKET_MAPS = {
 	wa: WA,
 };
 
-/**
- * THE DECISION LIST: research with no clear home on the market page.
- *
- * One record for each card a market map places nowhere. Every card listed
- * stays where it is today; none is deleted without the analyst's answer.
- * Read by the coverage test and scripts/research/coverage.mjs only. The page
- * never imports it, so none of this text is shipped.
- */
-export const UNASSIGNED = [
-	{
-		market: 'nem',
-		section: 'home',
-		card: 'Institutional Investor Walkthrough',
-		routed: true,
-		suggest: 'Keep in the research tabs only',
-		reason:
-			'A six-step set of links between research tabs. Its one content sentence restates the house view the page already opens with.',
-	},
-	{
-		market: 'nem',
-		section: 'story',
-		card: 'Bridge to the detailed dashboard',
-		routed: true,
-		suggest: 'Keep in the research tabs only',
-		reason:
-			'Links from the story to the other research tabs and nothing else. The chapter disclosures now do that job on the market page.',
-	},
-	{
-		market: 'nem',
-		section: 'benchmark',
-		card: 'Market design — the same asset earns differently',
-		routed: false,
-		suggest: 'Market background · System tensions, or delete',
-		reason:
-			'The NEM against the WEM, written and never given a tab, so no reader can reach it today. Publishing it is a new publication, not a relocation.',
-	},
-	{
-		market: 'nem',
-		section: 'benchmark',
-		card: 'Revenue certainty compared',
-		routed: false,
-		suggest: 'THE BANKABLE CASE, or delete',
-		reason: 'Same unrouted section. It prices a capacity mechanism the NEM does not have, on illustrative figures.',
-	},
-	{
-		market: 'nem',
-		section: 'benchmark',
-		card: 'Cost and scale',
-		routed: false,
-		suggest: 'Delete, or keep unrouted',
-		reason:
-			'Same unrouted section. Two capital-cost bases side by side on illustrative figures; the published cost lines already sit in the bankable case.',
-	},
-	{
-		market: 'nem',
-		section: 'benchmark',
-		card: 'Where the constraint sits in each market',
-		routed: false,
-		suggest: 'Market background · System tensions, or delete',
-		reason: 'Same unrouted section. A two-market comparison of what each network rations.',
-	},
-	{
-		market: 'nem',
-		section: 'benchmark',
-		card: 'What transfers from the WEM to a NEM decision',
-		routed: false,
-		suggest: 'Market background · System tensions, or delete',
-		reason: 'Same unrouted section. The rule for reading the comparison, which has no use without the cards above it.',
-	},
-	{
-		market: 'jp',
-		section: 'home',
-		card: 'Institutional Investor Walkthrough',
-		routed: true,
-		suggest: 'Keep in the research tabs only',
-		reason:
-			'A six-step set of links between research tabs. Its storyline sentence restates the house view the page already opens with.',
-	},
-	{
-		market: 'jp',
-		section: 'benchmark',
-		card: 'One-page comparison matrix',
-		routed: false,
-		suggest: 'Market background · System tensions, or delete',
-		reason:
-			'Tokyo, Kyushu and Hokkaido on one table, written and never given a tab, so no reader can reach it today. Publishing it is a new publication, not a relocation.',
-	},
-	{
-		market: 'gb',
-		section: 'benchmark',
-		card: 'Market design — the same asset earns differently in each market',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'gb',
-		section: 'benchmark',
-		card: 'Capacity economics compared — the single largest structural difference',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'gb',
-		section: 'benchmark',
-		card: 'Scale — the GB sponsor is not competing in the same market size',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'gb',
-		section: 'benchmark',
-		card: 'What actually constrains delivery in each market',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'gb',
-		section: 'benchmark',
-		card: 'System services in both markets — the same saturation story, four years apart',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'gb',
-		section: 'benchmark',
-		card: 'What transfers from Ireland to a GB decision — and what does not',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'gb',
-		section: 'home',
-		card: 'Institutional Investor Walkthrough',
-		routed: true,
-		suggest: 'Keep in the research tabs only',
-		reason:
-			'A navigation walkthrough between research tabs. The market page already supplies the chapter path and its own investment view; the original remains reachable.',
-	},
-	{
-		market: 'gb',
-		section: 'story',
-		card: 'Bridge to the detailed dashboard',
-		routed: true,
-		suggest: 'Keep in the research tabs only',
-		reason:
-			'A question map linking to the detailed research tabs. Chapter disclosures now provide those routes on the market page; the original links stay in their tab.',
-	},
-	{
-		market: 'de',
-		section: 'benchmark',
-		card: 'One variable, isolated',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'de',
-		section: 'benchmark',
-		card: 'And the mirror-image weakness',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'it',
-		section: 'benchmark',
-		card: 'One variable, isolated',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'it',
-		section: 'benchmark',
-		card: 'And the mirror-image weakness',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ie',
-		section: 'benchmark',
-		card: 'Market design — the same asset earns differently in each market',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ie',
-		section: 'benchmark',
-		card: 'Capacity economics compared — the single largest structural difference',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ie',
-		section: 'benchmark',
-		card: 'Scale and saturation — a ratio, not a level',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ie',
-		section: 'benchmark',
-		card: 'Route to market — self-dispatch versus central scheduling',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ie',
-		section: 'benchmark',
-		card: 'System services in both markets — the same saturation story, four years apart',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ie',
-		section: 'benchmark',
-		card: 'What transfers from GB to an Irish decision — and what does not',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ie',
-		section: 'home',
-		card: 'Institutional Investor Walkthrough',
-		routed: true,
-		suggest: 'Keep in the research tabs only',
-		reason:
-			'A navigation walkthrough between research tabs. The market page already supplies the chapter path and its own investment view; the original remains reachable.',
-	},
-	{
-		market: 'ie',
-		section: 'story',
-		card: 'Bridge to the detailed dashboard',
-		routed: true,
-		suggest: 'Keep in the research tabs only',
-		reason:
-			'A question map linking to the detailed research tabs. Chapter disclosures now provide those routes on the market page; the original links stay in their tab.',
-	},
-	{
-		market: 'ro',
-		section: 'benchmark',
-		card: 'Market design — the same asset earns differently in each market',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ro',
-		section: 'benchmark',
-		card: 'Revenue certainty compared — what a capacity mechanism is worth',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ro',
-		section: 'benchmark',
-		card: 'Scale and fundamentals — similar problem, different size',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ro',
-		section: 'benchmark',
-		card: 'Where the constraint sits in each market',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ro',
-		section: 'benchmark',
-		card: 'What transfers from Poland to a Romanian decision — and what does not',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ro',
-		section: 'home',
-		card: 'Institutional Investor Walkthrough',
-		routed: true,
-		suggest: 'Keep in the research tabs only',
-		reason:
-			'A navigation walkthrough between research tabs. The market page already supplies the chapter path and its own investment view; the original remains reachable.',
-	},
-	{
-		market: 'ro',
-		section: 'story',
-		card: 'Bridge to the detailed dashboard',
-		routed: true,
-		suggest: 'Keep in the research tabs only',
-		reason:
-			'A question map linking to the detailed research tabs. Chapter disclosures now provide those routes on the market page; the original links stay in their tab.',
-	},
-	{
-		market: 'pl',
-		section: 'benchmark',
-		card: 'Market design — the same asset earns differently in each market',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'pl',
-		section: 'benchmark',
-		card: 'Revenue certainty compared — what the capacity mechanism is worth',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'pl',
-		section: 'benchmark',
-		card: 'Scale and fundamentals — same problem, different size',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'pl',
-		section: 'benchmark',
-		card: 'Where value is created in each market',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'pl',
-		section: 'benchmark',
-		card: 'What transfers from Romania to a Polish decision — and what does not',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'pl',
-		section: 'home',
-		card: 'Institutional Investor Walkthrough',
-		routed: true,
-		suggest: 'Keep in the research tabs only',
-		reason:
-			'A navigation walkthrough between research tabs. The market page already supplies the chapter path and its own investment view; the original remains reachable.',
-	},
-	{
-		market: 'pl',
-		section: 'story',
-		card: 'Bridge to the detailed dashboard',
-		routed: true,
-		suggest: 'Keep in the research tabs only',
-		reason:
-			'A question map linking to the detailed research tabs. Chapter disclosures now provide those routes on the market page; the original links stay in their tab.',
-	},
-	{
-		market: 'pjm',
-		section: 'benchmark',
-		card: 'How the contracted line is produced, market by market',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'pjm',
-		section: 'benchmark',
-		card: 'Where PJM sits on the two things it is worst at',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ercot',
-		section: 'benchmark',
-		card: 'The two bargains, side by side',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'ercot',
-		section: 'benchmark',
-		card: 'What that means for an allocation',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'caiso',
-		section: 'benchmark',
-		card: 'The three bargains',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'caiso',
-		section: 'benchmark',
-		card: 'What the federal layer does not differentiate',
-		routed: false,
-		suggest: 'Keep unrouted until reviewed; consider the relevant market-background or financing chapter',
-		reason:
-			'This comparison has no research tab today. Showing it in a chapter would be a new publication, not a relocation; the analyst must decide its destination or deletion.',
-	},
-	{
-		market: 'wa',
-		section: 'home',
-		card: '#tab-home',
-		routed: true,
-		suggest: 'Keep the whole overview in the research tabs',
-		reason:
-			'The hand-written overview combines navigation, signals and a house view already present on the market page. It is preserved rather than split into copied cards.',
-	},
-	{
-		market: 'wa',
-		section: 'portfolio',
-		card: '#tab-portfolio',
-		routed: true,
-		suggest: 'Keep the public withheld notice in its research tab',
-		reason:
-			'The project-level portfolio is confidential. The context adapter never imports its renderer; the public tab and its withheld notice remain unchanged.',
-	},
-];
+// No decision remains open after the legacy dashboard was retired.
+export const UNASSIGNED = [];
 
 /* ---- reading the map ------------------------------------------------------- */
 
@@ -1178,7 +637,7 @@ export function picksFor(owner, chapter, slot = null) {
 	if (!MARKET_MAPS[owner]) return [];
 	const target = slot ? chapter + ':' + slot : chapter;
 	return SECTION_ORDER.flatMap((section) => {
-		/* WA's hand-written names differ, and its unassigned overview/portfolio
+		/* WA's hand-written names differ, and its retired overview/portfolio
        tabs have no contextual renderer. Do not emit an empty rest-pick for
        a whole tab excluded in full. The history-only dashboards have no case
        or entry section. A pick must name an existing public research unit. */

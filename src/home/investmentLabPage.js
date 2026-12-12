@@ -9,8 +9,8 @@ import { renderCycleSensitivity } from './cycleSensitivity.js';
 const T = {
   title:['Acquisition price and return target', '收购价格与目标回报'],
   sub:[
-    'Estimate what you can pay for a project at the return required by your investor type.',
-    '按投资者类型和项目阶段，测算达到目标回报时的收购价格上限。',
+    'Estimate the highest price the fund can pay and still meet its return target.',
+    '按基金的目标回报，估算可支付的最高价格。',
   ],
   footer:[
     'The acquisition ceiling and its return target use the same project inputs. Operating acquisitions are valued for long-term ownership.',

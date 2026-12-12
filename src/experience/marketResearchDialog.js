@@ -134,7 +134,7 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 		chapter.group?.lead(lead);
 		// The reader supplies the chapter heading. Retain captions and evidence.
 		lead.querySelector('.sect > h2')?.remove();
-		const fullUrl = basePath + '/evidence' + window.location.search;
+		const fullUrl = basePath + window.location.search + '#sources';
 		const sourceLink = h(
 			'a',
 			{
@@ -145,7 +145,7 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 					event.preventDefault();
 					close();
 					navigate(fullUrl);
-					window.scrollTo({ top: 0, behavior: 'instant' });
+					document.getElementById('sources')?.scrollIntoView();
 				},
 			},
 			L(['Sources & evidence ↗', '来源与证据 ↗']),

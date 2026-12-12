@@ -49,5 +49,5 @@ test('PJM ordinary entry opens publicly and a different lens retains research',a
   await page.goto('/markets/pjm');await openLegacyStory(page);
   await expect(page.locator('.ix-story-dialog')).toBeVisible();
   await page.goto(preview);await page.evaluate(()=>localStorage.setItem('hub_lens','strategic'));await page.reload();
-  await openLegacyStory(page);await expect(page.locator('.ix-story-dialog')).toHaveCount(0);
+  await openLegacyStory(page);await expect(page.locator('.ix-story-dialog')).toBeVisible();
 });

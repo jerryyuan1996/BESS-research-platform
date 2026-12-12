@@ -115,16 +115,6 @@ SEC_B.story = function (){
         sig:['Structure it, don’t forecast it','以结构应对，而非预测'] },
     ] },
 
-    { t:'card', title:['Bridge to the detailed dashboard — the investor’s question map','进入详细看板 — 投资人的问题地图'], badges:['calc'], blocks:[
-      { t:'walk', items:[
-        ['03', ['Capacity Market','容量市场'], ['How much of the asset does the contract pay for?','合同为资产的多少部分付费？'], 'capacity'],
-        ['04', ['Wholesale & Intraday','批发与日内'], ['How much of the spread is executable?','价差中有多少可执行？'], 'energy'],
-        ['05', ['Balancing & Reserves','平衡与备用'], ['Is post-reform data being used?','是否采用了改革后的数据？'], 'services'],
-        ['06', ['Storage Duration','储能时长'], ['Does the design meet the obligation, not just the factor?','设计是否满足义务，而不仅是系数？'], 'duration'],
-        ['07', ['Pipeline','项目管线'], ['Who else arrives in my COD year?','投运年度还有谁会到场？'], 'pipeline'],
-        ['08', ['Grid & Connection','并网'], ['Can the project connect and certify at all?','项目能否并网并通过认证？'], 'grid'],
-      ] },
-    ] },
   ] };
 };
 

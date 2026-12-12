@@ -304,7 +304,7 @@ Thirteen shots, about five minutes; scroll and chapter links work without animat
 | Page text | English | 简体中文 |
 | --- | --- | --- |
 | Question | What would make this play less attractive? | 什么变化会让这条投资路线失去吸引力？ |
-| Copy | More competing storage, lower reserve prices or a weaker floor can erode the case. Domestic FCR procurement moves to hourly auctions in ‹bound: FCR hourly delivery year›; later yearly-market policy is undecided. The ministry now expects the grid-priority proposal in ‹bound: bill submission month›. Check the signed floor and connection before pricing. Then ‹bound: next action›. | 更多储能竞争、更低备用价格或更弱保底，都可能侵蚀投资逻辑。‹bound: FCR hourly delivery year›年，芬兰国内FCR转为小时采购；此后年度市场是否继续尚未决定。主管部门目前预计于‹bound: bill submission month›提交并网优先顺序提案。定价前，先核验已签保底与并网条件。随后显示‹bound: next action›。 |
+| Copy | More competing storage, lower reserve prices or a weaker floor can erode the case. Domestic FCR procurement moves to hourly auctions in ‹bound: FCR hourly delivery year›; later yearly-market policy is undecided. The government submitted its grid priority bill in ‹bound: bill submission month›. Parliament is reviewing it. Check the signed floor and connection before pricing. Then ‹bound: next action›. | 更多储能竞争、更低备用价格或更弱保底，都可能侵蚀投资逻辑。‹bound: FCR hourly delivery year›年，芬兰国内FCR转为小时采购；此后年度市场是否继续尚未决定。政府已于‹bound: bill submission month›向议会提交并网优先法案，仍待审议。定价前，先核验已签保底与并网条件。下一步，‹bound: next action›。 |
 | Meaning | The entry price must work with the signed floor, connection conditions and downside. | 进入价格须与已签保底、并网条件及下行情景相匹配。 |
 | Marker | Fair evidence. What would change it: the enacted priority rules, updated qualified supply and prices, or the project's signed floor and downside. | 证据尚可。会改变判断的证据：正式生效的并网优先规则、更新后的合格供给与价格，或项目已签保底与下行情景。 |
 | Controls | More storage · Lower clearing prices · Procurement and connection rules · Floor expiry · Bankable case · Revenue · Execution · Downside | 更多储能 · 出清价格下降 · 采购与并网规则 · 保底到期 · 可融资方案 · 收益拆解 · 执行步骤 · 下行风险 |
@@ -343,7 +343,7 @@ These are explicit references to sourced records, **not existing runtime data fi
 | ‹bound: annual delivery year› | SRC-FI-22 delivery year | No FCR-N annual procurement, not zero-price income |
 | ‹bound: price coverage› / ‹bound: price fetchedAt› | Selected stored series envelope `coverage.from/to` and `fetchedAt` | UTC linkage retained; display timezone named |
 | ‹bound: FCR hourly delivery year› | SRC-FI-23 no-yearly-procurement delivery year | Future plan as of this script |
-| ‹bound: bill submission month› | SRC-FI-25 expected submission month, date-stamped | Official expectation, not enactment or a new model trigger |
+| ‹bound: bill submission month› | SRC-FI-25 submission month · [Government announcement, 10 December 2026](https://valtioneuvosto.fi/en/-/1410877/government-proposes-priority-procedure-for-electricity-network-connections) | Submitted to Parliament. Scope and effective date remain open. |
 | ‹bound: source checked date› | Selected primary record's check date, including the common record fields in source-register.md | Locale date; not a publication or delivery date |
 
 ### Remaining visible text EN / 简体中文

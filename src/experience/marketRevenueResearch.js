@@ -56,7 +56,7 @@ async function mountChapter(body, row, section) {
 		decision,
 		lead,
 		cards,
-		link('/markets/' + row.market.manifest.slug + '/evidence', ['Sources & evidence ↗', '来源与证据 ↗'], 'ix-text-link'),
+		link('#sources', ['Sources & evidence ↗', '来源与证据 ↗'], 'ix-text-link'),
 	);
 	for (const card of group.cards) {
 		const host = h('article', { class: 'market-revenue-card ix-research-card-body', 'data-research-card': card.key });

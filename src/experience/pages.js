@@ -1,4 +1,4 @@
-import { renderPerspectives } from './perspectives.js';
+import { fundAction } from './fundReading.js';
 import { loadInvestmentSummary } from '../opportunities/summaryData.js';
 import { HOME_BRIEFING } from '../briefing/homeData.js';
 import {
@@ -12,11 +12,9 @@ import {
 } from './decision.js';
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
-import { app, setLens, requestRender } from '../app/state.js';
 import { markets } from '../markets/registry.js';
 import {
 	CALLS,
-	LENSES,
 	REGIONS,
 	opportunities,
 	caseFor,
@@ -45,14 +43,14 @@ import { storyFor } from './story/registry.js';
 import { decisionStrip, callTag } from './decisionStrip.js';
 import { canPromote } from './traceability.js';
 
-const lens = () => (LENSES[app.lens] ? app.lens : 'infraFund');
+const lens = () => 'infraFund';
 const button = (label, onclick, cls = '') => h('button', { type: 'button', class: `ix-button ${cls}`, onclick }, L(label));
 const name = (row) => L(marketName(row));
 const tag = callTag;
 /* Returns, 29 Oct 2026: the all-equity hold is the headline. The levered equity
    return, the debt ratio and the 5-year-sale test sit beside it, and the target
    test is two-layered: all-equity against the target, levered against target + 2. */
-const HOLD_LABEL = ['All-equity IRR (hold)', '全股权IRR（长持）'];
+const HOLD_LABEL = ['All-equity IRR (hold)', '全股权持有 IRR'];
 const LEVERED_LABEL = ['Levered equity IRR', '杠杆后股权IRR'];
 const testText = (t) =>
 	!t
@@ -128,27 +126,11 @@ function inputLabel(key, value, currency) {
 					: Number(value.toFixed(2)).toLocaleString();
 	return h('div', {}, h('span', {}, L(field?.label || extra[key] || key)), h('strong', {}, formatted));
 }
-function lensSelect() {
-	const select = h(
-		'select',
-		{
-			'aria-label': L(['Investor profile', '投资者类型']),
-			onchange: (e) => {
-				setLens(e.target.value);
-				requestRender();
-			},
-		},
-		Object.entries(LENSES).map(([id, label]) => h('option', { value: id }, L(label))),
-	);
-	select.value = lens();
-	return h('label', { class: 'ix-select-label' }, h('span', {}, L(['INVESTOR VIEW', '投资者视角'])), select);
-}
 function metaBar(number, title) {
 	return h(
 		'div',
 		{ class: 'ix-meta-bar' },
 		h('span', { class: 'ix-mono' }, `${number} / ${L(title)} · ${snapshotDate}`),
-		lensSelect(),
 	);
 }
 function nextSection(title, text, href, label) {
@@ -285,25 +267,17 @@ function renderHome(container, rows) {
 	const investor = lens();
 	const lead = featuredOpportunity(rows, investor);
 	const content = main();
-	content.append(metaBar('01', ['THE INVESTMENT BRIEF', '投资简报']), renderPerspectives());
+	content.append(metaBar('01', ['INFRASTRUCTURE FUND · INVESTMENT BRIEF', '基础设施基金 · 投资简报']));
 	const hero = h(
 		'section',
 		{ class: 'ix-home-hero' },
 		h(
 			'div',
 			{ class: 'ix-hero-copy' },
-			eyebrow(['GLOBAL ENERGY. FOCUSED CAPITAL.', '全球能源转型 · 精准配置资本']),
-			h('h1', {}, L(['Capital priorities.\nConditions first.', '投资重点，\n进入条件。'])),
-			h(
-				'p',
-				{ class: 'ix-lead' },
-				investor === 'developer'
-					? L(['Published investment case', '已发布投资方案']) + ' · ' + name(lead)
-					: L([
-							`Prioritise ${name(lead)}. Focus capital on ${L(routeName(lead)).toLowerCase()}.`,
-							`重点关注${name(lead)}，优先配置${L(routeName(lead))}。`,
-						]),
-			),
+			eyebrow(['NEXT REVIEW', '本期核验重点']),
+			h('h1', {}, name(lead)),
+			h('p', { class: 'ix-lead' }, L(routeName(lead))),
+			h('p', { class: 'ix-fund-next' }, L(fundAction(lead))),
 			h(
 				'div',
 				{ class: 'ix-actions' },
@@ -347,7 +321,7 @@ function renderHome(container, rows) {
 			),
 			decisionStrip(lead),
 			basisNote(lead),
-			h('p', { class: 'ix-feature-risk' }, L(['Declared downside: ', '既定下行：']), returnPct(lead.investment?.bearHoldIRR)),
+			h('p', { class: 'ix-feature-risk' }, L(['Downside hold IRR · ', '下行情景持有回报 · ']), returnPct(lead.investment?.bearHoldIRR)),
 			projectFacts(lead.investment),
 			lead.investment ? miniature(lead.investment.operatingUSD) : null,
 			h(
@@ -377,7 +351,7 @@ function renderHome(container, rows) {
 		loadContext();
 	}
 
-	const picks = rows.filter((r) => r.play && canPromote(r)).slice(0, 3);
+	const picks = rows.filter((r) => r.id !== lead.id && r.play && canPromote(r)).slice(0, 3);
 	content.append(
 		h(
 			'section',
@@ -385,7 +359,7 @@ function renderHome(container, rows) {
 			h(
 				'div',
 				{ class: 'ix-heading-row' },
-				sectionTitle(['THE CAPITAL AGENDA', '本期投资重点'], ['Three places to start.', '从三个重点机会开始。']),
+				sectionTitle(['ALSO ON THE WATCHLIST', '同时关注'], ['Where else to look', '还有哪些项目值得看']),
 				link('/returns', ['View the full opportunity set ↗', '查看全部机会 ↗'], 'ix-text-link'),
 			),
 			h(
@@ -417,8 +391,8 @@ function renderHome(container, rows) {
 	content.append(specialRecommendations(rows, lens()));
 	content.append(
 		nextSection(
-			['Put your next market in perspective.', '把下一个投资市场，放进全球视野。'],
-			['Compare the opportunities, then go straight to the case.', '比较机会，聚焦市场，进入可执行的投资方案。'],
+			['Compare market returns', '比较各市场回报'],
+			['Check each project against its own hurdle.', '查看每个方案与基金目标相差多少。'],
 			'/returns',
 			['Open global markets ↗', '打开全球市场 ↗'],
 		),

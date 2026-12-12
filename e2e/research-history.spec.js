@@ -18,7 +18,7 @@ function coverage(){for(const id of historyOnly)test(id+' · existing history fo
     const bounds=await trigger.boundingBox(),card=await context.boundingBox();
     expect(bounds.y).toBeGreaterThanOrEqual(card.y+card.height);
     expect(bounds.y-card.y-card.height).toBeLessThanOrEqual(21);
-    await expect(page.getByRole('combobox',{name:locale==='en'?'Investor profile':'投资者类型',exact:true})).toHaveValue(investor);
+  await expect(page.locator('#decision [data-investor="infraFund"]')).toBeVisible();
     await expect(page.locator('#overview [data-date-kind=g1]')).toHaveCount(0);
     await trigger.click();await expectCompleteHistory(page,id,locale);
     const dialog=page.locator('.public-story-dialog');await expect(dialog.locator('.public-story-nav button')).toHaveCount(6);

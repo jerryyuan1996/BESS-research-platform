@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {HOME_BRIEFING} from '../src/briefing/homeData.js';
 import { opportunities, LENSES, featuredOpportunity } from '../src/experience/model.js';
 import { opportunitiesFor, opportunityById } from '../src/opportunities/catalog.js';
 import { compareOpportunity } from '../src/opportunities/model.js';
@@ -102,7 +103,7 @@ test('rows whose investor buys an operating asset add the most it can pay; the h
   const { referenceInvestment } = await import('../src/opportunities/investment.js');
   const { playTitle } = await import('../src/governance/plays.js');
   let operating=0;
-  for(const investor of Object.keys(LENSES))for(const row of opportunities(investor)){
+  for(const investor of Object.keys(HOME_BRIEFING.lenses))for(const row of opportunities(investor)){
     const o=row.investment?.operatingPurchase;
     if(row.stage!=='operating'||!row.play){assert.equal(o,undefined,investor+'/'+row.id);continue;}
     operating++;
@@ -110,6 +111,8 @@ test('rows whose investor buys an operating asset add the most it can pay; the h
     const ceiling=referenceInvestment(row.market,investor,row.play,{stage:'operating'}).result.ceiling;
     assert.equal(o.maxPricePerMW,ceiling.pricePerMW);
     assert.equal(o.targetReturn,ceiling.targetReturn);
+  const {government,investorStage,merchant}=o.targetBuildUp;
+  assert.ok(Math.abs(government+investorStage+merchant-o.targetReturn)<1e-12);
     // Every one of these is worth less operating than it costs to build.
     assert.ok(o.maxPricePerMW<row.investment.capexPerMW,investor+'/'+row.id);
     // The row names the stage this investor enters at, not a stage baked into the label.

@@ -7,21 +7,18 @@ test.beforeEach(async({page})=>{
   await page.route(/^https:\/\//,route=>new URL(route.request().url()).origin===process.env.PLATFORM_TEST_BASE_URL?route.continue():route.abort());
 });
 
-test('home leads with a concise investment view for four investor profiles',async({page},testInfo)=>{
+test('the fund brief shows a priority and three alternatives',async({page},testInfo)=>{
   await page.goto('/briefing');
   const profile=page.getByRole('combobox',{name:'Investor profile',exact:true});
-  await expect(profile.locator('option')).toHaveCount(4);
+  await expect(profile).toHaveCount(0);
   await expect(page.locator('.ix-featured .ix-metric')).toHaveCount(3);
   await expect(page.locator('.ix-picks article')).toHaveCount(3);
-  await expect(page.locator('.ix-lead').first()).toContainText('Prioritise Italy');
+  await expect(page.locator('h1')).toContainText('Italy');
   await expect(page.locator('.acq-popover')).toHaveCount(0);
-  await profile.selectOption('developer');
-  await expect(profile).toHaveValue('developer');
   await page.getByRole('button',{name:'Switch to Chinese',exact:true}).click();
-  await expect(page.getByRole('combobox',{name:'投资者类型',exact:true})).toHaveValue('developer');
-  const priorities=page.getByRole('region',{name:'开发商核价优先级'});
-  await expect(priorities.getByRole('link',{name:'罗马尼亚 · 4小时'})).toHaveAttribute('href','/markets/romania');
-  await expect(priorities).toContainText('优先核价，维持观察');
+  await expect(page.locator('h1')).toContainText('意大利');
+  await expect(page.locator('.ix-fund-next')).not.toBeEmpty();
+  await expect(page.locator('.ix-featured .fund-hurdle')).toBeVisible();
   await expect(page.locator('main')).not.toContainText('what-if');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   await page.screenshot({path:testInfo.outputPath('investment-brief-zh.png')});
@@ -52,7 +49,7 @@ test('investors filter, sort and compare consistent market cases in both languag
   await page.getByRole('searchbox',{name:'搜索市场',exact:true}).fill('no-such-market');
   await expect(page.getByRole('button',{name:'重置筛选',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'重置筛选',exact:true}).click();
-  await expect(page.locator('.ix-results tbody tr')).toHaveCount(17);
+  await expect(page.locator('.ix-results tbody tr')).toHaveCount(18);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
 });
 
@@ -112,7 +109,7 @@ test('a completed operating case pairs price and equity target, explains debt an
   await expect(page.locator('.acq-lab')).toBeVisible();
   await page.locator('.lab-ctl').first().getByRole('button').first().click();
   const panel=page.locator('.acq-lab');
-  await panel.getByRole('combobox',{name:'Buyer type',exact:true}).selectOption('infraFund');
+  await expect(panel.getByRole('combobox',{name:'Buyer type',exact:true})).toHaveCount(0);
   await panel.getByRole('combobox',{name:'Acquisition stage',exact:true}).selectOption('operating');
   for(const [label,value] of [
     ['Corporate income tax (%)','25'],
@@ -148,11 +145,12 @@ test('a completed operating case pairs price and equity target, explains debt an
   expect(errors).toEqual([]);
 });
 
-test('developers have no operating acquisition option',async({page})=>{
+test('saved developer preferences cannot remove the fund operating option',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('hub_lens','developer'));
   await page.goto('/investment-lab');
   const panel=page.locator('.acq-lab');await expect(panel).toBeVisible();
-  await panel.getByRole('combobox',{name:'Buyer type',exact:true}).selectOption('developer');
-  await expect(panel.locator('option[value="operating"]')).toHaveCount(0);
+  await expect(panel.getByRole('combobox',{name:'Buyer type',exact:true})).toHaveCount(0);
+  await expect(panel.locator('option[value="operating"]')).toHaveCount(1);
 });
 
 test('a recommended play keeps its duration and awarded support when opened as a real project',async({page})=>{

@@ -6,7 +6,8 @@ import { opportunityMatrix, revenueBar, MATRIX_BASIS } from './charts.js';
 import { countryAttrs, projectFacts, operatingPrice } from './projectFacts.js';
 import { basisNote, decisionReasons, contractEvidence, marginText, availability } from './decision.js';
 import { gateLabel } from './labels.js';
-import { decisionStrip } from './decisionStrip.js';
+import { CALLS } from './model.js';
+import { decisionStrip, hurdleSummary } from './decisionStrip.js';
 import { passLast, QUALIFIER_LABEL } from './traceability.js';
 
 // The comparison table and atlas are needed only on /returns, not on arrival.
@@ -29,10 +30,10 @@ export function createComparisonRenderer(ui) {
 		nextSection,
 	} = ui;
 	function renderComparison(container, rows) {
-		rows = rows.filter((row) => row.id !== 'sa' && row.region !== 'mea');
 		const params = new URLSearchParams(window.location.search);
 		const state = {
 			region: params.get('region') || 'all',
+      call: rows.some(r=>r.call===params.get('call')) ? params.get('call') : '',
 			query: params.get('q') || '',
 			sort: params.get('sort') || 'priority',
 			selected: rows[0].id,
@@ -46,7 +47,7 @@ export function createComparisonRenderer(ui) {
 					.slice(0, 3),
 			),
 		};
-		if (!REGIONS[state.region] || state.region === 'mea') state.region = 'all';
+		if (!REGIONS[state.region]) state.region = 'all';
 		const content = main();
 		content.append(metaBar('02', ['GLOBAL OPPORTUNITIES', '全球机会']));
 		content.append(
@@ -54,13 +55,13 @@ export function createComparisonRenderer(ui) {
 				'section',
 				{ class: 'ix-page-intro' },
 				eyebrow(['THE MARKET SCREEN', '跨市场投资筛选']),
-				h('h1', {}, L(['A world of opportunity.\nA sharper shortlist.', '全球机会，一目了然。\n重点市场，清晰可选。'])),
+				h('h1', {}, L(['Compare storage markets', '比较储能市场'])),
 				h(
 					'p',
 					{ class: 'ix-lead' },
 					L([
-						'Compare income quality with return. Follow the opportunity into an investable case.',
-						'把收益质量与回报放在一起比较，再把重点机会推进为投资方案。',
+						'Compare each project with its own hurdle, then check contract terms and the price the fund could pay.',
+						'先看每个项目的回报比目标高低多少，再核实合同条件和基金能支付的价格。',
 					]),
 				),
 			),
@@ -68,7 +69,8 @@ export function createComparisonRenderer(ui) {
 		const saveFilters = () => {
 			const p = new URLSearchParams();
 			if (state.region !== 'all') p.set('region', state.region);
-			if (state.query) p.set('q', state.query);
+			if (state.call) p.set('call',state.call);
+      if (state.query) p.set('q', state.query);
 			if (state.sort !== 'priority') p.set('sort', state.sort);
 			if (state.basis !== 'hold') p.set('basis', state.basis);
 			if (state.view !== 'irr') p.set('matrix', state.view);
@@ -80,7 +82,7 @@ export function createComparisonRenderer(ui) {
 		const regions = h('div', { class: 'ix-segments', role: 'group', 'aria-label': L(['Market region', '市场地区']) });
 		for (const [id, title] of [
 			['all', ['All markets', '全部市场']],
-			...Object.entries(REGIONS).filter(([id]) => id !== 'mea'),
+			...Object.entries(REGIONS),
 		]) {
 			regions.append(
 				h(
@@ -114,6 +116,11 @@ export function createComparisonRenderer(ui) {
 		});
 		filters.append(regions, h('div', { class: 'ix-search' }, h('span', { 'aria-hidden': 'true' }, '⌕'), search));
 		content.append(filters);
+    const callFilter=h('select',{'aria-label':L(['Fund decision','基金建议']),onchange:ev=>{
+      state.call=ev.target.value;saveFilters();draw();
+    }},h('option',{value:''},L(['All decisions','所有建议'])),[...new Map(rows.map(r=>[r.call,r])).values()].map(r=>h('option',{value:r.call},L(CALLS[r.call]))));
+    callFilter.value=state.call;
+    content.append(h('label',{class:'fund-filter'},L(['Fund decision ','基金建议 ']),callFilter));
 		const matrixPanel = h('section', { class: 'ix-panel ix-matrix-panel' });
 		let atlasModule = null,
 			matrixDraw = 0;
@@ -123,7 +130,7 @@ export function createComparisonRenderer(ui) {
 			rows
 				.filter(
 					(r) =>
-						(state.region === 'all' || r.region === state.region) &&
+						(!state.call || r.call === state.call) && (state.region === 'all' || r.region === state.region) &&
 						`${marketName(r).join(' ')} ${r.id} ${r.market.manifest.name.join(' ')}`
 							.toLowerCase()
 							.includes(state.query.toLowerCase().trim()),
@@ -294,6 +301,7 @@ export function createComparisonRenderer(ui) {
 						h('h3', {}, L(['No markets match your search.', '没有匹配的市场。'])),
 						button(['Reset filters', '重置筛选'], () => {
 							state.query = '';
+              state.call = callFilter.value = '';
 							state.region = 'all';
 							search.value = '';
 							for (const b of regions.children) b.setAttribute('aria-pressed', String(b.dataset.region === 'all'));
@@ -358,7 +366,7 @@ export function createComparisonRenderer(ui) {
 							h(
 								'div',
 								{ class: 'ix-selected-metrics' },
-								metric(HOLD_LABEL, returnPct(row.econ.hold)),
+								hurdleSummary(row),
 								metric(LEVERED_LABEL, returnPct(row.econ.levered)),
 								metric(['Fixed share', '固定收入占比'], share(row.econ.secured)),
 							),
@@ -414,8 +422,8 @@ export function createComparisonRenderer(ui) {
 						'p',
 						{ class: 'ix-caption' },
 						L([
-							'Same RTB closing date · nominal after project tax. The target is this investor’s, on the selected return basis. Situational colours describe the all-equity case and its stated acquisition price. Fixed share is modelled first-year revenue. The decision strip shows each target and its build-up; contract and operating-life assumptions appear in each case.',
-							'统一RTB交割起点 · 税后名义。目标为该投资者在所选回报口径下的目标。择机颜色说明全股权情景及已列明的收购价格。固定占比采用模型首年收入；投资判断条列出各项目目标及组成，合同与运营期限假设见各市场详情。',
+							'Compare ready-to-build projects on a nominal, after-tax basis. Each project has its own fund hurdle. Where the fund seeks operating assets, a separate target sets the maximum price.',
+							'以可开工项目的税后名义回报作比较。每个方案有自己的基金目标。拟收购在运资产时，按在运目标单独计算最高买价。',
 						]),
 					),
 				);
@@ -513,18 +521,6 @@ export function createComparisonRenderer(ui) {
 								'td',
 								{ 'data-label': L(['Target test', '目标检验']) },
 								h('span', { class: `ix-target-test ${row.econ.test?.basis || 'neither'}` }, L(testText(row.econ.test))),
-								row.econ.test
-									? h(
-											'small',
-											{ class: 'ix-operating-note' },
-											L([
-												`Targets ${pct(row.econ.test.target)} / ${pct(row.econ.test.leveredTarget)}`,
-												`目标 ${pct(row.econ.test.target)} / ${pct(row.econ.test.leveredTarget)}`,
-											]),
-										)
-									: null,
-								h('small', { class: 'ix-operating-note' }, L(marginText(row))),
-								h('small', { class: 'ix-operating-note' }, L(marginText(row, 'levered'))),
 							),
 							h(
 								'td',

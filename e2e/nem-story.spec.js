@@ -98,11 +98,11 @@ test('NEM loads per-value locators only when a source disclosure opens', async (
   expect(requests.some(u => /storyEvidenceProvenance-/.test(u))).toBe(true);
 });
 
-test('NEM falls back to research for another lens', async ({ page }) => {
+test('NEM keeps the fund story with a stale saved preference', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hub_lens', 'strategic'));
   await page.goto(PREVIEW); await openLegacyStory(page);
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.locator('.ix-story-dialog')).toHaveCount(0);
+  await expect(page.locator('.ix-story-dialog')).toBeVisible();
 });
 
 test('NEM fits phone to desktop widths in both languages with no sideways scroll', async ({ page }) => {

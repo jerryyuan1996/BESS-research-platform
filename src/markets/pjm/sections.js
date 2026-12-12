@@ -403,52 +403,6 @@ SEC_B.grid = function (){
   ] };
 };
 
-// ============================== BENCHMARK ==============================
-SEC_B.benchmark = function (){
-  return {
-  head: ['PJM vs the platform — where a published capacity payment actually ranks',
-         'PJM与本平台其他市场对比 — 已公布的容量收入究竟处于何种水平'],
-  cap: ['PJM is the platform\'s fourth auction-renewal market and the only one whose auction publishes both the price and the accreditation.',
-        'PJM是本平台第四个采用拍卖续期机制的市场，也是唯一一个其拍卖同时公布价格与核证系数的市场。'],
-  blocks: [
-    { t:'card', mt:false, title:['How the contracted line is produced, market by market','各市场合同化收入的形成方式'], badges:['calc'], blocks:[
-      { t:'table', head:[['Market','市场'],['Mechanism','机制'],['What has to be estimated','须估算的内容']], rows:[
-        [{b:['PJM','PJM']}, ['RPM Base Residual Auction, one delivery year','RPM基准剩余容量拍卖，一个实需年度'],
-         ['Accepted project MW and performance adjustments','项目成交容量及履约调整']],
-        [{b:['Japan (three areas)','日本（三个区域）']}, ['Capacity Market main auction, one delivery year','容量市场主拍卖，一个实需年度'],
-         ['The Expected Capacity factor, which nobody publishes — the single highest-leverage open input in that build','期待容量系数，从未有人公布 — 是该市场建模中影响最大的未决输入']],
-        [{b:['Western Australia','西澳']}, ['Reserve Capacity Mechanism, with a 10-yr fixed-price election','储备容量机制，含10年固定价选择权'],
-         ['The refund exposure attached to the payment','与该收入相关联的退款敞口']],
-        [{b:['Poland','波兰']}, ['Capacity auction, 17-yr contracts','容量拍卖，17年期合同'],
-         ['A de-rating factor and an FX rate','折减系数与汇率']],
-        [{b:['Germany','德国']}, ['StromVKG, 10-hour minimum','StromVKG，最低10小时'],
-         ['Nothing — the four-hour archetype is ineligible','无 — 四小时原型不具备资格']],
-        [{b:['NEM','NEM']}, ['None — energy-only, and staying that way','无 — 纯电量市场，且将维持不变'],
-         ['The CIS floor, which is commercial-in-confidence for every project','CIS保底价，各项目均属商业机密']],
-      ] },
-      { t:'why', text:['This table is the reason PJM was worth adding even though its merchant leg is the least trustworthy on the platform. Every other capacity market here requires the analyst to supply something the market will not — a de-rating factor, an expected-capacity factor, a confidential floor. PJM supplies both halves and publishes them on a schedule. That makes it the only market where the difference between the modelled capacity revenue and the actual capacity revenue is zero, which in turn makes it a useful control: where PJM\'s modelled return differs from another market\'s, the difference cannot be blamed on the capacity assumption.',
-        '本表正是PJM尽管拥有本平台最不可信的市场化收入项、却仍值得纳入的原因。此处其他每一个容量市场都要求分析师补足市场不会提供的信息 — 折减系数、期待容量系数、保密的保底价。而PJM同时提供两个组成部分，并按既定时间表公布。这使其成为唯一一个建模容量收入与实际容量收入之差为零的市场，从而成为有用的对照基准：当PJM的建模回报与其他市场存在差异时，该差异不可能归咎于容量假设。'],
-        sig:['The platform\'s control case for capacity revenue','本平台容量收入的对照基准'] },
-    ] },
-    { t:'card', title:['Where PJM sits on the two things it is worst at','PJM在其两项最弱指标上的位置'], badges:['calc'], blocks:[
-      { t:'table', head:[['Dimension','维度'],['PJM','PJM'],['Comparison','对比']], rows:[
-        [{b:['Secured tenor','锁定期限']}, ['1 year','1年'],
-         ['Poland 17 years, Italy 15, Japan 1, the NEM none. PJM ties Japan for the shortest secured capacity revenue on the platform.','波兰17年，意大利15年，日本1年，NEM无。PJM与日本并列本平台容量收入锁定期最短。']],
-        [{b:['Merchant leg trustworthiness','市场化收入可信度']}, ['Lowest on the platform','本平台最低'],
-         ['No PJM battery revenue index is published; the split between Regulation and arbitrage is estimated from 19 FERC filings.','PJM未发布储能收入指数；调频与套利的拆分系依据19份FERC申报估算。']],
-        [{b:['Queue-to-fleet ratio','排队量与装机比']}, [O.queueStorageGW + ' GW vs ' + fmtN(O.fleetMW) + ' MW operating', O.queueStorageGW + 'GW对' + fmtN(O.fleetMW) + 'MW在运'],
-         ['The most extreme on the platform. The NEM\'s pipeline ratio is about 4.5×; PJM\'s against its expected 2030 fleet is about 13×.','为本平台最极端。NEM的管线比约为4.5倍；PJM相对其2030年预期装机约为13倍。']],
-        [{b:['Contracted route beyond the auction','拍卖之外的合同化路径']}, ['None located','未发现'],
-         ['ERCOT has ten announced tolls over 1.6 GW. No PJM tolling agreement was found at any price.','ERCOT有十份公开宣布的租赁协议，覆盖1.6GW。未发现任何PJM租赁协议，亦无任何价格。']],
-      ] },
-      { t:'why', text:['Read the first and last rows together. A one-year secured tenor would be survivable if a tolling market existed to lengthen it, which is how a German or Australian battery converts a thin contracted position into something financeable. PJM has neither: the auction covers one year and there is no toll market behind it. What PJM offers instead is a bilateral large-load matching service opened on ' + O.bilateralServiceDate + ', pairing generation and storage with data-centre buyers on ten-year-plus agreements. That is potentially the most important development on this dashboard and it has no published clearing price, so it appears here as a note rather than as a route.',
-        '应将第一行与最后一行对照阅读。若存在租赁市场可延长期限，一年期的锁定尚可承受 — 德国或澳大利亚的储能正是以此将薄弱的合同化头寸转化为可融资资产。而PJM两者皆无：拍卖仅覆盖一年，且其后没有租赁市场。PJM提供的替代方案是' + O.bilateralServiceDate + '启动的双边大负荷撮合服务，将发电与储能同数据中心买方以十年以上协议配对。这可能是本看板上最重要的动向，但它没有公布的出清价格，因此此处仅作为提示而非路径列出。'],
-        sig:['One year secured, and no toll market behind it','锁定一年，且身后没有租赁市场'] },
-      { t:'src', src:SRC.tollGap, use:['The absence of a PJM tolling market','PJM租赁市场的缺失'] },
-    ] },
-  ] };
-};
-
 // ============================== PORTFOLIO ==============================
 SEC_B.portfolio = function (){
   return {

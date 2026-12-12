@@ -26,7 +26,7 @@ export function availability(row) {
 				'Return withheld: the SSA payment is unpublished. Obtain price, payment formula and availability terms before pricing.',
 				'回报暂不能测算：SSA合同付费未公开。定价前须取得价格、付费公式与可用性条款。',
 			]
-		: ['Reference investment case; project documents remain to be verified.', '参考投资情景；项目文件仍待核验。'];
+		: ['Reference case. Verify the project documents before pricing.', '参考投资情景；项目文件仍待核验。'];
 }
 export function currentThesis(row) {
 	const i = row.investment;
@@ -43,15 +43,15 @@ export function currentThesis(row) {
 			' for a ' +
 			i.securedYears +
 			'-year contract assumption.',
-		'当前' +
+		'按' +
 			i.hours +
-			'小时RTB参考情景，按' +
+			'小时可开工方案测算，' +
 			i.lifeYears +
-			'年运营、税后名义口径，全股权长持回报为' +
+			'年运营期内，全股权持有的税后名义回报为' +
 			returnPct(i.holdIRR) +
-			'；模型首年固定收入占比' +
+			'。模型假设首年固定收入占比为' +
 			share(i.secured) +
-			'，合同期限假设' +
+			'，合同期限为' +
 			i.securedYears +
 			'年。',
 	];
@@ -105,19 +105,6 @@ export function decisionReasons(row, compact = false) {
 		);
 	if (!compact && d.counterpoint)
 		box.append(h('p', {}, h('strong', {}, L(['What limits conviction: ', '限制判断的因素：'])), L(d.counterpoint)));
-	if (!compact && d.event)
-		box.append(
-			h(
-				'p',
-				{},
-				h('strong', {}, L(['Next event: ', '下一事件：'])),
-				L(d.event.label),
-				' · ',
-				d.event.expected || L(['Date unconfirmed', '日期待定']),
-				' · ',
-				link('/policy#event-watch', ['Review event ↗', '查看事件 ↗']),
-			),
-		);
 	if (!compact)
 		box.append(
 			h(
@@ -137,10 +124,9 @@ export function decisionPanel(row, presentation) {
 	const panel = h(
 		'section',
 		{ class: 'ix-panel ix-decision-panel ic-decision-panel', id: 'decision' },
-		h('h2', {}, L(['The decision at this price and stage', '当前价格与阶段下的投资判断'])),
-		presentation.identity(row),
+		h('h2', {}, L(['What the fund would do', '基金如何判断'])),
 	);
-	panel.append(decisionStrip(row));
+  panel.append(decisionStrip(row), presentation.identity(row));
 	if (i) panel.append(presentation.metrics(row, marginText(row)));
 	else panel.append(h('p', { role: 'status' }, L(availability(row))));
 	return panel;

@@ -241,20 +241,20 @@ const BUDGET = {
      `section-nem-case` and `section-nem-entry` are two short pointers to the shared
      investment-case component and are not held to the floor. */
   sections: {
-    nem: { total: 100, largest: 15, count: 13 },
+    nem: { total: 100, largest: 15, count: 12 },
     // R4: 13 unchanged Japan sections, 42.73 KiB plus shared history;
     // largest is home at 8.97 KiB. All eight regional/language readings
     // match the pre-split source fingerprints, including compare mode.
-    jp:  { total: 48, largest: 10, count: 13 },
+    jp:  { total: 48, largest: 10, count: 12 },
     /* P1-C, measured 2026-11-04 from the build output. Each cap sits a little
        above measured: GB 94.96 / 22.37, IE 82.41 / 20.17, PL 76.24 / 17.42,
        RO 74.26 / 16.51 (total / largest, KiB gzip). The four story sections
        are the largest single domain in each market and are not split further:
        a section is the unit a tab draws and a claim attaches to. */
-    gb:  { total: 100, largest: 24, count: 13 },
-    ie:  { total: 90,  largest: 22, count: 13 },
-    pl:  { total: 84,  largest: 19, count: 13 },
-    ro:  { total: 82,  largest: 18, count: 13 },
+    gb:  { total: 100, largest: 24, count: 12 },
+    ie:  { total: 90,  largest: 22, count: 12 },
+    pl:  { total: 84,  largest: 19, count: 12 },
+    ro:  { total: 82,  largest: 18, count: 12 },
   },
 
   /* Chunks Rollup factors out because several MARKET chunks share them. Not
@@ -364,7 +364,7 @@ const BUDGET = {
     'public-sequence-ercot': 4.25, 'public-sequence-caiso': 4.25,
     'public-sequence-fi': 4.25,
     // Independently fetched pricing data: only the active investor is awaited.
-    infraFund:17, strategic:17, foreignFirstTimer:17, developer:17,
+    infraFund:17,
     'delivery-wa': 8,
     /* The Western Australia market story (immersive-experience plan, WP-03):
        the story shell, the isometric kit and the WA content in two languages,
@@ -693,7 +693,10 @@ function marketOwnedChunks(graph,id){
     const delivery=new Set([...graph.features].filter(([name])=>name.startsWith('delivery-')).map(([,chunk])=>chunk));
     return [...closure(graph.markets.get('wa'),graph.byName)].filter(chunk=>!shared.has(chunk)&&!delivery.has(chunk));
   }
-  return [...new Set([graph.markets.get(id),graph.researchData.get(id),
+  // A dedicated ledger is requested independently by the market page and its
+  // own research renderer. Charge it to that market under the original cap.
+  const ledger = [...closure(graph.markets.get(id),graph.byName)].filter(c=>c.name.startsWith('ledger-'+id+'-'));
+  return [...new Set([graph.markets.get(id),...ledger,graph.researchData.get(id),
     ...outlookPayloadChunks(graph,id),
     id in BUDGET.sections?null:graph.researchHistory.get(id)].filter(Boolean))];
 }
@@ -760,11 +763,10 @@ test('the investment brief\'s first view is within its budget', async (t) => {
   assert.ok(entry && briefing, 'no entry chunk or no investor-experience chunk');
 
   const common = closure(briefing, byName, closure(entry, byName));
-  const investorData=['infraFund','strategic','foreignFirstTimer','developer'].map(id=>features.get(id));
-  assert.ok(investorData.every(Boolean),'one pricing-data chunk per investor is required');
-  // Count the largest awaited investor chunk even though it is dynamically loaded.
-  const first=investorData.map(chunk=>closure(chunk,byName,new Set(common)))
-    .sort((a,b)=>gzipOf(b)-gzipOf(a))[0];
+  const pricing=features.get('infraFund');
+  assert.ok(pricing,'the infrastructure fund pricing chunk is required');
+  for(const chunk of byName.values()) assert.doesNotMatch(chunk.name,/^(strategic|foreignFirstTimer|developer)-/);
+  const first=closure(pricing,byName,new Set(common));
   assert.ok(kB(gzipOf(first)) <= BUDGET.home,
     `the investment brief's first view is ${kB(gzipOf(first))} kB gzipped across ${first.size} chunks ` +
     `(${[...first].map(c => c.name).join(', ')}), over its ${BUDGET.home} kB budget.\n` +

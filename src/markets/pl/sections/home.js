@@ -17,25 +17,9 @@ SEC_B.home = function (){
   return {
   warn: M.seedWarn,
   blocks: [
-    { t:'card', mt:false, title:['Institutional Investor Walkthrough — six questions, one decision path','机构投资人导览 — 六个问题，一条决策路径'],
-      badges:['verify'], live:false, blocks:[
       { t:'band-story', b:['Core storyline','核心叙事'],
         text:CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
       { t:'p', text:['Target COD window: ' + M.overall.codWindow, '目标投运窗口：' + M.overall.codWindow] },
-      { t:'walk', items:[
-        ['01', ['Overview','总览'], ['What is the house view today?','当前总体判断是什么？'], 'home'],
-        ['02', ['Market evolution','市场演进'], ['Why did BESS become necessary — and what changed after entry?','为何储能成为必需？进入后发生了什么？'], 'story'],
-        ['03', ['Revenue stack','收入结构'], ['How much of the asset does the capacity contract actually pay for?','容量合同实际为资产的多少部分付费？'], 'capacity'],
-        ['04', ['Asset design','资产设计'], ['What duration does the correction factor reward?','折减系数奖励何种时长？'], 'duration'],
-        ['05', ['Underwriting','项目承销'], ['Can the project connect, certify and finance?','项目能否并网、通过认证并融资？'], 'grid'],
-        ['06', ['Portfolio application','组合应用'], ['Which screened Polish opportunity passes the gates?','所筛选的波兰机会中哪一个能通过门槛？'], 'portfolio'],
-      ] },
-      { t:'proto', text:['Data status: the capacity-auction prices, correction factors and contracted volumes shown in this build are seed values badged "verify against current documents". They set the structure of the analysis correctly but must be replaced with the published results for the specific delivery year before any transaction use.',
-        '数据状态：本版本所示容量拍卖价格、折减系数与签约容量均为标注“须以现行文件核验”的种子数值。其正确反映了分析结构，但任何交易用途前须以对应交付年度的官方公布结果替换。'] },
-      { t:'why', text:['The six questions are sequenced so each one can veto the next. A market that needs storage (02) is not the same as a capacity contract that pays for enough of the asset (03), a duration the correction factor rewards (04), a project that can actually obtain connection conditions and certify (05), or a specific opportunity worth committing capital to (06). In Poland the veto usually falls at step 05, because connection refusals — not capital or policy — are what ration the market.',
-        '六个问题按“逐级否决”排序：市场需要储能（02）不等于容量合同为资产足够部分付费（03），不等于折减系数所奖励的时长（04），不等于项目能真正取得并网条件并通过认证（05），也不等于某个具体机会值得投入资本（06）。在波兰，否决通常发生在第05步 — 因为配给市场的是并网拒批，而非资本或政策。'],
-        sig:['The veto usually falls at connection','否决通常发生在并网环节'] },
-    ] },
 
     { t:'g2', cards:[
       { title:['Card A — Capacity Market Signal','Card A — 容量市场信号'], badges:['verify'], live:false, blocks:[

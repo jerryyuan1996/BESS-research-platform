@@ -7,24 +7,25 @@ test.beforeEach(async({page})=>{
  await page.addInitScript(()=>{localStorage.setItem('hub_lang','zh');localStorage.removeItem('hub_lens');});
  await mkdir(dir,{recursive:true});
 });
-test('quantified perspectives retain selection, show route-applicable limits and respond on mobile',async({page},info)=>{
- await page.goto('/briefing');const panel=page.locator('.ix-perspectives');
- await expect(panel.locator('.ix-perspective-capital')).toHaveCount(4);
- await expect(panel.locator('article').filter({has:page.locator('[data-perspective=infraFund]')})).toContainText('$30m – $300m');
- const developer=panel.locator('article').filter({has:page.locator('[data-perspective=developer]')});
- if(info.project.name==='mobile')await developer.locator('summary').click();
- await expect(developer).toContainText('48个月');await expect(developer).toContainText('≤ $3m');
- await panel.screenshot({path:`${dir}/${info.project.name}-perspectives.png`});
- await panel.locator('[data-perspective=developer]').click();await expect(panel).toHaveClass(/is-compact/);
- await panel.locator('.ix-perspective-compare').click();await expect(panel).toHaveClass(/is-full/);
+test('fund pricing shows the local target and components on mobile',async({page},info)=>{
+ await page.goto('/briefing');
+ const panel=page.locator('.ix-featured .fund-hurdle');
+ await panel.locator('summary').last().click();
+ await expect(panel.locator('.ix-target-build-up').last()).toContainText('基准利率');
+ await expect(panel.locator('.ix-target-build-up').last()).toContainText('市场风险加点');
+ await panel.screenshot({path:`${dir}/${info.project.name}-target.png`});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 test('one matrix switches views with correct country scopes, units, filtering and sources',async({page},info)=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/returns?region=mea');
- await expect(page.locator('[data-region=mea]')).toHaveCount(0);await expect(page.locator('[data-market-row=sa]')).toHaveCount(0);
+ await expect(page.locator('[data-region=mea]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('[data-market-row=sa]')).toHaveCount(1);
+ await page.locator('[data-region=all]').click();
  await page.locator('[data-matrix-view=overview]').click();const atlas=page.locator('.market-atlas');
- await expect(atlas.locator('[data-atlas-country]')).toHaveCount(12);await expect(page.locator('.ix-matrix-svg')).toHaveCount(0);
+ await expect(atlas.locator('[data-atlas-country]')).toHaveCount(13);
+ await expect(atlas.locator('[data-atlas-country=sa]')).toContainText('暂无可比发电结构');
+ await expect(atlas.locator('[data-atlas-country=sa] .atlas-scale .supply')).toHaveCount(0);await expect(page.locator('.ix-matrix-svg')).toHaveCount(0);
  await expect(atlas.locator('[data-battery-id=us]')).toContainText('52');await expect(atlas.locator('[data-battery-id=us-model]')).toHaveCount(0);
  await atlas.locator('[data-atlas-country=it] .source-popup-trigger').click();await expect(page.locator('.source-popup')).toContainText('Eurostat');await page.keyboard.press('Escape');
  await atlas.screenshot({path:`${dir}/${info.project.name}-atlas.png`});
@@ -65,7 +66,7 @@ test('Italy logic follows physical constraints, revenue rights, reduced motion a
 test('English country matrix and playback controls keep the selected reading usable',async({page})=>{
  await page.goto('/returns?matrix=overview');await expect(page.locator('.market-atlas')).toBeVisible();
  await page.locator('.ix-language').click();
- const atlas=page.locator('.market-atlas');await expect(atlas).toContainText('12 COUNTRIES / 17 MARKETS');
+ const atlas=page.locator('.market-atlas');await expect(atlas).toContainText('13 COUNTRIES / 18 MARKETS');
  await atlas.locator('[data-atlas-country=ca] .atlas-country-select').click();await expect(atlas.locator('.atlas-insight')).toContainText('Canada');
  await atlas.locator('[data-atlas-country=ca] .source-popup-trigger').click();await expect(page.locator('.source-popup')).toContainText('Statistics Canada');await page.keyboard.press('Escape');
  await page.goto(`/markets/italy?view=story&chapter=system&shot=public-en-${PUBLIC_VERSION.replace('.','-')}-system`);

@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {createFormat} from '../../src/markets/_shared/format.js';
 export const historySlugs={wa:'western-australia',nem:'nem',gb:'great-britain',de:'germany',it:'italy',ie:'ireland',ro:'romania',pl:'poland',jp_tokyo:'japan-tokyo',jp_kyushu:'japan-kyushu',jp_hokkaido:'japan-hokkaido',pjm:'pjm',ercot:'ercot',caiso:'caiso',fi:'finland',ca_on:'ontario',sa:'saudi-arabia',es:'spain'};
-export const historyInvestors=['infraFund','strategic','foreignFirstTimer','developer'];
+export const historyInvestors=['infraFund'];
 const cache=new Map();
 export async function expectedHistory(id){
   const owner=id.startsWith('jp_')?'jp':id;

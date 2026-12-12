@@ -132,3 +132,37 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+.fund-filter {display:inline-flex;align-items:center;gap:12px;margin:2px 0 16px;color:var(--ix-body);font-size:.94rem}
+.fund-filter select {background:var(--ix-paper,white);color:var(--ix-ink);border:1px solid var(--ix-line);padding:9px;border-radius:var(--r-sm)}
+.fund-hurdle {font-variant-numeric:tabular-nums;min-width:0;line-height:1.45;white-space:normal}
+.fund-hurdle strong,.fund-operating b {display:block;font-size:1.08rem;line-height:1.4;font-weight:var(--fw-medium)}
+.fund-rtb,.fund-target-detail,.fund-gap,.fund-operating small{display:block;font-size:.8rem;line-height:1.55}
+.fund-gap{font-weight:var(--fw-medium)}
+.fund-operating{border-bottom:1px solid currentColor;padding-bottom:8px;margin-bottom:10px}
+.fund-target-detail summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:revert}
+.fund-target-detail a{color:inherit;text-decoration:underline}
+.fund-target-detail small{font-size:.78rem;display:block;white-space:normal}
+.ix-decision-strip small.fund-action{font-size:.91rem;line-height:1.55}
+.ix-selected-evidence .fund-hurdle{margin-block:10px}
+.ix-fund-next{line-height:1.65;max-width:43ch}
+.ix-market-page .ix-decision-panel{margin-top:12px}
+.ix-market-page .ix-market-intro{padding-block:15px}
+.ix-market-page .ix-decision-panel .ix-decision-strip{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.ix-market-page .ix-decision-panel [data-strip-element=target]{grid-column:1;grid-row:1}
+.ix-market-page .ix-decision-panel [data-strip-element=call]{grid-column:2/4;grid-row:1}
+.ix-market-page .ix-decision-panel [data-strip-element=debt]{grid-column:1}
+@media(max-width:720px){
+  .ix-market-page .ix-breadcrumb,.ix-market-page .ix-meta-bar,.ix-market-page .ix-market-intro .ix-eyebrow,.ix-market-intro .ix-actions,.ix-market-page .ix-market-controls button{display:none}
+  .ix-market-page .ix-market-intro{display:grid;grid-template-columns:1fr;gap:6px;padding:10px 0}
+  .ix-market-page .ix-market-intro h1{font-size:1.75rem}
+  .ix-market-page .ix-market-intro .ix-lead{margin:4px 0!important;font-size:1rem}
+  .ix-market-page .ix-market-controls{margin:0;display:flex;min-width:0}
+  .ix-market-page .ix-market-controls select{min-width:0;max-width:100%}
+  .ix-market-page .ix-decision-panel{padding:14px;margin-top:4px}
+  .ix-market-page .ix-decision-panel>h2{font-size:1.12rem}
+  .ix-market-page .ix-decision-panel .ix-decision-strip{display:flex;flex-direction:column;gap:10px;margin:6px 0;padding:8px 0}
+  .ix-market-page .ix-decision-panel [data-strip-element=target]{order:-1;width:100%}
+  .ix-market-page .ix-decision-panel [data-strip-element=target] dt{display:none}
+}
+@media print{.fund-target-detail::details-content{content-visibility:visible}}
