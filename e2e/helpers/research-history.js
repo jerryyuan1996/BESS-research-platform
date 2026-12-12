@@ -29,6 +29,9 @@ export async function expectCompleteHistory(page,id,locale){
     (block.blocks||block.cards||[]).forEach(check);
   }
   check(expected);expected.cards.forEach(check);
-  await expect(history.locator('.public-history-provenance a')).toHaveCount(2);
+  const source=history.locator('.public-history-provenance a');
+  await expect(source).toHaveCount(1);
+  await expect(source).toHaveAttribute('href','/markets/'+historySlugs[id]+'#sources');
+  await expect(source).toHaveText(lang?'市场资料来源 ↗':'Market sources ↗');
   return actual;
 }

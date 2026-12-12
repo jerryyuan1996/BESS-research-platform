@@ -43,7 +43,8 @@ function coverage(){for(const [id,slug] of Object.entries(slugs))test(id+' · fu
       await expect(overview.locator('.public-history,.public-logic,.public-condition')).toHaveCount(0);
       await expect(overview.locator('[data-date-kind=g1]')).toHaveCount(0);
       await expect(overview.locator('[data-date-kind=source-check]')).toHaveCount(0);
-      const order=await overview.evaluate(el=>['decision','bankable','revenue'].every(id=>{const target=document.getElementById(id);return !target||Boolean(el.compareDocumentPosition(target)&Node.DOCUMENT_POSITION_FOLLOWING);}));expect(order).toBe(true);
+      const order=await page.locator('#decision, #overview, #bankable, #revenue').evaluateAll(nodes=>nodes.map(el=>el.id));
+      expect(order).toEqual(['decision','overview','bankable','revenue']);
       const summary=await overview.locator('.market-overview-story').innerText();if(expectedOverview)expect(summary).toBe(expectedOverview);else expectedOverview=summary;
       await trigger.click();const dialog=page.locator('.public-story-dialog');await expect(dialog).toBeVisible();await expect(dialog.locator('[data-chapter=history].public-chapter')).toBeVisible();
       await expect(dialog).toHaveAttribute('data-market',id);await expect(dialog).toHaveAttribute('lang',locale);

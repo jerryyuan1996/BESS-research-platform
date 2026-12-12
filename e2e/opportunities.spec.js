@@ -91,7 +91,7 @@ test('overview reuses the full research and explains the mechanism without the d
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/markets/italy');
   await page.locator('.public-story-trigger').click();
-  await page.locator('.ix-story-dialog').getByRole('button',{name:'Full research ↗',exact:true}).click();
+  await page.locator('.ix-story-dialog').getByRole('button',{name:'Sources ↗',exact:true}).click();
   await expect(page.locator('.public-chapter[data-chapter=research]')).toBeVisible();
   await expect(page.locator('.ix-research-summary')).toHaveAttribute('aria-busy','false');
   await expect(page.locator('.ix-research-summary')).toContainText('House view');
