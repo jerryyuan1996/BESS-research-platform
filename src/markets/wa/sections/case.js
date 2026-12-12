@@ -11,9 +11,9 @@ import { sectionHead } from '../../../components/sectionHeader.js';
 import { mountInvestmentCase } from '../../../components/investmentCaseLoader.js';
 
 export const CASE_HEAD = [
-  ['Investment Case — who should enter, and by which route', '投资判断 — 谁应该进入，走哪条路径'],
-  ['The most secured revenue of any market here, and closed at origination to three of the four kinds of investor. The barrier is the size of the project and the security posted before revenue, not the return.',
-   '锁定收入为各市场之最，却在项目发起阶段对四类投资者中的三类关闭。门槛在于项目规模与产生收入前须提交的保证金，而非回报。'],
+  ['What the fund needs to check', '基金投资前要核实什么'],
+  ['Confirm the available stake and the security due before the site earns revenue.',
+   '核实可收购的股权比例，以及电站首次收款前需要提供的担保。'],
 ];
 
 export const ENTRY_HEAD = [

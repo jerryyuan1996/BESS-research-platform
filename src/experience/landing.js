@@ -8,7 +8,7 @@ import './landing.css';
 const percent=x=>(100*x).toFixed(2)+'%';
 const groups=[
   [['Who pays and for how long?', '谁付钱，能收几年？'], ['L1','L6']],
-  [['Can the site still compete when it opens?', '项目建好时，还有多少生意可做？'], ['L2','L3','L5','L7']],
+  [['When the battery starts operating, how much demand will be left?', '电站投运时，市场还需要多少储能？'], ['L2','L3','L5','L7']],
   [['Will cash after costs and tax meet the hurdle?', '扣掉成本和税，回报够吗？'], ['L4']],
 ];
 const labels={'enter-now':['Advance','优先推进'],opportunistic:['Situational','择机投入'],wait:['Watch','保持观察'],avoid:['Pass','暂缓投入'],research:['Research','继续研究'],'build-position':['Build position','提前布局'],'not-accessible':['Not accessible','暂不开放']};
@@ -19,7 +19,7 @@ function chart(rows) {
   const low=Math.min(...rows.flatMap(r=>[r.hold,r.target]),0);
   const pos=v=>100*(v-low)/(high-low)+'%';
   const box=h('section',{class:'fund-compare'},h('h2',{},L(['Does a higher return mean higher priority?', '回报越高，就越该先投吗？'])),
-    h('p',{class:'fund-legend'},L(['Ready to build · ● All-equity hold IRR  │ Fund hurdle','可开工参考项目 · ● 全股权持有回报  │ 基金目标值'])));
+    h('p',{class:'fund-legend'},L(['Ready to build · ● All-equity hold IRR  │ Fund target','可开工项目 · ● 全股权持有回报率  │ 基金目标回报率'])));
   const detail=h('div',{class:'fund-explain','aria-live':'polite'});
   function select(r) {
     for (const b of box.querySelectorAll('[data-fund-row]')) b.setAttribute('aria-pressed',String(b.dataset.fundRow===r.id));
@@ -35,7 +35,13 @@ function chart(rows) {
       h('span',{class:'fund-track','aria-hidden':'true',style:'--hold:'+pos(r.hold)+';--target:'+pos(r.target)+';--zero:'+pos(0)},h('i'),h('b')),
       h('span',{class:'fund-delta'},gap>=0?'+':'',gap.toFixed(2),L([' pp',' 个百分点']))));
   }
-  if(rows.length){box.append(detail);select(rows[0]);}
+  if(rows.length){
+    box.append(detail,h('p',{class:'fund-legend'},L([
+      'The dot shows the estimated internal rate of return (IRR) if the fund builds and holds the project without borrowing. The line marks the minimum return it requires. The gap is in percentage points.',
+      '圆点表示不借款、建设并长期持有电站的预期内部收益率（IRR），竖线表示基金要求的最低回报。两者相差多少，用百分点表示。'
+    ])));
+    select(rows[0]);
+  }
   return box;
 }
 function illustration(logic) {
@@ -70,16 +76,16 @@ export function renderLanding(container) {
     h('h1',{},lead?L(lead.name):L(['No market is ready to advance','暂无优先推进项目'])),
     lead?h('p',{class:'fund-focus'},L(labels[lead.call]),' · ',L(lead.label)):null,
     lead?h('p',{class:'landing-lead'},L(lead.play==='it-cap-4h' ?
-    ['An existing capacity contract could pay the project for being available. That makes the cash flow easier to assess, even when other markets show higher returns.',
-     '有早期容量合同的电站，只要按约保持可用，就能收取容量费。其他市场的测算回报虽高，基金更愿意先核实这笔能写进合同的收入。'] : lead.action)):null,
-    lead?h('p',{class:'fund-evidence'},L(evidence[lead.evidence]||evidence.thin),' · ',L(['Verify the contract before committing capital.','出资前核实合同。'])):null,
+    ['Start with sites that have an existing capacity contract. The project earns a fee for keeping capacity available. That payment is easier to assess than future trading income.',
+     '先看已取得早期容量合同的项目。电站按约保持可用，就能收取容量费。相比未来的电价差，这笔收入更容易核实。'] : lead.action)):null,
+    lead?h('p',{class:'fund-evidence'},L(evidence[lead.evidence]||evidence.thin),' · ',L(['Verify the contract and the right to transfer it.','出资前核实合同及其转让条件。'])):null,
     h('div',{class:'ix-actions'},link('/briefing',['Open fund brief →','查看基金简报 →'],'ix-button landing-enter'),
     link('/returns',['Compare markets','比较所有市场'],'ix-text-link'),link('/policy#event-watch',['Calendar','政策日历'],'ix-text-link')));
   const main=h('main',{id:'ix-main',class:'ix-container landing',tabindex:-1},
     h('section',{class:'landing-hero'},intro,chart(rows)),
     h('section',{class:'fund-overview'},h('h2',{},L(['How we set priorities','基金为什么这样排'])),
-      h('p',{},L([`Of ${total} markets, ${priced} have estimates. ${above} reference projects meet their hurdle. The fund would advance ${counts['enter-now']||0}. It also checks contract rights, grid access and how much it can invest.`,
-        `共 ${total} 个市场，${priced} 个可以测算回报，${above} 个参考项目达到目标。基金优先推进 ${counts['enter-now']||0} 个，还要看合同能否转让、并网能否落实，以及基金能投多少。`])),
+      h('p',{},L([`We can estimate returns in ${priced} of ${total} markets. ${above} reference projects meet their return target. The fund would advance ${counts['enter-now']||0} after considering contract rights, grid access and the size of the stake available.`,
+        `${total} 个市场中有 ${priced} 个可以测算回报，${above} 个参考项目达到目标。再考虑合同能否转让、并网能否落实和可收购的股权比例，基金优先推进 ${counts['enter-now']||0} 个。`])),
       h('div',{class:'fund-counts'},Object.entries(labels).filter(([k])=>counts[k]).map(([key,title])=>link('/returns?call='+key,[title[0]+' · '+counts[key],title[1]+' · '+counts[key]],'fund-count')))),
     h('section',{id:'investment-logics',class:'landing-framework'},h('h2',{},L(['How a battery earns its return','一座储能电站如何赚钱'])),
       h('p',{class:'framework-intro'},L(['Start with these three questions. Expand any step to compare the evidence across markets.','从三个问题开始。展开每一步，可以比较各市场的证据。'])),

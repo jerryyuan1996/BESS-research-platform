@@ -28,7 +28,7 @@ test('GB reads all thirteen approved shots in both languages with the operating-
   await dialog.locator('[data-shot=gb-05]').screenshot({path:info.outputPath('gb-chart-en.png')});
   await dialog.getByRole('button',{name:'Switch to Chinese'}).click();
   await expect(dialog.locator('[data-shot=gb-01] h4')).toHaveText(story.chapters[0].shots[0].question[1]);
-  await expect(dialog.locator('[data-shot=gb-06] .ix-marker')).toHaveText(/证据单薄/);
+  await expect(dialog.locator('[data-shot=gb-06] .ix-marker')).toHaveText(/证据有限/);
   await expect(dialog.locator('.gb-opening-basis')).toHaveText('所示回报为新建项目情景');
   await expect(dialog.locator('[data-chart=Chart-GB-FILL]')).toHaveAttribute('data-mode','observed');
   await dialog.locator('[data-shot=gb-05]').screenshot({path:info.outputPath('gb-chart-zh.png')});

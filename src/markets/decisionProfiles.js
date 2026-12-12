@@ -54,7 +54,7 @@ const profile = config => Object.freeze({
 export const MARKET_DECISION_PROFILES = {
   wa: profile({
     confidenceScore: 7,
-    consensus: { status:'aligned', summary:['Constructive only with confirmed Capacity Credits, NAQ/access rights and a zero-or-negative merchant downside.', '仅在容量信用、NAQ/接入权落实并采用零或负市场化下行情景时保持建设性。'], sources:['AEMO WEM ESOO 2026', 'ERA BRCP final determination 2026', 'IC consolidated review'] },
+    consensus: { status:'aligned', summary:['Confirm the site’s capacity credits and network access quantity (NAQ). Test whether the investment still works if trading earns nothing or loses money.', '先核实站点的容量额度和可用网络接入量（NAQ），再测算交易收入为零或出现亏损时，项目能否达到投资要求。'], sources:['AEMO WEM ESOO 2026', 'ERA BRCP final determination 2026', 'IC consolidated review'] },
     currentUpdate: ['The 2028-29 benchmark price is A$488,500/MW (ERA final, 13 March 2026), not the A$491,700 draft. RCM scarcity is credible; merchant, FCESS, O&M and NAQ inputs remain modelled and access value depends on reinforcement timing.', '2028-29年基准价为每MW A$488,500（ERA最终裁定，2026年3月13日），而非草案的A$491,700。RCM稀缺性可信；市场化、FCESS、运维及NAQ仍属模型输入，接入价值取决于增容时点。'],
     investmentGate: ['Confirmed Capacity Credits', 'Confirmed NAQ and access rights', 'Merchant downside at zero or below'],
     revenueEvidence: {
@@ -68,7 +68,7 @@ export const MARKET_DECISION_PROFILES = {
   }),
   nem: profile({
     confidenceScore: 6,
-    consensus: { status:'more_bullish', summary:['The dashboard remains more generous than the current merchant tape; no merchant-only approval.', '看板仍较当前市场化行情乐观；不批准纯市场化项目。'], sources:['AEMO QED Q2 2026', 'IC consolidated review'] },
+    consensus: { status:'more_bullish', summary:['The model assumes higher trading revenue than recent market data suggest. The fund needs a contract before it can proceed.', '近期市场数据低于模型假设。基金要求有合同收入支持，不能只靠市场交易。'], sources:['AEMO QED Q2 2026', 'IC consolidated review'] },
     currentUpdate: ['CIS/toll terms are private; the modelled floor is a proxy and recent merchant conditions should size the downside. Tender 10 is reported as the last NEM dispatchable round, and the successor (ESEM) is at draft-legislation stage with a first round indicatively late 2027.', 'CIS/租赁条款属私有；模型保底为代理值，下行情景应以近期市场化水平定标。第10轮据报为最后一轮NEM可调度电源招标，后继机制（ESEM）尚处立法草案阶段，首轮采购暂定于2027年底。'],
     currentRunRateFactor: 0.32,
     investmentGate: ['Executed CIS or toll terms', 'Site-specific MLF', 'Curtailment evidence', 'Low-case debt sizing'],
@@ -83,7 +83,7 @@ export const MARKET_DECISION_PROFILES = {
   }),
   gb: profile({
     confidenceScore: 8,
-    consensus: { status:'aligned', summary:['Location, final de-rating, TNUoS and dispatch execution determine value.', '位置、最终折减、TNUoS及调度执行决定价值。'], sources:['NESO', 'Ofgem', 'IC consolidated review'] },
+    consensus: { status:'aligned', summary:['The site’s value depends on location, how much capacity qualifies for payment, transmission charges (TNUoS) and how the battery is dispatched.', '站点价值取决于位置、最终获认可的付费容量、输电网使用费（TNUoS）和电池的调度方式。'], sources:['NESO', 'Ofgem', 'IC consolidated review'] },
     currentUpdate: ['TNUoS reform restores a cost-side locational signal by 2029; node/GSP BM capture remains the project gate.', 'TNUoS改革将在2029年前恢复成本侧位置信号；节点/GSP平衡机制捕获仍是项目门槛。'],
     currentRunRateFactor: 1,
     investmentGate: ['Node/GSP BM evidence', 'Final de-rating input', 'Dispatch-performance evidence', 'TNUoS sensitivity'],
@@ -98,7 +98,7 @@ export const MARKET_DECISION_PROFILES = {
   }),
   de: profile({
     confidenceScore: 6,
-    consensus: { status:'more_bullish', summary:['The merchant seed is above current consensus; underwrite a toll or the low case.', '市场化种子值高于当前共识；应按租赁或低情景承销。'], sources:['Bundesnetzagentur', 'IC consolidated review'] },
+    consensus: { status:'more_bullish', summary:['The model’s trading assumption is above market estimates. Assess the project using a signed tolling agreement or the downside case.', '模型假设的交易收入高于市场预期。应按已签署的容量租赁合同评估，或采用下行情景测算。'], sources:['Bundesnetzagentur', 'IC consolidated review'] },
     currentUpdate: ['Storage can access the May 2027 StromVKG round without a long-duration test, and the scheme\'s EU state-aid approval was reported on 2 September 2026. The grid-fee waiver expires in August 2029; the regulator\'s final draft (6 August 2026) keeps 20-year relief for projects with FID before its decision.', '储能可参加2027年5月无长时要求的StromVKG轮次，该机制的欧盟国家援助批准已于2026年9月2日见诸报道。电网费豁免于2029年8月到期；监管机构的最终草案（2026年8月6日）为在其决定前完成投资决策的项目保留20年减免。'],
     currentRunRateFactor: 0.55,
     investmentGate: ['Strong connection', 'Executed toll or evidenced low case', '2030 saturation stress', 'Grid-fee and gas sensitivity'],
@@ -112,7 +112,7 @@ export const MARKET_DECISION_PROFILES = {
   }),
   it: profile({
     confidenceScore: 8,
-    consensus: { status:'more_bullish', summary:['The blended 4-hour headline is richer than current 6-hour-plus MACSE commentary; compare by route and zone.', '混合的4小时标题回报高于当前6小时以上MACSE市场评论；应按路径与区域比较。'], sources:['Terna MACSE results', 'IC consolidated review'] },
+    consensus: { status:'more_bullish', summary:['An earlier capacity contract can pay a four-hour battery for staying available. Compare it with longer-duration MACSE projects separately, taking account of the bidding zone and payment terms.', '早期容量合同可按电站的可用容量付费。比较四小时容量市场项目和放电时间更长的 MACSE 项目时，要分别核对所在电价区和付费条件。'], sources:['Terna MACSE results', 'IC consolidated review'] },
     currentUpdate: ['MACSE cleared at 35% of cap with 6.6–6.7 hour winning duration; a 4-hour asset is not the representative winning product. The second auction (24 November 2026) carries a lower cap of €27,000/MWh/yr.', 'MACSE以封顶价35%出清，中标平均时长6.6–6.7小时；4小时资产并非代表性中标产品。第二次拍卖（2026年11月24日）的上限降至每MWh每年€27,000。'],
     currentRunRateFactor: 0.9,
     investmentGate: ['Executed MACSE award or separately evidenced toll', 'Zone-specific transmission stress', 'Current-vintage de-rating', 'Route-specific economics'],
@@ -126,7 +126,7 @@ export const MARKET_DECISION_PROFILES = {
   }),
   ie: profile({
     confidenceScore: 7,
-    consensus: { status:'stale', summary:['Transition date withdrawn: the TSOs said in June 2026 that May 2027 DASSA go-live is not feasible and have set no new date; the DS3 long-stop remains 30 September 2027.', '过渡日期已撤回：输电运营商于2026年6月表示2027年5月DASSA上线不可行，且未给出新日期；DS3最终截止日仍为2027年9月30日。'], sources:['EirGrid/SONI notices', 'IC consolidated review'] },
+    consensus: { status:'stale', summary:['In June 2026 the grid operators withdrew the May 2027 start date for DASSA. They have yet to confirm a new date. The DS3 deadline remains 30 September 2027.', '输电运营商已于 2026 年 6 月撤回 DASSA 原定于 2027 年 5 月启动的安排，新日期尚未确定。DS3 的最终截止日仍为 2027 年 9 月 30 日。'], sources:['EirGrid/SONI notices', 'IC consolidated review'] },
     currentUpdate: ['A gap between the DS3 long-stop and DASSA go-live is now possible, and the TSOs say a further DS3 gate may not be practical. The DS3 bridge changes 2026–27 cash flow; DASSA/FASS competitive procurement should not inherit legacy tariffs.', 'DS3最终截止日与DASSA上线之间现已可能出现空档，且输电运营商表示再开一轮DS3并不现实。DS3过渡影响2026–27现金流；DASSA/FASS竞争采购不应沿用历史费率。'],
     currentRunRateFactor: 1,
     investmentGate: ['Four-hour capacity-backed case', 'DASSA bridge terms', 'Policy-timeline sensitivity', 'Wholesale capture evidence'],
@@ -149,7 +149,7 @@ export const MARKET_DECISION_PROFILES = {
   ca_on: profile({
     reviewDate: '2026-10-23',
     confidenceScore: 7,
-    consensus: { status:'aligned', summary:['A system-operator contract for twenty years with market revenue retained; the open questions are the trading level and holding eight hours of tested capacity for the term.', '系统运营商提供二十年合同且保留市场收入；待解问题为交易收入水平及全期维持八小时测试容量。'], sources:['IESO LT2(c-1) Contract and RFP', 'IESO LT2(c-1) results', 'IESO day-ahead price reports'] },
+    consensus: { status:'aligned', summary:['The operator offers a twenty-year contract and the project keeps its trading revenues. Check achievable trading income and whether the battery can pass eight-hour capacity tests throughout the term.', '电力系统运营商提供二十年合同，项目还可保留市场交易收入。要核实实际能赚取的交易收入，以及合同期内电池能否持续通过八小时容量测试。'], sources:['IESO LT2(c-1) Contract and RFP', 'IESO LT2(c-1) results', 'IESO day-ahead price reports'] },
     currentUpdate: ['Window 1 cleared three eight-hour batteries at C$527.20–614.47/MW-Business Day (weighted C$563.48). Window 2 drafts, posted 9 October 2026, keep the terms and move the milestone to 1 May 2032; target MW and dates are blank.', '窗口1以每MW工作日527.20–614.47加元（加权563.48加元）授予三个八小时储能项目。2026年10月9日发布的窗口2草案保留条款，并将里程碑推至2032年5月1日；目标容量与日程尚未确定。'],
     investmentGate: ['Window-2 award at a supported price', 'Tested capacity held above 85% for the term', 'CT-ITC eligibility confirmed', 'Trading re-read on a full year'],
     revenueEvidence: {
@@ -169,7 +169,7 @@ export const MARKET_DECISION_PROFILES = {
   es: profile({
     reviewDate: '2026-10-29',
     confidenceScore: 6,
-    consensus: { status:'aligned', summary:['A solar evening spread a four-hour battery is built for, a fleet that is still tiny, and a capacity market in law with no auction yet. The open questions are how fast the fleet arrives and what the first auction pays.', '四小时储能正对应的光伏晚间价差、规模仍极小的储能机组，以及已立法但尚未拍卖的容量市场。待解问题为机组增长速度与首次拍卖价格。'], sources:['OMIE day-ahead prices 2023–2026', 'BOE Order TED/966/2026', 'MITECO PINALM award'] },
+    consensus: { status:'aligned', summary:['A four-hour battery can shift solar output into the evening. Track how quickly competing batteries come online and what the first capacity auction will pay.', '四小时电池可将白天的光伏电量移至晚间出售。需跟踪其他储能项目的投运速度，以及首轮容量拍卖能带来多少收入。'], sources:['OMIE day-ahead prices 2023–2026', 'BOE Order TED/966/2026', 'MITECO PINALM award'] },
     currentUpdate: ['A 4-hour battery earned €111.3k/MW on 2025 day-ahead prices and 2026 is running 43% higher. The capacity market was created on 18 September 2026; the first auction is expected in Q1 2027 with firmness coefficients still unset.', '四小时储能按2025年日前电价收入为每MW 11.13万欧元，2026年至今高出43%。容量市场于2026年9月18日设立；首次拍卖预计于2027年一季度举行，可靠性系数尚未确定。'],
     investmentGate: ['Fleet path re-read on REE counts', 'First capacity auction and battery firmness', 'Balancing prices from REE', 'Connection right at a node with capacity'],
     revenueEvidence: {
@@ -183,7 +183,7 @@ export const MARKET_DECISION_PROFILES = {
   sa: profile({
     reviewDate: '2026-10-29',
     confidenceScore: 3,
-    consensus: { status:'stale', summary:['A state buyer, a fifteen-year availability fee and no merchant leg: the structure an infrastructure fund wants. The price is not published, so no return can be shown.', '国有买方、十五年可用性付费且无市场化收入：正是基础设施基金所需的结构。价格未公布，因此无法展示回报。'], sources:['SPPC Group 1 award, Aug 2026', 'Saudi Energy / ACWA Power disclosure', 'MEED, Group 2'] },
+    consensus: { status:'stale', summary:['The state buyer pays for availability over fifteen years. The project takes no trading risk under this structure. Without the fee schedule the fund cannot estimate a return.', '国有买方按可用率付费，期限十五年。项目收入无需依赖市场交易。费率尚未公开，暂时无法测算回报。'], sources:['SPPC Group 1 award, Aug 2026', 'Saudi Energy / ACWA Power disclosure', 'MEED, Group 2'] },
     currentUpdate: ['The second round has a published shortlist. Confirm the winning consortium and signed storage services fee schedule before modelling income.', '第二批已公布资格名单。取得中标通知和储能服务协议的费率表后，再测算收入。'],
     currentRunRateFactor: 0.5,
     investmentGate: ['SSA price disclosed', 'SSA indexation and payment formula', 'Consortium seat in an SPPC round', 'Dividend withholding and treaty relief'],
@@ -198,7 +198,7 @@ export const MARKET_DECISION_PROFILES = {
   }),
   fi: profile({
     confidenceScore: 3,
-    consensus: { status:'stale', summary:['Structure verified against Fingrid and the Energy Authority; reserve revenue withheld pending a saturation measure. Not comparable to a market with complete economics.', '市场结构已依据Fingrid与能源局核验；备用收入在饱和度指标建立前暂缓发布。不可与经济性完整的市场直接比较。'], sources:['Fingrid power system reserves', 'Energy Authority national report'] },
+    consensus: { status:'stale', summary:['Check the guaranteed minimum payment and the right to connect. Test how lower reserve prices would affect the income above that minimum.', '先核实合同保底金额和并网权，再测算备用服务价格下降后，保底以外还能获得多少收入。'], sources:['Fingrid power system reserves', 'Energy Authority national report'] },
     currentUpdate: ['The case needs eligible-versus-procured reserve MW by product, the Fingrid open-data licence resolved, and a captured-spread backtest on 15-minute settlement.', '该案例需要分品种的合格容量与采购容量对比、明确Fingrid开放数据许可条款，以及基于15分钟结算的捕获价差回测。'],
     currentRunRateFactor: 0.5,
     investmentGate: ['Reserve saturation measure', 'Fingrid data licence', 'Contracted connection right', '15-minute captured-spread backtest'],
@@ -212,7 +212,7 @@ export const MARKET_DECISION_PROFILES = {
   }),
   ro: profile({
     confidenceScore: 4,
-    consensus: { status:'more_bullish', summary:['High opportunity / low evidence confidence; observed prices and spreads are not captured project revenue.', '高机会/低证据置信度；已观测价格与价差并非项目捕获收入。'], sources:['OPCOM FY2025', 'IC consolidated review'] },
+    consensus: { status:'more_bullish', summary:['Published prices show a trading opportunity. Check the site’s actual earnings and obtain a binding revenue floor before making an offer.', '公开电价和价差显示存在交易机会。报价前还要核实电站实际赚取的收入，并取得有约束力的收入保底条款。'], sources:['OPCOM FY2025', 'IC consolidated review'] },
     currentUpdate: ['The €150m storage grant deadline was extended to 15 November 2026. Verify the named beneficiary, transfer consent and a binding floor. Stress-test reserve prices and realised trading margins.', '1.5 亿欧元储能补助申报延期至 2026 年 11 月 15 日。核对受益人、转让同意和保底合同，并对备用价格和实际交易价差做压力测试。'],
     currentRunRateFactor: 0.7,
     investmentGate: ['Named grant award', 'Captured-spread backtest', 'Balancing prequalification', 'Rapid FCR saturation downside'],
@@ -254,7 +254,7 @@ export const MARKET_DECISION_PROFILES = {
   }),
   jp_kyushu: profile({
     confidenceScore: 5,
-    consensus: { status:'stale', summary:['LTDA Round 3 is final and stricter; Kyushu requires actual award and curtailment-access evidence.', 'LTDA第三轮已最终确定且更严格；九州需要实际中标及弃电接入证据。'], sources:['OCCTO LTDA Round 3', 'IC consolidated review'] },
+    consensus: { status:'stale', summary:['The third LTDA round has closed under tighter rules. Verify the Kyushu site’s award, grid access and curtailment conditions.', '长期脱碳电源拍卖（LTDA）第三轮已经结束，规则有所收紧。核实九州项目的中标文件、并网权和限电条件。'], sources:['OCCTO LTDA Round 3', 'IC consolidated review'] },
     currentUpdate: ['Derived LTDA payment is not secured; curtailment charging access and connection quality determine the regional case.', '衍生LTDA付费并非已锁定；弃电充电接入及并网质量决定区域案例。'],
     currentRunRateFactor: 0.9,
     investmentGate: ['Actual CRA price', 'Charge/discharge rights', 'Curtailment-access evidence', 'Sourcing compliance'],
@@ -262,7 +262,7 @@ export const MARKET_DECISION_PROFILES = {
   }),
   jp_hokkaido: profile({
     confidenceScore: 4,
-    consensus: { status:'stale', summary:['LTDA Round 3 is final and stricter; long interconnector runway does not replace weak project connection evidence.', 'LTDA第三轮已最终确定且更严格；长期互联通道窗口不能替代薄弱的项目并网证据。'], sources:['OCCTO LTDA Round 3', 'IC consolidated review'] },
+    consensus: { status:'stale', summary:['The third LTDA round has closed under tighter rules. Future interconnector upgrades do not guarantee a grid connection for the Hokkaido site.', '长期脱碳电源拍卖（LTDA）第三轮已经结束，规则有所收紧。跨区联络线未来即便扩容，北海道项目仍需单独取得并网权。'], sources:['OCCTO LTDA Round 3', 'IC consolidated review'] },
     currentUpdate: ['Watch only unless an awarded CRA and unusually strong connection evidence remove regional risk.', '除非已获CRA且并网证据异常强，否则仅观察。'],
     currentRunRateFactor: 0.9,
     investmentGate: ['Awarded CRA', 'Strong connection evidence', 'Sourcing compliance', 'Regional captured-price backtest'],
@@ -270,7 +270,7 @@ export const MARKET_DECISION_PROFILES = {
   }),
   pjm: profile({
     confidenceScore: 7,
-    consensus: { status:'aligned', summary:['Near-term scarcity is published; the annual capped clearing must not become a 15-year secured curve.', '近期稀缺性已公开；年度封顶出清不得被视为15年锁定曲线。'], sources:['PJM 2028/29 BRA', 'IC consolidated review'] },
+    consensus: { status:'aligned', summary:['Recent auction results show tight supply. An annual auction clearing at the cap gives no assurance of fifteen years of payments at that price.', '近期拍卖结果显示供应偏紧。一次年度拍卖以价格上限成交，并不能保证未来十五年都能按这个价格收款。'], sources:['PJM 2028/29 BRA', 'IC consolidated review'] },
     currentUpdate: ['The 2028/29 auction cleared at the $325/MW-day cap and was 6,831 MW short; the December 2026 auction for 2029/30 is capped at $337.83. FERC suspended the Reliability Backstop filing to 28 February 2027. Accreditation and collar expiry remain separate scenarios.', '2028/29拍卖以每MW每日325美元上限出清并短缺6,831MW；2026年12月举行的2029/30拍卖上限为337.83美元。FERC已将可靠性兜底采购申请中止至2027年2月28日。核证变化与上下限终止须分别建模。'],
     currentRunRateFactor: 0.9,
     demandShockFactor: 1.35,
@@ -285,7 +285,7 @@ export const MARKET_DECISION_PROFILES = {
   }),
   ercot: profile({
     confidenceScore: 5,
-    consensus: { status:'aligned', summary:['The toll-versus-index disagreement remains unresolved; no merchant approval and no secured label for the toll proxy.', '租赁与指数分歧仍未解决；不批准纯市场化项目，租赁代理值不得标为已锁定。'], sources:['Modo/Enverus public analysis', 'IC consolidated review'] },
+    consensus: { status:'aligned', summary:['Tolling prices and market indices point to different returns. The fund requires a contract. A modelled rental fee counts as secured revenue only once the agreement is signed.', '容量租赁报价和市场指数对应的回报仍有差异。基金要求有合同支持，租赁费只有在合同签署后才能视为已锁定收入。'], sources:['Modo/Enverus public analysis', 'IC consolidated review'] },
     currentUpdate: ['The $90,240/MW-year toll is a market-value proxy; the large-load queue, now about 474 GW, is an explicit upside scenario, not base revenue — and data-centre interconnections have been paused for audit since 3 August 2026. June 2026 fleet revenue was a record-low $1.11/kW-month.', '每MW年90,240美元租赁为市场价值代理；大负荷排队现约474GW，为明确上行情景，并非基准收入 — 且自2026年8月3日起数据中心并网因审计而暂停。2026年6月机组收入创每kW月1.11美元的历史新低。'],
     currentRunRateFactor: 1,
     demandShockFactor: 1.6,

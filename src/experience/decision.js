@@ -17,14 +17,14 @@ export const marginText = (row, basis = 'hold') => {
 		? ['Not assessed', '未检验']
 		: [
 				(d >= 0 ? '+' : '') + (d * 100).toFixed(2) + ' pp vs target' + (d >= 0 && d < 0.005 ? ' · thin margin' : ''),
-				'较目标' + (d >= 0 ? '+' : '') + (d * 100).toFixed(2) + '个百分点' + (d >= 0 && d < 0.005 ? ' · 余量薄' : ''),
+				(d === 0 ? '与目标持平' : (d > 0 ? '高于目标 ' : '低于目标 ') + Math.abs(d * 100).toFixed(2) + ' 个百分点') + (d > 0 && d < 0.005 ? ' · 余量较小' : ''),
 			];
 };
 export function availability(row) {
 	return row.market.comparison.engineReady === false
 		? [
-				'Return withheld: the SSA payment is unpublished. Obtain price, payment formula and availability terms before pricing.',
-				'回报暂不能测算：SSA合同付费未公开。定价前须取得价格、付费公式与可用性条款。',
+				'The contracted payment is unpublished. To estimate a return, check the fee schedule, payment formula and availability requirements in the storage services agreement (SSA).',
+				'储能服务协议（SSA）的费率尚未公开。取得费率、付款公式及可用率要求后，才能测算回报。',
 			]
 		: ['Reference case. Verify the project documents before pricing.', '参考投资情景；项目文件仍待核验。'];
 }
@@ -64,21 +64,21 @@ export function basisNote(row) {
 		L(
 			i
 				? [
-						'Model: RTB closing · ' +
+						'The model starts at acquisition of the ready-to-build project (RTB) · ' +
 							i.lifeYears +
 							' operating years · nominal after project tax · project-rights price ' +
 							money(i.purchasePricePerMW, i.currency) +
-							'/MW; construction remains payable. Recommended entry: ' +
+							'/MW. Construction costs are additional. Recommended entry · ' +
 							L(
 								STAGE_LABEL[row.stage] ||
 									(row.stage === 'co-invest' ? ['Co-investment', '共同投资'] : null) || ['Research', '研究中'],
 							) +
 							'.',
-						'测算：RTB交割起算 · ' +
+						'从具备开工条件（RTB）时收购项目算起 · ' +
 							i.lifeYears +
-							'年运营 · 税后名义 · 项目权利对价' +
+							' 年运营期 · 项目税后名义回报 · 项目权收购价 ' +
 							money(i.purchasePricePerMW, i.currency) +
-							'/MW，另需支付建设投入。建议进入方式：' +
+							'/MW，另计建设成本。建议投资方式为' +
 							L(
 								STAGE_LABEL[row.stage] ||
 									(row.stage === 'co-invest' ? ['Co-investment', '共同投资'] : null) || ['Research', '研究中'],
@@ -92,7 +92,7 @@ export function basisNote(row) {
 export function decisionReasons(row, compact = false) {
 	const d = row.decision || {},
 		box = h('div', { class: 'ix-decision-reasons' });
-	if (d.reason) box.append(h('p', {}, h('strong', {}, L(['Why this priority: ', '优先级依据：'])), L(d.reason)));
+	if (d.reason) box.append(h('p', {}, h('strong', {}, L(['Why this ranks here · ', '排序依据 · '])), L(d.reason)));
 	const gates = commitmentGates(row).slice(0, compact ? 1 : 3);
 	if (gates.length)
 		box.append(
@@ -104,16 +104,16 @@ export function decisionReasons(row, compact = false) {
 			),
 		);
 	if (!compact && d.counterpoint)
-		box.append(h('p', {}, h('strong', {}, L(['What limits conviction: ', '限制判断的因素：'])), L(d.counterpoint)));
+		box.append(h('p', {}, h('strong', {}, L(['What could go wrong · ', '主要风险 · '])), L(d.counterpoint)));
 	if (!compact)
 		box.append(
 			h(
 				'small',
 				{},
-				L(['View reviewed: ', '观点复核：']),
+				L(['Last reviewed · ', '上次复核 · ']),
 				d.asOf || '—',
 				' · ',
-				L(['Review due: ', '下次复核：']),
+				L(['Next review · ', '下次复核 · ']),
 				d.reviewBy || '—',
 			),
 		);

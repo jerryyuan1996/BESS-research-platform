@@ -51,7 +51,7 @@ const tag = callTag;
    return, the debt ratio and the 5-year-sale test sit beside it, and the target
    test is two-layered: all-equity against the target, levered against target + 2. */
 const HOLD_LABEL = ['All-equity IRR (hold)', '全股权持有 IRR'];
-const LEVERED_LABEL = ['Levered equity IRR', '杠杆后股权IRR'];
+const LEVERED_LABEL = ['Levered equity IRR', '杠杆后股权 IRR'];
 const testText = (t) =>
 	!t
 		? ['—', '—']
@@ -60,11 +60,24 @@ const testText = (t) =>
 			: t.basis === 'levered'
 				? ['Meets target with debt', '加杠杆后达标']
 				: ['Below target both ways', '两种口径均未达标'];
+// Both views use the loan model's coverage assumptions, including cases with no contracted revenue.
+const coverage = (l, compact) => {
+	const parts = [
+		[l.contractedDSCR, ['contracted', '合同收入']],
+		[l.merchantDSCR, ['merchant', '市场交易收入']],
+	].filter(([value]) => Number.isFinite(value));
+	if (!parts.length) return ['', ''];
+	const ratios = parts.map(([v]) => v.toFixed(2)).join('/');
+	return compact
+		? [' · DSCR ' + ratios + '×', ' · 偿债覆盖倍数 ' + ratios + ' 倍']
+		: [' · DSCR ' + parts.map(([v,label]) => label[0] + ' ' + v.toFixed(2) + '×').join(', '),
+		   ' · 偿债覆盖倍数要求（' + parts.map(([v,label]) => label[1] + ' ' + v.toFixed(2) + ' 倍').join('，') + '）'];
+};
 const debtText = (inv) =>
 	inv?.leverage
 		? [
-				`Debt ${share(inv.leverage.gearing)} of capex · ${inv.leverage.contractedDSCR ? inv.leverage.contractedDSCR.toFixed(2) + 'x contracted, ' : ''}2.00x merchant`,
-				`债务占资本开支${share(inv.leverage.gearing)} · ${inv.leverage.contractedDSCR ? '合同' + inv.leverage.contractedDSCR.toFixed(2) + '倍、' : ''}市场2.00倍`,
+				`Debt covers ${share(inv.leverage.gearing)} of capital costs${coverage(inv.leverage,false)[0]}`,
+				`贷款占建设投资的 ${share(inv.leverage.gearing)}${coverage(inv.leverage,false)[1]}`,
 			]
 		: ['No debt sized', '未测算债务'];
 const usText = (inv) =>
@@ -78,8 +91,8 @@ const usText = (inv) =>
 const debtShort = (inv) =>
 	inv?.leverage
 		? [
-				`Debt ${share(inv.leverage.gearing)} · DSCR ${inv.leverage.contractedDSCR ? inv.leverage.contractedDSCR.toFixed(2) + '/' : ''}2.00x`,
-				`债务${share(inv.leverage.gearing)} · 覆盖${inv.leverage.contractedDSCR ? inv.leverage.contractedDSCR.toFixed(2) + '/' : ''}2.00倍`,
+				`Debt ${share(inv.leverage.gearing)}${coverage(inv.leverage,true)[0]}`,
+				`贷款占比 ${share(inv.leverage.gearing)}${coverage(inv.leverage,true)[1]}`,
 			]
 		: ['No debt sized', '未测算债务'];
 const saleText = (row) => [

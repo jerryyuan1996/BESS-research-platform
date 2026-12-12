@@ -156,13 +156,17 @@ test('traceable calls cover every comparison case and matrix targets follow the 
     const keys=await strip.locator('[data-strip-element]').evaluateAll(nodes=>nodes.map(n=>n.dataset.stripElement));
   expect(keys.filter(k=>!['event','review'].includes(k))).toEqual(['call','target','debt','gate','evidence']);
   expect(new Set(keys).size).toBe(keys.length);
-  if(await strip.getAttribute('data-market')==='sa')
+  if(await strip.getAttribute('data-market')==='sa'){
     await expect(strip.locator('.ix-unpriced')).toContainText('Awaiting payment terms');
-  else await expect(strip.locator('.ix-target-build-up').last()).toContainText('Base rate');
+    await expect(strip.locator('[data-strip-element=debt]')).not.toContainText('N/M');
+  } else {
+    await expect(strip.locator('.ix-target-build-up').last()).toContainText('Base rate');
+    await expect(strip.locator('.fund-rtb')).toContainText('all-equity hold IRR');
+  }
   await expect(strip.locator('[data-strip-element=evidence]')).toContainText('Reassess when');
   }
   await expect(page.locator('[data-market-row=de] .ix-call-qualifier')).toHaveText(' · below target');
-  await expect(page.locator('[data-market-row=ro] .ix-call-qualifier')).toHaveText(' · at a price');
+  await expect(page.locator('[data-market-row=ro] .ix-call-qualifier')).toHaveText(' · subject to price');
   await expect(page.locator('[data-market-row=fi] .ix-call-qualifier')).toHaveText(' · clears target');
   await expect(page.locator('.ix-legend')).not.toContainText('capex');
   await expect(page.locator('.ix-point[data-market=ca_on] .ix-point-label')).not.toHaveText('CA_ON');

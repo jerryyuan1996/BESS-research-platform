@@ -124,7 +124,7 @@ function card(row){
       row.returnSignal ? row.returnSignal.evidence.map(quotation) : null,
       row.returnSignal ? h('div', { class: 'vb-sub' }, L([
         'A signal quoted from its publisher. It is not an underwriting number and nothing on this platform is computed from it.',
-        '此为引自发布方的参考信号，并非承销用数字，本平台不据此做任何计算。',
+        '这项数据来自发布方，仅供跟踪市场变化。平台未将它计入回报测算。',
       ])) : null),
 
     row.facts.length ? h('div', { class: 'sc-block' },

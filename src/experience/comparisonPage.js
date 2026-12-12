@@ -412,7 +412,7 @@ export function createComparisonRenderer(ui) {
 										},
 									},
 									name(row),
-									' · N/M',
+									L([' · Return not yet available (N/M)', ' · 暂无法测算回报（N/M）']),
 								),
 							),
 						),

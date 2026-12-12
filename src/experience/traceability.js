@@ -6,14 +6,14 @@ import { eventDue } from '../news/eventDates.js';
 const finite = Number.isFinite;
 export const QUALIFIER_LABEL = {
 	clears: ['clears target', '达到目标'],
-	price: ['at a price', '须按价格买入'],
+	price: ['subject to price', '买价不超过上限'],
 	below: ['below target', '低于目标'],
 };
 export const DEBT_LABEL = {
-	adds: ['Debt adds return', '债务提升回报'],
-	dilutes: ['Debt dilutes return', '债务摊薄回报'],
-	neutral: ['Debt leaves return unchanged', '债务未改变回报'],
-	unavailable: ['Debt effect not assessed', '债务影响未检验'],
+	adds: ['Borrowing raises equity IRR', '借款提高股权回报'],
+	dilutes: ['Borrowing lowers equity IRR', '借款降低股权回报'],
+	neutral: ['Borrowing leaves equity IRR unchanged', '借款前后股权回报相同'],
+	unavailable: ['Financing impact not yet assessed', '暂未测算融资影响'],
 };
 
 /** Classify the displayed case, without changing its stored investment call. */
