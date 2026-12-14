@@ -8,7 +8,7 @@ function coverage(){for(const id of historyOnly)test(id+' · existing history fo
   test.setTimeout(180000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/');
   for(const locale of ['en','zh'])for(const investor of historyInvestors){
-    await page.evaluate(({locale,investor})=>{localStorage.setItem('hub_lang',locale);localStorage.setItem('hub_lens',investor);},{locale,investor});
+    await page.evaluate(({locale,investor})=>{sessionStorage.setItem('hub_lang',locale);localStorage.setItem('hub_lens',investor);},{locale,investor});
     await page.goto('/markets/'+historySlugs[id]);
     await expectInvestorLayout(page,id,locale);
     const trigger=page.locator('.public-story-trigger');await expect(trigger).toBeVisible();
@@ -41,7 +41,7 @@ test.describe('landscape iPad full history',()=>{
     test.setTimeout(120000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto('/');
     for(const locale of ['en','zh']){
-      await page.evaluate(locale=>localStorage.setItem('hub_lang',locale),locale);
+      await page.evaluate(locale=>sessionStorage.setItem('hub_lang',locale),locale);
       await page.goto('/markets/'+slug);const trigger=page.locator('.public-story-trigger');await expect(trigger).toBeVisible();await trigger.tap();
       await expectCompleteHistory(page,id,locale);
       const body=page.locator('.public-story-body');

@@ -4,14 +4,14 @@
    with the legend, so a swatch is drawn with the class the drawing uses. */
 
 /* ---- the figure ----------------------------------------------------------- */
-.public-scene { margin:24px 0 0; border:1px solid #cdd7cc; border-radius:var(--r-lg); padding:16px; background:#f4f5ec; }
-.public-scene button { min-height:44px; font:inherit; font-size:var(--fs-xs); color:inherit; background:#fafbf6; border:1px solid #bdcdbf; border-radius:var(--r-sm); padding:9px 12px; cursor:pointer; }
-.public-scene button[aria-pressed=true] { background:#244f3d; color:#fff; border-color:#244f3d; }
+.public-scene { margin:24px 0 0; border:1px solid var(--rule); border-radius:var(--r-lg); padding:16px; background:var(--inset); }
+.public-scene button { min-height:44px; font:inherit; font-size:var(--fs-xs); color:inherit; background:var(--sheet); border:1px solid var(--rule); border-radius:var(--r-sm); padding:9px 12px; cursor:pointer; }
+.public-scene button[aria-pressed=true] { background:var(--raised-ui); color:var(--headline); border-color:var(--positive); }
 .public-scene button:disabled { opacity:.45; cursor:default; }
 .public-scene-head { margin:0 0 12px; }
 .public-chapter .public-scene-head p { margin:0; max-width:none; }
-.public-chapter p.public-scene-title { font:var(--fw-normal) var(--fs-2xl)/1.3 var(--ix-serif); color:#214e38; margin:2px 0 4px; }
-.public-chapter p.public-scene-disclosure { font-size:var(--fs-2xs); letter-spacing:.6px; color:#637463; }
+.public-chapter p.public-scene-title { font:var(--fw-normal) var(--fs-2xl)/1.3 var(--ix-serif); color:var(--positive); margin:2px 0 4px; }
+.public-chapter p.public-scene-disclosure { font-size:var(--fs-2xs); letter-spacing:.6px; color:var(--positive); }
 .public-sequence-picker,.public-scene-modes { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px; }
 .public-sequence-picker button { text-align:left; }
 .public-sequence-picker[hidden],.public-scene-stages[hidden],.public-scene-causes[hidden] { display:none; }
@@ -20,42 +20,42 @@
 
 /* ---- the step-through player ----------------------------------------------- */
 .k-seq-bar { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:12px 0 0; }
-.public-scene .k-seq-play { min-width:86px; background:#244f3d; color:#fff; border-color:#244f3d; }
+.public-scene .k-seq-play { min-width:86px; background:var(--raised-ui); color:var(--headline); border-color:var(--positive); }
 .k-seq-steps { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0 0 0 6px; padding:0; }
 .public-scene .k-seq-steps button { min-width:44px; padding:9px 0; border-radius:var(--r-pill); text-align:center; font-variant-numeric:tabular-nums; }
-.public-scene .k-seq-steps button.is-done { background:#dfe8d6; }
-.public-scene .k-seq-steps button[aria-current] { background:#244f3d; color:#fff; border-color:#244f3d; }
-.k-seq-count { margin-left:auto; font-size:var(--fs-2xs); color:#637463; }
-.k-seq-caption { margin:14px 0 0; padding:14px 18px; border-left:3px solid #244f3d; background:#fbfcf7; border-radius:0 var(--r-md) var(--r-md) 0; min-height:132px; }
+.public-scene .k-seq-steps button.is-done { background:var(--inset); }
+.public-scene .k-seq-steps button[aria-current] { background:var(--raised-ui); color:var(--headline); border-color:var(--positive); }
+.k-seq-count { margin-left:auto; font-size:var(--fs-2xs); color:var(--positive); }
+.k-seq-caption { margin:14px 0 0; padding:14px 18px; border-left:3px solid var(--positive); background:var(--sheet); border-radius:0 var(--r-md) var(--r-md) 0; min-height:132px; }
 .public-chapter .k-seq-caption p { margin:0; max-width:none; }
-.public-chapter p.k-seq-asks { font-size:var(--fs-2xs); text-transform:uppercase; letter-spacing:.04em; color:#806039; }
-.k-seq-title { margin:4px 0 6px; font:var(--fw-normal) var(--fs-xl)/1.35 var(--ix-serif); color:#18382c; }
+.public-chapter p.k-seq-asks { font-size:var(--fs-2xs); text-transform:uppercase; letter-spacing:.04em; color:var(--gold-ui); }
+.k-seq-title { margin:4px 0 6px; font:var(--fw-normal) var(--fs-xl)/1.35 var(--ix-serif); color:var(--positive); }
 .public-chapter p.k-seq-text { font-size:var(--fs-md); line-height:1.7; }
-.public-chapter p.k-seq-sources { margin-top:10px; font-size:var(--fs-2xs); line-height:1.6; color:#637463; }
+.public-chapter p.k-seq-sources { margin-top:10px; font-size:var(--fs-2xs); line-height:1.6; color:var(--positive); }
 .k-seq-sources a { text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
 
 /* ---- what the drawing shows now, and the switches --------------------------- */
 .public-scene-reading { list-style:none; margin:14px 0 0; padding:0; display:grid; gap:4px; font-size:var(--fs-sm); line-height:1.6; }
 .public-scene-reading li { padding-left:16px; position:relative; }
 .public-scene-reading li::before { content:''; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:#6f8f7a; }
-.public-scene-reading li[data-reading=payment] { margin-top:4px; padding:8px 12px 8px 26px; background:#eef1e3; border:1px solid #c9d6bf; border-radius:var(--r-md); font-weight:var(--fw-medium); }
+.public-scene-reading li[data-reading=payment] { margin-top:4px; padding:8px 12px 8px 26px; background:var(--caution); border:1px solid var(--rule); border-radius:var(--r-md); font-weight:var(--fw-medium); }
 .public-scene-reading li[data-reading=payment]::before { left:12px; background:#a37732; }
 .public-scene-stages { list-style:none; counter-reset:stage; display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0; padding:0; font-size:var(--fs-2xs); }
-.public-scene-stages li { counter-increment:stage; padding:6px 10px; border:1px solid #cdd7cc; border-radius:var(--r-pill); background:#fafbf6; }
-.public-scene-stages li::before { content:counter(stage) ' · '; color:#806039; }
-.public-scene-stages li[aria-current] { background:#244f3d; border-color:#244f3d; color:#fff; }
-.public-scene-stages li[aria-current]::before { color:#e9d9b6; }
+.public-scene-stages li { counter-increment:stage; padding:6px 10px; border:1px solid var(--rule); border-radius:var(--r-pill); background:var(--sheet); }
+.public-scene-stages li::before { content:counter(stage) ' · '; color:var(--gold-ui); }
+.public-scene-stages li[aria-current] { background:var(--raised-ui); border-color:var(--positive); color:var(--headline); }
+.public-scene-stages li[aria-current]::before { color:var(--copy); }
 .public-scene-causes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 0; }
-.public-cause { padding:12px 14px; border:1px solid #bfcdb8; border-radius:var(--r-md); background:#f9fbf4; }
-.public-cause strong { display:block; font-size:var(--fs-sm); color:#32543d; }
-.public-chapter .public-cause p { margin:6px 0 0; font-size:var(--fs-sm); line-height:1.6; color:#47664b; }
-.public-scene-switches { margin:16px 0 0; padding:12px 14px; border:1px dashed #b9c7b6; border-radius:var(--r-md); display:grid; gap:8px; }
-.public-chapter p.public-switch-note { margin:0; max-width:none; font-size:var(--fs-2xs); color:#637463; }
+.public-cause { padding:12px 14px; border:1px solid var(--rule); border-radius:var(--r-md); background:var(--sheet); }
+.public-cause strong { display:block; font-size:var(--fs-sm); color:var(--positive); }
+.public-chapter .public-cause p { margin:6px 0 0; font-size:var(--fs-sm); line-height:1.6; color:var(--positive); }
+.public-scene-switches { margin:16px 0 0; padding:12px 14px; border:1px dashed var(--rule); border-radius:var(--r-md); display:grid; gap:8px; }
+.public-chapter p.public-switch-note { margin:0; max-width:none; font-size:var(--fs-2xs); color:var(--positive); }
 .public-switch { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-.public-switch-label { min-width:118px; font-size:var(--fs-2xs); text-transform:uppercase; letter-spacing:.04em; color:#637463; }
+.public-switch-label { min-width:118px; font-size:var(--fs-2xs); text-transform:uppercase; letter-spacing:.04em; color:var(--positive); }
 
 /* ---- the legend ------------------------------------------------------------ */
-.k-layers { list-style:none; display:flex; flex-wrap:wrap; gap:6px 18px; margin:14px 0 0; padding:0; font-size:var(--fs-2xs); color:#4d5f50; }
+.k-layers { list-style:none; display:flex; flex-wrap:wrap; gap:6px 18px; margin:14px 0 0; padding:0; font-size:var(--fs-2xs); color:var(--positive); }
 .k-layers li { display:flex; align-items:center; gap:7px; }
 .k-legend-swatch { width:44px; height:18px; flex:none; }
 
@@ -63,7 +63,7 @@
 .public-parts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-top:14px; }
 .public-parts button { text-align:left; }
 .public-chapter p.public-hotspot-description { font-size:var(--fs-sm); line-height:1.6; min-height:44px; margin:13px 0; }
-.public-scene figcaption { font-size:var(--fs-2xs); color:#697b65; line-height:1.5; }
+.public-scene figcaption { font-size:var(--fs-2xs); color:var(--positive); line-height:1.5; }
 
 /* ---- the drawing: ground and existing equipment ------------------------------ */
 .public-land { fill:#dce5d3; stroke:#c5d1be; stroke-width:1; }
@@ -157,8 +157,8 @@
 .k-token-mark { fill:none; stroke:#5d4418; stroke-width:1.5; stroke-linecap:round; }
 .public-part-marker circle { fill:#fff7df;stroke:#6f7e52;stroke-width:1.2; }
 .public-part-marker.is-selected circle { fill:#244f3d; stroke:#244f3d; }
-.public-part-marker text { fill:#244b32;font-size:var(--fs-sm);font-weight:var(--fw-bold); }
-.public-part-marker.is-selected text { fill:#fff; }
+.public-part-marker text { fill:var(--positive);font-size:var(--fs-sm);font-weight:var(--fw-bold); }
+.public-part-marker.is-selected text { fill:var(--headline); }
 .public-equipment.is-muted { opacity:.25; }.public-equipment.is-selected { filter:drop-shadow(0 0 4px #c58b2d66); }
 .public-power-scene .k-label { font-size:var(--fs-xs); }
 

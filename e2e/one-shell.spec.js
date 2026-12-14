@@ -7,7 +7,7 @@ for (const lang of ['en', 'zh']) {
   test(`one shell: bilingual route titles and 375px layout (${lang})`, async ({ page }, testInfo) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.addInitScript(language => localStorage.setItem('hub_lang', language), lang);
+    await page.addInitScript(language => sessionStorage.setItem('hub_lang', language), lang);
     const titles = [];
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -50,7 +50,7 @@ for (const language of ['en', 'zh']) {
     test(`inline chart keyboard and exact table at 375px: ${slug} ${language}`,async({page},testInfo)=>{
       test.setTimeout(180_000);
       await page.setViewportSize({ width: 375, height: 812 });
-      await page.addInitScript(lang => localStorage.setItem('hub_lang', lang), language);
+      await page.addInitScript(lang => sessionStorage.setItem('hub_lang', lang), language);
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto('/markets/'+slug);

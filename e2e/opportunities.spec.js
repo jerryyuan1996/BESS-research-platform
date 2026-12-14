@@ -39,7 +39,7 @@ test('NEM small distribution inputs, evidence and effective cash flows are avail
 for (const language of ['en','zh']) {
   test('a reader avoided-works value prices as a scenario, and an unpriced case names its reason ('+language+')',async({page})=>{
     const zh=language==='zh', errors=[];page.on('pageerror',error=>errors.push(error.message));
-    await page.addInitScript(value=>localStorage.setItem('hub_lang',value),language);
+    await page.addInitScript(value=>sessionStorage.setItem('hub_lang',value),language);
     await page.goto('/investment-lab?opportunity=nem-sub5');
     await page.locator('.lab-ctl').first().getByRole('button',{name:/NEM/}).click();
     await page.locator('.acq-special-workbench > summary').click();

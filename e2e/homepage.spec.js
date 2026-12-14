@@ -4,7 +4,7 @@ import { loadMarketOutlook } from '../src/marketOutlook/load.js';
 for (const lang of ['en', 'zh']) {
   test(`fund framework links all seven questions to a single brief (${lang})`, async ({ page }) => {
     test.setTimeout(150000);
-    await page.addInitScript(language => localStorage.setItem('hub_lang', language), lang);
+    await page.addInitScript(language => sessionStorage.setItem('hub_lang', language), lang);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));

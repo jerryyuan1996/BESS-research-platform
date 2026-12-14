@@ -94,11 +94,22 @@ export default function briefing(){
     async load(id){
       const file = norm(id.split('?')[0]);
       const watch = (f) => this.addWatchFile(f);
-      if (file.endsWith('/src/experience/fundScreen.js')) {
+      if (file.endsWith('/src/experience/orbitAtlas.js')) {
+        const {projectOrbit}=await load(root,'src/experience/orbitProjection.js');
+        return 'export const ATLAS='+JSON.stringify(projectOrbit())+';';
+      }
+      if (file.endsWith('/src/experience/fundScreen.js') || file.endsWith('/src/experience/orbitRows.js')) {
         const {projectFundScreen}=await load(root,'src/briefing/fundScreen.js');
         const {markets}=await load(root,'src/markets/registry.js');
         const {b,summary}=await fundData(watch);
-        return 'export const FUND_SCREEN='+JSON.stringify(projectFundScreen(b,summary,markets))+';';
+        const {all,...screen}=projectFundScreen(b,summary,markets);
+        if (file.endsWith('/orbitRows.js')) {
+          // A separate lightweight projection lets the reader explore every
+          // market without downloading the valuation engine or its full cases.
+          return 'export const ORBIT_ROWS='+JSON.stringify(all.map(({id,name,slug,play,label,call,hold,target,currency,evidence,action,priced}) =>
+            ({id,name,slug,play,label,call,hold,target,currency,evidence,action,priced})))+';';
+        }
+        return 'export const FUND_SCREEN='+JSON.stringify(screen)+';';
       }
       if (file.endsWith('/' + FULL)) return briefingModule(root, new Date(), watch);
       if (file.endsWith('/' + HOME)) return homeModule(root, new Date(), watch);

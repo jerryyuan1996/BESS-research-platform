@@ -3,7 +3,7 @@ import {mkdir} from 'node:fs/promises';
 const screenshots='.tmp/italy-demo-research/screenshots';
 test.beforeEach(async({page})=>{
   await page.route(/^https:\/\//,r=>r.abort());
-  await page.addInitScript(()=>{localStorage.setItem('hub_lang','zh');localStorage.setItem('hub_lens','infraFund');});
+  await page.addInitScript(()=>{sessionStorage.setItem('hub_lang','zh');localStorage.setItem('hub_lens','infraFund');});
 });
 
 test('Italy decision and financing explain the actual case with visible available assumptions',async({page},info)=>{

@@ -1,0 +1,237 @@
+.pin.atlas-sky,
+.pin.atlas-ink,
+.atlas-ink canvas,
+.atlas-sky canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	transform: none;
+	pointer-events: none;
+}
+.atlas-desks {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 5px 16px;
+	margin-top: 12px;
+}
+.atlas-desks span {
+	font-size: var(--fs-sm);
+	color: var(--muted);
+}
+.atlas-desks button {
+	color: var(--gold);
+	font-size: var(--fs-sm);
+	min-height: 32px;
+}
+.atlas-desks button:hover {
+	text-decoration: underline;
+}
+/* The market-specific desk shares the chart, scene and keyboard controls
+   with the product library. Its selector stays ahead of the decision. */
+#labmenu.local-menu,
+.desk-picker,
+.desk-modes,
+.history-head,
+.history-choices {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+#labmenu.local-menu {
+	border-bottom: 1px solid var(--line);
+	padding: 0 0 15px;
+	margin-top: 16px;
+	flex-wrap: wrap;
+	row-gap: 7px;
+}
+.desk-picker {
+	color: var(--gold);
+	max-width: 100%;
+	gap: 6px;
+}
+.desk-picker svg {
+	flex: none;
+}
+.desk-picker select,
+.history-choices select {
+	min-height: 34px;
+	font-size: var(--fs-md);
+	font-weight: var(--fw-medium);
+	max-width: 100%;
+	min-width: 0;
+	background: var(--panel);
+	border: 1px solid var(--rail);
+	border-radius: var(--r-xs);
+	padding: 3px 8px;
+	cursor: pointer;
+}
+.desk-picker select:focus-visible,
+.history-choices select:focus-visible {
+	outline: 2px solid var(--gold);
+	outline-offset: 3px;
+}
+.desk-modes {
+	gap: 4px;
+	flex-wrap: wrap;
+}
+#labmenu.local-menu button {
+	width: auto;
+	flex: none;
+	padding-inline: 12px;
+	margin: 0;
+	background: none;
+	font-size: var(--fs-sm);
+}
+#labmenu.local-menu button[aria-pressed='true'] {
+	background: var(--raised);
+	color: var(--action);
+}
+#labmenu.local-menu .case-link {
+	margin: 0 0 0 auto;
+	font-size: var(--fs-sm);
+}
+.local-menu + .heading #crumb {
+	flex-wrap: wrap;
+	row-gap: 5px;
+}
+.local-menu + .heading #crumb b {
+	font: var(--fw-medium) var(--fs-sm) var(--font-sans);
+	color: var(--gold);
+}
+.local-menu + .heading #pain {
+	max-width: 970px;
+}
+body[data-tab='3']:has(.local-menu) .outcome {
+	background: linear-gradient(100deg, var(--inset), var(--sheet));
+}
+body[data-tab='3']:has(.local-menu) .outcome:has(.neg) {
+	background: var(--warm);
+}
+body[data-tab='3'] #stage:not(.flat):after,
+body[data-tab='0'] #stage:not(.flat):after {
+	content: '';
+	position: absolute;
+	pointer-events: none;
+	inset: 0;
+	background: radial-gradient(ellipse at 48% 51%, transparent 42%, var(--inset) 68%, var(--fog) 108%);
+}
+#history {
+	margin-top: 16px;
+	background: var(--panel);
+	padding: 18px var(--pad);
+	border-block: 1px solid var(--line);
+}
+.history-head {
+	justify-content: space-between;
+	flex-wrap: wrap;
+}
+.history-head h2 {
+	font-size: var(--fs-lg);
+}
+.history-head button,
+.history-body a,
+.lesson a.src {
+	color: var(--gold);
+	font-size: var(--fs-md);
+	text-decoration: none;
+}
+.history-head button:hover,
+.history-body a:hover,
+.lesson a.src:hover {
+	text-decoration: underline;
+}
+.lesson a.src {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	margin: 14px 15px 0 0;
+}
+.history-choices {
+	margin-top: 16px;
+	flex-wrap: wrap;
+}
+.history-choices label {
+	display: grid;
+	font-size: var(--fs-sm);
+	color: var(--muted);
+	gap: 4px;
+}
+.history-choices select {
+	color: var(--ink);
+	font-family: var(--mono);
+	font-variant-numeric: tabular-nums;
+}
+.history-choices div {
+	margin-left: auto;
+	text-align: right;
+}
+.history-choices output {
+	display: block;
+	color: var(--action);
+	font-size: var(--fs-2xl);
+}
+.history-choices output.loss {
+	color: var(--warn);
+}
+.history-body p {
+	margin: 12px 0 4px;
+	font-size: var(--fs-md);
+}
+.history-body small,
+.history-body a {
+	font-size: var(--fs-xs);
+	line-height: 1.55;
+}
+.history-body small {
+	color: var(--muted);
+}
+@media (max-width: 900px) {
+	#labmenu.local-menu .case-link {
+		display: none;
+	}
+}
+@media (max-width: 560px) {
+	#labmenu.local-menu {
+		margin-top: 10px;
+		gap: 4px;
+		padding-bottom: 7px;
+	}
+	.desk-picker {
+		flex: auto;
+		width: 100%;
+	}
+	.desk-picker select {
+		flex: auto;
+		min-height: 32px;
+		font-size: var(--fs-sm);
+	}
+	#labmenu.local-menu button {
+		padding-inline: 8px;
+		font-size: var(--fs-xs);
+		min-height: 32px;
+	}
+	.history-choices {
+		gap: 8px;
+	}
+	.history-choices select {
+		padding-inline: 4px;
+		font-size: var(--fs-xs);
+	}
+	.history-choices div {
+		margin-left: 0;
+		text-align: left;
+	}
+	.local-menu + .heading #crumb i {
+		display: none;
+	}
+	.local-menu + .heading #crumb b,
+	.local-menu + .heading #crumb em {
+		font-size: var(--fs-2xs);
+	}
+}
+
+:root[data-theme=light] body:is([data-tab="0"],[data-tab="3"]) #stage:not(.flat)::after {
+	background: radial-gradient(ellipse at 48% 51%,transparent 42%,#eaf0f64a 69%,var(--inset) 100%);
+}

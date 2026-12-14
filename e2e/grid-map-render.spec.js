@@ -87,7 +87,14 @@ async function zoomIntoDetail(page){
   await settleLayer(page);
 }
 
-test('every market draws exactly the segments its manifest declares', async ({ page, request }) => {
+// Dated source exclusions apply only to the 380+ bands. The underlying
+// manifests still include these segments and their counts stay immutable.
+function visibleCount(market, band) {
+  const withheld = band.band === '380plus' ? ({de:51, it:4}[market.id] || 0) : 0;
+  return band.lines - withheld;
+}
+
+test('every market draws exactly the reviewed segments in each band', async ({ page, request }) => {
   for (const market of MARKETS){
     const manifest = await (await request.get(`/data/grid/${market.manifest}`)).json();
     await gotoMap(page, market.slug);
@@ -104,8 +111,8 @@ test('every market draws exactly the segments its manifest declares', async ({ p
         expect(drawn.subpaths, `${market.id}/${band.band}: not requested until the reader zooms`).toBe(0);
         continue;
       }
-      expect(drawn.subpaths, `${market.id}/${band.band}: every declared line must reach the map`)
-        .toBe(band.lines);
+      expect(drawn.subpaths, `${market.id}/${band.band}: only eligible lines reach the map`)
+        .toBe(visibleCount(market, band));
       /* The reason this work exists: thousands of segments, a handful of nodes. */
       expect(drawn.paths, `${market.id}/${band.band}: segments must be joined`).toBeLessThanOrEqual(4);
     }
@@ -114,7 +121,7 @@ test('every market draws exactly the segments its manifest declares', async ({ p
       .toEqual(manifest.bands.map(band => band.band));
 
     await zoomIntoDetail(page);
-    const declared = manifest.bands.reduce((total, band) => total + band.lines, 0);
+    const declared = manifest.bands.reduce((total, band) => total + visibleCount(market, band), 0);
     // A quiet 350 ms is not proof that an asynchronously fetched band arrived.
     // Wait for the actual manifest contract, retaining the exact count and node
     // budget assertions below. A missing/failed band still fails this test.
@@ -310,4 +317,47 @@ test('a pending detail band cannot be mistaken for a settled drawing', async ({ 
     expect(layer.groups.reduce((n, group) => n + group.subpaths, 0))
       .toBe(manifest.bands.reduce((n, band) => n + band.lines, 0));
   } finally { release(); }
+});
+
+test('night lights follow the mapped grid through zoom and motion can be paused', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:'no-preference' });
+  await gotoMap(page, 'italy');
+  const pane = page.locator('.geo-map-pane');
+  await pane.scrollIntoViewIfNeeded();
+  await expect(pane.locator('.geo-night-raster')).toBeVisible();
+  await expect(pane.locator('.geo-light-sources a[href*="openstreetmap.org"]')).toBeVisible();
+  await expect(pane.locator('.geo-symbol.wire')).toBeVisible();
+  const marker = pane.locator('.geo-glint').first();
+  await expect(marker).toHaveCSS('animation-play-state', 'running');
+  await pane.locator('.geo-flow-toggle').click();
+  await expect(marker).toHaveCSS('animation-play-state', 'paused');
+  await page.locator('.geo-zoom-btn').nth(1).click();
+  // The raster lives outside SVG so individual light animations do not
+  // repaint the network. The two coordinate systems must still coincide.
+  await expect.poll(() => pane.evaluate(el => {
+    const vector = el.querySelector('.geo-viewport').getScreenCTM();
+    const raster = el.querySelector('.geo-night-plane').getBoundingClientRect();
+    return Math.max(Math.abs(vector.e - raster.left), Math.abs(vector.f - raster.top));
+  })).toBeLessThan(1);
+  await expect(marker).toHaveCSS('animation-play-state', 'paused');
+  await pane.locator('.geo-flow-toggle').click();
+  await expect(marker).toHaveCSS('animation-play-state', 'running');
+  await page.emulateMedia({ reducedMotion:'reduce' });
+  await expect(pane.locator('.geo-flow-toggle')).toBeHidden();
+  await expect(marker).toHaveCSS('animation-name', 'none');
+});
+
+test('schematic corridors respect the route layer and survive a missing satellite tile', async ({ page }) => {
+  await page.route('**/orbit/*.webp', route => route.abort());
+  await gotoMap(page, 'spain');
+  const pane = page.locator('.geo-map-pane');
+  await expect(pane.locator('.geo-corridor').first()).toBeVisible();
+  await expect(pane.locator('.geo-light-sources a[href*="ree.es"]')).toBeVisible();
+  await expect(pane.locator('.geo-night-raster,.geo-transmission-line')).toHaveCount(0);
+  await expect(pane.locator('.geo-symbol.wire')).toBeHidden();
+  const routes = page.locator('.geo-layer-toggle.route input');
+  await routes.uncheck();
+  await expect(pane.locator('.geo-corridor,.geo-glint')).toHaveCount(0);
+  await routes.check();
+  await expect(pane.locator('.geo-corridor').first()).toBeVisible();
 });

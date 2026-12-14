@@ -74,10 +74,10 @@ export function batteryGroups(unit) {
 	return { observed, other, model };
 }
 
-export function renderBatteryOverview({ countryId = null, marketId = null } = {}) {
+export function renderBatteryOverview({ countryId = null, marketId = null, selection = {} } = {}) {
 	const root = h('div', { class: 'po-battery' }),
 		chart = h('div', { 'aria-live': 'polite' });
-	let unit = 'gw';
+	let unit = selection.unit ?? 'gw';
 	const units = h('div', { class: 'po-switch', role: 'group', 'aria-label': L(['Storage unit', '储能装机单位']) });
 	const draw = () => {
 		units.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.unit === unit)));
@@ -160,7 +160,7 @@ export function renderBatteryOverview({ countryId = null, marketId = null } = {}
 					type: 'button',
 					'data-unit': key,
 					onclick: () => {
-						unit = key;
+						selection.unit = unit = key;
 						draw();
 					},
 				},

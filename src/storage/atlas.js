@@ -1,8 +1,5 @@
 import { sample } from './sample.js';
-import * as T from 'three';
-const PI = Math.PI,
-	rad = PI / 180,
-	cap = (v, a, b) => Math.min(b, Math.max(a, v));
+const cap = (v, a, b) => Math.max(a, Math.min(v, b));
 const centres = {
 	it: [12.5, 42.7],
 	de: [10.6, 51.2],
@@ -18,229 +15,194 @@ const centres = {
 	jp: [137.2, 36.4],
 	sa: [44, 24],
 };
-const location = ([lon, lat], r = 1.006) =>
-	new T.Vector3(
-		r * Math.cos(lon * rad) * Math.cos(lat * rad),
-		r * Math.sin(lat * rad),
-		-r * Math.sin(lon * rad) * Math.cos(lat * rad),
-	);
-export function atlas({ scene, camera, S, change, pin, place, xy, request }) {
-	const focusCountry = () => sample.countries[S.country];
-	const paths = sample.geog.map(([num, p]) => [num, new Path2D(p)]);
-	const cn = document.createElement('canvas');
-	cn.width = 4096;
-	cn.height = 2048;
-	const ctx = cn.getContext('2d');
-	const covered = new Set(sample.countries.map((c) => c.num));
-	const tex = new T.CanvasTexture(cn);
-	tex.colorSpace = T.SRGBColorSpace;
-	tex.anisotropy = 4;
-	let last = -1;
-	function refresh() {
-		const active = focusCountry().num;
-		if (active === last) return;
-		last = active;
-		ctx.fillStyle = '#195660';
-		ctx.fillRect(0, 0, 4096, 2048);
-		ctx.beginPath();
-		for (let j = 0; j < 24; j++) {
-			const x = (j * 4096) / 24;
-			ctx.moveTo(x, 0);
-			ctx.lineTo(x, 2048);
-		}
-		for (let j = 1; j < 12; j++) {
-			const y = (j * 2048) / 12;
-			ctx.moveTo(0, y);
-			ctx.lineTo(4096, y);
-		}
-		ctx.strokeStyle = '#36747a';
-		ctx.lineWidth = 1.36;
-		ctx.stroke();
-		for (const [n, p] of paths) {
-			ctx.fillStyle = n === active ? '#f6c06a' : covered.has(n) ? '#a3d68d' : '#639c8f';
-			ctx.strokeStyle = '#174f52';
-			ctx.lineWidth = 1.9;
-			ctx.fill(p);
-			ctx.stroke(p);
-		}
-		for (const [n, p] of paths)
-			if (n === active) {
-				ctx.strokeStyle = '#ffe5ac';
-				ctx.lineWidth = 3.5;
-				ctx.stroke(p);
-			}
-		const grain = document.createElement('canvas');
-		grain.width = grain.height = 10;
-		const g = grain.getContext('2d');
-		g.fillStyle = 'rgba(194,249,234,.23)';
-		g.beginPath();
-		g.arc(5, 5, 1.42, 0, 2 * PI);
-		g.fill();
-		ctx.fillStyle = ctx.createPattern(grain, 'repeat');
-		ctx.fillRect(0, 0, 4096, 2048);
-		tex.needsUpdate = true;
-	}
-	const holder = new T.Group(),
-		globe = new T.Group();
-	scene.add(holder);
-	holder.add(globe);
-	const shell = new T.Mesh(
-		new T.SphereGeometry(1, 120, 80),
-		new T.MeshPhongMaterial({ map: tex, specular: 0x082c2a, shininess: 16 }),
-	);
-	globe.add(shell);
-	const ambient = new T.AmbientLight(0xe3fffb, 1.48),
-		key = new T.DirectionalLight(0xfff5d9, 2.3);
-	key.position.set(-3, 4, 5);
-	scene.add(ambient, key);
-	const atmosphere = new T.Mesh(
-		new T.SphereGeometry(1.001, 96, 64),
-		new T.ShaderMaterial({
-			vertexShader: `varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
-			fragmentShader: `varying vec3 n;void main(){float d=pow(1.-abs(normalize(n).z),3.4);gl_FragColor=vec4(.41,.97,.86,d*.69);}`,
-			transparent: true,
-			depthWrite: false,
-			blending: T.AdditiveBlending,
-		}),
-	);
-	globe.add(atmosphere);
-	const line = (radius, opacity, dash = false) => {
-		const data = Array.from(
-			{ length: 257 },
-			(_, i) => new T.Vector3(Math.sin((i * PI) / 128) * radius, Math.cos((i * PI) / 128) * radius, 0),
-		);
-		const material = dash
-			? new T.LineDashedMaterial({ color: 0xa1e9ce, dashSize: 0.019, gapSize: 0.028, opacity, transparent: true })
-			: new T.LineBasicMaterial({ color: 0xa1e9ce, opacity, transparent: true });
-		const hoop = new T.Line(new T.BufferGeometry().setFromPoints(data), material);
-		hoop.computeLineDistances();
-		scene.add(hoop);
-	};
-	line(1.013, 0.38);
-	line(1.073, 0.34, true);
-	line(1.16, 0.095);
-	const pinObjects = sample.countries.map((country, i) => {
-		const p = location(centres[country.id]);
-		const anchor = new T.Group();
-		const dot = new T.Mesh(new T.CircleGeometry(0.014, 24), new T.MeshBasicMaterial({ color: 0xebffef }));
-		const rim = new T.Mesh(new T.RingGeometry(0.013, 0.019, 24), new T.MeshBasicMaterial({ color: 0x0e4c42 }));
-		const ring = new T.Mesh(new T.RingGeometry(0.027, 0.031, 32), new T.MeshBasicMaterial({ color: 0xfff4b1 }));
-		const halo = new T.Mesh(
-			new T.CircleGeometry(0.05, 32),
-			new T.MeshBasicMaterial({ color: 0xf9e49a, opacity: 0.34, transparent: true, depthWrite: false }),
-		);
-		halo.position.z = -0.001;
-		anchor.add(dot, rim, ring, halo);
-		anchor.position.copy(p);
-		globe.add(anchor);
-		return { i, p, anchor, dot, ring, halo, v: new T.Vector3() };
-	});
+
+export function atlas({ S, change, pin, request, holder: stage }) {
+	const { frame, makePlanet, geog } = sample.map;
+	const current = () => sample.countries[S.country];
+	const host = pin('atlas-sky');
+	const layer = pin('atlas-ink');
+	const ink = document.createElement('canvas');
+	layer.append(ink);
+	const ctx = ink.getContext('2d');
 	const big = pin('worldlabel'),
 		small = pin('worldhover');
-	const focusRot = () => {
-		const [lon, lat] = centres[focusCountry().id];
-		return [-PI / 2 - lon * rad, lat * rad];
-	};
-	let [a, b] = focusRot(),
-		A = a,
-		B = b,
-		scale = 1,
-		w,
+	const pins = sample.countries.map((country, i) => ({ i, position: centres[country.id] }));
+	let [lon, lat] = centres[current().id],
+		targetLon = lon,
+		targetLat = lat,
+		zoom = 1,
+		targetZoom = 1;
+	let w,
 		h,
-		peek = null;
-	function focus() {
-		const [u, r] = focusRot();
-		A = a + Math.atan2(Math.sin(u - a), Math.cos(u - a));
-		B = r;
-		peek = null;
-		scale = 1;
-		if (!S.animate) {
-			a = A;
-			b = B;
-		}
-	}
+		peek = null,
+		planet,
+		seconds = 0,
+		camera,
+		painted,
+		lastCPU = 0;
+	stage.dataset.basemap = 'vector';
+	makePlanet(host, request)
+		.then((engine) => {
+			if (!host.isConnected) {
+				engine?.destroy();
+				return;
+			}
+			if (!engine) return;
+			planet = engine;
+			stage.dataset.basemap = 'lights';
+			painted = null;
+			request();
+		})
+		.catch(() => {
+			/* The vector globe below remains interactive. */
+		});
 	function size(x, y) {
 		w = x;
 		h = y;
+		const ratio = Math.min(2, window.devicePixelRatio || 1);
+		ink.width = w * ratio;
+		ink.height = h * ratio;
+		ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+		painted = null;
 	}
-	function update(t, dt) {
-		refresh();
-		const k = 1 - Math.exp(-8 * dt);
-		a += (A - a) * k;
-		b += (B - b) * k;
-		if (Math.abs(A - a) + Math.abs(B - b) < 0.00065) {
-			a = A;
-			b = B;
+	function focus(reset = false) {
+		const [east, north] = centres[current().id];
+		targetLon = lon + ((((east - lon + 540) % 360) + 360) % 360) - 180;
+		targetLat = north;
+		targetZoom = reset ? 1 : 1.55;
+		peek = null;
+	}
+	function update(time, dt) {
+		const speed = S.animate && S.motion ? 1 - Math.exp(-6 * dt) : 1;
+		const move = (a, b) => (Math.abs(a - b) < 0.002 ? b : a + (b - a) * speed);
+		lon = move(lon, targetLon);
+		lat = move(lat, targetLat);
+		zoom = move(zoom, targetZoom);
+		const moving = lon !== targetLon || lat !== targetLat || zoom !== targetZoom;
+		camera = frame({ lon, lat, zoom }, w, h);
+		if (S.motion) seconds += dt;
+		// A GPU loss can switch this layer to the CPU sampler. Render the
+		// settled photograph once in that mode, then only on camera changes.
+		const pose = [lon, lat, zoom, w, h, planet?.cpu].join('/');
+		if (planet && (!planet.cpu || pose !== lastCPU)) {
+			planet.draw(camera, seconds, moving);
+			lastCPU = pose;
 		}
-		globe.rotation.y = a;
-		holder.rotation.x = b;
-		const height = Math.max(w < 550 ? 2.6 : 2.29, (2.34 * h) / w) / scale;
-		camera.top = height / 2;
-		camera.bottom = -height / 2;
-		camera.left = (-height * w) / h / 2;
-		camera.right = -camera.left;
-		camera.position.set(0, 0, 5);
-		camera.lookAt(0, 0, 0);
-		camera.updateProjectionMatrix();
-		holder.updateMatrixWorld(true);
-		const rot = globe.getWorldQuaternion(new T.Quaternion()).invert();
-		for (const ob of pinObjects) {
-			ob.v.copy(ob.p).applyMatrix4(globe.matrixWorld);
-			ob.anchor.quaternion.copy(rot);
-			const is = ob.i === S.country;
-			ob.anchor.visible = ob.v.z > 0.108;
-			ob.ring.visible = is;
-			ob.halo.visible = is;
-			ob.dot.material.color.setHex(is ? 0xffad32 : 0xf4fff9);
-			ob.anchor.scale.setScalar(is ? 1.31 : 1.05);
+		return moving || (S.motion && !!planet && !planet.cpu);
+	}
+	function outline(num) {
+		ctx.beginPath();
+		for (const ring of geog.get(num) || []) {
+			let connect = false;
+			for (const [a, b] of ring) {
+				const [x, y, z] = camera.project(a, b);
+				if (z <= 0) {
+					connect = false;
+					continue;
+				}
+				if (connect) ctx.lineTo(x, y);
+				else ctx.moveTo(x, y);
+				connect = true;
+			}
 		}
-		return a !== A || b !== B;
+		ctx.stroke();
 	}
 	function project() {
-		const current = pinObjects[S.country];
-		big.textContent = focusCountry().name[S.zh ? 1 : 0];
-		place(big, current.v, -43, 67);
-		big.hidden = big.hidden || !current.anchor.visible || peek !== null;
-		small.hidden = true;
+		const key = [lon, lat, zoom, w, h, S.country, peek].join('/');
+		if (painted === key) return;
+		painted = key;
+		ctx.clearRect(0, 0, w, h);
+		if (!planet) {
+			ctx.fillStyle = '#0a1a2a';
+			ctx.beginPath();
+			ctx.arc(camera.x, camera.y, camera.radius, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.strokeStyle = '#6b869b88';
+			ctx.lineWidth = 0.6;
+			for (const number of geog.keys()) outline(number);
+		}
+		ctx.strokeStyle = '#ffcb7caa';
+		ctx.lineWidth = 0.8;
+		outline(current().num);
+		for (const mark of pins) {
+			const [x, y, z] = camera.project(...mark.position);
+			mark.x = x;
+			mark.y = y;
+			mark.visible = z > 0.05;
+			if (!mark.visible) continue;
+			const active = mark.i === S.country;
+			ctx.fillStyle = active ? '#ffe6b0' : '#b8e4ed';
+			ctx.strokeStyle = active ? '#f7bd78' : '#122333';
+			ctx.beginPath();
+			ctx.arc(x, y, active ? 5.5 : 3, 0, Math.PI * 2);
+			ctx.lineWidth = active ? 1 : 1.5;
+			ctx.stroke();
+			if (active) {
+				ctx.beginPath();
+				ctx.arc(x, y, 2.4, 0, Math.PI * 2);
+			}
+			ctx.fill();
+		}
+		const { x, y, visible } = pins[S.country];
+		const name = current().name[S.zh ? 1 : 0];
+		big.textContent = name;
+		const gap = w < 360 ? 29 : w < 550 ? 43 : 60;
+		const width = name.length * (S.zh ? 14 : 8) + 24;
+		const score = (side) => {
+			const end = x + side * (gap + width);
+			if ((y < 110 && Math.max(x, end) > w - 136) || end < 5 || end > w - 5) return Infinity;
+			return pins.filter(
+				(pin) =>
+					pin.visible && side * (pin.x - x) > gap - 12 && side * (pin.x - x) < gap + width + 10 && Math.abs(y - pin.y) < 27,
+			).length;
+		};
+		const west = score(-1) < score(1);
+		big.hidden =
+			!visible || peek !== null || y < 72 || y > h - 49 || x < 6 || x > w - 6 || !Number.isFinite(score(west ? -1 : 1));
+		big.classList.toggle('west', west);
+		big.style.setProperty('--leader', gap + 'px');
+		big.style.left = x + (west ? -gap : gap) + 'px';
+		big.style.top = y + 'px';
+		small.hidden = peek === null;
 		if (peek !== null) {
-			const ob = pinObjects[peek];
 			small.textContent = sample.countries[peek].name[S.zh ? 1 : 0];
-			place(small, ob.v, -30, 63);
+			small.style.left = cap(pins[peek].x, 63, w - 63) + 'px';
+			small.style.top = cap(pins[peek].y - 30, 20, h - 10) + 'px';
 		}
 	}
 	function nearest(x, y) {
 		let found = null,
 			r = 18;
-		for (const ob of pinObjects)
-			if (ob.anchor.visible) {
-				const [u, v] = xy(ob.v),
-					d = Math.hypot(u - x, v - y);
-				if (d < r) {
-					r = d;
-					found = ob.i;
-				}
+		for (const m of pins) {
+			if (!m.visible) continue;
+			const d = Math.hypot(m.x - x, m.y - y);
+			if (d < r) {
+				r = d;
+				found = m.i;
 			}
+		}
 		return found;
 	}
 	return {
+		external: true,
 		size,
 		focus,
 		update,
 		project,
-		reset: focus,
+		reset: () => focus(true),
 		zoom: (d) => {
-			scale = cap(scale + d * 0.24, 0.83, 2.2);
+			targetZoom = cap(targetZoom + d * 0.24, 0.83, 2.6);
 		},
 		hover: (x, y) => {
-			const temp = nearest(x, y);
-			if (peek !== temp) {
-				peek = temp;
+			const near = nearest(x, y);
+			if (near !== peek) {
+				peek = near;
 				request();
 			}
 		},
 		pick: (x, y) => {
-			const temp = nearest(x, y);
-			if (temp !== null) change('country', temp);
+			const id = nearest(x, y);
+			if (id !== null) change('country', id);
 		},
 		leave: () => {
 			peek = null;
@@ -248,11 +210,12 @@ export function atlas({ scene, camera, S, change, pin, place, xy, request }) {
 		},
 		drag: (dx, dy) => {
 			peek = null;
-			A = a += (((dx * w) / h) * 2.6) / scale;
-			B = b = cap(b + (dy * 2.75) / scale, -1.46, 1.46);
+			lon = targetLon = lon - (((dx * w) / h) * 140) / zoom;
+			lat = targetLat = cap(lat + (dy * 145) / zoom, -82, 82);
 		},
 		dispose: () => {
-			cn.width = cn.height = 1;
+			delete stage.dataset.basemap;
+			planet?.destroy();
 		},
 	};
 }

@@ -17,8 +17,12 @@ export function renderPlayChoices(rows, selected, tag, onSelect = null) {
 			h(
 				'div',
 				{ class: 'ic-play-heading' },
-				h('h2', {}, L(['Independent investment opportunities', '独立投资机会'])),
-				h('p', {}, L(['Select a case to update returns and financing below.', '点击方案，下方回报与融资同步切换。'])),
+				h('h2', {}, L(selected.id === 'pl' ? ['Compare two separate investments', '比较两类独立投资机会'] : ['Compare project options', '比较投资方案'])),
+				h(
+					'p',
+					{},
+					L(['Select a case to update returns and financing below.', '选择方案，查看下方对应的回报与融资测算。']),
+				),
 			),
 			h(
 				'div',

@@ -7,7 +7,7 @@ test.beforeEach(async({page})=>{await page.route(/^https:\/\//,r=>r.abort());});
 for(const [id,slug] of Object.entries(historySlugs))for(const lang of ['en','zh']){
  test(`${id}: value, payment rights and constraints (${lang})`,async({page},info)=>{
   test.setTimeout(120000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/');await page.evaluate(lang=>localStorage.setItem('hub_lang',lang),lang);await page.goto('/markets/'+slug);
+  await page.goto('/');await page.evaluate(lang=>sessionStorage.setItem('hub_lang',lang),lang);await page.goto('/markets/'+slug);
   const before=await page.locator('#decision').innerText();await expect(page.locator('.ix-full-research')).toHaveCount(0);
   await page.locator('.public-story-trigger').click();const dialog=page.locator('.public-story-dialog'),i=lang==='zh'?1:0;
   await expect(dialog.locator('.public-story-nav button')).toHaveCount(6);

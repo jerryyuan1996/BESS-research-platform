@@ -9,39 +9,51 @@ const P = (value, cls = '') => h('p', { class: cls }, L(value));
 const replace = (target, ...children) => target.replaceChildren(...children.filter((child) => child != null));
 const button = (label, fn, attrs = {}) => h('button', { type: 'button', onclick: fn, ...attrs }, L(label));
 const label = (x, y, value, cls = '') => s('text', { x, y, 'text-anchor': 'middle', class: cls }, L(value));
-function icon(kind, x, y) {
-	const g = s('g', { transform: `translate(${x} ${y})`, class: 'il-icon' });
-	if (kind === 'solar')
-		g.append(
-			s('circle', { cx: 0, cy: -10, r: 9 }),
-			s('path', { d: 'M-22 10h44l-6 23h-32z M-11 10l3 23 M11 10l-3 23 M-19 21h38 M0 33v8 M-13 41h26' }),
-		);
-	if (kind === 'battery')
-		g.append(
-			s('rect', { x: -23, y: -28, width: 46, height: 57, rx: 5 }),
-			s('path', { d: 'M-8 -34h16 M-12 -16h24 M-12 0h24 M-12 16h24', class: 'il-charge-level' }),
-		);
-	if (kind === 'grid')
-		g.append(
-			s('path', {
-				d: 'M0 -32l-21 61 M0 -32l21 61 M-15 9h30 M-10 -7h20 M-21 29h42 M-24 -14h48 M-31 2h62 M-24 -14v9 M24 -14v9 M-31 2v9 M31 2v9',
-			}),
-		);
-	if (kind === 'load')
-		g.append(s('path', { d: 'M-24 29v-45h48v45z M-12 -5h5 M7 -5h5 M-12 7h5 M7 7h5 M-12 19h5 M7 19h5 M-30 29h60' }));
-	if (kind === 'contract') g.append(s('path', { d: 'M-22 -29h31l13 13v45h-44z M9 -29v13h13 M-11 -4h22 M-11 7h22 M-11 18h14' }));
-	if (kind === 'payer') g.append(s('path', { d: 'M-30 -12L0 -31 30 -12z M-21 -7v31 M-7 -7v31 M7 -7v31 M21 -7v31 M-30 30h60' }));
-	return g;
-}
+// Line elevations keep project equipment distinct from instructions and money.
+// Node centres and ports are shared by the desktop and compact diagrams.
+const elevations = {
+	solar: 'M-32 19h64 M-23 13v6 M22 13v6 M-34 11l9-27h50l9 27z M-31 2h62 M-28-7h56 M-13-16l-4 27 M0-16v27 M13-16l4 27',
+	wind: 'M-29 28h58 M-4 28l3-36h2l3 36 M0-9l-3-7 3-17 2 18z M0-9l8 1 14 12-18-8z M0-9l-5 7-17 6 14-11z',
+	hybrid: 'M-32 25h64 M-22 25l2-35h2l2 35 M-19-10l-2-7 2-13 2 16z M-19-10l5 1 12 9-14-6z M-19-10l-3 5-13 5 10-9z M-8 19l6-18h30l6 18z M-5 10h36 M8 1L6 19 M18 1l2 18 M0 19v6 M26 19v6',
+	battery: 'M-35-17h70v37h-70z M-35-13h70 M-35 16h70 M-29 20v4h8v-4 M21 20v4h8v-4 M-19-13v29 M-6-13v29 M7-13v29 M20-13v29 M-31-8h8 M-31-4h8 M-31 0h8 M-31 4h8 M-31 8h8 M24-8h7 M24-4h7 M24 0h7 M24 4h7 M24 8h7',
+	grid: 'M-26 30h52 M-19 30l11-29 4-28 4-5 4 5 4 28 11 29 M-4-27l12 28h-16l12-28 M-8 1l27 29 M8 1l-27 29 M-12 13h24 M-24-17h48l-20-6h-8z M-29-3h58L7-10H-7z M-24-17v6 M24-17v6 M-29-3v6 M29-3v6',
+	load: 'M-33 26h66 M-29 26v-40h12v10l14-10v10l14-10v10l14-10v40 M-30-14l1-15h9l2 15 M-24 2h9v7h-9z M-9 2h9v7h-9z M6 26V9h13v17 M8 14h9 M8 19h9',
+	contract: 'M-20-27h30l11 11v43h-41z M10-27v11h11 M-13-16h13 M-13-7h26 M-13 0h26 M-13 7h15 M-13 19h6l6-8 2 7 6-4 6 4',
+	signal: 'M-30-20h60v38h-60z M0 18v6 M-15 24h30 M-26 0h9l5-8 7 18 7-24 7 20 5-6h12',
+	payer: 'M-31 26h62 M-25 26v-44h19v44 M-6-8h25v34 M-19-25h10v7 M-22-10h13 M-22-3h13 M-22 4h13 M-22 11h13 M0-1h13 M0 6h13 M0 13h13 M1 26v-7h10v7',
+};
+const supply = { wa: 'solar', ie: 'wind', nem: 'hybrid', ercot: 'hybrid', de: 'hybrid', jp_hokkaido: 'wind' };
 function node(x, y, kind, title, active = false) {
 	return s(
 		'g',
-		{ class: 'il-node' + (active ? ' is-active' : '') },
-		s('circle', { cx: x, cy: y, r: 46 }),
-		icon(kind, x, y - 3),
-		label(x, y + 72, title),
+		{ class: 'il-node' + (active ? ' is-active' : ''), transform: `translate(${x} ${y})` },
+		s('rect', { x: -44, y: -44, width: 88, height: 88, class: 'il-frame' }),
+		s('path', { d: 'M-44-31v-13h13 M31-44h13v13 M44 31v13h-13 M-31 44h-13v-13', class: 'il-corners' }),
+		s('path', { d: elevations[kind], class: 'il-icon' }),
+		label(0, 68, title),
 	);
 }
+// Narrow three-column diagrams need room for words such as “Emergency demand”.
+// Retain one accessible text node per label, with a second baseline when needed.
+function wrapNodeLabels(svg) {
+	for (const el of svg.querySelectorAll('.il-node text')) {
+		const words = el.textContent.split(' ');
+		if (words.length < 2 || el.textContent.length < 15) continue;
+		let split = 1;
+		for (let i = 2; i < words.length; i++) {
+			if (
+				Math.abs(words.slice(0, i).join(' ').length - el.textContent.length / 2) <
+				Math.abs(words.slice(0, split).join(' ').length - el.textContent.length / 2)
+			)
+				split = i;
+		}
+		el.replaceChildren(
+			words.slice(0, split).join(' ') + ' ',
+			s('tspan', { x: el.getAttribute('x'), dy: '1.2em' }, words.slice(split).join(' ')),
+		);
+	}
+}
+
 function svgBase(title, desc, small) {
 	const id = uid('italy-logic'),
 		svg = s('svg', {
@@ -66,8 +78,8 @@ function svgBase(title, desc, small) {
 	);
 	return svg;
 }
-function powerDiagram(step, blocked, small, system) {
-	if (system) return marketPowerDiagram(system, step, blocked, small);
+function powerDiagram(step, blocked, small, system, market) {
+	if (system) return marketPowerDiagram(system, step, blocked, small, market);
 	const state = deliveryState(step, blocked),
 		charging = state === 'charging',
 		discharging = state === 'discharging';
@@ -118,7 +130,7 @@ function powerDiagram(step, blocked, small, system) {
 	);
 	return svg;
 }
-function marketPowerDiagram(system, step, blocked, small) {
+function marketPowerDiagram(system, step, blocked, small, market) {
 	const svg = svgBase(system.steps[step].title, system.steps[step].body, small),
 		w = small ? 380 : 860;
 	svg.dataset.physicalKind = system.kind;
@@ -147,7 +159,7 @@ function marketPowerDiagram(system, step, blocked, small) {
 		wire(small ? 'M126 270H190V82H244' : 'M321 275H435V158', on, 'il-discharge');
 		wire(small ? 'M290 128V224' : 'M481 112H704', on, 'il-discharge');
 		svg.append(
-			node(...a, 'solar', system.sourceLabel, step < 2),
+			node(...a, supply[market] || 'solar', system.sourceLabel, step < 2),
 			node(...g, 'grid', system.gridLabel, on),
 			node(...b, 'battery', ['Battery', '电池'], step > 0),
 			node(...d, 'load', system.loadLabel, on),
@@ -161,7 +173,7 @@ function marketPowerDiagram(system, step, blocked, small) {
 		wire(`M${xs[2]} 198V260H${xs[0]}V198`, on, 'il-discharge');
 		svg.append(
 			node(xs[0], y, 'grid', system.sourceLabel, step === 0 || on),
-			node(xs[1], y, 'contract', system.gridLabel, step > 0),
+			node(xs[1], y, 'signal', system.gridLabel, step > 0),
 			node(xs[2], y, 'battery', ['Response', '电池响应'], step > 0),
 		);
 		// Qualitative frequency trace, with no numerical axis or fabricated observation.
@@ -181,7 +193,7 @@ function marketPowerDiagram(system, step, blocked, small) {
 		wire(`M${xs[0] + 44} ${y}H${xs[1] - 44}`, system.kind === 'connection' ? step > 0 && !constrained : step === 0);
 		wire(`M${xs[1] + 44} ${y}H${xs[2] - 44}`, on, 'il-discharge');
 		svg.append(
-			node(xs[0], y, 'grid', system.sourceLabel, step < 2),
+			node(xs[0], y, supply[market] || 'grid', system.sourceLabel, step < 2),
 			node(xs[1], y, 'battery', ['Battery', '电池'], step > 0),
 			node(xs[2], y, 'load', system.loadLabel, on),
 		);
@@ -224,7 +236,7 @@ function paymentDiagram(route, step, delivered, small, routes = REVENUE_ROUTES) 
 		svg = svgBase(r.label, [r.promise[0] + '. ' + r.net[0], r.promise[1] + '。' + r.net[1]], small);
 	svg.dataset.paymentKind = r.kind || 'contract';
 	const xs = small ? [62, 190, 318] : [125, 430, 735],
-		y = small ? 100 : 140;
+		y = small ? 116 : 140;
 	for (let i = 0; i < 2; i++)
 		svg.append(
 			s('path', {
@@ -239,12 +251,14 @@ function paymentDiagram(route, step, delivered, small, routes = REVENUE_ROUTES) 
 			xs[1],
 			y,
 			'contract',
-			[r.unit + ' · ' + (r.kind === 'grant' ? 'cost' : 'rights'), r.unit + ' · ' + (r.kind === 'grant' ? '成本' : '权利')],
+			r.unit === 'Contract'
+				? ['Contract rights', '合同权利']
+				: [r.unit + ' · ' + (r.kind === 'grant' ? 'cost' : 'rights'), r.unit + ' · ' + (r.kind === 'grant' ? '成本' : '权利')],
 			step > 0,
 		),
 		node(xs[2], y, 'payer', ['Payer / user', '付费／使用方'], step > 0),
 	);
-	const baseY = small ? 252 : 288;
+	const baseY = small ? 260 : 288;
 	svg.append(
 		s('path', {
 			d: `M${xs[2]} ${y + 88}V${baseY}H${xs[0]}V${y + 88}`,
@@ -337,42 +351,32 @@ export function renderChapter(data, id, ctx, config = null) {
 	const systemConfig = config?.system,
 		systemSteps = systemConfig?.steps || SYSTEM_STEPS,
 		routes = config?.routes || REVENUE_ROUTES;
-	let step = 0,
-		route = Object.keys(routes)[0],
-		blocked = false,
-		delivered = true,
+	const saved = ctx.selection ?? {};
+	let step = saved.step ?? 0,
+		route = saved.route ?? Object.keys(routes)[0],
+		blocked = saved.blocked ?? false,
+		delivered = saved.delivered ?? true,
 		timer = null,
 		playing = false;
-	const small = globalThis.matchMedia?.('(max-width:720px)').matches;
+	const compact = globalThis.matchMedia?.('(max-width:720px)');
 	const steps = system ? systemSteps.map((s) => s.label) : PAYMENT_STEPS;
 	const title = system
 		? systemConfig?.title || [
 				'Storage moves energy through time. Location decides whether it can deliver.',
 				'储能搬移电量，选址决定能否兑现。',
 			]
-		: ['Choose the revenue route, then follow the rights and the cash.', '先选收入路径，再追踪权利和现金。'];
+		: ['Choose the revenue route. Who pays and for what?', '谁付钱，买的是什么？'];
 	root.append(
-		P(
-			system
-				? ['03 / FROM SYSTEM NEED TO PROJECT VALUE', '03 / 从系统需求到项目价值']
-				: ['04 / FROM SERVICE TO PROJECT CASH', '04 / 从服务到项目现金'],
-			'il-eyebrow',
-		),
 		h('h3', { tabindex: -1 }, L(title)),
 		P(
 			system
-				? systemConfig
-					? [
-							'Follow the local need, the battery’s action and its delivery constraint. Select a step to change the drawing.',
-							'从当地需求，看到电池动作，再看交付约束。选择步骤，图与文字一起变化。',
-						]
-					: [
-							'Follow one battery from a sunny hour to an evening delivery. Each step changes the same drawing.',
-							'沿着一座电池，从光伏充足时刻走到晚间交付。每一步都改变同一张图。',
-						]
+				? [
+						'Select the last step to test what happens when delivery is constrained.',
+						'进入第三步，看看履约受限会带来什么影响。',
+					]
 				: [
-						'The same battery can be paid for different promises. Select one route; do not add incompatible rights or revenues.',
-						'同一座电池，可以为不同承诺获得收入。每次看清一条路径，再判断权利与收益能否兼容。',
+						'Compare each route separately. Count revenue together only when the obligations can be met at the same time.',
+						'逐项比较收入。只有确认电站能同时履约，才能合并计算。',
 					],
 			'il-intro',
 		),
@@ -396,11 +400,8 @@ export function renderChapter(data, id, ctx, config = null) {
 		);
 		root.append(routeControls);
 	}
-	// What the route is used for and who stands behind the cash. Rendered only
-	// where the market's content names them; other markets keep the one-line
-	// counterparty in the step panel.
-	const brief = h('div', { class: 'il-route-brief', 'aria-live': 'polite' });
-	if (!system) root.append(brief);
+	// The diagram and named settlement party come first, with the full breakdown below.
+	const brief = h('div', { class: 'il-route-brief' });
 	const nav = h('div', { class: 'il-steps', role: 'group', 'aria-label': L(['Explanation steps', '逻辑步骤']) });
 	const illustration = h('div', { class: 'il-illustration' }),
 		copy = h('div', { class: 'il-copy', 'aria-live': 'polite' }),
@@ -482,7 +483,10 @@ export function renderChapter(data, id, ctx, config = null) {
 	);
 	const takeaway = h('div', { class: 'il-takeaway', 'aria-live': 'polite' });
 	root.append(nav, shell, controls, takeaway);
+	if (!system) root.append(brief);
 	function draw() {
+		const small = compact?.matches;
+		Object.assign(saved, { step, route, blocked, delivered });
 		const restoreConditionFocus = copy.querySelector('.il-condition') === document.activeElement;
 		root.classList.remove('is-paused');
 		nav.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(step === i)));
@@ -498,7 +502,7 @@ export function renderChapter(data, id, ctx, config = null) {
 			const content = systemSteps[step],
 				constrained = step === 2 && blocked,
 				condition = systemConfig?.condition;
-			illustration.replaceChildren(powerDiagram(step, blocked, small, systemConfig));
+			illustration.replaceChildren(powerDiagram(step, blocked, small, systemConfig, data.marketId));
 			illustration.dataset.flow = systemConfig
 				? constrained
 					? 'constrained'
@@ -507,7 +511,7 @@ export function renderChapter(data, id, ctx, config = null) {
 			illustration.dataset.physicalKind = systemConfig?.kind || 'shift';
 			replace(
 				copy,
-				P(['PHYSICAL LOGIC', '物理逻辑'], 'il-eyebrow'),
+				P(steps[step], 'il-eyebrow'),
 				h('h4', {}, L(content.title)),
 				P(content.body),
 				step === 2
@@ -534,7 +538,7 @@ export function renderChapter(data, id, ctx, config = null) {
 					: null,
 			);
 			takeaway.replaceChildren(
-				h('strong', {}, L(['SO WHAT SHOULD I CHECK?', '因此，该核验什么？'])),
+				h('strong', {}, L(['Check before investing', '投资前核验'])),
 				P(
 					constrained
 						? condition?.check || [
@@ -599,14 +603,12 @@ export function renderChapter(data, id, ctx, config = null) {
 								]
 							: r.net,
 				),
-				r.parties?.length
-					? null
-					: h(
-							'div',
-							{ class: 'il-counterparty' },
-							h('span', {}, L(['Counterparty / user', '交易对手／使用者'])),
-							h('strong', {}, L(r.counterparty)),
-						),
+				h(
+					'div',
+					{ class: 'il-counterparty' },
+					h('span', {}, L(r.parties?.[0]?.role || ['Counterparty / user', '交易对手／使用者'])),
+					h('strong', {}, L(r.parties?.[0]?.who || r.counterparty)),
+				),
 				step === 2 && r.kind !== 'procurement'
 					? button(
 							delivered
@@ -637,11 +639,16 @@ export function renderChapter(data, id, ctx, config = null) {
 						)
 					: null,
 			);
-			takeaway.replaceChildren(h('strong', {}, L(['BEFORE ADDING THIS REVENUE', '计入这笔收入之前'])), P(r.check));
+			takeaway.replaceChildren(h('strong', {}, L(['Check before counting this income', '计入收入前核验'])), P(r.check));
 		}
+		if (small) wrapNodeLabels(illustration);
 		const alert = copy.querySelector('.il-alert');
 		if (alert) illustration.querySelector('desc').textContent += ' ' + alert.textContent;
 		if (restoreConditionFocus) copy.querySelector('.il-condition')?.focus({ preventScroll: true });
+	}
+	if (ctx.signal) {
+		compact?.addEventListener('change', draw, { signal: ctx.signal });
+		ctx.signal.addEventListener('abort', stop, { once: true });
 	}
 	draw();
 	root.append(
@@ -651,12 +658,12 @@ export function renderChapter(data, id, ctx, config = null) {
 			P(
 				system
 					? [
-							'Next: a physical benefit becomes investable only through a payment mechanism.',
-							'下一步：物理价值要通过付费机制，才可能成为可投资的现金流。',
+							'Next, check who pays for this service and when they can reduce payment.',
+							'接下来核对谁为这项服务付款，以及什么情况下会扣款。',
 						]
 					: [
-							'For a project decision, bring the signed rights, connection terms and full cost budget into the current investment case.',
-							'进入项目决策时，把已签权利、并网条件和完整成本预算带回当前投资方案。',
+							'Check the signed agreement, grid limits and full project cost against the return assumptions.',
+							'逐项核对已签合同、并网限制和项目总成本是否支持回报测算。',
 						],
 			),
 			!system

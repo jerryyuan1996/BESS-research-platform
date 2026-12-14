@@ -15,7 +15,7 @@
 	padding: 28px 0 12px;
 }
 .market-revenue-body .why {
-	background: #e9eee4;
+	background: color-mix(in srgb,var(--ix-green) 6%,var(--ix-panel));
 	border-left-color: var(--ix-green);
 	margin: 16px 0 24px;
 	padding: 22px 26px;

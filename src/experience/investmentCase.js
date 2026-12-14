@@ -37,8 +37,8 @@ export function revenueRoute(row) {
 const routeExplanation = (row) =>
 	row.id === 'it' && strategy(row) === 'cap'
 		? [
-				'Assumes an earlier capacity award, plus trading and ancillary services. The IRR below prices this capacity-market case; MACSE is a separate opportunity.',
-				'假设持有早先批次容量合同，叠加电能交易及辅助服务收入。下方 IRR 对应这一容量市场方案；MACSE 是另一类独立机会。',
+				'The model adds trading and ancillary services to an existing capacity award. Select MACSE to assess that contract separately.',
+				'按早期批次容量合同叠加电能交易和辅助服务测算。要评估 MACSE 合同，请切换投资方案。',
 			]
 		: row.id === 'it' && strategy(row) === 'ltda'
 			? [
@@ -82,7 +82,7 @@ export function investmentCaseIdentity(row) {
 		h(
 			'div',
 			{},
-			h('span', { class: 'ic-case-kicker' }, L(['THE CASE BEHIND THIS RETURN', '这项回报测算的是什么'])),
+			h('span', { class: 'ic-case-kicker' }, L(['REVENUE MODEL', '收入模式'])),
 			h('h3', {}, L(revenueRoute(row))),
 			h('p', {}, L(routeExplanation(row))),
 		),
@@ -127,7 +127,7 @@ export function investmentDecisionMetrics(row, margin) {
 				i.securedYears > 0 ? [`${i.securedYears} years`, `${i.securedYears} 年`] : null,
 			],
 			[
-				['Year-one contracted / market income', '首年合同／市场收入'],
+				['Year-one fixed / market income (model)', '模型首年固定／市场收入'],
 				finite(i.secured) ? `${share(i.secured)} / ${share(1 - i.secured)}` : null,
 			],
 			[
@@ -153,9 +153,37 @@ function debtBreakdown(row) {
 		h(
 			'div',
 			{ class: 'ic-debt-heading' },
-			h('h3', {}, L(['How much borrowing can each revenue stream support?', '各项收入分别能支持多少贷款？'])),
-			h('span', {}, L(['One loan · one capex denominator', '同一笔贷款 · 统一以建设及并网预算为分母'])),
+			h('h3', {}, L(['Debt by revenue source', '各项收入能支持的贷款'])),
+			h('span', {}, L(['Share of the construction and grid budget', '占建设及并网预算的比例'])),
 		),
+		finite(l.capShare) && finite(l.capacityPerMW) && i.capexPerMW > 0
+			? h(
+					'div',
+					{ class: 'ic-debt-limit', 'data-binding': l.capBinds ? 'cap' : 'cash' },
+					h(
+						'p',
+						{},
+						L(
+							l.capBinds
+								? ['The borrowing cap sets the loan size.', '融资比例上限决定可贷金额。']
+								: ['Cash flow sets the loan size.', '可用于偿债的现金流决定可贷金额。'],
+						),
+					),
+					h(
+						'div',
+						{ class: 'ic-cap-track', 'aria-hidden': 'true' },
+						l.contributions.map((c) => h('i', { class: c.kind, style: 'width:' + c.gearing * 100 + '%' })),
+						h('b', { style: 'left:' + l.capShare * 100 + '%' }),
+					),
+					h(
+						'div',
+						{ class: 'ic-cap-key' },
+						h('span', {}, L(['Debt ', '贷款占比 ']), pct(l.gearing)),
+						h('span', {}, L(['Borrowing cap ', '融资上限 ']), pct(l.capShare)),
+						h('span', {}, L(['Cash flow supports ', '现金流可支持 ']), pct(l.capacityPerMW / i.capexPerMW)),
+					),
+				)
+			: null,
 		h(
 			'table',
 			{ class: 'ic-debt-table' },
@@ -180,7 +208,7 @@ function debtBreakdown(row) {
 					h(
 						'tr',
 						{ 'data-debt-stream': c.kind === 'merchant' ? 'merchant' : strategy(row) },
-						h('th', { scope: 'row' }, L(name(c))),
+						h('th', { scope: 'row' }, h('i', { class: 'ic-cap-swatch ' + c.kind, 'aria-hidden': 'true' }), L(name(c))),
 						h('td', {}, multiple(c.dscr)),
 						h('td', {}, money(c.loanPerMW, i.currency)),
 						h('td', {}, pct(c.gearing)),
@@ -203,24 +231,10 @@ function debtBreakdown(row) {
 			'p',
 			{ class: 'ic-case-footnote' },
 			L([
-				'Allocate each year’s project cash after costs and tax by revenue share, divide by each DSCR, then discount debt service and apply the common gearing cap. Market cash includes uncontracted renewals and post-contract income across the sizing profile; it can differ from the year-one income mix. The contributions form one loan.',
-				'逐年将扣除成本和税后的现金流按收入占比分配，分别除以 DSCR，再折现并应用统一融资上限。市场现金流包括测算期内未锁定续约及合同到期后的收入，因此债务构成可与首年收入占比不同；各项共同构成一笔贷款。',
+				'The model allocates annual after-tax cash by revenue share, applies each coverage ratio and discounts the repayments. The result is a single loan subject to a borrowing cap. Renewals and income after expiry count as market cash.',
+				'模型按每年收入占比分摊税后现金流，分别除以偿债覆盖倍数，再将还款额折现。各项收入共同支持一笔贷款，受同一融资上限约束。未锁定的续约和合同到期后收入按市场现金流计算。',
 			]),
 		),
-		finite(l.capacityPerMW) && finite(l.capShare)
-			? h(
-					'div',
-					{ class: 'ic-debt-cap' },
-					h(
-						'span',
-						{},
-						L(['Cash-flow-supported debt before cap', '现金流支持的债务比例（上限前）']),
-						h('strong', {}, pct(l.capacityPerMW / i.capexPerMW)),
-					),
-					h('span', {}, L(['Gearing cap', '融资比例上限']), h('strong', {}, pct(l.capShare))),
-					h('span', {}, L(['Final gearing', '最终债务比例']), h('strong', {}, pct(l.gearing))),
-				)
-			: null,
 	);
 }
 function siteValueMetric(investment) {
@@ -411,8 +425,8 @@ export function bankableInvestmentCase(row) {
 			'p',
 			{ class: 'ic-case-footnote' },
 			L([
-				'The debt service coverage ratio (DSCR) compares cash available for debt payments with the principal and interest due. Lenders use the required ratio to size the loan. The lowest annual ratio shows how much cover remains in the tightest year. Actual loan terms depend on the contracts.',
-				'偿债覆盖倍数（DSCR）等于可用于还款的现金流除以当期应还本息。银行按要求的最低倍数测算可贷金额。表中的最低年度 DSCR 显示在现金流最紧张的一年，项目能覆盖多少倍的应还本息。实际融资条件取决于合同。',
+				'The debt service coverage ratio (DSCR) divides available cash by principal and interest due. The minimum shows coverage in the tightest year.',
+				'偿债覆盖倍数（DSCR）等于可用于还款的现金流除以当期应还本息。最低值反映资金最紧张年份的还款保障。',
 			]),
 		),
 	);

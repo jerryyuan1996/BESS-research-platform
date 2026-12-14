@@ -126,9 +126,9 @@ const routes = [
     endpoints: ['Northern Finland – Helsinki region', '芬兰北部 — 赫尔辛基地区'],
     note: ['Wind in the north and on the west coast serving load in the south, across the transfer limit Cut P1 measures.',
            '北部与西海岸的风电向南部负荷送电，跨越断面P1所度量的输电限制。'],
-    investor: ['The corridor is the reason the connection queue is where it is. A project north of the cut can connect today; one south of it generally cannot until the reinforcement completes.',
-               '该走廊决定了并网排队的分布。断面以北的项目当前即可并网；以南的项目通常须等待加强工程完工。'],
-    operatingCapacity: ['About 1,500 MW of additional north-to-south capacity in the reinforcement programme',
+    investor: ['Restrictions affect new storage connections in the south. Confirm the local connection offer on either side of P1.',
+               '南部新增储能接入受限。无论位于 P1 断面哪一侧，均须核实当地并网条件。'],
+    plannedCapacity: ['About 1,500 MW of additional north-to-south capacity in the reinforcement programme',
                         '加强工程新增由北向南输电能力约1,500MW'] },
 ];
 

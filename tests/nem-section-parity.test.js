@@ -1,3 +1,4 @@
+import { beforeNetworkReview } from './helpers/grid-review-parity.mjs';
 /* ---------------------------------------------------------------------------
    THE NEM'S SECTIONS STILL SAY EXACTLY WHAT THEY SAID.
 
@@ -69,7 +70,7 @@ function beforeApprovedFcasCorrection(sections){
 
 test('NEM sections preserve pre-split content and the sourced EnergyConnect update', async () => {
   const sections = await buildAllNemSections();
-  const now = digests(beforeApprovedFcasCorrection(beforeNemGridRefresh(await beforeOutlookRefresh(sections, 'nem'))));
+  const now = digests(beforeApprovedFcasCorrection(beforeNemGridRefresh(beforeNetworkReview(await beforeOutlookRefresh(sections, 'nem'), 'nem'))));
   const map = sections.grid.blocks[0].blocks[0].data;
   const pec = map.routes.find(route => route.id === 'pec');
   assert.deepEqual(pec.operatingCapacity, ['350 MW at the November 2026 release', '2026年11月已释放350 MW']);

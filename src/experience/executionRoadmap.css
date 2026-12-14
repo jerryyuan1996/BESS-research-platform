@@ -1,12 +1,12 @@
 /* Step-by-step guidance: key dates, the delivery roadmap and one card per step.
    Markup: src/opportunities/deliveryRoadmap.js and deliveryUI.js. */
 .ix-delivery-timelines {
-	--phase-0: #9fb5a6;
-	--phase-1: #6f9580;
-	--phase-2: #46745f;
-	--phase-3: #224e40;
+	--phase-0: #7c9fb9;
+	--phase-1: #5b94b4;
+	--phase-2: #327e9e;
+	--phase-3: #25618a;
 	--phase-4: #a37732;
-	--phase-5: #4f8a5c;
+	--phase-5: #338587;
 	--cash-in: #3f7f57;
 	--cash-out: var(--ix-risk);
 }
@@ -33,8 +33,8 @@
 .ix-roadmap-row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; gap: 0 var(--gap); min-height: 46px; }
 .ix-roadmap-label { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: var(--fs-xs); line-height: 1.3; color: var(--ix-ink); }
 .ix-roadmap-label > span { min-width: 0; }
-.ix-roadmap-label b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bar); color: #fff; font-size: var(--fs-micro); font-weight: var(--fw-medium); }
-.ix-roadmap-label b.is-cash { background: #f4ede0; color: #7a5b25; border: 1px solid #e6d8bd; }
+.ix-roadmap-label b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--bar); background: var(--sheet); color: var(--headline); font-size: var(--fs-micro); font-weight: var(--fw-medium); }
+.ix-roadmap-label b.is-cash { background: var(--caution); color: var(--gold-ui); border: 1px solid var(--divider); }
 .ix-roadmap-label small { display: block; margin-top: 2px; font-size: var(--fs-micro); color: var(--ix-muted); font-variant-numeric: tabular-nums; }
 .ix-roadmap-row.is-axis { min-height: 24px; }
 .ix-roadmap-ticks { position: relative; height: 20px; }
@@ -43,25 +43,25 @@
 .ix-roadmap-tick.is-right { transform: translateX(-100%); }
 .ix-roadmap-body { position: relative; padding-top: 30px; }
 .ix-roadmap-grid { position: absolute; inset: 0 0 0 calc(var(--label) + var(--gap)); pointer-events: none; }
-.ix-roadmap-gridline { position: absolute; top: 0; bottom: 0; border-left: 1px dashed #dde3d8; }
+.ix-roadmap-gridline { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--divider); }
 .ix-roadmap-key { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--ix-gold); }
 .ix-roadmap-key.is-revenue { border-left-color: var(--phase-5); }
-.ix-roadmap-key em { position: absolute; top: calc(var(--key-row, 0) * 24px); left: 6px; padding: 2px 7px; border-radius: var(--r-xs); background: #f6efe1; color: #6f5221; font-style: normal; font-size: var(--fs-micro); font-weight: var(--fw-medium); white-space: nowrap; }
-.ix-roadmap-key.is-revenue em { background: #e7f0e2; color: #2f5f3a; }
+.ix-roadmap-key em { position: absolute; top: calc(var(--key-row, 0) * 24px); left: 6px; padding: 2px 7px; border-radius: var(--r-xs); background: var(--caution); color: var(--gold-ui); font-style: normal; font-size: var(--fs-micro); font-weight: var(--fw-medium); white-space: nowrap; }
+.ix-roadmap-key.is-revenue em { background: var(--inset); color: var(--positive); }
 .ix-roadmap-key.is-right em { left: auto; right: 6px; }
-.ix-roadmap-track { position: relative; height: 18px; border-radius: var(--r-pill); background: #f1f3ec; }
+.ix-roadmap-track { position: relative; height: 18px; border-radius: var(--r-pill); background: var(--inset); }
 .ix-roadmap-bar { position: absolute; top: 0; height: 18px; min-width: 8px; border-radius: var(--r-pill); background: var(--bar); box-shadow: inset 0 -2px 0 #0000001a; }
 .ix-roadmap-bar.is-point { width: 14px !important; height: 14px; top: 2px; margin-left: -7px; border-radius: var(--r-xs); transform: rotate(45deg); }
 .ix-roadmap-row.is-cash { align-items: stretch; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ix-line); }
 .ix-roadmap-row.is-cash .ix-roadmap-label { align-self: center; }
 .ix-roadmap-cash { position: relative; height: 160px; --axis: 80px; }
-.ix-roadmap-cash::before { content: ''; position: absolute; left: 0; right: 0; top: var(--axis); border-top: 1px solid #9aa79c; }
+.ix-roadmap-cash::before { content: ''; position: absolute; left: 0; right: 0; top: var(--axis); border-top: 1px solid var(--rule); }
 .ix-cash-pulse { position: absolute; width: 12px; margin-left: -6px; border-radius: var(--r-xs); }
 .ix-cash-pulse.is-in { bottom: calc(100% - var(--axis)); background: var(--cash-in); }
 .ix-cash-pulse.is-out { top: var(--axis); background: var(--cash-out); }
-.ix-cash-pulse-label { position: absolute; left: 50%; transform: translateX(-50%); padding: 0 4px; border-radius: var(--r-xs); background: #fffefae6; font-size: var(--fs-micro); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ix-cash-pulse.is-in .ix-cash-pulse-label { bottom: calc(100% + 4px + var(--tier, 0) * 17px); color: #2f6a46; }
-.ix-cash-pulse.is-out .ix-cash-pulse-label { top: calc(100% + 4px + var(--tier, 0) * 17px); color: #83472d; }
+.ix-cash-pulse-label { position: absolute; left: 50%; transform: translateX(-50%); padding: 0 4px; border-radius: var(--r-xs); background: var(--fog); font-size: var(--fs-micro); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ix-cash-pulse.is-in .ix-cash-pulse-label { bottom: calc(100% + 4px + var(--tier, 0) * 17px); color: var(--positive); }
+.ix-cash-pulse.is-out .ix-cash-pulse-label { top: calc(100% + 4px + var(--tier, 0) * 17px); color: var(--gold-ui); }
 .ix-cash-pulse-label.tier-1 { --tier: 1; }
 .ix-cash-pulse-label.tier-2 { --tier: 2; }
 .ix-cash-pulse-label.is-left { left: 0; transform: none; }
@@ -79,25 +79,25 @@
 .ix-timetable-grid { position: absolute; inset: 0 0 0 calc(var(--label) + var(--gap)); pointer-events: none; }
 .ix-timetable-ref { position: absolute; top: 0; bottom: 0; border-left: 2px dashed var(--ix-gold); opacity: .55; }
 .ix-timetable-plan { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; padding: 10px 12px; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--ix-ink); font: inherit; text-align: left; cursor: pointer; }
-.ix-timetable-plan:hover { background: #f3f5ee; }
-.ix-timetable-plan[aria-pressed='true'] { border-color: #cfdcc8; background: #eef3e9; box-shadow: inset 3px 0 0 var(--ix-green); }
+.ix-timetable-plan:hover { background: var(--inset); }
+.ix-timetable-plan[aria-pressed='true'] { border-color: var(--rule); background: var(--inset); box-shadow: inset 3px 0 0 var(--ix-green); }
 .ix-timetable-plan:focus-visible { outline: 3px solid var(--ix-gold); outline-offset: 2px; }
 .ix-timetable-plan strong { font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.35; }
 .ix-timetable-plan small { font-size: var(--fs-micro); line-height: 1.4; color: var(--ix-muted); font-variant-numeric: tabular-nums; }
-.ix-timetable-delta { margin-top: 3px; padding: 1px 9px; border-radius: var(--r-pill); background: #eceee8; color: #55635a; font-size: var(--fs-micro); font-weight: var(--fw-medium); white-space: nowrap; }
-.ix-timetable-delta.is-sooner { background: #e1ecd8; color: #2f5f3a; }
-.ix-timetable-delta.is-later { background: #f4e6dc; color: #83472d; }
+.ix-timetable-delta { margin-top: 3px; padding: 1px 9px; border-radius: var(--r-pill); background: var(--inset); color: var(--secondary); font-size: var(--fs-micro); font-weight: var(--fw-medium); white-space: nowrap; }
+.ix-timetable-delta.is-sooner { background: var(--inset); color: var(--positive); }
+.ix-timetable-delta.is-later { background: var(--caution); color: var(--gold-ui); }
 .ix-timetable-track { position: relative; height: 68px; }
 .ix-timetable-rail, .ix-timetable-seg { position: absolute; top: 26px; height: 16px; }
-.ix-timetable-rail { left: 0; right: 0; border-radius: var(--r-pill); background: #f1f3ec; }
+.ix-timetable-rail { left: 0; right: 0; border-radius: var(--r-pill); background: var(--inset); }
 .ix-timetable-seg.is-build { background: var(--build); border-radius: var(--r-pill) 0 0 var(--r-pill); }
 .ix-timetable-seg.is-wait { background: var(--wait); }
 .ix-timetable-seg.is-operate { background: var(--operate); border-radius: 0 var(--r-pill) var(--r-pill) 0; }
 .ix-timetable-cod { position: absolute; top: 28px; width: 12px; height: 12px; margin-left: -6px; border: 2px solid var(--ix-panel); border-radius: var(--r-xs); background: var(--ix-gold); transform: rotate(45deg); }
-.ix-timetable-cash { position: absolute; top: 27px; width: 14px; height: 14px; margin-left: -7px; border: 2px solid var(--ix-panel); border-radius: 50%; background: #3f7f57; }
+.ix-timetable-cash { position: absolute; top: 27px; width: 14px; height: 14px; margin-left: -7px; border: 2px solid var(--ix-panel); border-radius: 50%; background: var(--divider); }
 .ix-timetable-label { position: absolute; z-index: 1; padding: 0 4px; border-radius: var(--r-xs); background: var(--ix-panel); transform: translateX(-50%); font-size: var(--fs-micro); font-weight: var(--fw-medium); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ix-timetable-label.is-cod { top: 4px; color: #6f5221; }
-.ix-timetable-label.is-cash { bottom: 2px; color: #2f6a46; }
+.ix-timetable-label.is-cod { top: 4px; color: var(--gold-ui); }
+.ix-timetable-label.is-cash { bottom: 2px; color: var(--positive); }
 .ix-timetable-label.is-left { transform: none; }
 .ix-timetable-label.is-right { transform: translateX(-100%); }
 .ix-timetable .ix-timetable-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0 calc(var(--label) + var(--gap)); font-size: var(--fs-micro); color: var(--ix-muted); }
@@ -114,9 +114,9 @@
 .ix-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .ix-step { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 18px 20px 20px; border: 1px solid var(--ix-line); border-top: 4px solid var(--bar); border-radius: var(--r-md); background: var(--ix-panel); }
 .ix-step-head { display: flex; align-items: center; gap: 10px; }
-.ix-step-num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bar); color: #fff; font-size: var(--fs-xs); font-weight: var(--fw-medium); }
+.ix-step-num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--bar); background: var(--sheet); color: var(--headline); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
 .ix-step-phase { flex: 1; min-width: 0; font-size: var(--fs-micro); letter-spacing: .6px; text-transform: uppercase; color: var(--ix-muted); }
-.ix-step-time { flex: none; padding: 2px 10px; border-radius: var(--r-pill); background: #eef3e9; color: var(--ix-green); font-size: var(--fs-xs); font-weight: var(--fw-medium); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ix-step-time { flex: none; padding: 2px 10px; border-radius: var(--r-pill); background: var(--inset); color: var(--ix-green); font-size: var(--fs-xs); font-weight: var(--fw-medium); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ix-step h4 { margin: 4px 0 0; font-size: var(--fs-md); line-height: 1.45; color: var(--ix-ink); }
 .ix-step > p { margin: 0; font-size: var(--fs-xs); line-height: 1.7; color: var(--ix-body); }
 .ix-step > p.ix-step-owner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; color: var(--ix-muted); }
@@ -124,8 +124,8 @@
 .ix-step-cash { list-style: none; margin: auto 0 0; padding: 12px 0 0; border-top: 1px dashed var(--ix-line); display: flex; flex-direction: column; gap: 10px; }
 .ix-step-cash li { display: grid; gap: 2px; padding-left: 10px; border-left: 3px solid var(--cash-out); }
 .ix-step-cash li.is-in { border-left-color: var(--cash-in); }
-.ix-step-cash strong { font-size: var(--fs-sm); color: #83472d; font-variant-numeric: tabular-nums; }
-.ix-step-cash li.is-in strong { color: #2f6a46; }
+.ix-step-cash strong { font-size: var(--fs-sm); color: var(--gold-ui); font-variant-numeric: tabular-nums; }
+.ix-step-cash li.is-in strong { color: var(--positive); }
 .ix-step-cash span { font-size: var(--fs-2xs); line-height: 1.5; color: var(--ix-body); }
 .ix-step-cash small { font-size: var(--fs-micro); color: var(--ix-muted); font-variant-numeric: tabular-nums; }
 .ix-execution-cash { position: static; margin-top: 18px; }

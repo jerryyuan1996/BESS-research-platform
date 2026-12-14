@@ -2,12 +2,7 @@ import { resourcePage } from '../experience/chrome.js';
 /* ---------------------------------------------------------------------------
    /changes — every change to the view, with who made it and on what.
 
-   A grade or a verdict can be changed by the analyst, by a rule he wrote in
-   advance, or — once it is live — by an agent with a fetched source. No badge
-   marks which: that is the analyst's decision (plan section 7.5), and its
-   other half is this page. The changelog is the record, so the record has to
-   be readable. Every line here says who, when, which record, what it held
-   before and after, the reason given, and the evidence.
+   Historic entries retain their original attribution. Only the analyst can change an investment decision.
 
    Filterable by market and by author, with the filters in the URL so "every
    change a rule has made in Western Australia" is a link.
@@ -85,10 +80,13 @@ function entryCard(entry, labels){
       h('span', { class: 'cp-date' }, String(entry.at).slice(0, 16).replace('T', ' '), ' UTC'),
       h('b', {}, marketName(entry.market)),
       h('span', { class: 'cp-author' + (kind && kind !== 'analyst' ? ' cl-machine' : '') }, L(authorLine(entry, ruleLabel)))),
-    h('div', { class: 'cp-path' }, h('b', {}, what), ' · ', L(recordLabel(entry.path, triggerLabel)), ' ', h('code', {}, entry.path)),
+    h('div', { class: 'cp-path' }, h('b', {}, what), ' · ', L(recordLabel(entry.path, triggerLabel))),
     change.headline ? h('div', { class: 'cl-headline' }, L(change.headline)) : null,
-    change.fields.length > 0 ? h('ul', { class: 'cl-fields' }, change.fields.map(fieldRow)) : null,
     h('div', { class: 'cp-reason' }, L(entry.reason)),
+    h('details', {class:'cl-detail'},
+      h('summary',{},L(['Record and evidence','查看原记录与依据'])),
+      h('code', {}, entry.path),
+      change.fields.length > 0 ? h('ul', { class: 'cl-fields' }, change.fields.map(fieldRow)) : null,
     entry.reverts ? h('div', { class: 'cl-note' }, L(['Reverts the change recorded as ', '撤销了以下变更：']), h('code', {}, entry.reverts)) : null,
     entry.gap ? h('div', { class: 'cl-note' }, L([
       `A practitioner view of ${entry.gap.held ?? '—'} sits on this grade; public sources support ${entry.gap.sourced}.`,
@@ -96,7 +94,7 @@ function entryCard(entry, labels){
     ])) : null,
     Array.isArray(entry.evidence) && entry.evidence.length > 0 ? h('div', { class: 'cl-evidence' },
       h('div', { class: 'cl-field' }, L(['Evidence', '证据'])),
-      h('ul', {}, entry.evidence.map(evidenceRow))) : null);
+      h('ul', {}, entry.evidence.map(evidenceRow))) : null));
 }
 
 /**
@@ -116,17 +114,10 @@ export function renderChangesPage(app, filter = {}){
 
   const main = resourcePage(app, {
     page: 'changes', className: 'verdict-home',
-    sub: [
-      'Every change to a grade, a verdict, a trigger or the thesis, newest first. Nothing on any other page marks who made a change. This page is the record.',
-      '评级、结论、触发事件与投资论点的每一次变更，按时间倒序排列。其他页面不标注变更由谁作出，以本页记录为准。',
-    ],
+    kicker: [`${entries.length} of ${VIEW_CHANGELOG.length} records`, `筛选结果 ${entries.length} / ${VIEW_CHANGELOG.length} 条`],
+    sub: ['Review the reason for each decision, then open the record for evidence and previous values. Only the analyst can change an investment decision.',
+      '按时间倒序查看判断及原因。展开记录可核对原值和证据。只有分析师可以更改投资判断。'],
   });
-
-  const machine = VIEW_CHANGELOG.filter(e => e.author?.kind && e.author.kind !== 'analyst').length;
-  main.append(h('div', { class: 'note' }, L([
-    `${VIEW_CHANGELOG.length} changes are recorded. ${machine === 0 ? 'All of them were made by the analyst: no rule has fired and the agent does not write yet.' : `${machine} were made by a rule or an agent; the rest by the analyst.`} A rule is a change the analyst wrote in advance, applied when a published figure crosses the line he set. Weights, grade anchors, limits, score bands and discount rates are not in this record because nothing automatic can change them.`,
-    `共记录${VIEW_CHANGELOG.length}项变更。${machine === 0 ? '全部由分析师作出：尚无规则触发，智能体目前也不写入。' : `其中${machine}项由规则或智能体作出，其余由分析师作出。`}规则是分析师事先写好的变更，在公开数据越过他设定的阈值时自动执行。权重、评分锚定标准、限额、评分区间与折现率不在此记录之列，因为任何自动化都无法改动它们。`,
-  ])));
 
   const card = h('div', { class: 'card' });
   main.append(card);
@@ -175,7 +166,7 @@ export function renderChangesPage(app, filter = {}){
   }
 
   main.append(h('p', { class: 'cap ix-resource-note' }, L([
-    'The record is view/changelog.jsonl in the repository: append-only, one line per change. A change is undone by a later line, never by removing one.',
-    '记录即仓库中的 view/changelog.jsonl：只增不改，每项变更一行。撤销变更是追加一行新记录，而不是删除旧记录。',
+    'Corrections and reversals appear as new entries. The original decision remains visible.',
+    '后续更正或撤销会另记一条，原始判断仍可查阅。',
   ])));
 }

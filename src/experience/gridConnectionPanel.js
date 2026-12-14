@@ -19,18 +19,18 @@ function gridConnectionPanel({ steps, entry, conditions, entrySources }) {
 		'div',
 		{ class: 'grid-research' },
 		h(
+			'section',
+			{ class: 'grid-entry', 'data-grid-entry': 'true' },
+			h('h4', {}, L(['When to invest', '何时具备投资条件'])),
+			h('p', {}, L(entry)),
+			h('h5', {}, L(['What to verify first', '先核验哪些条件'])),
+			h('p', {}, L(conditions)),
+			sourcesList(entrySources),
+		),
+		h(
 			'ol',
 			{ class: 'grid-connection-steps' },
 			steps.map(({ title, text, sources }) => h('li', {}, h('h4', {}, L(title)), h('p', {}, L(text)), sourcesList(sources))),
-		),
-		h(
-			'section',
-			{ class: 'grid-entry', 'data-grid-entry': 'true' },
-			h('h4', {}, L(['Suggested entry point', '建议入场点'])),
-			h('p', {}, L(entry)),
-			h('h5', {}, L(['Conditions and exceptions', '先决条件与例外'])),
-			h('p', {}, L(conditions)),
-			sourcesList(entrySources),
 		),
 	);
 }

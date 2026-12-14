@@ -78,10 +78,10 @@
   padding:1px 5px; border:1px solid var(--border); border-radius:var(--r-xs);
   color:var(--muted); white-space:nowrap;
 }
-.ds-auth.observed  { border-color:var(--s2); color:var(--s2); }
-.ds-auth.derived   { border-color:var(--s1); color:var(--s1); }
-.ds-auth.analyst   { border-color:var(--s5); color:var(--s5); }
-.ds-auth.methodology{ border-color:var(--serious); color:var(--serious); }
+.ds-auth.observed  { border-color:var(--s2); color:var(--positive); }
+.ds-auth.derived   { border-color:var(--s1); color:var(--link); }
+.ds-auth.analyst   { border-color:var(--s5); color:var(--copy); }
+.ds-auth.methodology{ border-color:var(--serious); color:var(--gold-ui); }
 
 @media (max-width:720px){
   .obs-row{ font-size:var(--fs-2xs); }

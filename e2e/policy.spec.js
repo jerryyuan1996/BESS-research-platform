@@ -141,7 +141,8 @@ test('source retrieval, withheld excerpts, partial history and unquantified impa
  await page.getByRole('button',{name:'Switch to Chinese'}).click();
  await expect(page.locator('[data-policy-template=impact_summary]')).toContainText('尚无法量化');
  await page.goto('/policy/dossiers/gb-test-instrument');
- await page.getByRole('button',{name:'Switch to Chinese'}).click();
+ // A dossier opened in the same tab keeps the language chosen in the story.
+ await expect(page.locator('.ix-language')).toHaveAccessibleName('切换到英文');
  await expect(page.locator('[data-policy-currentness]')).toContainText('现行法律状态：尚未确立');
  await expect(page.locator('#claim-gb-adopted [data-policy-reproduction]')).toContainText('原文引文已省略');
  await expect(page.locator('#claim-gb-adopted small.policy-meta')).toContainText('获取／可访问性检查');

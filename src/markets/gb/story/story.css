@@ -20,11 +20,11 @@
 .gb-scene .gb-capacity-bars text,.gb-scene .gb-toll-band text { fill:currentColor; font-size:var(--fs-sm); }
 .gb-scene .gb-nameplate-bar { fill:#d5dfd0; stroke:#7a9c82; }
 .gb-scene .gb-counted-bar { fill:#286a50; }
-.gb-scene .gb-single-power { width:100%; padding:12px; border:1px solid #8ba58f; border-radius:var(--r-sm); background:#b8d1b3; color:#193b2a; }
+.gb-scene .gb-single-power { width:100%; padding:12px; border:1px solid #8ba58f; border-radius:var(--r-sm); background:var(--affirm); color:var(--headline); }
 .gb-scene .gb-single-power { display:flex; padding:0; overflow:hidden; }
 .gb-scene .gb-single-power span { flex:1; padding:12px; }
 .gb-scene .gb-allocated { background:#327250; color:#fff; }
-.gb-scene .gb-committed { background:#dce3d8; }
+.gb-scene .gb-committed { background:var(--inset); }
 .gb-scene .gb-payment-path { display:flex; gap:13px; align-items:center; flex-wrap:wrap; min-height:125px; padding:18px; border:1px solid #9cb39e; border-radius:var(--r-sm); }
 .gb-scene .gb-term-bar { border-bottom:4px solid #456d51; padding:13px; }
 .gb-scene .gb-assumed-toll { fill:var(--good-bg); stroke:var(--good); stroke-dasharray:6 4; }

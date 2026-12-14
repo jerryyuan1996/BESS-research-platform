@@ -5,7 +5,7 @@ test('Ontario feed loads its governed points and complete reproduction notice in
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/data');
   for(const lang of ['en','zh']){
-    await page.evaluate(value=>localStorage.setItem('hub_lang',value),lang);
+    await page.evaluate(value=>sessionStorage.setItem('hub_lang',value),lang);
     await page.reload();
     const row=page.locator('tr').filter({has:page.locator('.obs-tag').filter({hasText:/^ca-on-da-zonal$/})});
     await expect(row).toHaveCount(1);

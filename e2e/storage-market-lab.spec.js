@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('study a payment from home without fetching 3D on the investment page', async ({ page }) => {
 	const loads = [];
 	page.on('request', (r) => loads.push(r.url()));
-	await page.addInitScript(() => localStorage.setItem('hub_lang', 'zh'));
+	await page.addInitScript(() => sessionStorage.setItem('hub_lang', 'zh'));
 	await page.goto('/');
 	const entrance = page.locator('.landing-hero a[href^="/storage.html"]');
 	await expect(entrance).toBeVisible();
@@ -43,7 +43,7 @@ test('study a payment from home without fetching 3D on the investment page', asy
 
 test('the market opens its own lesson, preserves the investment page and works without WebGL', async ({ page }) => {
 	await page.addInitScript(() => {
-		localStorage.setItem('hub_lang', 'zh');
+		sessionStorage.setItem('hub_lang', 'zh');
 		const read = HTMLCanvasElement.prototype.getContext;
 		HTMLCanvasElement.prototype.getContext = function (type, ...args) {
 			return type === 'webgl2' ? null : read.call(this, type, ...args);
@@ -51,7 +51,7 @@ test('the market opens its own lesson, preserves the investment page and works w
 	});
 	await page.goto('/markets/finland');
 	const entry = page.locator('a.storage-open');
-	await expect(entry).toHaveAttribute('href', /product=fi-fcr/);
+	await expect(entry).toHaveAttribute('href', '/storage.html?lang=zh&market=fi');
 	await entry.click();
 	const lesson = page.frameLocator('.storage-dialog iframe');
 	await expect(lesson.locator('#flat')).toBeVisible();
@@ -67,4 +67,43 @@ test('the market opens its own lesson, preserves the investment page and works w
 	await expect(page.locator('.storage-dialog')).toHaveCount(0);
 	await expect(entry).toBeFocused();
 	await expect(page).toHaveURL(/\/markets\/finland/);
+});
+
+test('each market opens a local dispatch case with a working return path and explicit language', async ({ page }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem('hub_lang', 'zh');
+		const read = HTMLCanvasElement.prototype.getContext;
+		HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+			return type === 'webgl2' ? null : read.call(this, type, ...args);
+		};
+	});
+	await page.goto('/storage.html?market=wa');
+	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+	const picker = page.locator('#desk');
+	await expect(picker.locator('option')).toHaveCount(18);
+	const keys = await picker.locator('option').evaluateAll((options) => options.map((e) => e.value));
+	for (const id of keys) {
+		await picker.selectOption(id);
+		await expect(picker).toHaveValue(id);
+		expect(new URL(page.url()).searchParams.get('market')).toBe(id);
+		await expect(page.locator('#labmenu .case-link')).toHaveAttribute('href', /\/markets\//);
+		await expect(page.locator('.lesson a.src')).toHaveAttribute('href', /^https:\/\//);
+		await page.locator('.opgroup button').last().click();
+		await expect(page.locator('.opgroup button').last()).toHaveAttribute('aria-pressed', 'true');
+		await expect(page.locator('#point')).not.toBeEmpty();
+		await expect(page.locator('#flat')).toBeVisible();
+	}
+	await picker.selectOption('jp_kyushu');
+	await page.locator('#history button').click();
+	await expect(page.locator('#history output')).toContainText('JPY');
+	await page.locator('#lang').click();
+	await expect(page.locator('#crumb')).toContainText('九州');
+	await expect(page.locator('#home')).toHaveAttribute('href', /\/markets\/japan-kyushu/);
+	await page.reload();
+	await expect(picker).toHaveValue('jp_kyushu');
+	await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+	await page.goto('/storage.html?product=fi-fcr&lang=en');
+	await expect(page.locator('#title')).not.toBeEmpty();
+	await expect(page.locator('#crumb')).toContainText('Finland');
+	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });

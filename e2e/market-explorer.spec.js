@@ -23,8 +23,16 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   for (const lang of ['en','zh']) {
     await page.goto('/');
-    await page.evaluate(lang => localStorage.setItem('hub_lang',lang),lang);
+    await page.evaluate(lang => sessionStorage.setItem('hub_lang',lang),lang);
     await page.goto('/markets/'+slug);
+    const simulator = page.locator('.ix-market-controls .storage-open');
+    const simulatorUrl = '/storage.html?lang=' + lang + '&market=' + id;
+    await expect(simulator).toBeInViewport();
+    await expect(simulator).toHaveAttribute('href', simulatorUrl);
+    await expect(simulator).toHaveText(lang === 'en' ? 'Trading simulator' : '储能交易模拟');
+    const exercise = page.locator('#revenue-drivers .storage-inline');
+    await expect(exercise).toHaveAttribute('href', simulatorUrl);
+    await expect(exercise.locator('small')).toHaveText(market.manifest.name[lang === 'en' ? 0 : 1]);
     const overview = page.locator('.market-overview');
     await expect(overview.locator('.market-overview-map')).toHaveAttribute('aria-busy','false');
     const svg = overview.locator('.geo-map-pane svg');

@@ -14,8 +14,5 @@ export async function mountCoreStoryline(host, id, conclusions) {
 		const findings = renderMarketConclusions(data);
 		findings.id = 'investment-conclusions';
 		conclusions.replaceChildren(findings);
-		if (window.location.hash === '#investment-conclusions') requestAnimationFrame(() => {
-			if (findings.isConnected && window.location.hash === '#investment-conclusions') findings.scrollIntoView({ block: 'start', behavior: 'instant' });
-		});
 	}
 }

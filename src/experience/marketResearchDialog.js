@@ -305,8 +305,8 @@ export function openMarketResearch(marketId, kind, trigger, initialSection = nul
 						{ class: 'market-reader-intro' },
 						L(
 							kind === 'grid'
-								? ['From the network constraint to a deliverable connection.', '从电网约束，读到可交付的并网条件。']
-								: ['From the payment mechanism to the storage design.', '从付费机制，读到储能设计的选择。'],
+								? ['Check access rights, fees and delivery dates before valuing a connection.', '估算并网权价值前，先核实接入权、费用和可用日期。']
+								: ['Check which services the battery can provide and who pays for them.', '核实电站能提供哪些服务，以及谁为这些服务付费。'],
 						),
 					),
 				),

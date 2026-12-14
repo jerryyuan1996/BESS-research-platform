@@ -75,16 +75,22 @@
 
 /* One shared intelligence reader, using the main site's paper and green palette. */
 .policy-heading h1{font-family:var(--ix-serif);font-weight:var(--fw-normal);letter-spacing:-.03em}
-.policy-page:has(.intelligence-summary){padding-top:30px}
-.policy-page:has(.intelligence-summary) .policy-heading{margin-bottom:14px}
-.intelligence-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--border);margin:24px 0}
-.intelligence-summary>div{display:grid;gap:5px;padding:14px 24px;border-right:1px solid var(--border)}
-.intelligence-summary>div:first-child{padding-left:0}
-.intelligence-summary>div:last-child{border:0}
-.intelligence-summary strong{font:var(--fw-normal) var(--fs-display-md)/1.1 var(--ix-serif);color:var(--ink)}
-.intelligence-summary span{font-size:var(--fs-sm)}
-.intelligence-summary small{font-size:var(--fs-xs);color:var(--muted)}
-.intelligence-types [aria-pressed=true]{background:var(--ix-green);color:var(--ix-paper);outline:0}
+.intelligence-head { display:grid; grid-template-columns: minmax(0,1.25fr) minmax(360px,1fr); align-items:center; gap:20px; }
+.intelligence-head .policy-heading { margin:0; }
+.intelligence-head .policy-heading h1 { font-size:clamp(var(--fs-display-sm),3.7vw,var(--fs-display-lg)); line-height:1.16; margin:8px 0; }
+.intelligence-head .policy-meta { max-width:66ch; font-size:var(--fs-sm); color:var(--ix-body); }
+.intelligence-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:20px; gap:14px; color:var(--ix-panel); background:var(--ix-ink); border-radius:var(--r-sm); }
+.intelligence-summary > div { display:grid; gap:4px; padding-left:14px; border-left:2px solid var(--ix-lime); }
+.intelligence-summary > div+div { border-color:var(--ix-gold); }
+.intelligence-summary strong { font:var(--fw-medium) var(--fs-display-sm)/1.1 var(--ix-serif); }
+.intelligence-summary span { font-size:var(--fs-sm); }
+.intelligence-summary small { font-size:var(--fs-xs); opacity:.92; }
+.policy-guides { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:baseline; margin:18px 0; font-size:var(--fs-sm); }
+.policy-guides span { color:var(--ix-body); }
+.policy-guides a,.policy-page .policy-links a,.policy-page :is(.policy-evidence,.policy-matrix,.policy-provisions) a { color:var(--ix-green); text-decoration:underline; text-underline-offset:3px; }
+.policy-page .policy-links a.is-active { color:var(--ix-ink); text-decoration-thickness:3px; }
+.policy-page .policy-links a:hover,.policy-guides a:hover { color:var(--ix-ink); }
+.intelligence-types [aria-pressed=true]{background:var(--ix-green);color:var(--on-primary);outline:0}
 .intelligence-types{margin:12px 0}
 .intelligence-types+.policy-filters{padding:12px 0}
 .intelligence-search{flex:1;min-width:200px}
@@ -124,12 +130,77 @@
 .intelligence-kind{border-radius:var(--r-xs);padding:2px 7px;background:var(--bg);border:1px solid var(--border)}
 .intelligence-kind.policy{color:var(--ix-green)}
 .intelligence-kind.news{color:var(--ink)}
-.intelligence-watch,.intelligence-sources{border-top:1px solid var(--border);margin-top:30px;padding-top:22px}
-.intelligence-watch>.nw-page{margin-top:22px}
+.intelligence-sources{border-top:1px solid var(--border);margin-top:30px;padding-top:22px}
+.intelligence-watch { margin:14px 0 18px; border-block:1px solid var(--ix-line); scroll-margin-top:12px; }
+.intelligence-watch > summary { background:var(--ix-green); padding:12px 18px; color:var(--on-primary); border-radius:var(--r-sm); }
+.intelligence-watch > summary:hover { background:var(--ix-ink); }
+.intelligence-watch > .nw-page { margin-top:16px; }
+.intelligence-watch .nw-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:10px 24px; padding:4px 0 12px; border-bottom:1px solid var(--ix-line); font-size:var(--fs-sm); }
+.intelligence-watch .nw-jumps a { display:inline-flex; gap:6px; align-items:baseline; color:var(--ix-green); }
+.intelligence-watch .nw-jumps b { font-variant-numeric:tabular-nums; }
+.intelligence-watch .nw-jumps a:hover { text-decoration:underline; }
+.intelligence-watch :is(#bell,#risk-watch,#calendar,#unconfirmed,#outcomes,#internal-review) { scroll-margin-top:16px; }
+.intelligence-watch .nw-bell { gap:8px; }
+.intelligence-watch .nw-bells { align-items:start; }
+.intelligence-watch .nw-shift-head .ix-eyebrow { margin-bottom:0; }
+.intelligence-watch .nw-page .nw-bell-icon { animation-iteration-count:2; }
+.intelligence-watch .nw-page :is(.nw-shift-what,.nw-risk-head,.nw-cal-item,.nw-review-detail) { font-size:var(--fs-sm); }
+.intelligence-watch .nw-page :is(.nw-when,.nw-direction,.nw-moves,.nw-quiet,.nw-cal-month h4) { font-size:var(--fs-xs); }
+.intelligence-watch .nw-page .nw-cal-item { grid-template-columns:100px minmax(0,1fr) auto; }
+.intelligence-watch .nw-page .nw-cal-item details { grid-column:2/-1; }
+.intelligence-watch .nw-page .nw-cal-item .nw-cal-date { white-space:normal; }
+.intelligence-watch .nw-page .nw-cal-month { border-left:2px solid var(--ix-line); padding-left:12px; }
+.intelligence-watch .nw-page .nw-cal-month h4 { border:none; font-weight:var(--fw-medium); }
+.policy-page .policy-preview { scroll-margin-top:18px; }
+.policy-event-card button[aria-expanded=true],.policy-event-card button:hover { color:var(--ix-green); text-decoration:underline; text-underline-offset:4px; }
+.policy-page .policy-heading h1 { line-height:1.12; }
+.policy-page .policy-heading h1[tabindex='-1']:focus { outline:none; }
+.policy-page .policy-dates div { border-left:2px solid var(--ix-green); padding-left:12px; }
+.policy-page .policy-dates { gap:20px; }
+.policy-notice .policy-links { margin:6px 0 2px; }
+.policy-evidence { scroll-margin-top:22px; }
+.policy-evidence:is(:target,:focus) { outline:none; background:var(--ix-panel); box-shadow:-4px 0 var(--ix-gold); padding-inline:12px; }
+.policy-page .policy-topic { display:flex; align-items:baseline; gap:14px; margin:18px 0; }
+.policy-topic select { min-width:0; color:var(--ix-ink); padding:8px 14px; background:var(--ix-panel); border:1px solid var(--ix-line); border-radius:var(--r-sm); }
+.policy-page .policy-matrix { margin-bottom:24px; max-height:72vh; }
+.policy-page .policy-matrix table { table-layout:fixed; min-width:960px; }
+.policy-page .policy-matrix th { white-space:normal; text-transform:none; letter-spacing:0; color:var(--ix-ink); font-weight:var(--fw-medium); position:sticky; background:var(--ix-panel); }
+.policy-matrix thead th { top:0; z-index:1; }
+.policy-matrix th:first-child { width:128px; left:0; }
+.policy-matrix thead th:first-child { z-index:2; }
+.policy-matrix td div+div,.policy-matrix td details { margin-top:10px; }
+.policy-matrix summary { cursor:pointer; font-weight:var(--fw-medium); }
+.policy-matrix td a { font-size:var(--fs-xs); }
+.policy-checks { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:12px; list-style:none; padding:0; font-size:var(--fs-sm); }
+.policy-checks li { padding:12px; border-left:2px solid var(--ix-gold); background:var(--ix-panel); }
+.policy-checks strong { display:block; }
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes policy-in { from { opacity:.3; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .policy-preview,.nw-impact,.policy-evidence:is(:target,:focus) { animation:policy-in .26s ease-out; }
+  .policy-pin .intelligence-map-hit { transition:fill .16s; }
+  .policy-pin:hover .intelligence-map-hit { fill:color-mix(in srgb,var(--ix-green) 18%,transparent); }
+}
+@media(max-width:900px) { .intelligence-head { grid-template-columns:1fr; gap:14px; } }
+@media(max-width:720px) {
+  .intelligence-head .policy-heading h1 { font-size:var(--fs-display-sm); }
+  .intelligence-summary { padding:12px; gap:8px; }
+  .intelligence-summary > div { padding-left:10px; }
+  .intelligence-summary strong { font-size:var(--fs-2xl); }
+  .intelligence-summary small { font-size:var(--fs-2xs); }
+  .policy-guides { gap:6px 14px; margin:10px 0; }
+  .policy-guides span { flex-basis:100%; }
+  .intelligence-watch > summary { padding:10px 12px; font-size:var(--fs-sm); }
+  .intelligence-watch .nw-page .nw-cal-item { grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; }
+  .intelligence-watch .nw-page .nw-cal-item .nw-cal-date { grid-column:1; font-weight:var(--fw-medium); }
+  .intelligence-watch .nw-page .nw-cal-item .nw-cal-bell { grid-column:2; grid-row:1; }
+  .intelligence-watch .nw-page .nw-cal-item :is(span:nth-child(2),details) { grid-column:1/-1; }
+  .intelligence-watch .nw-page .nw-risk { grid-template-columns:1fr; gap:6px; }
+  .policy-page .policy-matrix th:first-child { width:95px; }
+}
 .intelligence-source-checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0 24px}
 .intelligence-source-checks li{border-left:2px solid var(--ix-green);padding:4px 14px;display:flex;flex-direction:column;gap:6px;line-height:1.6}
 .intelligence-source-checks small{font-size:var(--fs-2xs);color:var(--muted)}
 .intelligence-load-status{border-left:3px solid var(--warn);padding:10px 16px;margin:18px 0;font-size:var(--fs-sm)}
 .intelligence-load-status h2{font-size:var(--fs-lg);margin:0 0 8px}
 @media(max-width:1050px){.policy-jurisdictions{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){.intelligence-summary>div{padding:16px 10px}.intelligence-summary strong{font-size:var(--fs-display-sm)}.intelligence-summary small{font-size:var(--fs-2xs)}.policy-map-pane{padding:16px}.intelligence-search{width:100%!important}.intelligence-pane-heading{flex-wrap:wrap}.policy-jurisdictions{grid-template-columns:repeat(2,minmax(0,1fr))}.policy-feed{max-height:660px}.policy-event-card button{font-size:var(--fs-lg)}}
+@media(max-width:720px){.policy-map-pane{padding:16px}.intelligence-search{width:100%!important}.intelligence-pane-heading{flex-wrap:wrap}.policy-jurisdictions{grid-template-columns:repeat(2,minmax(0,1fr))}.policy-feed{max-height:660px}.policy-event-card button{font-size:var(--fs-lg)}}

@@ -4,7 +4,7 @@ test('NESO reserve catalogue keeps capacity price, cleared MW, attribution and b
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/data');
   for(const lang of ['en','zh']){
-    await page.evaluate(value=>localStorage.setItem('hub_lang',value),lang);
+    await page.evaluate(value=>sessionStorage.setItem('hub_lang',value),lang);
     const responseReady=page.waitForResponse(r=>r.url().split('?')[0].endsWith('/data/public/gb-eac-reserve.summary.json')&&r.request().method()==='GET');
     await page.reload();
     const row=page.locator('tr').filter({has:page.locator('.obs-tag').filter({hasText:/^gb-eac-reserve$/})});

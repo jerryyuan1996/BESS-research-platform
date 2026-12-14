@@ -4,7 +4,7 @@ import {INTEGRATED_CHAPTER} from '../src/experience/story/public/integrationMode
 test.beforeEach(async({page})=>{await page.route(/^https:\/\//,r=>r.abort());});
 for(const [id,slug] of Object.entries(historySlugs))test(id+(id==='pl'?' keeps current research while the detailed reference awaits review':' retains the full previous reading in one entrance'),async({page},info)=>{
  test.setTimeout(150000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/');await page.evaluate(()=>localStorage.setItem('hub_lang','zh'));await page.goto('/markets/'+slug);
+ await page.goto('/');await page.evaluate(()=>sessionStorage.setItem('hub_lang','zh'));await page.goto('/markets/'+slug);
  await expect(page.locator('.ix-full-research')).toHaveCount(0);const trigger=page.locator('.public-story-trigger');await expect(trigger).toContainText('市场背景与投资逻辑');
  await trigger.click();const dialog=page.locator('.public-story-dialog');
  const hasStory=!['es','sa','ca_on'].includes(id),seen=[];

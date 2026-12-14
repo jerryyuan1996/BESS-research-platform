@@ -1,0 +1,102 @@
+/* Feed states and evidence quality are two different measures. Keep separate keys. */
+.ds-page .ds-nav { gap:0 24px; padding-block:6px; }
+.ds-page .ds-nav a:last-child { margin-left:auto; }
+.ds-page .ds-nav a:hover { color:var(--link); }
+.ds-page .ds-nav a { font-size:var(--fs-sm); }
+.ds-page .sect { margin-block:20px 10px; }
+.ds-page .sect > .cap { margin-bottom:0; }
+.ds-page .sect h2 { font-size:var(--fs-xl); }
+.ds-page .card { border-radius:var(--r-xs); }
+.ds-page #feeds > .card { padding:0; border:0; background:transparent; }
+.ds-page #feeds > .card > h3 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.ds-page .ds-table { background:var(--ix-panel); }
+.ds-page .ds-table :is(th,td) { padding:13px 15px; font-variant-numeric:tabular-nums; }
+.ds-page .ds-table thead th { color:var(--link); background:var(--inset); }
+.ds-page .ds-scroll { border-radius:0; border:1px solid var(--ix-line); border-top:none; }
+.ds-page .ds-scroll td:last-child strong { font-weight:var(--fw-medium); }
+.ds-page .ds-scroll tr[data-state=archive] td:last-child strong,
+.ds-page .ds-scroll tr[data-state=restricted] td:last-child strong { color:var(--link); }
+.ds-page .ds-monitor {
+  --ds-panel:var(--sheet); --ds-line:var(--rule); --ds-cool:var(--link); --ds-heat:var(--gold-ui);
+  --ds-muted:var(--secondary); --ds-ice:var(--headline);
+  color:var(--ds-ice); background:var(--ds-panel);
+  padding:16px 18px 0; font-variant-numeric:tabular-nums;
+}
+.ds-page .ds-tools { justify-content:flex-start; }
+.ds-page .ds-tools select { color:var(--ds-ice); background:var(--sheet); border-color:var(--divider);
+  border-radius:var(--r-xs); font-size:var(--fs-sm); max-width:100%;
+}
+.ds-page .ds-tools .ds-grid-link a { color:var(--ds-heat); font-size:var(--fs-sm); }
+.ds-page .ds-tools .ds-tally { color:var(--ds-muted); margin-left:auto; }
+.ds-page .ds-switches { gap:1px; border-block:1px solid var(--ds-line); background:var(--ds-line); margin-bottom:0; }
+.ds-page .ds-switches button {
+  color:var(--ds-muted); background:var(--ds-panel); padding:10px 12px 12px; line-height:1.55;
+}
+.ds-page .ds-switches button strong { color:var(--ds-ice); font-size:var(--fs-2xl); }
+.ds-page .ds-switches button:disabled { color:var(--secondary); }
+.ds-page .ds-switches button:disabled strong { color:inherit; }
+.ds-page .ds-switches button::after { height:2px; background:var(--ds-ice); }
+.ds-page .ds-switches button[data-feed-state=fresh]::after { background:var(--ds-cool); }
+.ds-page .ds-switches button:is([data-feed-state=aging],[data-feed-state=stale],[data-feed-state=absent])::after { background:var(--ds-heat); }
+.ds-page .ds-switches button:is([data-feed-state=restricted],[data-feed-state=archive])::after { background:#7b98b7; }
+.ds-page .ds-switches [aria-pressed=true], .ds-page .ds-switches button:enabled:hover {
+  background:var(--inset); color:var(--headline); outline:none;
+}
+.ds-page .ds-switches [aria-pressed=true] strong { color:var(--ds-cool); }
+.ds-page .ds-monitor :is(button,select,a,summary):focus-visible {
+  outline:2px solid var(--ds-ice); outline-offset:-2px; z-index:1;
+}
+.ds-inventory { font-size:var(--fs-xs); }
+.ds-inventory summary { color:var(--ds-ice); padding:10px 0; }
+.ds-inventory summary::marker { color:var(--ds-heat); }
+.ds-inventory p { color:var(--ds-muted); }
+.ds-inventory > div { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1px; background:var(--ds-line); margin-top:12px; }
+.ds-inventory[open] { padding-bottom:16px; }
+.ds-inventory button {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:4px; background:var(--ds-panel); text-align:left; color:var(--ds-ice); border:0; padding:10px;
+}
+.ds-inventory button span:first-child { overflow-wrap:anywhere; }
+.ds-inventory button span:nth-child(2) { color:var(--ds-cool); }
+.ds-inventory button:is([aria-pressed=true],:hover) { background:var(--inset); }
+.ds-inventory button[aria-pressed=true] { color:var(--ds-heat); box-shadow:inset 0 2px var(--ds-heat); }
+.ds-meter { grid-column:1/-1; height:3px; background:var(--ds-line); }
+.ds-meter::before { content:''; display:block; height:100%; width:var(--ready,0%); background:var(--ds-cool); }
+.ds-page .market-comparison .ds-evidence {
+  padding:16px 20px; background:var(--page); color:var(--headline);
+}
+.ds-page .market-comparison .ds-evidence [data-proof=observed] { --proof:#92d6f1; }
+.ds-page .market-comparison .ds-evidence [data-proof=gap] { --proof:#ffcd87; }
+.ds-page .market-comparison .ds-evidence [data-proof=proxy] { --proof:#9daec2; }
+.ds-page .market-comparison .ds-evidence [data-proof=unavailable] { --proof:#eea694; }
+.ds-page .market-comparison .ds-evidence p { color:var(--copy); }
+.ds-page .ds-share { height:5px; }
+.ds-page .compare-picker select { background:var(--ix-panel); }
+@media (max-width:1050px) {
+  .ds-inventory > div { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .ds-page .ds-nav a:last-child { margin-left:0; }
+}
+@media (max-width:900px) {
+  .ds-page .ds-switches button { padding:7px 10px 9px; font-size:var(--fs-xs); }
+  .ds-page .ds-switches button strong { font-size:var(--fs-lg); }
+}
+@media (max-width:720px) {
+  .ds-page .ds-monitor { padding:12px 12px 0; }
+  .ds-page .ds-tools { gap:6px 12px; }
+  .ds-page .ds-tools select { width:100%; }
+  .ds-page .ds-switches { margin-top:8px; }
+  .ds-page .ds-nav { gap:0 16px; }
+  .ds-page .ds-switches button { padding-inline:7px; overflow-wrap:anywhere; }
+}
+@media (max-width:560px) {
+  .ds-inventory > div { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ds-inventory button { padding:9px 5px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ds-page .ds-monitor button { transition:background .2s ease-out; }
+  .ds-page .ds-meter::before, .ds-page .ds-share { animation:ds-fill .34s ease-out; transform-origin:left; }
+  @keyframes ds-fill { from { transform:scaleX(0); } }
+}
+@media print {
+  .ds-page .ds-monitor { display:none; }
+}

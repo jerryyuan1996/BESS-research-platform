@@ -10,7 +10,7 @@ test.beforeEach(async({page})=>{await page.route(/^https:\/\//,r=>r.abort());});
 
 const PAGE_CHAPTERS=['bankable','revenue','execution','downside','sources'];
 async function visit(page,slug,locale='en'){
-  await page.goto('/');await page.evaluate(locale=>localStorage.setItem('hub_lang',locale),locale);
+  await page.goto('/');await page.evaluate(locale=>sessionStorage.setItem('hub_lang',locale),locale);
   await page.goto('/markets/'+slug);await expect(page.locator('#sources')).toBeVisible();
   await expect(page.locator('#revenue-drivers')).toBeVisible();
   await expect(page.locator('.market-overview-map')).toHaveAttribute('aria-busy','false');

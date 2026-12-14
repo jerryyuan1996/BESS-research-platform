@@ -51,10 +51,11 @@ export function linePathData(line, project, cache){
  * @param {number} backboneFloor  the kV at and above which a segment is backbone
  * @param {(p:number[])=>number[]|null} project  lon/lat → map coordinates
  * @param {WeakMap} [cache]       projected path data, reused across bands
+ * @param {boolean} [dots]        zero-length paths for non-scaling light points
  * @returns {{segments:object[], substations:object[], subpaths:number}}
  */
 export function transmissionSegments({
-  lines = [], substations = [], backboneFloor = 0, project, cache = new WeakMap(),
+  lines = [], substations = [], backboneFloor = 0, project, cache = new WeakMap(), dots = false,
 }){
   const segments = new Map();
   for (const line of lines){
@@ -77,7 +78,8 @@ export function transmissionSegments({
     const point = project(substation.coord);
     if (!point) continue;
     const bandClass = substation.kv >= backboneFloor ? 'bulk' : 'detail';
-    const square = `M${point[0] - 2.6} ${point[1] - 2.6}h5.2v5.2h-5.2z`;
+    const square = dots ? `M${point[0]} ${point[1]}h0`
+      : `M${point[0] - 2.6} ${point[1] - 2.6}h5.2v5.2h-5.2z`;
     squares.set(bandClass, (squares.get(bandClass) || '') + square);
   }
 

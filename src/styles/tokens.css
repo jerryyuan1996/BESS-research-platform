@@ -196,3 +196,51 @@
   --good-bg:rgba(12,163,12,.18); --warn-bg:rgba(250,178,25,.14); --serious-bg:rgba(236,131,90,.15); --critical-bg:rgba(208,59,59,.20);
   --accent-bg:rgba(57,135,229,.14);
 }
+
+/* Shared UI surfaces. The night imagery has its own fixed exposure. */
+:root {
+  --page:#f3f6f9; --sheet:#fff; --inset:#eaf0f6; --raised-ui:#dbe9f4;
+  --headline:#11273a; --copy:#314c61; --secondary:#4a6276;
+  --rule:#cfdae5; --divider:#a6bacb; --link:#105579; --gold-ui:#81490a;
+  --positive:#006653; --negative:#a53927; --caution:#f7ecdb; --affirm:#dff1ed;
+  --primary:#165b7c; --on-primary:#fff; --chrome:#fff; --fog:#f3f6f9f2;
+  --warm-key:#ffcd87; --on-warm:#101b27;
+}
+:root[data-theme="dark"] {
+  --page:#060c14; --sheet:#0c1622; --inset:#101f2e; --raised-ui:#1b3348;
+  --headline:#ecf2f8; --copy:#c4d2df; --secondary:#a5b8ca;
+  --rule:#2a3d50; --divider:#48627a; --link:#92d6f1; --gold-ui:#ffcd87;
+  --positive:#87dec9; --negative:#ffae93; --caution:#33281f; --affirm:#123331;
+  --primary:#92d6f1; --on-primary:#091624; --chrome:#070f19; --fog:#071321ee;
+  --good:#87dec9; --warn:#ffcd87; --critical:#ffae93;
+}
+html:root[data-theme] {
+  --bg:var(--page); --surface:var(--sheet); --ink:var(--headline); --ink2:var(--copy);
+  --muted:var(--secondary); --grid:var(--rule); --border:var(--rule); --baseline:var(--divider);
+  background:var(--page);
+}
+.ix-app .ix-header-actions { gap:8px; }
+.ix-app .appearance-switch,.utility .appearance-switch {
+  display:inline-grid; place-items:center; padding:0; width:34px; min-width:34px; height:34px;
+  color:var(--headline); border:1px solid var(--rule); border-radius:var(--r-xs);
+  cursor:pointer; background:none; vertical-align:middle;
+}
+.appearance-switch svg { width:17px; height:17px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; fill:none; }
+.ix-app .appearance-switch:hover,.utility .appearance-switch:hover { background:var(--inset); color:var(--gold-ui); }
+.appearance-switch:focus-visible { outline:2px solid var(--link); outline-offset:3px; }
+@media(max-width:560px){
+  .ix-app .ix-header-inner { gap:5px; width:calc(100% - 24px); }
+  .ix-app .ix-header-actions { gap:5px; }
+  .ix-app .ix-brand { gap:6px; letter-spacing:.06em; white-space:nowrap; }
+  .ix-app .ix-header .ix-language { padding-inline:6px; }
+  .utility .appearance-switch { width:30px; min-width:30px; }
+}
+@media print {
+  html:root[data-theme] {
+    color-scheme:light; --page:#fff; --sheet:#fff; --inset:#f1f3f5; --raised-ui:#e6edf2;
+    --headline:#111; --copy:#222; --secondary:#444; --rule:#ccd4da; --divider:#9ca8b0;
+    --link:#105579; --gold-ui:#81490a; --positive:#006653; --negative:#a53927;
+    --caution:#f7ecdb; --affirm:#dff1ed; --chrome:#fff;
+  }
+  .appearance-switch { display:none!important; }
+}

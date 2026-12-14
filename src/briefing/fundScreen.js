@@ -18,5 +18,5 @@ export function projectFundScreen(briefing, summary, markets) {
   const eligible=all.filter(r=>r.play&&r.priced&&!['avoid','not-accessible','research'].includes(r.call));
   const lead=eligible.find(r=>r.call==='enter-now');
   const rows=[...new Set([lead,...eligible.filter(r=>above.includes(r)),...eligible].filter(Boolean))].slice(0,3);
-  return {rows,counts,priced:priced.length,above:above.length,total:all.length,on:briefing.on};
+  return {rows,all,counts,priced:priced.length,above:above.length,total:all.length,on:briefing.on};
 }

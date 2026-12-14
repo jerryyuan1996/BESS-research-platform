@@ -4,6 +4,7 @@ import { NEM_SUB5_REFERENCE } from '../opportunities/nemDistributionReference.js
 import { networkReplay, sa1CycleReplay } from '../opportunities/nemNetworkReplay.js';
 import { link, metric, sectionTitle } from './chrome.js';
 import { marketResearchLink } from './marketResearchLink.js';
+import { tradingExercise } from './marketStrategy.js';
 
 const SA_SOURCES = {
 	prices: 'https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data',
@@ -69,6 +70,7 @@ export function nemDistributionCase(row) {
 				' · ',
 				source(SA_SOURCES.aggregation, ['AEMO small resource aggregation', 'AEMO 小资源聚合']),
 			),
+			tradingExercise(row.market),
 			sa1CycleReplay({ importMW: powerMW, exportMW: powerMW, energyMWh: powerMW * hours }),
 			h(
 				'details',

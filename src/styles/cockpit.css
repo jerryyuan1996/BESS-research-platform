@@ -21,7 +21,7 @@
 .mcard .thesis{font-size:var(--fs-2xs);color:var(--ink2);line-height:1.45;flex:1;}
 .mcard .enter{display:block;text-align:center;border:1px solid var(--s1);background:var(--accent-bg);color:var(--ink);
   border-radius:var(--r-md);padding:7px 10px;font-size:var(--fs-xs);font-weight:var(--fw-medium);text-decoration:none;}
-.mcard .enter:hover{background:var(--s1);color:#fff;text-decoration:none;}
+.mcard .enter:hover{background:var(--s1);color:var(--headline);text-decoration:none;}
 .hm td.best{background:var(--good-bg);font-weight:var(--fw-medium);}
 .hm td.worst{background:var(--serious-bg);}
 .hm td.ctx{color:var(--muted);font-style:italic;}
@@ -60,7 +60,7 @@
 .value-driver-description{display:block;color:var(--muted);font-size:var(--fs-micro);font-weight:var(--fw-normal);line-height:1.35;margin-top:3px;}
 .value-evidence--verified{background:var(--good-bg);}
 .value-evidence--derived{background:var(--accent-bg);}
-.value-evidence--proxy{background:var(--warn-bg,#fff7e6);}
+.value-evidence--proxy{background:var(--warn-bg,var(--caution));}
 .value-evidence--to-build{background:var(--bg);}
 .value-evidence-value{font-weight:var(--fw-medium);line-height:1.35;}
 .value-evidence-meta{display:flex;gap:4px;flex-wrap:wrap;color:var(--muted);font-size:var(--fs-micro);margin-top:4px;}

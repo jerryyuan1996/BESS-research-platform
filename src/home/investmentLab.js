@@ -62,11 +62,7 @@ import { renderAcquisitionLab } from '../acquisition/lab.js';
 import { EXIT_YEARS } from '../comparison/assumptions.js';
 
 const T = {
-  title: ['Acquisition price and return target','收购价格与目标回报'],
-  intro: [
-    'Choose a market and revenue route. Complete the project inputs to estimate the most you can pay while meeting the required return.',
-    '选择市场和收入路径，补齐项目资料，计算达到目标回报时最多值得付多少钱。',
-  ],
+  title: ['Market and revenue route','市场与收入来源'],
 };
 
 /* ---- formatting --------------------------------------------------------- */
@@ -117,7 +113,7 @@ const KIND_TONE = { sourced: 'ok', 'part-sourced': 'info', dispersed: 'serious',
 /* ---- A. what is being modelled ------------------------------------------ */
 
 function segButton(label, active, onclick){
-  return h('button', { class: 'btn' + (active ? ' active' : ''), onclick }, label);
+  return h('button', { type:'button', 'aria-pressed':String(active), class: 'btn' + (active ? ' active' : ''), onclick }, label);
 }
 
 /** Re-render without losing the reader's place on a long page. */
@@ -577,7 +573,6 @@ export function renderInvestmentLab(main, marketList, exitYear){
   const c = sectionCard(T.title, [badge('calc'), badge('illus')]);
   c.id = 'lab';
   c.classList.add('lab-card');
-  c.append(h('div', { class: 'note' }, L(T.intro)));
   renderControls(c, engineReady, seedMarket, strategyId);
   main.append(c);
 

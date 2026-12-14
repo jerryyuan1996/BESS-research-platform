@@ -67,8 +67,8 @@ export function integrateChapter(node, chapter, ctx) {
 					'p',
 					{ class: 'unified-case-scope' },
 					L([
-						'Reference case · infrastructure-fund perspective. Figures retain the original route and model basis; your selected case is shown in Investment decision.',
-						'研究参考案例 · 基础设施基金视角。数值保留原路径与模型口径；您选定的方案见“回到投资决策”。',
+						'Reference case · infrastructure-fund perspective. Original assumptions apply. See Decision for the selected project.',
+						'基础设施基金视角的参考案例沿用原始假设。当前方案请看“投资判断”。',
 					]),
 				),
 				...details,
@@ -105,14 +105,6 @@ export function renderChapter(data, id) {
 	return h(
 		'article',
 		{ class: 'public-chapter unified-investment', 'data-chapter': id },
-		h('h3', { tabindex: -1 }, L(['From system value to an investable project', '从系统价值，走向可投资项目'])),
-		h(
-			'p',
-			{},
-			L([
-				'Bring the physical constraint and payment rights into the same case. Then test entry price, funding and downside.',
-				'把物理约束与付款权利带入同一方案，再检验进入价格、融资与下行情景。',
-			]),
-		),
+		h('h3', { tabindex: -1 }, L(['Do the contract and grid rights support the return?', '合同和并网条件能否支撑预期回报？'])),
 	);
 }

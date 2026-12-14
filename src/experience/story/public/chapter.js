@@ -1,7 +1,7 @@
 import { h } from '../../../utils/dom.js';
 import { L } from '../../../app/i18n.js';
 import { CHAPTERS } from './content.js';
-import { renderResearchHistory, renderHistoryProvenance } from './historyChapter.js';
+import { renderResearchHistory, renderHistoryProvenance, bindHistoryIndex } from './historyChapter.js';
 
 // Audit dispositions remain in the source registry; readers see the reuse boundary.
 const readerReuse = (text) =>
@@ -33,15 +33,53 @@ const TEXT = {
 		'公共解读把物理需求与参与机制相连，并不确立中标合同、项目现金流或某类投资人的回报。既有投资方案须在其原有适用范围与假设下阅读。',
 	],
 };
+// Search only the visible public source records, never the analyst's notes.
+function sourceFilter(root) {
+	const records = [...root.querySelectorAll('.public-chapter-sources [data-source-id], .public-logic-sources li')];
+	if (records.length < 2) return;
+	const groups = [...root.querySelectorAll('.public-source-group, .public-logic-sources')];
+	const status = h('span', { role: 'status' });
+	const input = h('input', {
+		type: 'search',
+		'aria-label': L(['Search sources', '搜索来源']),
+		placeholder: L(['Find a report, issuer or date', '搜索报告、发布机构或日期']),
+	});
+	function filter() {
+		const tokens = input.value.toLowerCase().trim().split(/\s+/);
+		let shown = 0;
+		for (const record of records) {
+			const text = record.textContent.toLowerCase();
+			record.hidden = !tokens.every((token) => text.includes(token));
+			if (!record.hidden) shown++;
+		}
+		groups.forEach((g) => {
+			g.hidden = !g.querySelector('li:not([hidden])');
+		});
+		status.textContent = shown
+			? L([`${shown} of ${records.length} sources`, `显示 ${shown} / ${records.length} 条来源`])
+			: L(['No matches. Try another term.', '没有匹配项，请换个关键词。']);
+	}
+	input.addEventListener('input', filter);
+	filter();
+	const target = root.querySelector('.public-logic-sources, .public-chapter-sources');
+	target.before(h('div', { class: 'public-source-search' }, input, status));
+}
+
+// Bind optional navigation after rendering the complete research and source records.
+export function bindChapterControls(node, id) {
+	if (id === 'history') bindHistoryIndex(node.querySelector('.public-full-history'));
+	if (id === 'research') sourceFilter(node);
+}
 export function renderChapter(data, id, ctx) {
-	const heading = h('h3', { tabindex: '-1' }, L(CHAPTERS.find((c) => c[0] === id)[1]));
+	const lead = id === 'history' && data.summary.logic;
+	const heading = h('h3', { tabindex: '-1' }, L(lead || CHAPTERS.find((c) => c[0] === id)[1]));
 	const node = h('article', { class: 'public-chapter', 'data-chapter': id }, heading);
 	if (data.latestCheckedOn)
 		node.append(
 			h(
 				'p',
-				{ class: 'public-version-note public-source-check-note' },
-				L(['Sources last checked: ', '来源最近核对：']),
+				{ class: 'public-source-check-note', 'data-date-kind': 'source-check' },
+				L(['Background · Sources last checked ', '背景资料最近核对于 ']),
 				data.latestCheckedOn,
 			),
 		);
@@ -102,8 +140,13 @@ export function renderChapter(data, id, ctx) {
 			node.append(
 				renderHistoryProvenance(data.historyResearch, ctx.researchUrl),
 				P(['Market development history from the existing research.', '既有研究中的市场发展历程。']),
-				h('button', { type: 'button', class: 'ix-button', onclick: ctx.research }, L(['View market sources', '查看市场资料来源'])),
+				h(
+					'button',
+					{ type: 'button', class: 'ix-button', onclick: ctx.research },
+					L(['View market sources', '查看市场资料来源']),
+				),
 			);
+
 		return node;
 	}
 	if (id === 'system')
@@ -212,9 +255,6 @@ export function renderChapter(data, id, ctx) {
 			'details',
 			{ class: 'public-chapter-sources', ...(id === 'research' ? { open: '' } : {}) },
 			h('summary', {}, L(['Source records & original scope', '来源记录与原适用范围'])),
-			data.latestCheckedOn
-				? h('p', { 'data-date-kind': 'source-check' }, L(['Sources last checked: ', '来源最近核对：']), data.latestCheckedOn)
-				: null,
 			renderedSources,
 			h('a', { href: ctx.researchUrl }, L(['Market sources ↗', '市场资料来源 ↗'])),
 		),
@@ -225,7 +265,11 @@ export function renderChapter(data, id, ctx) {
 			h(
 				'div',
 				{ class: 'ix-actions' },
-				h('button', { type: 'button', class: 'ix-button', onclick: ctx.research }, L(['View market sources', '查看市场资料来源'])),
+				h(
+					'button',
+					{ type: 'button', class: 'ix-button', onclick: ctx.research },
+					L(['View market sources', '查看市场资料来源']),
+				),
 			),
 		);
 	if (id === 'research' && Object.keys(data.internalReferences).length)
@@ -245,5 +289,6 @@ export function renderChapter(data, id, ctx) {
 				),
 			),
 		);
+
 	return node;
 }

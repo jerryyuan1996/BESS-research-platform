@@ -5,18 +5,7 @@ import { sourceDrawer } from '../../../components/sourceDrawer.js';
 import { badge } from '../../../components/badge.js';
 
 export function renderResearchHistory(history, researchUrl) {
-	const root = h(
-		'section',
-		{ class: 'public-full-history', 'data-history-owner': history.owner },
-		h('p', { class: 'public-content-label' }, L(['Research excerpt', '研究摘录'])),
-		h('h4', { class: 'public-history-heading' }, L(history.head)),
-		history.cap ? h('p', { class: 'public-history-cap' }, L(history.cap)) : null,
-		h(
-			'p',
-			{ class: 'public-history-scope' },
-			L(['Capital lenses and planned / forecast status follow the original research.', '资本视角及计划／预测状态沿用原研究。']),
-		),
-	);
+	const root = h('section', { class: 'public-full-history', 'data-history-owner': history.owner });
 	let axis = 0;
 	const block = (b, key) => {
 		if (!b) return null;
@@ -81,6 +70,31 @@ export function renderResearchHistory(history, researchUrl) {
 	root.append(...history.cards.map((card, i) => block(card, String(i))), renderHistoryProvenance(history, researchUrl));
 	return root;
 }
+
+export function bindHistoryIndex(root) {
+	// Derive the index directly from the bound chronology in the active language.
+	const entries = [...root.querySelectorAll('[data-history-node]')];
+	if (entries.length > 1) {
+		const picker = h(
+			'select',
+			{ 'aria-label': L(['Jump to a market event', '跳转到历史事件']) },
+			h('option', { value: '' }, L([`Jump to an event (${entries.length})`, `跳转至历史事件（共 ${entries.length} 项）`])),
+			entries.map((entry, i) =>
+				h('option', { value: i }, entry.querySelector('.tl-year').textContent, ' · ', entry.querySelector('h4').textContent),
+			),
+		);
+		picker.addEventListener('change', () => {
+			if (!picker.value) return;
+			const entry = entries[Number(picker.value)];
+			const heading = entry.querySelector('h4');
+			heading.tabIndex = -1;
+			heading.focus({ preventScroll: true });
+			entry.scrollIntoView({ block: 'start', behavior: 'instant' });
+			picker.value = '';
+		});
+		root.prepend(picker);
+	}
+}
 function table(head, rows, key) {
 	return h(
 		'div',
@@ -119,17 +133,19 @@ export function renderHistoryProvenance(history, researchUrl) {
 	return h(
 		'details',
 		{ class: 'public-history-provenance' },
-		h('summary', {}, L(['Original history provenance & source register', '原历程出处与来源登记'])),
+		h('summary', {}, L(['Research scope and original sources', '研究口径与原始来源'])),
+		h('h4', { class: 'public-history-heading' }, L(history.head)),
+		history.cap ? h('p', { class: 'public-history-cap' }, L(history.cap)) : null,
 		history.dataDate ? h('p', {}, L(['Original research data vintage: ', '原研究数据口径：']), history.dataDate) : null,
 		history.dataVersion ? h('p', {}, L(['Original research data version: ', '原研究数据版本：']), history.dataVersion) : null,
 		h(
 			'p',
 			{},
 			L([
-				'Source drawers within each history retain the original citations. Where the original card had no individual citation, the market source register below remains context; it is not a new event-by-event verification.',
-				'各历程内的来源抽屉保留原引用。原卡没有独立引用时，下列市场来源登记仍作为背景，不代表新增的逐事件核验。',
+				'Individual events retain the original citations and forecast assumptions. The market register provides additional context for events without their own citation.',
+				'各事件保留原有引文和预测假设。未单列出处的事件，可参考下方市场资料了解背景。',
 			]),
 		),
-    h('a', { href: researchUrl }, L(['Market sources ↗', '市场资料来源 ↗'])),
+		h('a', { href: researchUrl }, L(['Market sources ↗', '市场资料来源 ↗'])),
 	);
 }

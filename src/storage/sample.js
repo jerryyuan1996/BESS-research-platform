@@ -37,6 +37,7 @@ function includeSeries(s, p) {
 }
 const countries = e.countries.map((c) => ({
 	id: c.id,
+	markets: c.markets,
 	num: iso[c.id],
 	name: c.name,
 	period: c.period,

@@ -7,21 +7,23 @@
    module keeps its own state object) so that adding a market never widens this
    file.
 
-   In the prototype each of the six programs kept its own `state` object and its
-   own localStorage keys (hub_lang/hub_theme, wa_lang/wa_theme, ...). Because the
-   dashboards ran in isolated srcdoc iframes, switching language on the cockpit
-   did not switch it inside a dashboard. There is one language and one theme now.
-   The hub_* keys are retained so an existing visitor keeps their preference.
+   A language choice lasts for the current tab. The theme remains persistent.
    --------------------------------------------------------------------------- */
+import { sessionLanguage, rememberLanguage } from './language.js';
 import { LS } from '../utils/storage.js';
 
 
 /** The investor a first visit reads as. The briefing's own default, repeated here to keep the method layer out of the first load. */
 export const DEFAULT_LENS = 'infraFund';
 
+// Explicit bilingual links (including the simulator's return link) win
+// over this tab's language. A copied link without lang starts in English.
+const linkLanguage = new URLSearchParams(globalThis.location?.search).get('lang');
+const fromLink = linkLanguage === 'en' || linkLanguage === 'zh';
+if (fromLink) rememberLanguage(linkLanguage);
 export const app = {
-  lang: LS.get('hub_lang') === 'zh' ? 'zh' : 'en',   // 'en' | 'zh'
-  theme: ['auto', 'light', 'dark'].includes(LS.get('hub_theme')) ? LS.get('hub_theme') : 'auto',
+  lang: fromLink ? linkLanguage : sessionLanguage(),   // 'en' | 'zh'
+  theme: LS.get('hub_theme') === 'light' ? 'light' : 'dark',
   lens: DEFAULT_LENS,
 };
 // Old bookmarks and preferences must not change the fund mandate.
@@ -44,7 +46,14 @@ export function requestRender(options){ renderer(options); }
 
 export function setLang(lang){
   app.lang = lang === 'zh' ? 'zh' : 'en';
-  LS.set('hub_lang', app.lang);
+  rememberLanguage(app.lang);
+  if (globalThis.location?.href && globalThis.history?.replaceState) {
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang') && url.searchParams.get('lang') !== app.lang) {
+      url.searchParams.set('lang', app.lang);
+      history.replaceState(history.state, '', url);
+    }
+  }
 }
 
 

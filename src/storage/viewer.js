@@ -4,7 +4,7 @@ import { station } from './station.js';
 import { surface } from './surface.js';
 import { atlas } from './atlas.js';
 export const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
-export function viewer(S, change, started, cancel) {
+export function viewer(S, change, dialog, cancel) {
 	const canvas = document.querySelector('#webgl'),
 		holder = canvas.parentElement,
 		labels = document.querySelector('#pins');
@@ -57,7 +57,7 @@ export function viewer(S, change, started, cancel) {
 	}
 	function frame(t) {
 		raf = 0;
-		if (!current || !shown || document.hidden) return;
+		if (!current || !shown || document.hidden || dialog.open) return;
 		const dt = Math.min((t - last) * 0.001, 0.09);
 		if (!dirty && dt < 1 / 34) {
 			raf = requestAnimationFrame(frame);
@@ -67,7 +67,7 @@ export function viewer(S, change, started, cancel) {
 		const again = current.update(t * 0.001, dt);
 		current.camera.updateMatrixWorld();
 		current.project?.();
-		renderer.render(current.scene, current.camera);
+		if (!current.external) renderer.render(current.scene, current.camera);
 		dirty = false;
 		if (again) raf = requestAnimationFrame(frame);
 	}
@@ -93,11 +93,12 @@ export function viewer(S, change, started, cancel) {
 		clear();
 		canvas.hidden = !S.three;
 		if (!S.three) return;
-		if (S.tab === 2 && !sample.geog) {
+		if (S.tab === 2) renderer.clear();
+		if (S.tab === 2 && !sample.map) {
 			holder.setAttribute('aria-busy', 'true');
 			import('./map.js')
-				.then(({ geog }) => {
-					sample.geog = geog;
+				.then((map) => {
+					sample.map = map;
 					if (S.three && S.tab === 2) open();
 				})
 				.catch(() => {
@@ -169,6 +170,8 @@ export function viewer(S, change, started, cancel) {
 		cancel();
 	});
 	new ResizeObserver(size).observe(holder);
+	// A paused simulation still needs one redraw when its lighting changes.
+	new MutationObserver(request).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 	new IntersectionObserver((entries) => {
 		shown = entries[0].isIntersecting;
 		if (shown) request();

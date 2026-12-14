@@ -1,6 +1,7 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { sectionTitle, link } from './chrome.js';
+import { tradingExercise } from './marketStrategy.js';
 import { loadMarketResearch } from './marketResearchSource.js';
 import './researchContext.css';
 import './marketRevenueResearch.css';
@@ -118,10 +119,11 @@ export function revenueResearchSection(row, initialSection = null) {
 			['WHY THE REVENUE EXISTS', '收入背后的经济动因'],
 			['Who pays, and why?', '谁在付钱，为什么付钱？'],
 			[
-				'Start with the investment decision, then explore the mechanisms, charts and evidence.',
-				'先看投资决策，再展开机制、图表与证据。',
+				'Check which services can earn revenue together and how long the battery must deliver.',
+				'核实哪些服务可以同时收费，以及每项服务要求电站持续放电多久。',
 			],
 		),
+		tradingExercise(row.market),
 	);
 	chapters.forEach(([id, title], i) => {
 		const body = h('div', { class: 'market-revenue-body ix-research-context-body' });

@@ -4,12 +4,12 @@ const v = (...p) => new T.Vector3(...p),
 	bound = (a, b, c) => Math.max(b, Math.min(a, c));
 export const priceColor = (p) => {
 	const ramp = [
-		[-155, 0x1486b2],
-		[-48, 0x29c6bf],
-		[0, 0x83e9bd],
-		[115, 0xd6df88],
-		[250, 0xfeae56],
-		[460, 0xff7853],
+		[-155, 0x3b70ac],
+		[-48, 0x66b2e2],
+		[0, 0xb4e2eb],
+		[115, 0xeddfb8],
+		[250, 0xffbd71],
+		[460, 0xff8454],
 	];
 	let i = 1;
 	while (i < ramp.length - 1 && p > ramp[i][0]) i++;
@@ -49,13 +49,13 @@ export function surface({ scene, camera, S, change, pin, place, xy, request }) {
 	};
 	for (const hh of [0, 4, 8, 12, 16, 20, 23]) {
 		const x = X(hh);
-		stroke([v(x, floor, Z(6)), v(x, floor, Z(0)), v(x, 3.01, Z(0))], 0xa5d5ca, 0.22);
+		stroke([v(x, floor, Z(6)), v(x, floor, Z(0)), v(x, 3.01, Z(0))], 0x9fc8df, 0.22);
 		label(hour(hh), v(x, floor, Z(6) + 0.21), 'hh', 11);
 	}
 	for (const p of [-150, 0, 150, 300, 450]) {
 		stroke(
 			[v(X(0), Y(p), Z(6)), v(X(0), Y(p), Z(0)), v(X(23), Y(p), Z(0))],
-			p === 0 ? 0xb6f3e0 : 0x9ccbc1,
+			p === 0 ? 0x91d5f0 : 0xa2c8e8,
 			p === 0 ? 0.65 : 0.22,
 		);
 		label(p + '', v(X(0) - 0.57, Y(p), Z(0)), p === 0 ? 'zero' : 'amount', 0);
@@ -66,8 +66,8 @@ export function surface({ scene, camera, S, change, pin, place, xy, request }) {
 			points = day.map(([p], i) => v(X(i), Y(p), z));
 		const tag = label('11/' + (20 + d), v(X(23) + 0.86, floor, z), 'day', 0);
 		dayTags.push(tag);
-		stroke([v(X(0), floor, z), v(X(23), floor, z)], 0xb1ecdf, 0.29);
-		stroke([v(X(0), 0, z), v(X(23), 0, z)], 0xb1ecdf, 0.32);
+		stroke([v(X(0), floor, z), v(X(23), floor, z)], 0x9ad0e9, 0.29);
+		stroke([v(X(0), 0, z), v(X(23), 0, z)], 0x9ad0e9, 0.32);
 		const wall = [],
 			ids = [],
 			colors = [],
@@ -130,7 +130,7 @@ export function surface({ scene, camera, S, change, pin, place, xy, request }) {
 	scene.add(dot);
 	const ring = new T.Mesh(
 		new T.SphereGeometry(0.24, 20, 14),
-		new T.MeshBasicMaterial({ transparent: true, color: 0xa6fff7, depthTest: false, opacity: 0.25 }),
+		new T.MeshBasicMaterial({ transparent: true, color: 0xffcd87, depthTest: false, opacity: 0.25 }),
 	);
 	ring.renderOrder = 43;
 	scene.add(ring);

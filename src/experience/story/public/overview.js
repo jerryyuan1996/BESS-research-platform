@@ -47,7 +47,7 @@ export function renderPublicOverview(id, { name, open }) {
 			h('p', { class: 'ix-eyebrow' }, L(name)),
 			h('div', { class: 'market-overview-title-row' },
 				h('h2', { id: 'public-overview-title' }, L(['Market background', '市场背景'])),
-				h('a', { href: '#investment-conclusions', class: 'ix-text-link' },
+				h('a', { href: '#investment-conclusions', class: 'ix-text-link', 'data-reading-jump': '' },
 					L(['Jump to the seven conclusions ↓', '跳到七项投资结论 ↓']))),
 		),
 		h(
@@ -96,7 +96,7 @@ export function renderPublicOverview(id, { name, open }) {
 			left,
 			h(
 				'div',
-				{ class: 'market-overview-geography' },
+				{ class: 'market-overview-geography', id: 'grid-map' },
 				h(
 					'div',
 					{ class: 'market-map-heading' },

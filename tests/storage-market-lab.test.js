@@ -77,3 +77,74 @@ test('availability, activation, congestion, reactive headroom and tolls retain d
 	assert.equal(row(10, 0).account.toll, row(10, 2).account.toll);
 	assert.ok(readFileSync(new URL('../public/licenses/three.txt', import.meta.url), 'utf8').includes('MIT License'));
 });
+
+import { markets } from '../src/markets/registry.js';
+import { mandates } from '../src/storage/localMandates.js';
+import { strategy } from '../src/storage/strategy.js';
+import { localDays } from '../src/storage/priceExercise.js';
+
+test('each market has a bilingual product, primary source and desk-specific exercise', () => {
+	const ids = markets.map(({ manifest }) => manifest.id);
+	assert.deepEqual(Object.keys(mandates).sort(), ids.sort());
+	for (const { manifest } of markets) {
+		const details = mandates[manifest.id];
+		assert.match(details.source[1], /^https:\/\//);
+		for (const pair of [details.thesis, details.product, details.test]) {
+			assert.ok(pair[0] && pair[1]);
+			assert.notEqual(pair[0], pair[1]);
+		}
+		if (['nem', 'fi', 'gb', 'de', 'jp_tokyo'].includes(manifest.id)) continue;
+		const options = strategy(manifest, 0, en).options;
+		const results = new Set();
+		for (let j = 0; j < options.length; j++) {
+			const row = strategy(manifest, j, en);
+			const translated = strategy(manifest, j, zh);
+			results.add(row.amount);
+			assert.ok(Number.isFinite(row.amount));
+			assert.deepEqual(row.plot.y, translated.plot.y);
+			assert.equal(row.value, translated.value);
+			assert.notEqual(row.title, translated.title);
+			for (const [i, p] of row.plot.y.entries()) {
+				const frame = row.frame(i);
+				assert.equal(frame.p, p);
+				assert.equal(frame.reverse, p < 0);
+				assert.ok(frame.soc >= 0 && frame.soc <= 1 && Math.abs(p) <= 10);
+				assert.ok(frame.at && frame.power && frame.read);
+			}
+		}
+		assert.equal(results.size, options.length);
+	}
+});
+
+test('delivery, commitments, reserve offers and indexed spreads test distinct constraints', () => {
+	const results = (id) => [0, 1, 2, 3].map((i) => strategy({ id, name: [id, id] }, i, en).amount);
+	assert.deepEqual(results('wa'), [10, 40 / 7, 5, 40 / 12]);
+	assert.deepEqual(results('pjm'), [10, 40 / 6, 5, 4]);
+	assert.deepEqual(results('ercot'), [10, 7, 4, 0]);
+	assert.deepEqual(results('sa'), [10, 5, 0, -10]);
+	assert.deepEqual(results('jp_hokkaido'), [-14.5, -1, 8, 35]);
+});
+
+test('price exercises reject mismatched zones, unsupported units, partial dates and future dispatch', () => {
+	const id = 'jp_kyushu';
+	const start = Date.UTC(2026, 1, 1, 15);
+	const sample = {
+		schemaVersion: 1,
+		authority: 'observed',
+		marketId: id,
+		datasetId: 'jp-kyushu-jepx',
+		units: { price: 'JPY/MWh' },
+		coverage: { resolution: 'PT30M' },
+		fetchedAt: new Date(start + 86400000).toISOString(),
+		source: { url: 'https://example.com', attribution: 'Test' },
+		series: Array.from({ length: 96 }, (_, i) => ({ t: new Date(start + i * 1800000).toISOString(), v: i })),
+	};
+	const days = localDays(sample, id);
+	assert.equal(days.length, 1);
+	assert.equal(days[0][0], '2026-02-02');
+	assert.equal(days[0][1].length, 48);
+	assert.equal(days[0][1][0].slot, '00:00');
+	assert.deepEqual(localDays(sample, 'jp_hokkaido'), []);
+	assert.deepEqual(localDays({ ...sample, series: sample.series.slice(1) }, id), []);
+	assert.deepEqual(localDays({ ...sample, units: { price: 'USD/MWh' } }, id), []);
+});

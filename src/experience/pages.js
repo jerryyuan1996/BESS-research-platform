@@ -1,47 +1,31 @@
 import { fundAction } from './fundReading.js';
 import { loadInvestmentSummary } from '../opportunities/summaryData.js';
-import { HOME_BRIEFING } from '../briefing/homeData.js';
-import {
-	currentThesis,
-	basisNote,
-	decisionReasons,
-	decisionPanel,
-	contractEvidence,
-	marginText,
-	availability,
-} from './decision.js';
+import { basisNote, marginText } from './decision.js';
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
-import { markets } from '../markets/registry.js';
 import {
-	CALLS,
-	REGIONS,
 	opportunities,
-	caseFor,
 	marketName,
 	caseUrl,
-	compareUrl,
-	pct,
 	returnPct,
 	share,
-	multiple,
 	money,
 	finite,
 	snapshotDate,
 	featuredOpportunity,
 } from './model.js';
 import { siteHeader, siteFooter, link, eyebrow, sectionTitle, metric } from './chrome.js';
-import { opportunityMatrix, miniature, revenueWaterfall, revenueBar, MATRIX_BASIS } from './charts.js';
+import { hurdleChart } from './charts.js';
 import { specialRecommendations } from '../opportunities/home.js';
-import { countryAttrs, projectFacts, operatingPrice } from './projectFacts.js';
+import { countryAttrs, projectFacts } from './projectFacts.js';
 import { playTitle } from '../governance/playTitle.js';
-import { gateLabel } from './labels.js';
 import { labField } from '../comparison/ranges.js';
 import { homeState } from '../home/state.js';
-import { navigate, onStoryPlace } from '../app/router.js';
-import { storyFor } from './story/registry.js';
+import { navigate } from '../app/router.js';
 import { decisionStrip, callTag } from './decisionStrip.js';
 import { canPromote } from './traceability.js';
+import { positions } from './orbitPositions.js';
+import './fundBrief.css';
 
 const lens = () => 'infraFund';
 const button = (label, onclick, cls = '') => h('button', { type: 'button', class: `ix-button ${cls}`, onclick }, L(label));
@@ -146,6 +130,21 @@ function metaBar(number, title) {
 		h('span', { class: 'ix-mono' }, `${number} / ${L(title)} · ${snapshotDate}`),
 	);
 }
+// Use the globe's geographic focus for the night scene in each investment view.
+// On the equirectangular image, (0°, 0°) is at its midpoint.
+function gridScene(row, label) {
+	const center = positions[row.id];
+	if (!center) return label || null;
+	const x = (180 + center.lon) / 3.6;
+	const y = (90 - center.lat) / 1.8;
+	const scene = link('/?orbit=' + row.id, '', 'fund-grid-scene', {
+		style: '--x:' + x + '%;--y:' + y + '%',
+		'aria-label': L(['View regional grid · ', '查看区域电网 · ']) + name(row),
+	});
+	scene.append(label || h('span', { class: 'fund-grid-label' }, name(row)),
+		h('span', { class: 'fund-grid-link' }, L(['View regional grid ↗', '查看区域电网 ↗'])));
+	return scene;
+}
 function nextSection(title, text, href, label) {
 	return h(
 		'section',
@@ -206,6 +205,7 @@ export async function renderExperience(container, route, market) {
 			const module = await import('./comparisonPage.js');
 			if (version !== renderVersion || window.location.pathname !== pathname || lens() !== investor) return;
 			comparisonRenderer ??= module.createComparisonRenderer({
+				gridScene,
 				button,
 				name,
 				tag,
@@ -218,7 +218,6 @@ export async function renderExperience(container, route, market) {
 				saleText,
 				routeName,
 				main,
-				chartFrame,
 				metaBar,
 				nextSection,
 			});
@@ -264,7 +263,7 @@ export async function renderExperience(container, route, market) {
 			container.append(button(['Reload market case', '重新载入市场方案'], () => window.location.reload()));
 		}
 	}
-	container.append(siteFooter());
+	container.append(siteFooter(market?.manifest.id));
 	// Policy sidecars belong to the requested market page, not the eager shell.
 	// Recheck this render after the lazy module arrives, just as above.
 	if (market)
@@ -276,20 +275,49 @@ export async function renderExperience(container, route, market) {
 			.catch(() => {});
 }
 
+/** The headline already gives the call and action. Keep the same trace for the rest. */
+function briefTrace(row, featured = false) {
+	const trace = decisionStrip(row);
+	trace.querySelector('[data-strip-element=call]').remove();
+	const extra = h('dl', { class: 'ix-decision-strip' });
+	if (featured) {
+		for (const item of [...trace.children]) {
+			if (!['target', 'evidence'].includes(item.dataset.stripElement)) extra.append(item);
+		}
+	}
+	return [
+		featured ? trace : null,
+		h('details', { class: 'brief-more' },
+			h('summary', {}, L(['Financing, evidence and project costs', '融资、判断依据与项目成本'])),
+			featured ? extra : trace, basisNote(row), projectFacts(row.investment)),
+	];
+}
+
 function renderHome(container, rows) {
 	const investor = lens();
 	const lead = featuredOpportunity(rows, investor);
 	const content = main();
-	content.append(metaBar('01', ['INFRASTRUCTURE FUND · INVESTMENT BRIEF', '基础设施基金 · 投资简报']));
+	content.classList.add('fund-brief');
+	const mast = h('div', { class: 'fund-mast' }, metaBar('01', ['INFRA FUND BRIEF', '基础设施基金 · 投资简报']));
+	content.append(mast);
+	if (!lead) {
+		content.append(h('h1', {}, L(['No qualifying projects', '暂无符合条件的项目'])),
+			link('/returns', ['Compare all markets →', '比较全球市场 →'], 'ix-text-link'));
+		container.append(content);
+		return;
+	}
+	const priced = rows.filter((r) => finite(r.econ.hold)).length;
 	const hero = h(
 		'section',
 		{ class: 'ix-home-hero' },
 		h(
 			'div',
 			{ class: 'ix-hero-copy' },
-			eyebrow(['NEXT REVIEW', '本期核验重点']),
+			tag(lead),
 			h('h1', {}, name(lead)),
 			h('p', { class: 'ix-lead' }, L(routeName(lead))),
+			lead.decision?.reason ? h('p', { class: 'brief-reason' }, L(lead.decision.reason)) : null,
+			hurdleChart(lead),
 			h('p', { class: 'ix-fund-next' }, L(fundAction(lead))),
 			h(
 				'div',
@@ -302,50 +330,38 @@ function renderHome(container, rows) {
 				{ class: 'ix-home-scope' },
 				h('span', { class: 'ix-status-dot' }),
 				L([
-					`${rows.length} markets · ${rows.filter((r) => finite(r.econ.hold)).length} priced · ${rows.filter((r) => !finite(r.econ.hold)).length} withheld.`,
-					`${rows.length}个市场 · ${rows.filter((r) => finite(r.econ.hold)).length}个可测算 · ${rows.filter((r) => !finite(r.econ.hold)).length}个暂不能测算。`,
+					`${rows.length} markets · ${priced} with modelled returns · ${rows.length - priced} awaiting data`,
+					`${rows.length} 个市场 · ${priced} 个可测算回报 · ${rows.length - priced} 个待补数据`,
 				]),
 			),
 		),
 		h(
 			'article',
 			{ class: 'ix-featured', ...countryAttrs(lead.id) },
-			h('div', { class: 'ix-feature-top' }, eyebrow(['IN FOCUS / 01', '重点机会 / 01']), tag(lead)),
-			h(
-				'div',
-				{ class: 'ix-feature-market' },
-				h(
-					'span',
-					{ class: 'ix-mono' },
-					(lead.investment?.currency || lead.market.manifest.currency) +
-						' / ' +
-						(lead.play?.hours || lead.market.comparison.archetype.durationHours) +
-						'H',
-				),
+			gridScene(lead, h('div', { class: 'ix-feature-market' },
+				eyebrow(['REFERENCE PROJECT', '参考项目测算']),
 				h('h2', {}, name(lead)),
-				h('p', {}, L(routeName(lead))),
-			),
+				h('span', { class: 'ix-mono' },
+					lead.investment?.currency || lead.market.manifest.currency,
+					' / ', lead.investment?.hours ?? lead.play?.hours ?? lead.market.comparison.archetype.durationHours,
+					L([' h', ' 小时'])))),
 			h(
 				'div',
 				{ class: 'ix-feature-metrics' },
 				metric(HOLD_LABEL, returnPct(lead.econ.hold)),
-				metric(LEVERED_LABEL, returnPct(lead.econ.levered), debtText(lead.investment)),
-				metric(['Modelled fixed income', '模型固定收入占比'], share(lead.econ.secured)),
+				metric(LEVERED_LABEL, returnPct(lead.econ.levered)),
+				metric(['Fixed share in year one', '首年固定收入占比'], share(lead.econ.secured)),
 			),
-			decisionStrip(lead),
-			basisNote(lead),
-			h('p', { class: 'ix-feature-risk' }, L(['Downside hold IRR · ', '下行情景持有回报 · ']), returnPct(lead.investment?.bearHoldIRR)),
-			projectFacts(lead.investment),
-			lead.investment ? miniature(lead.investment.operatingUSD) : null,
+			...briefTrace(lead, true),
 			h(
 				'div',
 				{ class: 'ix-feature-foot' },
-				h('span', {}, L(['After-tax cash flow · 20 years', '税后经营现金流 · 20年'])),
+				h('span', {}, L(['Nominal, after project tax', '项目税后名义回报'])),
 				link(caseUrl(lead), ['Open case ↗', '打开方案 ↗']),
 			),
 		),
 	);
-	content.append(hero);
+	mast.append(hero);
 	if (lead) {
 		const context = h('div', { class: 'briefing-outlook-loading', 'aria-busy': 'true' });
 		content.append(context);
@@ -372,7 +388,7 @@ function renderHome(container, rows) {
 			h(
 				'div',
 				{ class: 'ix-heading-row' },
-				sectionTitle(['ALSO ON THE WATCHLIST', '同时关注'], ['Where else to look', '还有哪些项目值得看']),
+				sectionTitle(['WATCHLIST', '同时关注'], ['What to verify before bidding', '报价前还要核实什么']),
 				link('/returns', ['View the full opportunity set ↗', '查看全部机会 ↗'], 'ix-text-link'),
 			),
 			h(
@@ -391,10 +407,12 @@ function renderHome(container, rows) {
 							returnPct(row.econ.hold),
 							h('span', {}, L(HOLD_LABEL), ' · ', L(LEVERED_LABEL), ' ', returnPct(row.econ.levered)),
 						),
-						decisionStrip(row),
 						h('p', { class: 'ix-margin' }, L(marginText(row))),
-						projectFacts(row.investment),
-						link(caseUrl(row), ['Read the market case ↗', '进入市场详情 ↗'], 'ix-text-link'),
+						h('p', { class: 'brief-check' }, L(fundAction(row))),
+						...briefTrace(row),
+						h('div', { class: 'brief-pick-links' },
+							link(caseUrl(row), ['Read the market case ↗', '进入市场详情 ↗'], 'ix-text-link'),
+							link('/?orbit=' + row.id, ['Grid map ↗', '区域电网 ↗'], 'ix-text-link')),
 					),
 				),
 			),

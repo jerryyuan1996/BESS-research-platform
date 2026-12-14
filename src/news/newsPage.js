@@ -144,16 +144,13 @@ function callChips(e){
 /* What is shifting, how it reaches the case, both outcomes, and how well it
    is evidenced. A bell with no written entry still says how its watched
    dimensions reach the case. */
-function shiftBlock(e){
+function shiftBlock(e, compact = false){
   const a = policyShiftFor(e.id);
   const channel = (e.watches || []).map(id => CHANNEL[id]).filter(Boolean);
   const title = eyebrow(['MARKET IMPACT', '市场影响']);
   if (!a) return channel.length ? h('section', { class: 'nw-shift is-derived', 'aria-label': L(['The policy shift', '政策变化']) }, title,
     h('p', { class: 'nw-shift-what' }, h('b', {}, L(['How it reaches the case: ', '如何影响方案：'])), channel.map(c => L(c)).join(L(['; ', '；'])), L(['.', '。']))) : null;
-  return h('section', { class: 'nw-shift', 'data-shift-type': a.type, 'aria-label': L(['The policy shift', '政策变化']) },
-    h('div', { class: 'nw-shift-head' }, title, h('span', { class: 'nw-evidence' }, L(WATCH_MODE[a.mode])),
-      h('span', { class: `nw-evidence ${a.evidence}`, 'data-evidence': a.evidence }, L(['Evidence · ', '证据 · ']), L(EVIDENCE_LABEL[a.evidence]))),
-    h('p', { class: 'nw-shift-what' }, L(a.shift)),
+  const detail = h('div', { class: 'nw-impact' },
     h('dl', { class: 'nw-shift-grid' },
       h('div', { class: 'is-channel' }, h('dt', {}, L(['How it reaches the case', '如何影响方案'])), h('dd', {}, L(a.channel))),
       h('div', { class: 'is-for' }, h('dt', {}, L(['Potential benefit', '有利条件'])), h('dd', {}, L(a.forStorage))),
@@ -161,34 +158,27 @@ function shiftBlock(e){
     h('p', { class: 'nw-shift-change' }, h('b', {}, L(['What would change it: ', '什么会改变判断：'])), L(a.changeIt)),
     h('p', { class: 'nw-reviewed-sources' }, h('b', {}, L(['Sources', '来源'])), ' · ',
       a.refs.flatMap((key, i) => { const source = WATCH_SOURCES[key]; return [i ? ' · ' : '', h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, L(source.label))]; })));
+  return h('section', { class: 'nw-shift', 'data-shift-type': a.type, 'aria-label': L(['The policy shift', '政策变化']) },
+    h('div', { class: 'nw-shift-head' }, title, h('span', { class: 'nw-evidence' }, L(WATCH_MODE[a.mode])),
+      h('span', { class: `nw-evidence ${a.evidence}`, 'data-evidence': a.evidence }, L(['Evidence · ', '证据 · ']), L(EVIDENCE_LABEL[a.evidence]))),
+    h('p', { class: 'nw-shift-what' }, L(a.shift)),
+    compact ? h('details', {class:'nw-review-detail'},
+      h('summary',{},L(['Upside, risks and what would change the call','有利条件、风险与改判依据'])),detail) : detail);
 }
-
-const LEAD_TEXT = {
-  award: ['auctions and awards that set secured revenue', '决定锁定收入的拍卖与中标'],
-  rule: ['changes to market rules', '市场规则变化'],
-  grid: ['changes to grid access and network charges', '并网与网费变化'],
-  grant: ['capital-grant decisions', '资本补助决定'],
-  outlook: ['scarcity outlooks', '稀缺程度展望'],
-  other: ['other dated events', '其他已定日期的事件'],
-};
 
 /** The shape of what is coming: kinds of shift, how soon, how well evidenced. */
 function shiftOverview(bells){
   const types = bells.map(e => policyShiftFor(e.id)?.type || 'other');
   const counts = [...Object.keys(SHIFT_TYPE), 'other'].map(k => [k, types.filter(t => t === k).length]).filter(([, n]) => n);
-  const [lead, leadCount] = [...counts].sort((a, b) => b[1] - a[1])[0];
   const markets = new Set(bells.map(e => e.market)).size;
   const soon = bells.filter(e => e.days !== null && e.days >= 0 && e.days <= 90).length;
-  const passed = bells.filter(e => e.days !== null && e.days < 0).length;
   const evidence = ['strong', 'fair', 'thin'].map(k => [k, bells.filter(e => policyShiftFor(e.id)?.evidence === k).length]).filter(([, n]) => n);
   const typeLabel = k => L(SHIFT_TYPE[k] || ['Other events', '其他事件']);
   return h('div', { class: 'nw-shift-overview' },
     h('p', { class: 'nw-shift-lead' },
-      h('strong', {}, L([`Most of what is coming is ${LEAD_TEXT[lead][0]}: ${leadCount} of ${bells.length} events.`,
-        `即将到来的事件以${LEAD_TEXT[lead][1]}为主：共${bells.length}项中占${leadCount}项。`])),
-      ' ',
-      L([`They span ${markets} markets; ${soon} land within 90 days` + (passed ? `, and ${passed} ${passed === 1 ? 'has' : 'have'} passed with the outcome still to record.` : '.'),
-        `涉及${markets}个市场；${soon}项在90天内落地` + (passed ? `，另有${passed}项日期已过、结果待记录。` : '。')])),
+      h('strong', {}, L([`${soon} of ${bells.length} opportunities fall within the next 90 days. `,
+        `${bells.length} 项机会中，${soon} 项预计在未来 90 天内发生。`])),
+      L([`The full list covers ${markets} markets.`, `全部机会涉及 ${markets} 个市场。`])),
     h('div', { class: 'nw-shift-bar', role: 'img', 'aria-label': counts.map(([k, n]) => typeLabel(k) + ' ' + n).join(', ') },
       counts.map(([k, n]) => h('span', { class: 'nw-shift-seg', 'data-shift-type': k, style: `flex-grow:${n}` }, h('b', {}, String(n)), ' ', typeLabel(k)))),
     evidence.length ? h('p', { class: 'nw-shift-evidence' }, L(['How well each shift is evidenced: ', '各项变化的证据充分程度：']),
@@ -205,7 +195,7 @@ function bellCard(e, headlines){
       h('span', { class: `nw-direction nw-${e.direction}` }, L(DIRECTION_TEXT[e.direction]))),
     h('h3', {}, L(e.label)),
     e.watches?.length ? h('p', { class: 'nw-moves' }, h('b', {}, L(['Would move: ', '将影响：'])), watchText(e)) : null,
-    shiftBlock(e),
+    shiftBlock(e, true),
     callChips(e),
     !policyShiftFor(e.id) ? h('div', { class: 'nw-position' }, eyebrow(['POSITION BEFORE IT LANDS', '落地前的布局']),
       e.actions.length
@@ -261,8 +251,17 @@ function calendar(events, today){
       h('span', { class: 'nw-down' }, L(['could close', '可能收紧']))));
 }
 
-function metaBar(){
-  return h('div', {class:'ix-meta-bar'}, h('span',{class:'ix-mono'},L(['FUND MARKET WATCH','基金市场观察'])));
+function watchNav(bells, risks, overdue, resolved, internal, marketId) {
+  const jump = (id,label,n) => h('a', {href:'#'+id}, L(label), n == null ? null : h('b',{},n));
+  return h('nav', {class:'nw-jumps','aria-label':L(['Market watch sections','市场日历导航'])},
+    h('strong',{},marketId ? marketName(marketId) : L(['All markets','全部市场'])),
+    jump('bell',['Opportunities','机会'],bells.length),
+    jump('risk-watch',['Risks','风险'],risks.length),
+    jump('calendar',['Calendar','日历']),
+    overdue.length ? jump('unconfirmed',['Results pending','待核实结果'],overdue.length) : null,
+    resolved.length ? jump('outcomes',['Verified results','已核实结果'],resolved.length) : null,
+    internal.length ? jump('internal-review',['Review dates','复核节点'],internal.length) : null,
+    jump('radar',['Back to news and policies ↓','查看新闻与政策 ↓']));
 }
 
 export function renderEventWatch(container,{headlines=[],marketId=null}={}){
@@ -275,18 +274,18 @@ export function renderEventWatch(container,{headlines=[],marketId=null}={}){
   const risks=events.filter(e=>e.direction==='down'&&(e.days===null||(e.days>=0&&e.days<=WARN_DAYS)));
   const overdue=events.filter(e=>e.days!==null&&e.days<0);
   const content=h('div',{class:'nw-page'});
-  content.append(metaBar());
+  content.append(watchNav(bells, risks, overdue, resolved, internal, marketId));
   const bellHost = h('div', { class: 'nw-bells' });
   content.append(h('section', { class: 'ix-section', id: 'bell' },
-    h('div', { class: 'ix-heading-row' }, sectionTitle(['THE OPPORTUNITY BELL', '机会提示'], ['Events that could open a market.', '可能打开市场的事件。'],
+    h('div', { class: 'ix-heading-row' }, sectionTitle(['MARKET ACCESS', '市场准入'], ['Which opportunities need attention?', '哪些机会值得跟进？'],
       ['Events due within a year that could affect eligibility, revenue or timing. The closest dates are highlighted.', '关注未来一年内可能影响项目资格、收入或投运时间的事件。临近日期会特别标出。'])),
     bellHost));
   content.append(h('section', { class: 'ix-section nw-two-col' },
-    h('div', { id: 'risk-watch' }, sectionTitle(['RISK WATCH', '风险观察'], ['Events that could close one.', '可能收紧市场的事件。']),
+    h('div', { id: 'risk-watch' }, sectionTitle(['RISK WATCH', '风险观察'], ['What could restrict access?', '哪些变化会限制准入？']),
       risks.length ? h('ul', { class: 'nw-risks' }, risks.map(riskRow)) : h('p', { class: 'nw-quiet' }, L(['No closing event is on the record.', '暂无记录在案的收紧事件。'])),
-      overdue.length ? h('div', { class: 'nw-overdue' }, eyebrow(['DATE PASSED — OUTCOME TO CONFIRM', '日期已过 — 结果待确认']),
+      overdue.length ? h('div', { class: 'nw-overdue', id:'unconfirmed' }, eyebrow(['DATE PASSED — OUTCOME TO CONFIRM', '日期已过 — 结果待确认']),
         h('ul', { class: 'nw-risks' }, overdue.map(riskRow))) : null),
-    h('div', { id: 'calendar' }, sectionTitle(['POLICY & MARKET CALENDAR', '政策与市场日历'], ['The next twelve months.', '未来十二个月。']), calendar(events, today))));
+    h('div', { id: 'calendar' }, sectionTitle(['POLICY & MARKET CALENDAR', '政策与市场日历'], ['Upcoming milestones', '接下来的关键节点']), calendar(events, today))));
 
   for (const [id, title, subtitle, rows] of [
     ['outcomes', ['VERIFIED OUTCOMES', '已核实结果'], ['What changed for storage investors', '已发生事项对储能投资的影响'], resolved],
