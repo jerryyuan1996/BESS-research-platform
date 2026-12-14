@@ -1,5 +1,7 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
+import { link } from './chrome.js';
+import { tradeLink } from './entryScreen.js';
 import { sourceButton } from '../components/sourcePopup.js';
 import { atlasCountries, installedBatteries, mixEntries, ELECTRICITY_OVERVIEW } from './marketAtlasModel.js';
 import { GEN, USE } from './story/public/electricityPalette.js';
@@ -127,7 +129,7 @@ export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUni
 			h(
 				'div',
 				{},
-				h('span', { class: 'atlas-eyebrow' }, L(['READ THE SYSTEM', '读懂系统'])),
+				h('span', { class: 'atlas-eyebrow' }, country.period),
 				h('h3', {}, L(country.name)),
 				text(country.scope),
 			),
@@ -152,7 +154,11 @@ export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUni
 				...rows
 					.filter((r) => country.markets.includes(r.id))
 					.map((r) =>
-						h('a', { class: 'ix-text-link', href: '/markets/' + r.market.manifest.slug }, L(r.market.manifest.shortName), ' ↗'),
+						h('div', {},
+							link('/markets/' + r.market.manifest.slug, L(r.market.manifest.shortName) + ' ↗', 'ix-text-link'),
+							link('/?orbit=' + r.id, ['Grid map ↗', '电网 ↗'], 'ix-text-link', {
+								'aria-label': L(['View regional grid · ', '查看区域电网 · ']) + L(r.market.manifest.name),
+							}), tradeLink(r, 'ix-text-link', true)),
 					),
 			),
 		);
@@ -180,8 +186,8 @@ export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUni
 					'p',
 					{},
 					L([
-						'Read across: energy mix → electricity scale → installed batteries.',
-						'横向读一行：电从哪里来、谁在用电、系统有多大、已装多少电池。',
+						'Select a country for its leading generation source and largest power user. Compare battery power in GW or stored energy in GWh.',
+						'选择国家，查看主要发电来源和用电部门。用 GW 比较电池功率，用 GWh 比较储能容量。',
 					]),
 				),
 			),
@@ -196,6 +202,7 @@ export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUni
 				),
 			),
 		),
+		detail,
 		h('div', { class: 'atlas-legends' }, legend(GEN, ['GENERATION', '发电结构']), legend(USE, ['FINAL USE', '用电结构'])),
 	);
 	const table = h(
@@ -308,18 +315,18 @@ export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUni
 			table,
 		),
 		h(
-			'p',
+			'details',
 			{ class: 'atlas-method' },
+			h('summary', {}, L(['Units, geographic boundaries and missing data', '单位、统计范围与缺失值'])),
 			L([
-				'Mix bars each total 100%. Electricity bars share a linear TWh scale; battery bars share a separate ' +
+				'Each mix adds up to 100%. Electricity bars share a linear TWh scale. Battery bars use a separate ' +
 					(unit === 'gw' ? 'GW' : 'GWh') +
-					' scale. National electricity context is counted once. Battery scope and dates remain per series; Australia’s NEM and WEM are separate, and UK electricity includes Northern Ireland while GB batteries do not. A dash means unavailable, never zero.',
-				'结构条均合计为 100%；电量条共用线性 TWh 尺度，电池条另用 ' +
+					' scale. Each country appears once. Battery series have distinct dates and boundaries. Australia’s NEM and WEM appear separately. UK electricity includes Northern Ireland while GB battery figures exclude it. A dash means data are unavailable.',
+				'各结构条合计均为 100%。电量条共用线性 TWh 尺度，电池条另用 ' +
 					(unit === 'gw' ? 'GW' : 'GWh') +
-					' 尺度。全国电力背景仅计一次；电池按各自日期及范围列示，澳洲 NEM 与 WEM 分列，英国电力含北爱而 GB 电池不含。横线表示缺少核验值，不代表零装机。',
+					' 尺度。每个国家仅列一次。各组电池数据单列统计日期和范围。澳洲 NEM 与 WEM 分列，英国电力含北爱尔兰，GB 电池数据不含北爱尔兰。横线表示暂无核验值。',
 			]),
 		),
-		detail,
 	);
 	if (active) select(active);
 	return root;

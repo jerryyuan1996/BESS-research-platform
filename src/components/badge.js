@@ -81,7 +81,7 @@ export const DEMOTED_BADGES = {
   /* A seed figure is provenance, not a warning (guided-experience plan,
      2026-10-16, decision 4): it reads as its basis, quietly, beside the
      figure, and the brief's one evidence marker carries the weight. */
-  illus:    { kind: ['Basis', '依据'], value: ['Seed estimate', '种子估算'] },
+  illus:    { kind: ['Basis', '依据'], value: ['Initial estimate', '初步估算'] },
   policy:   { kind: ['Scope', '适用范围'],
               value: ['Policy target — not financed pipeline', '政策目标 — 非已融资管线'] },
 };

@@ -1,18 +1,179 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
-import { REGIONS, marketName, caseUrl, share, returnPct, pct, finite } from './model.js';
+import { CALLS, REGIONS, marketName, caseUrl, share, returnPct, finite } from './model.js';
 import { link, eyebrow, sectionTitle, metric } from './chrome.js';
 import { opportunityMatrix, revenueBar, MATRIX_BASIS } from './charts.js';
 import { countryAttrs, projectFacts, operatingPrice } from './projectFacts.js';
-import { basisNote, decisionReasons, contractEvidence, marginText, availability } from './decision.js';
-import { gateLabel } from './labels.js';
-import { CALLS } from './model.js';
+import { basisNote, decisionReasons, contractEvidence, marginText, margin } from './decision.js';
+import { fundAction } from './fundReading.js';
 import { decisionStrip, hurdleSummary } from './decisionStrip.js';
-import { passLast, QUALIFIER_LABEL } from './traceability.js';
+import { passLast, meetsTarget } from './traceability.js';
+import {
+	readScenario, saveScenario, scenarioControls, horizontalAxis, tradeLink, fundingReadout, fundingNotes,
+	fundingPair, hours as duration, fits, cheque, usd,
+} from './entryScreen.js';
+import './fundComparison.css';
+
+const targetOf = (row, basis) => basis === 'hold' ? row.econ.test?.target : row.econ.test?.leveredTarget;
+const exactRate = value => finite(value) ? (value * 100).toFixed(2) + '%' : '—';
+const hoursText = row => finite(duration(row)) ? duration(row) + L([' h', ' 小时']) : '—';
+const gapLabel = (row, basis) => {
+	const delta = margin(row, basis);
+	if (delta === null) return null;
+	return h('small', { class: 'screen-gap', 'data-meets': String(delta >= 0) },
+		(delta >= 0 ? '+' : '') + (delta * 100).toFixed(2), L([' pp', ' 个百分点']));
+};
+
+function screenTotals(rows, basis) {
+	const measured = rows.filter(row => meetsTarget(row, basis) != null);
+	const count = measured.filter(row => meetsTarget(row, basis)).length;
+	const priority = rows.filter(row => row.call === 'enter-now');
+	return h('div', { class: 'screen-totals' },
+		h('div', {}, h('strong', {}, measured.length ? count : '—', measured.length ? h('small', {}, ' / ', measured.length) : null),
+			h('span', {}, L(basis === 'hold' ? ['Meet the all-equity target', '全股权回报达标'] : ['Meet the levered target', '杠杆后回报达标']))),
+		h('div', {}, h('strong', {}, priority.length),
+			h('span', {}, L(['Advance to diligence', '优先推进尽调']))));
+}
+
+// Keep every dated decision in its market row. Additional assumptions stay one click away.
+function rowDecision(row, expanded) {
+	const trace = decisionStrip(row);
+	trace.id = 'trace-' + row.id;
+	const toggle = h('button', { type: 'button', class: 'screen-row-toggle',
+		'aria-expanded': String(expanded.has(row.id)), 'aria-controls': trace.id,
+		'aria-label': L(['Decision details for ', '查看判断依据 · ']) + L(marketName(row)),
+		onclick: () => {
+			if (expanded.has(row.id)) expanded.delete(row.id);
+			else expanded.add(row.id);
+			toggle.setAttribute('aria-expanded', String(expanded.has(row.id)));
+		},
+	}, L(['Decision details', '判断依据']));
+	return h('td', { class: 'screen-decision', 'data-label': L(['Fund decision', '基金建议']) }, toggle, trace);
+}
+
+// Each observation has its own date and source. Load only the chosen market's evidence.
+const contextFacts = {
+	wa: 'duration', ie: 'ldes', pjm: 'duration', ca_on: 'delivery', caiso: 'long-duration',
+	sa: 'signed', pl: 'credit', fi: 'channel', ro: 'scheme', de: 'offers', es: 'market',
+	nem: 'queue', gb: 'queue', ercot: 'rtcb', jp_hokkaido: 'controlled-systems',
+	jp_kyushu: 'applications', jp_tokyo: 'balancing-cap',
+};
+async function loadEntryEvidence(host, row) {
+	const key = contextFacts[row.id];
+	// Italy's reference investment buys capacity rights, separate from the MACSE auctions.
+	if (!key) {
+		const source = row.market.sources?.capacityMarket;
+		if (source?.url) host.replaceChildren(
+			h('h4', {}, L(['Capacity market', '容量市场']), ' · ', source.date),
+			h('p', {}, L(row.decision.reason)),
+			h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' },
+				L(['Capacity auction results ↗', '容量拍卖结果 ↗'])));
+		return;
+	}
+	host.setAttribute('aria-busy', 'true');
+	try {
+		const { loadMarketOutlook } = await import('../marketOutlook/load.js');
+		const data = await loadMarketOutlook(row.id);
+		const fact = data.facts.find(fact => fact.id === key);
+		if (!host.isConnected || !fact) return;
+		const sources = fact.sourceIds.map(id => data.sources[id]).filter(Boolean);
+		host.replaceChildren(
+			h('h4', {}, L(['Market context', '市场依据']), ' · ', L(fact.period)),
+			h('p', {}, L(fact.text)),
+			...sources.map(s => h('a', { href: s.url, title: s.title + ' · ' + s.locator,
+				target: '_blank', rel: 'noopener noreferrer' }, s.publisher,
+				s.scope ? ' · ' + L(s.scope) : '', ' ↗')));
+	} catch {
+		if (host.isConnected) host.replaceChildren(h('button', { type: 'button',
+			onclick: () => loadEntryEvidence(host, row) }, L(['Retry source', '重新载入来源'])));
+	} finally {
+		host.removeAttribute('aria-busy');
+	}
+}
+
+function durationView(rows, selected, selectMarket, routeName) {
+	const ordered = [...rows].sort((a, b) => (duration(b) || 0) - (duration(a) || 0));
+	const max = Math.max(1, ...ordered.map(row => duration(row) || 0));
+	const list = h('div', { class: 'duration-list', style: '--rows:' + ordered.length });
+	const detail = h('aside', { class: 'duration-detail', 'aria-live': 'polite' });
+	const choose = (row, button) => {
+		for (const b of list.querySelectorAll('[data-duration-market]')) b.setAttribute('aria-pressed', String(b === button));
+		selectMarket(row);
+		const evidence = h('div', { class: 'duration-evidence' });
+		const power = row.investment?.powerMW;
+		const energy = finite(power) && finite(duration(row)) ? Number((power * duration(row)).toFixed(1)) : null;
+		detail.replaceChildren(
+			eyebrow(['REFERENCE DESIGN', '参考设计']),
+			h('h3', {}, L(marketName(row)), ' · ', hoursText(row)),
+			...(finite(energy) ? [h('strong', {}, power, ' MW × ', hoursText(row), ' = ', energy, ' MWh')] : []),
+			h('p', {}, L(routeName(row))),
+			h('h4', {}, L(['Verify before investing', '投资前核验'])),
+			h('p', {}, L(fundAction(row))),
+			evidence,
+			link(caseUrl(row), ['Review the case ↗', '查看投资方案 ↗'], 'ix-text-link'),
+			link('/?orbit=' + row.id, ['Grid map ↗', '区域电网 ↗'], 'ix-text-link'),
+			tradeLink(row),
+			link(caseUrl(row) + '#sources', ['Source register ↗', '查看全部来源 ↗'], 'ix-text-link'));
+		button.after(detail);
+		if (button.isConnected && button.getBoundingClientRect().top < 0)
+			button.scrollIntoView({ block: 'start', behavior: 'instant' });
+		loadEntryEvidence(evidence, row);
+	};
+	let current;
+	for (const row of ordered) {
+		const hours = duration(row);
+		const button = h('button', { type: 'button', 'data-duration-market': row.id,
+			onclick: () => choose(row, button) },
+			h('span', {}, L(marketName(row))),
+			h('span', { class: 'duration-track', 'aria-hidden': 'true', style: '--cell:' + 100 / max + '%' },
+				finite(hours) ? h('i', { style: 'width:' + hours / max * 100 + '%' }) : null),
+			h('strong', {}, hoursText(row)));
+		list.append(button);
+		if (row === selected) current = button;
+	}
+	choose(selected, current);
+	return h('div', { class: 'duration-view' },
+		h('p', {}, L([
+			'Each segment is one hour at full power in the reference design. Check the contract for required hours and paid capacity.',
+			'每格代表参考方案满功率放电一小时。实际要求放电多久、按多少容量付费，须逐项核对合同。',
+		])), list);
+}
+
+// Resize the plot to the actual column and keep the keyboard selection across redraws.
+function fitMatrix(rows, state, choose) {
+	const frame = h('div', { class: 'ix-chart-frame ix-fit-matrix' });
+	if (!rows.some(row => finite(row.econ[state.basis]))) {
+		frame.append(h('p', { class: 'ix-caption' }, L([
+			'No comparable IRR is available in this selection. Check the missing contract terms below.',
+			'所选市场暂未测算回报。请查看下方待核实的合同条款。',
+		])));
+		return { frame, refresh() {} };
+	}
+	let width;
+	const draw = (space, force) => {
+		const next = Math.min(1000, Math.max(304, Math.round(space)));
+		if (!force && width === next) return;
+		width = next;
+		const active = frame.contains(document.activeElement) && document.activeElement.dataset.market;
+		frame.replaceChildren(opportunityMatrix(rows, state.selected, choose, {
+			basis: state.basis, width, axis: horizontalAxis(rows, state),
+			gap: state.showGap ? r => margin(r, state.basis) : null,
+		}));
+		if (active) frame.querySelector('[data-market="' + active + '"]')?.focus({ preventScroll: true });
+	};
+	draw(document.documentElement.clientWidth - 64);
+	const observer = new ResizeObserver(([entry]) => {
+		if (!frame.isConnected) return observer.disconnect();
+		if (entry.contentRect.width > 0) draw(entry.contentRect.width);
+	});
+	observer.observe(frame);
+	return { frame, refresh: () => draw(width, true) };
+}
 
 // The comparison table and atlas are needed only on /returns, not on arrival.
 export function createComparisonRenderer(ui) {
 	const {
+		gridScene,
 		button,
 		name,
 		tag,
@@ -25,21 +186,22 @@ export function createComparisonRenderer(ui) {
 		saleText,
 		routeName,
 		main,
-		chartFrame,
 		metaBar,
 		nextSection,
 	} = ui;
 	function renderComparison(container, rows) {
 		const params = new URLSearchParams(window.location.search);
 		const state = {
+			...readScenario(params, rows),
 			region: params.get('region') || 'all',
-      call: rows.some(r=>r.call===params.get('call')) ? params.get('call') : '',
+			call: rows.some(r => r.call === params.get('call')) ? params.get('call') : '',
 			query: params.get('q') || '',
 			sort: params.get('sort') || 'priority',
-			selected: rows[0].id,
-			view: params.get('matrix') === 'overview' ? 'overview' : 'irr',
+			selected: rows.find(row => row.id === params.get('market'))?.id || rows[0].id,
+			view: ['overview', 'duration'].includes(params.get('matrix')) ? params.get('matrix') : 'irr',
 			unit: params.get('unit') === 'gwh' ? 'gwh' : 'gw',
-			basis: MATRIX_BASIS[params.get('basis')] ? params.get('basis') : 'hold',
+			basis: Object.hasOwn(MATRIX_BASIS, params.get('basis')) ? params.get('basis') : 'hold',
+			expanded: new Set(),
 			compare: new Set(
 				(params.get('compare') || '')
 					.split(',')
@@ -47,36 +209,42 @@ export function createComparisonRenderer(ui) {
 					.slice(0, 3),
 			),
 		};
-		if (!REGIONS[state.region]) state.region = 'all';
+		if (!Object.hasOwn(REGIONS, state.region)) state.region = 'all';
 		const content = main();
-		content.append(metaBar('02', ['GLOBAL OPPORTUNITIES', '全球机会']));
-		content.append(
+		content.classList.add('fund-comparison');
+		const totals = h('div', { 'aria-live': 'polite', 'aria-atomic': 'true' });
+		const spot = h('div', { class: 'fund-region-view' });
+		const mast = h('div', { class: 'fund-mast' }, metaBar('02', ['GLOBAL OPPORTUNITIES', '全球机会']));
+		content.append(mast);
+		mast.append(
 			h(
 				'section',
 				{ class: 'ix-page-intro' },
-				eyebrow(['THE MARKET SCREEN', '跨市场投资筛选']),
-				h('h1', {}, L(['Compare storage markets', '比较储能市场'])),
-				h(
-					'p',
-					{ class: 'ix-lead' },
-					L([
-						'Compare each project with its own hurdle, then check contract terms and the price the fund could pay.',
-						'先看每个项目的回报比目标高低多少，再核实合同条件和基金能支付的价格。',
-					]),
-				),
+				h('div', {},
+					h('h1', {}, L(['Compare storage markets', '比较储能市场'])),
+					h('p', { class: 'ix-lead' }, L([
+						'Size the equity stake, check the return and verify how long the battery must discharge.',
+						'先算持股需要多少资金，再看回报能否达标，最后核实电站要持续放电多久。',
+					]))),
+				totals,
+				spot,
 			),
 		);
 		const saveFilters = () => {
 			const p = new URLSearchParams();
+			saveScenario(p, state);
 			if (state.region !== 'all') p.set('region', state.region);
-			if (state.call) p.set('call',state.call);
-      if (state.query) p.set('q', state.query);
+			if (state.call) p.set('call', state.call);
+			if (state.query) p.set('q', state.query);
 			if (state.sort !== 'priority') p.set('sort', state.sort);
 			if (state.basis !== 'hold') p.set('basis', state.basis);
 			if (state.view !== 'irr') p.set('matrix', state.view);
+			if (state.selected && state.selected !== rows[0].id) p.set('market', state.selected);
 			if (state.unit !== 'gw') p.set('unit', state.unit);
 			if (state.compare.size) p.set('compare', [...state.compare].join(','));
-			window.history.replaceState({}, '', `/returns${p.size ? '?' + p : ''}`);
+			const path = `/returns${p.size ? '?' + p : ''}${window.location.hash}`;
+			if (window.location.pathname + window.location.search + window.location.hash !== path)
+				window.history.replaceState(window.history.state, '', path);
 		};
 		const filters = h('div', { class: 'ix-filter-bar' });
 		const regions = h('div', { class: 'ix-segments', role: 'group', 'aria-label': L(['Market region', '市场地区']) });
@@ -114,23 +282,34 @@ export function createComparisonRenderer(ui) {
 				draw();
 			},
 		});
-		filters.append(regions, h('div', { class: 'ix-search' }, h('span', { 'aria-hidden': 'true' }, '⌕'), search));
-		content.append(filters);
-    const callFilter=h('select',{'aria-label':L(['Fund decision','基金建议']),onchange:ev=>{
-      state.call=ev.target.value;saveFilters();draw();
-    }},h('option',{value:''},L(['All decisions','所有建议'])),[...new Map(rows.map(r=>[r.call,r])).values()].map(r=>h('option',{value:r.call},L(CALLS[r.call]))));
-    callFilter.value=state.call;
-    content.append(h('label',{class:'fund-filter'},L(['Fund decision ','基金建议 ']),callFilter));
+		const callFilter = h('select', { 'aria-label': L(['Fund decision', '基金建议']), onchange: ev => {
+			state.call = ev.target.value;
+			saveFilters();
+			draw();
+		} }, h('option', { value: '' }, L(['All decisions', '所有建议'])),
+			[...new Set(rows.map(r => r.call))].map(call => h('option', { value: call }, L(CALLS[call]))));
+		callFilter.value = state.call;
+		const lengths = h('select', { 'aria-label': L(['Design duration', '设计时长']), onchange: ev => {
+			state.length = ev.target.value;
+			saveFilters();
+			draw();
+		} }, h('option', { value: '' }, L(['All durations', '全部时长'])),
+			[...new Set(rows.map(duration).filter(finite))].sort((a,b) => a - b)
+				.map(v => h('option', { value: v }, v, L([' h', ' 小时']))));
+		lengths.value = state.length;
+		filters.append(regions, lengths, callFilter, h('div', { class: 'ix-search' }, search));
+		mast.append(filters);
 		const matrixPanel = h('section', { class: 'ix-panel ix-matrix-panel' });
 		let atlasModule = null,
 			matrixDraw = 0;
-		const results = h('section', { class: 'ix-section ix-results' });
+		const results = h('section', { id: 'market-list', class: 'ix-section ix-results' });
+		const next = h('div', {});
 		const tray = h('div', { class: 'ix-compare-tray', 'aria-live': 'polite' });
 		const visibleRows = () =>
 			rows
 				.filter(
 					(r) =>
-						(!state.call || r.call === state.call) && (state.region === 'all' || r.region === state.region) &&
+						(!state.length || String(duration(r)) === state.length) && (!state.call || r.call === state.call) && (state.region === 'all' || r.region === state.region) &&
 						`${marketName(r).join(' ')} ${r.id} ${r.market.manifest.name.join(' ')}`
 							.toLowerCase()
 							.includes(state.query.toLowerCase().trim()),
@@ -138,7 +317,11 @@ export function createComparisonRenderer(ui) {
 				.sort(
 					(a, b) =>
 						passLast(a, b) ||
-						(state.sort === 'return'
+						(state.sort === 'size' ? (cheque(a, state) || Infinity) - (cheque(b, state) || Infinity)
+							: state.sort === 'duration' ? (duration(b) || 0) - (duration(a) || 0)
+							: state.sort === 'gap'
+							? (margin(b, state.basis) ?? -Infinity) - (margin(a, state.basis) ?? -Infinity)
+							: state.sort === 'return'
 							? (b.econ.hold ?? -99) - (a.econ.hold ?? -99)
 							: state.sort === 'income'
 								? (b.econ.secured ?? -1) - (a.econ.secured ?? -1)
@@ -185,17 +368,44 @@ export function createComparisonRenderer(ui) {
 			saveFilters();
 			drawTray();
 		}
+		function selectMarket(row) {
+			if (spot.dataset.selected !== row.id) {
+				spot.dataset.selected = row.id;
+				spot.replaceChildren(gridScene(row));
+			}
+			state.selected = row.id;
+			saveFilters();
+			for (const item of results.querySelectorAll('[data-market-row]'))
+				item.classList.toggle('is-selected', item.dataset.marketRow === row.id);
+			next.replaceChildren(nextSection(marketName(row),
+				fundAction(row), caseUrl(row), ['Open the investment case ↗', '查看投资方案 ↗']));
+		}
+		function goToView(view) {
+			state.view = view;
+			saveFilters();
+			draw();
+			matrixPanel.querySelector('[data-matrix-view="' + view + '"]')?.focus({ preventScroll: true });
+		}
 		function draw() {
+			matrixPanel.classList.toggle('entry-active', state.view === 'irr');
 			const run = ++matrixDraw;
 			const filtered = visibleRows();
-			if (!filtered.some((r) => r.id === state.selected)) state.selected = filtered[0]?.id;
+			const selected = filtered.find(r => r.id === state.selected) || filtered[0];
+			if (selected) selectMarket(selected);
+			else {
+				next.replaceChildren();
+				spot.replaceChildren();
+				delete spot.dataset.selected;
+			}
+			totals.replaceChildren(screenTotals(filtered, state.basis));
 			matrixPanel.replaceChildren(
 				h(
 					'div',
 					{ class: 'ix-segments ix-matrix-view-switch', role: 'group', 'aria-label': L(['Matrix view', '矩阵视图']) },
 					[
 						['irr', ['Investment returns', '投资回报 · IRR']],
-						['overview', ['Market overview', '市场概览 · 电力与储能']],
+						['duration', ['Duration & entry', '时长与准入']],
+						['overview', ['Power systems', '电力与储能']],
 					].map(([id, label]) =>
 						h(
 							'button',
@@ -203,12 +413,7 @@ export function createComparisonRenderer(ui) {
 								type: 'button',
 								'data-matrix-view': id,
 								'aria-pressed': String(state.view === id),
-								onclick: () => {
-									state.view = id;
-									saveFilters();
-									draw();
-									matrixPanel.querySelector(`[data-matrix-view="${id}"]`)?.focus({ preventScroll: true });
-								},
+								onclick: () => goToView(id),
 							},
 							L(label),
 						),
@@ -220,14 +425,17 @@ export function createComparisonRenderer(ui) {
 					h(
 						'div',
 						{},
-						eyebrow(['GLOBAL OPPORTUNITY MATRIX', '全球机会矩阵']),
 						h(
 							'h2',
 							{},
 							L(
 								state.view === 'irr'
-									? ['Income quality meets return.', '收益质量，与投资回报相遇。']
-									: ['Different systems. Different storage opportunities.', '看清电力底色，理解储能机会。'],
+									? state.axis === 'cash' ? ['Which projects fit the fund?', '哪些项目符合基金出资和回报要求？']
+										: state.axis === 'hours' ? ['Which durations meet the target?', '哪些放电时长的项目能达标？']
+										: ['Fixed revenue and returns', '固定收入占比与投资回报']
+									: state.view === 'duration'
+										? ['How long must the battery deliver?', '电站需要持续放电多久？']
+										: ['Who uses the power, and how much storage is online?', '谁在用电，已有多少储能投运？'],
 							),
 						),
 					),
@@ -235,6 +443,20 @@ export function createComparisonRenderer(ui) {
 						? h(
 								'div',
 								{ class: 'ix-matrix-controls' },
+								h('div', { class: 'ix-segments entry-axes', role: 'group', 'aria-label': L(['Compare IRR against', '回报比较维度']) },
+									[
+										['cash', ['Equity cheque', '单笔出资']],
+										['hours', ['Duration', '时长']],
+										['fixed', ['Fixed revenue', '固定收入']],
+									].map(([key, title]) => h('button', {
+										type: 'button', 'data-axis': key, 'aria-pressed': String(key === state.axis),
+										onclick: () => {
+											state.axis = key;
+											saveFilters();
+											draw();
+											matrixPanel.querySelector('.entry-axes [aria-pressed=true]')?.focus({ preventScroll: true });
+										},
+									}, L(title)))),
 								h(
 									'div',
 									{ class: 'ix-segments ix-basis-switch', role: 'group', 'aria-label': L(['Return basis', '回报口径']) },
@@ -263,36 +485,6 @@ export function createComparisonRenderer(ui) {
 						: null,
 				),
 			);
-			// Two encodings, two keys: colour carries the call, fill carries the target test.
-			if (state.view === 'irr')
-				matrixPanel.append(
-					h(
-						'div',
-						{ class: 'ix-legend ix-matrix-key' },
-						h(
-							'div',
-							{ class: 'ix-key-group' },
-							h('strong', {}, L(['Colour · investment call', '颜色 · 投资判断'])),
-							h('span', { class: 'advance' }, L(['Advance / position', '推进 / 布局'])),
-							h(
-								'span',
-								{ class: 'ix-key-split' },
-								L(['Situational', '择机']),
-								h('span', { class: 'clears' }, L(QUALIFIER_LABEL.clears)),
-								h('span', { class: 'price' }, L(QUALIFIER_LABEL.price)),
-								h('span', { class: 'below' }, L(QUALIFIER_LABEL.below)),
-							),
-							h('span', { class: 'watch' }, L(['Watch / research / Pass', '观察 / 研究 / 暂缓'])),
-						),
-						h(
-							'div',
-							{ class: 'ix-key-group' },
-							h('strong', {}, L(['Fill · selected return against target', '填充 · 所选回报对照目标'])),
-							h('span', { class: 'meets' }, L(['Meets target', '达到目标'])),
-							h('span', { class: 'misses' }, L(['Below target', '低于目标'])),
-						),
-					),
-				);
 			if (!filtered.length)
 				matrixPanel.append(
 					h(
@@ -301,7 +493,8 @@ export function createComparisonRenderer(ui) {
 						h('h3', {}, L(['No markets match your search.', '没有匹配的市场。'])),
 						button(['Reset filters', '重置筛选'], () => {
 							state.query = '';
-              state.call = callFilter.value = '';
+							state.call = callFilter.value = '';
+							state.length = lengths.value = '';
 							state.region = 'all';
 							search.value = '';
 							for (const b of regions.children) b.setAttribute('aria-pressed', String(b.dataset.region === 'all'));
@@ -310,7 +503,9 @@ export function createComparisonRenderer(ui) {
 						}),
 					),
 				);
-			else if (state.view === 'overview') {
+			else if (state.view === 'duration') {
+				matrixPanel.append(durationView(filtered, selected, selectMarket, routeName));
+			} else if (state.view === 'overview') {
 				const host = h(
 					'div',
 					{ 'aria-busy': 'true', class: 'ix-atlas-host' },
@@ -326,9 +521,7 @@ export function createComparisonRenderer(ui) {
 								atlasModule.renderMarketAtlas(filtered, {
 									selected: state.selected,
 									unit: state.unit,
-									onSelect: (row) => {
-										state.selected = row.id;
-									},
+									onSelect: selectMarket,
 									onUnit: (unit) => {
 										state.unit = unit;
 										saveFilters();
@@ -349,9 +542,32 @@ export function createComparisonRenderer(ui) {
 				};
 				load();
 			} else {
+				const inspector = h('aside', { class: 'entry-inspector', 'aria-live': 'polite' });
 				const selectedPanel = h('aside', { class: 'ix-matrix-detail', 'aria-live': 'polite' });
+				const pick = row => {
+					const point = matrixPanel.querySelector('.ix-point[data-market="' + row.id + '"]');
+					if (point) point.dispatchEvent(new Event('click'));
+					else {
+						matrixPanel.querySelector('.ix-matrix-svg')?.dispatchEvent(new Event('ix:deselect'));
+						selectRow(row);
+					}
+				};
+				const read = row => {
+					const keepFocus = inspector.contains(document.activeElement);
+					inspector.replaceChildren(fundingReadout(row, state, filtered, pick, () => {
+						goToView('duration');
+						matrixPanel.querySelector('[data-duration-market][aria-pressed=true]')?.scrollIntoView({ block: 'center' });
+					}));
+					if (row.id === 'wa') {
+						const evidence = h('div', { class: 'duration-evidence' });
+						inspector.append(evidence);
+						loadEntryEvidence(evidence, row);
+					}
+					if (keepFocus) inspector.querySelector('select')?.focus({ preventScroll: true });
+				};
 				const selectRow = (row) => {
-					state.selected = row.id;
+					read(row);
+					if (state.selected !== row.id) selectMarket(row);
 					selectedPanel.replaceChildren(
 						h(
 							'div',
@@ -359,23 +575,28 @@ export function createComparisonRenderer(ui) {
 							h(
 								'div',
 								{ class: 'ix-selected-identity' },
-								eyebrow(['SELECTED MARKET', '当前市场']),
 								h('div', { class: 'ix-selected-title' }, h('h3', {}, name(row)), tag(row)),
 								h('p', {}, L(routeName(row))),
+								h('p', { class: 'screen-action' }, L(fundAction(row))),
 							),
 							h(
 								'div',
 								{ class: 'ix-selected-metrics' },
-								hurdleSummary(row),
-								metric(LEVERED_LABEL, returnPct(row.econ.levered)),
+								metric(state.basis === 'hold' ? HOLD_LABEL : LEVERED_LABEL, exactRate(row.econ[state.basis])),
+								metric(['Fund target', '基金目标'], exactRate(targetOf(row, state.basis))),
 								metric(['Fixed share', '固定收入占比'], share(row.econ.secured)),
+								h('p', { class: 'screen-spread' }, L(marginText(row, state.basis))),
 							),
-							link(caseUrl(row), ['Open market case ↗', '查看市场方案 ↗'], 'ix-button'),
+							h('div', { class: 'screen-links' },
+								link(caseUrl(row), ['Open market case ↗', '查看市场方案 ↗'], 'ix-button'),
+								link('/?orbit=' + row.id, ['View regional grid ↗', '查看区域电网 ↗'], 'ix-text-link')),
 						),
 						h(
 							'details',
 							{ class: 'ix-details ix-selected-evidence' },
-							h('summary', {}, L(['Investment rationale and project assumptions', '投资依据与项目参数'])),
+							h('summary', {}, L(['Hurdle breakdown and project assumptions', '目标构成与项目参数'])),
+							fundingNotes(row),
+							hurdleSummary(row),
 							basisNote(row),
 							decisionReasons(row),
 							contractEvidence(row),
@@ -384,16 +605,42 @@ export function createComparisonRenderer(ui) {
 					);
 					Object.entries(countryAttrs(row.id)).forEach(([k, v]) => selectedPanel.setAttribute(k, v));
 				};
-				selectRow(filtered.find((r) => r.id === state.selected));
-				matrixPanel.append(
-					h(
-						'div',
-						{ class: 'ix-matrix-body' },
-						chartFrame(opportunityMatrix(filtered, state.selected, selectRow, { basis: state.basis })),
-						selectedPanel,
-					),
-				);
-				const unpriced = filtered.filter((row) => !finite(row.econ[state.basis]));
+				selectRow(selected);
+				const chart = fitMatrix(filtered, state, selectRow);
+				const controls = scenarioControls(state, final => {
+					if (final) {
+						const active = matrixPanel.contains(document.activeElement) ? document.activeElement : null;
+						const index = [...matrixPanel.querySelectorAll('.entry-controls :is(input, button)')].indexOf(active);
+						saveFilters();
+						draw();
+						matrixPanel.querySelectorAll('.entry-controls :is(input, button)')[index]?.focus({ preventScroll: true });
+						return;
+					}
+					chart.refresh();
+					controls.show(filtered, pick);
+					read(filtered.find(r => r.id === state.selected));
+				});
+				controls.show(filtered, pick);
+				const vertical = h('button', { type: 'button', class: 'entry-gap',
+					'aria-pressed': String(state.showGap),
+					onclick: () => {
+						state.showGap = !state.showGap;
+						vertical.setAttribute('aria-pressed', String(state.showGap));
+						saveFilters();
+						chart.refresh();
+					},
+				}, L(['Gap to target', '回报减目标']));
+				const key = h('div', { class: 'ix-legend ix-matrix-key' },
+					h('span', { class: 'entry-fit' }, L(['Meets target · in range', '回报达标 · 出资匹配'])),
+					h('span', { class: 'entry-off' }, L(['Meets target · outside range', '回报达标 · 出资不匹配'])),
+					h('span', { class: 'entry-low' }, L(['Below target', '回报未达标'])),
+					state.axis === 'cash' ? h('span', { class: 'entry-window-key' }, L(['Equity range', '出资区间'])) : null, vertical);
+				matrixPanel.append(controls.root,
+					h('div', { class: 'entry-deck' },
+						h('div', { class: 'ix-matrix-body' }, key, chart.frame, selectedPanel),
+						inspector));
+				const axis = horizontalAxis(filtered, state);
+				const unpriced = filtered.filter(row => !finite(row.econ[state.basis]) || !finite(axis.value(row)));
 				if (unpriced.length)
 					matrixPanel.append(
 						h(
@@ -406,10 +653,7 @@ export function createComparisonRenderer(ui) {
 									{
 										type: 'button',
 										class: 'ix-unpriced-market',
-										onclick: () => {
-											matrixPanel.querySelector('.ix-matrix-svg')?.dispatchEvent(new Event('ix:deselect'));
-											selectRow(row);
-										},
+										onclick: () => pick(row),
 									},
 									name(row),
 									L([' · Return not yet available (N/M)', ' · 暂无法测算回报（N/M）']),
@@ -428,6 +672,11 @@ export function createComparisonRenderer(ui) {
 					),
 				);
 			}
+			if (filtered.length > 1 && state.view !== 'overview') {
+				const pair = fundingPair(filtered, state, saveFilters);
+				if (pair) matrixPanel.append(pair);
+			}
+			if (filtered.length) matrixPanel.append(link('#market-list', ['Compare project assumptions ↓', '逐项比较投资方案 ↓'], 'ix-text-link'));
 			const sort = h(
 				'select',
 				{
@@ -436,27 +685,42 @@ export function createComparisonRenderer(ui) {
 						state.sort = event.target.value;
 						saveFilters();
 						draw();
+						results.querySelector('select')?.focus({ preventScroll: true });
 					},
 				},
 				...[
 					['priority', ['Investment priority', '投资优先级']],
-					['return', ['Highest investment IRR', '投资回报降序']],
+					['size', ['Lowest fund equity', '出资额升序']],
+					['duration', ['Longest duration', '时长降序']],
+					['gap', state.basis === 'hold' ? ['All-equity gap to target', '全股权回报与目标之差'] : ['Levered gap to target', '杠杆后回报与目标之差']],
+					['return', ['Highest all-equity IRR', '全股权回报降序']],
 					['income', ['Highest fixed share', '固定收入占比降序']],
 				].map(([id, label]) => h('option', { value: id }, L(label))),
 			);
 			sort.value = state.sort;
+			const ledger = state.onlyFit ? filtered.filter(r => fits(r, state)) : filtered;
+			const matchButton = h('button', {
+				type: 'button', class: 'entry-only', 'aria-pressed': String(state.onlyFit), onclick: () => {
+					state.onlyFit = !state.onlyFit;
+					saveFilters();
+					draw();
+					results.querySelector('.entry-only')?.focus({ preventScroll: true });
+				},
+			}, L(['Meets IRR & equity tests', '回报和出资均匹配']));
 			results.replaceChildren(
 				h(
 					'div',
 					{ class: 'ix-heading-row' },
 					sectionTitle(
-						['THE OPPORTUNITY SET', '投资机会清单'],
+						['PROJECT COMPARISON', '项目比较'],
 						[
-							`${filtered.length} ${filtered.length === 1 ? 'market' : 'markets'}. A consistent view.`,
-							`${filtered.length}个市场，同一投资视图。`,
+							`${ledger.length} ${ledger.length === 1 ? 'market' : 'markets'}`,
+							`${ledger.length} 个市场`,
 						],
+						['Compare up to three markets. Each gap is IRR less the target for that financing structure, in percentage points.',
+							'可勾选最多三个市场并排比较。差额为该融资方式下的回报率减去对应目标，单位为百分点。'],
 					),
-					sort,
+					h('div', { class: 'entry-sorting' }, matchButton, sort),
 				),
 			);
 			const headers = [
@@ -465,8 +729,8 @@ export function createComparisonRenderer(ui) {
 				HOLD_LABEL,
 				LEVERED_LABEL,
 				['Target test', '目标检验'],
-				['Fixed income', '固定收入'],
-				['Action', '建议'],
+				['Fixed share', '固定占比'],
+				['Fund decision', '基金建议'],
 			];
 			const table = h(
 				'table',
@@ -484,7 +748,7 @@ export function createComparisonRenderer(ui) {
 				h(
 					'tbody',
 					{},
-					filtered.map((row) => {
+					ledger.map((row) => {
 						const checkbox = h('input', {
 							type: 'checkbox',
 							'aria-label': L([`Compare ${name(row)}`, `比较${name(row)}`]),
@@ -493,13 +757,21 @@ export function createComparisonRenderer(ui) {
 						checkbox.checked = state.compare.has(row.id);
 						return h(
 							'tr',
-							{ 'data-market-row': row.id, class: row.call === 'avoid' ? 'is-pass' : '' },
+							{ 'data-market-row': row.id, class: [row.call === 'avoid' ? 'is-pass' : '', state.selected === row.id ? 'is-selected' : ''].join(' ') },
 							h('td', {}, checkbox),
-							h('th', { scope: 'row' }, link(caseUrl(row), name(row)), h('small', {}, L(routeName(row)))),
+							h('th', { scope: 'row' }, link(caseUrl(row), name(row)),
+								link('/?orbit=' + row.id, ['Grid ↗', '电网 ↗'], 'screen-grid', {
+									'aria-label': L(['View regional grid · ', '查看区域电网 · ']) + name(row),
+								}),
+								tradeLink(row, 'screen-grid', true),
+								h('small', {}, L(routeName(row))),
+								h('small', { class: 'entry-size' }, hoursText(row),
+									finite(cheque(row, state)) ? ' · ' + usd(cheque(row, state)) + L([' at ', ' 持股 ']) + state.stake + '%' : null)),
 							h(
 								'td',
 								{ class: 'ix-table-number', 'data-label': L(HOLD_LABEL) },
-								returnPct(row.econ.hold),
+								exactRate(row.econ.hold),
+								gapLabel(row, 'hold'),
 								h('small', { class: 'ix-operating-note' }, L(saleText(row))),
 								usText(row.investment) ? h('small', { class: 'ix-operating-note' }, L(usText(row.investment))) : null,
 								operatingPrice(row.investment)
@@ -514,7 +786,8 @@ export function createComparisonRenderer(ui) {
 							h(
 								'td',
 								{ class: 'ix-table-number', 'data-label': L(LEVERED_LABEL) },
-								returnPct(row.econ.levered),
+								exactRate(row.econ.levered),
+								gapLabel(row, 'levered'),
 								h('small', { class: 'ix-operating-note', title: L(debtText(row.investment)) }, L(debtShort(row.investment))),
 							),
 							h(
@@ -528,11 +801,16 @@ export function createComparisonRenderer(ui) {
 								h('span', { class: 'ix-table-number' }, share(row.econ.secured)),
 								revenueBar(row),
 							),
-							h('td', { 'data-label': L(['Investment call', '投资建议']) }, decisionStrip(row)),
+							rowDecision(row, state.expanded),
 						);
 					}),
 				),
 			);
+			results.hidden = !filtered.length;
+			if (!ledger.length) results.append(h('p', { role: 'status' }, L([
+				'No project meets both tests. Adjust the stake or turn off the filter.',
+				'暂无同时匹配的项目，请调整持股比例或取消该筛选。',
+			])));
 			results.append(
 				h(
 					'div',
@@ -549,15 +827,7 @@ export function createComparisonRenderer(ui) {
 		content.append(
 			matrixPanel,
 			results,
-			nextSection(
-				['The shortlist is only the beginning.', '筛选只是开始，现金流才是关键。'],
-				[
-					'Open a market to see how its revenue is earned, delivered and protected.',
-					'打开市场详情，理解收益从哪里来、如何实现，以及如何控制下行。',
-				],
-				caseUrl(rows[0]),
-				['Explore a market case ↗', '查看市场方案 ↗'],
-			),
+			next,
 			tray,
 		);
 		container.append(content);
@@ -565,7 +835,7 @@ export function createComparisonRenderer(ui) {
 	}
 
 	function compareDialog(rows) {
-		const dialog = h('dialog', { class: 'ix-dialog', 'aria-label': L(['Market comparison', '市场并排比较']) });
+		const dialog = h('dialog', { class: 'ix-dialog fund-side-by-side', 'aria-label': L(['Market comparison', '市场并排比较']) });
 		const close = button(['Close ×', '关闭 ×'], () => dialog.close(), 'ix-ghost');
 		dialog.append(
 			h('div', { class: 'ix-heading-row' }, h('h2', {}, L(['Your shortlist, side by side.', '重点市场，并排比较。'])), close),
@@ -579,19 +849,24 @@ export function createComparisonRenderer(ui) {
 						tag(row),
 						h('h3', {}, name(row)),
 						h('p', {}, L(routeName(row))),
-						metric(HOLD_LABEL, returnPct(row.econ.hold)),
-						metric(LEVERED_LABEL, returnPct(row.econ.levered), debtText(row.investment)),
+						metric(['Reference duration', '参考放电时长'], hoursText(row)),
+						metric(HOLD_LABEL, returnPct(row.econ.hold), marginText(row)),
+						metric(LEVERED_LABEL, returnPct(row.econ.levered), marginText(row, 'levered')),
 						metric(['Target test', '目标检验'], L(testText(row.econ.test))),
 						metric(['Modelled fixed income', '模型固定收入占比'], share(row.econ.secured)),
 						metric(
 							['Fixed revenue tenor', '固定收入年限'],
-							finite(row.econ.securedYears) ? row.econ.securedYears + L([' years', '年']) : '—',
+							finite(row.investment?.securedYears) ? row.investment.securedYears + L([' years', '年']) : '—',
 						),
+						h('p', { class: 'screen-action' }, L(fundAction(row))),
+						h('p', {}, L(debtText(row.investment))),
+						hurdleSummary(row),
 						basisNote(row),
 						decisionReasons(row, true),
 						contractEvidence(row),
 						projectFacts(row.investment),
 						link(caseUrl(row), ['Open market ↗', '进入市场 ↗'], 'ix-button'),
+						tradeLink(row),
 					),
 				),
 			),

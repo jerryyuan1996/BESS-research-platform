@@ -99,3 +99,56 @@
 @media(max-width:720px){.ip-opportunity{grid-template-columns:1fr 1fr;gap:18px;}.ip-terms{grid-column:1/-1;}.ip-comparison-grid{grid-template-columns:1fr;}.ip-compare-item{padding-bottom:18px;border-bottom:1px solid var(--border);}.ip-compare-item .ip-inputs{grid-template-columns:repeat(3,minmax(0,1fr));}.ip-compare-item .ip-inputs>div{display:block;}.ip-compare-item .ip-inputs dd,.ip-compare-item .ip-inputs span{text-align:left;}.ip-currency{margin-left:0;}.ip-toolbar .btn{font-size:var(--fs-xs);}}
 @media(max-width:560px){.ip-opportunity{gap:12px;}.ip-price .acq-price{font-size:var(--fs-lg);}.ip-inputs dt{font-size:var(--fs-xs);}.ip-intro h1{font-size:var(--fs-xl);}}
 @media(pointer:coarse){.ip-select,.ip-project,.ip-toolbar .btn,.ip-currency select{min-height:44px;}.ip-currency select{font-size:var(--fs-lg);}}
+
+/* Keep the price and the selected assumptions in view together. */
+.investment-lab-page .ix-secondary-intro { margin-bottom:6px; }
+.investment-lab-page .lab-card { margin-block:14px; }
+.investment-lab-page .lab-ctl { display:grid; grid-template-columns:115px minmax(0,1fr); align-items:baseline; }
+.investment-lab-page .lab-ctl-lbl { font-size:var(--fs-xs); font-weight:var(--fw-medium); }
+.investment-lab-page .lab-ctl .btn { font-size:var(--fs-sm); padding:7px 10px; }
+.investment-lab-page .lab-ctl .btn.active { background:var(--ix-green); border-color:var(--ix-green); color:var(--on-primary); }
+.investment-lab-page .lab-ctl-note { margin:8px 0 0 125px; max-width:80ch; }
+.investment-lab-page .acq-lab { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); grid-template-areas:'form result'; gap:clamp(20px,3vw,48px); align-items:start; padding:clamp(16px,2vw,30px); }
+.acq-assumptions { grid-area:form; min-width:0; }
+.acq-assumptions h2,.acq-lab-output h2 { font-size:var(--fs-lg); margin-bottom:12px; }
+.acq-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:8px; }
+.acq-form .acq-group { grid-column:1/-1; padding-top:14px; border-top:1px solid var(--ix-line); font-size:var(--fs-md); }
+.acq-controls label,.acq-form label { align-content:space-between; }
+.investment-lab-page .acq-assumptions :is(select,input:not([type=checkbox])) { width:100%; min-height:40px; }
+.acq-lab .acq-lab-output { grid-area:result; margin:0; border-top:3px solid var(--ix-green); background:var(--inset); min-width:0; padding:clamp(14px,1.8vw,26px); border-radius:var(--r-sm); }
+.acq-lab-output .acq-price { font-size:var(--fs-display-sm); color:var(--ix-green); font-weight:var(--fw-bold); line-height:1.2; }
+.acq-lab-output .acq-explain,.acq-lab-output .acq-basis { font-size:var(--fs-sm); line-height:1.6; }
+.acq-lab-output .acq-at-price { background:var(--sheet); border-left:3px solid var(--ix-green); }
+.acq-lab-output .acq-workable { background:var(--sheet); font-size:var(--fs-sm); }
+.acq-lab-output .acq-workable-content { overflow-x:auto; }
+.acq-lab-output>.btn { background:var(--ix-night); color:var(--headline); padding:10px 16px; }
+.acq-range { margin:18px 0; padding:14px 0 8px; border-block:1px solid var(--ix-line); font-size:var(--fs-sm); }
+.acq-range figcaption { font-weight:var(--fw-medium); margin-bottom:8px; }
+.acq-range>div { display:grid; align-items:center; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(76px,.95fr); gap:8px; margin:9px 0; line-height:1.35; }
+.acq-range b { text-align:right; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.acq-range b:nth-child(2) { grid-column:2/-1; color:var(--ix-risk); }
+.acq-range-track { height:8px; background:var(--raised-ui); }
+.acq-range-track i { display:block; height:100%; background:#6993a7; }
+.acq-range [data-price-case=base] i { background:var(--ix-green); }
+.acq-lab .acq-jump { display:none; }
+@media(min-height:800px) {
+  .acq-lab-output:not(:has(.acq-workable[open])) { position:sticky; top:14px; }
+}
+@media(max-width:900px){
+  .investment-lab-page .acq-lab { grid-template-columns:1fr; grid-template-areas:'result' 'form'; }
+  .acq-lab .acq-jump { display:inline-block; }
+  .acq-lab-output:not(:has(.acq-workable[open])) { position:static; }
+  .acq-lab-output>.acq-jump { float:right; }
+  .acq-lab-output .acq-price { font-size:var(--fs-display-xs); }
+}
+@media(max-width:720px) {
+  .investment-lab-page .lab-ctl { display:block; }
+  .investment-lab-page .lab-ctl-note { margin-left:0; }
+  .investment-lab-page .lab-ctl .btn { padding:7px 9px; }
+}
+@media(max-width:560px) {
+  .acq-controls { grid-template-columns:1fr; }
+  .acq-lab-output>.acq-jump { float:none; margin-bottom:8px; }
+  .acq-range>div { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:5px; }
+  .acq-range-track { grid-row:2; grid-column:1/-1; height:6px; }
+}

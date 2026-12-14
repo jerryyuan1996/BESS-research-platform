@@ -1,3 +1,4 @@
+import { beforeNetworkReview } from './helpers/grid-review-parity.mjs';
 /* ---------------------------------------------------------------------------
    THE ROLLED-OUT MARKETS STILL SAY EXACTLY WHAT THEY SAID.
 
@@ -90,7 +91,7 @@ for (const id of MARKETS){
     assert.ok(FIXTURE, `${id} has no pre-split fixture — run scripts/generate-section-fixtures.mjs first`);
     const sections = await buildAllMarketSections(id, await marketApi(id));
     const previousOverview = await beforeOutlookRefresh(sections, id);
-    const now = digests(beforeEuropeanOutlookRefresh(previousOverview, id));
+    const now = digests(beforeEuropeanOutlookRefresh(beforeNetworkReview(previousOverview, id), id));
 
     assert.deepEqual(Object.keys(now).sort(), Object.keys(FIXTURE.sections).filter(key=>key!=='benchmark').sort(),
       `${id}: a section has appeared or disappeared since the fixture was taken`);

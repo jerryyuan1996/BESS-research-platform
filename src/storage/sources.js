@@ -25,7 +25,7 @@ export const refs = {
 		'EPEX SPOT · 2025 results, Jan 2026',
 		'https://www.epexspot.com/sites/default/files/download_center_files/2026-01-19_EPEX%20SPOT_Annual%20Power%20Trading%20Results%202025_final_0.pdf#page=1',
 	],
-	id: ['Nord Pool · Intraday market', 'https://www.nordpoolgroup.com/en/the-power-market/Intraday-market//'],
+	id: ['Nord Pool · Intraday market', 'https://www.nordpoolgroup.com/en/the-power-market/Intraday-market/'],
 	tick: ['Nord Pool · 15 min MTU', 'https://www.nordpoolgroup.com/en/trading/transition-to-15-minute-market-time-unit-mtu/'],
 	bank: [
 		'Rabobank · German BESS & tolls',
@@ -79,7 +79,7 @@ export const refs = {
 	],
 	cn: ['国家发展改革委 · 发改价格〔2026〕114 号', 'https://www.ndrc.gov.cn/xxgk/zcfb/tz/202601/t20260130_1403524.html'],
 	sh: ['山东能源监管办 · 2026.11 试运行', 'https://sdb.nea.gov.cn/dtyw/jgdt/202611/t20261128_313342.html'],
-	sd: ['SDG&E · Understanding business demand', 'https://www.sdge.com/fil/node/9926'],
+	sd: ['SDG&E · Understanding business demand', 'https://www.sdge.com/businesses/pricing-plans/understanding-demand'],
 	ca: [
 		'CAISO DMM · Oct 2026 battery report',
 		'https://www.caiso.com/documents/2025-special-report-on-battery-storage-oct-28-2026.pdf#page=4',

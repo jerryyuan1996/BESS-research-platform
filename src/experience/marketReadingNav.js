@@ -54,6 +54,27 @@ export function mountMarketReadingNav(root, chapters) {
 		(selected || target).focus({ preventScroll: true });
 		target.scrollIntoView({ behavior: reduced() ? 'instant' : 'smooth', block: 'start' });
 	};
+	// Both links point inside the deferred market overview. On narrow screens
+	// the conclusions and research text stack above the grid. Resolve the
+	// destination after that content arrives, so a reload lands at the map.
+	const overviewDestination = (hash) => {
+		const node = root.querySelector(hash);
+		if (!node || root.querySelector('[data-case-selector], .public-core-storyline[aria-busy="true"]')) return null;
+		if (hash === '#investment-conclusions' && root.querySelector('.market-overview-map[aria-busy="true"], .market-overview-context[aria-busy="true"]')) return null;
+		return node;
+	};
+	const overviewHash = (hash) => hash === '#grid-map' || hash === '#investment-conclusions';
+	root.addEventListener('click', (event) => {
+		const anchor = event.target.closest('a[data-reading-jump]');
+		if (!anchor || event.defaultPrevented || event.metaKey || event.shiftKey || event.altKey || event.ctrlKey) return;
+		const deferred = overviewHash(anchor.hash);
+		const target = deferred ? overviewDestination(anchor.hash) : root.querySelector(anchor.hash);
+		if (!target && !deferred) return;
+		event.preventDefault();
+		pendingHash = target ? null : anchor.hash;
+		history.pushState(history.state, '', anchor.hash);
+		if (target) jump(target);
+	});
 	toggle.addEventListener('click', () => {
 		const open = toggle.getAttribute('aria-expanded') !== 'true';
 		toggle.setAttribute('aria-expanded', String(open));
@@ -97,6 +118,7 @@ export function mountMarketReadingNav(root, chapters) {
 							class: item.child ? 'is-subchapter' : '',
 							onclick: (event) => {
 								event.preventDefault();
+								pendingHash = null;
 								history.pushState(history.state, '', '#' + item.id);
 								jump(item.node);
 							},
@@ -109,11 +131,13 @@ export function mountMarketReadingNav(root, chapters) {
 			);
 		}
 		if (!targets.length) return;
-		const destination = pendingHash && targets.find((item) => '#' + item.id === pendingHash);
+		const destination = overviewHash(pendingHash)
+			? overviewDestination(pendingHash)
+			: pendingHash && targets.find((item) => '#' + item.id === pendingHash)?.node;
 		if (destination) {
 			pendingHash = null;
-			if (destination.id === 'investment-options') destination.node.scrollIntoView({ block: 'start' });
-			else jump(destination.node);
+			if (destination.id === 'investment-options') destination.scrollIntoView({ block: 'start' });
+			else jump(destination);
 		}
 		const compact = window.matchMedia('(max-width:1050px)').matches;
 		toggle.disabled = !compact;
@@ -152,7 +176,7 @@ export function mountMarketReadingNav(root, chapters) {
 	}
 	// The parent observation also tears down listeners on route/language changes.
 	const observer = new MutationObserver(schedule);
-	observer.observe(root.parentElement, { childList: true, subtree: true });
+	observer.observe(root.parentElement, { childList: true, subtree: true, attributeFilter: ['aria-busy'] });
 	const resize = new ResizeObserver(schedule);
 	resize.observe(root);
 	window.addEventListener('scroll', schedule, { passive: true });

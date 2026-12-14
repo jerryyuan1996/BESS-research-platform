@@ -1,10 +1,11 @@
-// Download the atlas geometry only when readers select the globe.
-import { geoPath, geoEquirectangular } from 'd3-geo';
+// The same physical renderer powers the landing page and the country reader.
+// Load it with the country outlines only when the atlas is opened.
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-110m.json';
-const draw = geoPath(
-	geoEquirectangular()
-		.scale(2048 / Math.PI)
-		.translate([2048, 1024]),
-).digits(1);
-export const geog = feature(world, world.objects.countries).features.map((f) => [Number(f.id || 0), draw(f)]);
+export { orbitalFrame as frame, makePlanet } from '../experience/planet.js';
+export const geog = new Map(
+	feature(world, world.objects.countries).features.map(({ id, geometry: g }) => [
+		Number(id),
+		g.type === 'Polygon' ? g.coordinates : g.coordinates.flat(),
+	]),
+);

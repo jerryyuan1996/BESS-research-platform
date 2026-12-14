@@ -1,8 +1,8 @@
-import { resourcePage } from '../experience/chrome.js';
+import { resourcePage, link } from '../experience/chrome.js';
 /* ---------------------------------------------------------------------------
    /scout — the scouting tier: a card for each market with no dashboard.
 
-   Nine markets in three regions. A card is a first screen: a few sourced
+   Additional markets outside the return model. A card is a first screen: a few sourced
    facts, a grade on each dimension a public page can speak to, a verdict for
    each investor, and nothing about what a battery there earns.
 
@@ -29,11 +29,12 @@ import { L } from '../app/i18n.js';
 import { navigate } from '../app/router.js';
 import { sectionCard } from '../components/card.js';
 import {
-  ARCHETYPE_IDS, PILLAR_LABEL, PILLAR_QUESTION, VERDICT_LABEL, VERDICT_MEANING, ROUTE_LABEL, TREND_LABEL,
+  PILLAR_LABEL, PILLAR_QUESTION, VERDICT_LABEL, VERDICT_MEANING, ROUTE_LABEL, TREND_LABEL,
 } from '../governance/investability.js';
 import { ARCHETYPES } from '../governance/archetypes.js';
-import { SCOUT_PILLARS, GRADUATION_RULE, MAX_SCOUT_FACTS, RETURN_SIGNAL_LABEL } from '../governance/scout.js';
+import { SCOUT_PILLARS, RETURN_SIGNAL_LABEL } from '../governance/scout.js';
 import { verdictGlyph } from '../home/verdictGlyph.js';
+import { scoutSources } from './sources.js';
 import { SCOUT_DATA } from './scoutCards.js';
 import { buildScoutPage } from './scoutModel.js';
 
@@ -103,12 +104,19 @@ function card(row){
     h('h3', { class: 'sc-name' }, L(m.name)));
 
   if (!row.written){
-    return h('section', { class: 'sc-card sc-empty', id: m.id, 'data-scout': m.id }, head,
-      h('div', { class: 'vb-call' }, verdictGlyph(null), L(['No card written yet', '卡片尚未写成'])),
-      h('div', { class: 'vb-sub' }, L([
-        'Nothing is shown for this market until a card has been written from its listed sources.',
-        '在依据所列来源写成卡片之前，该市场不显示任何内容。',
-      ])));
+    const first = {
+      se:['svk-ancillary',['Check reserve market access','核对辅助服务准入条件']],
+      ee:['elering-connecting',['Check the grid application process','核对并网申请流程']],
+      lt:['litgrid-connection-codes',['Review grid requirements','查阅接网技术要求']],
+      nl:['acm-flexible-contracts',['Review flexible grid contracts','查阅灵活接入合同']],
+      bg:['investbg-fdi',['Check foreign investment screening','核对外资审查要求']],
+      cl:['investchile-storage',['Review the project pipeline','查看储能项目储备']],
+    }[m.id];
+    const source = first && scoutSources(m.id)[first[0]];
+    const ready = source?.authority === 'official' && source.opened;
+    return h('section', { class:'sc-card sc-empty',id:m.id,'data-scout':m.id },head,
+      h('div',{class:'vb-sub'},L(['Awaiting review','待复核'])),
+      ready ? external(source.url,L(first[1])+' ↗') : h('span',{},L(['Source needed','待补来源'])));
   }
 
   return h('section', { class: 'sc-card', id: m.id, 'data-scout': m.id },
@@ -147,31 +155,23 @@ export function renderScoutPage(app){
   const page = buildScoutPage(SCOUT_DATA, { on: today() });
 
   const main = resourcePage(app, {
-    page: 'scout',
-    sub: [
-      `Initial fund screening for ${page.total} markets across three regions. Project returns require further analysis.`,
-      `覆盖三个地区的 ${page.total} 个市场。基金先评估进入条件，项目回报需另行测算。`,
-    ],
+    page:'scout',
+    kicker:[`${page.writtenCount} of ${page.total} assessed`,`已评估 ${page.writtenCount} / ${page.total} 个市场`],
+    sub:['Check market access before modelling returns. Each link points to a source for the first check. An investment call requires analyst review.',
+      '先核对准入条件，再测算回报。下方链接列出每个市场的首项核查资料。投资判断须经分析师复核。'],
   });
-
-  const intro = sectionCard(['What a scouting card is', '观察卡片是什么'], []);
-  intro.append(h('div', { class: 'cap' }, L([
-    'Scouting proposals are drafted by an AI agent from public pages the analyst listed, then reviewed and applied only by the analyst. Automatic analysis and publication are disabled. Every grade and verdict rests on a quotation that was found, word for word, in a page fetched in that run. No return is modelled: a card grades how a market can be entered, how durable the case is and how capital behaves, and says nothing about what an asset earns.',
-    '观察卡片提案由AI智能体依据分析师列出的公开页面起草，仅由分析师审核并应用。自动分析与发布均已关闭。每一项评级和结论都以当次运行所抓取页面中逐字找到的引文为依据。本层不对回报建模：卡片只评估市场如何进入、投资逻辑是否持久以及资本条件如何，不涉及资产能赚多少。',
-  ])));
-  intro.append(h('div', { class: 'vb-line vb-aside' },
-    L([`${page.writtenCount} of ${page.total} cards written. `, `${page.total}张卡片中已写成${page.writtenCount}张。`]),
-    L([`Consecutive clean passes by the agent: ${page.streak} of ${page.streakNeeded}. `, `智能体连续无拒绝的运行次数：${page.streak}/${page.streakNeeded}。`]),
-    L([`A card holds at most ${MAX_SCOUT_FACTS} facts.`, `每张卡片最多${MAX_SCOUT_FACTS}条事实。`])));
-  main.append(intro);
-
+  main.append(h('details', {class:'sc-method'},
+    h('summary', {}, L(['What a scouting card is','如何阅读市场初筛卡'])),
+    h('p', {}, L([
+      'Each card uses public sources to check access, revenue durability and capital requirements. A project return also needs contract terms, connection rights and a cost estimate.',
+      '初筛卡依据公开资料核对市场准入、收入持续性和资金需求。测算项目回报还需要合同条款、并网权和成本预算。',
+    ]))));
+  main.append(link('/returns',['Compare markets with investment research →','查看已覆盖市场的投资比较 →'],'ix-text-link'));
   for (const { region, rows } of page.regions){
-    const block = sectionCard(region.label, []);
+    const label = rows.every(r=>r.market.id==='cl') ? ['South America','南美洲']
+      : rows.some(r=>r.market.id==='nl') ? ['Other European markets','其他欧洲市场'] : region.label;
+    const block = sectionCard(label, []);
     block.append(h('div', { class: 'sc-region' }, rows.map(card)));
     main.append(block);
   }
-  main.append(h('p', { class: 'cap ix-resource-note' }, L([
-    'A card is a file in view/scout/ in the repository, and every change to one is a line in view/changelog.jsonl with the quotation it rests on.',
-    '每张卡片是仓库 view/scout/ 中的一个文件；对卡片的每次变更都是 view/changelog.jsonl 中的一行，并附其所依据的引文。',
-  ])));
 }

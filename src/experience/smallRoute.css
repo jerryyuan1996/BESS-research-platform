@@ -4,9 +4,9 @@
 .ix-small-card { padding: 24px 28px; border: 1px solid var(--ix-line); border-radius: var(--r-md); background: var(--ix-panel); min-width: 0; }
 .ix-small-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .ix-small-head h3 { margin: 0; font-size: var(--fs-lg); line-height: 1.35; color: var(--ix-ink); }
-.ix-small-evidence { padding: 3px 10px; border-radius: var(--r-pill); background: #f4e6dc; color: #9a442b; font-size: var(--fs-2xs); font-weight: var(--fw-medium); white-space: nowrap; }
-.ix-small-evidence.is-fair { background: #f3ecd9; color: #785f2b; }
-.ix-small-evidence.is-strong { background: #e1ecd8; color: #2b6250; }
+.ix-small-evidence { padding: 3px 10px; border-radius: var(--r-pill); background: var(--caution); color: var(--negative); font-size: var(--fs-2xs); font-weight: var(--fw-medium); white-space: nowrap; }
+.ix-small-evidence.is-fair { background: var(--caution); color: var(--gold-ui); }
+.ix-small-evidence.is-strong { background: var(--inset); color: var(--positive); }
 
 .ix-small-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 20px; }
 
@@ -15,15 +15,15 @@
 .ix-return-bars figcaption { margin-bottom: 30px; font-size: var(--fs-2xs); color: var(--ix-muted); }
 .ix-return-plot { position: relative; display: flex; flex-direction: column; gap: 14px; }
 .ix-return-guides { position: absolute; top: -24px; bottom: -6px; left: calc(var(--name) + var(--gap)); right: 64px; pointer-events: none; }
-.ix-return-zero { position: absolute; top: 20px; bottom: 0; border-left: 1px solid #9aa79c; }
+.ix-return-zero { position: absolute; top: 20px; bottom: 0; border-left: 1px solid var(--rule); }
 .ix-return-target { position: absolute; top: 0; bottom: 0; border-left: 2px dashed var(--ix-gold); }
-.ix-return-target em { position: absolute; top: 0; left: 6px; padding: 1px 7px; border-radius: var(--r-xs); background: #f6efe1; color: #6f5221; font-style: normal; font-size: var(--fs-micro); font-weight: var(--fw-medium); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ix-return-target em { position: absolute; top: 0; left: 6px; padding: 1px 7px; border-radius: var(--r-xs); background: var(--caution); color: var(--gold-ui); font-style: normal; font-size: var(--fs-micro); font-weight: var(--fw-medium); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ix-return-target.is-right em { left: auto; right: 6px; }
 .ix-return-row { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; gap: var(--gap); }
 .ix-return-name { font-size: var(--fs-xs); line-height: 1.35; color: var(--ix-ink); }
 .ix-return-row.is-small .ix-return-name { font-weight: var(--fw-medium); }
 .ix-return-track { position: relative; height: 26px; margin-right: 64px; }
-.ix-return-bar { position: absolute; top: 3px; height: 20px; border-radius: var(--r-xs); background: #9fb5a6; }
+.ix-return-bar { position: absolute; top: 3px; height: 20px; border-radius: var(--r-xs); background: var(--divider); }
 .ix-return-row.is-small .ix-return-bar { background: var(--ix-green); }
 .ix-return-value { position: absolute; top: 3px; padding-left: 8px; font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 20px; color: var(--ix-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ix-return-value.is-negative { color: var(--ix-risk); }

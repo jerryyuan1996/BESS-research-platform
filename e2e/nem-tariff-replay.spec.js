@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 for (const language of ['en', 'zh']) {
   test('the NEM catalogue and tariff replay separate observed charges from the signed seed (' + language + ')', async ({ page }) => {
     const chinese = language === 'zh';
-    await page.addInitScript(value => localStorage.setItem('hub_lang', value), language);
+    await page.addInitScript(value => sessionStorage.setItem('hub_lang', value), language);
     await page.route('**/data/public/nem-qld1-prices.summary.json', route => route.fulfill({ json: {
       schemaVersion:1, datasetId:'nem-qld1-prices', marketId:'nem', fetchedAt:'2026-11-26T05:00:00Z',
       refreshHours:24, staleAfterHours:96, units:{price:'AUD/MWh'},

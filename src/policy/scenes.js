@@ -6,7 +6,17 @@ export const sceneProblems=policySceneProblems;
 const NS='http://www.w3.org/2000/svg';
 const TITLES={timeline:['Policy chronology','政策时间线'],lifecycle:['Instrument lifecycle','文件生命周期'],status_transition:['Legal status transitions','法律状态变化'],before_after:['Before and after','前后变化'],causal:['Cited causal interpretation','有据的因果解释'],stakeholder:['Attributed positions and tensions','有出处的立场与分歧'],sourced_range:['Sourced values on the same basis','相同口径的来源数值'],impact_waterfall:['Transparent scenario breakdown','透明情景分解'],market_matrix:['Policy scope by market','各市场政策范围']};
 function node(tag,attrs={},text=null){const element=document.createElementNS(NS,tag);for(const [key,value]of Object.entries(attrs))element.setAttribute(key,String(value));if(text!==null)element.textContent=String(text);return element;}
-const short=(text,max=76)=>text.length>max?text.slice(0,max-1)+'…':text;
+// Full-width labels must fit the same chart columns as English. The table
+// below keeps every claim in full, even where an axis label is shortened.
+function short(value,max=76){
+  let used=0, label='';
+  for(const glyph of value){
+    used+=glyph.codePointAt(0)>=0x2e80?1.7:1;
+    if(used>max)return label+'…';
+    label+=glyph;
+  }
+  return value;
+}
 const basis=i=>`${i.currency||''} / ${i.denominator||''} · ${i.period||''} · ${i.asOf||''}`;
 const text=(svg,x,y,label,attrs={})=>svg.append(node('text',{x,y,...attrs},label));
 function sequence(svg,claims,snapshot,template){
@@ -29,7 +39,7 @@ function relationships(svg,claims,relations){
     const angle=Math.atan2(dy,dx),endX=x2-2*Math.cos(angle),endY=y2-2*Math.sin(angle);
     svg.append(node('polygon',{points:`${endX},${endY} ${endX-9*Math.cos(angle-.5)},${endY-9*Math.sin(angle-.5)} ${endX-9*Math.cos(angle+.5)},${endY-9*Math.sin(angle+.5)}`,class:'policy-scene-dot'}));
   }
-  for(const claim of claims){const {x,y}=positions.get(claim.id);svg.append(node('rect',{x,y,width:310,height:60,rx:6,class:'policy-scene-card'}));text(svg,x+10,y+23,short(L(claim.text),36));text(svg,x+10,y+44,claim.id,{class:'policy-scene-date'});}
+  for(const claim of claims){const {x,y}=positions.get(claim.id);svg.append(node('rect',{x,y,width:310,height:60,rx:6,class:'policy-scene-card'}));text(svg,x+10,y+23,short(L(claim.text),36));text(svg,x+10,y+44,short(claim.id,38),{class:'policy-scene-date'});}
 }
 function waterfall(svg,impact,snapshot){
   const inputs=impact.inputs.map(id=>snapshot.claims.find(c=>c.id===id));let cumulative=0;
@@ -44,8 +54,31 @@ function sourcedValues(svg,impacts){
   impacts.forEach((impact,i)=>{const y=35+i*50;text(svg,15,y+5,impact.id);svg.append(node('line',{x1:210,x2:630,y1:y,y2:y,class:'policy-scene-line'}),node('circle',{cx:scale(impact.value),cy:y,r:6,class:'policy-scene-dot'}));text(svg,690,y+5,String(impact.value),{'text-anchor':'end'});});
 }
 function matrix(svg,claims){
-  const markets=[...new Set(claims.flatMap(c=>c.markets))];markets.forEach((market,i)=>text(svg,360+i*75,24,market));
-  claims.forEach((claim,i)=>{const y=60+i*45;text(svg,15,y,short(L(claim.text),39));markets.forEach((market,j)=>{if(claim.markets.includes(market))svg.append(node('circle',{cx:370+j*75,cy:y-4,r:5,class:'policy-scene-dot'}));});});
+  const markets=[...new Set(claims.flatMap(claim=>claim.markets))];
+  const chartWidth=Math.max(720,360+markets.length*76);
+  const scopeX=chartWidth-markets.length*76;
+  const budget=Math.floor((scopeX-36)/7.6);
+  const rowY=i=>60+i*70;
+  if (chartWidth>720) {
+    svg.setAttribute('viewBox','0 0 '+chartWidth+' '+(claims.length*70+35));
+    svg.style.minWidth=chartWidth+'px';
+  }
+  text(svg,18,24,L(['Policy evidence','政策依据']),{class:'policy-scene-date'});
+  markets.forEach((market,i)=>text(svg,scopeX+38+i*76,24,market,{'text-anchor':'middle',class:'policy-scene-market'}));
+  claims.forEach((claim,i)=>{
+    const y=rowY(i);
+    const value=L(claim.text);
+    const first=short(value,budget);
+    const clipped=first!==value;
+    // Preserve whole words on the first line when a sentence wraps.
+    const line=clipped ? first.slice(0,-1).replace(/\s+[A-Za-z0-9-]+$/,'') : first;
+    svg.append(node('line',{x1:18,x2:chartWidth-18,y1:y-22,y2:y-22,class:'policy-scene-line'}));
+    text(svg,18,y,line);
+    if(clipped)text(svg,18,y+20,short(value.slice(line.length).trim(),budget));
+    markets.forEach((market,j)=>{
+      if(claim.markets.includes(market))svg.append(node('circle',{cx:scopeX+38+j*76,cy:y-4,r:4,class:'policy-scene-dot'}));
+    });
+  });
 }
 export function renderPolicyScene(spec,snapshot){
   const wrap=h('figure',{class:'policy-scene'});

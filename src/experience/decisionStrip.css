@@ -49,25 +49,25 @@
 }
 .ix-debt-effect.dilutes,
 .ix-evidence-marker.thin {
-	color: #9a442b;
+	color: var(--negative);
 }
 .ix-evidence-marker.fair {
-	color: #785f2b;
+	color: var(--gold-ui);
 }
 .ix-evidence-marker.strong {
-	color: #2b6250;
+	color: var(--positive);
 }
 .ix-tag.opportunistic.ix-qualified-clears {
-	color: #265543;
-	background: #e3eddf;
+	color: var(--positive);
+	background: var(--inset);
 }
 .ix-tag.opportunistic.ix-qualified-price {
-	color: #735a20;
-	background: #f5ecd2;
+	color: var(--gold-ui);
+	background: var(--caution);
 }
 .ix-tag.opportunistic.ix-qualified-below {
-	color: #8c4630;
-	background: #f4e4dd;
+	color: var(--gold-ui);
+	background: var(--caution);
 }
 .ix-featured .ix-decision-strip,
 .ix-pick .ix-decision-strip {
@@ -78,8 +78,8 @@
 	gap: 9px 20px;
 	margin: 12px 0 10px;
 	padding: 10px 0;
-	color: #f3f4e9;
-	border-color: #7d9384;
+	color: var(--headline);
+	border-color: var(--positive);
 }
 .ix-featured .ix-decision-strip dt {
 	margin-bottom: 2px;
@@ -93,11 +93,11 @@
 }
 .ix-featured .ix-decision-strip dt,
 .ix-featured .ix-target-basis {
-	color: #d0decf;
+	color: var(--copy);
 }
 .ix-featured .ix-debt-effect,
 .ix-featured .ix-evidence-marker {
-	color: #f0d39d;
+	color: var(--gold-ui);
 }
 .ix-opportunity-set .ix-decision-strip {
 	grid-template-columns: 1fr;
@@ -112,13 +112,13 @@
 }
 .ix-opportunity-set tr.is-pass,
 .ip-opportunity.is-pass {
-	background: #f0efeb;
-	color: #646961;
+	background: var(--inset);
+	color: var(--secondary);
 }
 .ix-opportunity-set tr.is-pass .ix-tag,
 .ip-opportunity.is-pass .ip-decision {
-	background: #e4e4df;
-	color: #62665e;
+	background: var(--inset);
+	color: var(--secondary);
 }
 @media (max-width: 720px) {
 	.ix-decision-strip {
@@ -134,7 +134,7 @@
 }
 
 .fund-filter {display:inline-flex;align-items:center;gap:12px;margin:2px 0 16px;color:var(--ix-body);font-size:.94rem}
-.fund-filter select {background:var(--ix-paper,white);color:var(--ix-ink);border:1px solid var(--ix-line);padding:9px;border-radius:var(--r-sm)}
+.fund-filter select {background:var(--ix-paper,var(--sheet));color:var(--ix-ink);border:1px solid var(--ix-line);padding:9px;border-radius:var(--r-sm)}
 .fund-hurdle {font-variant-numeric:tabular-nums;min-width:0;line-height:1.45;white-space:normal}
 .fund-hurdle strong,.fund-operating b {display:block;font-size:1.08rem;line-height:1.4;font-weight:var(--fw-medium)}
 .fund-rtb,.fund-target-detail,.fund-gap,.fund-operating small{display:block;font-size:.8rem;line-height:1.55}

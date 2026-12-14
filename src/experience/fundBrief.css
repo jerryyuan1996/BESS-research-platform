@@ -1,0 +1,248 @@
+/* The brief and market comparison use the same local night image as the globe.
+   The crop is centred by longitude / latitude, with the text clear of the focus. */
+.fund-grid-scene {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: end;
+	gap: 8px;
+	background: #060c14;
+}
+.fund-grid-scene::before {
+	content: '';
+	position: absolute;
+	z-index: -2;
+	width: 3600px;
+	aspect-ratio: 2;
+	top: 50%;
+	left: 62%;
+	background: url('/orbit/night.jpg') center / 100% auto no-repeat;
+	translate: calc(-1 * var(--x)) calc(-1 * var(--y));
+	transform-origin: var(--x) var(--y);
+	pointer-events: none;
+}
+.fund-grid-scene::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		linear-gradient(90deg, #060c14f5, #060c14b8 24%, #060c1400 67%),
+		linear-gradient(0deg, #060c14dc, #060c1400 46%);
+}
+.fund-grid-scene .fund-grid-link { color: #ffcd87; text-shadow: 0 1px 5px #060c14; font-size: var(--fs-xs); font-weight: var(--fw-medium); }
+.fund-grid-scene:is(:focus-visible,:hover) .fund-grid-link { text-decoration: underline; text-underline-offset: .26em; }
+@media (prefers-reduced-motion:no-preference) {
+	.fund-grid-scene::before { transition: scale .9s ease; animation: grid-arrival .45s ease-out; }
+	.fund-grid-scene:is(:focus-visible,:hover)::before { scale: 1.06; }
+}
+@keyframes grid-arrival { from { opacity: .4; } }
+@media screen {
+	:is(.fund-comparison,.fund-brief) .fund-mast {
+		--ix-ink: var(--headline);
+		--ix-body: var(--copy);
+		--ix-muted: var(--secondary);
+		--ix-gold: var(--gold-ui);
+		--ix-green: var(--link);
+		--ix-line: var(--rule);
+		--ix-panel: var(--sheet);
+		color: var(--ix-ink);
+		position: relative;
+		isolation: isolate;
+	}
+	.fund-mast::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--page);
+		box-shadow: 0 0 0 100vmax var(--page);
+		clip-path: inset(0 -100vmax);
+	}
+	.fund-mast .ix-meta-bar { padding-block: 15px; }
+	.fund-mast .ix-meta-bar .ix-mono { color: var(--ix-muted); letter-spacing: .12em; font-size: var(--fs-2xs); }
+	.fund-mast .ix-meta-bar .ix-mono::before {
+		content: '';
+		display: inline-block;
+		width: 22px;
+		height: 1px;
+		margin: 0 12px .32em 0;
+		background: var(--ix-gold);
+	}
+	.fund-mast .ix-text-link { color: var(--ix-green); }
+	.fund-mast .ix-hero-copy .ix-tag {
+		color: var(--ix-gold);
+		background: transparent;
+		letter-spacing: .08em;
+		text-transform: uppercase;
+		padding: 0;
+	}
+	.fund-mast .ix-hero-copy .ix-tag::before { width: 6px; height: 6px; margin-right: 10px; box-shadow: 0 0 9px #ffcd87aa; }
+	.fund-mast .ix-home-scope .ix-status-dot { background: var(--ix-green); }
+	.fund-mast .ix-actions .ix-button,
+	:is(.fund-comparison,.fund-brief) .ix-next .ix-button {
+		color: var(--on-warm)!important;
+		background: #ffcd87;
+		border-color: var(--gold-ui);
+		border-radius: var(--r-xs);
+	}
+	.fund-mast .ix-actions .ix-button:hover,
+	:is(.fund-comparison,.fund-brief) .ix-next .ix-button:hover { background: #ffe2b7; border-color: var(--gold-ui); }
+	.fund-brief .brief-rail { background: var(--inset); }
+	.fund-brief .brief-rail i { background: var(--ix-green); }
+	.fund-brief .brief-rail .shortfall { background: var(--ix-gold); }
+	:is(.fund-comparison,.fund-brief) .ix-next { border-radius: 0; background: var(--page); color: var(--headline); }
+	:is(.fund-comparison,.fund-brief) .ix-next .ix-eyebrow { color: var(--gold-ui); }
+	:is(.fund-comparison,.fund-brief) .ix-next p { color: var(--copy); font-size: var(--fs-sm); }
+	.fund-brief .ix-featured .fund-grid-scene:focus-visible { outline: 2px solid #ffcd87; outline-offset: -3px; }
+}
+
+/* Keep the first view for the decision, the downside and the required evidence. */
+.fund-brief .ix-home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 5%; align-items: center; }
+.fund-brief .ix-hero-copy h1 { margin: 10px 0 6px; }
+.fund-brief .ix-home-hero:has(.ix-featured details[open]) { align-items: start; }
+.fund-brief .ix-home-scope { margin-top: 16px; font-size: var(--fs-xs); }
+.fund-brief .ix-lead { color: var(--ix-green); font-weight: var(--fw-medium); }
+.fund-brief .brief-reason { margin-top: 12px; color: var(--ix-body); max-width: 62ch; font-size: var(--fs-md); }
+.fund-brief .ix-fund-next { border-inline-start: 3px solid var(--ix-gold); padding-inline-start: 14px; max-width: 58ch; }
+.fund-brief .ix-actions { margin-top: 20px; }
+.fund-brief .ix-featured {
+	--inset: clamp(16px, 2vw, 28px);
+	background: var(--page);
+	color: var(--headline);
+	padding: var(--inset);
+	border: 1px solid var(--divider);
+	border-radius: var(--r-xs);
+	box-shadow: none;
+}
+.fund-brief .ix-featured::before { opacity: .06; background-size: auto 45%; background-position: 95% 70%; }
+.fund-brief .ix-featured .ix-eyebrow,
+.fund-brief .ix-featured .ix-mono { color: var(--link); font-size: var(--fs-xs); }
+.fund-brief .ix-featured .ix-feature-metrics {
+	grid-template-columns: repeat(3,minmax(0,1fr));
+	gap: 12px; margin-top: 20px;
+}
+.fund-brief .ix-featured .ix-metric { justify-content: space-between; }
+.fund-brief .ix-featured .ix-metric > strong { color: var(--headline); }
+.fund-brief .ix-featured :is(.ix-metric > span, .ix-strip-item dt, .ix-feature-foot, .ix-project-facts dt) {
+	color: var(--copy); font-size: var(--fs-xs);
+}
+.fund-brief .ix-featured .ix-feature-foot { margin-top: 4px; padding-top: 15px; }
+.fund-brief .ix-featured .ix-feature-foot a { color: var(--link); }
+.fund-brief .ix-featured .ix-decision-strip {
+	color: var(--headline); border-color: var(--rule); padding: 18px 0; margin: 16px 0 0;
+	grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 28px;
+}
+.fund-brief .ix-featured :is(summary, .fund-target-detail small, .fund-target-detail a, .ix-target-basis) { color: var(--headline); }
+.fund-brief .ix-featured :is(.fund-gap, .ix-evidence-marker) { color: var(--gold-ui); font-size: var(--fs-md); }
+.fund-brief .ix-featured .fund-hurdle > strong { font-size: var(--fs-xl); margin: 3px 0; }
+.fund-brief .ix-featured :is(.fund-rtb, .ix-decision-strip small, .ix-basis-note, .ix-project-facts small) { font-size: var(--fs-xs); line-height: 1.6; }
+.fund-brief .ix-featured .ix-strip-item dd { font-size: var(--fs-sm); }
+.fund-brief .brief-more > summary,
+.fund-brief .fund-target-detail summary { padding: 9px 0; font-size: var(--fs-sm); }
+.fund-brief .brief-more[open] { padding-bottom: 12px; }
+.fund-brief .brief-more[open] .ix-decision-strip { border-top: 0; margin: 0; padding-top: 6px; }
+.fund-brief .brief-more[open] .ix-basis-note { margin: 8px 0!important; }
+.fund-brief .brief-more .ix-project-facts dd { font-variant-numeric: tabular-nums; }
+.brief-stress { margin: 20px 0; padding: 14px 0; border-block: 1px solid var(--ix-line); font-variant-numeric: tabular-nums; }
+.brief-stress figcaption { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+.brief-stress figcaption span { display: inline-flex; gap: 6px; align-items: center; }
+.brief-stress figcaption span::before { content: ''; height: 1em; width: 2px; background: var(--ix-ink); }
+.brief-stress-row { display: grid; grid-template-columns: 6em 1fr 4.5em; gap: 10px; align-items: center; margin-top: 12px; font-size: var(--fs-sm); }
+.brief-stress-row > strong { text-align: end; }
+.brief-rail { position: relative; height: 9px; background: var(--inset); }
+.brief-rail::before, .brief-rail::after { content: ''; position: absolute; width: 2px; }
+.brief-rail::before { inset: -2px auto -2px var(--zero); background: #77919b; }
+.brief-rail::after { inset: -5px auto -5px var(--target); background: var(--ix-ink); }
+.brief-rail i { position: absolute; inset-block: 0; background: var(--divider); }
+.brief-rail .shortfall { background: var(--gold-ui); }
+@media (prefers-reduced-motion:no-preference) {
+	.brief-rail i { transform-origin: left center; animation: brief-fill .5s ease-out; }
+	.brief-rail i[data-negative=true] { transform-origin: right center; }
+}
+@keyframes brief-fill { from { transform: scaleX(0); } }
+.fund-brief .ix-picks { align-items: start; }
+.fund-brief .ix-pick { min-width: 0; }
+.fund-brief .ix-pick::before { opacity: .07; background-position: 100% 8%; background-size: auto 35%; }
+.fund-brief .ix-pick-top { margin-bottom: 12px; }
+.fund-brief .ix-pick-value { margin: 14px 0 4px; padding: 10px 0; }
+.fund-brief .ix-pick-value > span { font-size: var(--fs-xs); max-width: 13em; }
+.fund-brief .ix-pick :is(p, .ix-strip-item dd, .ix-strip-item small) { font-size: var(--fs-sm); min-height: 0; }
+.fund-brief .ix-pick .ix-margin { color: var(--ix-green); font-weight: var(--fw-medium); }
+.fund-brief .ix-pick .brief-check { margin: 15px 0; color: var(--ix-ink); font-size: var(--fs-md); }
+.fund-brief .ix-pick .brief-more { border-top: 1px solid var(--ix-line); }
+.fund-brief .ix-pick .ix-text-link { margin-top: 6px; }
+.fund-brief :is(.ix-pick, .ix-hero-copy) .ix-tag { width: fit-content; max-width: 100%; white-space: normal; flex-wrap: wrap; font-size: var(--fs-xs); }
+@media (max-width:900px) {
+	.fund-brief .ix-home-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px; }
+	.fund-brief .ix-home-hero > * { max-width: none; }
+	.fund-brief .ix-picks { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width:560px) {
+	.fund-brief .ix-featured .ix-decision-strip { grid-template-columns: minmax(0,1fr); }
+	.fund-brief .ix-featured .ix-feature-metrics { gap: 8px; }
+	.fund-brief .ix-featured .ix-metric > strong { font-size: var(--fs-2xl); }
+	.fund-brief .ix-featured .ix-metric > span { font-size: var(--fs-2xs); }
+	.fund-brief .ix-actions { gap: 8px 16px; }
+	.fund-brief .ix-pick-value { flex-wrap: wrap; }
+	.brief-stress-row { grid-template-columns: 5em 1fr 4.4em; }
+}
+@media print {
+	.fund-brief .brief-more::details-content { content-visibility: visible; }
+}
+
+/* Reference project, followed by its watchlist and bidding checks. */
+.fund-brief .ix-featured .fund-grid-scene {
+	margin: calc(-1 * var(--inset)) calc(-1 * var(--inset)) 0;
+	padding: 20px var(--inset);
+	min-height: 126px;
+	border-bottom: 1px solid #ffffff24;
+	color: #ecf1f5;
+}
+.fund-brief .ix-featured .ix-feature-market { display: flex; flex-direction: column; align-items: start; padding: 0; gap: 5px; }
+.fund-brief .ix-featured .ix-feature-market .ix-eyebrow { color: var(--gold-ui); }
+.fund-brief .ix-featured .ix-feature-market .ix-mono { color: var(--copy); }
+.fund-brief .ix-featured .ix-feature-metrics .ix-metric + .ix-metric {
+	padding-inline-start: clamp(8px,1vw,18px);
+	border-inline-start: 1px solid var(--rule);
+}
+.fund-brief .ix-featured .ix-metric:first-child > strong { color: var(--link); }
+.fund-brief .briefing-outlook {
+	margin-top: 30px;
+	border: 0;
+	border-inline-start: 2px solid var(--gold-ui);
+	background: transparent;
+	padding-block: 0;
+}
+.fund-brief .briefing-outlook .ix-eyebrow { color: var(--gold-ui); }
+.fund-brief .briefing-outlook p { color: var(--ix-body); max-width: 100ch; }
+.fund-brief :is(.ix-pick,.ix-special-pick) { border-radius: 0; border-top: 2px solid var(--divider); }
+.fund-brief .ix-special-pick::before { opacity: .06; }
+.fund-brief .ix-pick .ix-number {
+	color: var(--ix-muted);
+	font: var(--fw-medium) var(--fs-xs)/1.3 Consolas, monospace;
+	letter-spacing: .08em;
+}
+.fund-brief .brief-pick-links {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 4px 12px;
+}
+.fund-brief .brief-pick-links .ix-text-link:last-child { color: var(--gold-ui); }
+@media (max-width:560px) {
+	.fund-brief .ix-featured .ix-feature-metrics { gap: 5px; }
+	.fund-mast .ix-meta-bar .ix-mono { font-size: var(--fs-micro); letter-spacing: .045em; }
+	.fund-mast .ix-meta-bar .ix-mono::before { width: 14px; margin-right: 8px; }
+	.fund-brief .fund-grid-scene::before { width: 3050px; top: 43%; left: 67%; }
+	.fund-brief .ix-featured .fund-grid-scene { padding-block: 15px; }
+	.fund-brief .ix-featured .ix-feature-market h2 { font-size: var(--fs-display-xs); }
+}
+@media print {
+	.fund-grid-scene { background: transparent; }
+	.fund-grid-scene::before, .fund-grid-scene::after, .fund-grid-link { display: none; }
+}

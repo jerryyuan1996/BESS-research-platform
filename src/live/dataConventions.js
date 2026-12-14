@@ -1,9 +1,7 @@
 // Public investment conventions shown on the data-status route.
 export const investmentConventions = [
-  ['RTB closing, 20 operating years, nominal after project tax. Project-rights price defaults to zero; construction and fees remain payable. Levered returns draw debt at COD after equity funds construction.',
-    'RTB交割起算、20年运营、税后名义。项目权利对价默认为零，另需支付建设与费用；杠杆情景先由股权承担建设，在COD提取贷款。'],
-  ['Model indexation is a comparison assumption, not a verified contract term. Spain’s future capacity award is fixed nominal if modelled; current Spain receipts exclude capacity and balancing. Saudi returns are withheld pending the SSA price.',
-      '模型指数化是比较假设，并非已核验合同条款。西班牙未来容量合同如被计入须采用名义固定价格；当前西班牙未计容量及平衡收入。沙特待取得SSA付费后才能测算回报。'],
-  ['A fresh price feed does not mean the revenue forecast or investment view was re-approved. Feed timestamps appear below; model versions and view-review dates appear in each case.',
-      '电价源刚更新不代表收入预测或投资观点也已重新审核。下方显示数据获取时间，各市场显示模型版本与观点复核日期。'],
+  ['Returns start at the ready-to-build acquisition and include 20 operating years, in nominal terms after project tax. The starting price for project rights is zero. Construction costs and fees still apply. In the debt case, equity funds construction and the loan is drawn when operations start.',
+    '从收购具备开工条件的项目起算，按投运后 20 年的名义现金流计算项目税后回报。项目权利对价初始设为零，建设成本和费用仍计入投资。举债情景下，建设期先投入股权资金，投运时再提款。'],
+  ['Check the contract before assuming annual price increases. The current Spain case excludes capacity and balancing payments. Any future capacity award is modelled at a fixed nominal price. Calculating the Saudi return requires the payment rate in the storage services agreement.',
+    '假设价格逐年上涨前，先核实合同是否允许调价。西班牙当前方案不计容量和平衡市场收入，未来若计入容量中标收入，则采用名义固定价格。测算沙特项目回报前，需先取得储能服务协议约定的付费标准。'],
 ];

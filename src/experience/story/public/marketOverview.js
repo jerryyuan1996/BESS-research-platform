@@ -120,7 +120,7 @@ function kpi(label, value, unit, note) {
 	);
 }
 
-function comparison(country, marketId) {
+function comparison(country, marketId, selection) {
 	const chart = h('div', { class: 'po-comparison-chart', 'aria-live': 'polite' });
 	const modes = [
 		['generation', ['Generation mix', '发电结构']],
@@ -128,12 +128,12 @@ function comparison(country, marketId) {
 		['scale', ['System size', '电力规模']],
 		['battery', ['Battery build-out', '电池储能装机']],
 	];
-	let mode = country.generation ? 'generation' : 'demand';
+	let mode = selection.mode ?? (country.generation ? 'generation' : 'demand');
 	const controls = h('div', { class: 'po-switch', role: 'group', 'aria-label': L(['Comparison metric', '对比指标']) });
 	const draw = () => {
 		controls.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.metric === mode)));
 		if (mode === 'battery') {
-			chart.replaceChildren(renderBatteryOverview({ countryId: country.id, marketId }));
+			chart.replaceChildren(renderBatteryOverview({ countryId: country.id, marketId, selection }));
 			return;
 		}
 		const rows = DATA.countries.filter((c) => mode !== 'generation' || c.generation);
@@ -261,7 +261,7 @@ function comparison(country, marketId) {
 					'data-metric': key,
 					'aria-pressed': String(key === mode),
 					onclick: () => {
-						mode = key;
+						selection.mode = mode = key;
 						draw();
 					},
 				},
@@ -364,7 +364,7 @@ function geography(it) {
 	);
 }
 
-function italyChapter() {
+function italyChapter(selection) {
 	const it = DATA.italy;
 	return h(
 		'article',
@@ -375,7 +375,7 @@ function italyChapter() {
 			h(
 				'div',
 				{},
-				h('span', { class: 'po-eyebrow' }, 'MARKET OVERVIEW / 2024'),
+				h('span', { class: 'po-eyebrow' }, L(['MARKET OVERVIEW', '市场概览']), ' / 2024'),
 				h('h3', { tabindex: '-1' }, L(['The electricity system behind the market', '先看电力系统，再理解市场'])),
 			),
 			sourceNote(it.sources, it.calculation),
@@ -437,21 +437,18 @@ function italyChapter() {
 			),
 		),
 		geography(it),
-		comparison(countryForMarket('it'), 'it'),
+		comparison(countryForMarket('it'), 'it', selection),
 	);
 }
 
-export function renderChapter(data = { marketId: 'it' }) {
-	if (data.marketId === 'it') return italyChapter();
+export function renderChapter(data = { marketId: 'it' }, id, { selection = {} } = {}) {
+	if (data.marketId === 'it') return italyChapter(selection);
 	const c = countryForMarket(data.marketId);
 	if (!c) throw new Error('Country overview is unavailable');
 	const largest = c.generation ? positiveEntries(c.generation.mix).sort((a, b) => b[1] - a[1])[0] : null;
 	const title = largest
-		? ['Largest generation category: ' + GEN[largest[0]].label[0], '最大发电类别：' + GEN[largest[0]].label[1]]
+		? [GEN[largest[0]].label[0] + ' leads annual generation', GEN[largest[0]].label[1] + '发电量占比最高']
 		: ['Grid supply and final sales', '入网供电与终端售电'];
-	const context = data.marketName
-		? ['National context for ' + data.marketName[0] + '. ' + c.scope[0], data.marketName[1] + '的全国背景。' + c.scope[1]]
-		: c.scope;
 	return h(
 		'article',
 		{ class: 'public-chapter power-overview', 'data-chapter': 'overview', 'data-country': c.id, 'data-market': data.marketId },
@@ -461,12 +458,12 @@ export function renderChapter(data = { marketId: 'it' }) {
 			h(
 				'div',
 				{},
-				h('span', { class: 'po-eyebrow' }, 'MARKET OVERVIEW / ' + c.period),
+				h('span', { class: 'po-eyebrow' }, L(['MARKET OVERVIEW', '市场概览']), ' / ', c.period),
 				h('h3', { tabindex: '-1' }, L(c.name), ' · ', L(['The electricity system', '电力系统'])),
 			),
 			sourceNote(c.sources, c.calculation, c.period),
 		),
-		text(context, 'po-method-note'),
+		text(c.scope, 'po-method-note'),
 		h(
 			'div',
 			{ class: 'po-hero' },
@@ -476,8 +473,8 @@ export function renderChapter(data = { marketId: 'it' }) {
 				h('h4', {}, L(title)),
 				largest ? h('strong', { class: 'po-leading-share' }, percent(largest[1], c.generation.mixTotal)) : null,
 				text([
-					'Annual generation and final use describe the system behind this market. Shares use the definitions stated in the sources.',
-					'年度发电与终端用电，展示市场背后的电力系统；各项占比使用来源注明的统计口径。',
+					'For a battery project, check how much power the grid connection allows in each direction.',
+					'看具体储能项目时，先核实并网点分别允许多大的充电和放电功率。',
 				]),
 			),
 			h(
@@ -518,6 +515,6 @@ export function renderChapter(data = { marketId: 'it' }) {
 					text(data.summary.logic),
 				)
 			: null,
-		comparison(c, data.marketId),
+		comparison(c, data.marketId, selection),
 	);
 }

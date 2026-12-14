@@ -1,25 +1,31 @@
+import { applyTheme, themeButton } from '../app/theme.js';
 import '../styles/tokens.css';
 import './style.css';
 import './lab.css';
-import { selection, updateLocation, saveLanguage } from './navigation.js';
+import './strategy.css';
+import { selection, updateLocation, saveLanguage, desks } from './navigation.js';
 import { sample } from './sample.js';
 import { viewer } from './viewer.js';
 import { makeLab } from './lab.js';
 import { priceColor } from './surface.js';
 const $ = (id) => document.getElementById(id);
-const quiet = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const motionPref = matchMedia('(prefers-reduced-motion:reduce)');
+applyTheme();
 const S = {
 	tab: selection.tab,
 	zh: selection.zh,
 	three: true,
-	animate: !quiet,
-	motion: !quiet,
+	animate: !motionPref.matches,
+	motion: !motionPref.matches,
 	limit: sample.powe * 0.75,
 	time: 12,
 	playing: false,
 	day: 4,
 	hour: 13,
-	country: sample.countries.findIndex((c) => c.id === 'au'),
+	country: Math.max(
+		0,
+		sample.countries.findIndex((c) => (selection.market ? c.markets.includes(selection.market.id) : c.id === 'au')),
+	),
 	series: 'generation',
 	get soc() {
 		return Math.max(0, Math.min(1, (this.time - 10) / sample.dur) - (Math.max(0, this.time - 17) * this.limit) / sample.ener);
@@ -64,17 +70,20 @@ const btn = (key, label, value = '', pressed = null, cls = '', hint = '') =>
 const iconBtn = (key, icon, t) => btn(key, ic(icon), '', null, 'iconbtn', t);
 const names = () => [
 	txt('电站运行', 'Battery'),
-	txt('电价回放', 'Prices'),
+	txt('南澳电价', 'SA1 prices'),
 	txt('电力图谱', 'Atlas'),
-	txt('交易与付费', 'Markets'),
+	txt('交易模拟', 'Trading'),
 ];
 const titles = () => [
-	txt('四小时，电站能送出多少电？', 'How much can the grid take in four hours?'),
-	txt('午间每天都有负电价吗？', 'Do prices turn negative every midday?'),
+	txt('晚峰能送多少电，取决于并网上限', 'The grid connection limits evening delivery'),
+	txt(
+		`这 ${sample.week.length} 天里，${daysNegative} 天午间出现负电价`,
+		`Midday prices went negative on ${daysNegative} of ${sample.week.length} days`,
+	),
 	txt('各国的电从哪里来？', 'What powers each country?'),
 ];
 const routes = () => [
-	txt('首页  /  一座储能电站如何赚钱', 'Home  /  How a battery earns its return'),
+	txt('电站运行  /  满电放电算例', 'Battery  /  Full discharge example'),
 	txt('澳洲国家电力市场  /  南澳 SA1 电价回放', 'NEM  /  South Australia · SA1 price replay'),
 	txt('比较所有市场  /  市场概览', 'Compare markets  /  Electricity overview'),
 ];
@@ -101,6 +110,7 @@ const lab = makeLab({
 });
 function shell() {
 	document.documentElement.lang = txt('zh-CN', 'en');
+	$('appearance').replaceChildren(themeButton(S.zh ? 'zh' : 'en'));
 	document.title = names()[S.tab] + ' · GLOBAL BESS';
 	document.body.dataset.tab = S.tab;
 	lab.clear();
@@ -121,7 +131,7 @@ function shell() {
 				txt('历史调度价 · 查看数据口径', 'Historical prices · Data notes'),
 				txt('国家统计 · 查看来源与口径', 'National data · Sources'),
 			][S.tab];
-		$('next').innerHTML = txt('下一个', 'Next') + ' &nbsp; ' + names()[(S.tab + 1) % 3] + ic('right');
+		$('next').innerHTML = txt('下一个', 'Next') + ' &nbsp; ' + names()[S.tab + 1] + ic('right');
 	}
 	$('close').innerHTML = ic('close', 22);
 	$('close').setAttribute('aria-label', txt('关闭', 'Close'));
@@ -135,12 +145,13 @@ function shell() {
 	$('switch').firstElementChild.disabled = !availability;
 	$('fallback').hidden = availability;
 	$('fallback').textContent = txt(
-		'当前浏览器无法使用 WebGL 2，已切到可交互的平面图。下载后用支持硬件加速的浏览器打开可看立体效果。',
-		'WebGL 2 is unavailable. Showing the interactive 2D view. Open the download in a hardware-accelerated browser for 3D.',
+		'已切换为交互平面图。使用支持 WebGL 2 的浏览器可查看立体图。',
+		'Using the interactive 2D view. A browser with WebGL 2 can display the 3D view.',
 	);
 	$('flat').hidden = S.three;
 	$('webgl').hidden = !S.three;
 	$('stage').classList.toggle('flat', !S.three);
+	$('stage').tabIndex = S.three ? 0 : -1;
 	paint();
 	engine?.open();
 }
@@ -166,10 +177,19 @@ const phase = () =>
 			: S.time < 21
 				? txt('放电', 'Exporting')
 				: txt('结束', 'End');
+function motionButton() {
+	return btn(
+		'motion',
+		ic(S.motion ? 'pause' : 'play', 14) + txt(S.motion ? '暂停动效' : '开启动效', S.motion ? 'Pause motion' : 'Animate'),
+		'',
+		null,
+		'motion',
+	);
+}
 function drawPlant() {
 	$('hud').insertAdjacentHTML(
 		'beforeend',
-		`<div id="stamp"><span id="time"></span><span id="state"></span></div>${S.three ? btn('motion', ic(S.motion ? 'pause' : 'play', 14) + txt(S.motion ? '暂停动效' : '开启动效', S.motion ? 'Pause motion' : 'Animate'), '', null, 'motion') : ''}`,
+		`<div id="stamp"><span id="time"></span><span id="state"></span></div>${S.three ? motionButton() : ''}`,
 	);
 	$('lower').innerHTML =
 		`<div class="timeline">${iconBtn('play', S.playing ? 'pause' : 'play', txt(S.playing ? '暂停回放' : '播放充放电', S.playing ? 'Pause' : 'Play cycle'))}
@@ -177,6 +197,10 @@ function drawPlant() {
  <div class="ticks">${[10, 14, 17, 21].map((h, i) => btn('time', clock(h) + ' <em>' + [txt('开始充电', 'Charge'), txt('满电', 'Full'), txt('开始放电', 'Export'), txt('结束', 'End')][i] + '</em>', h)).join('')}</div></div></div>`;
 	const sold = S.limit * sample.dur,
 		left = sample.ener - sold;
+	$('title').textContent = txt(
+		`送出上限 ${S.limit} MW，晚峰 ${sample.dur} 小时可送 ${number(sold)} MWh`,
+		`At ${S.limit} MW, the grid can take ${number(sold)} MWh in ${sample.dur} hours`,
+	);
 	$('side').innerHTML =
 		`<div class="sidehead">${ic('spark', 17)}${txt('晚峰送电能力', 'Peak delivery')}<span>17:00 – 21:00</span></div>
  <div class="big">${number(sold)} <small>MWh</small></div>
@@ -190,7 +214,7 @@ function drawPlant() {
  <div class="hint" id="reading"></div></section>`;
 	if (!S.three) {
 		$('flat').innerHTML =
-			`<div class="formula"><div class="tiny">${txt('首页算例 · 功率与时长', 'Home example · Power and duration')}</div>
+			`<div class="formula"><div class="tiny">${txt('电站参数 · 功率与时长', 'Battery · Power and duration')}</div>
   <div class="math"><b>${sample.powe} MW</b> × <b>${sample.dur} h</b> = <b>${sample.ener} MWh</b></div></div>
   <div class="linear">${[txt('风电与光伏', 'Wind & solar'), txt('储能电站', 'Battery'), txt('电网', 'Grid')].map((k, i) => `<div><span>${ic(['sun', 'plant', 'globe'][i], 29)}</span>${k}<strong id="val${i}"></strong></div>`).join('<b>→</b>')}</div>
   <div class="flatnote">${txt('电量上限取决于电池，四小时能送多少还要看并网许可。', 'Battery capacity limits stored energy. Grid rights limit how much can be sold in four hours.')}</div>`;
@@ -259,10 +283,10 @@ function line() {
 		y = (p) => 10 + ((hi - p) * 68) / (hi - lo),
 		m = x(S.hour);
 	return `<svg class="single" viewBox="0 0 300 87" aria-hidden="true">
- <rect x="${x(10.5)}" y="0" width="${x(14.5) - x(10.5)}" height="86" fill="#f4ecd6"/>
- <path d="M4 ${y(0)}H297" stroke="#9bafa3" stroke-dasharray="3 3" />
- <polyline points="${day.map(([p], i) => [x(i), y(p)].join(',')).join(' ')}" stroke="#2b7963" stroke-linejoin="round" stroke-width="2.2" fill="none"/>
- <path d="M${m} 3V85" stroke="#385e52" stroke-dasharray="2 3"/><circle cx="${m}" cy="${y(point(S.hour))}" r="4.3" fill="#183c32" stroke="white" stroke-width="1.5"/>
+ <rect x="${x(10.5)}" y="0" width="${x(14.5) - x(10.5)}" height="86" fill="var(--caution)"/>
+ <path d="M4 ${y(0)}H297" stroke="var(--divider)" stroke-dasharray="3 3" />
+ <polyline points="${day.map(([p], i) => [x(i), y(p)].join(',')).join(' ')}" stroke="var(--link)" stroke-linejoin="round" stroke-width="2.2" fill="none"/>
+ <path d="M${m} 3V85" stroke="var(--secondary)" stroke-dasharray="2 3"/><circle cx="${m}" cy="${y(point(S.hour))}" r="4.3" fill="var(--gold-ui)" stroke="var(--sheet)" stroke-width="1.5"/>
  </svg>`;
 }
 function drawPrice() {
@@ -284,8 +308,8 @@ function drawPrice() {
  <div class="trace">${line()}<input id="hour" aria-label="${txt('查看小时', 'Selected hour')}" aria-valuetext="${clock(S.hour)}" type="range" min="0" max="23" value="${S.hour}">
  <div class="hint"><span>00:00</span><span>${txt('午间', 'Midday')} 11–15</span><span>23:00</span></div></div>
  <div class="extremes">${btn('low', txt('当日最低', 'Day low') + '<b>' + f(min) + '</b>')}${btn('high', txt('当日最高', 'Day high') + '<b>' + f(max) + '</b>')}</div>
- <div class="observation"><h3>${txt(`7 天中有 ${daysNegative} 天午间出现负价`, `Midday prices went negative on ${daysNegative} of 7 days`)}</h3>
- <p>${txt('浅色区间为 11:00–15:00。对比 24 日和 25 日的同一小时，看看固定时段充电会遇到什么。', 'The shaded band covers 11:00–15:00. Compare the same hour on 24 and 25 November to test a fixed charging window.')}</p></div>`;
+ <div class="observation"><h3>${txt('固定时间充电也会遇到高价', 'A fixed charging window can include high prices')}</h3>
+ <p>${txt('阴影区间为 11:00–15:00。对比 24 日和 25 日的同一小时，看看固定时段充电会遇到什么。', 'The shaded band covers 11:00–15:00. Compare the same hour on 24 and 25 November to test a fixed charging window.')}</p></div>`;
 	if (!S.three) {
 		$('flat').innerHTML = `<div class="heat"><h3>SA1 &nbsp; · &nbsp; 2026.11 &nbsp; / &nbsp; AUD/MWh</h3>
   <div class="heatgrid"><span></span>${Array.from({ length: 24 }, (_, i) => '<small>' + (i % 4 ? '' : z(i)) + '</small>').join('')}
@@ -304,11 +328,19 @@ function drawAtlas() {
 	const c = active(),
 		d = c[S.series],
 		gen = S.series === 'generation';
+	if (d?.mix.length) {
+		const top = d.mix[0];
+		const share = (100 * top.p).toFixed(1) + '%';
+		$('title').textContent = txt(
+			`${L(c.name)} · ${L(top.n)}在${gen ? '发电' : '终端用电'}结构中占 ${share}`,
+			`${L(c.name)} · ${L(top.n)} leads the ${gen ? 'generation' : 'final use'} mix at ${share}`,
+		);
+	}
 	if (S.three)
 		$('hud').insertAdjacentHTML(
 			'beforeend',
-			`<div class="charttop">${sample.countries.length} ${txt('个国家', 'countries')}<span>${txt('选择标记或下方国家', 'Pick a pin or a country')}</span></div>
- <div class="dotkey"><i></i>${txt('覆盖国家', 'Covered')}<i></i>${txt('当前选择', 'Selected')}</div>`,
+			`<div class="charttop">${sample.countries.length} ${txt('个国家', 'countries')}<small class="night-credit"> · NASA</small><span>${txt('选择标记或下方国家', 'Pick a pin or a country')}</span></div>
+ ${motionButton()}<div class="dotkey"><i></i>${txt('覆盖国家', 'Covered')}<i></i>${txt('当前选择', 'Selected')}</div>`,
 		);
 	$('lower').innerHTML =
 		`<div class="countrybar">${sample.countries.map((v, i) => btn('country', S.zh ? L(v.name) : v.id.toUpperCase(), i, i === S.country, '', L(v.name))).join('')}</div>`;
@@ -322,6 +354,13 @@ function drawAtlas() {
  }
  <div class="battinfo"><div class="hint">${txt('储能功率 · 各来源口径', 'Storage · reported scopes')}</div>
  ${c.batteries.length ? c.batteries.map((r) => `<div><span>${L(r.n)}</span><b>${number(r.v, 4)} GW</b></div><small>${L(r.date)}</small>`).join('') : `<small>${txt('暂无可比的 GW 记录', 'No comparable GW figure')}</small>`}</div>`;
+	$('side').insertAdjacentHTML(
+		'beforeend',
+		`<div class="atlas-desks"><span>${txt('交易模拟', 'Trade in')}</span>${desks
+			.filter((row) => c.markets.includes(row.id))
+			.map((row) => btn('desk', esc(L(row.name)) + ic('right', 13), row.id))
+			.join('')}</div>`,
+	);
 	if (!S.three) {
 		$('flat').innerHTML =
 			`<div class="countrytable"><div><span>${txt('国家', 'Country')}</span><span>${txt('发电量', 'Gen.')} · TWh</span><span>${txt('用电量', 'Use')} · TWh</span><span>${txt('统计期', 'Period')}</span></div>
@@ -329,7 +368,7 @@ function drawAtlas() {
 	}
 }
 
-function more(design) {
+function more() {
 	const p = (s) => '<p>' + s + '</p>',
 		h = (s) => '<h3>' + s + '</h3>',
 		link = (s) =>
@@ -337,113 +376,100 @@ function more(design) {
 				? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || s.name)} ↗</a>`
 				: '';
 	let html;
-	if (design) {
-		$('topic').textContent = txt('哪些地方值得用 3D？', 'Where does 3D help?');
+	$('topic').textContent = txt('数据与口径', 'Data & assumptions');
+	if (S.tab === 0) {
 		html =
-			h(txt('优先试用 · 电站运行', 'First pilot · Battery operation')) +
+			h(txt('功率与时长', 'Power and duration')) +
 			p(
 				txt(
-					'首页用箭头讲充放电，用乘法讲功率与时长。建议把两段放进同一张可操作的电站图，左边看电流方向，右边看晚峰可交付电量。先试着把送出上限降一档，再播放一天。',
-					'The home page explains charging with arrows and duration with a formula. Combine both in one scene. Keep the energy flow on the left and deliverable energy on the right. Lower the export limit and play a cycle.',
+					`额定功率 ${sample.powe} MW × ${sample.dur} 小时 = 可用电量 ${sample.ener} MWh。设备数量与位置仅作示意。`,
+					`Rated power of ${sample.powe} MW × ${sample.dur} hours = ${sample.ener} MWh usable. The equipment and layout are illustrative.`,
 				),
 			) +
-			h(txt('按需展开 · 南澳电价回放', 'Optional · SA1 prices')) +
+			h(txt('演示假设', 'Simulation assumptions')) +
 			p(
 				txt(
-					'目前回放侧重循环假设和汇总结果。建议给回放加一个按日对齐的价格视图。立体图适合找峰谷，峰值之间会有遮挡，核价时用二维热力图和右侧单日曲线。',
-					'The replay focuses on cycle settings and totals. Align prices by hour across days. Ridges help locate spikes but can obscure one another. Use the heatmap and single-day trace to check details.',
-				),
-			) +
-			h(txt('可选入口 · 电力图谱', 'Optional entry · Electricity atlas')) +
-			p(
-				txt(
-					'市场概览已经有各国发电、用电和储能的宽表。地球适合定位国家，选中后在右侧拆解结构。欧洲标记较密，保留国家选择器和表格，方便直接比较。',
-					'The existing comparison table shows generation, use and storage together. The globe helps locate countries. The side panel explains the mix. Keep the country selector and table for dense regions and comparisons.',
-				),
-			) +
-			h(txt('保留平面 · 投资判断', 'Keep investment decisions in 2D')) +
-			p(
-				txt(
-					'回报率与目标值、现金流瀑布、敏感性排序和政策日期都需要在同一尺度上读数。保留对齐的条形图、数字和时间轴。若上线，只在读者打开时加载 3D，关闭或移出屏幕就停止渲染。',
-					'Keep IRR against hurdles, cash waterfalls, ranked sensitivities and policy dates on aligned axes. Load 3D only on demand and pause off screen.',
+					'10:00 空电开始，以额定功率充电到 14:00，待机至 17:00，再按所选上限放电至 21:00。仅改变放电上限，充电上限保持不变。没有计入损耗、衰减或调度偏差。',
+					'Start empty at 10:00, charge at rated power until 14:00, hold to 17:00 and export at the selected limit until 21:00. The charging limit stays fixed. Losses, degradation and dispatch deviations are excluded.',
 				),
 			) +
 			p(
 				txt(
-					'这里的 2D 是同一组数据的平面对照，方便比较阅读效果。三个样品独立运行，不改变平台的测算或建议。',
-					'The 2D views are matched alternatives using the same inputs. These standalone samples do not change platform calculations or calls.',
+					'晚峰送电量取储存电量与送出上限乘四小时两者中的较小值。光流仅表示电流方向。该示意与下一页的历史电价回放相互独立。',
+					'Peak delivery is the smaller of energy in storage and four hours at the export limit. Light pulses indicate direction only. This example is independent of the price replay.',
 				),
 			);
+	} else if (S.tab === 1) {
+		html =
+			h(txt('南澳 SA1 · 2026 年 11 月 20–26 日', 'South Australia · 20–26 November 2026')) +
+			p(
+				txt(
+					`平台历史快照，使用 NEM 市场时钟（AEST，UTC+10）。按区间起点归小时，2,016 条五分钟调度价格，每 12 个价格等权平均。共 ${sample.unfirm} 条在发布时标为未确认，保留在对应小时并标注。`,
+					`Platform snapshot in NEM market time (AEST, UTC+10). The 2,016 five-minute dispatch prices are grouped by interval start into arithmetic hourly means. ${sample.unfirm} readings marked not firm at issue are retained and flagged by hour.`,
+				),
+			) +
+			p(
+				txt(
+					'11:00 至 15:00 前，任一小时均价低于零即计作一天。数值取区域调度参考价，最终结算可能调整。没有模拟实际充放电、成本或收益。',
+					'A day counts if at least one hourly mean from 11:00 to before 15:00 is negative. Regional dispatch reference prices may be revised at settlement. No revenues, charges or dispatch schedule are simulated.',
+				),
+			) +
+			p(
+				txt(
+					'横向读小时，纵深读日期，曲线高度和颜色表示小时均价。色带下缘是绘图底面，虚线与零刻度用于辨别正负。',
+					'Read time across, dates in depth and price by height and colour. The ribbons extend to the plot floor. Use the zero label and the dashed line on the daily trace for the sign.',
+				),
+			) +
+			p(sample.source.attribution) +
+			link({ url: sample.source.url, title: sample.source.name });
 	} else {
-		$('topic').textContent = txt('数据与口径', 'Data & assumptions');
-		if (S.tab === 0) {
-			html =
-				h(txt('首页的教学算例', 'Home page illustration')) +
-				p(
-					txt(
-						`额定功率 ${sample.powe} MW × ${sample.dur} 小时 = 可用电量 ${sample.ener} MWh。数值取自首页“这座电站能放多少电、放多久？”的算例。设备数量与位置仅作示意。`,
-						`Rated power of ${sample.powe} MW × ${sample.dur} hours = ${sample.ener} MWh usable. The figures come from the home page’s asset design example. The equipment and layout are illustrative.`,
-					),
-				) +
-				h(txt('演示假设', 'Simulation assumptions')) +
-				p(
-					txt(
-						'10:00 空电开始，以额定功率充电到 14:00，待机至 17:00，再按所选上限放电至 21:00。仅改变放电上限，充电上限保持不变。没有计入损耗、衰减或调度偏差。',
-						'Start empty at 10:00, charge at rated power until 14:00, hold to 17:00 and export at the selected limit until 21:00. The charging limit stays fixed. Losses, degradation and dispatch deviations are excluded.',
-					),
-				) +
-				p(
-					txt(
-						'晚峰送电量取储存电量与送出上限乘四小时两者中的较小值。动画符号仅表示电流方向。该示意与下一页的历史电价回放相互独立。',
-						'Peak delivery is the smaller of energy in storage and four hours at the export limit. Arrows indicate direction only. This example is independent of the price replay.',
-					),
-				);
-		} else if (S.tab === 1) {
-			html =
-				h(txt('南澳 SA1 · 2026 年 11 月 20–26 日', 'South Australia · 20–26 November 2026')) +
-				p(
-					txt(
-						`平台历史快照，使用 NEM 市场时钟（AEST，UTC+10）。按区间起点归小时，2,016 条五分钟调度价格，每 12 个价格等权平均。共 ${sample.unfirm} 条在发布时标为未确认，保留在对应小时并标注。`,
-						`Platform snapshot in NEM market time (AEST, UTC+10). The 2,016 five-minute dispatch prices are grouped by interval start into arithmetic hourly means. ${sample.unfirm} readings marked not firm at issue are retained and flagged by hour.`,
-					),
-				) +
-				p(
-					txt(
-						'11:00 至 15:00 前，任一小时均价低于零即计作一天。数值取区域调度参考价，最终结算可能调整。没有模拟实际充放电、成本或收益。',
-						'A day counts if at least one hourly mean from 11:00 to before 15:00 is negative. Regional dispatch reference prices may be revised at settlement. No revenues, charges or dispatch schedule are simulated.',
-					),
-				) +
-				p(
-					txt(
-						'横向读小时，纵深读日期，曲线高度和颜色表示小时均价。色带下缘是绘图底面，虚线与零刻度用于辨别正负。',
-						'Read time across, dates in depth and price by height and colour. The ribbons extend to the plot floor. Use the zero label and the dashed line on the daily trace for the sign.',
-					),
-				) +
-				p(sample.source.attribution) +
-				link({ url: sample.source.url, title: sample.source.name });
-		} else {
-			const c = active(),
-				m = c[S.series];
-			html =
-				h(L(c.name) + ' · ' + c.period) +
-				p(L(c.scope)) +
-				(m ? p(L(m.basis)) : '') +
-				p(
-					txt(
-						'储能采用平台收录的实测功率，年份和统计覆盖可能不同。地球展示国家范围，圆点仅用于选择，不代表电站位置。选中为金色，有数据的其他国家为浅绿。',
-						'Storage observations can differ in coverage and date. Pins identify countries, not battery sites. Gold marks the selection and light green other covered countries.',
-					),
-				) +
-				p(txt('平台电力统计来源核对日期 ', 'Electricity sources checked ') + sample.checked) +
-				c.sources.map(link).join('') +
-				c.batteries.map((r) => h(L(r.n) + ' · ' + L(r.date)) + p(L(r.scope)) + r.sources.map(link).join('')).join('') +
-				p('Natural Earth · world-atlas 110m');
-		}
+		const c = active(),
+			m = c[S.series];
+		html =
+			h(L(c.name) + ' · ' + c.period) +
+			p(L(c.scope)) +
+			(m ? p(L(m.basis)) : '') +
+			p(
+				txt(
+					'储能采用平台收录的实测功率，年份和统计覆盖可能不同。地球展示国家范围，圆点仅用于选择，不代表电站位置。金色为已选国家，冰蓝色为其他已覆盖国家。夜光底图为历史卫星合成影像，亮度变化仅为动画效果。',
+					'Storage observations can differ in coverage and date. Pins identify countries, not battery sites. Gold marks the selected country, ice blue the others. The night lights are a historical satellite composite. Changes in brightness are illustrative.',
+				),
+			) +
+			p(txt('平台电力统计来源核对日期 ', 'Electricity sources checked ') + sample.checked) +
+			c.sources.map(link).join('') +
+			c.batteries.map((r) => h(L(r.n) + ' · ' + L(r.date)) + p(L(r.scope)) + r.sources.map(link).join('')).join('') +
+			p('Natural Earth · world-atlas 110m') +
+			p(
+				txt(
+					'影像由不同年代的历史观测合成。日照方向和灯光闪动仅用于演示。',
+					'Imagery combines observations from different years. Lighting direction and flicker are illustrative.',
+				),
+			) +
+			link({
+				title: 'NASA Goddard · Reto Stöckli · Blue Marble Clouds 2002',
+				url: 'https://science.nasa.gov/earth/earth-observatory/the-blue-marble-2181/',
+			}) +
+			link({
+				title: 'NASA Earth Observatory · Reto Stöckli · Blue Marble 2004',
+				url: 'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/',
+			}) +
+			link({
+				title: 'NASA Earth Observatory · Joshua Stevens · Black Marble 2016',
+				url: 'https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/',
+			});
 	}
 	$('notes').innerHTML = html;
 	dialog.showModal();
 	dialog.scrollTop = 0;
 }
+motionPref.addEventListener('change', ({ matches }) => {
+	S.animate = !matches;
+	if (matches) {
+		S.motion = false;
+		stop();
+		paint();
+	}
+});
 function change(action, value) {
 	if (lab.handle(action, value)) return;
 	const i = Number(value);
@@ -545,19 +571,20 @@ function drawPriceReadout() {
 			.querySelectorAll('.cell')
 			.forEach((c) => c.setAttribute('aria-pressed', Number(c.dataset.val) === S.day * 24 + S.hour));
 }
+dialog.addEventListener('close', () => engine?.request());
 $('lang').onclick = () => {
 	S.zh = !S.zh;
 	saveLanguage(S.zh);
 	shell();
 };
 $('ideas').onclick = () => lab.research();
-$('method').onclick = () => (S.tab === 3 ? lab.evidence() : more(false));
+$('method').onclick = () => (S.tab === 3 ? lab.evidence() : more());
 $('next').onclick = () => {
 	if (S.tab === 3) {
 		lab.next();
 		return;
 	}
-	change('tab', (S.tab + 1) % 3);
+	change('tab', S.tab + 1);
 	window.scrollTo({ top: 0, behavior: 'instant' });
 };
 $('close').onclick = () => dialog.close();
@@ -580,7 +607,7 @@ function fallback() {
 	shell();
 }
 try {
-	engine = viewer(S, change, null, fallback);
+	engine = viewer(S, change, dialog, fallback);
 	if (!engine) fallback();
 	else shell();
 } catch (error) {

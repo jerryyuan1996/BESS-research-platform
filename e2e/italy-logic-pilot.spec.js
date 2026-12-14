@@ -4,7 +4,7 @@ import {PUBLIC_VERSION} from '../src/experience/story/public/catalog.js';
 const dir='.tmp/italy-logic-pilot';
 test.beforeEach(async({page})=>{
  await page.route(/^https:\/\//,r=>r.abort());
- await page.addInitScript(()=>{localStorage.setItem('hub_lang','zh');localStorage.removeItem('hub_lens');});
+ await page.addInitScript(()=>{sessionStorage.setItem('hub_lang','zh');localStorage.removeItem('hub_lens');});
  await mkdir(dir,{recursive:true});
 });
 test('fund pricing shows the local target and components on mobile',async({page},info)=>{

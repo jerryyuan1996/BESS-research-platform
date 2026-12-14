@@ -7,7 +7,7 @@ const markerIds=page=>page.locator('.geo-project-layer [data-project-ids]').eval
 for(const market of ['pjm','ercot','caiso'])for(const lang of ['en','zh'])test(`${market} ${lang}: monthly quantities and annual denominator reach the same map and table`,async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/');
-    await page.evaluate(value=>localStorage.setItem('hub_lang',value),lang);
+    await page.evaluate(value=>sessionStorage.setItem('hub_lang',value),lang);
     const ready=page.waitForResponse(isInventory);
     await page.goto(`/markets/${market}`);
     const response=await ready;expect(response.ok()).toBe(true);const data=await response.json();

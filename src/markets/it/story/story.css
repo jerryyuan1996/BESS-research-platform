@@ -1,7 +1,7 @@
 .it-scene { min-width:0; }
 .it-scene svg { display:block; width:100%; height:auto; max-height:440px; }
-.it-map-label { font-size:var(--fs-sm); fill:#173f35; }
-.it-map,.it-fork-chart svg { background:#faf8ef; border-radius:.5rem; }
+.it-map-label { font-size:var(--fs-sm); fill:var(--headline); }
+.it-map,.it-fork-chart svg { background:var(--inset); border-radius:.5rem; }
 .it-labels { display:flex; flex-wrap:wrap; gap:.4rem 1rem; font-size:var(--fs-sm); }
 .it-labels p { margin:.3rem 0; }
 .it-fork-chart svg text { font-size:var(--fs-xs); fill:#173f35; }

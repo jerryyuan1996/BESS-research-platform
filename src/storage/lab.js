@@ -1,6 +1,11 @@
 import { example, choices, groups, productNames, places } from './cases.js';
 import { refs } from './sources.js';
-import { selection, updateLocation } from './navigation.js';
+import { embedded, selection, updateLocation, desks, lessonsFor, strategyId } from './navigation.js';
+import { strategy } from './strategy.js';
+import { mandates } from './localMandates.js';
+import { priceExercise } from './priceExercise.js';
+import { sample } from './sample.js';
+import { products } from './products.js';
 import { readings } from './evidence.js';
 const seq = (xs) => xs.split(' ').filter(Boolean);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -12,9 +17,105 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 		rate = null,
 		current = null,
 		plot = null;
-	let opts = choices.slice(),
+	const defaults = [...choices, 1];
+	const opts = defaults.slice();
+	const L = (text) => t(text[1], text[0]);
+	const replay = priceExercise($('history'), t);
+	const context = () => selection.market && id === lessonsFor(selection.market)[0] && mandates[selection.market.id];
+	const source = () => {
+		const [name, url] = context().source;
+		return `<a class="src" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ${ic('up', 13)}</a>`;
+	};
+	if (Number.isInteger(selection.scenario)) opts[id] = selection.scenario;
+	let variants,
+		variantKey,
 		head = 7;
 	const isLab = () => S.tab === 3;
+	// Each row compares one metric on one scale. Losing trades extend left
+	// of zero, while an ineligible product has no bar at all.
+	function compareOptions(rows) {
+		const values = rows.map((r) => r.amount).filter(Number.isFinite);
+		const lo = Math.min(...values, 0),
+			hi = Math.max(...values, 0);
+		const pct = (n) => ((100 * n) / (hi - lo || 1)).toFixed(2) + '%';
+
+		const provisional = rows.some((r) => r.provisional);
+		const label = current.selection;
+		const options = rows
+			.map((r, j) => {
+				const n = r.amount;
+				const bar = n === null ? '' : '<i style="left:' + pct(Math.min(n, 0) - lo) + ';width:' + pct(Math.abs(n)) + '"></i>';
+				const mark = r.provisional ? '*' : '';
+				const hint = [
+					r.options[j],
+					r.metric,
+					n === null ? r.unit : r.value + ' ' + r.unit,
+					r.provisional ? t('暂定价格', 'Provisional price') : '',
+				]
+					.filter(Boolean)
+					.join(' · ');
+				return btn(
+					'option',
+					'<span>' +
+						r.options[j] +
+						'</span><b>' +
+						r.value +
+						mark +
+						'</b><span class="meter" aria-hidden="true">' +
+						bar +
+						'</span>',
+					j,
+					j === opts[id],
+					r.bad ? 'warning' : '',
+					esc(hint),
+				);
+			})
+			.join('');
+		return (
+			'<div class="opthead" id="option-label">' +
+			label +
+			'</div>' +
+			'<div class="group wide opgroup" role="group" aria-labelledby="option-label" style="--zero:' +
+			pct(-lo) +
+			'">' +
+			options +
+			'</div>' +
+			(provisional
+				? '<small class="provisional">' +
+					t(
+						'* 星号标出的交易采用了发布时尚未确认的价格。',
+						'* The starred trade uses a price that was provisional when published.',
+					) +
+					'</small>'
+				: '')
+		);
+	}
+	function investmentLink() {
+		const route = selection.market
+			? [selection.market.slug, L(selection.market.name)]
+			: {
+					AU: ['nem', t('澳洲 NEM', 'NEM')],
+					JP: ['japan-tokyo', t('日本东京', 'Tokyo')],
+					FI: ['finland', t('芬兰', 'Finland')],
+					GB: ['great-britain', t('英国', 'Great Britain')],
+					DE: ['germany', t('德国', 'Germany')],
+					US: ['caiso', t('加州批发市场', 'California wholesale')],
+				}[places[id]];
+		const url = (route ? '/markets/' + route[0] : '/returns') + (S.zh ? '?lang=zh' : '?lang=en');
+		const text = route
+			? t('查看' + route[1] + '投资分析', route[1] + ' investment case')
+			: t('比较各市场投资门槛', 'Compare entry requirements');
+		return (
+			'<a class="case-link" href="' +
+			url +
+			'"' +
+			(embedded ? ' target="_blank" rel="noopener"' : '') +
+			'>' +
+			text +
+			ic(embedded ? 'up' : 'right', 16) +
+			'</a>'
+		);
+	}
 	const halt = () => {
 		clearInterval(rate);
 		rate = null;
@@ -27,7 +128,10 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 	};
 	const clear = () => {
 		halt();
-		if (!isLab()) S.flow = undefined;
+		if (!isLab()) {
+			S.flow = undefined;
+			$('history').hidden = true;
+		}
 	};
 	const refsOf = (key) =>
 		seq(key)
@@ -36,17 +140,44 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 				return `<a class="src" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ${ic('up', 13)}</a>`;
 			})
 			.join('');
-	function choose(n, reset = true) {
+	function choose(n, desk = selection.market) {
+		if (desk && !lessonsFor(desk).includes(n)) desk = null;
+		if (desk !== selection.market) {
+			selection.market = desk;
+			opts[strategyId] = defaults[strategyId];
+			if (desk) S.country = sample.countries.findIndex((c) => c.markets.includes(desk.id));
+		}
 		halt();
 		if (dialog.open) dialog.close();
-		if (reset) i = null;
+		i = null;
 		id = n;
-		if (!isLab()) return toTab(3);
-		paint();
+		if (!isLab()) toTab(3);
+		else paint();
+		q('#labmenu [aria-pressed=true]')?.focus({ preventScroll: true });
 		window.scrollTo({ top: 0, behavior: 'instant' });
 	}
 	function menu() {
 		const names = productNames(t);
+		const local = selection.market;
+		const root = $('labmenu');
+		root.classList.toggle('local-menu', !!local);
+		if (local) {
+			const options = desks
+				.map((d) => `<option value="${d.id}" ${d === local ? 'selected' : ''}>${esc(L(d.name))}</option>`)
+				.join('');
+			const links = lessonsFor(local)
+				.map((n) => btn('product', n === strategyId ? t('调度模拟', 'Dispatch') : names[n], n, id === n))
+				.join('');
+			root.innerHTML = `<label class="desk-picker">${ic('globe', 17)}<select id="desk" aria-label="${t('选择交易市场', 'Select trading market')}">${options}</select></label>
+  <div class="desk-modes">${links}${btn('sources', ic('info', 15) + t('依据与假设', 'Evidence'))}</div>
+  ${investmentLink()}`;
+			$('desk').onchange = (e) => {
+				const desk = desks.find((d) => d.id === e.target.value);
+				choose(lessonsFor(desk)[0], desk);
+				$('desk').focus({ preventScroll: true });
+			};
+			return;
+		}
 		$('labmenu').innerHTML = groups(t)
 			.map(
 				([name, keys]) =>
@@ -80,21 +211,21 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 				.join(' ');
 		const d = makePath(p.y, p.step);
 		const marks = Array.from(new Set([max, ...(min < 0 && max > 0 ? [0] : [(min + max) / 2]), min]));
-		const tag = (x, y, what, align = 'middle', c = '#62776e') =>
+		const tag = (x, y, what, align = 'middle', c = 'var(--secondary)') =>
 			`<text x="${x}" y="${y}" fill="${c}" text-anchor="${align}">${esc(what)}</text>`;
 		const yBase = Y(Math.max(0, min));
 		const fillPath = d + 'L' + x1 + ' ' + yBase + 'H' + x0 + 'Z';
 		const svg = `<svg id="chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(p.name + ' · ' + p.unit)}" class="${p.fixed ? 'locked' : ''}">
-   <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#20805b" stop-opacity=".24"/><stop offset="1" stop-color="#20805b" stop-opacity=".035"/></linearGradient></defs>
-   ${marks.map((v) => `<path d="M${x0},${Y(v)}H${x1}" stroke="${v === 0 ? '#93a99c' : '#dce5db'}" stroke-width="1"/>${tag(x0 - 8, Y(v) + 4, mnum(Math.abs(v) > 10 ? Math.round(v) : v), 'end')}`).join('')}
+   <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="var(--link)" stop-opacity=".24"/><stop offset="1" stop-color="var(--link)" stop-opacity=".035"/></linearGradient></defs>
+   ${marks.map((v) => `<path d="M${x0},${Y(v)}H${x1}" stroke="${v === 0 ? 'var(--divider)' : 'var(--rule)'}" stroke-width="1"/>${tag(x0 - 8, Y(v) + 4, mnum(Math.abs(v) > 10 ? Math.round(v) : v), 'end')}`).join('')}
    ${(p.axis || [0, n - 1]).map((j) => tag(X(j), 162, p.labels[j], j === n - 1 ? 'end' : j === 0 ? 'start' : 'middle')).join('')}
-   ${(p.mark || []).map((j, h) => `<rect x="${X(j) - Math.max(5, dx / 2)}" y="7" width="${Math.max(10, dx)}" height="134" fill="${h ? '#f6e2b9' : '#b4dfd4'}" opacity=".68"/>`).join('')}
+   ${(p.mark || []).map((j, h) => `<rect x="${X(j) - Math.max(5, dx / 2)}" y="7" width="${Math.max(10, dx)}" height="134" fill="${h ? 'var(--gold-ui)' : 'var(--link)'}" opacity=".19"/>`).join('')}
    <path fill="url(#wash)" d="${fillPath}"/>
-   ${p.line ? `<line x1="${x0}" x2="${x1}" y1="${Y(p.line)}" y2="${Y(p.line)}" stroke="#bd6442" stroke-dasharray="4 3"/>` : ''}
-   <path d="${d}" fill="none" stroke="#166349" stroke-linecap="round" stroke-linejoin="round" stroke-width="${n > 180 ? 1.86 : 3}"/>
-   ${p.second ? `<path d="${makePath(p.second, p.step)}" fill="none" stroke="#c68b39" stroke-width="2.3" stroke-dasharray="6 4" stroke-linejoin="round"/>` : ''}
-   ${(p.mark || []).map((j, h) => `<circle cx="${X(j)}" cy="${Y(p.y[j])}" r="4.4" fill="${h ? '#d28a30' : '#0a816f'}" stroke="#fff" stroke-width="1.4"/>`).join('')}
-   <g id="vline"><line y1="7" y2="140" stroke="#163d31" stroke-width="1" stroke-dasharray="4 3"/><circle id="vpoint" r="5.8" fill="#0c4937" stroke="#fff" stroke-width="2.5"/></g>
+   ${p.line ? `<line x1="${x0}" x2="${x1}" y1="${Y(p.line)}" y2="${Y(p.line)}" stroke="var(--negative)" stroke-dasharray="4 3"/>` : ''}
+   <path d="${d}" fill="none" stroke="var(--link)" stroke-linecap="round" stroke-linejoin="round" stroke-width="${n > 180 ? 1.86 : 3}"/>
+   ${p.second ? `<path d="${makePath(p.second, p.step)}" fill="none" stroke="var(--gold-ui)" stroke-width="2.3" stroke-dasharray="6 4" stroke-linejoin="round"/>` : ''}
+   ${(p.mark || []).map((j, h) => `<circle cx="${X(j)}" cy="${Y(p.y[j])}" r="4.4" fill="${h ? 'var(--gold-ui)' : 'var(--link)'}" stroke="var(--sheet)" stroke-width="1.4"/>`).join('')}
+   <g id="vline"><line y1="7" y2="140" stroke="var(--headline)" stroke-width="1" stroke-dasharray="4 3"/><circle id="vpoint" r="5.8" fill="var(--link)" stroke="var(--sheet)" stroke-width="2.5"/></g>
   </svg>`;
 		const set = (j) => {
 			$('vline').setAttribute('transform', 'translate(' + X(j) + ' 0)');
@@ -144,6 +275,7 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
    <div class="leg"><span>${t('已售电能', 'Scheduled')} ${head} MW</span><span>${t('可留备用', 'Reservable')} ${sold} MW</span><span>${t('空余', 'Free')} ${cap - sold} MW</span></div>
    <p>${remain ? t(`想再卖 5 MW 向上备用，仍差 ${remain} MW。要么减少已排定的放电，要么少报备用。`, `The 5 MW reserve offer falls short by ${remain} MW. Reduce scheduled export or offer less reserve.`) : t('5 MW 向上备用能放得下。还需核对能量余量、持续时长和各产品的叠加规则。', 'A 5 MW upward offer fits. Also check stored energy, duration and stacking rules.')}</p>`;
 		$('sales').textContent = head + ' MW';
+		$('allocated').setAttribute('aria-valuetext', head + ' MW');
 		$('allocated').style.setProperty('--pct', head * 10 + '%');
 	}
 	function lower() {
@@ -226,36 +358,57 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 		const sideMarks =
 			id === 9 ? ['plant', 'list', 'spark'] : id === 10 ? ['chart', 'swap', 'plant'] : ['globe', 'swap', 'plant'];
 		$('money').innerHTML = `<section class="trail">
-    <div class="trailhead"><h2>${t('钱从哪里来？', 'Who pays?')}</h2><span>${c.caption}</span>${btn('sources', ic('info', 15) + t('计算与来源', 'Math & sources'))}</div>
+    <div class="trailhead"><h2>${t('谁付钱，谁收款？', 'Who pays and who earns?')}</h2><span>${c.caption}</span>${btn('sources', ic('info', 15) + t('计算与来源', 'Math & sources'))}</div>
     <div class="parties">${c.flow.map(([who, what], j) => `<div class="party"><i>${ic(sideMarks[j], 21)}</i><div><h3>${who}</h3><p>${what}</p></div></div>`).join(`<div class="between">${ic('right', 24)}</div>`)}</div>
     ${book()}<div class="reason"><div><h3>${t('谁从中受益？', 'Who benefits?')}</h3><p>${c.why}</p></div>
-    <div><h3>${t('投资人该核对什么？', 'What should an investor verify?')}</h3><p>${c.test}</p></div></div>
+    <div><h3>${t('投前核查', 'Before investing')}</h3><p>${c.local ? L(context().test) : c.test}</p>${investmentLink()}</div></div>
    </section>
    <div class="extras">
-    <section class="lesson"><div class="subhead">${ic('list', 16)}${study[0]}</div><h3>${study[1]}</h3><p>${study[2]}</p>
+    <section class="lesson">${
+			context()
+				? `<div class="subhead">${ic('list', 16)}${esc(L(selection.market.name))}</div><h3>${esc(L(context().product))}</h3>
+   <p>${c.local ? esc(c.method) : esc(L(context().test))}</p>${source()}`
+				: `<div class="subhead">${ic('list', 16)}${t('相关研究', 'Related research')} · ${study[0]}</div><h3>${study[1]}</h3><p>${study[2]}</p>`
+		}
      ${btn('research', t('查阅全部研究', 'Explore the research') + ic('right', 16))}</section>
     <section class="limitbox"><div class="subhead">${ic('plant', 16)}${t('多重收入检验 · 假设并网限额 10 MW', 'Stacking check · 10 MW export limit')}</div>
      <h3>${t('同一时刻，还能卖 5 MW 向上备用吗？', 'Can you still offer 5 MW of upward reserve?')}</h3>
      <label for="allocated">${t('排定放电功率', 'Scheduled export')} <strong id="sales"></strong></label>
      <input id="allocated" type="range" min="0" max="10" step="1" value="${head}">
-     <div id="allocation"></div>
+     <div id="allocation" aria-live="polite"></div>
     </section>
    </div>`;
 		drawPower();
 		ledger();
 	}
 	function paint() {
-		updateLocation(3, S.zh, id);
 		halt();
 		menu();
-		const c = (current = example(id, opts[id], t));
+		const desk = selection.market;
+		const key = [desk?.id, id, S.zh].join('/');
+		const get = (k) => (id === strategyId ? strategy(desk, k, t) : example(id, k, t));
+		if (variantKey !== key) {
+			const first = get(0);
+			variants = first.options.map((_, j) => (j === 0 ? first : get(j)));
+			variantKey = key;
+		}
+		if (!variants[opts[id]]) opts[id] = defaults[id];
+		updateLocation(3, S.zh, id, opts[id] === defaults[id] ? null : opts[id]);
+		const c = (current = variants[opts[id]]);
 		i = i == null || c.plot.fixed ? c.start : clamp(i, 0, c.plot.y.length - 1);
-		$('crumb').innerHTML = `<b>${String(id + 1).padStart(2, '0')} / 11</b><i></i>${c.where}<em>${c.basis}</em>`;
+		replay.render(desk?.id, S.zh);
+		$('crumb').innerHTML = desk
+			? `<b>${esc(id === lessonsFor(desk)[0] ? L(context().product) : productNames(t)[id])}</b><i></i>${esc(c.where)}<em>${c.basis}</em>`
+			: `<b>${String(id + 1).padStart(2, '0')} / ${products.length}</b><i></i>${c.where}<em>${c.basis}</em>`;
 		$('title').textContent = c.title;
-		document.title = c.title + ' · GLOBAL BESS';
+		document.title = (desk ? L(desk.name) + ' · ' : '') + c.title + ' · GLOBAL BESS';
 		$('stage').setAttribute(
 			'aria-label',
-			c.title + ' ' + t('设备示意，可用方向键旋转', 'Illustration. Rotate with the arrow keys.'),
+			c.title +
+				' ' +
+				(S.three
+					? t('设备示意，可用方向键旋转', 'Illustration. Rotate with the arrow keys.')
+					: t('功率示意图', 'Power diagram')),
 		);
 		$('hud').innerHTML =
 			`<div class="tools">${iconBtn('plus', 'add', t('放大', 'Zoom in'))}${iconBtn('minus', 'sub', t('缩小', 'Zoom out'))}${iconBtn('reset', 'reset', t('复位视角', 'Reset view'))}</div>
@@ -264,12 +417,14 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
    ${btn('anim', ic(S.motion ? 'pause' : 'play', 14) + t(S.motion ? '暂停动效' : '开启动效', S.motion ? 'Pause motion' : 'Animate'), '', null, 'motion')}`;
 		if (S.three) $('flat').replaceChildren();
 		plot = plotter(c.plot);
-		$('side').innerHTML = `<div class="plothead"><h2>${c.plot.name}</h2><span>${c.plot.tag}</span></div>
+		$('side').innerHTML =
+			`<div class="outcome" role="status" aria-atomic="true"><div><span>${c.metric}</span><strong class="${c.bad ? 'neg' : ''}">${c.value} <small>${c.unit}</small></strong></div>
+    <div class="calc">${c.formula}</div></div>
+	${compareOptions(variants)}
+    <div class="plothead"><h2>${c.plot.name}</h2><span>${c.plot.tag}</span></div>
     <div class="chartwrap">${plot.svg}</div>
-    <div class="chartread"><strong id="point"></strong><small>${c.plot.fixed ? t('切换下方情景', 'Switch scenarios below') : t('点击曲线定位', 'Select on chart')}</small></div>
-    <div class="opthead">${c.selection}</div><div class="group wide opgroup">${c.options.map((item, j) => btn('option', item, j, j === opts[id])).join('')}</div>
-    <div class="outcome"><div><span>${c.metric}</span><strong class="${c.bad ? 'neg' : ''}">${c.value} <small>${c.unit}</small></strong></div>
-    <div class="calc">${c.formula}</div></div><p class="insight">${c.takeaway}</p>`;
+    <div class="chartread"><strong id="point"></strong><small>${c.plot.fixed ? t('切换上方情景', 'Choose a scenario above') : t('点击曲线定位', 'Select on chart')}</small></div>
+	<p class="insight">${c.takeaway}</p>`;
 		if (!c.plot.fixed) {
 			$('chart').addEventListener('pointerdown', (e) => {
 				halt();
@@ -289,12 +444,14 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 			intro.id = 'pain';
 			$('title').after(intro);
 		}
-		intro.textContent = c.pain;
+		intro.textContent = desk && id === lessonsFor(desk)[0] ? L(context().thesis) : c.pain;
 		lower();
 		update();
 		explanation();
 		$('method').innerHTML = ic('info', 16) + t('本例的假设与原始资料', 'Assumptions and sources');
-		$('next').innerHTML = t('下个场景', 'Next case') + ' · ' + productNames(t)[(id + 1) % 11] + ic('right');
+		$('next').innerHTML = desk
+			? t('浏览全部交易算例', 'Browse all trading examples') + ic('right')
+			: t('下个场景', 'Next case') + ' · ' + productNames(t)[(id + 1) % products.length] + ic('right');
 	}
 	function toggle() {
 		if (rate) {
@@ -341,9 +498,19 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 		$('notes').innerHTML = `<h3>${c.basis}</h3>${c.notes.map((x) => '<p>' + x + '</p>').join('')}
    ${c.account && id !== 10 ? `<p>${id === 9 ? t('服务费另作模拟，假设第三方提供削峰服务。月净节省仅扣了该服务费，未扣新增电量成本。', 'A separate hypothetical provider earns the chosen monthly fee. Additional energy costs are excluded.') : t('替代报价为可调假设，按同等时段和地点计算。未由本电池履约的数量全部按替代报价另购。两条成本均按满足全部需求计算。', 'The alternative quote is hypothetical for the same time and place. Any unfilled need is procured at that price. Both costs cover the full requirement.')}</p>` : ''}
    <h3>${t('从数据到交易', 'From evidence to settlement')}</h3><p>${c.test}</p>
-   <h3>${study[1]}</h3><p>${study[2]}</p><p>${study[3]}</p>
-   <h3>${t('原始资料', 'Sources')}</h3>${refsOf([...new Set([...seq(c.refs), ...seq(study[4])])].join(' '))}
-   <p class="credit">${t('曲线可离线操作。原始资料链接需联网。', 'Charts work offline. Source links require internet access.')}</p>`;
+   <h3>${t('本例资料', 'Case sources')}</h3>${context() ? source() : ''}${refsOf(c.refs)}
+   ${
+			study
+				? `
+   <h3>${study[0]} · ${study[1]}</h3><p>${study[2]}</p><p>${study[3]}</p>${refsOf(
+			seq(study[4])
+				.filter((k) => !seq(c.refs).includes(k))
+				.join(' '),
+		)}
+   `
+				: ''
+		}
+   ${c.local ? '' : `<p class="credit">${t('价格仅用于指定日期的演示，项目测算另见市场页。', 'Historical prices apply to the selected example. See the market pages for project returns.')}</p>`}`;
 		show();
 	}
 	function research() {
@@ -365,6 +532,11 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 		show();
 	}
 	function handle(action, v) {
+		if (action === 'desk') {
+			const desk = desks.find((d) => d.id === v);
+			if (desk) choose(lessonsFor(desk)[0], desk);
+			return true;
+		}
 		if (action === 'product') {
 			choose(+v);
 			return true;
@@ -380,6 +552,7 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 				opts[id] = +v;
 				i = id === 5 ? null : i;
 				paint();
+				q('.opgroup [aria-pressed=true]')?.focus({ preventScroll: true });
 				break;
 			case 'run':
 				toggle();
@@ -387,6 +560,7 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 			case 'anim':
 				S.motion = !S.motion;
 				paint();
+				q('[data-action=anim]')?.focus({ preventScroll: true });
 				break;
 			case 'sources':
 				evidence();
@@ -415,5 +589,13 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 	dialog.addEventListener('close', () => {
 		if (!dialog.open) dialog.classList.remove('study');
 	});
-	return { handle, paint, research, evidence, clear, input, next: () => choose((id + 1) % 11) };
+	return {
+		handle,
+		paint,
+		research,
+		evidence,
+		clear,
+		input,
+		next: () => (selection.market ? research() : choose((id + 1) % products.length)),
+	};
 }

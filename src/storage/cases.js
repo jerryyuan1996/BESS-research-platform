@@ -1,5 +1,8 @@
 import { sample } from './sample.js';
 const d = sample.raw;
+// Comparisons need exact values, including zero and unavailable cases.
+// Keep the original display precision and currency conventions.
+const amount = (n, format = T) => ({ amount: n, value: n === null ? '—' : format(n) });
 const T = (n, k = 2) => n.toLocaleString('en-US', { maximumFractionDigits: k });
 const money = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace('-', '−');
 const a = (n, f) => Array.from({ length: n }, (_, i) => f(i));
@@ -48,7 +51,7 @@ export function example(id, k, t) {
 		reverse: p < 0,
 		soc: 0.53,
 		end: grid,
-		origin: t('风电与光伏', 'Wind & solar'),
+
 		dusk: 0.08,
 		...extra,
 	});
@@ -79,13 +82,13 @@ export function example(id, k, t) {
 		return {
 			where: jp ? t('日本 · 东京区 JEPX', 'Japan · JEPX Tokyo') : t('澳大利亚 · 南澳 SA1', 'Australia · SA1'),
 			title: jp
-				? t('明晚要用的电，今天怎么买？', 'How do buyers secure tomorrow’s evening power?')
+				? t('日前成交后，电池要按时交付', 'A day-ahead sale commits the battery to deliver')
 				: !negative
-					? t('午间充电、晚峰放电，每天都赚钱吗？', 'Does buying at midday and selling in the evening always pay?')
-					: t('电价为负，为什么有人付钱让电池充电？', 'Why can a battery get paid to charge?'),
+					? t('午间买电、晚间卖电也会亏损', 'Buying at midday and selling in the evening can lose money')
+					: t('现货电价为负，电池充电可获得结算收入', 'Negative spot prices give the battery a charging credit'),
 			pain: jp
 				? t(
-						'售电商要为明天的用电提前备货。电池报出不同时段的买单和卖单，按各时段的出清价成交。',
+						'售电商提前采购明天的用电。电池分时段报买价和卖价，中标后按所在区域的出清价结算。',
 						'Retailers secure tomorrow’s supply. The battery submits separate bids to buy and sell in different delivery periods.',
 					)
 				: !negative
@@ -134,35 +137,31 @@ export function example(id, k, t) {
 				[Math.floor((start + end) / 2), t('持有', 'Hold')],
 				[end, t('售电', 'Sell')],
 			],
-			metric: t('两笔交易的电能量毛差', 'Gross margin on two trades'),
-			value: fmt(net),
+			metric: t('两笔交易的毛差', 'Gross margin on two trades'),
+			...amount(net, fmt),
+			provisional: !jp && Boolean(flag),
 			unit: currency,
 			bad: net < 0,
 			formula: `${t('卖电收入', 'Sale')} ${fmt(sale)} ${negative ? '+' : '−'} ${buy} ${fmt(Math.abs(cost))}`,
 			takeaway: jp
 				? t(
 						'日本把日前交易也叫现货。每个交付日有 48 个半小时产品，成交后需按计划交付。',
-						'Japan calls its day-ahead auction spot. The 48 half-hour awards create delivery obligations.',
+						'Japan calls its day-ahead auction spot. Bidders can trade 48 half-hour periods each day. Only accepted bids create delivery obligations.',
 					)
-				: flag
+				: negative
 					? t(
-							'所选交易含发布时未确认的五分钟价格。这里保留该读数，只用于历史回放。',
-							'A selected interval was not firm at issue. This is a replay of the published reading.',
+							'充电成本为负。卖电前先扣除 10% 往返损耗，实际能卖的电量更少。',
+							'Charging has negative cost. A 10% round-trip loss reduces the energy available for sale.',
 						)
-					: negative
+					: net < 0
 						? t(
-								'充电成本为负。卖电前先扣除 10% 往返损耗，实际能卖的电量更少。',
-								'Charging has negative cost. A 10% round-trip loss reduces the energy available for sale.',
+								'这天午间购电太贵，即使按原计划在晚间卖电也会亏损。',
+								'Midday energy costs more than the evening sale returns on this day.',
 							)
-						: net < 0
-							? t(
-									'这天午间购电太贵，即使按原计划在晚间卖电也会亏损。',
-									'Midday energy costs more than the evening sale returns on this day.',
-								)
-							: t(
-									'这天充电也要花钱。只有放电收入超过购电和其他成本才有利润。',
-									'Charging costs money today. The sale must cover both charging and other costs.',
-								),
+						: t(
+								'这天充电也要花钱。只有放电收入超过购电和其他成本才有利润。',
+								'Charging costs money today. The sale must cover both charging and other costs.',
+							),
 			flow: jp
 				? [
 						[t('售电商等买方', 'Buyers such as retailers'), t('提前买入明天的电量', 'Secure power for tomorrow')],
@@ -234,7 +233,7 @@ export function example(id, k, t) {
 		return {
 			where: t('德国 · 日内连续交易', 'Germany · Continuous intraday'),
 			basis: fixed,
-			title: t('晚风比预报小，谁来补齐缺口？', 'Who covers a shortfall in evening wind?'),
+			title: t('风电出力不足，电池可在日内市场补电', 'A battery can cover a wind shortfall before delivery'),
 			pain: t(
 				'风电卖方已在日前卖出 12 MW。临近交付，18:00 这段只预计发出 4 MW。它可在日内市场补买。',
 				'A wind seller sold 12 MW day ahead, but now expects only 4 MW in the 18:00 interval. It can buy back the shortfall intraday.',
@@ -253,21 +252,26 @@ export function example(id, k, t) {
 				snap(i === 4 ? q : 0, time(1020 + i * 15), {
 					dusk: 0.38,
 					read: t('仍缺 ', 'Uncovered ') + T(12 - y[i]) + ' MW',
-					origin: t('风电卖方', 'Wind seller'),
 				}),
 			steps: [
 				[3, t('原计划', 'Plan')],
 				[4, t('交付缺口', 'Shortfall')],
 				[5, t('下一时段', 'Next period')],
 			],
-			metric: t('电池这 15 分钟的售电额', '15-minute battery sale'),
-			value: T(paid),
+			metric: t('本时段售电额', '15-minute battery sale'),
+			...amount(paid),
 			unit: 'EUR',
 			formula: `${q} MW × 0.25 h × 120 EUR/MWh`,
-			takeaway: t(
-				`仍有 ${T((gap - q) * 0.25)} MWh 需要补齐。下方可调整替代购电成本，查看风电卖方能省多少钱。`,
-				`${T((gap - q) * 0.25)} MWh remains uncovered. Change the alternative price below to see the wind seller’s savings.`,
-			),
+			takeaway:
+				q === gap
+					? t(
+							'这笔交易补足了本时段的缺口。对比替代购电价格，判断风电卖方是否省钱。',
+							'The trade covers the full shortfall. Compare the alternative price below to see whether the wind seller saves.',
+						)
+					: t(
+							`仍有 ${T((gap - q) * 0.25)} MWh 需要补齐。下方可调整替代购电成本，查看风电卖方能省多少钱。`,
+							`${T((gap - q) * 0.25)} MWh remains uncovered. Change the alternative price below to see the wind seller’s savings.`,
+						),
 			account: { amount: q * 0.25, need: gap * 0.25, paid },
 			caption: t('日内补电', 'Intraday cover'),
 			flow: [
@@ -305,7 +309,7 @@ export function example(id, k, t) {
 		return {
 			where: t('芬兰 · 正常运行调频 FCR-N', 'Finland · FCR-N'),
 			basis: obs,
-			title: t('没有放一度电，也能收调频费吗？', 'Can a battery be paid without discharging?'),
+			title: t('中标后合规待命，不放电也能收容量费', 'Reserve availability earns a fee even at zero output'),
 			pain: t(
 				'用电与发电一直在微调。电网需要有设备能在频率偏低时放电、偏高时吸收电量，因此预先购买双向调节能力。',
 				'Small supply and demand changes are continuous. The grid buys two-way readiness to inject at low frequency and absorb at high frequency.',
@@ -324,7 +328,6 @@ export function example(id, k, t) {
 				snap(resp[i], i * 5 + ' s', {
 					read: (i < 4 ? 50 : freq).toFixed(2) + ' Hz',
 					end: t('系统频率', 'Frequency'),
-					origin: t('双向预留', 'Two-way reserve'),
 				}),
 			steps: [
 				[0, t('待命', 'Ready')],
@@ -332,12 +335,12 @@ export function example(id, k, t) {
 				[40, t('阶跃后 3 分钟', '+3 min')],
 			],
 			metric: t('1 小时容量费', 'One-hour capacity fee'),
-			value: money(rate * 10),
+			...amount(rate * 10, money),
 			unit: 'EUR',
 			formula: `10 MW × ${money(rate)} EUR/MW/h × 1 h`,
 			takeaway: t(
-				'换到 50.00 Hz。电池不动作，只要中标且合规待命，容量费仍在。实际调节电量另按规则处理。',
-				'Select 50.00 Hz. With an award and compliant availability the capacity fee remains even at zero response. Energy is accounted for separately.',
+				'频率为 50.00 Hz 时，电池保持待命。三种频率情景的容量费相同，调节电量另行结算。',
+				'At 50.00 Hz the battery stands by. All three scenarios pay the same capacity fee. Energy settles separately.',
 			),
 			caption: t('双向可用性', 'Symmetric readiness'),
 			flow: [
@@ -375,17 +378,17 @@ export function example(id, k, t) {
 		return {
 			where: t('英国 · 低频快速响应 DCL', 'Great Britain · Dynamic Containment Low'),
 			basis: obs,
-			title: t('大机组突然跳闸，第一秒谁来顶上？', 'Who can respond in the first second after a trip?'),
+			title: t('机组跳闸后，电池须在一秒内达到要求出力', 'Fast response must reach the required output within a second'),
 			pain: t(
 				'大机组突然停机，系统频率开始下跌。英国电网提前购买快速响应，先减小功率缺口，再让较慢的备用接手。',
 				'A sudden loss of generation drives frequency down. The system operator buys rapid response in advance to contain the shortfall until slower reserves take over.',
 			),
 			selection: t('更换 11 月 24 日的中标时段', '24 November delivery block'),
 			options: [1, 4, 5].map((i) => pad(4 * i - 1) + '–' + pad(i * 4 + 3) + ' h'),
-			start: 20,
+			start: 14,
 			plot: basis(y, 'MW', t('10 MW 全响应要求下的演示', 'Illustrative 10 MW full response'), timed(51, 's', 0.1), {
 				second: a(51, (i) => (i < 10 ? 0 : 10)),
-				mark: [10, 20],
+				mark: [10, 14],
 				tag: t('事件在第 1 秒', 'Event at 1 s'),
 				axis: [0, 10, 20, 30, 40, 50],
 			}),
@@ -393,16 +396,16 @@ export function example(id, k, t) {
 				snap(y[i], T(i * 0.1, 1) + ' s', {
 					read: i < 10 ? t('事件前', 'Pre-fault') : t('事件后 ', 'After event · ') + T((i - 10) / 10) + ' s',
 					end: t('低频事件', 'Low frequency'),
-					origin: t('快速响应', 'Fast response'),
+
 					dusk: h >= 15 ? 0.49 : 0.14,
 				}),
 			steps: [
 				[5, t('待命', 'Ready')],
-				[14, t('启动', 'Start')],
-				[20, t('满响应', 'Full')],
+				[10, t('跳闸', 'Trip')],
+				[14, t('满响应', 'Full')],
 			],
 			metric: t('4 小时可用性收入', 'Four-hour availability'),
-			value: money(r.v * 10 * 4),
+			...amount(r.v * 10 * 4, money),
 			unit: 'GBP',
 			formula: `10 MW × ${money(r.v)} GBP/MW/h × 4 h`,
 			takeaway: t(
@@ -450,25 +453,24 @@ export function example(id, k, t) {
 		return {
 			where: t('芬兰 · 向上恢复备用', 'Finland · Upward restoration reserve'),
 			basis: t('历史容量价 × 模拟激活', 'Observed capacity price × modelled activation'),
-			title: t('调频顶住了，谁接手补回缺的电？', 'Who restores balance after containment?'),
+			title: t('预留容量和实际调用分开结算', 'Capacity and activated energy earn separate payments'),
 			pain: t(
 				'偏差持续时，电网需要替换已启动的快速备用。aFRR 跟随自动信号，mFRR 根据调度请求启动。',
 				'A sustained imbalance ties up fast reserves. aFRR tracks an automatic signal. mFRR follows an activation request.',
 			),
-			selection: t('同样预留 10 MW', 'Reserve the same 10 MW'),
+			selection: t('比较 10 MW 的调用情景', 'Compare activation at 10 MW'),
 			options: ['aFRR ↑', 'mFRR ↑', t('aFRR 未调用', 'aFRR idle')],
 			start: call ? (auto ? 12 : 27) : 30,
 			plot: basis(y, 'MW', t('模拟出力与调度指令', 'Simulated output vs request'), timed(61, 'min', 0.5), {
 				second: a(61, (i) => (call && i >= 2 && i < 32 ? 10 : 0)),
 				hi: 10,
-				tag: kind + ' ↑',
+				tag: t('虚线为指令', 'Dashed · request'),
 				axis: [0, 10, 30, 50, 60],
 			}),
 			frame: (i) =>
 				snap(y[i], T(i * 0.5) + ' min', {
 					read: t('累计 ', 'Total ') + T(y.slice(1, i + 1).reduce((s, p, i) => s + ((y[i] + p) * 0.25) / 60, 0)) + ' MWh',
 					end: t('系统平衡', 'Balancing'),
-					origin: kind + ' ↑',
 				}),
 			steps: [
 				[0, t('待命', 'Ready')],
@@ -476,7 +478,7 @@ export function example(id, k, t) {
 				[60, t('结束', 'End')],
 			],
 			metric: t('容量费与激活收入合计', 'Capacity plus activation'),
-			value: money(10 * rate + energy),
+			...amount(10 * rate + energy, money),
 			unit: 'EUR',
 			formula: `${money(10 * rate)} € + ${T(volume)} MWh × 80 €/MWh`,
 			takeaway: t(
@@ -518,7 +520,7 @@ export function example(id, k, t) {
 		return {
 			where: t('英国 · 无功与电压服务', 'Great Britain · Reactive power'),
 			basis: fixed,
-			title: t('不多卖一度电，电池还能帮什么忙？', 'What can an inverter do without selling energy?'),
+			title: t('逆变器能稳电压，能否收费看合同', 'Voltage support earns a fee only under paid terms'),
 			pain: t(
 				'线路上的电压过高或过低，都可能限制设备运行。合适位置的逆变器可以吸收或注入无功，帮助调节当地电压。',
 				'High or low voltage can restrict operation. A suitably located inverter can absorb or inject reactive power to help control local voltage.',
@@ -538,20 +540,25 @@ export function example(id, k, t) {
 					power: t('可调无功 ', 'Reactive ') + T(q) + ' MVAr',
 					station: t('余量 ', 'Room ') + T(q) + ' MVAr',
 					end: t('电压支撑', 'Voltage'),
-					origin: t('逆变器', 'Inverter'),
+
 					route: q ? 1 : -1,
 					q: true,
 					read: t('无功能力上限', 'Reactive limit'),
 				}),
 			steps: [],
 			metric: t('理论可用无功上限', 'Ideal reactive headroom'),
-			value: T(q),
+			...amount(q),
 			unit: 'MVAr',
 			formula: `√(10² − ${mw}²) = ${T(q)} MVAr`,
-			takeaway: t(
-				'紫色路径表示无功支撑能力。降低有功出力会释放逆变器余量，但也可能少卖电。',
-				'Purple indicates reactive capability. Reducing active output frees inverter capacity but can sacrifice energy sales.',
-			),
+			takeaway: !q
+				? t(
+						'有功出力已占满逆变器容量。要提供无功支撑，必须先降低有功出力。',
+						'Active output uses the entire inverter rating. Reduce it to make room for reactive support.',
+					)
+				: t(
+						'紫色路径表示无功支撑能力。降低有功出力会释放逆变器余量，但也可能少卖电。',
+						'Purple indicates reactive capability. Reducing active output frees inverter capacity but can sacrifice energy sales.',
+					),
 			caption: t('只计合格合同', 'Contracted services only'),
 			flow: [
 				[t('系统运行需求', 'System need'), t('特定区域电压越限风险', 'Local voltage risk')],
@@ -589,7 +596,7 @@ export function example(id, k, t) {
 		return {
 			where: t('英国 · 配电网局部灵活性', 'Great Britain · Local flexibility'),
 			basis: fixed,
-			title: t('同样放电 1 MW，为什么换条线路就没用？', 'Why can the same 1 MW be worth nothing nearby?'),
+			title: t('接错馈线，同样放电也拿不到调用费', 'On the wrong feeder, the battery earns no local fee'),
 			pain: t(
 				'晚间充电和商铺用电挤在同一条馈线上。配网公司希望把负荷压到 10 MW 以内，避免为短时尖峰立刻扩建。',
 				'Evening demand crowds one feeder. The network wants flows at or below 10 MW so that a short peak does not force immediate reinforcement.',
@@ -617,7 +624,7 @@ export function example(id, k, t) {
 					site: k === 0,
 					route: out[i] ? (k === 0 ? 2 : 1) : -1,
 					end: k === 1 ? t('另一馈线', 'Other feeder') : t('下游负荷', 'Local load'),
-					origin: t('限额 10 MW', 'Limit 10 MW'),
+
 					dusk: 0.32,
 					read: t('馈线 ', 'Feeder ') + T(y[i]) + ' MW',
 				}),
@@ -627,7 +634,7 @@ export function example(id, k, t) {
 				[9, t('结束后', 'After')],
 			],
 			metric: t('目标馈线最高负荷', 'Peak flow on target feeder'),
-			value: T(Math.max(...y)),
+			...amount(Math.max(...y)),
 			unit: 'MW',
 			bad: Math.max(...y) > 10,
 			formula: t(
@@ -680,7 +687,7 @@ export function example(id, k, t) {
 		return {
 			where: t('中国 · 电网侧独立新型储能', 'China · Eligible stand-alone storage'),
 			basis: t('政策公式 × 假设参数', 'Policy formula × assumptions'),
-			title: t('同样是 100 MW，能顶几个小时为什么重要？', 'Why does duration change the value of 100 MW?'),
+			title: t('先看项目能否入选，再按顶峰时长折算', 'Eligibility comes first, then duration sets the tariff factor'),
 			pain: t(
 				'系统最缺电时，要求电源能持续支撑整个高峰。中国对符合条件的独立储能，允许地方按顶峰能力给予容量电价。',
 				'During sustained scarcity, the system needs dependable output. Local authorities may grant capacity tariffs to eligible stand-alone storage based on peak contribution.',
@@ -697,7 +704,7 @@ export function example(id, k, t) {
 					second: a(9, (i) => (i >= 1 && i <= 6 ? 100 : 0)),
 					step: true,
 					hi: 120,
-					tag: t('假设需支撑 6 小时', 'Assumed six-hour peak'),
+					tag: t('虚线为 6 小时需求', 'Dashed · 6 h requirement'),
 					axis: [0, 2, 4, 6, 8],
 				},
 			),
@@ -714,7 +721,7 @@ export function example(id, k, t) {
 				[6, t('第 6 小时', 'Hour 6')],
 			],
 			metric: t('示例容量电价折算比例', 'Illustrative tariff factor'),
-			value: eligible ? T(ratio * 100, 1) : '—',
+			...amount(eligible ? ratio * 100 : null, (v) => T(v, 1)),
 			unit: eligible ? '%' : t('无资格', 'Ineligible'),
 			formula: eligible ? `min(1, ${dur} h ÷ 6 h) × 100%` : t('未入清单 · 本机制收入按零处理', 'Unlisted · no payment assumed'),
 			takeaway: t(
@@ -746,7 +753,7 @@ export function example(id, k, t) {
 				),
 			],
 			refs: 'cn sh iea',
-			finding: 5,
+			finding: 8,
 		};
 	}
 	if (id === 9) {
@@ -758,7 +765,7 @@ export function example(id, k, t) {
 		return {
 			where: t('美国 · 加州工商业表后储能', 'California · Behind the meter'),
 			basis: fixed,
-			title: t('工厂为什么愿意自己付钱装储能？', 'Why would a factory pay for its own battery?'),
+			title: t('电池降低工厂月度峰值，工厂少付需量费', 'Lowering the monthly peak cuts the factory’s demand charge'),
 			pain: t(
 				'部分工商业电价按账期内高峰时段最大的 15 分钟平均取电功率收取需量费。一次设备集中启动，可能抬高整月账单。',
 				'Some commercial tariffs bill the maximum 15-minute average grid draw in on-peak periods. One simultaneous start can raise a whole month’s charge.',
@@ -787,7 +794,6 @@ export function example(id, k, t) {
 					route: net[i] < raw[i] ? 2 : -1,
 					read: t('电表 ', 'Meter ') + T(net[i]) + ' kW',
 					end: shop,
-					origin: t('表后供电', 'On site'),
 				}),
 				station: t('放电 ', 'Output ') + T(raw[i] - net[i]) + ' kW',
 				power: t('放电 ', 'Output ') + T(raw[i] - net[i]) + ' kW',
@@ -798,15 +804,20 @@ export function example(id, k, t) {
 				[10, t('回落', 'After')],
 			],
 			metric: t('该月一项需量费少付', 'Monthly demand charge avoided'),
-			value: T((1000 - peak) * 20),
+			...amount((1000 - peak) * 20),
 			unit: t('美元 / 月', 'USD / month'),
 			formula: `(1,000 − ${T(peak)}) kW × 20 USD/kW`,
-			takeaway: t(
-				`本次需输出 ${T(energy)} kWh。假定当月其他高峰不超过 800 kW。若另一天冲回 1,000 kW，这笔节省就会消失。`,
-				`This dispatch delivers ${T(energy)} kWh. Other peaks are assumed at or below 800 kW. Another 1,000 kW peak would erase the saving.`,
-			),
+			takeaway: !energy
+				? t(
+						'电池没有放电，当月峰值保持不变。此时，任何额外服务费都会增加工厂支出。',
+						'With no discharge, the monthly peak stays the same. Any service fee adds to the factory’s bill.',
+					)
+				: t(
+						`本次需输出 ${T(energy)} kWh。假定当月其他高峰不超过 800 kW。若另一天冲回 1,000 kW，这笔节省就会消失。`,
+						`This dispatch delivers ${T(energy)} kWh. Other peaks are assumed at or below 800 kW. Another 1,000 kW peak would erase the saving.`,
+					),
 			account: { need: 1000 * 20, bill: peak * 20 },
-			caption: t('少付账单 ≠ 市场回款', 'Bill saving vs market revenue'),
+			caption: t('账单节省归用户', 'The host keeps the savings'),
 			flow: [
 				[shop, t('压低高峰电表读数', 'Lower metered peak')],
 				[t('公用事业账单', 'Utility bill'), t('需量费下降', 'Lower demand charge')],
@@ -840,12 +851,12 @@ export function example(id, k, t) {
 	return {
 		where: t('德国 · 固定费调度权合同', 'Germany · Fixed-fee tolling'),
 		basis: t('合同示意 · 非实际报价', 'Illustration · no quoted terms'),
-		title: t('交易商为什么愿意先付固定费？', 'Why pay a fixed fee for dispatch rights?'),
+		title: t('业主收固定费，交易商承担市场盈亏', 'The owner collects a fixed fee. The trader takes the market risk.'),
 		pain: t(
 			'交易商想把可调功率放进自己的交易组合。固定费买到的是约定范围内的商业调度权，业主仍需保证设备可用。',
 			'A trader wants flexible power in its portfolio. A fee buys commercial dispatch rights within agreed limits. The owner must keep the asset available.',
 		),
-		selection: t('市场净值情景 · €/kW/年', 'Net market value · €/kW/yr'),
+		selection: t('付费前交易净值 · €/kW/年', 'Market value before the fee · €/kW/yr'),
 		options: [t('低 · 30', 'Low · 30'), t('中 · 60', 'Mid · 60'), t('高 · 90', 'High · 90')],
 		start: net / 5,
 		plot: basis(
@@ -865,14 +876,14 @@ export function example(id, k, t) {
 		frame: (i) =>
 			snap(0, t('合同期内', 'Contract'), {
 				read: t('商业调度权', 'Dispatch rights'),
-				origin: t('交易商', 'Trader'),
+
 				station: t('业主保可用', 'Availability'),
 				end: t('电力市场', 'Markets'),
 				power: t('按约定调度', 'Contract limits'),
 			}),
 		steps: [],
 		metric: t('交易商付费后留存', 'Trader residual'),
-		value: (res > 0 ? '+' : '') + T(res),
+		...amount(res, (v) => (v > 0 ? '+' : '') + T(v)),
 		unit: '€/kW/y',
 		bad: res < 0,
 		formula: t(`交易净值 ${net} − 固定费 ${toll} = ${res}`, `Market value ${net} − toll ${toll} = ${res}`),
@@ -906,6 +917,6 @@ export function example(id, k, t) {
 			),
 		],
 		refs: 'toll bank pool p2',
-		finding: 6,
+		finding: 9,
 	};
 }

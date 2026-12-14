@@ -1,3 +1,4 @@
+import { themeButton } from '../app/theme.js';
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { app, toggleLang, requestRender } from '../app/state.js';
@@ -38,10 +39,10 @@ export function metric(label, value, note = null) {
 }
 export const RESOURCE_TITLES = {
 	data: ['Data status', '数据状态'],
-	changes: ['What changed, and who changed it', '改了什么，由谁改的'],
-	scout: ['Scouting — markets with no dashboard', '观察名单 — 尚无看板的市场'],
+	changes: ['Investment decision history', '投资判断变更记录'],
+	scout: ['Markets under review', '待研究市场'],
 	investmentLab: ['Acquisition price and return target', '收购价格与目标回报'],
-	desk: ['The analyst desk', '分析台'],
+	desk: ['Analyst review queue', '待复核事项'],
 };
 
 /** Shared frame for the supporting research pages; their content stays local. */
@@ -50,7 +51,7 @@ export function resourcePage(container, { page, title = RESOURCE_TITLES[page], s
 	container.classList.add('ix-app');
 	const main = h(
 		'main',
-		{ id: 'ix-main', class: `ix-container ix-secondary ${className}`, tabindex: -1, ...(busy ? { 'aria-busy': 'true' } : {}) },
+		{ id: 'ix-main', class: `ix-container ix-secondary ${className}`, 'data-resource': page || '', tabindex: -1, ...(busy ? { 'aria-busy': 'true' } : {}) },
 		h(
 			'div',
 			{ class: 'ix-secondary-intro' },
@@ -96,6 +97,8 @@ export function siteHeader(active = 'home') {
 			active === 'policy' ? 'is-active' : '',
 			active === 'policy' ? { 'aria-current': 'page' } : {},
 		),
+		link('/investment-lab', ['Acquisition pricing','收购定价'], active === 'investmentLab' ? 'is-active' : '',
+			active === 'investmentLab' ? { 'aria-current': 'page' } : {}),
 	);
 	const toggle = h(
 		'button',
@@ -116,13 +119,25 @@ export function siteHeader(active = 'home') {
 	);
 	return h(
 		'header',
-		{ class: 'ix-header', onkeydown: event => {
-			if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+		{
+			class: 'ix-header',
+			onkeydown: event => {
+				if (!nav.classList.contains('is-open')) return;
+				if (event.key === 'Escape') {
+					nav.classList.remove('is-open');
+					toggle.setAttribute('aria-expanded', 'false');
+					toggle.focus();
+				} else if (event.key === 'Tab' && event.shiftKey && event.target === nav.firstElementChild) {
+					event.preventDefault();
+					toggle.focus();
+				}
+			},
+			onfocusout: event => {
+				if (event.currentTarget.contains(event.relatedTarget)) return;
 				nav.classList.remove('is-open');
 				toggle.setAttribute('aria-expanded', 'false');
-				toggle.focus();
-			}
-		} },
+			},
+		},
 		link('#ix-main', ['Skip to content', '跳到正文'], 'ix-skip'),
 		h(
 			'div',
@@ -132,6 +147,7 @@ export function siteHeader(active = 'home') {
 			h(
 				'div',
 				{ class: 'ix-header-actions' },
+				themeButton(app.lang),
 				h(
 					'button',
 					{
@@ -150,7 +166,7 @@ export function siteHeader(active = 'home') {
 		),
 	);
 }
-export function siteFooter() {
+export function siteFooter(marketId) {
 	return h(
 		'footer',
 		{ class: 'ix-footer' },
@@ -161,13 +177,17 @@ export function siteFooter() {
 				'div',
 				{},
 				link('/', 'GLOBAL BESS', 'ix-brand'),
-				h('p', {}, L(['Intelligence for the energy transition.', '为能源转型，寻找值得投资的机会。'])),
+				h('p', {}, L(['Battery storage investment research', '电池储能基础设施投资研究'])),
+        h('a', { class:'orbit-origin', href:'https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/', target:'_blank', rel:'noopener noreferrer'},'NASA Earth Observatory · Black Marble 2016 ↗'),
+        h('a',{class:'orbit-origin',href:'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/',target:'_blank',rel:'noopener noreferrer'},'NASA Earth Observatory · Reto Stöckli · Blue Marble Next Generation ↗'),
+        h('div',{class:'orbit-origin'},h('a',{href:'https://science.nasa.gov/earth/earth-observatory/the-blue-marble-2181/',target:'_blank',rel:'noopener noreferrer'},'NASA GSFC · Reto Stöckli · Blue Marble ↗'), ' · ',
+          h('a',{href:'https://www.naturalearthdata.com/about/terms-of-use/',target:'_blank',rel:'noopener noreferrer'},'Natural Earth ↗')),
 			),
 			h(
 				'nav',
 				{ 'aria-label': L(['Research resources', '研究资源']) },
 				link('/returns', ['Global comparison', '全球比较']),
-				h('a', { href: '/storage.html?lang=' + app.lang }, L(['Storage markets in 3D', '储能交易 3D 演示'])),
+				h('a', { href: '/storage.html?lang=' + app.lang + (marketId ? '&market=' + encodeURIComponent(marketId) : '') }, L(marketId ? ['Trading simulator', '储能交易模拟'] : ['Storage markets in 3D', '储能交易 3D 演示'])),
 				link('/data', ['Data & methodology', '数据与方法']),
 				link('/policy', ['Policy & industry intelligence', '政策与行业情报']),
 				link('/changes', ['View changes', '观点变更']),
@@ -175,7 +195,7 @@ export function siteFooter() {
 				link('/scout', ['Watchlist', '观察名单']),
 				link('/desk', ['Analyst desk', '分析台']),
 			),
-			h('span', { class: 'ix-mono' }, 'RESEARCH / 2026'),
+			link('#ix-main', ['Back to top ↑', '返回顶部 ↑'], 'ix-text-link'),
 		),
 	);
 }

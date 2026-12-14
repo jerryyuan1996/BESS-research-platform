@@ -8,7 +8,7 @@ import { h } from '../../../utils/dom.js';
 import { L } from '../../../app/i18n.js';
 import { app, setLang, requestRender } from '../../../app/state.js';
 import { recordStoryPlace as recordPlace, onStoryPlace as onPlaceChange, navigate } from '../../../app/router.js';
-import { CHAPTERS, loadPublicContent, publicPlace, readPublicPlace } from './content.js';
+import { loadPublicContent, publicPlace, readPublicPlace } from './content.js';
 import { PUBLIC_VERSION } from './catalog.js';
 import { PUBLIC_READING_CATALOG } from './historyCatalog.js';
 import './public.css';
@@ -43,7 +43,10 @@ export function open(ctx) {
 		'data-market': ctx.id,
 		'data-version': PUBLIC_VERSION,
 	});
-	let body, nav, closeBtn, langBtn;
+	// Keep each chapter's selections local to this market and this open dialog.
+	// Redrawing in a new language must not silently switch the revenue route.
+	const selections = new Map();
+	let body, nav, closeBtn, langBtn, chapterEvents;
 	const alive = () => !closed;
 	const remember = (how = 'push') => {
 		recordPlace(publicPlace(chapter, locale), how);
@@ -65,6 +68,7 @@ export function open(ctx) {
 	function close({ fromHistory = false, restore = true } = {}) {
 		if (closed) return;
 		closed = true;
+		chapterEvents?.abort();
 		version++;
 		stop?.();
 		if (!fromHistory) recordPlace(null, 'push');
@@ -171,12 +175,11 @@ export function open(ctx) {
 			h(
 				'div',
 				{},
-				h('p', { class: 'ix-eyebrow' }, L(['PUBLIC MARKET READING', '公共市场叙事'])),
 				h('h2', { id: 'public-story-title' }, L(ctx.name)),
 				h(
 					'p',
 					{ class: 'public-story-meta' },
-					L(['Infrastructure fund · Market background', '基础设施基金 · 市场背景']),
+					L(['Infrastructure fund · Market guide', '基础设施基金 · 市场导读']),
 					' · ',
 					PUBLIC_VERSION,
 				),
@@ -194,16 +197,23 @@ export function open(ctx) {
 				closeBtn,
 			),
 		);
+		const shortcuts = {
+			history: ['History', '市场沿革'],
+			overview: ['Power mix', '电力结构'],
+			system: ['Grid needs', '电网需求'],
+			mechanism: ['Payments', '收入机制'],
+			investment: ['Decision', '投资判断'],
+			research: ['Research', '研究来源'],
+		};
 		nav = h(
 			'nav',
-			{ class: 'public-story-nav', 'aria-label': L(['Public story chapters', '公共叙事章节']) },
+			{ class: 'public-story-nav', 'aria-label': L(['Market guide chapters', '市场导读章节']) },
 			chapters.map(([id, title], i) =>
 				h(
 					'button',
-					{ type: 'button', 'data-chapter': id, onclick: () => show(id) },
-					String(i + 1).padStart(2, '0'),
-					' · ',
-					L(title),
+					{ type: 'button', 'data-chapter': id, title: L(title), onclick: () => show(id) },
+					h('span', { 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')),
+					L(shortcuts[id]),
 				),
 			),
 		);
@@ -213,6 +223,9 @@ export function open(ctx) {
 	async function show(id, { history = true, focus = true, reading = null } = {}) {
 		id = resolvePublicChapter(ctx.id, id);
 		chapter = chapters.some((c) => c[0] === id) ? id : 'history';
+		chapterEvents?.abort();
+		chapterEvents = new AbortController();
+		if (!selections.has(chapter)) selections.set(chapter, {});
 		const run = ++version;
 		nav.querySelectorAll('button').forEach((b) => {
 			if (b.dataset.chapter === chapter) b.setAttribute('aria-current', 'step');
@@ -250,16 +263,14 @@ export function open(ctx) {
 				chapter,
 				{
 					alive: () => alive() && run === version,
+					signal: chapterEvents.signal,
+					selection: selections.get(chapter),
 					research: () => navigate(ctx.researchUrl),
 					researchUrl: ctx.researchUrl,
-					investment: () => {
-						close({ restore: false });
-						const target = document.querySelector('#investment-overview');
-						target?.scrollIntoView({ block: 'start', behavior: 'instant' });
-						target?.querySelector('h2')?.focus({ preventScroll: true });
-					},
+					investment: () => invest(),
 				},
 			);
+			renderer.bindChapterControls?.(node, chapter);
 			if (chapter === 'system' && data.currentOutlook) {
 				const { renderMarketOutlook } = await import('../../../marketOutlook/render.js');
 				if (closed || run !== version) return;
@@ -283,6 +294,8 @@ export function open(ctx) {
 							PUBLIC_VERSION,
 						)
 					: null;
+			const current = chapters.findIndex(([key]) => key === chapter);
+			const next = chapters[current + 1];
 			body.replaceChildren(
 				...(versionNote ? [versionNote] : []),
 				node,
@@ -300,15 +313,16 @@ export function open(ctx) {
 									: ['Market background & investment logic', '市场背景与投资逻辑'],
 						),
 					),
-					chapter !== 'research'
+					next
 						? h(
 								'button',
 								{
 									type: 'button',
 									class: 'ix-button ix-outline',
-									onclick: () => show(chapters[chapters.findIndex((c) => c[0] === chapter) + 1][0]),
+									onclick: () => show(next[0]),
 								},
-								L(['Next chapter →', '下一章 →']),
+								L(next[1]),
+								' →',
 							)
 						: h(
 								'button',
@@ -340,7 +354,7 @@ export function open(ctx) {
 			body.replaceChildren(
 				h('h3', {}, L(['Chapter could not load', '本章未能加载'])),
 				h('p', {}, L(summary.history)),
-				h('p', {}, L(summary.logic)),
+				summary.logic ? h('p', {}, L(summary.logic)) : null,
 				h(
 					'button',
 					{ type: 'button', class: 'ix-button', onclick: () => window.location.reload() },

@@ -49,8 +49,8 @@ const labelled = (id, name, coord, kind, subtype, periods, note, investor, sourc
 const points = [
   /* ---- connection nodes ------------------------------------------------- */
   labelled('wagga', ['Wagga Wagga', '瓦加瓦加'], [147.37, -35.12], 'node', ['500 kV junction node', '500千伏枢纽节点'], ['past','current','future'],
-    ['Where three interconnector-scale flows meet: Project EnergyConnect from South Australia, HumeLink from the Snowy scheme and VNI West from Victoria.',
-     '三条互联规模潮流的交汇点：来自南澳的Project EnergyConnect、来自雪山工程的HumeLink，以及来自维多利亚的VNI West。'],
+    ['The eastern end of Project EnergyConnect. HumeLink and VNI West are separate reinforcement projects.',
+     '这里是 Project EnergyConnect 东端，HumeLink 和 VNI West 属于另外两项增容工程。'],
     ['A project here is exposed to three commissioning schedules at once. Ask which of the three the connection offer assumes, and what happens to the study if one slips.',
      '此处的项目同时暴露于三项工程的投运进度。应追问并网要约假设了其中哪一项，以及若其中一项延期，研究结论将如何变化。'],
     'AEMO 2026 ISP', URL.isp, { labelAnchor:'start', labelBelow:true }),
@@ -263,8 +263,8 @@ const points = [
     'AEMO 2026 ISP', URL.isp, { size:0.72, labelAnchor:'end', labelBelow:true }),
 
   labelled('broken-hill', ['Broken Hill', '布罗肯希尔'], [141.45, -31.96], 'node', ['Regional network centre', '区域电网中心'], ['past','current','future'],
-    ['Far-western NSW node on the Project EnergyConnect alignment.',
-     '新州极西部节点，位于Project EnergyConnect线路走向上。'],
+    ['Far-western NSW node north of the Project EnergyConnect corridor.',
+     '新州西部节点，位于 Project EnergyConnect 走廊以北。'],
     ['The interconnector releases Stage 2 capacity in tranches. Check available transfer capacity and local limits for the relevant period.',
      '互联线二期容量分批释放。按相关时段核查可用输送容量及本地限额。'],
     'AEMO 2026 ISP', URL.isp, { size:0.72, labelAnchor:'start' }),
@@ -340,7 +340,7 @@ const route = (id, name, coords, periods, note, investor, source, sourceUrl, ext
 
 const routes = [
   route('pec', ['Project EnergyConnect', 'Project EnergyConnect互联工程'],
-    [[139.08, -33.98], [142.19, -34.31], [147.37, -35.12]], ['current','future'],
+    [[139.08, -33.98], [142.19, -34.17], [144.09, -34.65], [145.84, -35.21], [147.37, -35.12]], ['current','future'],
     ['SA–NSW interconnector with a spur to Red Cliffs in Victoria. Transfer capacity rose from 150 MW in Stage 1 to 350 MW in November 2026 under Stage 2. Further releases depend on successful tests.',
      '南澳至新南威尔士互联线路延伸至维州Red Cliffs。输送能力由一期150 MW增至2026年11月二期的350 MW，后续增容取决于测试结果。'],
     ['Price spreads can change with each release. Check the transfer limit used in a price sample and the separate operating envelope at the connection point.',

@@ -6,7 +6,7 @@ import { ARCHETYPES } from '../governance/archetypes.js';
 import { STAGES, STAGE_LABEL } from './parameters.js';
 import { marketAcquisition, marketAcquisitionReference, referenceInputs } from './reference.js';
 import { returnAtAcquisitionPrice } from './valuation.js';
-import { MARKET_REFERENCE } from './referencePolicy.js';
+import { MARKET_REFERENCE, REFERENCE_CASES } from './referencePolicy.js';
 import { explanation } from '../components/explanation.js';
 import { acquisitionPrice } from './view.js';
 import { incomeOptions } from './scenarios.js';
@@ -15,6 +15,26 @@ import { siteValueCredit } from './siteValue.js';
 import { opportunityById } from '../opportunities/catalog.js';
 
 const inputs=new Map();
+
+// Use the same price precision as the price popover. A case without a viable
+// price must stay visibly distinct from a project available at no cost.
+function priceRange(result){
+  if(result.status!=='reference'||!result.referenceCases?.length)return null;
+  const cases=result.referenceCases;
+  const amount=c=>c.status==='priced'&&Number.isFinite(c.pricePerMW)?Math.floor(c.pricePerMW/1000)*1000:null;
+  const max=Math.max(1,...cases.map(c=>amount(c)??0));
+  return h('figure',{class:'acq-range'},
+    h('figcaption',{},L(['Price ceiling by scenario','各情景收购上限']),' · ',result.currency,' / MW'),
+    cases.map(c=>{
+      const price=amount(c);
+      const label=REFERENCE_CASES.find(r=>r.id===c.key)?.label||c.key;
+      return h('div',{'data-price-case':c.key},
+        h('span',{},L(label)),
+        price===null?null:h('span',{class:'acq-range-track','aria-hidden':'true'},
+          h('i',{style:'width:'+Math.max(0,price/max*100)+'%'})),
+        h('b',{},price===null?L(['No viable price','无可行买价']):price.toLocaleString('en-GB')));
+    }));
+}
 const reasons={
   'remaining operating cash flows':['Remaining cash-flow evidence','剩余运营现金流依据'],
   'decommissioning cost':['Decommissioning budget','退役费用预算'],
@@ -52,7 +72,7 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
     } catch {
       specialHost.textContent=L(['Comparison could not be loaded. Close and reopen to retry.','比较暂未载入，请关闭后重新展开重试。']);
     }
-  }},h('summary',{},L(['Compare a special opportunity with the conventional play','将特殊机会与常规play同口径比较'])),
+  }},h('summary',{},L(['Compare a special opportunity with the standard case','同口径比较特殊机会与常规方案'])),
     h('p',{class:'cap'},L(['This paired scenario uses the same valuation engine. Set its common price, target and timing inside the comparison; the project form below remains a separate case.','配对情景采用同一估值引擎；请在比较内设置共同价格、目标及时间，下方项目表单保留为独立情景。'])),specialHost);
   parent.append(special);
   if (requestedOpportunity && opportunityById(requestedOpportunity)?.market === id){
@@ -60,7 +80,7 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
     if(window.location.hash==='#special-opportunity')requestAnimationFrame(()=>special.scrollIntoView({block:'start'}));
   }
   if(!ARCHETYPES[investor].entersAt.includes(state.stage))state.stage=ARCHETYPES[investor].defaultRoute;
-  const card=h('section',{class:'card acq-lab'},h('h2',{},L(['What is the most I should pay?','这项资产最多值得付多少钱？'])));
+  const card=h('section',{class:'card acq-lab'},h('h2',{},L(['Project assumptions','项目假设'])));
   if(state.play)card.append(h('p',{class:'acq-selected-play'},L([
     `Based on the recommended ${state.play.hours}h design; its income route and any awarded grant are carried into this calculation.`,
     `沿用推荐的${state.play.hours}小时方案，收入方式及适用的已获批补助一并带入测算。`])));
@@ -68,17 +88,20 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
   const change=(key,value)=>{state[key]=value;if(key==='stage')homeState.acquisitionStage=value;requestRender();};
   const stage=h('select',{'aria-label':L(['Acquisition stage','收购阶段']),onchange:event=>change('stage',event.target.value)},STAGES.filter(s=>ARCHETYPES[investor].entersAt.includes(s)).map(s=>h('option',{value:s},L(STAGE_LABEL[s]))));
   stage.value=state.stage;
-  card.append(h('label',{},L(['Acquisition stage ','收购阶段 ']),stage),fields);
+  const controls=h('div',{class:'acq-controls'},h('label',{class:'acq-source'},L(['Acquisition stage ','收购阶段 ']),stage));
+  card.append(controls);
   const income=h('select',{'aria-label':L(['Income arrangement','收入方案']),onchange:e=>change('incomeScenario',e.target.value)},incomeOptions(market).map(o=>h('option',{value:o.id},L(o.label))));income.value=selectedIncome;
   const incomeHelp=explanation(L(['How income contracts change the return','收入合同怎样改变回报']),['Income assumptions','收入条件说明'],h('p',{},L(['Compare the market route with a negotiated floor or fixed income contract. Assumed contracts are conditional scenarios, not offers from an offtaker. A fixed fee replaces trading income for its term; a floor keeps only trading income above the floor.','可对比市场交易、谈判保底与固定收入合同。假设合同是条件情景，不代表已有交易对手报价。固定付费在合同期内替代交易收入；保底只另计超过底线的交易收入。'])));
-  card.append(h('label',{class:'acq-source'},L(['Income arrangement ','收入方案 ']),income),incomeHelp);
+  controls.append(h('label',{class:'acq-source'},L(['Income arrangement ','收入方案 ']),income));
+  card.append(incomeHelp);
   card.append(h('p',{class:'acq-basis'},L(['Blank fields use the public reference assumptions. Change any known project input to update the price and return.','留空项采用公开资料与参考假设；拿到真实项目后，修改已知项即可更新价格和回报。'])));
+  card.append(fields);
   const inputCurrency=MARKET_REFERENCE[id]?.currency||market.manifest.currency;
   fields.append(h('div',{class:'acq-form-note'},L([`Money inputs below are ${inputCurrency} per MW.`,`以下金额单位均为${inputCurrency}／MW。`])));
   const number=(key,label,{max=1e12,min=0,step='any',action=null}={})=>{
     const input=h('input',{type:'number',min,max,step,'aria-label':L(label),onchange:event=>{
       if(!event.target.checkValidity()){event.target.reportValidity();return;}
-      change(key,event.target.value===''?undefined:Number(event.target.value));
+      updateResult(key,event.target.value===''?undefined:Number(event.target.value));
     }});if(state[key]!=null)input.value=state[key];
     const field=h('label',{},L(label),input);
     fields.append(action?h('div',{class:'acq-site-value'},field,action):field);
@@ -95,6 +118,7 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
     number('cisCeilingPerMW',['CIS eligible-revenue ceiling / MW/year','CIS合同口径收入上限／MW／年']);
     number('cisPaymentCapPerMW',['CIS annual support payment cap / MW','CIS年度补足款上限／MW']);
   }
+  fields.append(h('b',{class:'acq-group'},L(['Tax, costs and residual value','税费、成本与残值'])));
   number('taxPercent',['Corporate income tax (%)','企业所得税率（%）'],{max:100});
   number('depreciationYears',['Tax depreciation period (years, assumed)','税务折旧年限（假设）'],{min:1,max:40,step:1});
   number('inflationPercent',['Inflation assumption (%)','通胀假设（%）'],{max:20});
@@ -106,6 +130,7 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
       L(['Use reference: '+creditLabel,'采用参考值：'+creditLabel])),
   });
   number('fixedFeesPerMW',['Fixed transaction fees / MW, native currency','固定交易费用／MW，原币']);
+  fields.append(h('b',{class:'acq-group'},L(['Transaction and remaining investment','交易与后续投入'])));
   if(state.stage==='operating'){
     number('initialWorksPerMW',['Immediate refurbishment budget / MW, native currency','接手后立即所需改造预算／MW，原币']);
     number('existingNetDebtPerMW',['Net debt assumed / MW, native currency','承接净债务／MW，原币'],{min:-1e12});
@@ -136,7 +161,7 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
   check('contractConfirmed',['Selected revenue contracts have been obtained and can be transferred','所选收入合同已取得且可转让']);
   check('conditionsMet',['Entry, equipment and remaining cost conditions have been checked','已核实进入条件、设备要求及剩余成本范围']);
   if(state.stage==='operating')check('useDebt',['Test a new loan using the platform screening terms','按平台初筛条件测算新增贷款']);
-  const source=h('input',{type:'text','aria-label':L(['Source document / assumption reference','资料或假设依据']),onchange:event=>change('source',event.target.value.trim())});source.value=state.source||'';
+  const source=h('input',{type:'text','aria-label':L(['Source document / assumption reference','资料或假设依据']),onchange:event=>updateResult('source',event.target.value.trim())});source.value=state.source||'';
   card.append(h('label',{class:'acq-source'},L(['Source document / assumption reference','资料或假设依据']),source));
   card.append(explanation(L(['Tax, inflation and lifetime assumptions','税费、通胀与运营年限说明']),['Calculation basis','测算口径'],h('p',{},L(['Returns are nominal and after modelled project tax. The reference uses straight-line depreciation on an assumed 85% depreciable cost share, loss carry-forward and interest deductions limited to 30% of positive operating earnings. Local allowances and eligibility can differ; replace the tax basis and period with project evidence. References compare 15, 20 and 25 years with contract expiry, battery fade and ongoing service costs.','回报采用含通胀、扣项目税后的口径。参考情景假设85%成本可按直线折旧，计入亏损结转，利息扣除暂以正运营收益的30%为限；各地实际规则可能不同，可用项目税基和折旧年限替换。15／20／25年情景均计合同到期、衰减和持续服务费。']))));
   if(state.stage==='greenfield'){
@@ -149,69 +174,84 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
     number('refundMonths',['Months to receive a failure refund','失败后等待退款的月数'],{max:240});
     card.append(h('p',{class:'cap'},L(['The remaining probability is development failure. Leave unknown items blank to use the reference range.','剩余概率按开发失败处理；未知项可留空，采用参考情景区间。'])));
   }
-  const underwrite={...state,strategyId:selectedIncome,economicOverrides,
-    targetReturn:state.targetPercent==null?undefined:state.targetPercent/100,
-    inflationRate:state.inflationPercent==null?undefined:state.inflationPercent/100,
-    conditionsMet:state.conditionsMet?true:undefined,
-    cashTaxRate:state.taxPercent==null?state.cashTaxRate:state.taxPercent/100,
-    sources:state.source?[state.source]:state.sources||[],
-    debt:state.stage==='operating'&&state.useDebt?{mode:'new'}:null,
-    saleTax:state.saleTaxPercent==null?state.saleTax:{rate:state.saleTaxPercent/100,basisPerMW:state.saleTaxBasisPerMW,includePurchase:true},
-  };
-  const project=marketAcquisition(market,state.stage,investor,underwrite),input=project.input;
-  const result=project.result.status==='priced'&&Array.isArray(underwrite.annual)?project.result:marketAcquisitionReference(market,state.stage,investor,underwrite);
-  const output=h('div',{class:'acq-lab-output','aria-live':'polite'});
-  if(['priced','reference'].includes(result.status)){
-    output.append(acquisitionPrice(result));
-    if(Number.isFinite(state.purchasePricePerMW)){
-      const outcomes=result.status==='reference'?result.referenceCases.map(c=>c.atPrice):[returnAtAcquisitionPrice(input,investor,state.purchasePricePerMW,{route:state.returnRoute})];
-      const returns=outcomes.map(o=>o?.annualReturn).filter(Number.isFinite).sort((a,b)=>a-b);
-      const format=r=>(r*100).toFixed(1)+'%';
-      const baseIndex=result.status==='reference'?result.referenceCases.findIndex(c=>c.key==='base'):0;
-      const central=outcomes[Math.max(0,baseIndex)]?.annualReturn;
-      output.append(h('div',{class:'acq-at-price'},h('strong',{},L(['Expected annual return at your price','按你的报价测算的年化回报'])),
-        h('p',{},Number.isFinite(central)?format(central):L(['These cash flows do not produce one reliable annual return.','这组现金流无法给出唯一可靠的年化回报。'])),
-        returns.length>1?h('div',{class:'acq-basis'},L(['Reference case above; scenario range: ','上方为基准情景；情景区间：']),format(returns[0])+' – '+format(returns.at(-1))):null,
-        explanation(L(['How this was calculated','这项回报如何计算']),['Return at your purchase price','按报价计算回报'],h('p',{},L([
-          'Uses your asking price and the selected ownership route; blank inputs use reference assumptions. The default compares holding and selling and displays the lower return. The price ceiling continues to require both applicable routes. Operating assets are held. Development cash flows are probability weighted. Tax and future spending are included.',
-          '使用你输入的收购价与选定的持有方式，留空项采用参考假设。默认比较长持与出售，显示较低回报；收购上限仍要求适用的两条路线均达到目标。运营资产按长持计算。开发现金流按概率加权，已扣税费和后续投入。'])))));
-    }
-    const route=h('select',{'aria-label':L(['Return ownership route','回报计算的持有方式']),onchange:e=>change('returnRoute',e.target.value)},[
-      ...(state.stage==='operating'?[]:[h('option',{value:'conservative'},L(['Lower of holding and selling','长持与出售回报取较低值']))]),
-      h('option',{value:'hold'},L(['Long-term hold','长期持有'])),
-      ...(state.stage==='operating'?[]:[h('option',{value:'sale'},L(investor==='developer'?['Sell at operation start','投运时出售']:['Sell after five operating years','投运后第5年出售']))])]);route.value=state.stage==='operating'?'hold':state.returnRoute||'conservative';
-    output.append(h('label',{class:'acq-source'},L(['Return ownership route','回报计算的持有方式']),route));
-    const termsContent=h('div',{class:'acq-workable-content'});
-    const terms=h('details',{class:'acq-workable',ontoggle:()=>{
-      if(!terms.open||termsContent.childElementCount)return;
-      const t=workableTerms(market,state.stage,investor,underwrite);if(!t)return;
-      const money=x=>new Intl.NumberFormat('en',{style:'currency',currency:t.currency,maximumFractionDigits:0}).format(x),pct=x=>(x*100).toFixed(1)+'%';
-      termsContent.append(h('p',{},L([`At a purchase price of ${money(t.pricePerMW)}/MW and a ${pct(t.targetReturn)} target, the reference case supports these conditional terms:`,`按收购价${money(t.pricePerMW)}/MW、目标回报${pct(t.targetReturn)}，基准情景反推条件如下：`])),
-        t.maxBuild==null?null:h('p',{},L(['Maximum fully priced construction and grid budget: ','已全部定价的建设与并网总预算上限：']),h('strong',{},money(Math.floor(t.maxBuild/1000)*1000)+'/MW')),
-        t.minimumContractIncome==null?null:h('p',{},L([`Minimum annual fixed income for ${t.contractYears} years: `,`${t.contractYears}年固定收入合同，每年至少需要：`]),h('strong',{},money(Math.ceil(t.minimumContractIncome/1000)*1000)+'/MW')),
-        t.minimumContractYears==null?null:h('p',{},L(['Minimum term at your fixed contract income: ','按你输入的固定收入，至少需要签约：']),t.minimumContractYears,L([' years','年'])),
-        h('p',{class:'acq-basis'},L(['Each condition moves one input. Fixed fees replace trading during the term, followed by assumed market income. A minimum term does not lock in the lifetime return. An offtaker must offer these terms. The conservative ceiling still requires both ownership routes.','各条件分别只改变一个输入。固定收入在合同期内替代交易，期满后恢复假设的市场收入；最短合同不代表锁定全周期回报。须有交易对手提供这些条件，保守上限仍要求两条持有路线均达标。'])),
-        h('table',{class:'acq-sensitivity'},h('caption',{},L(['Your return requirement and the price it supports','你的回报要求与对应收购上限'])),
-          h('thead',{},h('tr',{},h('th',{},L(['Target','目标回报'])),h('th',{},L(['Maximum price / MW','收购上限／MW'])))),
-          h('tbody',{},t.priceSensitivity.map(c=>h('tr',{},h('td',{},pct(c.targetReturn)),h('td',{},c.status==='priced'?money(Math.floor(c.pricePerMW/1000)*1000):L(['Requires improved terms','需改善条件'])))))),
-        ...t.delays.map(d=>h('p',{},L([`If operation is delayed ${d.months} months: `,`若投运推迟${d.months}个月：`]),L(['price ceiling ','收购上限 ']),money(Math.floor(d.pricePerMW/1000)*1000)+'/MW',d.atPrice?L(['; return at your price ','；按当前报价的回报 '])+pct(d.atPrice.annualReturn):'')));
-    }},h('summary',{},L(['What price, build budget or contract would meet my target?','什么价格、建设预算或合同条件能达到我的目标？'])),termsContent);output.append(terms);
-    if(!ARCHETYPES[investor].entersAt.includes(state.stage))output.append(h('p',{class:'cap'},L(['Scenario reference: this buyer’s usual entry conditions are not cleared by calculating a price.','情景参考：算得出价格，不表示这类买方已满足该阶段的进入条件。'])));
-    const download=h('button',{class:'btn',type:'button',onclick:()=>{
-      const refs=result.status==='reference'?referenceInputs(market,state.stage,underwrite):null;
-      const snapshot={version:3,kind:'acquisition-case',savedAt:new Date().toISOString(),market:id,investor,input:refs?.find(c=>c.key==='base')?.input??input,
-        ...(result.status==='reference'?{referenceInputs:referenceInputs(market,state.stage,underwrite)}:{}),result};
-      const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));
-      const link=h('a',{href:url,download:`${id}-${state.stage}-acquisition.json`});link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-    }},L(['Save this calculation','保存本次测算']));output.append(download);
-  }else if(result.status==='no-positive-price')output.append(h('p',{},L(['No positive purchase price meets the required return on every applicable route. Reassess future costs and revenues.','当前没有正收购价能让所有适用路线达到目标回报；需重新评估后续成本和收入。'])));
-  else {
-    const labels=[...new Map(result.missing.map(key=>{
-      const label=reasons[key]||(key.startsWith('year ')?['Annual revenue, costs and tax schedule','各年收入、成本和税费']:['Project input: '+key,'项目输入：'+key]);
-      return [label[0],label];
-    })).values()];
-    output.append(h('p',{},L(['Complete the project inputs to see the ceiling and its return target.','填写项目资料后，显示收购上限及对应目标回报。'])),
-      h('details',{},h('summary',{},L(['What still needs checking','还需核实哪些资料'])),h('ul',{},labels.map(label=>h('li',{},L(label))))));
+  // Updating the result in place keeps the next input available during Tab and click.
+  const output=h('div',{class:'acq-lab-output','aria-live':'polite',id:'price-result'});
+  const edit=h('a',{class:'ix-text-link acq-jump',href:'#price-assumptions'},L(['Edit assumptions ↓','调整项目假设 ↓']));
+  function updateResult(key, value) {
+    if (key) state[key] = value;
+    output.replaceChildren(edit, priceContents());
   }
-  card.append(output);parent.append(card);
+  function priceContents() {
+    const underwrite={...state,strategyId:selectedIncome,economicOverrides,
+      targetReturn:state.targetPercent==null?undefined:state.targetPercent/100,
+      inflationRate:state.inflationPercent==null?undefined:state.inflationPercent/100,
+      conditionsMet:state.conditionsMet?true:undefined,
+      cashTaxRate:state.taxPercent==null?state.cashTaxRate:state.taxPercent/100,
+      sources:state.source?[state.source]:state.sources||[],
+      debt:state.stage==='operating'&&state.useDebt?{mode:'new'}:null,
+      saleTax:state.saleTaxPercent==null?state.saleTax:{rate:state.saleTaxPercent/100,basisPerMW:state.saleTaxBasisPerMW,includePurchase:true},
+    };
+    const project=marketAcquisition(market,state.stage,investor,underwrite),input=project.input;
+    const result=project.result.status==='priced'&&Array.isArray(underwrite.annual)?project.result:marketAcquisitionReference(market,state.stage,investor,underwrite);
+    const output=document.createDocumentFragment();
+    if(['priced','reference'].includes(result.status)){
+      output.append(h('h2',{},L(result.status==='reference'?['Indicative price ceiling','参考收购上限']:['Acquisition price ceiling','收购上限'])),acquisitionPrice(result));
+      if(Number.isFinite(state.purchasePricePerMW)){
+        const outcomes=result.status==='reference'?result.referenceCases.map(c=>c.atPrice):[returnAtAcquisitionPrice(input,investor,state.purchasePricePerMW,{route:state.returnRoute})];
+        const returns=outcomes.map(o=>o?.annualReturn).filter(Number.isFinite).sort((a,b)=>a-b);
+        const format=r=>(r*100).toFixed(1)+'%';
+        const baseIndex=result.status==='reference'?result.referenceCases.findIndex(c=>c.key==='base'):0;
+        const central=outcomes[Math.max(0,baseIndex)]?.annualReturn;
+        output.append(h('div',{class:'acq-at-price'},h('strong',{},L(['Expected annual return at your price','按你的报价测算的年化回报'])),
+          h('p',{},Number.isFinite(central)?format(central):L(['These cash flows do not produce one reliable annual return.','这组现金流无法给出唯一可靠的年化回报。'])),
+          returns.length>1?h('div',{class:'acq-basis'},L(['Reference case above; scenario range: ','上方为基准情景；情景区间：']),format(returns[0])+' – '+format(returns.at(-1))):null,
+          explanation(L(['How this was calculated','这项回报如何计算']),['Return at your purchase price','按报价计算回报'],h('p',{},L([
+            'Uses your asking price and the selected ownership route; blank inputs use reference assumptions. The default compares holding and selling and displays the lower return. The price ceiling continues to require both applicable routes. Operating assets are held. Development cash flows are probability weighted. Tax and future spending are included.',
+            '使用你输入的收购价与选定的持有方式，留空项采用参考假设。默认比较长持与出售，显示较低回报；收购上限仍要求适用的两条路线均达到目标。运营资产按长持计算。开发现金流按概率加权，已扣税费和后续投入。'])))));
+      }
+      const range=priceRange(result);
+      if(range)output.append(range);
+      const route=h('select',{'aria-label':L(['Return ownership route','回报计算的持有方式']),onchange:e=>change('returnRoute',e.target.value)},[
+        ...(state.stage==='operating'?[]:[h('option',{value:'conservative'},L(['Lower of holding and selling','长持与出售回报取较低值']))]),
+        h('option',{value:'hold'},L(['Long-term hold','长期持有'])),
+        ...(state.stage==='operating'?[]:[h('option',{value:'sale'},L(investor==='developer'?['Sell at operation start','投运时出售']:['Sell after five operating years','投运后第5年出售']))])]);route.value=state.stage==='operating'?'hold':state.returnRoute||'conservative';
+      output.append(h('label',{class:'acq-source'},L(['Return ownership route','回报计算的持有方式']),route));
+      const termsContent=h('div',{class:'acq-workable-content'});
+      const terms=h('details',{class:'acq-workable',ontoggle:()=>{
+        if(!terms.open||termsContent.childElementCount)return;
+        const t=workableTerms(market,state.stage,investor,underwrite);if(!t)return;
+        const money=x=>new Intl.NumberFormat('en',{style:'currency',currency:t.currency,maximumFractionDigits:0}).format(x),pct=x=>(x*100).toFixed(1)+'%';
+        termsContent.append(h('p',{},L([`At a purchase price of ${money(t.pricePerMW)}/MW and a ${pct(t.targetReturn)} target, the reference case supports these conditional terms:`,`按收购价${money(t.pricePerMW)}/MW、目标回报${pct(t.targetReturn)}，基准情景反推条件如下：`])),
+          t.maxBuild==null?null:h('p',{},L(['Maximum fully priced construction and grid budget: ','已全部定价的建设与并网总预算上限：']),h('strong',{},money(Math.floor(t.maxBuild/1000)*1000)+'/MW')),
+          t.minimumContractIncome==null?null:h('p',{},L([`Minimum annual fixed income for ${t.contractYears} years: `,`${t.contractYears}年固定收入合同，每年至少需要：`]),h('strong',{},money(Math.ceil(t.minimumContractIncome/1000)*1000)+'/MW')),
+          t.minimumContractYears==null?null:h('p',{},L(['Minimum term at your fixed contract income: ','按你输入的固定收入，至少需要签约：']),t.minimumContractYears,L([' years','年'])),
+          h('p',{class:'acq-basis'},L(['Each condition moves one input. Fixed fees replace trading during the term, followed by assumed market income. A minimum term does not lock in the lifetime return. An offtaker must offer these terms. The conservative ceiling still requires both ownership routes.','各条件分别只改变一个输入。固定收入在合同期内替代交易，期满后恢复假设的市场收入；最短合同不代表锁定全周期回报。须有交易对手提供这些条件，保守上限仍要求两条持有路线均达标。'])),
+          h('table',{class:'acq-sensitivity'},h('caption',{},L(['Your return requirement and the price it supports','你的回报要求与对应收购上限'])),
+            h('thead',{},h('tr',{},h('th',{},L(['Target','目标回报'])),h('th',{},L(['Maximum price / MW','收购上限／MW'])))),
+            h('tbody',{},t.priceSensitivity.map(c=>h('tr',{},h('td',{},pct(c.targetReturn)),h('td',{},c.status==='priced'?money(Math.floor(c.pricePerMW/1000)*1000):L(['Requires improved terms','需改善条件'])))))),
+          ...t.delays.map(d=>h('p',{},L([`If operation is delayed ${d.months} months: `,`若投运推迟${d.months}个月：`]),L(['price ceiling ','收购上限 ']),money(Math.floor(d.pricePerMW/1000)*1000)+'/MW',d.atPrice?L(['; return at your price ','；按当前报价的回报 '])+pct(d.atPrice.annualReturn):'')));
+      }},h('summary',{},L(['What price, build budget or contract would meet my target?','什么价格、建设预算或合同条件能达到我的目标？'])),termsContent);output.append(terms);
+      if(!ARCHETYPES[investor].entersAt.includes(state.stage))output.append(h('p',{class:'cap'},L(['Scenario reference: this buyer’s usual entry conditions are not cleared by calculating a price.','情景参考：算得出价格，不表示这类买方已满足该阶段的进入条件。'])));
+      const download=h('button',{class:'btn',type:'button',onclick:()=>{
+        const refs=result.status==='reference'?referenceInputs(market,state.stage,underwrite):null;
+        const snapshot={version:3,kind:'acquisition-case',savedAt:new Date().toISOString(),market:id,investor,input:refs?.find(c=>c.key==='base')?.input??input,
+          ...(result.status==='reference'?{referenceInputs:referenceInputs(market,state.stage,underwrite)}:{}),result};
+        const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));
+        const link=h('a',{href:url,download:`${id}-${state.stage}-acquisition.json`});link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }},L(['Save this calculation','保存本次测算']));output.append(download);
+    }else if(result.status==='no-positive-price')output.append(h('p',{},L(['No positive purchase price meets the required return on every applicable route. Reassess future costs and revenues.','当前没有正收购价能让所有适用路线达到目标回报；需重新评估后续成本和收入。'])));
+    else {
+      const labels=[...new Map(result.missing.map(key=>{
+        const label=reasons[key]||(key.startsWith('year ')?['Annual revenue, costs and tax schedule','各年收入、成本和税费']:['Project input: '+key,'项目输入：'+key]);
+        return [label[0],label];
+      })).values()];
+      output.append(h('p',{},L(['Complete the project inputs to see the ceiling and its return target.','填写项目资料后，显示收购上限及对应目标回报。'])),
+        h('details',{},h('summary',{},L(['What still needs checking','还需核实哪些资料'])),h('ul',{},labels.map(label=>h('li',{},L(label))))));
+    }
+    return output;
+  }
+  updateResult();
+  const form=h('div',{class:'acq-assumptions',id:'price-assumptions'},...card.childNodes);
+  form.append(h('a',{class:'ix-text-link acq-jump',href:'#price-result'},L(['See the result ↑','查看测算结果 ↑'])));
+  card.append(output,form);parent.append(card);
 }

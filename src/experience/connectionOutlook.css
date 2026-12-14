@@ -1,14 +1,14 @@
-.co-call { padding:20px 22px; border-radius:var(--r-md); background:#e9eee4; border-left:4px solid var(--ix-green); }
+.co-call { padding:20px 22px; border-radius:var(--r-md); background:var(--inset); border-left:4px solid var(--ix-green); }
 .co-call .ix-eyebrow { margin:0 0 10px; color:var(--ix-gold); }
 .co-call-head { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 10px; }
-.co-outlook { display:inline-flex; padding:4px 12px; border-radius:var(--r-pill); font-weight:var(--fw-medium); font-size:var(--fs-sm); background:var(--ix-green); color:#fffefa; }
-.co-outlook.holding { background:#5d6d63; }
-.co-outlook.peaking { background:#785f2b; }
-.co-outlook.falling { background:#9a442b; }
+.co-outlook { display:inline-flex; padding:4px 12px; border-radius:var(--r-pill); font-weight:var(--fw-medium); font-size:var(--fs-sm); background:var(--ix-green); color:var(--on-primary); }
+.co-outlook.holding { background:var(--divider); }
+.co-outlook.peaking { background:var(--divider); }
+.co-outlook.falling { background:var(--raised-ui); }
 .co-evidence { font-size:var(--fs-xs); color:var(--ix-muted); }
-.co-evidence.thin { color:#9a442b; }
-.co-evidence.fair { color:#785f2b; }
-.co-evidence.strong { color:#2b6250; }
+.co-evidence.thin { color:var(--negative); }
+.co-evidence.fair { color:var(--gold-ui); }
+.co-evidence.strong { color:var(--positive); }
 .co-call-text { margin:0; font:var(--fw-normal) var(--fs-lg)/1.55 var(--ix-serif); color:var(--ix-ink); }
 .co-section { padding:20px 0 4px; border-bottom:1px solid var(--ix-line); }
 .co-section:last-child { border-bottom:0; }
@@ -17,7 +17,7 @@
 .co-grade { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; }
 .co-grade strong { font:var(--fw-medium) var(--fs-xl)/1.2 var(--ix-serif); color:var(--ix-ink); }
 .co-grade-scale,.co-asof { font-size:var(--fs-xs); color:var(--ix-muted)!important; }
-.co-status { display:inline-block; padding:3px 10px; border:1px solid var(--ix-gold); border-radius:var(--r-pill); font-size:var(--fs-2xs); color:#785f2b!important; }
+.co-status { display:inline-block; padding:3px 10px; border:1px solid var(--ix-gold); border-radius:var(--r-pill); font-size:var(--fs-2xs); color:var(--gold-ui)!important; }
 .co-credit strong { color:var(--ix-ink); }
 .co-method { font-size:var(--fs-xs); }
 .co-sources { margin:0 0 10px; padding-left:18px; font-size:var(--fs-xs); line-height:1.8; }

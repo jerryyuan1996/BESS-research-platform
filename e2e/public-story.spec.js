@@ -15,7 +15,7 @@ function coverage(){for(const [id,slug] of Object.entries(slugs))test(id+' · fu
   for(const locale of ['en','zh']){
     let expectedOverview,expectedMechanism;
     for(const investor of investors){
-      await page.evaluate(({investor,locale})=>{localStorage.setItem('hub_lens',investor);localStorage.setItem('hub_lang',locale);},{investor,locale});
+      await page.evaluate(({investor,locale})=>{localStorage.setItem('hub_lens',investor);sessionStorage.setItem('hub_lang',locale);},{investor,locale});
       await page.goto('/markets/'+slug);
       await expectInvestorLayout(page,id,locale);
       const overview=page.locator('#overview[data-public-market]'),trigger=page.locator('.public-story-trigger');
@@ -173,7 +173,7 @@ test('all eighteen markets expose clean bilingual reader copy and same-market re
   const internal=/G-[12]|sign.off|签核|公共(?:逻辑|解读|迁移|重组)待确认|(?:public|relocation|interpretation) review pending|current review draft|no new Jerry/i;
   for(const locale of ['en','zh']){
     await page.goto('/');
-    await page.evaluate(locale=>localStorage.setItem('hub_lang',locale),locale);
+    await page.evaluate(locale=>sessionStorage.setItem('hub_lang',locale),locale);
     let firstMarket=true;
     for(const [id,slug] of Object.entries(allSlugs)){
       const href='/markets/'+slug;

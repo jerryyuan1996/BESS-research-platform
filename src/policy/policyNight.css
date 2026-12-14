@@ -1,0 +1,171 @@
+/* A satellite base for regional coverage. Only the classified pins represent records. */
+.policy-page {
+  --po-space:var(--page); --po-panel:var(--sheet); --po-line:var(--rule);
+  --po-text:var(--headline); --po-soft:var(--secondary); --po-amber:var(--gold-ui); --po-blue:var(--link);
+  max-width:1296px;
+}
+.policy-page.policy-story { max-width:980px; }
+@media screen {
+  .policy-page:has(.intelligence-head) { padding-top:0; }
+  .policy-page .intelligence-head, .policy-page > .policy-heading {
+    position:relative; isolation:isolate; color:var(--po-text); padding:32px 0;
+  }
+  .policy-page > .policy-heading { margin-top:14px; }
+  .policy-page .intelligence-head::before, .policy-page > .policy-heading::before {
+    content:''; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(90deg, var(--po-space) 0%, #060c14cf 34%, #060c14a6 49%, #060c14f5 72%, var(--po-space)),
+      url('/orbit/night.jpg') 50% 30% / cover, var(--po-space);
+    box-shadow:0 0 0 100vmax var(--po-space); clip-path:inset(0 -100vmax);
+  }
+  .policy-page .policy-heading h1 {
+    font:var(--fw-normal) clamp(var(--fs-display-xs),3vw,var(--fs-display-lg))/1.18 var(--ix-serif);
+    text-wrap:balance; color:inherit;
+  }
+  .policy-page .policy-heading .policy-meta { color:var(--po-soft); }
+  .policy-page .policy-kicker { color:var(--po-amber); font-weight:var(--fw-medium); }
+  .policy-page .intelligence-summary { background:transparent; color:inherit; padding:0; gap:18px; }
+  .policy-page .intelligence-summary > div { border-color:var(--po-line); border-width:1px; align-content:start; }
+  .policy-page .intelligence-summary strong {
+    color:var(--po-blue); font:var(--fw-medium) var(--fs-display-md)/1 var(--font-sans);
+    font-variant-numeric:tabular-nums;
+  }
+  .policy-page .intelligence-summary > div+div strong { color:var(--po-amber); }
+  .policy-page .intelligence-summary small { color:var(--po-soft); }
+  .policy-page .policy-matrix thead th { background:var(--po-panel); color:var(--po-text); }
+  .policy-page .policy-dates { background:var(--po-panel); padding:22px; color:var(--po-text); }
+  .policy-page .policy-dates div { border-color:var(--po-line); }
+  .policy-page .policy-dates dt { color:var(--po-blue); }
+  .policy-page .policy-evidence .policy-badge { background:var(--po-panel); color:var(--po-text); }
+}
+/* Keep the filters, the map and its first results within one desktop viewport. */
+.policy-page .policy-guides { margin:14px 0; }
+.policy-page .intelligence-watch { margin:12px 0; border:0; }
+.policy-page .intelligence-watch > summary {
+  background:var(--po-panel); padding:11px 16px; border-left:3px solid var(--po-amber);
+  color:var(--po-text); font-size:var(--fs-md); border-radius:0;
+}
+.policy-page .intelligence-watch > summary:hover, .policy-page .intelligence-watch[open] > summary { background:var(--inset); }
+.policy-page .intelligence-watch > summary::marker { color:var(--po-amber); }
+.policy-page .intelligence-watch .nw-page { --nw-up:#006778; --nw-either:#96600b; --nw-down:#9d4529; }
+.policy-page .intelligence-watch .nw-cal-month { border-color:var(--rule); }
+.policy-tools { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 24px; padding-block:4px 12px; border-bottom:1px solid var(--ix-line); }
+.policy-tools .intelligence-types { margin:0; gap:0; }
+.policy-tools .policy-filters { border:0; padding:0; flex:1 1 540px; }
+.policy-tools :is(input,button,select), .policy-page .policy-mobile-switch button {
+  min-height:38px; border-radius:var(--r-xs); font-size:var(--fs-sm);
+}
+.policy-tools .intelligence-types button + button { margin-left:-1px; }
+.policy-tools .intelligence-types button[aria-pressed=true], .policy-page .policy-mobile-switch [aria-pressed=true] {
+  background:var(--po-panel); color:var(--po-text); border-color:var(--po-panel); z-index:1; outline:0;
+}
+.policy-tools .intelligence-types button:hover { color:var(--ix-ink); background:var(--inset); }
+.policy-page .intelligence-advanced { margin-top:10px; }
+.policy-page .policy-radar { margin-top:18px; }
+.policy-page .policy-map-pane {
+  background:var(--po-panel); color:var(--po-text); border:none; border-radius:var(--r-xs);
+  padding:20px; font-variant-numeric:tabular-nums;
+}
+.policy-map-pane .policy-meta { color:var(--po-soft); }
+.policy-map-pane .intelligence-pane-heading { align-items:center; gap:6px; }
+.policy-map-pane .intelligence-pane-heading h2 { color:inherit; }
+.policy-map-pane .policy-map { overflow:visible; min-height:100px; }
+.policy-page .policy-map svg { display:block; aspect-ratio:2/1; overflow:hidden; background:var(--po-space); }
+.policy-page .policy-night-layer { opacity:.9; }
+.policy-page .policy-land { fill:#6393bc22; stroke:#bdd4e673; stroke-width:.6; vector-effect:non-scaling-stroke; }
+.policy-page .policy-pin .intelligence-map-hit { stroke-width:1.75; }
+.policy-page .policy-pin .intelligence-map-news { fill:var(--po-space); stroke:var(--po-amber); stroke-width:2.8; }
+.policy-page .policy-pin .intelligence-map-policy { fill:var(--po-blue); stroke:var(--po-space); stroke-width:1.6; }
+.policy-page .policy-pin:is(.is-selected,:focus-visible,:hover) .intelligence-map-hit {
+  stroke:white; fill:#0d1f3499; filter:drop-shadow(0 0 4px #bdeaff);
+}
+.policy-page .policy-map-pane :focus-visible { outline:2px solid var(--po-blue); outline-offset:2px; }
+.policy-page .policy-pin:focus-visible { outline:none; }
+.policy-page .intelligence-map-controls {
+  align-items:center; gap:4px; background:var(--po-space); margin:0; padding:8px;
+  border-top:1px solid var(--po-line); flex-wrap:wrap;
+}
+.policy-map-caption { flex:1 1 130px; font-size:var(--fs-xs); color:var(--po-text); padding:0 4px; }
+.policy-page .intelligence-map-controls button {
+  min-width:33px; padding:5px 9px; color:var(--po-text);
+  border:1px solid var(--po-line); border-radius:var(--r-xs); background:var(--po-panel); font-size:var(--fs-xs);
+}
+.policy-page .intelligence-map-controls button:hover:enabled { color:var(--po-blue); border-color:currentColor; }
+.policy-page .policy-grid-links { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; padding:12px 0; font-size:var(--fs-sm); border-bottom:1px solid var(--po-line); }
+.policy-page .policy-grid-links a { color:var(--po-amber); text-decoration:underline; text-underline-offset:4px; }
+.policy-map-pane .intelligence-legend { margin:12px 0 6px; }
+.policy-map-pane .intelligence-legend span:before { background:var(--po-blue); }
+.policy-map-pane .intelligence-legend .intelligence-news-key:before { border-radius:50%; transform:none; border:2px solid var(--po-amber); background:none; box-sizing:border-box; width:10px; height:10px; }
+.policy-page .policy-jurisdictions { margin-top:14px; gap:0; border-bottom:1px solid var(--po-line); }
+.policy-page .policy-jurisdictions button {
+  background:none; color:var(--po-text); border:none; border-top:1px solid var(--po-line); gap:1px;
+  border-radius:0; padding:9px 5px; font-size:var(--fs-sm);
+}
+.policy-page .policy-jurisdictions small { color:var(--po-soft); font-size:var(--fs-xs); }
+.policy-page .policy-jurisdictions button:hover { background:var(--inset); }
+.policy-page .policy-jurisdictions [aria-pressed=true] { outline:0; background:var(--inset); color:var(--po-amber); box-shadow:inset 0 2px var(--po-amber); }
+.policy-page .policy-event-card { padding-block:16px; }
+.policy-page .policy-feed-pane .intelligence-pane-heading { margin:0; padding:12px 0; border-bottom:1px solid var(--ix-line); }
+.policy-page .policy-event-card button { padding:7px 0; font-size:var(--fs-lg); line-height:1.42; text-wrap:pretty; }
+.policy-page .policy-feed .policy-tags { font-size:var(--fs-xs); align-items:baseline; }
+.policy-page .intelligence-kind { border:0; border-left:2px solid currentColor; border-radius:0; font-weight:var(--fw-medium); padding:0 0 0 6px; }
+.policy-page .intelligence-kind.news { color:var(--gold-ui); }
+.policy-page .intelligence-kind.policy { color:var(--link); }
+.policy-page .policy-preview { border-left-color:var(--divider); }
+@media (max-width:900px) {
+  .policy-page .intelligence-head { gap:20px; padding:22px 0; }
+  .policy-page .intelligence-summary strong { font-size:var(--fs-display-xs); }
+  .policy-page .policy-map-pane { padding:14px; }
+  .policy-map-pane .intelligence-pane-heading { flex-wrap:wrap; }
+}
+@media (max-width:720px) {
+  .policy-page .intelligence-summary { gap:8px; }
+  .policy-page .intelligence-summary > div { padding-left:8px; }
+  .policy-page .intelligence-summary strong { font-size:var(--fs-2xl); }
+  .policy-page .intelligence-summary small { font-size:var(--fs-2xs); }
+  .policy-page .intelligence-head { padding:18px 0; gap:14px; }
+  .policy-page .intelligence-head .policy-heading h1 { margin:4px 0; }
+  .policy-tools .intelligence-types, .policy-page .policy-mobile-switch { width:100%; gap:0; }
+  .policy-tools .intelligence-types button, .policy-page .policy-mobile-switch button { flex:auto; padding-inline:6px; }
+  .policy-page .policy-map-pane { padding:12px; }
+  .policy-page .intelligence-advanced { margin-top:5px; }
+  .policy-page .policy-tools .intelligence-search { min-width:0; }
+  .policy-page .policy-mobile-switch { margin:8px 0; }
+  .policy-page .policy-radar { margin-top:10px; }
+  .policy-page .intelligence-map-controls button { min-width:36px; min-height:36px; }
+  .policy-page .intelligence-map-controls .policy-map-caption { flex-basis:100%; padding:0 0 4px; }
+}
+
+/* The calendar flags are status indicators. The source figures keep the same colour key. */
+.policy-page .intelligence-watch .nw-bell {
+  border-radius:var(--r-xs); box-shadow:none; border-top-width:2px; padding:16px;
+}
+.policy-page .intelligence-watch .nw-bell h3 {
+  font:var(--fw-medium) var(--fs-xl)/1.4 var(--font-sans); letter-spacing:0;
+}
+.policy-page .intelligence-watch .nw-bell-badge {
+  background:transparent; padding:0; letter-spacing:.04em; font-size:var(--fs-xs); font-family:var(--font-sans);
+}
+.policy-page .intelligence-watch .nw-bell-icon {
+  width:7px; height:7px; border-radius:50%; animation:none; box-shadow:0 0 0 3px color-mix(in srgb,currentColor 10%,transparent);
+}
+.policy-page .intelligence-watch .nw-bell-icon::after { display:none; }
+.policy-page .intelligence-watch .nw-direction { border-radius:var(--r-xs); background:var(--inset); }
+.policy-page .intelligence-watch .nw-direction.nw-either { background:var(--caution); }
+.policy-page .intelligence-watch .nw-direction.nw-down { background:var(--caution); }
+.policy-page .intelligence-watch .nw-position { background:var(--inset); border-radius:var(--r-xs); }
+.policy-page .intelligence-watch .nw-cal-month h4 { font-family:var(--font-sans); letter-spacing:.06em; }
+@media screen {
+  .policy-story .policy-scene-viewport { background:var(--po-panel); }
+  .policy-story .policy-scene-viewport svg {
+    --surface:var(--inset); --border:var(--link); --muted:var(--po-soft); --ink:var(--po-text); --s1:var(--po-blue);
+    font-variant-numeric:tabular-nums;
+  }
+  .policy-story .policy-scene [data-policy-total], .policy-story .policy-scene .policy-scene-dot { fill:var(--po-amber); }
+  .policy-story .policy-scene-market { text-transform:uppercase; font-weight:var(--fw-medium); letter-spacing:.06em; }
+  .policy-story [data-policy-template=market_matrix] line { stroke:var(--po-line); stroke-width:1; }
+  .policy-story .policy-scene figcaption { margin-top:12px; }
+  .policy-story .policy-scene details { font-size:var(--fs-sm); margin-top:8px; }
+  .policy-story .policy-scene [data-policy-template=impact_summary] { border-left:2px solid var(--ix-gold); padding:12px 16px; }
+}
+
+:root[data-theme=light] .policy-page :is(.intelligence-head,.policy-heading)::before { opacity:.08; }

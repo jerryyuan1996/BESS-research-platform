@@ -1,0 +1,419 @@
+/* Selected market only. Lead with the action, its hurdle and the next checks. */
+.ix-market-page .ix-breadcrumb {
+	font-size: var(--fs-xs);
+	padding-top: 14px;
+}
+.ix-market-page .ix-market-intro .ix-eyebrow {
+	margin-bottom: 6px;
+}
+.ix-market-page .ix-market-intro h1:focus-visible {
+	outline: none;
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 7px;
+	text-decoration-color: var(--ix-gold);
+}
+.ix-market-page .ix-decision-panel {
+	margin-top: 0;
+	border-left: 1px solid var(--ix-line);
+	border-top: 3px solid var(--ix-green);
+}
+.ix-market-page .ix-decision-panel > h2 {
+	font: var(--fw-medium) var(--fs-lg)/1.3 var(--font-sans);
+}
+.ix-market-page .ix-decision-panel .ix-decision-strip {
+	display: flex;
+	flex-flow: row wrap;
+	gap: 16px 22px;
+	align-items: stretch;
+	padding: 0;
+	margin: 14px 0;
+	border: 0;
+}
+.ix-market-page .ix-strip-item {
+	flex: 1 0 15%;
+	overflow-wrap: anywhere;
+	border-top: 1px solid var(--ix-line);
+	padding-top: 12px;
+}
+.ix-market-page .ix-strip-item dt {
+	font-size: var(--fs-xs);
+}
+.ix-market-page .ix-strip-item dd,
+.ix-market-page .ix-strip-item small {
+	font-size: var(--fs-sm);
+}
+.ix-market-page .ix-decision-panel [data-strip-element='call'] {
+	flex: 1 1 50%;
+	order: -2;
+	border: 0;
+	padding: 0;
+}
+.ix-market-page .ix-strip-item .ix-tag {
+	font-size: var(--fs-sm);
+	padding: 4px 10px;
+}
+.ix-market-page .ix-strip-item small.fund-action {
+	font-size: var(--fs-lg);
+	line-height: 1.55;
+	margin: 9px 0 0;
+	max-width: 56ch;
+}
+.ix-market-page .ix-decision-panel [data-strip-element='target'] {
+	flex: 1 1 37%;
+	order: -1;
+	border: 0;
+	padding: 16px 20px;
+	border-radius: var(--r-sm);
+	background: var(--inset);
+	color: var(--headline);
+}
+.ix-market-page .ix-decision-panel [data-strip-element='target'] dt,
+.ix-market-page .ix-decision-panel [data-strip-element='call'] dt {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.ix-market-page .fund-hurdle > strong {
+	font-size: var(--fs-2xl);
+	font-weight: var(--fw-medium);
+	letter-spacing: -0.02em;
+}
+.ix-market-page .fund-operating {
+	border-color: var(--divider);
+}
+.ix-market-page .fund-gap {
+	display: inline;
+	font-size: var(--fs-sm);
+}
+.ix-market-page .fund-hurdle > .fund-target-detail {
+	margin-top: 5px;
+}
+.ix-market-page .fund-target-detail summary {
+	text-underline-offset: 3px;
+}
+.ix-market-page .fund-hurdle :is(summary, small, a, .ix-target-basis) {
+	color: var(--headline);
+}
+.ic-funding-details {
+	margin-top: 4px;
+}
+.ic-funding-details > summary {
+	color: var(--ix-green);
+	padding: 12px 0 3px;
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium);
+}
+.ic-funding-details .ix-metric strong {
+	font-size: clamp(var(--fs-xl), 1.9vw, var(--fs-display-xs));
+	overflow-wrap: anywhere;
+}
+.ic-funding-details .ix-metric small {
+	font-size: var(--fs-xs);
+}
+
+/* Position zero at the common hurdle, with symmetric scales for the two margins. */
+.ic-spread {
+	background: var(--inset);
+	color: var(--headline);
+	display: grid;
+	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+	align-items: center;
+	gap: clamp(20px, 3vw, 44px);
+	padding: clamp(20px, 2.4vw, 36px);
+	border-radius: var(--r-sm);
+	margin: 20px 0;
+}
+.ic-spread .ix-eyebrow,
+.ic-spread .ix-text-link {
+	color: var(--positive);
+	margin-bottom: 8px;
+}
+.ic-spread h2 {
+	font: var(--fw-normal) clamp(var(--fs-xl), 2.1vw, var(--fs-display-sm))/1.27 var(--ix-serif);
+	text-wrap: balance;
+}
+.ic-spread .ix-text-link {
+	display: inline-block;
+	margin: 12px 0 0;
+	padding: 2px 0;
+	border-bottom: 1px solid currentColor;
+}
+.ic-spread .ix-thesis {
+	font-variant-numeric: tabular-nums;
+	color: inherit;
+	line-height: 1.5;
+}
+.ic-spread-head,
+.ic-spread-row {
+	display: grid;
+	grid-template-columns: 6em 4.5em minmax(0, 1fr) 6.5em;
+	align-items: center;
+	column-gap: 10px;
+	padding: 8px 0;
+	font-size: var(--fs-md);
+	text-align: right;
+}
+.ic-spread-head {
+	border-bottom: 1px solid var(--rule);
+	color: var(--copy);
+}
+.ic-spread-head span {
+	font-size: var(--fs-xs);
+}
+.ic-spread-head span:nth-child(3) {
+	text-align: center;
+}
+.ic-spread-head span:first-child,
+.ic-spread-row span:first-child {
+	text-align: left;
+}
+.ic-spread-row strong,
+.ic-spread-row b {
+	font-weight: var(--fw-medium);
+}
+.ic-spread-row[data-position='below'] {
+	--bar: var(--gold-ui);
+}
+.ic-spread-row[data-position='above'] {
+	--bar: var(--positive);
+}
+.ic-spread-row b {
+	color: var(--bar);
+}
+.ic-spread-track {
+	position: relative;
+	display: block;
+	height: 8px;
+	background: var(--inset);
+}
+.ic-spread-track::before {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: -6px;
+	bottom: -6px;
+	z-index: 1;
+	width: 1px;
+	background: var(--sheet);
+}
+.ic-spread-track i {
+	position: absolute;
+	height: 100%;
+	background: var(--bar);
+}
+[data-position='above'] .ic-spread-track i {
+	left: 50%;
+	transform-origin: left;
+}
+[data-position='below'] .ic-spread-track i {
+	right: 50%;
+	transform-origin: right;
+}
+[data-position='unavailable'] .ic-spread-track {
+	visibility: hidden;
+}
+.ic-spread small {
+	display: block;
+	font-size: var(--fs-xs);
+	line-height: 1.5;
+	color: var(--copy);
+	margin-top: 5px;
+}
+
+/* The rail spans the full build budget. Each colour keys a row of the loan table. */
+.ic-debt-limit {
+	margin-bottom: 8px;
+	padding: 14px 0;
+	border-block: 1px solid var(--ix-line);
+}
+.ic-debt-limit p {
+	font-size: var(--fs-md);
+}
+.ic-cap-track {
+	display: flex;
+	position: relative;
+	margin: 14px 0 12px;
+	height: 12px;
+	background: var(--ix-line);
+}
+.ic-cap-track > i {
+	flex-shrink: 0;
+}
+.ic-cap-track b {
+	position: absolute;
+	top: -5px;
+	bottom: -5px;
+	width: 2px;
+	transform: translateX(-1px);
+	background: var(--ix-ink);
+}
+.ic-cap-track .contracted,
+.ic-cap-swatch.contracted {
+	background: var(--ix-green);
+}
+.ic-cap-track .merchant,
+.ic-cap-swatch.merchant {
+	background: var(--ix-gold);
+}
+.ic-cap-swatch {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 6px;
+}
+.ic-cap-key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px 20px;
+	color: var(--ix-body);
+	font-size: var(--fs-sm);
+	font-variant-numeric: tabular-nums;
+}
+.ic-cap-key span:first-child {
+	font-weight: var(--fw-bold);
+}
+.ic-cap-key span:nth-child(2)::before {
+	content: '';
+	display: inline-block;
+	width: 2px;
+	height: 12px;
+	margin-right: 6px;
+	vertical-align: middle;
+	background: var(--ix-ink);
+}
+.ix-market-page .ix-source-meta {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+}
+.ic-sources .ix-source-list {
+	border-bottom: 1px solid var(--ix-line);
+	padding-bottom: 12px;
+	margin: 0;
+}
+.ic-sources .ix-source-list summary {
+	font-size: var(--fs-md);
+	padding: 12px 0 4px;
+	color: var(--ix-ink);
+}
+.ic-sources [data-evidence-group='check'] summary {
+	color: var(--ix-risk);
+}
+.ic-sources .ix-source-list > a {
+	font-size: var(--fs-sm);
+	overflow-wrap: anywhere;
+}
+.ic-sources .ix-source-list > a small {
+	max-width: 36%;
+	text-align: right;
+	white-space: normal;
+	font-size: var(--fs-xs);
+}
+.ic-sources + .ix-actions {
+	margin-top: 20px;
+}
+.ix-market-page .ix-section {
+	padding-block: clamp(28px, 3.8vw, 52px);
+}
+@keyframes ic-draw {
+	from {
+		transform: scaleX(0);
+	}
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+	.ic-spread-track i {
+		animation: ic-draw 0.52s cubic-bezier(0.2, 0.62, 0.35, 1) both;
+	}
+	.ic-play-option {
+		transition:
+			background-color 0.2s,
+			border-color 0.2s;
+	}
+	@supports (animation-timeline: view()) {
+		.ic-cap-track i,
+		.ic-income-track span {
+			transform-origin: left;
+			animation: ic-draw linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 100%;
+		}
+	}
+}
+@media (max-width: 1050px) {
+	.ic-spread {
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+}
+@media (max-width: 720px) {
+	.ix-market-page .ix-decision-panel .ix-decision-strip {
+		gap: 12px;
+	}
+	.ix-market-page .ix-decision-panel [data-strip-element='call'],
+	.ix-market-page .ix-decision-panel [data-strip-element='target'] {
+		flex: 1 1 100%;
+	}
+	.ix-market-page .ix-strip-item {
+		flex: 1 1 44%;
+	}
+	.ix-market-page .ix-strip-item small.fund-action {
+		font-size: var(--fs-body);
+	}
+	.ix-market-page .ix-strip-item dd,
+	.ix-market-page .ix-strip-item small {
+		font-size: var(--fs-xs);
+	}
+	.ix-market-page .ix-source-meta {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.ic-spread {
+		padding: 18px 14px;
+	}
+	.ic-spread-head,
+	.ic-spread-row {
+		grid-template-columns: 4.75em 3.8em minmax(0, 1fr) 5.5em;
+		gap: 4px;
+		font-size: var(--fs-xs);
+	}
+	.ic-spread-head span {
+		font-size: var(--fs-2xs);
+	}
+	.ic-sources .ix-source-list > a {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 3px 8px;
+	}
+	.ic-sources .ix-source-list > a small {
+		grid-row: 2;
+		max-width: none;
+		text-align: left;
+	}
+	.ic-sources .ix-source-list > a span:last-child {
+		grid-column: 2;
+		grid-row: 1/3;
+	}
+}
+@media print {
+	.ic-spread,
+	.ic-cap-track,
+	.ic-cap-swatch,
+	.ix-market-page .ix-decision-panel [data-strip-element='target'] {
+		print-color-adjust: exact;
+	}
+	.ic-spread {
+		break-inside: avoid;
+	}
+	.ic-spread .ix-text-link {
+		display: none;
+	}
+	.ic-funding-details::details-content {
+		content-visibility: visible;
+	}
+}
+
+.ic-primary-checks { margin-top: 6px; line-height: 1.6; }
+.ic-primary-checks summary { cursor: pointer; color: var(--ix-green); font-weight: var(--fw-medium); }
+.ic-primary-checks p { margin: 8px 0; }
+.ic-primary-checks a { display: block; margin: 6px 0; color: var(--ix-green); text-decoration: underline; text-underline-offset: 3px; }

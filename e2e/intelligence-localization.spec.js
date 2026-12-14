@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {newsTextPair,hasNewsTranslation} from '../src/news/localization.js';
 const snapshot=JSON.parse(readFileSync(new URL('../public/data/public/industry-news.json',import.meta.url)));
 test.beforeEach(async({page})=>{
-  await page.addInitScript(()=>localStorage.setItem('hub_lang','zh'));
+  await page.addInitScript(()=>sessionStorage.setItem('hub_lang','zh'));
   await page.route('**/data/public/industry-news.json',r=>r.fulfill({json:snapshot}));
 });
 test('all feed pages use matching Chinese translations and preserve unmatched source text',async({page},info)=>{

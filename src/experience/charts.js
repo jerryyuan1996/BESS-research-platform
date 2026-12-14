@@ -14,30 +14,28 @@ function s(tag, attrs = {}, ...children) {
 const text = (x, y, value, attrs = {}) => s('text', { x, y, ...attrs }, value);
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
-export function miniature(values) {
-	const max = Math.max(...values.map(Math.abs), 1);
-	return s(
-		'svg',
-		{
-			viewBox: '0 0 400 100',
-			class: 'ix-miniature',
-			role: 'img',
-			'aria-label': L(['Modelled annual operating cash flow', '模型年度经营现金流']),
-		},
-		s('line', { x1: 0, y1: 88, x2: 400, y2: 88, stroke: 'currentColor', opacity: '.18' }),
-		values.map((value, i) =>
-			s('rect', {
-				x: i * (400 / values.length) + 2,
-				y: 88 - (Math.max(0, value) / max) * 74,
-				width: (400 / values.length) * 0.64,
-				height: (Math.abs(value) / max) * 74,
-				rx: 2,
-				fill: 'currentColor',
-				opacity: 0.95 - i * (0.5 / values.length),
-			}),
-		),
-		text(0, 100, 'Y1'),
-		text(375, 100, `Y${values.length}`),
+/** Both cases share the fund's all-equity target. Negative IRRs extend left of zero. */
+export function hurdleChart(row) {
+	const target = row.econ.test?.target;
+	const cases = [
+		[['Base case', '基准情景'], row.econ.hold],
+		[['Downside', '下行情景'], row.investment?.bearHoldIRR],
+	].filter(([, value]) => finite(value));
+	if (!finite(target) || !cases.length) return null;
+	const values = cases.map(([, value]) => value);
+	const low = Math.min(0, target, ...values);
+	const range = Math.max(0, target, ...values) - low || 1;
+	const position = (v) => ((v - low) / range) * 100 + '%';
+	const rate = (v) => (v * 100).toFixed(2) + '%';
+	return h('figure', { class: 'brief-stress', style: '--target:' + position(target) + ';--zero:' + position(0) },
+		h('figcaption', {}, L(['All-equity hold IRR', '全股权持有回报率']),
+			h('span', {}, L(['Fund target ', '基金目标 ']), rate(target))),
+		cases.map(([label, value]) => h('div', { class: 'brief-stress-row' },
+			h('span', {}, L(label)),
+			h('div', { class: 'brief-rail', 'aria-hidden': 'true' },
+				h('i', { style: 'left:' + position(Math.min(0, value)) + ';width:' + Math.abs(value / range) * 100 + '%',
+					'data-negative': String(value < 0), class: value < target ? 'shortfall' : 'clears' })),
+			h('strong', {}, rate(value)))),
 	);
 }
 
@@ -48,66 +46,87 @@ export const MATRIX_BASIS = {
 };
 
 /* Plot frame in viewBox units. The inset keeps 0% and 100% dots clear of the frame. */
-const PLOT = { left: 58, right: 978, top: 46, bottom: 372, inset: 30 };
-const DOT = 7;
-const LABEL_HEIGHT = 15;
+const PLOT = { left: 58, top: 46, bottom: 372 };
+const DOT = 5;
+const LABEL_HEIGHT = 18;
 
 /* Label positions, nearest first: beside the dot, on a corner, above or below, then stepped away. */
-function labelSpots(cx, cy, width, leftFirst) {
+function* labelSpots(cx, cy, width, leftFirst) {
 	const sides = leftFirst ? [-1, 1] : [1, -1];
 	const box = (left, mid) => ({ left, right: left + width, top: mid - LABEL_HEIGHT / 2, bottom: mid + LABEL_HEIGHT / 2 });
 	const beside = (side, gap, mid) => box(side === 1 ? cx + gap : cx - gap - width, mid);
-	const spots = sides.map((side) => beside(side, 12, cy));
-	for (const side of sides) for (const up of [-1, 1]) spots.push(beside(side, 7, cy + up * 15));
-	for (const up of [-1, 1]) spots.push(box(cx - width / 2, cy + up * 18));
-	for (let step = 2; step <= 12; step++)
-		for (const up of [-1, 1]) for (const side of sides) spots.push(beside(side, 16, cy + up * step * 14));
-	return spots;
+	for (const side of sides) yield beside(side, 15, cy);
+	for (const side of sides) for (const up of [-1, 1]) yield beside(side, 7, cy + up * 15);
+	for (const up of [-1, 1]) yield box(cx - width / 2, cy + up * 18);
+	// Dense clusters also need lateral movement. Search outwards from the dot
+	// instead of forcing the last label back onto an occupied position.
+	for (let ring = 2; ring <= 22; ring++) {
+		for (let dx = 0; dx <= ring; dx++) {
+			const dy = (ring - dx) * 10;
+			for (const side of sides) {
+				yield beside(side, 15 + dx * 10, cy - dy);
+				if (dy) yield beside(side, 15 + dx * 10, cy + dy);
+			}
+		}
+	}
 }
 
-export function opportunityMatrix(rows, selected, onSelect, { basis = 'hold' } = {}) {
-	const value = (r) => r.econ[basis];
-	const dots = rows.filter((r) => finite(value(r)) && finite(r.econ.secured));
+export function opportunityMatrix(rows, selected, onSelect, { basis = 'hold', width = 1000, axis, gap } = {}) {
+	const value = gap || (r => r.econ[basis]);
+	const vertical = gap ? (basis === 'hold'
+		? ['All-equity IRR minus target (pp)', '全股权回报率减目标（百分点）']
+		: ['Levered IRR minus target (pp)', '杠杆后回报率减目标（百分点）']) : MATRIX_BASIS[basis].label;
+	const readReturn = v => gap ? (v > 0 ? '+' : '') + (100 * v).toFixed(2) + L([' pp', ' 点']) : returnPct(v);
+	const dots = rows.filter((r) => finite(value(r)) && finite(axis.value(r)));
 	const returns = dots.map((r) => value(r) * 100);
 	const low = Math.min(0, Math.floor(Math.min(...returns, 0) / 5) * 5);
-	const high = Math.max(10, Math.ceil(Math.max(...returns, 0) / 5) * 5);
-	const { left: PL, right: PR, top: PT, bottom: PB, inset } = PLOT;
-	const x = (v) => PL + inset + v * (PR - PL - inset * 2);
+	const high = Math.max(gap ? 5 : 10, Math.ceil(Math.max(...returns, 0) / 5) * 5);
+	const { left: PL, top: PT, bottom: PB } = PLOT;
+	const compact = width < 555, PR = width - (compact ? 8 : 22), inset = compact ? 17 : 30;
+	const x = (v) => PL + inset + v / axis.ticks.at(-1) * (PR - PL - inset * 2);
 	const y = (v) => PB - ((v * 100 - low) / (high - low)) * (PB - PT);
 	const svg = s('svg', {
-		viewBox: '0 0 1000 432',
-		class: 'ix-matrix-svg',
+		viewBox: '0 0 ' + width + ' 432',
+		class: 'ix-matrix-svg', 'data-axis': axis.kind, 'data-y-axis': gap ? 'gap' : 'irr',
 		role: 'group',
 		'aria-label': L([
-			'Global opportunity matrix. Filled dots meet the selected return target; hollow dots fall below it. Select a market with Enter or Space.',
-			'全球机会矩阵。实心圆达到所选回报目标，空心圆未达到。按回车或空格选择市场。',
+			L(axis.title) + '. Global opportunity matrix. Filled dots meet the selected return target. Hollow dots fall below it. Select a market with Enter or Space.',
+			L(axis.title) + '。全球机会矩阵。实心圆达到所选回报目标，空心圆未达到。按回车或空格选择市场。',
 		]),
 	});
+	if (axis.band) {
+		const [lo, hi] = axis.band, end = Math.min(hi, axis.ticks.at(-1));
+		if (lo < end) svg.append(s('rect', {
+			class: 'entry-band', x: x(lo), y: PT, width: x(end) - x(lo), height: (gap ? y(0) : PB) - PT,
+		}));
+	}
 	const yTicks = [],
 		xTicks = [];
 	for (let tick = low; tick <= high; tick += 5) {
 		const at = y(tick / 100),
-			label = text(PL - 10, at + 4, `${tick}%`, { 'text-anchor': 'end' });
+			label = text(PL - 10, at + 4, gap ? (tick > 0 ? '+' : '') + tick : `${tick}%`, { 'text-anchor': 'end' });
 		yTicks.push({ at, label });
 		svg.append(
 			s('line', { x1: PL, y1: at, x2: PR, y2: at, class: tick === 0 ? 'ix-grid-line ix-grid-base' : 'ix-grid-line' }),
 			label,
 		);
 	}
-	for (let i = 0; i <= 4; i++) {
-		const at = x(i / 4),
-			label = text(at, PB + 20, `${i * 25}%`, { 'text-anchor': 'middle' });
+	for (const tick of axis.ticks) {
+		const at = x(tick),
+			label = text(at, PB + 20, axis.tick(tick), { 'text-anchor': 'middle' });
 		xTicks.push({ at, label });
 		svg.append(s('line', { x1: at, y1: PB, x2: at, y2: PB + 5, class: 'ix-grid-line ix-grid-base' }), label);
 	}
 	svg.append(
-		text(14, 22, L(MATRIX_BASIS[basis].label), { class: 'ix-chart-axis' }),
-		text((PL + PR) / 2, PB + 46, L(['Modelled fixed revenue share', '模型固定收入占比']), {
+		text(14, 22, L(vertical), { class: 'ix-chart-axis' }),
+		text((PL + PR) / 2, PB + 46, L(axis.title), {
 			'text-anchor': 'middle',
 			class: 'ix-chart-axis',
 		}),
-		text(PL, PB + 46, L(['← Market-priced', '← 市场化收入']), { class: 'ix-chart-cue' }),
-		text(PR, PB + 46, L(['Fixed →', '固定收入 →']), { 'text-anchor': 'end', class: 'ix-chart-cue' }),
+		...(compact || axis.kind !== 'fixed' ? [] : [
+			text(PL, PB + 46, L(['← Market-priced', '← 市场化收入']), { class: 'ix-chart-cue' }),
+			text(PR, PB + 46, L(['Fixed →', '固定收入 →']), { 'text-anchor': 'end', class: 'ix-chart-cue' }),
+		]),
 	);
 
 	// The selected market reads off both axes: one guide, drawn beneath every dot.
@@ -122,16 +141,16 @@ export function opportunityMatrix(rows, selected, onSelect, { basis = 'hold' } =
 	};
 	const showGuide = (row) => {
 		const plotted = row && dots.includes(row),
-			cx = plotted ? x(row.econ.secured) : NaN,
+			cx = plotted ? x(axis.value(row)) : NaN,
 			cy = plotted ? y(value(row)) : NaN;
 		if (plotted) {
-			const returnLabel = returnPct(value(row)),
-				shareLabel = share(row.econ.secured);
+			const returnLabel = readReturn(value(row)),
+				shareLabel = axis.read(row);
 			guide.replaceChildren(
 				s('line', { x1: PL, y1: cy, x2: cx, y2: cy }),
 				s('line', { x1: cx, y1: cy, x2: cx, y2: PB }),
-				...chip(PL - 6 - (returnLabel.length * 6.5 + 10), cy, returnLabel),
-				...chip(cx - (shareLabel.length * 6.5 + 10) / 2, PB + 16, shareLabel),
+				...chip(Math.max(0, PL - 6 - (returnLabel.length * 6.5 + 10)), cy, returnLabel),
+				...chip(Math.min(width - (shareLabel.length * 6.5 + 10), cx - (shareLabel.length * 6.5 + 10) / 2), PB + 16, shareLabel),
 			);
 		} else guide.replaceChildren();
 		// A tick label under a value chip steps aside rather than showing through it.
@@ -152,8 +171,8 @@ export function opportunityMatrix(rows, selected, onSelect, { basis = 'hold' } =
 	// Labels sit beside their dot. A leader line appears only where crowding pushes one away.
 	const occupied = dots.map((row) => ({
 		id: row.id,
-		left: x(row.econ.secured) - DOT - 2,
-		right: x(row.econ.secured) + DOT + 2,
+		left: x(axis.value(row)) - DOT - 2,
+		right: x(axis.value(row)) + DOT + 2,
 		top: y(value(row)) - DOT - 2,
 		bottom: y(value(row)) + DOT + 2,
 	}));
@@ -174,18 +193,18 @@ export function opportunityMatrix(rows, selected, onSelect, { basis = 'hold' } =
 			const status = L(meets ? ['Meets target', '达到目标'] : ['Below target', '低于目标']);
 			const label = L(row.market.manifest.shortName);
 			const description =
-				`${L(marketName(row))} · ${L(MATRIX_BASIS[basis].label)} ${returnPct(row.econ[basis])} · ${status} · ${share(row.econ.secured)}` +
+				`${L(marketName(row))} · ${L(vertical)} ${readReturn(value(row))} · ${status} · ${L(axis.title)} ${axis.read(row)}` +
 				(qualifier ? ' · ' + L(QUALIFIER_LABEL[qualifier]) : '');
 			const point = s('g', {
 				class: `ix-point ${row.call} ${qualifier ? 'ix-qualified-' + qualifier : ''} ${row.id === selected ? 'selected' : ''}`,
 				role: 'button',
 				tabindex: 0,
-				'data-market': row.id,
+				'data-market': row.id, 'data-fit': String(axis.fits(row)),
 				'data-meets-target': String(meets),
 				'aria-label': description,
 				'aria-pressed': String(row.id === selected),
 			});
-			const cx = x(row.econ.secured),
+			const cx = x(axis.value(row)),
 				cy = y(value(row));
 			// The halo is the pointer target and the selection ring; the dot itself never changes size.
 			point.append(
@@ -194,14 +213,18 @@ export function opportunityMatrix(rows, selected, onSelect, { basis = 'hold' } =
 				s('title', {}, description),
 			);
 			// Conservative character widths cover both English and Chinese at 13px.
-			const width = [...label].reduce((n, c) => n + (/[^\x00-\x7f]/.test(c) ? 14 : 8), 0);
-			const spots = labelSpots(cx, cy, width, cx > (PL + PR) / 2 + 220);
-			const box = spots.find((spot) => free(spot, row.id)) || spots[0];
+			const labelWidth = [...label].reduce((n, c) => n + (/[^\x00-\x7f]/.test(c) ? 14 : 8), 3);
+			const spots = labelSpots(cx, cy, labelWidth, cx > (PL + PR) / 2 + (compact ? 24 : 220));
+			let box;
+			for (const spot of spots) {
+				box ??= spot;
+				if (free(spot, row.id)) { box = spot; break; }
+			}
 			occupied.push(box);
 			const nearX = Math.max(box.left, Math.min(box.right, cx)),
 				nearY = Math.max(box.top, Math.min(box.bottom, cy)),
 				gap = Math.hypot(nearX - cx, nearY - cy);
-			if (gap > 17) {
+			if (gap > 19) {
 				const ux = (nearX - cx) / gap,
 					uy = (nearY - cy) / gap;
 				point.append(
@@ -215,16 +238,13 @@ export function opportunityMatrix(rows, selected, onSelect, { basis = 'hold' } =
 					}),
 				);
 			}
-			point.append(text(box.left, box.top + 11.5, label, { 'text-anchor': 'start', class: 'ix-point-label' }));
+			point.append(text(box.left, box.top + LABEL_HEIGHT / 2 + 4, label, { 'text-anchor': 'start', class: 'ix-point-label' }));
 			const choose = () => {
 				deselect();
 				point.classList.add('selected');
 				point.setAttribute('aria-pressed', 'true');
 				showGuide(row);
 				onSelect(row);
-				document
-					.querySelectorAll('[data-market-row]')
-					.forEach((tr) => tr.classList.toggle('is-selected', tr.dataset.marketRow === row.id));
 			};
 			point.addEventListener('click', choose);
 			point.addEventListener('keydown', (e) => {
@@ -355,7 +375,8 @@ export function revenueWaterfall(bridge, currency = 'USD') {
 }
 
 export function revenueBar(row) {
-	const fixed = Math.max(0, Math.min(100, (row.econ.secured || 0) * 100));
+	if (!finite(row.econ.secured)) return null;
+	const fixed = Math.max(0, Math.min(100, row.econ.secured * 100));
 	return h(
 		'div',
 		{

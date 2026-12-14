@@ -1,0 +1,70 @@
+/* Connect the current market to its dispatch exercise. Keep the two
+   actions visible before and during the revenue chapter. */
+@media screen {
+	.ix-market-page .market-panorama img {
+		mask-image: linear-gradient(90deg, transparent, #000 13%, #000 92%, transparent);
+	}
+
+	.ix-market-page .ix-market-controls a.storage-open {
+		color: var(--on-warm) !important;
+		background: var(--warm-key);
+		border-color: var(--mn-lights);
+		min-height: 44px;
+		gap: 8px;
+		line-height: 1.35;
+	}
+	.ix-market-page .ix-market-controls a.storage-open:hover {
+		background: #ffe2b7;
+		border-color: var(--gold-ui);
+	}
+	.ix-market-page a.storage-inline {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 24px;
+		padding: 18px 24px;
+		margin: 0 0 18px;
+		border-radius: var(--r-xs);
+		background: var(--mn-panel);
+		color: var(--mn-ink);
+		text-decoration: none;
+		line-height: 1.45;
+	}
+	.strategy-question { font-size: var(--fs-md); text-wrap: pretty; }
+	.strategy-question small {
+		display: block;
+		font-size: var(--fs-2xs);
+		color: var(--mn-muted);
+		margin-bottom: 5px;
+	}
+	.strategy-action {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		flex-shrink: 0;
+		color: var(--mn-lights);
+		font-weight: var(--fw-medium);
+		font-size: var(--fs-sm);
+	}
+	.ix-market-page a.storage-inline:is(:hover, :focus-visible) .strategy-action {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.ix-market-page a.storage-open::after,
+	.strategy-action::after {
+		content: '→';
+		font-size: var(--fs-lg);
+		line-height: 1;
+	}
+	@media (max-width: 720px) {
+		.ix-market-page a.storage-inline {
+			padding: 15px 16px;
+			align-items: flex-start;
+			flex-direction: column;
+		}
+		.strategy-action { align-self: stretch; justify-content: space-between; }
+	}
+}
+@media print {
+	.ix-market-page a.storage-inline { display: none; }
+}

@@ -3,7 +3,7 @@ import { mkdir } from 'node:fs/promises';
 
 test.beforeEach(async ({ page }) => {
   await page.route(/^https:\/\//, route => route.abort());
-  await page.addInitScript(() => localStorage.setItem('hub_lang', 'zh'));
+  await page.addInitScript(() => sessionStorage.setItem('hub_lang', 'zh'));
 });
 
 async function visit(page) {

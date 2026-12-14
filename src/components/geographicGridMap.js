@@ -1,3 +1,4 @@
+import { displayTransmission } from './transmissionStatus.js';
 import { geoMercator, geoPath } from 'd3-geo';
 import { transmissionSegments } from './transmissionGeometry.js';
 import { h } from '../utils/dom.js';
@@ -195,6 +196,8 @@ export function renderGeographicGridMap(parent, dataIn){
      with `compact:true` and must stay exactly as it was — a small orientation
      map that a reader glances at, not one they navigate. */
   const interactive = !data.compact;
+  const nightMap = interactive && parent.classList.contains('market-overview-map');
+  let lighting;
   const view = { zoom:1, x:0, y:0 };
   /* The map is built detached and attached at the end — the overview map is even
      built into a card that is attached later still. So "not connected" only
@@ -205,6 +208,7 @@ export function renderGeographicGridMap(parent, dataIn){
   const applyView = () => {
     viewport.setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.zoom})`);
     svg.setAttribute('data-zoom', view.zoom.toFixed(2));
+    lighting?.place();
   };
 
   const boundaryFeatures = normalizedBoundary.type === 'FeatureCollection' ? normalizedBoundary.features : [normalizedBoundary];
@@ -227,7 +231,7 @@ export function renderGeographicGridMap(parent, dataIn){
     h('span', {}, h('i', { class:'geo-symbol node' }), L(['Node','节点'])),
     h('span', {}, h('i', { class:'geo-symbol generation' }), L(['Generation','发电'])),
     h('span', {}, h('i', { class:'geo-symbol load' }), L(['Demand','负荷'])),
-    h('span', {}, h('i', { class:'geo-symbol route' }), L(['Network path','网络路径'])),
+    h('span', { class:'geo-route-key' }, h('i', { class:'geo-symbol route' }), L(['Indicative corridor','示意通道'])),
     hasPlanLayer
       ? h('span', {}, h('i', { class:'geo-symbol plan' }), L(['Planned build','规划建设']))
       : null,
@@ -327,6 +331,7 @@ export function renderGeographicGridMap(parent, dataIn){
        class moves, the selector follows it, and the panel is rebuilt because its
        content is the only thing that actually differs. */
     applySelection();
+    labelSelection();
     renderSelector();
     renderDetail();
   }
@@ -430,10 +435,20 @@ export function renderGeographicGridMap(parent, dataIn){
         d:path(line),
         'data-id':route.id,
       });
+      if (nightMap && ['rto-capacity', 'reg-footprint', 'no-external-tie'].includes(route.id)) {
+        routePath.classList.add('geo-footprint');
+      }
       routePath.append(appendText(svgEl('title'), isPlan
         ? `${L(route.name)} — ${L(route.planStatus || route.note)}`
         : `${L(route.name)} — ${L(route.note)}`));
       bindSelectable(routePath, route.id);
+      if (nightMap) {
+        // The visible thread is delicate. Keep an independent stroke target.
+        const hit = svgEl('path', { class:'geo-route-hit', d:routePath.getAttribute('d') });
+        hit.append(routePath.firstChild.cloneNode(true));
+        bindSelectable(hit, route.id);
+        routeLayer.append(hit);
+      }
       routeLayer.append(routePath);
     }
   }
@@ -468,7 +483,9 @@ export function renderGeographicGridMap(parent, dataIn){
         ['start', false], ['end', false], ['start', true], ['end', true],
         ['middle', false], ['middle', true]];
 
-      const text = appendText(svgEl('text', { class:`geo-point-label ${item.kind}` }), L(item.name));
+      const name = L(item.name);
+      const label = nightMap && name.length > 12 ? name.split(/\s*—\s*/)[0] : name;
+      const text = appendText(svgEl('text', { class:`geo-point-label ${item.kind}`, 'data-point':item.id }), label);
       labelLayer.append(text);
 
       let box = null;
@@ -556,7 +573,7 @@ export function renderGeographicGridMap(parent, dataIn){
     if (group.childElementCount) return 0;
 
     const band = transmissionSegments({
-      lines, substations, backboneFloor, project:projection, cache:linePaths,
+      lines, substations, backboneFloor, project:projection, cache:linePaths, dots:nightMap,
     });
 
     const fragment = document.createDocumentFragment();
@@ -572,6 +589,7 @@ export function renderGeographicGridMap(parent, dataIn){
     }
     /* One insertion for the whole band: one style pass, not one per segment. */
     if (fragment.childNodes.length) group.append(fragment);
+    lighting?.refresh();
     return band.subpaths;
   }
 
@@ -586,7 +604,7 @@ export function renderGeographicGridMap(parent, dataIn){
     fetch(data.transmissionManifest)
       .then(response => (response.ok ? response.json() : null))
       .then(manifest => {
-        if (!manifest?.bands?.length) return;
+        if (!manifest?.bands?.length || manifest.marketId !== data.marketId) return;
         if (gone()) return;                            // the reader has left the page
         bandState.manifest = manifest;
         /* Where the backbone ends. With three bands — Italy's 380 / 220 / 132–150
@@ -629,13 +647,15 @@ export function renderGeographicGridMap(parent, dataIn){
         fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null)))
         .then(parts => {
           if (gone()) return;             // navigated away mid-flight
-          if (parts.some(part => !part)){
+          const incomplete = parts.some(part => !part || part.marketId !== data.marketId ||
+            part.band !== band.band || part.fetchedAt !== manifest.fetchedAt || !Array.isArray(part.lines));
+          if (incomplete || parts.reduce((n,part) => n + part.lines.length, 0) !== band.lines){
             bandState.loaded.delete(key);
             bandState.failed.add(key);
             return;
           }
           drawBand(key, {
-            lines:parts.flatMap(part => part.lines || []),
+            lines:parts.flatMap(part => part.lines).filter(line => displayTransmission(data.marketId, line)),
             substations:parts.flatMap(part => part.substations || []),
             backboneFloor:bandState.backboneFloor ?? 0,
           });
@@ -703,6 +723,7 @@ export function renderGeographicGridMap(parent, dataIn){
       const title = appendText(svgEl('title'), `${L(item.name)} — ${L(item.subtype)}`);
       group.append(title);
       const scale = item.size || 1;
+      if (nightMap) group.append(svgEl('circle', { class:'geo-marker-hit', r:11 * scale }));
       if (item.kind === 'node'){
         group.append(
           svgEl('circle', { class:'marker-halo', r:10 * scale }),
@@ -723,17 +744,24 @@ export function renderGeographicGridMap(parent, dataIn){
       markerNodes.push({ node:group, x, y });
       pointLayer.append(group);
 
-      if (item.label && !selected) pendingLabels.push({ item, x, y });
-
-      if (selected){
-        labelLayer.append(appendText(svgEl('text', {
-          class:'geo-selected-label',
-          x:x + 10,
-          y:y - 12,
-        }), L(item.name)));
-      }
+      if (item.label) pendingLabels.push({ item, x, y });
     }
     placeLabels(pendingLabels);
+    labelSelection();
+  }
+
+  function labelSelection() {
+    labelLayer.querySelector('.geo-selected-label')?.remove();
+    const active = visiblePoints().find(item => item.id === state.selectedId);
+    const projected = active && projection(active.coord);
+    for (const label of labelLayer.querySelectorAll('.geo-point-label')) {
+      label.style.display = label.dataset.point === active?.id ? 'none' : '';
+    }
+    if (projected) labelLayer.append(appendText(svgEl('text', {
+      class:'geo-selected-label', 'data-point':active.id,
+      x:projected[0] + 10,
+      y:projected[1] - 12,
+    }), L(active.name)));
   }
 
   function renderContext(){
@@ -920,6 +948,7 @@ export function renderGeographicGridMap(parent, dataIn){
     renderRoutes();
     renderPoints();
     renderProjects();
+    lighting?.refresh();
     renderSelector();
     renderDetail();
   }
@@ -1019,9 +1048,10 @@ export function renderGeographicGridMap(parent, dataIn){
 
   const svgPoint = (event) => {
     const rect = svg.getBoundingClientRect();
+    const scale = Math.min(rect.width / W, rect.height / H);
     return [
-      (event.clientX - rect.left) / rect.width * W,
-      (event.clientY - rect.top) / rect.height * H,
+      W / 2 + (event.clientX - rect.left - rect.width / 2) / scale,
+      H / 2 + (event.clientY - rect.top - rect.height / 2) / scale,
     ];
   };
 
@@ -1065,8 +1095,9 @@ export function renderGeographicGridMap(parent, dataIn){
     svg.addEventListener('pointermove', (event) => {
       if (!dragging) return;
       const rect = svg.getBoundingClientRect();
-      const dx = (event.clientX - from[0]) / rect.width * W;
-      const dy = (event.clientY - from[1]) / rect.height * H;
+      const scale = Math.min(rect.width / W, rect.height / H);
+      const dx = (event.clientX - from[0]) / scale;
+      const dy = (event.clientY - from[1]) / scale;
       if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
       setView({ x:origin[0] + dx, y:origin[1] + dy });
     });
@@ -1116,6 +1147,14 @@ export function renderGeographicGridMap(parent, dataIn){
   parent.append(root);
   attached = true;
   update();
+  if (nightMap) {
+    // Imagery is optional. Every layer and control already works if it fails.
+    import('./gridIllumination.js').then(({ illuminate }) => {
+      if (gone()) return;
+      lighting = illuminate({ data, state, svg, svgEl, projection, path, view, mapPane,
+        viewport, baseLayer, routeLayer, legend, transmissionLayer, bandState });
+    }).catch(() => {});
+  }
   if(interactive && ['pjm','ercot','caiso'].includes(data.marketId)){
     void import('../projects/mapMarkers.js').then(module=>{
       if(gone())return;drawProjectMarkers=module.renderProjectMarkers;
