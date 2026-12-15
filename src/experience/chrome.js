@@ -66,14 +66,14 @@ export function resourcePage(container, { page, title = RESOURCE_TITLES[page], s
 export function marketPlaySearch() {
 	return new URLSearchParams(location.search).get('play') === 'nem-sub5' ? '?play=nem-sub5' : '';
 }
-export function siteHeader(active = 'home') {
+export function siteHeader(active = 'home', atlasMenu = null) {
 	const marketPath = active === 'market' ? window.location.pathname.split('/').slice(0, 3).join('/') : '/returns';
 	const nav = h(
 		'nav',
 		{ class: 'ix-nav', id: 'ix-primary-nav', 'aria-label': L(['Main navigation', '主导航']) },
 		link(
 			'/',
-			['Investment framework', '投资框架'],
+			['Market atlas', '全球地图'],
 			active === 'home' ? 'is-active' : '',
 			active === 'home' ? { 'aria-current': 'page' } : {},
 		),
@@ -147,7 +147,7 @@ export function siteHeader(active = 'home') {
 			h(
 				'div',
 				{ class: 'ix-header-actions' },
-				themeButton(app.lang),
+				atlasMenu ?? themeButton(app.lang),
 				h(
 					'button',
 					{

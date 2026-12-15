@@ -90,7 +90,7 @@ export async function renderOutlookMethodology(host) {
     heading, coverage,
     h('table', { class: 'conclusion-table', 'aria-labelledby': 'market-question-title' },
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, L(['Market', '市场'])), h('th', { scope: 'col' }, L(['Conclusion', '结论'])))), body),
-    link('/#investment-logics', ['Read the framework on the homepage', '回到首页查看七个问题'], 'ix-text-link')));
+    link('/', ['Explore the market atlas', '打开全球市场地图'], 'ix-text-link')));
   const anchors = ['#market-conclusions', '#outlook-matrix'];
   if (anchors.includes(window.location.hash)) requestAnimationFrame(() => {
     if (host.isConnected && anchors.includes(window.location.hash)) host.scrollIntoView({ block: 'start' });

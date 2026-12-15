@@ -55,8 +55,8 @@ export function updateLocation(tab, zh, product, scenario) {
 				? '返回市场投资分析'
 				: 'Back to market brief'
 			: zh
-				? '返回全球储能投资框架'
-				: 'Back to the investment framework',
+				? '返回全球储能投资地图'
+				: 'Back to the market atlas',
 	);
 	if (location.href !== url.href) history.replaceState(null, '', url);
 }

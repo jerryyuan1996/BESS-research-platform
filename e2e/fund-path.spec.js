@@ -17,12 +17,11 @@ test('the fund comparison follows the selected project and language', async ({ p
     await expect(links.first()).toHaveAttribute('href', /^https:\/\//);
     await expect(page.locator('#case-check .ix-text-link')).toHaveAttribute('href', /\?play=/);
   }
-  const question = page.locator('#framework-L4');
-  await question.locator('summary').click();
-  await expect(question).toHaveJSProperty('open', true);
+  await page.locator('.fund-reading summary').click();
+  await expect(page.locator('.fund-reading p')).toBeVisible();
   await page.locator('.ix-language').click();
   await expect(page.locator('#case-check')).toContainText('芬兰');
-  await expect(question).toHaveJSProperty('open', true);
+  await expect(page.locator('.orbit-map')).toHaveAttribute('data-orbit','fi');
   await expect(page.locator('.fund-reading summary')).toContainText('怎么看');
   await page.locator('#case-check .ix-text-link').click();
   await expect(page).toHaveURL(/\/markets\/finland\?play=fi-toll-2h/);
