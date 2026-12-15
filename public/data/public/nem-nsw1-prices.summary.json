@@ -14,10 +14,10 @@
     "licenceUrl": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
     "attribution": "Source: Australian Energy Market Operator, regional reference prices from NEMWEB DISPATCHIS."
   },
-  "fetchedAt": "2026-12-13T21:53:12.424Z",
+  "fetchedAt": "2026-12-15T02:03:00.650Z",
   "coverage": {
-    "from": "2025-12-10T14:00:00.000Z",
-    "to": "2026-12-12T13:55:00.000Z",
+    "from": "2025-12-11T14:00:00.000Z",
+    "to": "2026-12-13T13:55:00.000Z",
     "resolution": "PT5M",
     "points": 105675
   },
@@ -35,28 +35,28 @@
     "points": 104832,
     "coverageDays": 364,
     "pointsPerHour": 12,
-    "mean": 82.19,
-    "median": 76.67,
-    "stdev": 253.27,
+    "mean": 82.37,
+    "median": 76.78,
+    "stdev": 253.28,
     "p5": 0,
-    "p95": 150.01,
-    "negativeHoursPct": 0.04774305555555555,
+    "p95": 150.13,
+    "negativeHoursPct": 0.047323336385836384,
     "spreadMean": 120.77,
     "spreadMedian": 82.84,
     "spreadP25": 62.33,
     "spreadP75": 107.55,
     "spreadDays": 364,
-    "chargeMean": 30.67,
-    "dischargeMean": 151.44,
+    "chargeMean": 30.87,
+    "dischargeMean": 151.65,
     "durationHours": 4
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 114355,
-    "marginPerCycle": 461.42,
+    "revenuePerMW": 114327,
+    "marginPerCycle": 461.3,
     "inputs": {
-      "chargeMean": 30.670452898351638,
-      "dischargeMean": 151.4367339835165,
+      "chargeMean": 30.874460600389185,
+      "dischargeMean": 151.64896892113094,
       "durationHours": 4,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
@@ -70,16 +70,6 @@
     ]
   },
   "daily": [
-    {
-      "d": "2025-12-13",
-      "n": 288,
-      "mean": 66.66,
-      "min": -13.33,
-      "max": 599.99,
-      "spread": 138.99,
-      "charge": -6.98,
-      "discharge": 132
-    },
     {
       "d": "2025-12-14",
       "n": 288,
@@ -3709,26 +3699,36 @@
       "spread": 225.28,
       "charge": 66.98,
       "discharge": 292.25
+    },
+    {
+      "d": "2026-12-13",
+      "n": 288,
+      "mean": 132.67,
+      "min": 51.57,
+      "max": 262.68,
+      "spread": 141.98,
+      "charge": 67.28,
+      "discharge": 209.26
     }
   ],
   "sourceSnapshot": {
     "file": "nem-nsw1-prices.json",
-    "contentChecksum": "sha256:890082a027e1fed1f706879643bf4650a0ed14d494f4c6e416fee7e7744217ef",
+    "contentChecksum": "sha256:cca88e5f09b62c33200af8f651390ab3963d49a4c874c016c1138c363f10e8bd",
     "points": 105675
   },
   "dispatch": {
     "region": "NSW1",
     "calendar": "AEST UTC+10",
     "completeDays": 364,
-    "underReviewAtIssue": 5301
+    "underReviewAtIssue": 5310
   },
   "storageTariffs": {
     "essential": {
       "status": "observed-prices",
       "days": 364,
-      "from": "2025-12-13",
-      "to": "2026-12-12",
-      "merchantPerMWYear": 112215.08292621927,
+      "from": "2025-12-14",
+      "to": "2026-12-13",
+      "merchantPerMWYear": 112261.89717982624,
       "variableNetworkPerMWYear": -293.01122882326007,
       "fixedPerMWYear": 2225.0318888888887,
       "demandPerMWYearAtUnity": 267580.6305882352,
@@ -3749,10 +3749,10 @@
     "endeavour": {
       "status": "observed-prices",
       "days": 364,
-      "from": "2025-12-13",
-      "to": "2026-12-12",
-      "merchantPerMWYear": 112248.25617030868,
-      "variableNetworkPerMWYear": -45470.81619823322,
+      "from": "2025-12-14",
+      "to": "2026-12-13",
+      "merchantPerMWYear": 112295.07042391565,
+      "variableNetworkPerMWYear": -45470.8161982332,
       "fixedPerMWYear": 6866.055555555557,
       "demandPerMWYearAtUnity": 108320.88,
       "needsPowerFactor": true,
@@ -3763,6 +3763,6 @@
       "durationHours": 4
     }
   },
-  "contentChecksum": "sha256:c8ac3a3016745b4285be68fbcb542d37a7d6e1c3aad9bf284ce77ac3f33c3911",
-  "summaryChecksum": "sha256:c3b328d914c4bb503186a6b4996c1c8301a417575706ecd8d75a7ff21df9b738"
+  "contentChecksum": "sha256:27e18bb17afd12eb9a481fc014cc88c242f0cf410d7cf33f6b38f706392848f6",
+  "summaryChecksum": "sha256:8eb7c10399bde6aa2d036f81a806462797844b9828ca3408866bf4e326bf13ea"
 }

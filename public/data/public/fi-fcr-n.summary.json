@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-13T21:53:19.142Z",
+  "fetchedAt": "2026-12-15T02:03:12.735Z",
   "coverage": {
-    "from": "2025-12-13T22:00:00.000Z",
-    "to": "2026-12-14T20:00:00.000Z",
+    "from": "2025-12-15T03:00:00.000Z",
+    "to": "2026-12-15T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8783
+    "points": 8780
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,28 +32,8 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-13",
-      "n": 2,
-      "mean": 5.24,
-      "min": 5.22,
-      "max": 5.27,
-      "spread": 5.24,
-      "charge": null,
-      "discharge": 5.24
-    },
-    {
-      "d": "2025-12-14",
-      "n": 24,
-      "mean": 4.99,
-      "min": 4.79,
-      "max": 5.27,
-      "spread": 4.99,
-      "charge": null,
-      "discharge": 4.99
-    },
-    {
       "d": "2025-12-15",
-      "n": 24,
+      "n": 21,
       "mean": 5.07,
       "min": 4.79,
       "max": 5.27,
@@ -3693,19 +3673,29 @@
     },
     {
       "d": "2026-12-14",
-      "n": 21,
-      "mean": 16.54,
-      "min": 8,
+      "n": 24,
+      "mean": 16.71,
+      "min": 5.73,
       "max": 32.33,
-      "spread": 16.54,
+      "spread": 16.71,
       "charge": null,
-      "discharge": 16.54
+      "discharge": 16.71
+    },
+    {
+      "d": "2026-12-15",
+      "n": 23,
+      "mean": 6.17,
+      "min": 5.29,
+      "max": 8,
+      "spread": 6.17,
+      "charge": null,
+      "discharge": 6.17
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:f0bb602b5a56da2e7a9072dde5b3cc35c1910b15681527ad5a5efa0d40f65030",
-    "points": 8783
+    "contentChecksum": "sha256:8998a4abb9605a597e2b49eb842d63856964abcce453e42af88d9837adc73d95",
+    "points": 8780
   },
-  "summaryChecksum": "sha256:0aceb2dd6cbebcd9060ecd79bbc8f23c491ba173a67dc38044221720f444ccff"
+  "summaryChecksum": "sha256:0457a7f7e38f040ef54d3c27c165c75046e912b7f490d08152de78f46b79c126"
 }

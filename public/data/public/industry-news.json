@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-12T22:25:20.399Z",
+  "fetchedAt": "2026-12-15T02:03:00.650Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-12T09:00:00.000Z",
+    "to": "2026-12-14T16:00:00.000Z",
     "resolution": "event",
-    "points": 39
+    "points": 44
   },
   "units": {
     "record": "published article metadata"
@@ -221,46 +221,6 @@
       }
     },
     {
-      "t": "2026-12-07T06:54:50.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/energy-vault-nhoa-progress-nem-connected-large-scale-bess-projects-in-australia/",
-      "source": "Energy-Storage.news",
-      "title": "Energy Vault, NHOA progress NEM-connected large-scale BESS projects in Australia",
-      "url": "https://www.energy-storage.news/energy-vault-nhoa-progress-nem-connected-large-scale-bess-projects-in-australia/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Global battery storage system integrators Energy Vault and NHOA Energy have celebrated progress at their respective project sites in Australia.",
-      "zh": {
-        "title": [
-          "Energy Vault, NHOA progress NEM-connected large-scale BESS projects in Australia",
-          "Energy Vault 和 NHOA 推进澳大利亚大型储能项目"
-        ],
-        "summary": [
-          "Global battery storage system integrators Energy Vault and NHOA Energy have celebrated progress at their respective project sites in Australia.",
-          "两家储能系统集成商分别披露了澳大利亚项目的现场进展。这些项目拟接入澳大利亚国家电力市场（NEM）。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-07T12:57:58.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/utility-ameren-missouri-files-request-for-675mw-of-bess-and-550mw-of-solar/",
-      "source": "Energy-Storage.news",
-      "title": "Utility Ameren Missouri files request for 675MW of BESS and 550MW of solar",
-      "url": "https://www.energy-storage.news/utility-ameren-missouri-files-request-for-675mw-of-bess-and-550mw-of-solar/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Utility Ameren Missouri has filed a request with the Missouri Public Service Commission (MoPSC) to develop four battery energy storage system (BESS) projects and two solar generation projects across the US state.",
-      "zh": {
-        "title": [
-          "Utility Ameren Missouri files request for 675MW of BESS and 550MW of solar",
-          "密苏里州公用事业公司申请建设 675 MW 储能和 550 MW 光伏项目"
-        ],
-        "summary": [
-          "Utility Ameren Missouri has filed a request with the Missouri Public Service Commission (MoPSC) to develop four battery energy storage system (BESS) projects and two solar generation projects across the US state.",
-          "Ameren Missouri 已向州公共服务委员会提交申请，拟开发四个电池储能项目和两个光伏项目。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-08T07:00:55.000Z",
       "id": "Modo Energy:https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=hf7ctsn1zt",
       "source": "Modo Energy",
@@ -397,26 +357,6 @@
         "summary": [
           "Power firm LEAG has agreed a deal with inverter and BESS firm Sungrow for a 1GW/4GWh project in Germany, shortly after the country’s TSOs offered new grid connections following a new project maturity assessment process.",
           "LEAG 与阳光电源就德国一个 1 GW / 4 GWh 项目达成协议。此前，德国输电运营商已按新的项目成熟度评估流程提出一批并网接入方案。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-09T13:26:24.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/heres-a-plan-to-save-texas-ratepayers-up-to-22-billion-in-transmission-co/876650/",
-      "source": "Utility Dive",
-      "title": "Competition could save Texas ratepayers up to $22B on transmission",
-      "url": "https://www.utilitydive.com/news/heres-a-plan-to-save-texas-ratepayers-up-to-22-billion-in-transmission-co/876650/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Texans deserve an answer to a simple question: Are we getting the best price for new infrastructure? Under current law, we never ask, says former PUCT chair Barry Smitherman.",
-      "zh": {
-        "title": [
-          "Competition could save Texas ratepayers up to $22B on transmission",
-          "前监管机构主席称，引入竞争或可为得州电力用户节省至多 220 亿美元输电费用"
-        ],
-        "summary": [
-          "Texans deserve an answer to a simple question: Are we getting the best price for new infrastructure? Under current law, we never ask, says former PUCT chair Barry Smitherman.",
-          "得州公用事业委员会前主席撰文指出，按现行法律，新建输电设施的价格是否最优，很难通过竞争得到验证。"
         ]
       }
     },
@@ -661,26 +601,6 @@
       }
     },
     {
-      "t": "2026-12-11T13:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/11/eu-cross-border-tender-backs-eight-solar-projects-in-finland-bulgaria/",
-      "source": "pv magazine",
-      "title": "EU cross-border tender backs eight solar projects in Finland, Bulgaria",
-      "url": "https://www.pv-magazine.com/2026/12/11/eu-cross-border-tender-backs-eight-solar-projects-in-finland-bulgaria/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "The third round of the EU’s cross-border renewable energy program is investing €31.2 million ($33.8 million) across seven solar projects in Finland and one solar-plus-storage project in Bulgaria with a combined PV capacity of 500 MW. The post EU cross-border tender backs eight solar projects in Finland, Bulgaria app…",
-      "zh": {
-        "title": [
-          "EU cross-border tender backs eight solar projects in Finland, Bulgaria",
-          "欧盟跨境招标支持芬兰和保加利亚的八个光伏项目"
-        ],
-        "summary": [
-          "The third round of the EU’s cross-border renewable energy program is investing €31.2 million ($33.8 million) across seven solar projects in Finland and one solar-plus-storage project in Bulgaria with a combined PV capacity of 500 MW. The post EU cross-border tender backs eight solar projects in Finland, Bulgaria app…",
-          "欧盟第三轮跨境可再生能源计划将投入 3,120 万欧元，支持芬兰七个光伏项目和保加利亚一个光储项目，光伏装机合计 500 MW。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-11T13:44:26.000Z",
       "id": "Utility Dive:https://www.utilitydive.com/news/ferc-to-flex-new-transmission-powers-but-staffing-limits-pose-challenge-o/876930/",
       "source": "Utility Dive",
@@ -721,96 +641,276 @@
       }
     },
     {
-      "t": "2026-12-12T05:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/12/tracker-evolution/",
-      "source": "pv magazine",
-      "title": "Tracker evolution",
-      "url": "https://www.pv-magazine.com/2026/12/12/tracker-evolution/",
+      "t": "2026-12-14T09:01:31.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/video-the-next-generation-of-bess-from-integrated-storage-solutions-to-grid-forming-capabilities/",
+      "source": "Energy-Storage.news",
+      "title": "VIDEO: The next generation of BESS, from integrated storage solutions to grid-forming capabilities",
+      "url": "https://www.energy-storage.news/video-the-next-generation-of-bess-from-integrated-storage-solutions-to-grid-forming-capabilities/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Solar trackers are typically assembled in the field, but some tracker manufacturers have moved to what the industry calls “prefabricated” and “pre-assembled” approaches. Leading manufacturers argue their approach makes deployment simpler and faster by doing more of the assembly and manufacturing work in the factory.…",
+      "summary": "Energy-Storage.news proudly presents our sponsored webinar with Trina Storage, 'The next generation of BESS: From integrated storage solutions to grid-forming capabilities.'",
       "zh": {
         "title": [
-          "Tracker evolution",
-          "跟踪器进化"
+          "VIDEO: The next generation of BESS, from integrated storage solutions to grid-forming capabilities",
+          "VIDEO:下一代BESS,从综合储存解决方案到电网形成能力"
         ],
         "summary": [
-          "Solar trackers are typically assembled in the field, but some tracker manufacturers have moved to what the industry calls “prefabricated” and “pre-assembled” approaches. Leading manufacturers argue their approach makes deployment simpler and faster by doing more of the assembly and manufacturing work in the factory.…",
-          "太阳能跟踪器通常在现场组装,但有些跟踪器制造商已经转向了行业所称的“预制”和“预组装”方法。 领先制造商认为其方法通过在工厂做更多组装和制造工作而使部署更加简单和快捷。"
+          "Energy-Storage.news proudly presents our sponsored webinar with Trina Storage, 'The next generation of BESS: From integrated storage solutions to grid-forming capabilities.'",
+          "能源存储公司(Energy-Storage)."
         ]
       }
     },
     {
-      "t": "2026-12-12T06:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/12/spain-allocates-e581-million-to-722-renewable-energy-projects/",
+      "t": "2026-12-14T10:02:04.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/14/portugal-raises-2030-renewable-energy-target-to-49/",
       "source": "pv magazine",
-      "title": "Spain allocates €581 million to 722 renewable energy projects",
-      "url": "https://www.pv-magazine.com/2026/12/12/spain-allocates-e581-million-to-722-renewable-energy-projects/",
-      "category": "capital",
-      "categoryLabel": "Capital & M&A",
-      "summary": "Spain's RENOINN program has awarded €581.2 million ($627.9 million) to 722 renewable energy and storage projects, supporting more than 1,500 MW of generation capacity and 2,600 MWh of storage. Agrivoltaics received more than half of the funding. The post Spain allocates €581 million to 722 renewable energy projects…",
+      "title": "Portugal raises 2030 renewable energy target to 49%",
+      "url": "https://www.pv-magazine.com/2026/12/14/portugal-raises-2030-renewable-energy-target-to-49/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Portugal has set a target of 49% renewables in gross final energy consumption by 2030 as part of the transposition of the European Union’s Renewable Energy Directive (RED III) into national law. The legislation also introduces specific renewable energy targets for the transport, industry, and buildings sectors. The…",
       "zh": {
         "title": [
-          "Spain allocates €581 million to 722 renewable energy projects",
-          "西班牙为722个可再生能源项目拨款5.81亿欧元"
+          "Portugal raises 2030 renewable energy target to 49%",
+          "葡萄牙将2030年可再生能源目标提高到49%"
         ],
         "summary": [
-          "Spain's RENOINN program has awarded €581.2 million ($627.9 million) to 722 renewable energy and storage projects, supporting more than 1,500 MW of generation capacity and 2,600 MWh of storage. Agrivoltaics received more than half of the funding. The post Spain allocates €581 million to 722 renewable energy projects…",
-          "西班牙的RENOINN方案向722个可再生能源和储存项目提供了5.812亿欧元(6.279亿美元),支持1,500兆瓦的发电能力和2,600兆瓦的储存能力。"
+          "Portugal has set a target of 49% renewables in gross final energy consumption by 2030 as part of the transposition of the European Union’s Renewable Energy Directive (RED III) into national law. The legislation also introduces specific renewable energy targets for the transport, industry, and buildings sectors. The…",
+          "葡萄牙制定了到2030年可再生能源占最终能源总消费量49%的目标,作为将欧盟可再生能源指令(RED III)转化为国家法律的一部分。 立法还为运输、工业和建筑部门引入了具体的可再生能源目标。 ."
         ]
       }
     },
     {
-      "t": "2026-12-12T07:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/12/france-considers-25-mw-grid-connections-for-hybrid-solar-and-storage/",
+      "t": "2026-12-14T10:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/14/south-korean-grid-operator-tests-remote-voltage-control-on-solar-plant/",
       "source": "pv magazine",
-      "title": "France considers 25 MW grid connections for hybrid solar and storage",
-      "url": "https://www.pv-magazine.com/2026/12/12/france-considers-25-mw-grid-connections-for-hybrid-solar-and-storage/",
+      "title": "South Korean grid operator tests remote voltage control on solar plant",
+      "url": "https://www.pv-magazine.com/2026/12/14/south-korean-grid-operator-tests-remote-voltage-control-on-solar-plant/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "France's energy regulator has backed a proposal to raise the connection threshold for hybrid solar and battery projects on medium-voltage distribution networks to 25 MW, while retaining a 17 MW limit on grid injections. The post France considers 25 MW grid connections for hybrid solar and storage appeared first on p…",
+      "summary": "Korea Power Exchange (KPX) says it remotely controlled reactive power, power factor and voltage at a 49.8 MW solar plant, and plans to expand such testing to inverter-based plants from 2027. The post South Korean grid operator tests remote voltage control on solar plant appeared first on pv magazine Global .",
       "zh": {
         "title": [
-          "France considers 25 MW grid connections for hybrid solar and storage",
-          "法国考虑将25兆瓦电网连接到混合太阳能和储存"
+          "South Korean grid operator tests remote voltage control on solar plant",
+          "韩国电网操作员测试太阳能电厂的遥控电压控制"
         ],
         "summary": [
-          "France's energy regulator has backed a proposal to raise the connection threshold for hybrid solar and battery projects on medium-voltage distribution networks to 25 MW, while retaining a 17 MW limit on grid injections. The post France considers 25 MW grid connections for hybrid solar and storage appeared first on p…",
-          "法国能源监管机构支持一项提案,将中压分配网络的混合太阳能和电池项目的连接阈值提高到25兆瓦,同时保留电网注入17兆瓦的限制。"
+          "Korea Power Exchange (KPX) says it remotely controlled reactive power, power factor and voltage at a 49.8 MW solar plant, and plans to expand such testing to inverter-based plants from 2027. The post South Korean grid operator tests remote voltage control on solar plant appeared first on pv magazine Global .",
+          "韩国电力交换公司(KPX)说,它是一个49.8兆瓦太阳能电厂的遥控反应动力、动力因子和电压,并计划从2027年开始将这种试验扩大到反向电厂。"
         ]
       }
     },
     {
-      "t": "2026-12-12T09:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/12/greece-passes-law-letting-households-businesses-share-renewable-power/",
+      "t": "2026-12-14T10:46:29.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/14/zambias-solar-project-pipeline-surpasses-20-gw/",
       "source": "pv magazine",
-      "title": "Greece passes law letting households, businesses share renewable power",
-      "url": "https://www.pv-magazine.com/2026/12/12/greece-passes-law-letting-households-businesses-share-renewable-power/",
+      "title": "Zambia’s solar project pipeline surpasses 20 GW",
+      "url": "https://www.pv-magazine.com/2026/12/14/zambias-solar-project-pipeline-surpasses-20-gw/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Greece has transposed EU energy sharing rules that let households, small and medium-sized enterprises (SMEs), and public bodies jointly use up to 6 MW of renewable energy or storage capacity. The post Greece passes law letting households, businesses share renewable power appeared first on pv magazine Global .",
+      "summary": "Analysis by Rystad Energy identifies over 1 GW of operational solar in Zambia, a further 1.5 GW under construction and a development pipeline of around 18.7 GW. It forecasts around 6.8 GW of solar will be installed between 2027 and 2031. The post Zambia’s solar project pipeline surpasses 20 GW appeared first on pv m…",
       "zh": {
         "title": [
-          "Greece passes law letting households, businesses share renewable power",
-          "希腊通过法律,让家庭、企业分享可再生能源"
+          "Zambia’s solar project pipeline surpasses 20 GW",
+          "赞比亚的太阳能项目管道超过20千兆瓦"
         ],
         "summary": [
-          "Greece has transposed EU energy sharing rules that let households, small and medium-sized enterprises (SMEs), and public bodies jointly use up to 6 MW of renewable energy or storage capacity. The post Greece passes law letting households, businesses share renewable power appeared first on pv magazine Global .",
-          "希腊采用了欧盟能源共享规则,允许家庭、中小企业和公共机构共同使用多达6兆瓦的可再生能源或储存能力。"
+          "Analysis by Rystad Energy identifies over 1 GW of operational solar in Zambia, a further 1.5 GW under construction and a development pipeline of around 18.7 GW. It forecasts around 6.8 GW of solar will be installed between 2027 and 2031. The post Zambia’s solar project pipeline surpasses 20 GW appeared first on pv m…",
+          "Rystad Energy的分析发现,赞比亚有超过1千兆瓦的运行太阳能,另有1.5千兆瓦正在建造,开发管道约为18.7千兆瓦,预测2027年至2031年期间将安装约6.8千兆瓦的太阳能。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-14T11:51:06.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/indias-pai-kane-energy-positions-semi-solid-lfp-cells-as-safer-solution-for-battery-storage-applications/",
+      "source": "Energy-Storage.news",
+      "title": "India’s Pai Kane Energy positions semi-solid LFP cells as safer solution for battery storage applications",
+      "url": "https://www.energy-storage.news/indias-pai-kane-energy-positions-semi-solid-lfp-cells-as-safer-solution-for-battery-storage-applications/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Speaking to ESN Premium, Kapil Kane, CEO, Pai Kane Energy, explains why semi-solid LFP batteries could shape India's BESS future.",
+      "zh": {
+        "title": [
+          "India’s Pai Kane Energy positions semi-solid LFP cells as safer solution for battery storage applications",
+          "印度Pai Kane能源公司将半固态液化燃料电池定位为电池储存应用的更安全解决方案"
+        ],
+        "summary": [
+          "Speaking to ESN Premium, Kapil Kane, CEO, Pai Kane Energy, explains why semi-solid LFP batteries could shape India's BESS future.",
+          "Kapil Kane,CEO, Pai Kane Energy,向ESN Premium发言,解释了半固体液化燃料电池为何能塑造印度的BESS未来。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-14T11:59:29.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/14/greenko-begins-construction-of-its-1-6-gw-pumped-storage-project-in-karnataka/",
+      "source": "pv magazine",
+      "title": "Greenko begins construction of 1.6 GW pumped storage project in India",
+      "url": "https://www.pv-magazine.com/2026/12/14/greenko-begins-construction-of-its-1-6-gw-pumped-storage-project-in-karnataka/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The 1.6 GW closed-loop pumped storage project, integrated with 1,000 MW of solar and 400 MW of wind power capacity, is targeted for commissioning in 2028. The post Greenko begins construction of 1.6 GW pumped storage project in India appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Greenko begins construction of 1.6 GW pumped storage project in India",
+          "Greenko开始在印度建造1.6 GW泵式储存项目"
+        ],
+        "summary": [
+          "The 1.6 GW closed-loop pumped storage project, integrated with 1,000 MW of solar and 400 MW of wind power capacity, is targeted for commissioning in 2028. The post Greenko begins construction of 1.6 GW pumped storage project in India appeared first on pv magazine Global .",
+          "1.6 GW闭路泵储存项目与1 000兆瓦太阳能和400兆瓦风能结合,目标是在2028年投入使用。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-14T12:10:03.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/14/us-government-opens-tariff-probes-into-imported-batteries-energy-storage-systems/",
+      "source": "pv magazine",
+      "title": "US government opens tariff probes into imported batteries, energy storage systems",
+      "url": "https://www.pv-magazine.com/2026/12/14/us-government-opens-tariff-probes-into-imported-batteries-energy-storage-systems/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "The Section 232 investigation has significant powers, and it open for public comment until early January 2027. The post US government opens tariff probes into imported batteries, energy storage systems appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "US government opens tariff probes into imported batteries, energy storage systems",
+          "美国政府对进口电池和能源储存系统开放关税调查"
+        ],
+        "summary": [
+          "The Section 232 investigation has significant powers, and it open for public comment until early January 2027. The post US government opens tariff probes into imported batteries, energy storage systems appeared first on pv magazine Global .",
+          "第232条调查具有重大权力,在2027年1月初之前公开征求意见。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-14T13:03:35.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/news/what-pjms-capacity-auction-is-telling-us-about-electricity-market/876787/",
+      "source": "Utility Dive",
+      "title": "What PJM’s capacity auction is telling us about the electricity market: COO Stu Bresler",
+      "url": "https://www.utilitydive.com/news/what-pjms-capacity-auction-is-telling-us-about-electricity-market/876787/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "PJM has fallen short of procuring the capacity required to meet its reliability standard in the last two auctions, and we should be prepared for the possibility that this happens again, writes Bresler.",
+      "zh": {
+        "title": [
+          "What PJM’s capacity auction is telling us about the electricity market: COO Stu Bresler",
+          "PJM的能力拍卖告诉我们电力市场:CO Stu Bresler"
+        ],
+        "summary": [
+          "PJM has fallen short of procuring the capacity required to meet its reliability standard in the last two auctions, and we should be prepared for the possibility that this happens again, writes Bresler.",
+          "PJM未能获得达到前两次拍卖的可靠性标准所需的能力,"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-14T13:28:42.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/news/southern-duke-southeast-regional-transmission-planning-ferc/877181/",
+      "source": "Utility Dive",
+      "title": "Southeast utilities stymie regional transmission planning to boost profits: Complaint",
+      "url": "https://www.utilitydive.com/news/southern-duke-southeast-regional-transmission-planning-ferc/877181/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The Southeastern Regional Transmission Planning process is designed to support utility-built local transmission and has never led to a regional project, according to a complaint at the Federal Energy Regulatory Commission.",
+      "zh": {
+        "title": [
+          "Southeast utilities stymie regional transmission planning to boost profits: Complaint",
+          "东南公用事业公司对区域传播计划进行干扰,以利增加利润:投诉"
+        ],
+        "summary": [
+          "The Southeastern Regional Transmission Planning process is designed to support utility-built local transmission and has never led to a regional project, according to a complaint at the Federal Energy Regulatory Commission.",
+          "根据联邦能源管理委员会的一项投诉,东南部地区传输规划程序旨在支持公用设施的当地传输,从未导致一个区域项目。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-14T13:30:59.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/14/china-huaneng-completes-typhoon-resistant-offshore-wind-solar-demonstration-project/",
+      "source": "pv magazine",
+      "title": "China Huaneng completes ‘typhoon-resistant’ offshore wind-solar demonstration project",
+      "url": "https://www.pv-magazine.com/2026/12/14/china-huaneng-completes-typhoon-resistant-offshore-wind-solar-demonstration-project/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The 600 kW fixed offshore PV installation features 960 bifacial double-glass modules and is expected to generate 800 MWh annually. The system has a design lifetime of at least 25 years and is engineered to withstand wind speeds of up to 183 km/h. The post China Huaneng completes ‘typhoon-resistant’ offshore wind-sol…",
+      "zh": {
+        "title": [
+          "China Huaneng completes ‘typhoon-resistant’ offshore wind-solar demonstration project",
+          "中国 ⁇ 完成 \" 抗台风 \" 海上风-太阳示范项目"
+        ],
+        "summary": [
+          "The 600 kW fixed offshore PV installation features 960 bifacial double-glass modules and is expected to generate 800 MWh annually. The system has a design lifetime of at least 25 years and is engineered to withstand wind speeds of up to 183 km/h. The post China Huaneng completes ‘typhoon-resistant’ offshore wind-sol…",
+          "600千瓦固定离岸光电装置装有960个双玻璃双玻璃模件,预计每年产生800兆瓦,设计寿命至少25年,设计能承受多达183公里/小时的风速。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-14T13:51:45.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/14/rooftop-pv-study-finds-snow-frost-can-reduce-winter-solar-yield-by-nearly-17/",
+      "source": "pv magazine",
+      "title": "Rooftop PV study finds snow, frost can reduce winter solar yield by nearly 17%",
+      "url": "https://www.pv-magazine.com/2026/12/14/rooftop-pv-study-finds-snow-frost-can-reduce-winter-solar-yield-by-nearly-17/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "An international research team has used a paired-module approach to quantify snow and frost-related energy losses in southern Norway. Its findings show that the widely used Marion snow loss model systematically overestimates losses, particularly under partial snow coverage. The post Rooftop PV study finds snow, fros…",
+      "zh": {
+        "title": [
+          "Rooftop PV study finds snow, frost can reduce winter solar yield by nearly 17%",
+          "屋顶光伏研究发现雪 霜冻能减少近17%的冬季太阳产量"
+        ],
+        "summary": [
+          "An international research team has used a paired-module approach to quantify snow and frost-related energy losses in southern Norway. Its findings show that the widely used Marion snow loss model systematically overestimates losses, particularly under partial snow coverage. The post Rooftop PV study finds snow, fros…",
+          "一个国际研究小组采用配对模式量化挪威南部与雪和霜有关的能源损失,其调查结果表明,广泛使用的玛丽恩雪损失模型系统地高估了损失,特别是在部分雪覆盖下。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-14T14:31:22.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/news/power-groups-call-on-doe-to-avoid-blanket-restrictions-on-foreign-parts/877209/",
+      "source": "Utility Dive",
+      "title": "Power groups call on DOE to avoid ‘blanket restrictions’ on foreign grid parts",
+      "url": "https://www.utilitydive.com/news/power-groups-call-on-doe-to-avoid-blanket-restrictions-on-foreign-parts/877209/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "A diverse coalition, including renewable energy and oil and gas trade associations, say the federal government must include &ldquo;sufficient transition periods&rdquo; in any new restrictions.",
+      "zh": {
+        "title": [
+          "Power groups call on DOE to avoid ‘blanket restrictions’ on foreign grid parts",
+          "电力集团呼吁能源部避免对外国电网部件实行 \" 全面限制 \""
+        ],
+        "summary": [
+          "A diverse coalition, including renewable energy and oil and gas trade associations, say the federal government must include &ldquo;sufficient transition periods&rdquo; in any new restrictions.",
+          "包括可再生能源及石油和天然气贸易协会在内的各种联盟指出,联邦政府必须在任何新的限制中包括“足够的过渡期”。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-14T16:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/14/http-japan-tests-faster-way-to-mount-flexible-solar-on-weak-roofs/",
+      "source": "pv magazine",
+      "title": "Japan tests faster way to mount flexible solar on weak factory roofs",
+      "url": "https://www.pv-magazine.com/2026/12/14/http-japan-tests-faster-way-to-mount-flexible-solar-on-weak-roofs/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Japanese state research agency NEDO and JGC Holdings say a sheet-based mounting method for flexible solar cells has reached installation speeds of about 150 m² per worker per day in a rooftop trial in Yokohama. The post Japan tests faster way to mount flexible solar on weak factory roofs appeared first on pv magazin…",
+      "zh": {
+        "title": [
+          "Japan tests faster way to mount flexible solar on weak factory roofs",
+          "日本试验更快的方式,在软软的工厂屋顶上安装软体太阳能"
+        ],
+        "summary": [
+          "Japanese state research agency NEDO and JGC Holdings say a sheet-based mounting method for flexible solar cells has reached installation speeds of about 150 m² per worker per day in a rooftop trial in Yokohama. The post Japan tests faster way to mount flexible solar on weak factory roofs appeared first on pv magazin…",
+          "日本国家研究机构NEDO和JGC Holdings说,在横滨的一次屋顶试验中,灵活太阳能电池的床单安装速度已达到每人每天150平方米左右。"
         ]
       }
     }
   ],
   "derived": {
     "authority": "derived",
-    "items": 39,
+    "items": 44,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 6,
+      "policy": 8,
       "technology": 5,
-      "capital": 8,
-      "grid": 20
+      "capital": 7,
+      "grid": 24
     },
     "sourceStatus": [
       {
@@ -829,13 +929,13 @@
         "source": "Utility Dive",
         "homepage": "https://www.utilitydive.com/",
         "status": "ok",
-        "items": 3
+        "items": 5
       },
       {
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 5
+        "items": 8
       }
     ]
   },
@@ -844,6 +944,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:7bc64eca187a70e34c3651e6956cccdf0a63f6a994b78be0406466aae09cd8b6",
-  "envelopeChecksum": "sha256:faa081bb12cce75f7e50bbb35b6509de976e9ff0d73d810e6ba4f9c542dfd107"
+  "contentChecksum": "sha256:5dacba544f94902ff29ff94f7d3f5cdf7ed9ad71af7d779aa6a5d91cd8e3b1d0",
+  "envelopeChecksum": "sha256:cfd53ff7e245900c151a3d5bd18d14b4b7729c57d36f6d95ef07a236e819173a"
 }

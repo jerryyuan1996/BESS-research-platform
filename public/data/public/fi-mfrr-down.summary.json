@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-13T21:53:39.085Z",
+  "fetchedAt": "2026-12-15T02:03:32.953Z",
   "coverage": {
-    "from": "2025-12-13T22:00:00.000Z",
-    "to": "2026-12-14T20:00:00.000Z",
+    "from": "2025-12-15T03:00:00.000Z",
+    "to": "2026-12-15T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8783
+    "points": 8780
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,34 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-13",
-      "n": 2,
-      "mean": 2.94,
-      "min": 2.9,
-      "max": 2.98,
-      "spread": 2.94,
-      "charge": null,
-      "discharge": 2.94
-    },
-    {
-      "d": "2025-12-14",
-      "n": 24,
-      "mean": 2.74,
-      "min": 2.16,
-      "max": 3.6,
-      "spread": 2.74,
-      "charge": null,
-      "discharge": 2.74
-    },
-    {
       "d": "2025-12-15",
-      "n": 24,
-      "mean": 2.8,
+      "n": 21,
+      "mean": 2.64,
       "min": 2,
       "max": 4.1,
-      "spread": 2.8,
+      "spread": 2.64,
       "charge": null,
-      "discharge": 2.8
+      "discharge": 2.64
     },
     {
       "d": "2025-12-16",
@@ -3693,19 +3673,29 @@
     },
     {
       "d": "2026-12-14",
-      "n": 21,
-      "mean": 1.06,
+      "n": 24,
+      "mean": 1.07,
       "min": 1,
       "max": 1.5,
-      "spread": 1.06,
+      "spread": 1.07,
       "charge": null,
-      "discharge": 1.06
+      "discharge": 1.07
+    },
+    {
+      "d": "2026-12-15",
+      "n": 23,
+      "mean": 1.22,
+      "min": 1,
+      "max": 1.69,
+      "spread": 1.22,
+      "charge": null,
+      "discharge": 1.22
     }
   ],
   "sourceSnapshot": {
     "file": "fi-mfrr-down.json",
-    "contentChecksum": "sha256:f02df65fed120ffb4ebf7649fc5d8523382b2c7c6fa79fec2a5cf01586fe87b0",
-    "points": 8783
+    "contentChecksum": "sha256:0faf73cf019b493952a206fb8dedb965a7d1b2c7e5045f7c2f43ec18f35b12f0",
+    "points": 8780
   },
-  "summaryChecksum": "sha256:0cb8a9dabb56a562b7e356b8cd68e6fcbc71ad1ae47fb5ac870a59486b7b950a"
+  "summaryChecksum": "sha256:793d74aec43b2be69b0ea213b4938cc74b1132ab134ee2de1737547e8fc1801a"
 }
