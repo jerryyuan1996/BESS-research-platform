@@ -58,9 +58,10 @@ function softLight(ctx, x, y, radius, opacity) {
 	ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
 }
 
-function captions(ctx, { w, h, project }, nodes) {
+function captions(ctx, { w, h, project, area }, nodes) {
+	const { width, height, top } = area ?? { width: w, height: h, top: 0 };
 	const boxes = [];
-	ctx.font = (w < 540 ? '12' : '14') + 'px "Segoe UI","Microsoft YaHei",sans-serif';
+	ctx.font = (width < 540 ? '12' : '14') + 'px "Segoe UI","Microsoft YaHei",sans-serif';
 	ctx.textBaseline = 'middle';
 	for (const { lon, lat, name } of nodes) {
 		const [x, y, z] = project(lon, lat);
@@ -84,9 +85,9 @@ function captions(ctx, { w, h, project }, nodes) {
 				b = t + 24;
 			if (
 				l < 6 ||
-				t < 64 ||
-				r > w - 6 ||
-				b > h - (w < 560 ? Math.max(98, 132 - (w - 320) * 0.28) : 87) ||
+				t < top + 60 ||
+				r > width - 6 ||
+				b > top + height - (width < 560 ? 56 : 54) ||
 				boxes.some((p) => p.r > l - 4 && p.l < r + 4 && p.b > t - 4 && p.t < b + 4)
 			)
 				continue;

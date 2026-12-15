@@ -19,8 +19,9 @@ function reflect(button) {
 // Update in place so open research, the camera and dispatch inputs survive a switch.
 export function applyTheme() {
   const root = document.documentElement;
-  root.dataset.theme = app.theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', app.theme === 'dark' ? '#060c14' : '#f3f6f9');
+  // The atlas is a night scene. Keep the saved reading theme for every other route.
+  root.dataset.theme = root.hasAttribute('data-atlas') ? 'dark' : app.theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', root.dataset.theme === 'dark' ? '#060c14' : '#f3f6f9');
   document.querySelectorAll('.appearance-switch').forEach(reflect);
 }
 

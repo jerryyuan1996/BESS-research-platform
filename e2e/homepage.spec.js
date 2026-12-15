@@ -2,21 +2,32 @@ import { test, expect } from '@playwright/test';
 import { loadMarketOutlook } from '../src/marketOutlook/load.js';
 
 for (const lang of ['en', 'zh']) {
-  test(`fund framework links all seven questions to a single brief (${lang})`, async ({ page }) => {
+  test(`the full-screen atlas opens the brief without changing the saved reading theme (${lang})`, async ({ page }) => {
     test.setTimeout(150000);
     await page.addInitScript(language => sessionStorage.setItem('hub_lang', language), lang);
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(() => localStorage.setItem('hub_theme','light'));
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto('/');
     await expect(page.locator('main h1')).not.toBeEmpty();
-    await expect(page.locator('[data-logic]')).toHaveCount(7);
-    await expect(page.locator('[data-investor-choice]')).toHaveCount(0);
-    for (const detail of await page.locator('[data-logic]').all()) {
-      if (!await detail.evaluate(node => node.open)) await detail.locator('summary').click();
-      await expect(detail.locator('dl')).toBeVisible();
-      expect(await detail.locator('dd').count()).toBe(2);
+    await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+    await expect(page.locator('[data-logic], [data-investor-choice], .landing-framework')).toHaveCount(0);
+    const atlas = page.locator('.orbit-map');
+    await expect(atlas.locator('[data-projection] canvas')).toBeVisible();
+    const {width,height}=page.viewportSize();
+    expect(await atlas.boundingBox()).toEqual({x:0,y:0,width,height});
+    expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBe(height);
+    for(const selector of ['.ix-header','.ix-nav','.orbit-rail']) {
+      const bg=await page.locator(selector).evaluate(node=>getComputedStyle(node).backgroundColor);
+      expect(bg.match(/[\d.]+/g).slice(0,3).map(Number).every(v=>v<80)).toBe(true);
     }
+    const fold = page.locator('.orbit-fold');
+    await fold.click();
+    await expect(page.locator('.orbit-panel')).toBeHidden();
+    await expect(fold).toHaveAttribute('aria-expanded','false');
+    await fold.click();
+    await expect(page.locator('.orbit-panel')).toBeVisible();
     const rows=page.locator('[data-fund-row]');
     await expect(rows).toHaveCount(3);
     for (const row of await rows.all()) {
@@ -27,18 +38,19 @@ for (const lang of ['en', 'zh']) {
       await expect(page.locator('.fund-parts')).toContainText('=');
       await expect(page.locator('.fund-explain a')).toHaveAttribute('href',/\/markets\/.+\?play=.+/);
     }
-    await expect(page.locator('.fund-question')).toHaveCount(3);
+    await expect(page.locator('.orbit-lab')).toHaveAttribute('href', /market=fi/);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     await page.locator('.landing-enter').focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/briefing$/);
     await expect(page.locator('.ix-featured')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-theme','light');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     expect(errors).toEqual([]);
   });
 }
 
-test('landing stays light and the seven questions link to conclusions across 18 markets', async ({ page }) => {
+test('the atlas loads on demand and the seven questions remain available in market research', async ({ page }) => {
   const requested = [];
   page.on('request', request => requested.push(request.url()));
   await page.goto('/');
@@ -69,34 +81,39 @@ test('landing stays light and the seven questions link to conclusions across 18 
   await expect(cell.locator('.compare-conclusion')).toHaveText(finland.logics[3].reading[0]);
   await page.reload();
   await expect(page.locator('#market-question')).toHaveValue('L4');
-  await page.getByRole('link', { name: 'Read the framework on the homepage', exact: true }).click();
-  await expect(page).toHaveURL(/\/#investment-logics$/);
-  await expect(page.locator('#investment-logics')).toBeInViewport();
+  await page.getByRole('link', {name:'Explore the market atlas',exact:true}).click();
+  await expect(page.locator('.orbit-title h1')).toBeInViewport();
   const menu = page.getByRole('button', { name: 'Toggle navigation' });
   if (await menu.isVisible()) {
     await menu.click();
-    await expect(page.getByRole('link', { name: 'Investment framework', exact: true })).toBeFocused();
+    await expect(page.getByRole('link', { name: 'Market atlas', exact: true })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(menu).toBeFocused();
     await menu.click();
   }
-  await page.getByRole('link', { name: 'Investment framework', exact: true }).click();
+  await page.getByRole('link', { name: 'Market atlas', exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('main h1')).toBeInViewport();
 });
 
-test('a saved obsolete perspective defaults correctly and a diagram opens the corresponding market comparison', async ({ page }) => {
+test('old settings and bookmarks open the atlas and its research menu links to all markets', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hub_lens', 'constructor'));
   await page.goto('/');
   await expect(page.locator('.fund-row').first()).toBeVisible();
   expect(await page.evaluate(()=>localStorage.getItem('hub_lens'))).toBe('infraFund');
-  const question = page.locator('[data-logic="L4"]');
-  await question.locator('summary').focus();
+  await page.goto('/#investment-logics');
+  await expect(page).toHaveURL(/\/$/);
+  const resources=page.locator('.atlas-open');
+  await resources.focus();
   await page.keyboard.press('Enter');
-  await expect(question.locator('summary')).toBeFocused();
-  await expect(question.locator('dl')).toBeVisible();
-  await expect(page.locator('.framework-diagram')).toHaveCount(7);
-  await question.locator('a').click();
+  await expect(page.locator('.atlas-resources')).toBeVisible();
+  await expect(page.locator('.atlas-resources .fund-overview li')).toHaveCount(4);
+  await page.keyboard.press('Escape');
+  await expect(resources).toBeFocused();
+  await resources.click();
+  await page.locator('.atlas-resources a[href="/data#market-conclusions"]').click();
+  await expect(page.locator('#market-question option')).toHaveCount(7);
+  await page.locator('#market-question').selectOption('L4');
   await expect(page.locator('#market-question')).toHaveValue('L4');
   await expect(page.locator('[data-conclusion-logic="L4"]')).toHaveCount(18);
 });

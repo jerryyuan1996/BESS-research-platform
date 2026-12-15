@@ -3,20 +3,23 @@ import { rasterRegion, windows, detailWindows } from './orbitRegions.js';
 // Ease into a parallel projection for local maps. All three renderers (GLSL,
 // Canvas2D and the labels) use the same camera and geographic conventions.
 const DEG = Math.PI / 180;
-export function orbitalFrame(view, w, h) {
-	return frame(view, w, h, 0.24 * Math.max(0, 2 - view.zoom));
+export function orbitalFrame(view, w, h, area) {
+	// The raster covers the viewport. Keep the point of interest inside the
+	// unobstructed area so that the live lines, labels and imagery stay aligned.
+	return frame(view, w, h, 0.24 * Math.max(0, 2 - view.zoom), area);
 }
 
 // Coastline clipping and all geographic measurements use parallel rays.
 // Only the two live orbital cameras opt into perspective.
-export function frame(view, w, h, inverse = 0) {
+export function frame(view, w, h, inverse = 0, area = { width: w, height: h, top: 0 }) {
 	const { lon, lat, zoom } = view;
 	const a = lat * DEG,
 		sin = Math.sin(a),
 		cos = Math.cos(a);
-	const x = w / 2,
-		y = h / 2 + (w < 570 ? 4 : 7);
-	const radius = Math.min(w * 0.47, h * (w < 570 ? 0.38 : 0.442)) * zoom;
+	const { width, height, top } = area;
+	const x = width / 2,
+		y = top + height / 2 + (width < 570 ? 4 : 7);
+	const radius = Math.min(width * 0.47, height * (width < 570 ? 0.38 : 0.442)) * zoom;
 	const focal = Math.sqrt(1 - inverse * inverse);
 	function project(east, north) {
 		const d = (east - lon) * DEG,
@@ -31,7 +34,7 @@ export function frame(view, w, h, inverse = 0) {
 			(depth - inverse) / (1 - inverse * depth),
 		];
 	}
-	return { x, y, radius, project, sin, cos, lon, zoom, w, h, inverse, focal };
+	return { x, y, radius, project, sin, cos, lon, zoom, w, h, inverse, focal, area };
 }
 
 // Sample observed lights. The slow, position-dependent brightness modulation is

@@ -119,7 +119,14 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		request = 0,
 		shore,
 		coastRequest;
-	let w, hgt;
+	let w, hgt, area;
+	const viewport = stage.querySelector('.orbit-window');
+	const reading = hero.querySelector('.orbit-grid-reading');
+	function measure() {
+		w = map.clientWidth;
+		hgt = map.clientHeight;
+		area = { width: viewport.clientWidth, height: viewport.clientHeight, top: viewport.offsetTop };
+	}
 	const level = button('orbit-level', '', { hidden: '', onclick: () => changeLevel() });
 	const pause = button('orbit-pause', '', {
 		onclick: () => {
@@ -187,8 +194,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		schedule();
 	}
 	const resize = new ResizeObserver(() => {
-		w = map.clientWidth;
-		hgt = map.clientHeight;
+		measure();
 		if (!w || !hgt) return;
 		const dpr = Math.min(2, 2800 / w);
 		overlay.width = Math.round(w * dpr);
@@ -202,6 +208,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		invalidate();
 	});
 	resize.observe(map);
+	resize.observe(viewport);
 	const watch = new IntersectionObserver(([entry]) => {
 		visible = entry.isIntersecting;
 		if (visible) invalidate();
@@ -237,8 +244,8 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	function target(row) {
 		if (!row) return { ...world, lon: shortest(view.lon, world.lon) };
 		const { lon, lat, span } = positions[row.id];
-		const radius = frame(world, w, hgt).radius;
-		const extent = Math.min(w * 0.99, hgt * (w < 560 ? 0.76 : 0.85));
+		const radius = frame(world, w, hgt, area).radius;
+		const extent = Math.min(area.width * 0.97, area.height * (area.width < 560 ? 0.75 : 0.85));
 		return { lon: shortest(view.lon, lon), lat, zoom: extent / (((span * Math.PI) / 180) * radius) };
 	}
 	function tick(now) {
@@ -280,7 +287,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 				dirty = true;
 			}
 		} else if (animated && !focused) view.lon = ((view.lon + dt * 0.56 + 540) % 360) - 180;
-		const cam = frame(view, w, hgt);
+		const cam = frame(view, w, hgt, area);
 		if (!focused || dirty || active) planet?.draw(cam, clock, !!flight || !!drag);
 		if (dirty) {
 			ctx.clearRect(0, 0, w, hgt);
@@ -300,7 +307,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 				pin.hidden = z < 0.15;
 				if (!pin.hidden) {
 					pin.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-					if (lead) pin.classList.toggle('on-left', x > w * 0.65);
+					if (lead) pin.classList.toggle('on-left', x > area.width * 0.65);
 				}
 			}
 		}
@@ -309,6 +316,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	function showGrid(data) {
 		grid = { ...data, coast: shore?.[focused.id] };
 		const mapped = data.kind === 'mapped';
+		reading.textContent = data.description;
 		const toggleLayer = button('orbit-layer', '', {
 			onclick: () => {
 				sparks.hidden = overlay.hidden = !sparks.hidden;
@@ -366,8 +374,8 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		level.hidden = true;
 		drag = null;
 		foot.replaceChildren();
-		w = map.clientWidth;
-		hgt = map.clientHeight;
+		reading.textContent = '';
+		measure();
 		const end = target(row);
 		if (
 			stop ||

@@ -103,6 +103,9 @@ test('every market draws exactly the reviewed segments in each band', async ({ p
     await expect.poll(async () => (await page.evaluate(readLayer)).groups
       .some(group => group.subpaths > 0), { timeout:20000 }).toBe(true);
 
+    // Multiple backbone bands can arrive in either order. The first path
+    // alone does not mean the other requested voltages have rendered.
+    await settleLayer(page);
     const backboneOnly = await page.evaluate(readLayer);
     for (const band of manifest.bands){
       const drawn = backboneOnly.groups.find(group => group.band === band.band);

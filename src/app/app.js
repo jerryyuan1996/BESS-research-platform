@@ -99,8 +99,10 @@ export function render(){
     route.name = 'policy'; route.kind = 'radar';
   }
   document.documentElement.lang = htmlLang();
+  document.documentElement.toggleAttribute('data-atlas', route.name === 'home');
+  applyTheme();
   const title = RESOURCE_TITLES[route.name] || (route.name === 'market' ? bySlug(route.slug)?.manifest.name : {
-    home: ['Infrastructure fund outlook', '基础设施基金投资简报'], briefing: ['Investment brief', '投资简报'], returns: ['Global opportunities', '全球投资机会'],
+    home: ['Market atlas', '全球市场地图'], briefing: ['Investment brief', '投资简报'], returns: ['Global opportunities', '全球投资机会'],
     policy: ['Policy & industry intelligence', '政策与行业情报'],
   }[route.name]) || ['Page not found', '页面不存在'];
   document.title = `${L(['Global BESS', '全球储能'])} | ${L(title)}`;
@@ -163,7 +165,6 @@ export function boot(){
     }
   }
 
-  applyTheme();
   const focus = navigationFocus($id('app'));
   setRenderer(options => {
     if (options?.focus === 'language') focus.begin('language');
