@@ -14,17 +14,1745 @@
     "licenceUrl": "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/",
     "attribution": "Contains BMRS data © Elexon Limited copyright and database right 2026."
   },
-  "fetchedAt": "2026-12-15T02:03:00.650Z",
+  "fetchedAt": "2026-12-16T02:27:53.063Z",
   "coverage": {
-    "from": "2026-05-31T23:00:00.000Z",
-    "to": "2026-12-14T23:30:00.000Z",
+    "from": "2026-05-27T23:00:00.000Z",
+    "to": "2026-12-15T23:30:00.000Z",
     "resolution": "PT30M",
-    "points": 9458
+    "points": 9698
   },
   "units": {
     "energy": "MWh"
   },
   "series": [
+    {
+      "t": "2026-05-27T23:00:00.000Z",
+      "v": -69.88318342592592,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 1,
+      "publishedAt": "2026-05-28T23:44:36.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-27T23:30:00.000Z",
+      "v": -67.74138472222222,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 2,
+      "publishedAt": "2026-05-29T00:14:34.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T00:00:00.000Z",
+      "v": 23.162996944444444,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 3,
+      "publishedAt": "2026-05-29T00:44:33.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T00:30:00.000Z",
+      "v": -322.9270833333333,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 4,
+      "publishedAt": "2026-05-29T01:14:36.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T01:00:00.000Z",
+      "v": -306.2338236111111,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 5,
+      "publishedAt": "2026-05-29T01:44:29.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T01:30:00.000Z",
+      "v": -546.83125,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 6,
+      "publishedAt": "2026-05-29T02:16:07.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T02:00:00.000Z",
+      "v": -447.8252503703704,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 7,
+      "publishedAt": "2026-05-29T02:44:33.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T02:30:00.000Z",
+      "v": -216.775,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 8,
+      "publishedAt": "2026-05-29T03:14:33.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T03:00:00.000Z",
+      "v": -118.79583333333333,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 9,
+      "publishedAt": "2026-05-29T03:44:23.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T03:30:00.000Z",
+      "v": -150.09721152777777,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 10,
+      "publishedAt": "2026-05-29T04:14:28.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T04:00:00.000Z",
+      "v": 102.67555244444445,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 11,
+      "publishedAt": "2026-05-29T04:44:26.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T04:30:00.000Z",
+      "v": 270.9697007828283,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 12,
+      "publishedAt": "2026-05-29T05:14:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T05:00:00.000Z",
+      "v": 264.9368558333333,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 13,
+      "publishedAt": "2026-05-29T05:44:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T05:30:00.000Z",
+      "v": 185.26502297619047,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 14,
+      "publishedAt": "2026-05-29T06:14:28.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T06:00:00.000Z",
+      "v": 256.5532058333333,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 15,
+      "publishedAt": "2026-05-29T06:44:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T06:30:00.000Z",
+      "v": -60.49370194353311,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 16,
+      "publishedAt": "2026-05-29T07:14:28.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T07:00:00.000Z",
+      "v": -453.6262028703704,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 17,
+      "publishedAt": "2026-05-29T07:44:27.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T07:30:00.000Z",
+      "v": -531.5713047812736,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 18,
+      "publishedAt": "2026-05-29T08:15:16.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T08:00:00.000Z",
+      "v": -993.9536816602301,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 19,
+      "publishedAt": "2026-05-29T08:44:50.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T08:30:00.000Z",
+      "v": -1030.461325691473,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 20,
+      "publishedAt": "2026-05-29T09:15:19.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T09:00:00.000Z",
+      "v": -939.5478852838828,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 21,
+      "publishedAt": "2026-05-29T09:44:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T09:30:00.000Z",
+      "v": -702.7839516619769,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 22,
+      "publishedAt": "2026-05-29T10:14:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T10:00:00.000Z",
+      "v": -162.04619083333333,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 23,
+      "publishedAt": "2026-05-29T10:44:28.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T10:30:00.000Z",
+      "v": -438.3474754545455,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 24,
+      "publishedAt": "2026-05-29T11:14:40.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T11:00:00.000Z",
+      "v": -539.7222230555556,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 25,
+      "publishedAt": "2026-05-29T11:44:36.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T11:30:00.000Z",
+      "v": -580.4825905555556,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 26,
+      "publishedAt": "2026-05-29T12:14:36.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T12:00:00.000Z",
+      "v": -635.675,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 27,
+      "publishedAt": "2026-05-29T12:44:34.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T12:30:00.000Z",
+      "v": -686.725,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 28,
+      "publishedAt": "2026-05-29T13:15:05.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T13:00:00.000Z",
+      "v": -603.8194666666667,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 29,
+      "publishedAt": "2026-05-29T13:44:28.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T13:30:00.000Z",
+      "v": -547.5383980555556,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 30,
+      "publishedAt": "2026-05-29T14:14:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T14:00:00.000Z",
+      "v": -242.12759777777777,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 31,
+      "publishedAt": "2026-05-29T14:44:41.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T14:30:00.000Z",
+      "v": 157.2712037037037,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 32,
+      "publishedAt": "2026-05-29T15:18:14.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T15:00:00.000Z",
+      "v": 46.15393329739232,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 33,
+      "publishedAt": "2026-05-29T15:44:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T15:30:00.000Z",
+      "v": -10.916666921610835,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 34,
+      "publishedAt": "2026-05-29T16:14:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T16:00:00.000Z",
+      "v": -143.98778841889592,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 35,
+      "publishedAt": "2026-05-29T16:44:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T16:30:00.000Z",
+      "v": -590.4213776388889,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 36,
+      "publishedAt": "2026-05-29T17:19:20.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T17:00:00.000Z",
+      "v": -236.38515568580542,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 37,
+      "publishedAt": "2026-05-29T17:44:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T17:30:00.000Z",
+      "v": -349.11689417524235,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 38,
+      "publishedAt": "2026-05-29T18:14:53.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T18:00:00.000Z",
+      "v": -267.7679260684745,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 39,
+      "publishedAt": "2026-05-29T18:44:54.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T18:30:00.000Z",
+      "v": -384.8959807482079,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 40,
+      "publishedAt": "2026-05-29T19:14:45.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T19:00:00.000Z",
+      "v": -47.625255753968254,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 41,
+      "publishedAt": "2026-05-29T19:44:49.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T19:30:00.000Z",
+      "v": 17.10439011824571,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 42,
+      "publishedAt": "2026-05-29T20:14:43.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T20:00:00.000Z",
+      "v": -18.998111994958332,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 43,
+      "publishedAt": "2026-05-29T20:44:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T20:30:00.000Z",
+      "v": 148.13768478157107,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 44,
+      "publishedAt": "2026-05-29T21:14:43.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T21:00:00.000Z",
+      "v": 197.4308195017544,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 45,
+      "publishedAt": "2026-05-29T21:44:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T21:30:00.000Z",
+      "v": 28.573019319087702,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 46,
+      "publishedAt": "2026-05-29T22:14:47.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T22:00:00.000Z",
+      "v": 40.90309205808081,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 47,
+      "publishedAt": "2026-05-29T22:44:59.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T22:30:00.000Z",
+      "v": -158.62241196088888,
+      "settlementDate": "2026-05-28",
+      "settlementPeriod": 48,
+      "publishedAt": "2026-05-29T23:14:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-28T23:00:00.000Z",
+      "v": 46.4303785,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 1,
+      "publishedAt": "2026-05-29T23:45:48.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-28T23:30:00.000Z",
+      "v": -62.685415416666665,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 2,
+      "publishedAt": "2026-05-30T00:14:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T00:00:00.000Z",
+      "v": 226.6609826315787,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 3,
+      "publishedAt": "2026-05-30T00:45:25.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T00:30:00.000Z",
+      "v": 140.1029125545635,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 4,
+      "publishedAt": "2026-05-30T01:14:51.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T01:00:00.000Z",
+      "v": 268.22038594444444,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 5,
+      "publishedAt": "2026-05-30T01:44:47.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T01:30:00.000Z",
+      "v": 433.95840444444445,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 6,
+      "publishedAt": "2026-05-30T02:16:51.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T02:00:00.000Z",
+      "v": 394.46088622475924,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 7,
+      "publishedAt": "2026-05-30T02:44:42.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T02:30:00.000Z",
+      "v": 110.91436445665445,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 8,
+      "publishedAt": "2026-05-30T03:14:45.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T03:00:00.000Z",
+      "v": 23.485134834147335,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 9,
+      "publishedAt": "2026-05-30T03:44:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T03:30:00.000Z",
+      "v": -291.224347232906,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 10,
+      "publishedAt": "2026-05-30T04:14:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T04:00:00.000Z",
+      "v": 78.26681875,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 11,
+      "publishedAt": "2026-05-30T04:44:43.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T04:30:00.000Z",
+      "v": 70.60410680555556,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 12,
+      "publishedAt": "2026-05-30T05:15:00.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T05:00:00.000Z",
+      "v": -109.71870245368055,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 13,
+      "publishedAt": "2026-05-30T05:44:43.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T05:30:00.000Z",
+      "v": -43.99625180555555,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 14,
+      "publishedAt": "2026-05-30T06:14:38.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T06:00:00.000Z",
+      "v": -300.71265569444444,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 15,
+      "publishedAt": "2026-05-30T06:44:41.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T06:30:00.000Z",
+      "v": -201.95776437684233,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 16,
+      "publishedAt": "2026-05-30T07:14:36.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T07:00:00.000Z",
+      "v": -381.4853403218695,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 17,
+      "publishedAt": "2026-05-30T07:44:42.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T07:30:00.000Z",
+      "v": -331.5322552777778,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 18,
+      "publishedAt": "2026-05-30T08:14:43.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T08:00:00.000Z",
+      "v": -58.84643244543876,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 19,
+      "publishedAt": "2026-05-30T08:44:42.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T08:30:00.000Z",
+      "v": 172.45883902380066,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 20,
+      "publishedAt": "2026-05-30T09:14:38.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T09:00:00.000Z",
+      "v": 188.50273112484737,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 21,
+      "publishedAt": "2026-05-30T09:44:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T09:30:00.000Z",
+      "v": 60.88193403906051,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 22,
+      "publishedAt": "2026-05-30T10:14:43.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T10:00:00.000Z",
+      "v": -174.14909562601665,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 23,
+      "publishedAt": "2026-05-30T10:44:42.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T10:30:00.000Z",
+      "v": -228.20899930575663,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 24,
+      "publishedAt": "2026-05-30T11:14:41.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T11:00:00.000Z",
+      "v": -400.2341762962963,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 25,
+      "publishedAt": "2026-05-30T11:44:43.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T11:30:00.000Z",
+      "v": -641.0254432407407,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 26,
+      "publishedAt": "2026-05-30T12:14:46.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T12:00:00.000Z",
+      "v": -254.00548069866204,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 27,
+      "publishedAt": "2026-05-30T12:44:42.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T12:30:00.000Z",
+      "v": 95.46292463331447,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 28,
+      "publishedAt": "2026-05-30T13:14:47.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T13:00:00.000Z",
+      "v": -78.17744544433688,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 29,
+      "publishedAt": "2026-05-30T13:44:42.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T13:30:00.000Z",
+      "v": -759.5105152584845,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 30,
+      "publishedAt": "2026-05-30T14:14:47.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T14:00:00.000Z",
+      "v": -1129.5824093431336,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 31,
+      "publishedAt": "2026-05-30T14:44:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T14:30:00.000Z",
+      "v": -1349.4575993101112,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 32,
+      "publishedAt": "2026-05-30T15:14:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T15:00:00.000Z",
+      "v": -572.8125156139517,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 33,
+      "publishedAt": "2026-05-30T15:44:29.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T15:30:00.000Z",
+      "v": -338.9362366870869,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 34,
+      "publishedAt": "2026-05-30T16:14:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T16:00:00.000Z",
+      "v": -280.8859694632936,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 35,
+      "publishedAt": "2026-05-30T16:44:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T16:30:00.000Z",
+      "v": -147.95184674144662,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 36,
+      "publishedAt": "2026-05-30T17:14:29.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T17:00:00.000Z",
+      "v": -340.7419887631394,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 37,
+      "publishedAt": "2026-05-30T17:44:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T17:30:00.000Z",
+      "v": -166.03128630502272,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 38,
+      "publishedAt": "2026-05-30T18:14:34.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T18:00:00.000Z",
+      "v": -403.94250093610134,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 39,
+      "publishedAt": "2026-05-30T18:44:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T18:30:00.000Z",
+      "v": -98.28874806421467,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 40,
+      "publishedAt": "2026-05-30T19:14:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T19:00:00.000Z",
+      "v": 81.42451541666667,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 41,
+      "publishedAt": "2026-05-30T19:44:38.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T19:30:00.000Z",
+      "v": 65.67447283831152,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 42,
+      "publishedAt": "2026-05-30T20:14:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T20:00:00.000Z",
+      "v": -219.2369362293693,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 43,
+      "publishedAt": "2026-05-30T20:44:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T20:30:00.000Z",
+      "v": -152.22066315893926,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 44,
+      "publishedAt": "2026-05-30T21:14:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T21:00:00.000Z",
+      "v": -100.17726125571664,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 45,
+      "publishedAt": "2026-05-30T21:44:34.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T21:30:00.000Z",
+      "v": -197.78176373917748,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 46,
+      "publishedAt": "2026-05-30T22:14:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T22:00:00.000Z",
+      "v": 47.86223461335587,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 47,
+      "publishedAt": "2026-05-30T22:44:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-29T22:30:00.000Z",
+      "v": -205.03259503968255,
+      "settlementDate": "2026-05-29",
+      "settlementPeriod": 48,
+      "publishedAt": "2026-05-30T23:14:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T23:00:00.000Z",
+      "v": -105.198032702755,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 1,
+      "publishedAt": "2026-05-30T23:44:36.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-29T23:30:00.000Z",
+      "v": -270.22177798705366,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 2,
+      "publishedAt": "2026-05-31T00:14:40.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T00:00:00.000Z",
+      "v": -45.40582077788757,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 3,
+      "publishedAt": "2026-05-31T00:44:33.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T00:30:00.000Z",
+      "v": -196.1118163163818,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 4,
+      "publishedAt": "2026-05-31T01:14:33.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T01:00:00.000Z",
+      "v": 0.03250703293591701,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 5,
+      "publishedAt": "2026-05-31T01:44:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T01:30:00.000Z",
+      "v": 179.89191043209877,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 6,
+      "publishedAt": "2026-05-31T02:16:10.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T02:00:00.000Z",
+      "v": -3.1281944444444445,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 7,
+      "publishedAt": "2026-05-31T02:44:29.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T02:30:00.000Z",
+      "v": 60.57666416666667,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 8,
+      "publishedAt": "2026-05-31T03:14:36.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T03:00:00.000Z",
+      "v": -6.283900138888889,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 9,
+      "publishedAt": "2026-05-31T03:48:10.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T03:30:00.000Z",
+      "v": 110.57777777777778,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 10,
+      "publishedAt": "2026-05-31T04:14:35.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T04:00:00.000Z",
+      "v": 299.44444444444446,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 11,
+      "publishedAt": "2026-05-31T04:44:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T04:30:00.000Z",
+      "v": -45.95804521825397,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 12,
+      "publishedAt": "2026-05-31T05:14:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T05:00:00.000Z",
+      "v": 271.5952380952381,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 13,
+      "publishedAt": "2026-05-31T05:44:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T05:30:00.000Z",
+      "v": 70.15972222222223,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 14,
+      "publishedAt": "2026-05-31T06:14:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T06:00:00.000Z",
+      "v": 195.66530591269841,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 15,
+      "publishedAt": "2026-05-31T06:44:28.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T06:30:00.000Z",
+      "v": 38.19047619047619,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 16,
+      "publishedAt": "2026-05-31T07:14:33.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T07:00:00.000Z",
+      "v": -8.330556186868687,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 17,
+      "publishedAt": "2026-05-31T07:44:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T07:30:00.000Z",
+      "v": -166.3426324228395,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 18,
+      "publishedAt": "2026-05-31T08:14:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T08:00:00.000Z",
+      "v": -72.43395166666667,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 19,
+      "publishedAt": "2026-05-31T08:44:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T08:30:00.000Z",
+      "v": 10.366492777777777,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 20,
+      "publishedAt": "2026-05-31T09:14:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T09:00:00.000Z",
+      "v": 38.02972347222222,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 21,
+      "publishedAt": "2026-05-31T09:44:33.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T09:30:00.000Z",
+      "v": 32.07769685946438,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 22,
+      "publishedAt": "2026-05-31T10:14:26.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T10:00:00.000Z",
+      "v": 27.571248611111113,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 23,
+      "publishedAt": "2026-05-31T10:44:33.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T10:30:00.000Z",
+      "v": 66.25894799603175,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 24,
+      "publishedAt": "2026-05-31T11:14:29.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T11:00:00.000Z",
+      "v": 20.144717414529914,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 25,
+      "publishedAt": "2026-05-31T11:44:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T11:30:00.000Z",
+      "v": 176.31763033831763,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 26,
+      "publishedAt": "2026-05-31T12:14:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T12:00:00.000Z",
+      "v": 108.15899627172344,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 27,
+      "publishedAt": "2026-05-31T12:44:29.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T12:30:00.000Z",
+      "v": -25.921832959085933,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 28,
+      "publishedAt": "2026-05-31T13:14:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T13:00:00.000Z",
+      "v": 161.75899591269842,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 29,
+      "publishedAt": "2026-05-31T13:44:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T13:30:00.000Z",
+      "v": 483.67153266440477,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 30,
+      "publishedAt": "2026-05-31T14:14:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T14:00:00.000Z",
+      "v": 396.569726287788,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 31,
+      "publishedAt": "2026-05-31T14:44:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T14:30:00.000Z",
+      "v": 440.572985473138,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 32,
+      "publishedAt": "2026-05-31T15:15:07.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T15:00:00.000Z",
+      "v": 316.94221175266864,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 33,
+      "publishedAt": "2026-05-31T15:44:46.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T15:30:00.000Z",
+      "v": 63.98555402777778,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 34,
+      "publishedAt": "2026-05-31T16:14:48.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T16:00:00.000Z",
+      "v": -94.21459748737374,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 35,
+      "publishedAt": "2026-05-31T16:44:43.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T16:30:00.000Z",
+      "v": -137.93106371360665,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 36,
+      "publishedAt": "2026-05-31T17:14:41.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T17:00:00.000Z",
+      "v": 37.28023390756302,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 37,
+      "publishedAt": "2026-05-31T17:44:35.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T17:30:00.000Z",
+      "v": -13.961849537037038,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 38,
+      "publishedAt": "2026-05-31T18:14:40.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T18:00:00.000Z",
+      "v": 165.72132002100693,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 39,
+      "publishedAt": "2026-05-31T18:44:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T18:30:00.000Z",
+      "v": 9.12332889644036,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 40,
+      "publishedAt": "2026-05-31T19:14:38.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T19:00:00.000Z",
+      "v": -124.2,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 41,
+      "publishedAt": "2026-05-31T19:44:47.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T19:30:00.000Z",
+      "v": 29.624257399455907,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 42,
+      "publishedAt": "2026-05-31T20:14:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T20:00:00.000Z",
+      "v": 308.2118725,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 43,
+      "publishedAt": "2026-05-31T20:44:39.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T20:30:00.000Z",
+      "v": 84.12501055555556,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 44,
+      "publishedAt": "2026-05-31T21:14:42.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T21:00:00.000Z",
+      "v": 503.7699954166667,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 45,
+      "publishedAt": "2026-05-31T21:44:39.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T21:30:00.000Z",
+      "v": 239.81762820512822,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 46,
+      "publishedAt": "2026-05-31T22:14:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-30T22:00:00.000Z",
+      "v": -62.72534947182158,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 47,
+      "publishedAt": "2026-05-31T22:44:33.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T22:30:00.000Z",
+      "v": -126.52871654320988,
+      "settlementDate": "2026-05-30",
+      "settlementPeriod": 48,
+      "publishedAt": "2026-05-31T23:14:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T23:00:00.000Z",
+      "v": -39.37833448717949,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 1,
+      "publishedAt": "2026-05-31T23:44:29.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-30T23:30:00.000Z",
+      "v": 199.3347619047619,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 2,
+      "publishedAt": "2026-06-01T00:14:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T00:00:00.000Z",
+      "v": 393.7202380952381,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 3,
+      "publishedAt": "2026-06-01T00:44:43.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T00:30:00.000Z",
+      "v": 494.1455555555556,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 4,
+      "publishedAt": "2026-06-01T01:14:43.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T01:00:00.000Z",
+      "v": 342.23333333333335,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 5,
+      "publishedAt": "2026-06-01T01:44:40.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T01:30:00.000Z",
+      "v": 438.75,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 6,
+      "publishedAt": "2026-06-01T02:17:19.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T02:00:00.000Z",
+      "v": 599.2022596320346,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 7,
+      "publishedAt": "2026-06-01T02:45:57.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T02:30:00.000Z",
+      "v": 377.56439393939394,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 8,
+      "publishedAt": "2026-06-01T03:14:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T03:00:00.000Z",
+      "v": 340.1333333333333,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 9,
+      "publishedAt": "2026-06-01T03:44:26.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T03:30:00.000Z",
+      "v": 322.6458333333333,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 10,
+      "publishedAt": "2026-06-01T04:14:26.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T04:00:00.000Z",
+      "v": 403.70416666666665,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 11,
+      "publishedAt": "2026-06-01T04:44:29.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T04:30:00.000Z",
+      "v": 459.2924603174603,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 12,
+      "publishedAt": "2026-06-01T05:14:25.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T05:00:00.000Z",
+      "v": 566.8824763888889,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 13,
+      "publishedAt": "2026-06-01T05:44:25.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T05:30:00.000Z",
+      "v": 431.1902292238562,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 14,
+      "publishedAt": "2026-06-01T06:14:26.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T06:00:00.000Z",
+      "v": -38.98857988672469,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 15,
+      "publishedAt": "2026-06-01T06:44:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T06:30:00.000Z",
+      "v": 48.595627837301585,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 16,
+      "publishedAt": "2026-06-01T07:14:27.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T07:00:00.000Z",
+      "v": -182.39341323762838,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 17,
+      "publishedAt": "2026-06-01T07:44:35.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T07:30:00.000Z",
+      "v": -123.20615837865837,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 18,
+      "publishedAt": "2026-06-01T08:14:28.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T08:00:00.000Z",
+      "v": -102.7593265079365,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 19,
+      "publishedAt": "2026-06-01T08:44:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T08:30:00.000Z",
+      "v": 86.01047288359788,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 20,
+      "publishedAt": "2026-06-01T09:14:24.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T09:00:00.000Z",
+      "v": 78.81658597222223,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 21,
+      "publishedAt": "2026-06-01T09:44:25.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T09:30:00.000Z",
+      "v": 32.26942805555556,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 22,
+      "publishedAt": "2026-06-01T10:14:26.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T10:00:00.000Z",
+      "v": -70.15206513888889,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 23,
+      "publishedAt": "2026-06-01T10:44:33.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T10:30:00.000Z",
+      "v": -32.46734125,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 24,
+      "publishedAt": "2026-06-01T11:14:24.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T11:00:00.000Z",
+      "v": -126.42261515873015,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 25,
+      "publishedAt": "2026-06-01T11:44:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T11:30:00.000Z",
+      "v": -192.5923998743386,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 26,
+      "publishedAt": "2026-06-01T12:14:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T12:00:00.000Z",
+      "v": -115.55732381613757,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 27,
+      "publishedAt": "2026-06-01T12:44:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T12:30:00.000Z",
+      "v": -307.90688036180876,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 28,
+      "publishedAt": "2026-06-01T13:14:51.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T13:00:00.000Z",
+      "v": -381.9636399641577,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 29,
+      "publishedAt": "2026-06-01T13:44:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T13:30:00.000Z",
+      "v": -479.8698539569797,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 30,
+      "publishedAt": "2026-06-01T14:14:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T14:00:00.000Z",
+      "v": -186.1086047605364,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 31,
+      "publishedAt": "2026-06-01T14:44:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T14:30:00.000Z",
+      "v": -14.925833974849207,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 32,
+      "publishedAt": "2026-06-01T15:14:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T15:00:00.000Z",
+      "v": -10.682144477513228,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 33,
+      "publishedAt": "2026-06-01T15:44:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-05-31T15:30:00.000Z",
+      "v": 72.47389716176252,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 34,
+      "publishedAt": "2026-06-01T16:14:35.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T16:00:00.000Z",
+      "v": 159.119145241379,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 35,
+      "publishedAt": "2026-06-01T16:45:04.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T16:30:00.000Z",
+      "v": 78.96952901404151,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 36,
+      "publishedAt": "2026-06-01T17:14:35.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T17:00:00.000Z",
+      "v": 96.06013715141766,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 37,
+      "publishedAt": "2026-06-01T17:45:05.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T17:30:00.000Z",
+      "v": 229.75533763485052,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 38,
+      "publishedAt": "2026-06-01T18:14:38.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T18:00:00.000Z",
+      "v": 203.62830438436782,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 39,
+      "publishedAt": "2026-06-01T18:44:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T18:30:00.000Z",
+      "v": 205.39606319444445,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 40,
+      "publishedAt": "2026-06-01T19:14:40.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T19:00:00.000Z",
+      "v": 23.87357036816174,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 41,
+      "publishedAt": "2026-06-01T19:44:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T19:30:00.000Z",
+      "v": 314.8999973611111,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 42,
+      "publishedAt": "2026-06-01T20:14:41.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T20:00:00.000Z",
+      "v": 227.49259023148147,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 43,
+      "publishedAt": "2026-06-01T20:44:35.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T20:30:00.000Z",
+      "v": 78.89074074074074,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 44,
+      "publishedAt": "2026-06-01T21:14:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T21:00:00.000Z",
+      "v": 152.64523809523808,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 45,
+      "publishedAt": "2026-06-01T21:44:36.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T21:30:00.000Z",
+      "v": 33.50833361111111,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 46,
+      "publishedAt": "2026-06-01T22:14:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T22:00:00.000Z",
+      "v": 162.59208333333333,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 47,
+      "publishedAt": "2026-06-01T22:44:40.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-05-31T22:30:00.000Z",
+      "v": -17.26375,
+      "settlementDate": "2026-05-31",
+      "settlementPeriod": 48,
+      "publishedAt": "2026-06-01T23:14:39.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
     {
       "t": "2026-05-31T23:00:00.000Z",
       "v": 173.33333333333334,
@@ -84747,7 +86475,7 @@
       "v": -163.38018597222222,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 4,
-      "publishedAt": "2026-12-14T02:18:54.000Z",
+      "publishedAt": "2026-12-15T02:15:40.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84756,7 +86484,7 @@
       "v": -99.92333611111111,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 5,
-      "publishedAt": "2026-12-14T02:48:41.000Z",
+      "publishedAt": "2026-12-15T02:45:01.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84765,7 +86493,7 @@
       "v": -169.614995,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 6,
-      "publishedAt": "2026-12-14T03:18:26.000Z",
+      "publishedAt": "2026-12-15T03:14:35.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84774,7 +86502,7 @@
       "v": -150.20072291666668,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 7,
-      "publishedAt": "2026-12-14T03:48:28.000Z",
+      "publishedAt": "2026-12-15T03:44:41.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84783,7 +86511,7 @@
       "v": 37.33908797776267,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 8,
-      "publishedAt": "2026-12-14T04:18:41.000Z",
+      "publishedAt": "2026-12-15T04:14:41.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84792,7 +86520,7 @@
       "v": 48.9467090952381,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 9,
-      "publishedAt": "2026-12-14T04:48:26.000Z",
+      "publishedAt": "2026-12-15T04:44:33.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84801,7 +86529,7 @@
       "v": 44.89779819444445,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 10,
-      "publishedAt": "2026-12-14T05:18:24.000Z",
+      "publishedAt": "2026-12-15T05:14:49.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84810,7 +86538,7 @@
       "v": 135.05512551235924,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 11,
-      "publishedAt": "2026-12-14T05:48:24.000Z",
+      "publishedAt": "2026-12-15T05:44:41.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84819,7 +86547,7 @@
       "v": 80.08688172043011,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 12,
-      "publishedAt": "2026-12-14T06:18:28.000Z",
+      "publishedAt": "2026-12-15T06:14:35.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84828,7 +86556,7 @@
       "v": -127.96277777777777,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 13,
-      "publishedAt": "2026-12-14T06:48:25.000Z",
+      "publishedAt": "2026-12-15T06:44:34.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84837,7 +86565,7 @@
       "v": -298.3023999074074,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 14,
-      "publishedAt": "2026-12-14T07:18:25.000Z",
+      "publishedAt": "2026-12-15T07:14:40.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84846,7 +86574,7 @@
       "v": -469.19853488095237,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 15,
-      "publishedAt": "2026-12-14T07:48:28.000Z",
+      "publishedAt": "2026-12-15T07:44:38.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84855,7 +86583,7 @@
       "v": -26.14444863725296,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 16,
-      "publishedAt": "2026-12-14T08:18:35.000Z",
+      "publishedAt": "2026-12-15T08:14:32.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84864,7 +86592,7 @@
       "v": -61.5552752414355,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 17,
-      "publishedAt": "2026-12-14T08:49:16.000Z",
+      "publishedAt": "2026-12-15T08:44:36.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84873,7 +86601,7 @@
       "v": 197.48015793317416,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 18,
-      "publishedAt": "2026-12-14T09:18:26.000Z",
+      "publishedAt": "2026-12-15T09:14:38.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84882,7 +86610,7 @@
       "v": 225.92557422969188,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 19,
-      "publishedAt": "2026-12-14T09:48:23.000Z",
+      "publishedAt": "2026-12-15T09:44:34.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84891,7 +86619,7 @@
       "v": 242.5303106881788,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 20,
-      "publishedAt": "2026-12-14T10:18:25.000Z",
+      "publishedAt": "2026-12-15T10:15:06.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84900,7 +86628,7 @@
       "v": 245.1424308878256,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 21,
-      "publishedAt": "2026-12-14T10:48:22.000Z",
+      "publishedAt": "2026-12-15T10:44:36.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84909,7 +86637,7 @@
       "v": 336.5198883895637,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 22,
-      "publishedAt": "2026-12-14T11:19:04.000Z",
+      "publishedAt": "2026-12-15T11:14:38.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84918,7 +86646,7 @@
       "v": 232.8311001388889,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 23,
-      "publishedAt": "2026-12-14T11:48:34.000Z",
+      "publishedAt": "2026-12-15T11:44:32.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84927,16 +86655,16 @@
       "v": 277.0191864050584,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 24,
-      "publishedAt": "2026-12-14T12:18:29.000Z",
+      "publishedAt": "2026-12-15T12:14:35.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
     {
       "t": "2026-12-14T12:00:00.000Z",
-      "v": -56.3308155988456,
+      "v": -67.7708155988456,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 25,
-      "publishedAt": "2026-12-14T12:48:30.000Z",
+      "publishedAt": "2026-12-15T12:44:34.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84945,7 +86673,7 @@
       "v": 33.77922435897436,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 26,
-      "publishedAt": "2026-12-14T13:18:26.000Z",
+      "publishedAt": "2026-12-15T13:14:35.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84954,7 +86682,7 @@
       "v": 57.78444715169082,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 27,
-      "publishedAt": "2026-12-14T13:48:47.000Z",
+      "publishedAt": "2026-12-15T13:44:35.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84963,7 +86691,7 @@
       "v": 113.51025793650794,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 28,
-      "publishedAt": "2026-12-14T14:18:24.000Z",
+      "publishedAt": "2026-12-15T14:14:36.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -84972,7 +86700,7 @@
       "v": -43.6417921031746,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 29,
-      "publishedAt": "2026-12-14T14:48:44.000Z",
+      "publishedAt": "2026-12-15T14:44:23.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84981,7 +86709,7 @@
       "v": -189.31547000408526,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 30,
-      "publishedAt": "2026-12-14T15:18:33.000Z",
+      "publishedAt": "2026-12-15T15:14:38.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84990,7 +86718,7 @@
       "v": -323.1622007142857,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 31,
-      "publishedAt": "2026-12-14T15:48:50.000Z",
+      "publishedAt": "2026-12-15T15:44:37.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -84999,61 +86727,61 @@
       "v": -324.3292850641422,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 32,
-      "publishedAt": "2026-12-14T16:18:20.000Z",
+      "publishedAt": "2026-12-15T16:14:34.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
     {
       "t": "2026-12-14T16:00:00.000Z",
-      "v": -223.75333487654322,
+      "v": -222.75333487654322,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 33,
-      "publishedAt": "2026-12-14T16:48:38.000Z",
+      "publishedAt": "2026-12-15T16:44:57.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
     {
       "t": "2026-12-14T16:30:00.000Z",
-      "v": 12.887834320987654,
+      "v": 13.887834320987654,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 34,
-      "publishedAt": "2026-12-14T17:18:46.000Z",
+      "publishedAt": "2026-12-15T17:14:28.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
     {
       "t": "2026-12-14T17:00:00.000Z",
-      "v": -106.22424902777777,
+      "v": -24.024249027777778,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 35,
-      "publishedAt": "2026-12-14T17:48:22.000Z",
+      "publishedAt": "2026-12-15T17:44:25.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
     {
       "t": "2026-12-14T17:30:00.000Z",
-      "v": -85.77051365384615,
+      "v": 0.8294863461538462,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 36,
-      "publishedAt": "2026-12-14T18:18:21.000Z",
+      "publishedAt": "2026-12-15T18:14:29.000Z",
       "bsadDefaulted": false,
-      "priceDerivationCode": "N"
+      "priceDerivationCode": "P"
     },
     {
       "t": "2026-12-14T18:00:00.000Z",
-      "v": -102.6687475,
+      "v": -99.0687475,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 37,
-      "publishedAt": "2026-12-14T18:48:20.000Z",
+      "publishedAt": "2026-12-15T18:44:26.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
     {
       "t": "2026-12-14T18:30:00.000Z",
-      "v": -97.23994009924661,
+      "v": -89.3399400992466,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 38,
-      "publishedAt": "2026-12-14T19:18:26.000Z",
+      "publishedAt": "2026-12-15T19:14:26.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -85062,16 +86790,16 @@
       "v": 203.97820401709401,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 39,
-      "publishedAt": "2026-12-14T19:48:21.000Z",
+      "publishedAt": "2026-12-15T19:44:31.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
     {
       "t": "2026-12-14T19:30:00.000Z",
-      "v": 209.14583166666668,
+      "v": 212.84583166666667,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 40,
-      "publishedAt": "2026-12-14T20:18:25.000Z",
+      "publishedAt": "2026-12-15T20:14:29.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
     },
@@ -85080,7 +86808,7 @@
       "v": -78.55416666666666,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 41,
-      "publishedAt": "2026-12-14T20:48:30.000Z",
+      "publishedAt": "2026-12-15T20:44:28.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -85089,7 +86817,7 @@
       "v": -164.44136360099594,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 42,
-      "publishedAt": "2026-12-14T21:18:25.000Z",
+      "publishedAt": "2026-12-15T21:14:28.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -85098,7 +86826,7 @@
       "v": -207.1268927061936,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 43,
-      "publishedAt": "2026-12-14T21:48:26.000Z",
+      "publishedAt": "2026-12-15T21:44:26.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -85107,7 +86835,7 @@
       "v": -160.4822637037037,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 44,
-      "publishedAt": "2026-12-14T22:18:23.000Z",
+      "publishedAt": "2026-12-15T22:14:26.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -85116,7 +86844,7 @@
       "v": -33.521104074074074,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 45,
-      "publishedAt": "2026-12-14T22:48:33.000Z",
+      "publishedAt": "2026-12-15T22:44:29.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -85125,7 +86853,7 @@
       "v": -40.89698855057538,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 46,
-      "publishedAt": "2026-12-14T23:19:12.000Z",
+      "publishedAt": "2026-12-15T23:14:27.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -85134,7 +86862,7 @@
       "v": -57.19297298353909,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 47,
-      "publishedAt": "2026-12-14T23:48:33.000Z",
+      "publishedAt": "2026-12-15T23:44:30.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "N"
     },
@@ -85143,9 +86871,441 @@
       "v": 5.192784277777778,
       "settlementDate": "2026-12-14",
       "settlementPeriod": 48,
-      "publishedAt": "2026-12-15T00:18:59.000Z",
+      "publishedAt": "2026-12-16T00:14:29.000Z",
       "bsadDefaulted": false,
       "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T00:00:00.000Z",
+      "v": -267.6495341666667,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 1,
+      "publishedAt": "2026-12-16T00:44:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T00:30:00.000Z",
+      "v": -227.57971194444445,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 2,
+      "publishedAt": "2026-12-16T01:14:35.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T01:00:00.000Z",
+      "v": 36.83749007575758,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 3,
+      "publishedAt": "2026-12-16T01:44:34.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T01:30:00.000Z",
+      "v": 67.32623943056548,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 4,
+      "publishedAt": "2026-12-16T02:16:19.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T02:00:00.000Z",
+      "v": -356.4027848611111,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 5,
+      "publishedAt": "2026-12-15T02:48:50.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T02:30:00.000Z",
+      "v": -286.1165136309524,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 6,
+      "publishedAt": "2026-12-15T03:18:25.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T03:00:00.000Z",
+      "v": -453.8783301935007,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 7,
+      "publishedAt": "2026-12-15T03:48:23.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T03:30:00.000Z",
+      "v": -748.2494791666667,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 8,
+      "publishedAt": "2026-12-15T04:18:20.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T04:00:00.000Z",
+      "v": -488.90277777777777,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 9,
+      "publishedAt": "2026-12-15T04:48:23.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T04:30:00.000Z",
+      "v": -778.9366723611112,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 10,
+      "publishedAt": "2026-12-15T05:18:24.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T05:00:00.000Z",
+      "v": -537.338652586125,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 11,
+      "publishedAt": "2026-12-15T05:48:21.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T05:30:00.000Z",
+      "v": -408.45283226755424,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 12,
+      "publishedAt": "2026-12-15T06:18:38.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T06:00:00.000Z",
+      "v": -99.36665964868372,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 13,
+      "publishedAt": "2026-12-15T06:48:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T06:30:00.000Z",
+      "v": 222.9790837962963,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 14,
+      "publishedAt": "2026-12-15T07:18:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T07:00:00.000Z",
+      "v": 12.761120277777778,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 15,
+      "publishedAt": "2026-12-15T07:48:22.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T07:30:00.000Z",
+      "v": -243.77333333333334,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 16,
+      "publishedAt": "2026-12-15T08:18:28.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T08:00:00.000Z",
+      "v": -124.60138888888889,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 17,
+      "publishedAt": "2026-12-15T08:48:25.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T08:30:00.000Z",
+      "v": 40.137436666666666,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 18,
+      "publishedAt": "2026-12-15T09:18:23.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T09:00:00.000Z",
+      "v": 1.689721111111111,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 19,
+      "publishedAt": "2026-12-15T09:48:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T09:30:00.000Z",
+      "v": 71.29706666666667,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 20,
+      "publishedAt": "2026-12-15T10:18:24.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T10:00:00.000Z",
+      "v": -140.97610722222223,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 21,
+      "publishedAt": "2026-12-15T10:48:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T10:30:00.000Z",
+      "v": -449.4671705555556,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 22,
+      "publishedAt": "2026-12-15T11:18:38.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T11:00:00.000Z",
+      "v": -605.3148605952381,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 23,
+      "publishedAt": "2026-12-15T11:48:24.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T11:30:00.000Z",
+      "v": -199.54871794871795,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 24,
+      "publishedAt": "2026-12-15T12:18:20.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T12:00:00.000Z",
+      "v": 10.85,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 25,
+      "publishedAt": "2026-12-15T12:48:22.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T12:30:00.000Z",
+      "v": -172.8088888888889,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 26,
+      "publishedAt": "2026-12-15T13:18:24.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T13:00:00.000Z",
+      "v": -352.44938504627777,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 27,
+      "publishedAt": "2026-12-15T13:48:27.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T13:30:00.000Z",
+      "v": -493.7916666666667,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 28,
+      "publishedAt": "2026-12-15T14:18:56.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T14:00:00.000Z",
+      "v": -317.80792767857145,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 29,
+      "publishedAt": "2026-12-15T14:48:37.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T14:30:00.000Z",
+      "v": -355.72432011080883,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 30,
+      "publishedAt": "2026-12-15T15:18:31.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T15:00:00.000Z",
+      "v": -403.0722641935484,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 31,
+      "publishedAt": "2026-12-15T15:48:29.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T15:30:00.000Z",
+      "v": -228.13461886328724,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 32,
+      "publishedAt": "2026-12-15T16:19:00.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T16:00:00.000Z",
+      "v": -188.98942889957266,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 33,
+      "publishedAt": "2026-12-15T16:48:28.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T16:30:00.000Z",
+      "v": 25.43953304904355,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 34,
+      "publishedAt": "2026-12-15T17:18:43.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T17:00:00.000Z",
+      "v": -391.3944443686852,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 35,
+      "publishedAt": "2026-12-15T17:48:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T17:30:00.000Z",
+      "v": -480.48523005050504,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 36,
+      "publishedAt": "2026-12-15T18:18:38.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T18:00:00.000Z",
+      "v": -39.319269625772705,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 37,
+      "publishedAt": "2026-12-15T18:48:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T18:30:00.000Z",
+      "v": 32.83303486111111,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 38,
+      "publishedAt": "2026-12-15T19:18:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T19:00:00.000Z",
+      "v": -288.35083333333336,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 39,
+      "publishedAt": "2026-12-15T19:48:35.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T19:30:00.000Z",
+      "v": 127.55144296717172,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 40,
+      "publishedAt": "2026-12-15T20:18:40.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T20:00:00.000Z",
+      "v": 15.168047777777778,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 41,
+      "publishedAt": "2026-12-15T20:48:44.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T20:30:00.000Z",
+      "v": -63.68524331891898,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 42,
+      "publishedAt": "2026-12-15T21:18:39.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T21:00:00.000Z",
+      "v": 76.27744600769317,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 43,
+      "publishedAt": "2026-12-15T21:48:30.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "P"
+    },
+    {
+      "t": "2026-12-15T21:30:00.000Z",
+      "v": -35.460148802648966,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 44,
+      "publishedAt": "2026-12-15T22:19:13.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T22:00:00.000Z",
+      "v": -287.83385326005293,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 45,
+      "publishedAt": "2026-12-15T22:49:05.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T22:30:00.000Z",
+      "v": -376.8366923611111,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 46,
+      "publishedAt": "2026-12-15T23:18:33.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T23:00:00.000Z",
+      "v": -263.55988660051565,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 47,
+      "publishedAt": "2026-12-15T23:48:32.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
+    },
+    {
+      "t": "2026-12-15T23:30:00.000Z",
+      "v": -13.822218611111111,
+      "settlementDate": "2026-12-15",
+      "settlementPeriod": 48,
+      "publishedAt": "2026-12-16T00:18:35.000Z",
+      "bsadDefaulted": false,
+      "priceDerivationCode": "N"
     }
   ],
   "derived": null,
@@ -85157,6 +87317,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 72,
-  "contentChecksum": "sha256:903f5ef92ff6d0e8301e6b5a5262db67f59e1112b1a1d27cdd4ca3e729057520",
-  "envelopeChecksum": "sha256:3c34e4095ca9c3a7c3093f5162ca42e2feb2425c602332900f494d5aa359087d"
+  "contentChecksum": "sha256:814528b5261f12f77e3f075b98ea877c475e1dd0078279a3beafd44dd87d79dd",
+  "envelopeChecksum": "sha256:a7a006f6e8c5ce1eb4c9001e01311e13e52785a9fc22a087a4ce72cc853c1463"
 }
