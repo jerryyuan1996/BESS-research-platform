@@ -14,7 +14,7 @@
     "licenceUrl": "https://www.ieso.ca/Terms-of-Use",
     "notice": "Copyright © 2004-2022 Independent Electricity System Operator, all rights reserved.\nThis information is subject to the Terms of Use set out in the IESO’s website (www.ieso.ca)"
   },
-  "fetchedAt": "2026-12-16T02:27:53.063Z",
+  "fetchedAt": "2026-12-16T17:22:58.624Z",
   "coverage": {
     "from": "2026-08-08T05:00:00.000Z",
     "to": "2026-12-17T05:00:00.000Z",
@@ -43,8 +43,8 @@
       "archiveDeliveryDays": 131,
       "archiveFirst": "2026-08-08",
       "archiveLast": "2026-12-16",
-      "availableDeliveryDays": 93,
-      "archivedAvailableDeliveryDays": 93,
+      "availableDeliveryDays": 91,
+      "archivedAvailableDeliveryDays": 91,
       "pendingReportFiles": [],
       "completeRollingDays": 131,
       "expectedIntervalsBetweenObservedEndpoints": 3144,
@@ -1379,10 +1379,10 @@
   },
   "sourceSnapshot": {
     "file": "ca-on-da-zonal.json",
-    "contentChecksum": "sha256:99a3ef2e6528ff19968ce528ac86afdf89d161b4a1f0cdfcc69a6c00c2609de6",
+    "contentChecksum": "sha256:35bcae4ad3c449570a708fe0777952b4551f38fdfd0945bc39f7a2b26aeaa4dc",
     "archiveChecksum": "sha256:7f6e59f06c69b4f62440b3eba3c8e095c50dce357d213a89e2117d28a25faf52",
     "points": 3144
   },
-  "contentChecksum": "sha256:dba4c4191af8b0a5edc3178c8ef7cc448890b5f16666e0919c83cc2cd461a542",
-  "summaryChecksum": "sha256:61c97303b1e94fe46600ae0c2f2c11312eb03b5f96581e14ebe5e6982a5e4174"
+  "contentChecksum": "sha256:1a36561817deb42bb4759f5f4affc8500cac11abd5b7120409d6699a0bfe74f2",
+  "summaryChecksum": "sha256:7a2e11166039e8e8329e657dccb629ee7324ad47067e807b4b2625fd33e928e5"
 }

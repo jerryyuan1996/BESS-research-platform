@@ -13,12 +13,12 @@
     "licence": "JEPX published market data — attribution required",
     "attribution": "Source: JEPX spot market data"
   },
-  "fetchedAt": "2026-12-16T02:28:21.888Z",
+  "fetchedAt": "2026-12-16T17:23:31.506Z",
   "coverage": {
-    "from": "2025-12-16T02:30:00.000Z",
+    "from": "2025-12-16T17:30:00.000Z",
     "to": "2026-12-17T14:30:00.000Z",
     "resolution": "PT30M",
-    "points": 17593
+    "points": 17563
   },
   "units": {
     "price": "JPY/MWh"
@@ -32,30 +32,30 @@
   "staleAfterHours": 96,
   "derived": {
     "authority": "derived",
-    "points": 17593,
-    "coverageDays": 367,
+    "points": 17563,
+    "coverageDays": 366,
     "pointsPerHour": 2,
-    "mean": 19940.93,
-    "median": 18690,
-    "stdev": 8979.13,
+    "mean": 19955.95,
+    "median": 18700,
+    "stdev": 8979.33,
     "p5": 9170,
     "p95": 36120,
     "negativeHoursPct": 0,
-    "spreadMean": 9300.63,
+    "spreadMean": 9300.05,
     "spreadMedian": 8828.61,
     "spreadP25": 5561.25,
     "spreadP75": 12077.08,
     "spreadDays": 366,
-    "chargeMean": 15498.62,
+    "chargeMean": 15499.19,
     "dischargeMean": 24799.25,
     "durationHours": 9
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 14644612,
-    "marginPerCycle": 59090.17,
+    "revenuePerMW": 14643111,
+    "marginPerCycle": 59084.11,
     "inputs": {
-      "chargeMean": 15498.621736490595,
+      "chargeMean": 15499.193989071044,
       "dischargeMean": 24799.247115968436,
       "durationHours": 9,
       "roundTripEfficiency": 0.85,
@@ -71,23 +71,13 @@
   },
   "daily": [
     {
-      "d": "2025-12-16",
-      "n": 25,
-      "mean": 11366.8,
-      "min": 10180,
-      "max": 13420,
-      "spread": null,
-      "charge": null,
-      "discharge": null
-    },
-    {
       "d": "2025-12-17",
-      "n": 48,
-      "mean": 11406.67,
+      "n": 43,
+      "mean": 11563.02,
       "min": 9590,
       "max": 14580,
-      "spread": 2712.22,
-      "charge": 10165,
+      "spread": 2502.78,
+      "charge": 10374.44,
       "discharge": 12877.22
     },
     {
@@ -3743,8 +3733,8 @@
   ],
   "sourceSnapshot": {
     "file": "jp-tokyo-jepx.json",
-    "contentChecksum": "sha256:622771679a1c5b9cf9cb326ed3a7b515aea9d7c618a53fcb971d7ab45f6f5eb2",
-    "points": 17593
+    "contentChecksum": "sha256:c24aaccee067b51bc3895cdd7307a6de04d8d20568af1330c76ea2c7042c7cbd",
+    "points": 17563
   },
-  "summaryChecksum": "sha256:6d432804969039e45096fc0c749fcbbfa276681ac40d5033a1e63d76902863c9"
+  "summaryChecksum": "sha256:9f77aa2491d588327663dd7314c3fd947de3a72dcaecfdb5181c25558f32073a"
 }

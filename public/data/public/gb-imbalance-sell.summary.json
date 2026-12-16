@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/",
     "attribution": "Contains BMRS data © Elexon Limited copyright and database right 2026."
   },
-  "fetchedAt": "2026-12-16T02:27:53.063Z",
+  "fetchedAt": "2026-12-16T17:22:58.624Z",
   "coverage": {
-    "from": "2026-05-27T23:00:00.000Z",
+    "from": "2026-05-23T23:00:00.000Z",
     "to": "2026-12-15T23:30:00.000Z",
     "resolution": "PT30M",
-    "points": 9698
+    "points": 9890
   },
   "units": {
     "price": "GBP/MWh"
@@ -45,6 +45,38 @@
   },
   "dailyTimezone": "Europe/London",
   "daily": [
+    {
+      "d": "2026-05-24",
+      "n": 48,
+      "expected": 48,
+      "mean": 88.9741,
+      "min": -13.59999999999999,
+      "max": 144.49
+    },
+    {
+      "d": "2026-05-25",
+      "n": 48,
+      "expected": 48,
+      "mean": 100.6031,
+      "min": 65.1,
+      "max": 178.99
+    },
+    {
+      "d": "2026-05-26",
+      "n": 48,
+      "expected": 48,
+      "mean": 121.8837,
+      "min": 85.54999999999998,
+      "max": 167.6
+    },
+    {
+      "d": "2026-05-27",
+      "n": 48,
+      "expected": 48,
+      "mean": 100.8069,
+      "min": 60.1,
+      "max": 148.88
+    },
     {
       "d": "2026-05-28",
       "n": 48,
@@ -1664,9 +1696,9 @@
   ],
   "sourceSnapshot": {
     "file": "gb-imbalance-sell.json",
-    "contentChecksum": "sha256:d3b023a23d67413d9556b8e9575e2831918ded332581c9331efe1ae732a28541",
-    "points": 9698
+    "contentChecksum": "sha256:acc152767837593e8d8cc5ba41ebf9841fc98d469fefba9bb28a9c5f07040599",
+    "points": 9890
   },
-  "contentChecksum": "sha256:8023fc4a36ff3e61674af3edde609a6a71a4c810fb3de2fc2ae1bdde3b2847d2",
-  "summaryChecksum": "sha256:471063a73d059b52556cb16f150388d962e108e782cd26bbab6f412d367b0404"
+  "contentChecksum": "sha256:ab966eec4450d9ddca84168d2ad124c8e8e246cdf3df2d813fe1814d31b72771",
+  "summaryChecksum": "sha256:ed21c5346c158267e024f1b50fcb375029d87577bffb6315a7371a7c19367266"
 }
