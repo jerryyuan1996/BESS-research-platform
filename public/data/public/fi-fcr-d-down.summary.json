@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-16T17:23:15.031Z",
+  "fetchedAt": "2026-12-17T13:22:38.452Z",
   "coverage": {
-    "from": "2025-12-16T18:00:00.000Z",
-    "to": "2026-12-16T22:00:00.000Z",
+    "from": "2025-12-17T14:00:00.000Z",
+    "to": "2026-12-17T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8765
+    "points": 8769
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,18 +32,8 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-16",
-      "n": 6,
-      "mean": 2.19,
-      "min": 2,
-      "max": 2.43,
-      "spread": 2.19,
-      "charge": null,
-      "discharge": 2.19
-    },
-    {
       "d": "2025-12-17",
-      "n": 24,
+      "n": 10,
       "mean": 2.08,
       "min": 1.96,
       "max": 2.5,
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-16",
-      "n": 23,
+      "n": 24,
       "mean": 2.9,
       "min": 2,
       "max": 4.53,
       "spread": 2.9,
       "charge": null,
       "discharge": 2.9
+    },
+    {
+      "d": "2026-12-17",
+      "n": 23,
+      "mean": 3.41,
+      "min": 1.84,
+      "max": 6,
+      "spread": 3.41,
+      "charge": null,
+      "discharge": 3.41
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-down.json",
-    "contentChecksum": "sha256:04cb9001555dc033bc710b5242995104b9751c84f52e363c72881a097e81ca72",
-    "points": 8765
+    "contentChecksum": "sha256:11d4a936f09e8b4401b524e03ca2b515efbd64657c55770cbdc756e5b40d8cfe",
+    "points": 8769
   },
-  "summaryChecksum": "sha256:b964ae4776c463194852983c9e7c049f2e8aac491afcab7b2851fe16cc2243a2"
+  "summaryChecksum": "sha256:8722e0c89ec7d8c5238ace6af0b638240ccb9cd01079cbd67a4c6b6bcb755e4b"
 }

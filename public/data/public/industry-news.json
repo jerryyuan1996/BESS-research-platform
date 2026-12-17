@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-16T17:22:58.624Z",
+  "fetchedAt": "2026-12-17T13:22:23.157Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-16T17:00:00.000Z",
+    "to": "2026-12-17T13:12:04.000Z",
     "resolution": "event",
-    "points": 44
+    "points": 42
   },
   "units": {
     "record": "published article metadata"
@@ -241,126 +241,6 @@
       }
     },
     {
-      "t": "2026-12-09T15:29:08.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/monsson-on-romania-and-cee-bess-market-development-supplier-dynamics-and-building-in-house-capabilities/",
-      "source": "Energy-Storage.news",
-      "title": "Monsson on Romania and CEE BESS market development, supplier dynamics, and building in-house capabilities",
-      "url": "https://www.energy-storage.news/monsson-on-romania-and-cee-bess-market-development-supplier-dynamics-and-building-in-house-capabilities/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "The Romanian grid-scale market has emerged as one of Europe’s busiest in the past few years, but what are the views and strategy of one of its early-movers?",
-      "zh": {
-        "title": [
-          "Monsson on Romania and CEE BESS market development, supplier dynamics, and building in-house capabilities",
-          "Monsson 谈罗马尼亚及中东欧储能市场、供应商选择和团队建设"
-        ],
-        "summary": [
-          "The Romanian grid-scale market has emerged as one of Europe’s busiest in the past few years, but what are the views and strategy of one of its early-movers?",
-          "罗马尼亚已成为欧洲大型储能项目较活跃的市场之一。文章从较早进入当地的开发商视角，介绍市场变化与业务策略。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-10T03:49:02.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/new-south-wales-picks-7-1gw-renewables-12-3gwh-long-duration-storage-in-australian-states-record-breaking-tenders/",
-      "source": "Energy-Storage.news",
-      "title": "New South Wales picks 7.1GW renewables, 12.3GWh long-duration storage in Australian state’s ‘record-breaking’ tenders",
-      "url": "https://www.energy-storage.news/new-south-wales-picks-7-1gw-renewables-12-3gwh-long-duration-storage-in-australian-states-record-breaking-tenders/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "New South Wales selected record volumes of wind and solar PV alongside 12.3GWh of long-duration energy storage for support in its most recent tenders.",
-      "zh": {
-        "title": [
-          "New South Wales picks 7.1GW renewables, 12.3GWh long-duration storage in Australian state’s ‘record-breaking’ tenders",
-          "澳大利亚新南威尔士州选定 7.1 GW 风光项目和 12.3 GWh 长时储能项目"
-        ],
-        "summary": [
-          "New South Wales selected record volumes of wind and solar PV alongside 12.3GWh of long-duration energy storage for support in its most recent tenders.",
-          "该州在最新一轮招标中选出一批拟获支持的项目，其中风电和光伏项目的入选规模创下新高。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-10T06:03:27.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/global-energy-storage-cost-reductions-slow-sharply-in-2026-as-lithium-ion-prices-rise-bnef/",
-      "source": "Energy-Storage.news",
-      "title": "Global energy storage cost reductions slow sharply in 2026 as lithium-ion prices rise: BNEF",
-      "url": "https://www.energy-storage.news/global-energy-storage-cost-reductions-slow-sharply-in-2026-as-lithium-ion-prices-rise-bnef/",
-      "category": "technology",
-      "categoryLabel": "Technology",
-      "summary": "Global average prices for turnkey battery energy storage systems (BESS) fell by just 9% year-on-year in 2026.",
-      "zh": {
-        "title": [
-          "Global energy storage cost reductions slow sharply in 2026 as lithium-ion prices rise: BNEF",
-          "彭博新能源财经称，锂离子电池涨价使 2026 年全球储能系统降价幅度收窄"
-        ],
-        "summary": [
-          "Global average prices for turnkey battery energy storage systems (BESS) fell by just 9% year-on-year in 2026.",
-          "2026 年全球电池储能系统交钥匙工程的平均价格同比下降 9%，降幅明显收窄。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-10T10:13:24.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/kyon-starts-building-200mwh-battery-in-germany-alight-building-60mwh-in-finland/",
-      "source": "Energy-Storage.news",
-      "title": "Kyon starts building 200MWh battery in Germany; Alight building 60MWh in Finland",
-      "url": "https://www.energy-storage.news/kyon-starts-building-200mwh-battery-in-germany-alight-building-60mwh-in-finland/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "IPPs Kyon Energy and Alight have launched construction on large-scale BESS projects in Germany and Finland.",
-      "zh": {
-        "title": [
-          "Kyon starts building 200MWh battery in Germany; Alight building 60MWh in Finland",
-          "德国 200 MWh、芬兰 60 MWh 两个储能项目开工"
-        ],
-        "summary": [
-          "IPPs Kyon Energy and Alight have launched construction on large-scale BESS projects in Germany and Finland.",
-          "两家独立发电商分别启动项目建设。Kyon Energy 负责德国项目，Alight 负责芬兰项目。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-10T11:08:38.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/utility-ppc-group-brings-greeces-first-4-hour-duration-large-scale-bess-online/",
-      "source": "Energy-Storage.news",
-      "title": "Utility PPC Group brings Greece’s first 4-hour duration large-scale BESS online",
-      "url": "https://www.energy-storage.news/utility-ppc-group-brings-greeces-first-4-hour-duration-large-scale-bess-online/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Greece’s largest electric utility company has brought the southern European country’s first 4-hour duration large-scale battery energy storage system (BESS) into operation.",
-      "zh": {
-        "title": [
-          "Utility PPC Group brings Greece’s first 4-hour duration large-scale BESS online",
-          "希腊首座可连续放电四小时的大型储能电站投运"
-        ],
-        "summary": [
-          "Greece’s largest electric utility company has brought the southern European country’s first 4-hour duration large-scale battery energy storage system (BESS) into operation.",
-          "希腊公用事业公司 PPC 集团已将该国首座四小时大型电池储能电站投入运行。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-10T13:32:52.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/otero-county-approves-up-to-us468-million-in-bonds-for-two-nextera-bess-projects-in-new-mexico/",
-      "source": "Energy-Storage.news",
-      "title": "Otero County approves up to US$468 million in bonds for two NextEra BESS projects in New Mexico",
-      "url": "https://www.energy-storage.news/otero-county-approves-up-to-us468-million-in-bonds-for-two-nextera-bess-projects-in-new-mexico/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "The Otero County Commission has approved industrial revenue bonds worth up to US$468 million to support construction of two energy storage projects south of Alamogordo, New Mexico, US, both developed by NextEra Energy.",
-      "zh": {
-        "title": [
-          "Otero County approves up to US$468 million in bonds for two NextEra BESS projects in New Mexico",
-          "美国新墨西哥州两座储能项目获批发行至多 4.68 亿美元债券"
-        ],
-        "summary": [
-          "The Otero County Commission has approved industrial revenue bonds worth up to US$468 million to support construction of two energy storage projects south of Alamogordo, New Mexico, US, both developed by NextEra Energy.",
-          "奥特罗县委员会批准发行工业收入债券，为 NextEra Energy 在阿拉莫戈多以南开发的两个储能项目提供建设资金。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-11T06:50:34.000Z",
       "id": "Energy-Storage.news:https://www.energy-storage.news/catl-opens-6-9gwh-battery-cell-factory-in-indonesia-serving-ev-and-bess-markets/",
       "source": "Energy-Storage.news",
@@ -457,46 +337,6 @@
         "summary": [
           "Speaking to ESN Premium, Kapil Kane, CEO, Pai Kane Energy, explains why semi-solid LFP batteries could shape India's BESS future.",
           "Kapil Kane,CEO, Pai Kane Energy,向ESN Premium发言,解释了半固体液化燃料电池为何能塑造印度的BESS未来。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-14T13:03:35.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/what-pjms-capacity-auction-is-telling-us-about-electricity-market/876787/",
-      "source": "Utility Dive",
-      "title": "What PJM’s capacity auction is telling us about the electricity market: COO Stu Bresler",
-      "url": "https://www.utilitydive.com/news/what-pjms-capacity-auction-is-telling-us-about-electricity-market/876787/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "PJM has fallen short of procuring the capacity required to meet its reliability standard in the last two auctions, and we should be prepared for the possibility that this happens again, writes Bresler.",
-      "zh": {
-        "title": [
-          "What PJM’s capacity auction is telling us about the electricity market: COO Stu Bresler",
-          "PJM的能力拍卖告诉我们电力市场:CO Stu Bresler"
-        ],
-        "summary": [
-          "PJM has fallen short of procuring the capacity required to meet its reliability standard in the last two auctions, and we should be prepared for the possibility that this happens again, writes Bresler.",
-          "PJM未能获得达到前两次拍卖的可靠性标准所需的能力,"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-14T13:28:42.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/southern-duke-southeast-regional-transmission-planning-ferc/877181/",
-      "source": "Utility Dive",
-      "title": "Southeast utilities stymie regional transmission planning to boost profits, complaint alleges",
-      "url": "https://www.utilitydive.com/news/southern-duke-southeast-regional-transmission-planning-ferc/877181/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "The Southeastern Regional Transmission Planning process favors utility-built local transmission and has never led to a regional project, according to a complaint at the Federal Energy Regulatory Commission.",
-      "zh": {
-        "title": [
-          "Southeast utilities stymie regional transmission planning to boost profits, complaint alleges",
-          "投诉称,东南部公用事业公司对地区输电计划进行干扰,以增加利润。"
-        ],
-        "summary": [
-          "The Southeastern Regional Transmission Planning process favors utility-built local transmission and has never led to a regional project, according to a complaint at the Federal Energy Regulatory Commission.",
-          "根据联邦能源管理委员会的一项投诉,东南部地区传输规划程序支持公用建设的当地传输,从未导致一个区域项目。"
         ]
       }
     },
@@ -701,46 +541,6 @@
       }
     },
     {
-      "t": "2026-12-16T11:23:58.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/16/moldova-fast-tracks-grid-connections-for-solar-plus-storage-projects/",
-      "source": "pv magazine",
-      "title": "Moldova fast tracks grid connections for solar-plus-storage projects",
-      "url": "https://www.pv-magazine.com/2026/12/16/moldova-fast-tracks-grid-connections-for-solar-plus-storage-projects/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Moldova is allowing grid connections for renewable energy installations paired with battery storage to be accelerated until the end of the year. The measure is not extended to solar installations without storage. The post Moldova fast tracks grid connections for solar-plus-storage projects appeared first on pv magaz…",
-      "zh": {
-        "title": [
-          "Moldova fast tracks grid connections for solar-plus-storage projects",
-          "摩尔多瓦太阳能附加储存项目的快速电网连接"
-        ],
-        "summary": [
-          "Moldova is allowing grid connections for renewable energy installations paired with battery storage to be accelerated until the end of the year. The measure is not extended to solar installations without storage. The post Moldova fast tracks grid connections for solar-plus-storage projects appeared first on pv magaz…",
-          "摩尔多瓦允许在年底前加快可再生能源装置的网格连接,并配有电池储存,这一措施不扩大到没有储存的太阳能装置。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-16T12:31:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/16/seci-tenders-1-5-gw-of-pumped-storage-and-1-2-gw-of-solar-plus-storage-in-india/",
-      "source": "pv magazine",
-      "title": "India tenders 1.5 GW of pumped storage and 1.2 GW of solar-plus-storage",
-      "url": "https://www.pv-magazine.com/2026/12/16/seci-tenders-1-5-gw-of-pumped-storage-and-1-2-gw-of-solar-plus-storage-in-india/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "India's Solar Energy Corp. (SECI) has launched two tenders for 12 GWh of pumped storage and 4.8 GWh of battery storage, including a 1.2 GW solar-plus-storage project in the high-altitude Himalayan region. The post India tenders 1.5 GW of pumped storage and 1.2 GW of solar-plus-storage appeared first on pv magazine G…",
-      "zh": {
-        "title": [
-          "India tenders 1.5 GW of pumped storage and 1.2 GW of solar-plus-storage",
-          "印度招标1.5千兆瓦泵储量和1.2千兆瓦太阳能加储存量"
-        ],
-        "summary": [
-          "India's Solar Energy Corp. (SECI) has launched two tenders for 12 GWh of pumped storage and 4.8 GWh of battery storage, including a 1.2 GW solar-plus-storage project in the high-altitude Himalayan region. The post India tenders 1.5 GW of pumped storage and 1.2 GW of solar-plus-storage appeared first on pv magazine G…",
-          "印度太阳能公司(SECI)已就12个泵式储水GW小时和4.8个电池储存GW小时两次招标,包括喜马拉雅高空地区的一个1.2个GW太阳能加储存项目。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-16T12:49:24.000Z",
       "id": "Energy-Storage.news:https://www.energy-storage.news/us-roundup-doe-heco-loan-fpl-inaugurates-800mwh-bess-base-powers-us500-million-walmart-commitment/",
       "source": "Energy-Storage.news",
@@ -761,156 +561,316 @@
       }
     },
     {
-      "t": "2026-12-16T12:53:10.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/16/south-korean-inverter-manufacturers-and-national-utility-kepco-establish-joint-venture/",
+      "t": "2026-12-17T05:34:26.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/western-australia-picks-preferred-proponent-for-500mwh-state-supported-flow-battery/",
+      "source": "Energy-Storage.news",
+      "title": "Western Australia picks Preferred Proponent for 500MWh state-supported flow battery",
+      "url": "https://www.energy-storage.news/western-australia-picks-preferred-proponent-for-500mwh-state-supported-flow-battery/",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "summary": "The government of Western Australia has selected its Preferred Proponent to develop, own and operate Australia’s largest planned flow battery energy storage project.",
+      "zh": {
+        "title": [
+          "Western Australia picks Preferred Proponent for 500MWh state-supported flow battery",
+          "西澳大利亚州为500兆瓦的州支持流量电池挑选首选标语"
+        ],
+        "summary": [
+          "The government of Western Australia has selected its Preferred Proponent to develop, own and operate Australia’s largest planned flow battery energy storage project.",
+          "西澳大利亚州政府选择了首选倡导者开发、拥有和运营澳大利亚最大的流动电池能源储存项目。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-17T07:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/17/german-energy-transition-monitor-downgrades-renewable-power-grid-outlook/",
       "source": "pv magazine",
-      "title": "South Korean inverter manufacturers and national utility Kepco establish joint venture",
-      "url": "https://www.pv-magazine.com/2026/12/16/south-korean-inverter-manufacturers-and-national-utility-kepco-establish-joint-venture/",
+      "title": "German energy transition monitor downgrades renewable power, grid outlook",
+      "url": "https://www.pv-magazine.com/2026/12/17/german-energy-transition-monitor-downgrades-renewable-power-grid-outlook/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "The new venture will focus on joint procurement and technology development to strengthen South Korea’s domestic solar inverter supply chain. The initiative comes amid growing concerns over import dependence, industrial competitiveness and cybersecurity. The post South Korean inverter manufacturers and national utili…",
+      "summary": "Germany's monitoring commission warns that shortages of grid connections, uncertainty over future dispatchable power capacity and stalled hydrogen development threaten the country's energy transition goals. The post German energy transition monitor downgrades renewable power, grid outlook appeared first on pv magazi…",
       "zh": {
         "title": [
-          "South Korean inverter manufacturers and national utility Kepco establish joint venture",
-          "韩国反向制造商和国家公用事业公司"
+          "German energy transition monitor downgrades renewable power, grid outlook",
+          "德国能源过渡监测可再生能源的降级,电网前景"
         ],
         "summary": [
-          "The new venture will focus on joint procurement and technology development to strengthen South Korea’s domestic solar inverter supply chain. The initiative comes amid growing concerns over import dependence, industrial competitiveness and cybersecurity. The post South Korean inverter manufacturers and national utili…",
-          "新项目将侧重于联合采购和技术开发,以加强韩国的国内太阳能反向供应链。 这一举措是在对进口依赖、工业竞争力和网络安全日益关切的情况下发起的。"
+          "Germany's monitoring commission warns that shortages of grid connections, uncertainty over future dispatchable power capacity and stalled hydrogen development threaten the country's energy transition goals. The post German energy transition monitor downgrades renewable power, grid outlook appeared first on pv magazi…",
+          "德国监测委员会警告说,电网连接不足、未来可发送电力能力不确定以及氢气开发停滞不前都威胁到该国的能源过渡目标。"
         ]
       }
     },
     {
-      "t": "2026-12-16T13:18:53.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/16/ukraine-hungary-introduce-cross-border-electricity-auctions/",
+      "t": "2026-12-17T08:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/17/japanese-utility-enters-battery-retrofit-market-for-curtailed-solar/",
       "source": "pv magazine",
-      "title": "Ukraine, Hungary introduce cross-border electricity auctions",
-      "url": "https://www.pv-magazine.com/2026/12/16/ukraine-hungary-introduce-cross-border-electricity-auctions/",
+      "title": "Japanese utility enters battery retrofit market for curtailed solar",
+      "url": "https://www.pv-magazine.com/2026/12/17/japanese-utility-enters-battery-retrofit-market-for-curtailed-solar/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "The auctions allow market participants to secure hourly cross-border transmission rights between Ukraine and Hungary. They follow equivalent auctions between Ukraine and Slovakia that commenced last month. The post Ukraine, Hungary introduce cross-border electricity auctions appeared first on pv magazine Global .",
+      "summary": "Kyushu Electric Power says it will help solar plant owners on feed-in tariffs (FIT) to switch to Japan's feed-in premium (FIP) scheme and add batteries. It is entering a market that independent developers have been building as regional curtailment rises. The post Japanese utility enters battery retrofit market for c…",
       "zh": {
         "title": [
-          "Ukraine, Hungary introduce cross-border electricity auctions",
-          "乌克兰、匈牙利实行跨界电力拍卖"
+          "Japanese utility enters battery retrofit market for curtailed solar",
+          "日本公用事业公司进入电池改装市场,用于压缩太阳能"
         ],
         "summary": [
-          "The auctions allow market participants to secure hourly cross-border transmission rights between Ukraine and Hungary. They follow equivalent auctions between Ukraine and Slovakia that commenced last month. The post Ukraine, Hungary introduce cross-border electricity auctions appeared first on pv magazine Global .",
-          "拍卖使市场参与者能够确保乌克兰和匈牙利之间的小时跨境传输权。 他们遵循上个月开始的乌克兰和斯洛伐克之间的同等拍卖。"
+          "Kyushu Electric Power says it will help solar plant owners on feed-in tariffs (FIT) to switch to Japan's feed-in premium (FIP) scheme and add batteries. It is entering a market that independent developers have been building as regional curtailment rises. The post Japanese utility enters battery retrofit market for c…",
+          "九州电力公司(Kyushu Electronic Power)说,它将帮助太阳能电厂主使用上网电价(FIT)转换到日本的上网电价计划(FIP)并增加电池。 随着地区削减的上升,独立开发商正在进入一个市场。"
         ]
       }
     },
     {
-      "t": "2026-12-16T13:33:24.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/16/thailand-raises-residential-solar-rebates-by-50-lowers-minimum-system-size/",
+      "t": "2026-12-17T08:45:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/17/aneel-tightens-brazil-distributed-solar-rules-and-battery-exports/",
       "source": "pv magazine",
-      "title": "Thailand raises residential solar rebates by 50%, lowers minimum system size",
-      "url": "https://www.pv-magazine.com/2026/12/16/thailand-raises-residential-solar-rebates-by-50-lowers-minimum-system-size/",
+      "title": "Regulator tightens Brazil distributed solar rules and battery exports",
+      "url": "https://www.pv-magazine.com/2026/12/17/aneel-tightens-brazil-distributed-solar-rules-and-battery-exports/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Thailand’s cabinet has increased the maximum subsidy for household solar installations to THB 75,000 ($2,380) and expanded eligibility to smaller PV systems. The post Thailand raises residential solar rebates by 50%, lowers minimum system size appeared first on pv magazine Global .",
+      "summary": "Brazil's electricity regulator has set a June 2027 deadline for regularizing unauthorized expansions of distributed generation systems, while restricting the export of grid-charged battery energy and introducing new grid transparency requirements. The post Regulator tightens Brazil distributed solar rules and batter…",
       "zh": {
         "title": [
-          "Thailand raises residential solar rebates by 50%, lowers minimum system size",
-          "泰国将住宅太阳能回扣提高50%,降低最低系统规模"
+          "Regulator tightens Brazil distributed solar rules and battery exports",
+          "巴西的太阳能分配规则和电池出口"
         ],
         "summary": [
-          "Thailand’s cabinet has increased the maximum subsidy for household solar installations to THB 75,000 ($2,380) and expanded eligibility to smaller PV systems. The post Thailand raises residential solar rebates by 50%, lowers minimum system size appeared first on pv magazine Global .",
-          "泰国内阁将家庭太阳能装置的最高补贴增加到75 000泰铢(2 380美元),并扩大了小型光电系统的资格。"
+          "Brazil's electricity regulator has set a June 2027 deadline for regularizing unauthorized expansions of distributed generation systems, while restricting the export of grid-charged battery energy and introducing new grid transparency requirements. The post Regulator tightens Brazil distributed solar rules and batter…",
+          "巴西电力监管部门为未经授权扩大配电发电系统设定了2027年6月的最后期限,同时限制配电电池能源的出口,并引入新的配电透明度要求。"
         ]
       }
     },
     {
-      "t": "2026-12-16T13:47:19.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/16/japanese-company-testing-solar-integrated-materials-for-slope-protection/",
+      "t": "2026-12-17T08:53:02.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/17/solar-takes-off-at-glasgow-airport/",
       "source": "pv magazine",
-      "title": "Japanese company testing solar-integrated materials for slope protection",
-      "url": "https://www.pv-magazine.com/2026/12/16/japanese-company-testing-solar-integrated-materials-for-slope-protection/",
+      "title": "Solar takes off at Glasgow Airport",
+      "url": "https://www.pv-magazine.com/2026/12/17/solar-takes-off-at-glasgow-airport/",
+      "category": "capital",
+      "categoryLabel": "Capital & M&A",
+      "summary": "Glasgow Airport in Scotland has completed a 10 MW solar installation expected to cover up to 25% of its electricity demand. The project was delivered under a power purchase agreement (PPA), with no upfront capital investment required from the airport. The post Solar takes off at Glasgow Airport appeared first on pv…",
+      "zh": {
+        "title": [
+          "Solar takes off at Glasgow Airport",
+          "格拉斯哥机场的太阳升空"
+        ],
+        "summary": [
+          "Glasgow Airport in Scotland has completed a 10 MW solar installation expected to cover up to 25% of its electricity demand. The project was delivered under a power purchase agreement (PPA), with no upfront capital investment required from the airport. The post Solar takes off at Glasgow Airport appeared first on pv…",
+          "苏格兰格拉斯哥机场已完成了10兆瓦的太阳能装置,预计能满足其25%的电力需求,该项目是根据电力购买协议交付的,不需要机场的预付资本投资。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-17T09:15:40.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/17/onyx-completes-16-64-kw-solar-glass-installation-at-historic-building-in-spain/",
+      "source": "pv magazine",
+      "title": "Onyx completes 16.64 kW solar glass installation at historic building in Spain",
+      "url": "https://www.pv-magazine.com/2026/12/17/onyx-completes-16-64-kw-solar-glass-installation-at-historic-building-in-spain/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Japan's Pacific Consultants has begun testing two photovoltaic systems based on concrete blocks and a cement-based slope protection material. The technologies are intended for deployment along roads, rivers, dams, and unused slopes at industrial facilities. The post Japanese company testing solar-integrated material…",
+      "summary": "The Spanish BIPV specialist has supplied 491 square meters of semitransparent photovoltaic glass for the renovation of an 18th-century building in Toledo, Spain. The installation features 216 amorphous silicon modules across four skylights, with a combined capacity of 16.64 kW and visible light transmittance of 16.3…",
       "zh": {
         "title": [
-          "Japanese company testing solar-integrated materials for slope protection",
-          "日本公司测试太阳能集成材料用于斜坡保护"
+          "Onyx completes 16.64 kW solar glass installation at historic building in Spain",
+          "Onyx完成西班牙历史建筑的16.64千瓦太阳能玻璃安装"
         ],
         "summary": [
-          "Japan's Pacific Consultants has begun testing two photovoltaic systems based on concrete blocks and a cement-based slope protection material. The technologies are intended for deployment along roads, rivers, dams, and unused slopes at industrial facilities. The post Japanese company testing solar-integrated material…",
-          "日本太平洋顾问公司已开始测试基于混凝土块和水泥斜坡保护材料的两套光伏系统。 这些技术用于沿道路、河流、水坝和工业设施未使用的斜坡部署。"
+          "The Spanish BIPV specialist has supplied 491 square meters of semitransparent photovoltaic glass for the renovation of an 18th-century building in Toledo, Spain. The installation features 216 amorphous silicon modules across four skylights, with a combined capacity of 16.64 kW and visible light transmittance of 16.3…",
+          "西班牙BIPV专家为西班牙托莱多18世纪大楼的翻修提供了491平方米半透明光伏玻璃,安装了4个天窗上的216个无定型硅模块,总容量为16.64千瓦,可见光传输为16.3..."
         ]
       }
     },
     {
-      "t": "2026-12-16T14:50:02.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/16/aurys-develops-3-2-mm-hail-resistant-solar-glass/",
-      "source": "pv magazine",
-      "title": "Aurys develops 3.2 mm hail-resistant solar glass",
-      "url": "https://www.pv-magazine.com/2026/12/16/aurys-develops-3-2-mm-hail-resistant-solar-glass/",
+      "t": "2026-12-17T09:39:05.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/chinese-energy-storage-players-dyness-hithium-target-market-segments-with-ci-ldes-and-pv-storage-products/",
+      "source": "Energy-Storage.news",
+      "title": "Chinese energy storage players Dyness, Hithium target market segments with C&I, LDES and PV-storage products",
+      "url": "https://www.energy-storage.news/chinese-energy-storage-players-dyness-hithium-target-market-segments-with-ci-ldes-and-pv-storage-products/",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "summary": "Carrie Xiao reports on new developments at Dyness and Hithium as the Chinese energy storage companies target their technologies at an increasingly segmented market.",
+      "zh": {
+        "title": [
+          "Chinese energy storage players Dyness, Hithium target market segments with C&I, LDES and PV-storage products",
+          "中国能源储存商 Dyness、Hithium目标市场部分,包括C&I、LDES和光电池储存产品"
+        ],
+        "summary": [
+          "Carrie Xiao reports on new developments at Dyness and Hithium as the Chinese energy storage companies target their technologies at an increasingly segmented market.",
+          "Carrie Xiao报告了Dyness和Hithium的新发展,因为中国能源储存公司将技术瞄准日益分割的市场。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-17T10:05:39.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/a-shock-absorber-xl-batteries-makes-the-case-for-its-long-duration-organic-flow-batteries-in-data-centre-applications/",
+      "source": "Energy-Storage.news",
+      "title": "‘A shock absorber’: XL Batteries makes the case for its long-duration organic flow batteries in data centre applications",
+      "url": "https://www.energy-storage.news/a-shock-absorber-xl-batteries-makes-the-case-for-its-long-duration-organic-flow-batteries-in-data-centre-applications/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "French glass manufacturer Aurys has developed an antimony-free solar glass designed to withstand hailstones measuring up to 55 mm in diameter. The patent-pending product is manufactured in France. The post Aurys develops 3.2 mm hail-resistant solar glass appeared first on pv magazine Global .",
+      "summary": "Energy-Storage.news speaks with Roger Lin of XL Batteries at RE+ 2026.",
       "zh": {
         "title": [
-          "Aurys develops 3.2 mm hail-resistant solar glass",
-          "欧律开发3.2毫米耐冰雹的太阳玻璃"
+          "‘A shock absorber’: XL Batteries makes the case for its long-duration organic flow batteries in data centre applications",
+          "`冲击吸收器 ' :XL电池在数据中心应用中说明其长期有机流动电池的理由"
         ],
         "summary": [
-          "French glass manufacturer Aurys has developed an antimony-free solar glass designed to withstand hailstones measuring up to 55 mm in diameter. The patent-pending product is manufactured in France. The post Aurys develops 3.2 mm hail-resistant solar glass appeared first on pv magazine Global .",
-          "法国的玻璃制造商Aurys开发了一种无硅太阳能玻璃,可承受直径达55毫米的冰雹,法国制造了专利产品。"
+          "Energy-Storage.news speaks with Roger Lin of XL Batteries at RE+ 2026.",
+          "与XL电池的罗杰·林在RE+2026讲话。"
         ]
       }
     },
     {
-      "t": "2026-12-16T16:37:12.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/16/california-to-tax-new-solar-and-batteries/",
+      "t": "2026-12-17T10:11:07.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/17/eu-warns-member-states-over-transposing-building-energy-rules/",
       "source": "pv magazine",
-      "title": "California to tax new solar and batteries",
-      "url": "https://www.pv-magazine.com/2026/12/16/california-to-tax-new-solar-and-batteries/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "A decades-old property tax exclusion for new solar and battery installations is scheduled to end on Jan. 1, 2027, after renewal legislation stalled in the state Assembly. Clean energy advocates, solar manufacturers, and Congressman-elect Scott Wiener warn the shift will add hundreds of dollars to annual bills, under…",
+      "title": "EU warns member states over transposing building energy rules",
+      "url": "https://www.pv-magazine.com/2026/12/17/eu-warns-member-states-over-transposing-building-energy-rules/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The European Commission has issued reasoned opinions to ten EU member states for failing to fully transpose the revised Energy Performance of Buildings Directive, which includes requirements for solar installations on buildings. The post EU warns member states over transposing building energy rules appeared first on…",
       "zh": {
         "title": [
-          "California to tax new solar and batteries",
-          "加利福尼亚州对新的太阳能和电池征税"
+          "EU warns member states over transposing building energy rules",
+          "欧盟警告成员国改变能源建设规则"
         ],
         "summary": [
-          "A decades-old property tax exclusion for new solar and battery installations is scheduled to end on Jan. 1, 2027, after renewal legislation stalled in the state Assembly. Clean energy advocates, solar manufacturers, and Congressman-elect Scott Wiener warn the shift will add hundreds of dollars to annual bills, under…",
-          "2027年1月1日,在州议会的更新立法停顿后,新太阳能和电池装置的数十年财产免税计划将告终。 清洁能源倡导者、太阳能制造商和当选议员斯科特·维纳警告说,这一转变将在年度账单上增加数百美元。"
+          "The European Commission has issued reasoned opinions to ten EU member states for failing to fully transpose the revised Energy Performance of Buildings Directive, which includes requirements for solar installations on buildings. The post EU warns member states over transposing building energy rules appeared first on…",
+          "欧盟委员会向10个欧盟成员国提出了理由充分的意见,认为它们未能完全落实经修订的《建筑物能源性能指令》,其中包括对建筑物太阳能装置的要求。"
         ]
       }
     },
     {
-      "t": "2026-12-16T17:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/16/rising-costs-new-risks/",
+      "t": "2026-12-17T11:58:56.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/17/solar-drives-generation-record-for-uk-renewables/",
       "source": "pv magazine",
-      "title": "Rising costs, new risks",
-      "url": "https://www.pv-magazine.com/2026/12/16/rising-costs-new-risks/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "Jesse Pichel and Lev Seleznov of Roth Capital Partners see a real path to extending the US investment tax credit (ITC) and 45X tax credits. But the window to get it done would be narrow and the cost of missing it is higher than many in the industry appreciate. Data center demand, trade enforcement and new Chinese ex…",
+      "title": "Solar drives generation record for UK renewables",
+      "url": "https://www.pv-magazine.com/2026/12/17/solar-drives-generation-record-for-uk-renewables/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Solar accounts for more than 80% of annual renewables capacity additions. Deployment and generation statistics reveal increased role solar plays in UK electricity system, accounting for 12.3% of total generation from July to September. The post Solar drives generation record for UK renewables appeared first on pv ma…",
       "zh": {
         "title": [
-          "Rising costs, new risks",
-          "成本上升,新的风险"
+          "Solar drives generation record for UK renewables",
+          "联合王国可再生能源的太阳能驱动器发电记录"
         ],
         "summary": [
-          "Jesse Pichel and Lev Seleznov of Roth Capital Partners see a real path to extending the US investment tax credit (ITC) and 45X tax credits. But the window to get it done would be narrow and the cost of missing it is higher than many in the industry appreciate. Data center demand, trade enforcement and new Chinese ex…",
-          "杰西·皮切尔(Jesse Pichel)和罗斯资本伙伴的列夫·塞列兹诺夫(Lev Seleznov)看到了扩大美国投资税抵免(ITC)和45X税抵免的真正途径。 但是,这样做的窗口会很窄,而失去窗口的成本会比业界中许多人欣赏的要高。 数据中心的需求、贸易执法和新的中国前人..."
+          "Solar accounts for more than 80% of annual renewables capacity additions. Deployment and generation statistics reveal increased role solar plays in UK electricity system, accounting for 12.3% of total generation from July to September. The post Solar drives generation record for UK renewables appeared first on pv ma…",
+          "太阳能占每年可再生能源容量增加量的80%以上。 部署和发电统计数据显示,7月至9月,太阳能在英国电力系统中的作用越来越大,占总发电量的12.3%。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-17T12:01:19.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/17/irish-solar-capture-rates-plummet-to-record-low-of-81-in-2026/",
+      "source": "pv magazine",
+      "title": "Irish solar capture rates plummet to record low of 81% in 2026",
+      "url": "https://www.pv-magazine.com/2026/12/17/irish-solar-capture-rates-plummet-to-record-low-of-81-in-2026/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "New data shared with pv magazine by Kilowatt.ie shows Irish solar capture rates have trended downwards since 2024 which suggests that the solar cannibalization other more mature European markets are experiencing will become a problem. But is the Irish market sufficiently equipped? More storage and electrification co…",
+      "zh": {
+        "title": [
+          "Irish solar capture rates plummet to record low of 81% in 2026",
+          "爱尔兰太阳能捕获率在2026年跌至81%,创下历史新高"
+        ],
+        "summary": [
+          "New data shared with pv magazine by Kilowatt.ie shows Irish solar capture rates have trended downwards since 2024 which suggests that the solar cannibalization other more mature European markets are experiencing will become a problem. But is the Irish market sufficiently equipped? More storage and electrification co…",
+          "由Kilowatt.ie与pv杂志共享的新数据显示,自2024年以来,爱尔兰的太阳能捕获率呈下降趋势,这表明其他更成熟的欧洲市场正在经历的日食化将成为一个问题。 但爱尔兰市场是否设备充足?更多的储存和电气化连锁..."
+        ]
+      }
+    },
+    {
+      "t": "2026-12-17T12:42:29.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/developer-arevon-raises-us566-million-for-in-construction-california-bess-project/",
+      "source": "Energy-Storage.news",
+      "title": "Developer Arevon raises US$566 million for in-construction California BESS project",
+      "url": "https://www.energy-storage.news/developer-arevon-raises-us566-million-for-in-construction-california-bess-project/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Renewables, energy storage and hybrid project developer Arevon has closed financing worth US$566 million for a 1GWh California battery storage project.",
+      "zh": {
+        "title": [
+          "Developer Arevon raises US$566 million for in-construction California BESS project",
+          "开发商Arevon为建设中的加利福尼亚BESS项目筹集5.66亿美元"
+        ],
+        "summary": [
+          "Renewables, energy storage and hybrid project developer Arevon has closed financing worth US$566 million for a 1GWh California battery storage project.",
+          "可再生能源、能源储存和混合项目开发商Arevon为加利福尼亚州1GWh电池储存项目关闭了价值5.66亿美元的融资。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-17T12:43:10.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/17/what-if-we-store-water-cold-and-heat-instead-of-electricity/",
+      "source": "pv magazine",
+      "title": "What if we store water, cold and heat instead of electricity?",
+      "url": "https://www.pv-magazine.com/2026/12/17/what-if-we-store-water-cold-and-heat-instead-of-electricity/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "As renewable energy penetration increases, industrial infrastructure may need to be designed around a new paradigm: shifting electricity consumption rather than storing electricity itself. From desalination plants to cold storage and industrial heat, demand-side flexibility could become a key driver of competitivene…",
+      "zh": {
+        "title": [
+          "What if we store water, cold and heat instead of electricity?",
+          "如果我们储存水,冷热而不是电呢?"
+        ],
+        "summary": [
+          "As renewable energy penetration increases, industrial infrastructure may need to be designed around a new paradigm: shifting electricity consumption rather than storing electricity itself. From desalination plants to cold storage and industrial heat, demand-side flexibility could become a key driver of competitivene…",
+          "随着可再生能源渗透率的提高,工业基础设施可能需要围绕一种新的模式来设计:电力消费而不是电力本身的储存。 从海水淡化厂到冷藏厂和工业热量,需求方的灵活性可以成为竞争力的关键驱动力。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-17T13:04:25.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/us-energy-storage-sector-has-another-record-breaking-quarter-10-annual-growth-forecast-through-2031/",
+      "source": "Energy-Storage.news",
+      "title": "US energy storage sector has another record-breaking quarter, 10% annual growth forecast through 2031",
+      "url": "https://www.energy-storage.news/us-energy-storage-sector-has-another-record-breaking-quarter-10-annual-growth-forecast-through-2031/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The US energy storage market deployed the most gigawatts in a quarter so far in Q3 2026 and Q4 looks set to break more records.",
+      "zh": {
+        "title": [
+          "US energy storage sector has another record-breaking quarter, 10% annual growth forecast through 2031",
+          "美国能源储存部门有另一个破纪录的季度,预测到2031年的年增长率为10%"
+        ],
+        "summary": [
+          "The US energy storage market deployed the most gigawatts in a quarter so far in Q3 2026 and Q4 looks set to break more records.",
+          "美国能源储存市场在Q3 2026和Q4中部署了目前四分之一中最大的千兆瓦,似乎打破了更多的记录。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-17T13:12:04.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/statkraft-verano-advance-chile-solar-plus-storage-projects-1gwh-bess-capacity/",
+      "source": "Energy-Storage.news",
+      "title": "Statkraft, Verano advance Chile solar-plus-storage projects with 1GWh of BESS capacity",
+      "url": "https://www.energy-storage.news/statkraft-verano-advance-chile-solar-plus-storage-projects-1gwh-bess-capacity/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Statkraft and Verano Energy announced advancements for two solar-plus-storage projects in Chile yesterday (16 December).",
+      "zh": {
+        "title": [
+          "Statkraft, Verano advance Chile solar-plus-storage projects with 1GWh of BESS capacity",
+          "Statkraft, Verano 推进智利太阳能+储存项目,具有BESS能力1GWH"
+        ],
+        "summary": [
+          "Statkraft and Verano Energy announced advancements for two solar-plus-storage projects in Chile yesterday (16 December).",
+          "Statkraft和Verano Energy昨天(12月16日)宣布了智利两个太阳能加储存项目的进展。"
         ]
       }
     }
   ],
   "derived": {
     "authority": "derived",
-    "items": 44,
+    "items": 42,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 10,
-      "technology": 3,
-      "capital": 4,
-      "grid": 27
+      "policy": 7,
+      "technology": 4,
+      "capital": 5,
+      "grid": 26
     },
     "sourceStatus": [
       {
@@ -929,7 +889,7 @@
         "source": "Utility Dive",
         "homepage": "https://www.utilitydive.com/",
         "status": "ok",
-        "items": 4
+        "items": 2
       },
       {
         "source": "pv magazine",
@@ -944,6 +904,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:471d55510a5909d934b1ad04d6c1411f644ccafc3792d0aafad6f85e751c6c59",
-  "envelopeChecksum": "sha256:18ce44029fc83c4a0a5396d52f8a16a7e3b69e91a56f025e873fcb7cacffec61"
+  "contentChecksum": "sha256:03f9d1c469751fc6a5631ab7a5c8dbd33a63ba8ba63be3451e4d89ce435efdf8",
+  "envelopeChecksum": "sha256:fa7353eacd038a63e3f9949e1b7ad9122b0c06b2ff16ddadb122ad2f81488e81"
 }

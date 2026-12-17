@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-16T17:23:05.110Z",
+  "fetchedAt": "2026-12-17T13:22:29.230Z",
   "coverage": {
-    "from": "2025-12-16T18:00:00.000Z",
-    "to": "2026-12-16T22:00:00.000Z",
+    "from": "2025-12-17T14:00:00.000Z",
+    "to": "2026-12-17T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8765
+    "points": 8769
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-16",
-      "n": 6,
-      "mean": 5.14,
-      "min": 5,
-      "max": 5.27,
-      "spread": 5.14,
-      "charge": null,
-      "discharge": 5.14
-    },
-    {
       "d": "2025-12-17",
-      "n": 24,
-      "mean": 5.11,
+      "n": 10,
+      "mean": 4.98,
       "min": 4.73,
-      "max": 5.51,
-      "spread": 5.11,
+      "max": 5.22,
+      "spread": 4.98,
       "charge": null,
-      "discharge": 5.11
+      "discharge": 4.98
     },
     {
       "d": "2025-12-18",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-16",
-      "n": 23,
-      "mean": 5.73,
+      "n": 24,
+      "mean": 5.98,
       "min": 5.26,
-      "max": 6.8,
-      "spread": 5.73,
+      "max": 11.57,
+      "spread": 5.98,
       "charge": null,
-      "discharge": 5.73
+      "discharge": 5.98
+    },
+    {
+      "d": "2026-12-17",
+      "n": 23,
+      "mean": 11.88,
+      "min": 8,
+      "max": 20.35,
+      "spread": 11.88,
+      "charge": null,
+      "discharge": 11.88
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:412849ba79e037eb281837a343756e3d3a8d4406f130ee9d17f2e32536aa8098",
-    "points": 8765
+    "contentChecksum": "sha256:8c2041b607a3fa6c8e00333cc4498e30a74895452c29d5a113db7100a707f970",
+    "points": 8769
   },
-  "summaryChecksum": "sha256:37c9988a29a78d13261a0131be0013f904b679f4b0c135543ef8bff635222214"
+  "summaryChecksum": "sha256:083c3663b7b96c941e8bd284d147783bcfe9f8019c735441fdc5977cf219bc50"
 }
