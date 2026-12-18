@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.ieso.ca/Terms-of-Use",
     "notice": "Copyright © 2004-2022 Independent Electricity System Operator, all rights reserved.\nThis information is subject to the Terms of Use set out in the IESO’s website (www.ieso.ca)"
   },
-  "fetchedAt": "2026-12-17T13:22:23.157Z",
+  "fetchedAt": "2026-12-18T12:58:15.234Z",
   "coverage": {
     "from": "2026-08-08T05:00:00.000Z",
-    "to": "2026-12-18T05:00:00.000Z",
+    "to": "2026-12-19T05:00:00.000Z",
     "resolution": "PT1H",
-    "points": 3168
+    "points": 3192
   },
   "units": {
     "price": "CAD/MWh"
@@ -39,16 +39,16 @@
   "arbitrage": null,
   "zonal": {
     "coverageAudit": {
-      "archiveReports": 132,
-      "archiveDeliveryDays": 132,
+      "archiveReports": 133,
+      "archiveDeliveryDays": 133,
       "archiveFirst": "2026-08-08",
-      "archiveLast": "2026-12-17",
+      "archiveLast": "2026-12-18",
       "availableDeliveryDays": 91,
       "archivedAvailableDeliveryDays": 91,
       "pendingReportFiles": [],
-      "completeRollingDays": 132,
-      "expectedIntervalsBetweenObservedEndpoints": 3168,
-      "actualIntervals": 3168,
+      "completeRollingDays": 133,
+      "expectedIntervalsBetweenObservedEndpoints": 3192,
+      "actualIntervals": 3192,
       "missingDays": [],
       "windowDays": 365
     },
@@ -1374,25 +1374,35 @@
           "DSO-RD": 24
         },
         "meanPrice": 44.689166666666665
+      },
+      {
+        "date": "2026-12-18",
+        "hours": 24,
+        "min": 29.5,
+        "max": 59.1,
+        "flags": {
+          "DSO-RD": 24
+        },
+        "meanPrice": 40.90416666666666
       }
     ],
     "latest": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "hours": 24,
-      "min": 33.91,
-      "max": 64.89,
+      "min": 29.5,
+      "max": 59.1,
       "flags": {
         "DSO-RD": 24
       },
-      "meanPrice": 44.689166666666665
+      "meanPrice": 40.90416666666666
     }
   },
   "sourceSnapshot": {
     "file": "ca-on-da-zonal.json",
-    "contentChecksum": "sha256:101439b2d826e53775493b6b5e0e097982c19db5793bffc91bdfdb14a793b185",
-    "archiveChecksum": "sha256:c0b604c1ca41a321893b35cbcb06ca92d98a421f1e9587a6142a8175b94dae89",
-    "points": 3168
+    "contentChecksum": "sha256:60b0a08e76aae3f0c345148fedee67c7794f282cc82eab9e101bc90ed3a7ad29",
+    "archiveChecksum": "sha256:732316c4193e019e083ab4d05c89da94637e9007b360febf8637dfb8e0237fc7",
+    "points": 3192
   },
-  "contentChecksum": "sha256:0141a7b947c313c6cb6ecf915ef0840e86ba333f3a471ff490c68a181932c565",
-  "summaryChecksum": "sha256:b2a919909ff3e724b316b5fd1bca8f0b8751e4125eb50e9a544330447dbb8ce9"
+  "contentChecksum": "sha256:1b8c25731fb3a1dd31b4090abe9d7893a8a53aeeb266699757b63853c0d6d649",
+  "summaryChecksum": "sha256:a3202c9bf58bfd70bb655fa3f909e2b3598f7a2af611d408145a9f71a1238f75"
 }

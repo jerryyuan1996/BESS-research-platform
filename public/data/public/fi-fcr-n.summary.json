@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-17T13:22:29.230Z",
+  "fetchedAt": "2026-12-18T12:58:27.708Z",
   "coverage": {
-    "from": "2025-12-17T14:00:00.000Z",
-    "to": "2026-12-17T22:00:00.000Z",
+    "from": "2025-12-18T13:00:00.000Z",
+    "to": "2026-12-18T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8769
+    "points": 8770
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-17",
-      "n": 10,
-      "mean": 4.98,
-      "min": 4.73,
-      "max": 5.22,
-      "spread": 4.98,
-      "charge": null,
-      "discharge": 4.98
-    },
-    {
       "d": "2025-12-18",
-      "n": 24,
-      "mean": 4.93,
-      "min": 4.63,
+      "n": 11,
+      "mean": 5.03,
+      "min": 4.94,
       "max": 5.2,
-      "spread": 4.93,
+      "spread": 5.03,
       "charge": null,
-      "discharge": 4.93
+      "discharge": 5.03
     },
     {
       "d": "2025-12-19",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-17",
-      "n": 23,
-      "mean": 11.88,
-      "min": 8,
+      "n": 24,
+      "mean": 11.6,
+      "min": 5.26,
       "max": 20.35,
-      "spread": 11.88,
+      "spread": 11.6,
       "charge": null,
-      "discharge": 11.88
+      "discharge": 11.6
+    },
+    {
+      "d": "2026-12-18",
+      "n": 23,
+      "mean": 5.8,
+      "min": 5.18,
+      "max": 6.8,
+      "spread": 5.8,
+      "charge": null,
+      "discharge": 5.8
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:8c2041b607a3fa6c8e00333cc4498e30a74895452c29d5a113db7100a707f970",
-    "points": 8769
+    "contentChecksum": "sha256:9ec3bdaf1c60b1af360ec7b5c2e55201cdbe77b603b16dcc0184111d3d77993b",
+    "points": 8770
   },
-  "summaryChecksum": "sha256:083c3663b7b96c941e8bd284d147783bcfe9f8019c735441fdc5977cf219bc50"
+  "summaryChecksum": "sha256:f5b386d0beef11e54f24489646b7d7291ea89554ed34031c460f2329c4d8831a"
 }
