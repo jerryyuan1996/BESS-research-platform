@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-18T12:58:15.234Z",
+  "fetchedAt": "2026-12-19T12:27:20.683Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-18T12:41:52.000Z",
+    "to": "2026-12-19T09:30:00.000Z",
     "resolution": "event",
-    "points": 39
+    "points": 43
   },
   "units": {
     "record": "published article metadata"
@@ -341,26 +341,6 @@
       }
     },
     {
-      "t": "2026-12-15T19:19:27.000Z",
-      "id": "Utility Dive:https://www.utilitydive.com/news/energy-storage-up-prices-down-in-q3-woodmacacp/885952/",
-      "source": "Utility Dive",
-      "title": "Energy storage up, prices down in Q3: WoodMac/ACP",
-      "url": "https://www.utilitydive.com/news/energy-storage-up-prices-down-in-q3-woodmacacp/885952/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Average prices for utility-scale energy storage systems fell 9% year over year in the quarter. It&rsquo;s unclear whether the pattern will hold for much longer, however.",
-      "zh": {
-        "title": [
-          "Energy storage up, prices down in Q3: WoodMac/ACP",
-          "能源储存上升,问题3价格下跌:木马克/非加太"
-        ],
-        "summary": [
-          "Average prices for utility-scale energy storage systems fell 9% year over year in the quarter. It&rsquo;s unclear whether the pattern will hold for much longer, however.",
-          "公用事业规模能源储存系统的平均价格在季度中比一年下跌了9 % 。 但是,目前尚不清楚这种模式是否会维持更长的时间。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-16T07:49:46.000Z",
       "id": "Energy-Storage.news:https://www.energy-storage.news/owner-operators-complete-c-600mwh-of-bess-projects-in-belgium-netherlands-estonia-and-latvia/",
       "source": "Energy-Storage.news",
@@ -601,22 +581,22 @@
       }
     },
     {
-      "t": "2026-12-18T08:14:08.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/18/silver-prices-expected-to-consolidate-in-early-2027-as-solar-demand-weakens/",
-      "source": "pv magazine",
-      "title": "Silver prices expected to consolidate in early 2027 as solar demand weakens",
-      "url": "https://www.pv-magazine.com/2026/12/18/silver-prices-expected-to-consolidate-in-early-2027-as-solar-demand-weakens/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Silver prices are expected to consolidate in the first half of 2027 before potentially recovering later in the year, as a stronger US dollar, elevated Treasury yields and easing physical market tightness weigh on the precious metal. Meanwhile, declining silver consumption in solar cells could help bring the global s…",
+      "t": "2026-12-17T18:00:00.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/news/post-itc-rooftop-solar-nevadas-75-locked-credit-still-workssort-of/876302/",
+      "source": "Utility Dive",
+      "title": "Post-ITC rooftop solar: Nevada’s 75% locked credit offers lessons for other states",
+      "url": "https://www.utilitydive.com/news/post-itc-rooftop-solar-nevadas-75-locked-credit-still-workssort-of/876302/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "A long-duration export credit lock paired with rate design that rewards on-site power consumption can keep residential solar viable without large federal tax credits, writes&nbsp;Zachary Smith, the founder of Nevada Solar Guide.",
       "zh": {
         "title": [
-          "Silver prices expected to consolidate in early 2027 as solar demand weakens",
-          "预计2027年初,随着太阳能需求减弱,银价将有所回升"
+          "Post-ITC rooftop solar: Nevada’s 75% locked credit offers lessons for other states",
+          "后ITC屋顶太阳能:内华达州75%的锁定信用为其他国家提供课程"
         ],
         "summary": [
-          "Silver prices are expected to consolidate in the first half of 2027 before potentially recovering later in the year, as a stronger US dollar, elevated Treasury yields and easing physical market tightness weigh on the precious metal. Meanwhile, declining silver consumption in solar cells could help bring the global s…",
-          "随着美元坚挺、国库收益提高和市场紧缩对贵金属的影响减轻,预计2027年上半年银价将有所回升,然后有可能在今年晚些时候恢复。 与此同时,太阳能电池银价的下降有助于带来全球..."
+          "A long-duration export credit lock paired with rate design that rewards on-site power consumption can keep residential solar viable without large federal tax credits, writes&nbsp;Zachary Smith, the founder of Nevada Solar Guide.",
+          "内华达州太阳能指南创始人Zachary Smith写道, 长期出口信贷锁加上奖励现场电力消费的利率设计,"
         ]
       }
     },
@@ -661,46 +641,6 @@
       }
     },
     {
-      "t": "2026-12-18T09:14:29.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/18/statkraft-signs-cfd-ppa-for-cambridgeshire-solar-farm/",
-      "source": "pv magazine",
-      "title": "Statkraft signs PPA for Cambridgeshire solar farm",
-      "url": "https://www.pv-magazine.com/2026/12/18/statkraft-signs-cfd-ppa-for-cambridgeshire-solar-farm/",
-      "category": "capital",
-      "categoryLabel": "Capital & M&A",
-      "summary": "Deal with UK developer is Statkraft’s 18th contracts for difference (CfD) power purchase agreement (PPA) in the United Kingdom. The agreement could be used to mitigate negative pricing impact on CfD-backed project. The post Statkraft signs PPA for Cambridgeshire solar farm appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Statkraft signs PPA for Cambridgeshire solar farm",
-          "剑桥郡太阳能农场的PPA标志"
-        ],
-        "summary": [
-          "Deal with UK developer is Statkraft’s 18th contracts for difference (CfD) power purchase agreement (PPA) in the United Kingdom. The agreement could be used to mitigate negative pricing impact on CfD-backed project. The post Statkraft signs PPA for Cambridgeshire solar farm appeared first on pv magazine Global .",
-          "与英国开发商的交易是Statkraft在英国的第18份差异电源购买协议(CfD)合同(PPA ) 。 该协议可以用来减轻CfD支持的项目的负面定价影响。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-18T09:24:20.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/18/uk-startup-raises-2-4-million-for-ai-powered-solar-forecasting/",
-      "source": "pv magazine",
-      "title": "UK startup raises £2.4 million for AI-powered solar forecasting",
-      "url": "https://www.pv-magazine.com/2026/12/18/uk-startup-raises-2-4-million-for-ai-powered-solar-forecasting/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "SKAIY founders say its forecasting technology, combining ground-based sky cameras and AI to predict changes in solar generation up to an hour ahead, is currently being installed across more than 500 MW of solar capacity. The post UK startup raises £2.4 million for AI-powered solar forecasting appeared first on pv ma…",
-      "zh": {
-        "title": [
-          "UK startup raises £2.4 million for AI-powered solar forecasting",
-          "联合王国的启动为AI动力太阳能预报筹集240万英镑"
-        ],
-        "summary": [
-          "SKAIY founders say its forecasting technology, combining ground-based sky cameras and AI to predict changes in solar generation up to an hour ahead, is currently being installed across more than 500 MW of solar capacity. The post UK startup raises £2.4 million for AI-powered solar forecasting appeared first on pv ma…",
-          "SKAIY的创始人说,它的预测技术是结合地面天象摄影机和AI来预测太阳发电在前一小时的变化,目前正在安装超过500兆瓦的太阳能能力。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-18T09:54:17.000Z",
       "id": "Energy-Storage.news:https://www.energy-storage.news/enbw-luxcara-juniz-tesvolt-envision-advance-3-5gw-4-5-hour-germany-bess-2027-fid-deadline/",
       "source": "Energy-Storage.news",
@@ -717,46 +657,6 @@
         "summary": [
           "A flurry of Germany project news: EnBW has taken FID on a 2.7GWh BESS, Luxcara is proceeding to construction on a 600MWh one, while ju:niz Energy, Tesvolt & Envision have reached RTB on a 240MWh system.",
           "德国的一流项目新闻:EnBW用2.7GWH BESS, Luxcara正在用600MWH建造,而Ju:niz Energy, Tesvolt & Evision 已经用240MWH系统到达RTB。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-18T11:03:32.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/18/polands-solar-capacity-to-overtake-coal-in-2027/",
-      "source": "pv magazine",
-      "title": "Poland’s solar capacity to overtake coal in 2027",
-      "url": "https://www.pv-magazine.com/2026/12/18/polands-solar-capacity-to-overtake-coal-in-2027/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Analysis by GlobalData forecasts Poland's solar capacity to grow at a compound annual growth rate of around 8% to 2035, with growth to be led by larger-scale market segments. The post Poland’s solar capacity to overtake coal in 2027 appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Poland’s solar capacity to overtake coal in 2027",
-          "2027年波兰的太阳能能力超过煤炭"
-        ],
-        "summary": [
-          "Analysis by GlobalData forecasts Poland's solar capacity to grow at a compound annual growth rate of around 8% to 2035, with growth to be led by larger-scale market segments. The post Poland’s solar capacity to overtake coal in 2027 appeared first on pv magazine Global .",
-          "GlobalData的分析预测,波兰的太阳能能力年复合增长率约为8%至2035年,增长由较大的市场部分带动。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-18T12:33:31.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/18/unipers-first-uk-solar-farm-enters-commercial-operation-in-staffordshire/",
-      "source": "pv magazine",
-      "title": "Uniper’s first UK solar farm enters commercial operation in Staffordshire",
-      "url": "https://www.pv-magazine.com/2026/12/18/unipers-first-uk-solar-farm-enters-commercial-operation-in-staffordshire/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "The 21 MW Totmonslow solar farm is the first of two Uniper solar projects in the Midlands to enter commercial operations. The German energy company previously owned the last operational UK coal-fired power station Ratcliffe-on-Soar. The post Uniper’s first UK solar farm enters commercial operation in Staffordshire a…",
-      "zh": {
-        "title": [
-          "Uniper’s first UK solar farm enters commercial operation in Staffordshire",
-          "Uniper的第一个英国太阳能农场在斯塔福德郡投入商业运营"
-        ],
-        "summary": [
-          "The 21 MW Totmonslow solar farm is the first of two Uniper solar projects in the Midlands to enter commercial operations. The German energy company previously owned the last operational UK coal-fired power station Ratcliffe-on-Soar. The post Uniper’s first UK solar farm enters commercial operation in Staffordshire a…",
-          "21兆瓦的托蒙斯罗太阳能农场是米德兰两个联合太阳能项目中第一个投入商业运营的。 德国能源公司以前拥有英国最后一个运行的燃煤发电站(Ratcliffe-on-Soar ) 。"
         ]
       }
     },
@@ -781,36 +681,216 @@
       }
     },
     {
-      "t": "2026-12-18T12:41:52.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/18/chinese-pv-industry-brief-shanghai-hubei-allocate-2134-7-gwh-of-solar-power-in-2027-mechanism-price-auctions/",
+      "t": "2026-12-18T15:27:16.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/18/german-bundesrat-approves-2027-renewables-law-and-grid-package/",
       "source": "pv magazine",
-      "title": "Chinese PV Industry Brief: Shanghai, Hubei allocate 2,134.7 GWh of solar power in 2027 mechanism price auctions",
-      "url": "https://www.pv-magazine.com/2026/12/18/chinese-pv-industry-brief-shanghai-hubei-allocate-2134-7-gwh-of-solar-power-in-2027-mechanism-price-auctions/",
+      "title": "German Bundesrat approves 2027 renewables law and grid package",
+      "url": "https://www.pv-magazine.com/2026/12/18/german-bundesrat-approves-2027-renewables-law-and-grid-package/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Shanghai and Hubei have awarded 2,134.7 GWh of solar electricity under their 2027 renewable energy mechanism price auctions, selecting a combined 86,565 PV projects. The clearing prices were CNY 0.390/kWh ($0.0574/kWh) in Shanghai and CNY 0.360/kWh ($0.0529/kWh) in Hubei. The post Chinese PV Industry Brief: Shanghai…",
+      "summary": "Germany's Bundesrat has approved the 2027 Renewable Energy Sources Act (EEG) and a separate grid connection package without seeking further mediation, clearing the way for both laws to take effect. Key provisions of the renewables law still require state aid approval from the European Commission. The post German Bun…",
       "zh": {
         "title": [
-          "Chinese PV Industry Brief: Shanghai, Hubei allocate 2,134.7 GWh of solar power in 2027 mechanism price auctions",
-          "中国光电池工业简报:上海,湖北在2027年机械价格拍卖中分配2,134.7千瓦时太阳能"
+          "German Bundesrat approves 2027 renewables law and grid package",
+          "德国联邦参议院批准2027年可再生能源法和电网包"
         ],
         "summary": [
-          "Shanghai and Hubei have awarded 2,134.7 GWh of solar electricity under their 2027 renewable energy mechanism price auctions, selecting a combined 86,565 PV projects. The clearing prices were CNY 0.390/kWh ($0.0574/kWh) in Shanghai and CNY 0.360/kWh ($0.0529/kWh) in Hubei. The post Chinese PV Industry Brief: Shanghai…",
-          "上海和湖北在2027年可再生能源机制价格拍卖中授予了2,134.7千兆瓦的太阳能,选择了86,565千兆瓦的项目,上海0.390千瓦(0.0574/千瓦)和湖北0.360千瓦(0.0529千瓦)的清理价格。"
+          "Germany's Bundesrat has approved the 2027 Renewable Energy Sources Act (EEG) and a separate grid connection package without seeking further mediation, clearing the way for both laws to take effect. Key provisions of the renewables law still require state aid approval from the European Commission. The post German Bun…",
+          "德国联邦参议院批准了2027年《可再生能源法》和单独的电网连接方案,但没有寻求进一步的调解,为这两项法律的生效扫清了道路。 可再生能源法的关键条款仍然需要欧盟委员会批准。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-18T16:12:41.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/news/new-york-other-states-sue-trump-administration-over-122b-offshore-wind-b/886319/",
+      "source": "Utility Dive",
+      "title": "New York, other states sue Trump administration over $1.22B offshore wind buyback",
+      "url": "https://www.utilitydive.com/news/new-york-other-states-sue-trump-administration-over-122b-offshore-wind-b/886319/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The lawsuit, over a 2.8 GW project, is the fourth filed by New York State contesting the legality of the administration&rsquo;s deals with energy companies to cancel such projects.",
+      "zh": {
+        "title": [
+          "New York, other states sue Trump administration over $1.22B offshore wind buyback",
+          "纽约,其他州 起诉特朗普政府 超过1.22B 海外风车回购"
+        ],
+        "summary": [
+          "The lawsuit, over a 2.8 GW project, is the fourth filed by New York State contesting the legality of the administration&rsquo;s deals with energy companies to cancel such projects.",
+          "该诉讼涉及一个2.8GW项目,是纽约州提出的第四起诉讼,对行政当局与能源公司取消这类项目的交易的合法性提出质疑。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-18T16:40:36.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/18/france-ireland-electricity-interconnector-retains-late-2028-delivery-target-after-eu-grant-action/",
+      "source": "pv magazine",
+      "title": "France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action",
+      "url": "https://www.pv-magazine.com/2026/12/18/france-ireland-electricity-interconnector-retains-late-2028-delivery-target-after-eu-grant-action/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The European Union has extended its grant action period supporting the Celtic Interconnector electricity cable until September 2029, French and Irish grid operators confirmed. The post France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action appeared first on pv magazine Glo…",
+      "zh": {
+        "title": [
+          "France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action",
+          "在欧盟赠款行动之后,法国-爱尔兰电力连接商保留了2028年底的交付目标"
+        ],
+        "summary": [
+          "The European Union has extended its grant action period supporting the Celtic Interconnector electricity cable until September 2029, French and Irish grid operators confirmed. The post France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action appeared first on pv magazine Glo…",
+          "欧洲联盟将其支持凯尔特互联电缆的赠款行动期延长至2029年9月,法国和爱尔兰电网运营商证实了这一点。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-19T05:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/storage-takes-center-stage-in-italy/",
+      "source": "pv magazine",
+      "title": "Storage takes center stage in Italy",
+      "url": "https://www.pv-magazine.com/2026/12/19/storage-takes-center-stage-in-italy/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Italy’s day-ahead market recorded negative electricity prices in some zones for the first time on Oct. 14, 2026, marking a milestone for a country that – unlike other European markets – had not previously experienced negative prices at the national level, partly due to its slower pace of renewable energy deployment.…",
+      "zh": {
+        "title": [
+          "Storage takes center stage in Italy",
+          "储存在意大利占据中心舞台"
+        ],
+        "summary": [
+          "Italy’s day-ahead market recorded negative electricity prices in some zones for the first time on Oct. 14, 2026, marking a milestone for a country that – unlike other European markets – had not previously experienced negative prices at the national level, partly due to its slower pace of renewable energy deployment.…",
+          "2026年10月14日, 意大利的日头市场首次在一些地区记录了负电价, 这标志着一个里程碑, 这个国家与其他欧洲市场不同,"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-19T06:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/celloraa-energy-commits-inr-3000-crore-to-solar-manufacturing-in-gujarat/",
+      "source": "pv magazine",
+      "title": "Celloraa Energy plans $325 million solar manufacturing investment in India",
+      "url": "https://www.pv-magazine.com/2026/12/19/celloraa-energy-commits-inr-3000-crore-to-solar-manufacturing-in-gujarat/",
+      "category": "capital",
+      "categoryLabel": "Capital & M&A",
+      "summary": "Celloraa Energy plans to invest more than $325 million in solar cell, ingot and wafer manufacturing in Gujarat. Its 1.2 GW TOPCon solar cell facility in Surat is expected to be commissioned by the end of 2027. The post Celloraa Energy plans $325 million solar manufacturing investment in India appeared first on pv ma…",
+      "zh": {
+        "title": [
+          "Celloraa Energy plans $325 million solar manufacturing investment in India",
+          "Celoraa 能源计划 3.25亿美元印度太阳能制造投资"
+        ],
+        "summary": [
+          "Celloraa Energy plans to invest more than $325 million in solar cell, ingot and wafer manufacturing in Gujarat. Its 1.2 GW TOPCon solar cell facility in Surat is expected to be commissioned by the end of 2027. The post Celloraa Energy plans $325 million solar manufacturing investment in India appeared first on pv ma…",
+          "Celloraa能源公司计划在古吉拉特邦的太阳能电池制造上投资3.25亿多美元,预计在2027年底将委托在苏拉特建造其1.2GWTOPCon太阳能电池设施。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-19T07:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/active-surfaces-raises-8-million-to-bring-ultralight-solar-to-weight-restricted-roofs/",
+      "source": "pv magazine",
+      "title": "Active Surfaces raises $8 million to bring ultralight solar to weight-restricted roofs",
+      "url": "https://www.pv-magazine.com/2026/12/19/active-surfaces-raises-8-million-to-bring-ultralight-solar-to-weight-restricted-roofs/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "MIT spinout Active Surfaces has raised $8 million to scale ultralight solar modules that weigh 0.3 pounds per square foot, targeting buildings and surfaces too weight-constrained for conventional solar panels. The post Active Surfaces raises $8 million to bring ultralight solar to weight-restricted roofs appeared fi…",
+      "zh": {
+        "title": [
+          "Active Surfaces raises $8 million to bring ultralight solar to weight-restricted roofs",
+          "活动表面筹集800万美元,将超光太阳带到有重量限制的屋顶上"
+        ],
+        "summary": [
+          "MIT spinout Active Surfaces has raised $8 million to scale ultralight solar modules that weigh 0.3 pounds per square foot, targeting buildings and surfaces too weight-constrained for conventional solar panels. The post Active Surfaces raises $8 million to bring ultralight solar to weight-restricted roofs appeared fi…",
+          "麻省理工学院的脊柱活性表面已筹集800万美元,用于规模超光太阳组件,每平方英尺重0.3磅,其目标建筑物和表面对常规太阳能电池板的重量限制过大。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-19T08:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/6-mw-rooftop-pv-goes-live-in-ireland-thanks-to-funded-ppa-model/",
+      "source": "pv magazine",
+      "title": "6 MW rooftop PV goes live in Ireland thanks to funded PPA model",
+      "url": "https://www.pv-magazine.com/2026/12/19/6-mw-rooftop-pv-goes-live-in-ireland-thanks-to-funded-ppa-model/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Activ8 Solar Energies CEO and founder Ciaran Marron told pv magazine how the company's funded PPA model works and the projects it has funded since it was introduced in May 2026. The post 6 MW rooftop PV goes live in Ireland thanks to funded PPA model appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "6 MW rooftop PV goes live in Ireland thanks to funded PPA model",
+          "6兆瓦屋顶的光电在爱尔兰直播,"
+        ],
+        "summary": [
+          "Activ8 Solar Energies CEO and founder Ciaran Marron told pv magazine how the company's funded PPA model works and the projects it has funded since it was introduced in May 2026. The post 6 MW rooftop PV goes live in Ireland thanks to funded PPA model appeared first on pv magazine Global .",
+          "Actioniv8 Solar Energies CEO和创始人Ciaran Marron告诉Pv杂志公司资助的PPA模型如何运作,以及自2026年5月推出以来所资助的项目。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-19T09:10:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/im-determined-to-build-the-balanced-inclusive-team-i-never-had-the-chance-to-work-in-myself/",
+      "source": "pv magazine",
+      "title": "‘I’m determined to build the balanced, inclusive team I never had the chance to work in myself’",
+      "url": "https://www.pv-magazine.com/2026/12/19/im-determined-to-build-the-balanced-inclusive-team-i-never-had-the-chance-to-work-in-myself/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "This week, Women in Solar+ Europe gives voice to Courtney Clark, Head of Streetwork & Project Delivery at UK's Bauer Energy. shares her journey in the male-dominated energy sector, highlighting the importance of resilience, leadership and allyship. She advocates for greater gender diversity, equal opportunities and…",
+      "zh": {
+        "title": [
+          "‘I’m determined to build the balanced, inclusive team I never had the chance to work in myself’",
+          "我决心建立一支平衡、包容的团队,"
+        ],
+        "summary": [
+          "This week, Women in Solar+ Europe gives voice to Courtney Clark, Head of Streetwork & Project Delivery at UK's Bauer Energy. shares her journey in the male-dominated energy sector, highlighting the importance of resilience, leadership and allyship. She advocates for greater gender diversity, equal opportunities and…",
+          "本周,“太阳+欧洲妇女”组织让英国鲍尔能源公司街头工作与项目交付负责人Courtney Clark发表意见。 她分享她在以男性为主的能源部门的旅程,强调复原力、领导力和盟友的重要性。 她倡导更大的性别多样性、平等机会和..."
+        ]
+      }
+    },
+    {
+      "t": "2026-12-19T09:28:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/new-metric-assesses-pole-mounted-solar-performance-based-on-footprint/",
+      "source": "pv magazine",
+      "title": "New metric assesses pole-mounted solar performance based on footprint",
+      "url": "https://www.pv-magazine.com/2026/12/19/new-metric-assesses-pole-mounted-solar-performance-based-on-footprint/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Researchers have developed a performance metric that evaluates pole-mounted PV systems based on energy yield per unit of horizontal footprint rather than installed capacity. Testing across five configurations revealed that vertical PV tubes performed best under the new metric, despite recording the lowest yield per…",
+      "zh": {
+        "title": [
+          "New metric assesses pole-mounted solar performance based on footprint",
+          "新的衡量标准根据足迹对极架太阳性能进行评估"
+        ],
+        "summary": [
+          "Researchers have developed a performance metric that evaluates pole-mounted PV systems based on energy yield per unit of horizontal footprint rather than installed capacity. Testing across five configurations revealed that vertical PV tubes performed best under the new metric, despite recording the lowest yield per…",
+          "研究人员开发了一种性能衡量标准,根据单位水平足迹而不是安装容量的能量收益率来评估极架光电池系统。 通过五个配置进行的测试显示,尽管记录到每单位的收益率最低,但垂直光电池管在新度量下表现最佳。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-19T09:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/u-s-energy-storage-deploys-record-6-7-gw-in-q3-outlook-tops-231-gw-by-2031/",
+      "source": "pv magazine",
+      "title": "U.S. energy storage deploys record 6.7 GW in Q3, outlook tops 231 GW by 2031",
+      "url": "https://www.pv-magazine.com/2026/12/19/u-s-energy-storage-deploys-record-6-7-gw-in-q3-outlook-tops-231-gw-by-2031/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "U.S. energy storage installations reached a quarterly record of 6.7 GW (16.2 GWh) in Q3 2026, driven by data center storage and utility-scale deployments, while Wood Mackenzie and the American Clean Power Association project cumulative capacity will exceed 231 GW (787 GWh) by 2031. The post U.S. energy storage deplo…",
+      "zh": {
+        "title": [
+          "U.S. energy storage deploys record 6.7 GW in Q3, outlook tops 231 GW by 2031",
+          "美国能源储存部署在问题3中达到6.7千兆瓦,到2031年展望最高231千兆瓦"
+        ],
+        "summary": [
+          "U.S. energy storage installations reached a quarterly record of 6.7 GW (16.2 GWh) in Q3 2026, driven by data center storage and utility-scale deployments, while Wood Mackenzie and the American Clean Power Association project cumulative capacity will exceed 231 GW (787 GWh) by 2031. The post U.S. energy storage deplo…",
+          "美国能源储存设施在数据中心储存和公用事业规模部署的驱动下,季度记录为Q3 2026年6.7千兆瓦(16.2千兆瓦小时),而Wood Mackenzie和美国清洁电力协会项目的累积能力到2031年将超过231千兆瓦(787千兆瓦小时)。"
         ]
       }
     }
   ],
   "derived": {
     "authority": "derived",
-    "items": 39,
+    "items": 43,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 6,
+      "policy": 7,
       "technology": 3,
       "capital": 4,
-      "grid": 26
+      "grid": 29
     },
     "sourceStatus": [
       {
@@ -829,13 +909,13 @@
         "source": "Utility Dive",
         "homepage": "https://www.utilitydive.com/",
         "status": "ok",
-        "items": 2
+        "items": 3
       },
       {
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 6
+        "items": 9
       }
     ]
   },
@@ -844,6 +924,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:0ad7f5e35cdd5a0f14e667cdbaf5484cc6ff093eff450cd5feb50faae3a7063d",
-  "envelopeChecksum": "sha256:a201cdfe7d0ee0ad2e5676e4d2c5a49c1baa03ba5e59adf6818bd344752718b7"
+  "contentChecksum": "sha256:00cbb9224f1bd4617355ffbea1b16bc6262ef15e505e6808e922a15b4e0f89dd",
+  "envelopeChecksum": "sha256:7781d963cafa96bef1b271d2b4589ec0aaff2385381be5a3c07ab83431632f0e"
 }
