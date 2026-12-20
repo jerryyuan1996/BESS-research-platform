@@ -13,12 +13,12 @@
     "licence": "PSE public reporting data — reuse with attribution to PSE S.A.",
     "attribution": "Source: PSE S.A.; ECB reference rates"
   },
-  "fetchedAt": "2026-12-19T12:27:48.218Z",
+  "fetchedAt": "2026-12-20T12:33:55.480Z",
   "coverage": {
-    "from": "2025-12-19T13:00:00.000Z",
+    "from": "2025-12-20T13:00:00.000Z",
     "to": "2026-12-20T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8794
+    "points": 8770
   },
   "units": {
     "price": "EUR/MWh"
@@ -31,37 +31,37 @@
   "staleAfterHours": 72,
   "derived": {
     "authority": "derived",
-    "points": 8794,
-    "coverageDays": 367,
+    "points": 8770,
+    "coverageDays": 366,
     "pointsPerHour": 1,
-    "mean": 138.97,
-    "median": 125.19,
-    "stdev": 92.97,
-    "p5": 1.58,
-    "p95": 302.67,
-    "negativeHoursPct": 0.03479645212644985,
-    "spreadMean": 153.77,
-    "spreadMedian": 145.23,
-    "spreadP25": 90.34,
-    "spreadP75": 186.87,
-    "spreadDays": 366,
-    "chargeMean": 65.19,
-    "dischargeMean": 218.96,
+    "mean": 139.05,
+    "median": 125.42,
+    "stdev": 93.08,
+    "p5": 1.53,
+    "p95": 302.87,
+    "negativeHoursPct": 0.03489167616875713,
+    "spreadMean": 154.11,
+    "spreadMedian": 145.26,
+    "spreadP25": 90.4,
+    "spreadP75": 186.89,
+    "spreadDays": 365,
+    "chargeMean": 65.09,
+    "dischargeMean": 219.2,
     "durationHours": 4
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 141030,
-    "marginPerCycle": 569.05,
+    "revenuePerMW": 141387,
+    "marginPerCycle": 570.49,
     "inputs": {
-      "chargeMean": 65.1890983606557,
-      "dischargeMean": 218.95500683060106,
+      "chargeMean": 65.08891780821914,
+      "dischargeMean": 219.1968356164383,
       "durationHours": 4,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
       "availability": 0.97,
       "spreadRealisation": 0.7,
-      "spreadDays": 366
+      "spreadDays": 365
     },
     "claim": [
       "Wholesale arbitrage only — excludes capacity, ancillary and balancing revenue",
@@ -70,23 +70,13 @@
   },
   "daily": [
     {
-      "d": "2025-12-19",
-      "n": 10,
-      "mean": 113.75,
-      "min": 105.79,
-      "max": 126.8,
-      "spread": 13.86,
-      "charge": 107.26,
-      "discharge": 121.12
-    },
-    {
       "d": "2025-12-20",
-      "n": 24,
-      "mean": 113.84,
-      "min": 100.82,
+      "n": 10,
+      "mean": 122.09,
+      "min": 106.78,
       "max": 139.35,
-      "spread": 28.93,
-      "charge": 101.76,
+      "spread": 17.85,
+      "charge": 112.84,
       "discharge": 130.69
     },
     {
@@ -3742,8 +3732,8 @@
   ],
   "sourceSnapshot": {
     "file": "pl-day-ahead.json",
-    "contentChecksum": "sha256:d6dbeb5e718923f9efb4cbefac7c475c225d83260c15a1402214d2f72186f05f",
-    "points": 8794
+    "contentChecksum": "sha256:2b3f0dc2d743c2e5a2f337525686ae045a8ca5a23fb56d841b4469d82d84462b",
+    "points": 8770
   },
-  "summaryChecksum": "sha256:c51a30b0cee0bc840008925fd3d4ab43bc529751fc1bbd5b11e338f9aa555557"
+  "summaryChecksum": "sha256:c60f22e17d9fd21c9456650eab1c1a2a988db71eefb0dea813a2b944a9f966b5"
 }
