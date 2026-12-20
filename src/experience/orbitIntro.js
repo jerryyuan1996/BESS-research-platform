@@ -17,7 +17,9 @@ const cues = [
 	['.orbit-deck', 5.56, 6.98],
 	['.orbit-actions', 5.94, 7.35],
 	['.ix-header', 5.85, 7.35],
-	['.orbit-tools', 6.32, 7.69],
+	['.orbit-snapshot', 6.32, 7.69],
+	['.orbit-navigation', 6.32, 7.69],
+	['.orbit-replay', 6.32, 7.69],
 	['.orbit-rail', 6.61, 7.8],
 	['.fund-check-header', 6.68, 7.68],
 	['.fund-identity', 6.75, 7.91],
@@ -37,14 +39,15 @@ export function opening(hero, world, reset, invalidate, signal) {
 	const start = button('play-score', ['Play with music', '播放有声开场']);
 	const quiet = button('play-silent', ['Play silently', '静音播放']);
 	const skip = button('skip-opening', ['Skip intro', '跳过开场']);
-	const mute = button('playing-sound', '');
-	mute.setAttribute('data-sound', '');
+	// Muting must not depend on how quickly a frame renders. Keep the same
+	// button in the toolbar from the first audio frame through the final fade.
+	const mute = hero.querySelector('[data-sound]');
+	mute.id = 'playing-sound';
 	const listen = h('div', { class: 'orbit-listen' }, start, quiet);
 	const hud = h(
 		'div',
 		{ class: 'orbit-intro' },
 		listen,
-		mute,
 		skip,
 		h('div', { id: 'audio-notice', hidden: '', role: 'status' }),
 	);
@@ -52,7 +55,7 @@ export function opening(hero, world, reset, invalidate, signal) {
 	const audio = soundtrack(hero, signal);
 	const replay = hero.querySelector('.orbit-replay');
 	const map = hero.querySelector('.orbit-map');
-	const groups = [header, ...hero.querySelectorAll('.orbit-title,.orbit-tools,.orbit-rail,.orbit-pins')];
+	const groups = [header, ...hero.querySelectorAll('.orbit-title,.orbit-navigation,.orbit-rail,.orbit-pins')];
 	let playing = false,
 		phase = 'end',
 		last,
@@ -66,11 +69,8 @@ export function opening(hero, world, reset, invalidate, signal) {
 		});
 	function paint(t) {
 		for (const [node, a, b] of lines) node.style.opacity = String(fade(t, a, b));
-		const alpha = 1 - fade(t, 4.75, 5.76);
-		for (const node of [skip, mute]) {
-			node.style.opacity = String(0.78 * alpha);
-			node.hidden = alpha === 0 || (node === mute && phase !== 'running');
-		}
+		skip.style.opacity = String(0.78 * (1 - fade(t, 4.75, 5.76)));
+		skip.hidden = t >= 5.76;
 		if (t >= 6.25 && header.inert) enable(true);
 	}
 	function finish(natural = false) {
@@ -83,8 +83,10 @@ export function opening(hero, world, reset, invalidate, signal) {
 		map.style.removeProperty('opacity');
 		hero.classList.remove('is-opening', 'is-waiting', 'is-arming');
 		hud.hidden = true;
+		mute.hidden = false;
+		replay.inert = false;
 		enable(true);
-		if (restore) replay.focus({ preventScroll: true });
+		if (restore && document.activeElement !== mute) replay.focus({ preventScroll: true });
 		invalidate();
 	}
 	function prepare(initial) {
@@ -95,6 +97,8 @@ export function opening(hero, world, reset, invalidate, signal) {
 		hero.classList.add('is-opening');
 		hero.classList.toggle('is-waiting', initial);
 		hud.hidden = false;
+		mute.hidden = true;
+		replay.inert = true;
 		listen.hidden = !initial;
 		listen.inert = false;
 		lines = cues.map(([s, a, b]) => [app.querySelector(s), a, b]).filter(([node]) => node);
@@ -122,6 +126,7 @@ export function opening(hero, world, reset, invalidate, signal) {
 		if (!playing) return null;
 		if (phase === 'ready' && ready) {
 			phase = 'running';
+			mute.hidden = false;
 			audio.begin();
 		}
 		if (phase === 'running') {
