@@ -113,13 +113,13 @@ for(const area of areas){
 
   test(`${area.region}: all four section handoffs and the fund reader stay on its own page`,async({page})=>{
     test.setTimeout(120000);
-    for(const anchor of ['bankable','revenue','execution','downside']){
+    for(const anchor of ['bankable','revenue-drivers','execution','downside']){
       await page.goto(preview+'&view=story&chapter=investment&shot=jp-'+area.region+'-13');
       const dialog=page.locator('.ix-story-dialog');await expect(dialog).toBeVisible();
       await dialog.locator('.ix-story-exits a[href="#'+anchor+'"]').click();
       await expect(dialog).toHaveCount(0);await expect(page.locator('#'+anchor)).toBeFocused();expect(new URL(page.url()).pathname).toBe(base);
     }
-    await page.goto(preview);  await expect(page.locator('#decision [data-investor="infraFund"]')).toBeVisible();
+    await page.goto(preview);  await expect(page.locator('#investment-options[data-investor=infraFund]')).toBeVisible();
     await openLegacyStory(page);await expect(page.locator('.ix-research-dialog')).toHaveCount(0);await expect(page.locator('.ix-story-dialog')).toBeVisible();
   });
 

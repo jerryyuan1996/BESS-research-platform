@@ -38,7 +38,7 @@ test('CAISO teaching controls preserve the investment case, story URL and transl
 test('CAISO restores shared story URLs and hands off through the existing investment sections',async({page})=>{
  await page.goto(PREVIEW+'&view=story&chapter=investment&shot=caiso-13');let dialog=page.locator('.ix-story-dialog');await expect(dialog.locator('#ix-shot-caiso-13')).toBeFocused();
  await page.reload();await expect(dialog.locator('#ix-shot-caiso-13')).toBeFocused();
- for(const anchor of ['bankable','revenue','execution','downside']){
+ for(const anchor of ['bankable','revenue-drivers','execution','downside']){
   if(anchor!=='bankable'){await page.goto(PREVIEW+'&view=story&chapter=investment&shot=caiso-13');dialog=page.locator('.ix-story-dialog');await expect(dialog.locator('#ix-shot-caiso-13')).toBeFocused();}
   await dialog.locator('.ix-story-exits a[href="#'+anchor+'"]').click();await expect(dialog).toHaveCount(0);await expect(page.locator('#'+anchor)).toBeFocused();
  }

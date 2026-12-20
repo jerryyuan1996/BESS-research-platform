@@ -5,6 +5,8 @@ import { ORBIT_ROWS } from './orbitRows.js';
 import { positions } from './orbitPositions.js';
 import { network } from './lineLight.js';
 import { orbitalFrame as frame, makePlanet } from './planet.js';
+import { opening } from './orbitIntro.js';
+import { placePins, pinText } from './orbitLabels.js';
 export { ORBIT_ROWS };
 
 const world = { lon: 30, lat: 31, zoom: 1 };
@@ -45,9 +47,7 @@ function marketDirectory(hero, browse, select, labels) {
 			const rows = ids
 				.split(' ')
 				.map((id) => ORBIT_ROWS.find((r) => r.id === id))
-				.filter(
-					(r) => r && [...region, ...r.name, r.id, r.slug, ...labels[r.call]].join(' ').toLowerCase().includes(query),
-				);
+				.filter((r) => r && [...region, ...r.name, r.id, r.slug, ...labels[r.call]].join(' ').toLowerCase().includes(query));
 			if (!rows.length) continue;
 			list.append(h('h3', {}, L(region)));
 			for (const row of rows) {
@@ -121,11 +121,15 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		coastRequest;
 	let w, hgt, area;
 	const viewport = stage.querySelector('.orbit-window');
-	const reading = hero.querySelector('.orbit-grid-reading');
+	const events = new AbortController();
+	let intro,
+		marks = true,
+		zoom = 1;
+	const tools = hero.querySelector('.orbit-tools');
 	function measure() {
 		w = map.clientWidth;
 		hgt = map.clientHeight;
-		area = { width: viewport.clientWidth, height: viewport.clientHeight, top: viewport.offsetTop };
+		area = { width: viewport.clientWidth, height: viewport.clientHeight, top: viewport.offsetTop, left: viewport.offsetLeft };
 	}
 	const level = button('orbit-level', '', { hidden: '', onclick: () => changeLevel() });
 	const pause = button('orbit-pause', '', {
@@ -137,28 +141,64 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	});
 	const reset = button('orbit-global', ['Global view', '全球视角'], { onclick: () => select(rows[0], false) });
 	reset.setAttribute('aria-label', reset.textContent);
-	const hint = h(
-		'span',
-		{ class: 'orbit-hint' },
-		L(['Drag to rotate  ·  Select a market to zoom', '拖动旋转地球  ·  选择市场放大']),
-	);
-	const tools = h('div', { class: 'orbit-tools' }, level, reset, pause);
-	const credit = h(
-		'div',
-		{ class: 'orbit-credit' },
-		source('https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/', 'NASA  ·  Black Marble 2016'),
-		h('span', {}, L(['Illustrative lighting', '灯光动效为示意'])),
+
+	const mark = button('orbit-mark', ['Market labels', '市场标注'], {
+		'aria-pressed': 'true',
+		onclick: () => {
+			marks = !marks;
+			mark.setAttribute('aria-pressed', String(marks));
+			invalidate();
+		},
+	});
+	function changeZoom(by) {
+		if (focused || flight) return;
+		zoom = clamp(zoom * by, 0.68, 1.75);
+		view = { ...view, zoom };
+		invalidate();
+	}
+	const more = button('orbit-plus', '+', { 'aria-label': L(['Zoom in', '放大']), onclick: () => changeZoom(1.17) });
+	const less = button('orbit-minus', '−', { 'aria-label': L(['Zoom out', '缩小']), onclick: () => changeZoom(1 / 1.17) });
+	const expand = button('orbit-expand', '⛶', { onclick: () => immersive(!hero.classList.contains('is-immersive')) });
+	function immersive(yes) {
+		hero.classList.toggle('is-immersive', yes);
+		expand.setAttribute('aria-pressed', String(yes));
+		expand.setAttribute('aria-label', L(yes ? ['Exit immersive view', '退出沉浸模式'] : ['Immersive view', '沉浸模式']));
+		expand.title = expand.getAttribute('aria-label');
+		if (yes) window.scrollTo({ top: 0, behavior: 'instant' });
+		if (intro) invalidate();
+	}
+	immersive(false);
+	window.addEventListener(
+		'keydown',
+		(e) => {
+			if (e.key === 'Escape' && !hero.querySelector('dialog[open]') && hero.classList.contains('is-immersive'))
+				immersive(false);
+			if (
+				intro?.active() ||
+				!hero.isConnected ||
+				document.querySelector('dialog[open]') ||
+				e.target.closest?.('input,select,textarea')
+			)
+				return;
+			if (['ArrowRight', 'ArrowLeft'].includes(e.key)) {
+				e.preventDefault();
+				hero.querySelectorAll('.focus-step')[e.key === 'ArrowRight' ? 1 : 0].click();
+			}
+		},
+		{ signal: events.signal },
 	);
 	const pins = ORBIT_ROWS.map((row) => {
-		const lead = rows.some((r) => r.id === row.id);
-		const pin = button('orbit-pin' + (lead ? ' is-lead' : ''), '', {
+		const name = L(row.name);
+		const pin = button('orbit-pin', '', {
 			'data-orbit-pin': row.id,
-			'aria-label': L(row.name),
-			title: L(row.name),
+			'aria-label': name,
+			title: name,
 			onclick: () => select(row),
 		});
-		if (lead) pin.append(h('span', {}, L(row.name).split(' — ')[0]));
-		return { pin, p: positions[row.id], lead };
+		const label = h('span', {}, pinText(row)),
+			line = h('i', { 'aria-hidden': 'true' });
+		pin.append(line, label);
+		return { id: row.id, pin, label, line, p: positions[row.id] };
 	});
 	const targets = h(
 		'div',
@@ -168,7 +208,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	map.append(projection, overlay, sparks, targets);
 	targets.addEventListener('focusout', invalidate);
 	targets.addEventListener('pointerout', invalidate);
-	stage.append(tools, hint, credit);
+	tools.append(h('div', { class: 'orbit-navigation' }, level, mark, less, more, reset, pause, expand));
 	function state() {
 		pause.textContent = L(stop ? ['Play', '播放'] : ['Pause', '暂停']);
 		pause.setAttribute('aria-pressed', String(stop));
@@ -196,6 +236,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	const resize = new ResizeObserver(() => {
 		measure();
 		if (!w || !hgt) return;
+		for (const p of pins) p.width = 0;
 		const dpr = Math.min(2, 2800 / w);
 		overlay.width = Math.round(w * dpr);
 		overlay.height = Math.round(hgt * dpr);
@@ -218,6 +259,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	const life = new MutationObserver(() => {
 		if (hero.isConnected) return;
 		alive = false;
+		events.abort();
 		resize.disconnect();
 		watch.disconnect();
 		life.disconnect();
@@ -235,11 +277,13 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 			}
 			planet = p;
 			if (focused) planet?.region(focused.id);
+			if (!planet) intro?.finish();
 			invalidate();
 		})
 		.catch(() => {
 			projection.dataset.projection = 'missing';
-			hint.textContent = L(['Night imagery unavailable', '夜光底图暂时不可用']);
+			intro?.finish();
+			foot.textContent = L(['Night imagery unavailable', '夜光底图暂时不可用']);
 		});
 	function target(row) {
 		if (!row) return { ...world, lon: shortest(view.lon, world.lon) };
@@ -251,13 +295,14 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	function tick(now) {
 		raf = 0;
 		if (!alive || !visible || !w || !hgt || document.hidden) return;
-		const active = !!(flight || drag);
+		const active = !!(flight || drag || intro?.running());
 		const circulating = !!(focused && grid && !stop && !flight && !sparks.hidden);
 		const animated =
 			circulating ||
 			(planet &&
 				!stop &&
 				!focused &&
+				!intro?.active() &&
 				!drag &&
 				!targets.matches(':focus-within') &&
 				!targets.querySelector('button:hover'));
@@ -268,7 +313,8 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		const dt = Math.min(0.18, (now - last) / 1000);
 		last = now;
 		if (!stop) clock += dt;
-		if (flight) {
+		const shot = intro?.frame(now, !!planet, w, hgt, area);
+		if (!shot && flight) {
 			const { begin, end, start, duration } = flight;
 			const t = clamp((now - start) / duration, 0, 1);
 			const far = begin.zoom > 1.3,
@@ -286,9 +332,9 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 				flight = null;
 				dirty = true;
 			}
-		} else if (animated && !focused) view.lon = ((view.lon + dt * 0.56 + 540) % 360) - 180;
-		const cam = frame(view, w, hgt, area);
-		if (!focused || dirty || active) planet?.draw(cam, clock, !!flight || !!drag);
+		} else if (!shot && animated && !focused) view.lon = ((view.lon + dt * 0.56 + 540) % 360) - 180;
+		const cam = frame(shot?.view || view, w, hgt, shot?.area || area);
+		if (!focused || dirty || active) planet?.draw(cam, clock, !!flight || !!drag || (!!shot && intro.running()));
 		if (dirty) {
 			ctx.clearRect(0, 0, w, hgt);
 			layer.clearRect(0, 0, w, hgt);
@@ -300,23 +346,14 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 			layer.clearRect(0, 0, w, hgt);
 			illuminate(layer, clock);
 		}
-		targets.hidden = !!(focused || flight || !planet);
-		if (!targets.hidden) {
-			for (const { pin, p, lead } of pins) {
-				const [x, y, z] = cam.project(p.lon, p.lat);
-				pin.hidden = z < 0.15;
-				if (!pin.hidden) {
-					pin.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-					if (lead) pin.classList.toggle('on-left', x > area.width * 0.65);
-				}
-			}
-		}
-		if (flight || animated) schedule();
+		targets.hidden = !!(focused || flight || !planet || !marks);
+		if (!targets.hidden) placePins(pins, cam);
+		if (flight || animated || intro?.running()) schedule();
 	}
 	function showGrid(data) {
 		grid = { ...data, coast: shore?.[focused.id] };
 		const mapped = data.kind === 'mapped';
-		reading.textContent = data.description;
+
 		const toggleLayer = button('orbit-layer', '', {
 			onclick: () => {
 				sparks.hidden = overlay.hidden = !sparks.hidden;
@@ -368,13 +405,14 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	function focus(row) {
 		const token = ++request;
 		focused = row;
+		zoom = 1;
 		map.classList.remove('satellite-only');
 		sparks.hidden = overlay.hidden = pause.hidden = false;
 		grid = null;
 		level.hidden = true;
 		drag = null;
 		foot.replaceChildren();
-		reading.textContent = '';
+
 		measure();
 		const end = target(row);
 		if (
@@ -423,7 +461,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 			});
 	}
 	map.addEventListener('pointerdown', (e) => {
-		if (focused || flight || e.button !== 0 || e.target.closest('button')) return;
+		if (intro?.active() || focused || flight || e.button !== 0 || e.target.closest('button')) return;
 		drag = { x: e.clientX, y: e.clientY, id: e.pointerId, from: view };
 		map.setPointerCapture(e.pointerId);
 	});
@@ -433,7 +471,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		view = {
 			lon: drag.from.lon - (e.clientX - drag.x) * factor,
 			lat: clamp(drag.from.lat + (e.clientY - drag.y) * factor, -79, 79),
-			zoom: 1,
+			zoom,
 		};
 		invalidate();
 	});
@@ -441,6 +479,20 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		drag = null;
 		invalidate();
 	});
+	intro = opening(
+		hero,
+		world,
+		() => {
+			if (focused) select(rows[0], false);
+			flight = null;
+			view = { ...world };
+			zoom = 1;
+			drag = null;
+			immersive(false);
+		},
+		invalidate,
+		events.signal,
+	);
 	invalidate();
 	return { focus };
 }

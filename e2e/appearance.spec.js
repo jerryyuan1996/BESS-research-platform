@@ -19,8 +19,12 @@ test('one appearance follows a reader through comparison, a market and its simul
   await surface('body', false);
   await page.goto('/markets/italy');
   await expect(button).toHaveAccessibleName('Switch to dark mode');
-  await surface('.ic-spread', false);
-  await surface('.ix-assumptions', false);
+  await surface('body', false);
+  const option=page.locator('#investment-options [aria-pressed=true] .option-irr');
+  await expect(option).toBeVisible();
+  const ink=await option.evaluate(n=>getComputedStyle(n).color.match(/[\d.]+/g).slice(0,3).map(Number));
+  expect(ink.reduce((sum,c)=>sum+c,0)).toBeLessThan(384);
+  await surface('.public-overview',false);
   const evidence = page.locator('.geo-review a');
   await expect(evidence).toHaveCount(3);
   for (const link of await evidence.all()) await expect(link).toHaveAttribute('href',/terna\.it/);

@@ -2,28 +2,28 @@ import { test, expect } from '@playwright/test';
 
 const MARKET = '/markets/nem';
 
-test('the two NEM strategies retain their own economics, language and history', async ({ page }) => {
+test('NEM keeps the unpriced reference off the brief and preserves its research link', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(MARKET);
   const large = page.locator('.ic-play-option[data-play="nem-ltda-4h"]');
   const small = page.locator('.ic-play-option[data-play="nem-sub5"]');
-  await expect(large).toHaveAttribute('aria-pressed', 'true');
-  await expect(small).toHaveAttribute('aria-pressed', 'false');
-  await small.focus();
-  await page.keyboard.press('Enter');
+  await expect(large.locator('.option-irr')).toHaveText(/%$/);
+  await expect(small).toHaveCount(0);
+  await page.goto(MARKET + '?play=nem-sub5');
   await expect(small).toHaveAttribute('aria-pressed', 'true');
   await expect(page).toHaveURL(/\bplay=nem-sub5/);
-  const decision = page.locator('#decision');
-  await expect(decision).toContainText('4.5 MW / 18 MWh');
-  await expect(decision).toContainText(/pending|not yet/i);
-  await expect(page.locator('#revenue')).toContainText('SA1');
+  const decision = page.locator('#investment-options');
+  await expect(small.locator('.option-irr')).toHaveText('Unpriced');
+  await expect(page.locator('#decision')).toHaveCount(0);
+  await expect(page.locator('#tariff-replay')).toContainText('SA1');
   const gridLink = page.locator('[data-market-research=grid]').first();
   await expect(gridLink).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 
   await page.goBack();
-  await expect(large).toHaveAttribute('aria-pressed', 'true');
+  await expect(large.locator('.option-irr')).toHaveText(/%$/);
+  await expect(small).toHaveCount(0);
   await expect(decision).not.toContainText('4.5 MW / 18 MWh');
   await page.goForward();
   await expect(small).toHaveAttribute('aria-pressed', 'true');
@@ -34,11 +34,11 @@ test('the two NEM strategies retain their own economics, language and history', 
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Switch to Chinese' }).click();
   await expect(small).toContainText('南澳配网储能');
-  await expect(decision).toContainText('4.5 MW / 18 MWh');
+  await expect(small.locator('.option-irr')).toHaveText('暂未测算');
 
   await page.goto(MARKET + '?play=nem-sub5');
   await expect(small).toHaveAttribute('aria-pressed', 'true');
-  await expect(decision).toContainText('4.5 MW / 18 MWh');
+  await expect(small.locator('.option-irr')).toHaveText('暂未测算');
   expect(errors).toEqual([]);
 });
 

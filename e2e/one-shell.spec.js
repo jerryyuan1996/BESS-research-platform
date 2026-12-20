@@ -93,6 +93,7 @@ for (const language of ['en', 'zh']) {
 test('route changes, Back and language changes keep keyboard focus and announce the title', async ({ page }) => {
   test.setTimeout(300_000);
   await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
   await expect(page.locator('main h1')).toBeFocused();
   await tabTo(page, '.ix-menu-toggle', true);

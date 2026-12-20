@@ -11,7 +11,7 @@ export function projectFundScreen(briefing, summary, markets) {
     counts[call]=(counts[call]||0)+1;
     const hold=i?.holdIRR, target=i?.test?.target;
     return {id, name:m.name, slug:m.slug, play:play?.id, label:play?.label, call, stage:r?.stage,
-      hold,target,parts:i?.targetBuildUp,currency:i?.currency,evidence:r?.evidence,op:i?.operatingPurchase,
+      hold,levered:i?.leveredIRR,secured:i?.secured,target,parts:i?.targetBuildUp,currency:i?.currency,evidence:r?.evidence,op:i?.operatingPurchase,
       action:fundAction({id,play,call}),priced:Number.isFinite(hold)&&Number.isFinite(target)};
   });
   const priced=all.filter(r=>r.priced), above=priced.filter(r=>r.hold>=r.target);

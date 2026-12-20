@@ -11,9 +11,10 @@ for(const [region,en,zh] of REGIONS){
     await page.goto(base);
     for(const title of [en,zh]){
       await expect(page.locator('h1')).toHaveText(title);
-      await expect(page.locator('#decision [data-investor=infraFund]')).toBeVisible();
+      await expect(page.locator('#investment-options[data-investor=infraFund]')).toBeVisible();
       const fees=page.locator('#capital-at-risk');
-      await expect(fees.locator('summary').first()).toBeVisible();
+      await expect(fees).toHaveCount(0);
+      await expect(page.locator('a[href="#capital-at-risk"]')).toHaveCount(0);
       await expect(page.locator('.ix-research-inner,.tab-btn')).toHaveCount(0);
       if(title===en)await page.getByRole('button',{name:'Switch to Chinese',exact:true}).click();
     }
@@ -30,12 +31,12 @@ test('a late Kyushu excerpt cannot rebind the newer Tokyo page',async({page})=>{
   });
   const held=new Promise(resolve=>{release=resolve;});
   const blocked=new Promise(resolve=>{arrived=resolve;});
-  await page.route(/\/assets\/section-jp-duration-/,async route=>{
+  await page.route(/\/assets\/section-jp-pipeline-/,async route=>{
     arrived();await held;await route.continue();
   });
   const research=chapter=>page.locator(`main .ix-research-context[data-research-chapter="${chapter}"]`);
   await page.goto('/markets/japan-kyushu');
-  const old=research('revenue');
+  const old=research('execution');
   await old.locator(':scope > summary').click();
   await blocked;
   const oldBody=await old.locator('.ix-research-context-body').elementHandle();
@@ -54,7 +55,7 @@ test('a late Kyushu excerpt cannot rebind the newer Tokyo page',async({page})=>{
     const currentRegion=()=>page.evaluate(async url=>(await import(url)).state.region,dashboardUrl);
     expect(await currentRegion()).toBe('tokyo');
 
-    const response=page.waitForResponse(/\/assets\/section-jp-duration-/);
+    const response=page.waitForResponse(/\/assets\/section-jp-pipeline-/);
     release();await (await response).finished();
     /* Wait for the removed body's actual continuation, not an arbitrary delay. */
     await expect.poll(()=>oldBody.evaluate(node=>node.getAttribute('aria-busy'))).toBe('false');

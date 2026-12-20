@@ -8,7 +8,7 @@ import {picksFor} from '../src/experience/researchMap.js';
 
 test.beforeEach(async({page})=>{await page.route(/^https:\/\//,r=>r.abort());});
 
-const PAGE_CHAPTERS=['bankable','revenue','execution','downside','sources'];
+const PAGE_CHAPTERS=['bankable','execution','sources'];
 async function visit(page,slug,locale='en'){
   await page.goto('/');await page.evaluate(locale=>sessionStorage.setItem('hub_lang',locale),locale);
   await page.goto('/markets/'+slug);await expect(page.locator('#sources')).toBeVisible();
@@ -83,12 +83,11 @@ test('Japan shows each area its own research, in Chinese as in English',async({p
   await expect(disclosure(page,'revenue-drivers')).toHaveCount(0);
   await expect(page.locator('#revenue-drivers > details')).toHaveCount(4);
   await expect(page.locator('.public-core-storyline')).toHaveAttribute('data-storyline-market','jp_kyushu');
-  const downside=disclosure(page,'downside');
-  await expect(downside.locator('summary').first()).toHaveText('本节背后的研究');
-  await expect(page.locator('.ix-downside-fold')).not.toHaveAttribute('open','');
-  await reveal(downside);
-  await downside.locator('summary').first().click();
-  const body=downside.locator('.ix-research-context-body');
+  await expect(page.locator('#downside li').first()).toBeVisible();
+  const panel=disclosure(page,'bankable');
+  await expect(panel.locator('summary').first()).toHaveText('本节背后的研究');
+  await panel.locator('summary').first().click();
+  const body=panel.locator('.ix-research-context-body');
   await expect(body).toHaveAttribute('aria-busy','false');
   await expect(body.locator('.ix-research-kind')).toContainText('研究摘录');
   expect(await body.locator('.ix-research-card').count()).toBeGreaterThan(0);
@@ -140,19 +139,19 @@ for (const [owner, slug] of ROLLOUT) for (const locale of ['en','zh']){
     expect(fetched.some(url => /\/assets\/research-context-/.test(url))).toBe(false);
     await expect(page.locator('[data-market-research="grid"]')).toHaveCount(1);
     const panels=page.locator('main .ix-research-context');
-    const expectedTargets=owner==='sa'?['bankable','execution','sources']:['bankable','revenue','execution','downside','sources'];
+    const expectedTargets=[...PAGE_CHAPTERS];
     expect(await panels.evaluateAll(nodes=>nodes.map(node=>node.dataset.researchChapter+
       (node.dataset.researchSlot?':'+node.dataset.researchSlot:'')).sort())).toEqual(expectedTargets.sort());
     if(owner==='sa'){
       /* Research may explain an unpriced market; it must not invent a return. */
-      await expect(page.locator('#revenue, #downside')).toHaveCount(0);
+      await expect(page.locator('#revenue')).toHaveCount(0);
       await expect(page.locator('#bankable > .ix-kpis')).toHaveCount(0);
       await expect(page.locator('#bankable > p')).toContainText(locale==='zh'?'尚无完整回报模型':'does not yet have a complete return model');
     }
     const surfaced=new Set();
     expect(await panels.evaluateAll(nodes => nodes.some(node => node.open))).toBe(false);
-    /* The downside case stays folded on arrival, research and all. */
-    expect(await page.locator('main .ix-downside-fold').evaluateAll(nodes => nodes.some(node => node.open))).toBe(false);
+    await expect(page.locator('#downside details,.ix-downside-fold,#revenue')).toHaveCount(0);
+    await expect(page.locator('#downside li').first()).toBeVisible();
     for (const panel of await panels.all()){
       await reveal(panel);
       await panel.locator(':scope > summary').click();
@@ -208,14 +207,18 @@ for (const locale of ['en','zh']) test(`Japan fetches only the requested section
     await visit(page,'japan-'+region,locale);
     await expect(page.locator('.public-core-storyline')).toHaveAttribute('aria-busy','false');
     expect(fetched.map(url=>/section-jp-([a-z]+)-/.exec(url)?.[1]).filter(Boolean).every(id=>['home','shared'].includes(id))).toBe(true);
-    const panel=disclosure(page,'revenue');
+    const panel=disclosure(page,'bankable');
     await panel.locator(':scope > summary').click();
     await expect(panel.locator('.ix-research-context-body')).toHaveAttribute('aria-busy','false');
     const sections=fetched.map(url=>/section-jp-([a-z]+)-/.exec(url)?.[1]).filter(Boolean);
-    const expected=[...new Set(['home',...picksFor('jp','revenue').map(pick=>pick.section)])];
+    const expected=picksFor('jp','bankable').map(pick=>pick.section);
     expect([...new Set(sections)].filter(id=>id!=='shared').sort()).toEqual([...expected].sort());
-    const bodyText=await panel.innerText();
-    expect(bodyText).toContain(locale==='zh'?{tokyo:'东京',kyushu:'九州',hokkaido:'北海道'}[region]:{tokyo:'Tokyo',kyushu:'Kyushu',hokkaido:'Hokkaido'}[region]);
+    // Capacity disclosures are shared. Verify the owning regional engine
+    // used to draw them as well as the visible name of the current area.
+    const dashboard=fetched.find(url=>/\/assets\/market-jp-[^/]+\.js$/.test(url));
+    expect(dashboard).toBeTruthy();
+    expect(await page.evaluate(async url=>(await import(url)).state.region,dashboard)).toBe(region);
+    await expect(page.locator('h1')).toHaveText(locale==='zh'?{tokyo:'东京',kyushu:'九州',hokkaido:'北海道'}[region]:{tokyo:'Tokyo',kyushu:'Kyushu',hokkaido:'Hokkaido'}[region]);
     page.off('request',record);
   }
 });

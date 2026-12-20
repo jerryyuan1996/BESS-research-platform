@@ -2,7 +2,6 @@ import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { deliveryTimeline, T_ZERO } from './delivery.js';
 import { monthlyCashChart } from './monthlyCashUI.js';
-import { cashFlowChart } from '../experience/charts.js';
 import { deliveryRoadmap, deliverySteps, timetableComparison } from './deliveryRoadmap.js';
 import { strategyById } from '../comparison/strategies.js';
 const time=months=>'T+'+Number(months.toFixed(1))+L(['m','月']);
@@ -23,7 +22,7 @@ export function executionPlans(comparison,small=null){
 /* Step-by-step guidance reads top to bottom: where T+0 is, then either the
    key dates of the one plan or every plan's timetable on one axis, then the
    selected plan's roadmap of workstreams and cash, a card per step, the
-   whole-life cash curve and the monthly detail for whoever wants exact dates. */
+   monthly detail for whoever wants exact dates. */
 export function executionTimelines(comparison,row,investor,{small=null}={}){
   const key=row.id+':'+investor,paths=executionPlans(comparison,small);
   let selected=paths.some(p=>p.id===selectedPlans.get(key))?selectedPlans.get(key):'standard';
@@ -60,7 +59,6 @@ export function executionTimelines(comparison,row,investor,{small=null}={}){
         deliverySteps(t),
         h('aside',{class:'ix-execution-cash'},h('details',{class:'ix-details ix-construction-cash'},
           h('summary',{},L(['Monthly construction and operating cash detail','建设及运营期逐月现金明细'])),monthlyCashChart(t,{plan:path.id})))),
-      cashFlowChart(t),
       ...[later].filter(Boolean),h('p',{class:'ix-caption'},L(t.targetBasis)));
     if(focus)wrapper.querySelector('.ix-timetable-plan[data-plan="'+selected+'"]')?.focus({preventScroll:true});
   }

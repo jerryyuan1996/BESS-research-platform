@@ -90,12 +90,12 @@ test('GB shared URLs restore chapter and shot through refresh, Back and language
 test('GB research access and all four handoffs use the existing market sections',async({page})=>{
   let {dialog}=await open(page);await dialog.getByRole('button',{name:'Full research ↗',exact:true}).click();await expect(page.locator('.ix-research-dialog')).toBeVisible();
   await page.keyboard.press('Escape');await page.keyboard.press('Escape');await expect(page.locator('.public-story-trigger')).toBeFocused();
-  for(const anchor of ['bankable','revenue','execution','downside']){
+  for(const anchor of ['bankable','revenue-drivers','execution','downside']){
     // Reopen on the current market page, as a reader does between section handoffs.
     await openLegacyStory(page);dialog=page.locator('.ix-story-dialog');await expect(dialog).toBeVisible();
     await dialog.locator('.ix-story-exits a[href="#'+anchor+'"]').click();await expect(page.locator('.ix-story-dialog')).toHaveCount(0);await expect(page.locator('#'+anchor)).toBeFocused();
   }
-  await page.goto(PREVIEW);  await expect(page.locator('#decision [data-investor="infraFund"]')).toBeVisible();await openLegacyStory(page);
+  await page.goto(PREVIEW);  await expect(page.locator('#investment-options[data-investor=infraFund]')).toBeVisible();await openLegacyStory(page);
   await expect(page.locator('.ix-research-dialog')).toHaveCount(0);await expect(page.locator('.ix-story-dialog')).toBeVisible();
 });
 

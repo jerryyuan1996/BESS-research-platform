@@ -26,7 +26,7 @@ function coverage(){for(const [id,slug] of Object.entries(slugs))test(id+' · fu
       }
       const profile=page.getByRole('combobox',{name:locale==='en'?'Investor profile':'投资者类型',exact:true});
   await expect(profile).toHaveCount(0);
-  await expect(page.locator('#decision [data-investor="infraFund"]')).toBeVisible();
+  await expect(page.locator('#investment-options[data-investor=infraFund]')).toBeVisible();
       const context=page.locator('.market-overview-context');
       await expect(context).toHaveAttribute('aria-busy','false');
       await expect(context.locator('.market-context-card')).toBeVisible();
@@ -43,8 +43,8 @@ function coverage(){for(const [id,slug] of Object.entries(slugs))test(id+' · fu
       await expect(overview.locator('.public-history,.public-logic,.public-condition')).toHaveCount(0);
       await expect(overview.locator('[data-date-kind=g1]')).toHaveCount(0);
       await expect(overview.locator('[data-date-kind=source-check]')).toHaveCount(0);
-      const order=await page.locator('#decision, #overview, #bankable, #revenue').evaluateAll(nodes=>nodes.map(el=>el.id));
-      expect(order).toEqual(['decision','overview','bankable','revenue']);
+      const order=await page.locator('#investment-options, #overview, #bankable, #revenue, #downside').evaluateAll(nodes=>nodes.map(el=>el.id));
+      expect(order).toEqual(['investment-options','overview','bankable','downside']);
       const summary=await overview.locator('.market-overview-story').innerText();if(expectedOverview)expect(summary).toBe(expectedOverview);else expectedOverview=summary;
       await trigger.click();const dialog=page.locator('.public-story-dialog');await expect(dialog).toBeVisible();await expect(dialog.locator('[data-chapter=history].public-chapter')).toBeVisible();
       await expect(dialog).toHaveAttribute('data-market',id);await expect(dialog).toHaveAttribute('lang',locale);
@@ -167,13 +167,13 @@ test.describe('touch panning',()=>{
   });
 });
 
-test('all eighteen markets expose clean bilingual reader copy and same-market research links',async({page})=>{
+// Keep one continuous visit to all markets per language. Each locale gets its
+// own browser context instead of keeping both sets of maps and dialogs alive.
+for (const locale of ['en','zh']) test(`all eighteen markets expose clean reader copy and same-market research links (${locale})`,async({page})=>{
   test.setTimeout(240000);
   const allSlugs={...slugs,ca_on:'ontario',sa:'saudi-arabia',es:'spain'};
   const internal=/G-[12]|sign.off|签核|公共(?:逻辑|解读|迁移|重组)待确认|(?:public|relocation|interpretation) review pending|current review draft|no new Jerry/i;
-  for(const locale of ['en','zh']){
-    await page.goto('/');
-    await page.evaluate(locale=>sessionStorage.setItem('hub_lang',locale),locale);
+    await page.addInitScript(language=>sessionStorage.setItem('hub_lang',language),locale);
     let firstMarket=true;
     for(const [id,slug] of Object.entries(allSlugs)){
       const href='/markets/'+slug;
@@ -199,5 +199,4 @@ test('all eighteen markets expose clean bilingual reader copy and same-market re
       await page.keyboard.press('Escape');
       await expect(page.locator('.public-story-trigger')).toBeFocused();
     }
-  }
 });

@@ -209,7 +209,7 @@ test('an investor switch behind a closed story leaves it closed, and Back reopen
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(`${WA}`);
 
-  await expect(page.locator('#decision [data-investor="infraFund"]')).toBeVisible();
+  await expect(page.locator('#investment-options[data-investor=infraFund]')).toBeVisible();
   await expect(page.locator('.public-story-trigger')).toBeVisible();
   await expect(page.locator('.ix-story-dialog')).toHaveCount(0);
   await expect(page).toHaveURL(`${WA}`);
@@ -238,7 +238,7 @@ test('the story hands the reader to the investment case', async ({ page }) => {
 });
 
 test('every exit in the last chapter reaches its market-page section', async ({ page }) => {
-  for (const [label, anchor] of [['Revenue', 'revenue'], ['Execution', 'execution'], ['Downside', 'downside']]){
+  for (const [label, anchor] of [['Revenue', 'revenue-drivers'], ['Execution', 'execution'], ['Downside', 'downside']]){
     const { dialog } = await open(page);
     await dialog.locator('.ix-story-exits').getByRole('link', { name: label, exact: true }).click();
     await expect(dialog).toHaveCount(0);
@@ -525,7 +525,7 @@ test('Finland fits four widths in English and Chinese with keyboard controls',as
 });
 
 test('Finland evidence and investment exits reach the existing market sections',async({page})=>{
-  const exits=[['fi-08','Open duration evidence','bankable'],['fi-11','Contract evidence','bankable'],['fi-12','Bankable case','bankable'],['fi-12','Revenue','revenue'],['fi-12','Execution','execution'],['fi-12','Downside','downside']];
+  const exits=[['fi-08','Open duration evidence','bankable'],['fi-11','Contract evidence','bankable'],['fi-12','Bankable case','bankable'],['fi-12','Revenue','revenue-drivers'],['fi-12','Execution','execution'],['fi-12','Downside','downside']];
   await page.goto(FI);
   for(const [shot,label,anchor]of exits){
     await openLegacyStory(page);const dialog=page.locator('.ix-story-dialog');await expect(dialog).toBeVisible();
@@ -601,7 +601,7 @@ test('Ireland opens publicly, shows no withheld figure, and follows the lens', a
 test('Poland Watch keeps the historical story gated and opens current research in both languages', async ({ page }, info) => {
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('/markets/poland');
-  await expect(page.locator('.ic-play-selector [data-play="pl-grant-4h"]')).toContainText('Watch');
+  await expect(page.locator('#investment-options [data-play="pl-grant-4h"] .option-irr')).toHaveText(/%$/);
   await openLegacyStory(page);
   const research = page.locator('.ix-research-dialog');
   await expect(research).toBeVisible();
@@ -611,7 +611,7 @@ test('Poland Watch keeps the historical story gated and opens current research i
   await expect(research).toHaveCount(0);
   await page.goto('/markets/poland');
   await page.getByRole('button', { name: 'Switch to Chinese', exact: true }).click();
-  await expect(page.locator('.ic-play-selector [data-play="pl-grant-4h"]')).toContainText('保持观察');
+  await expect(page.locator('#investment-options [data-play="pl-grant-4h"] .option-irr')).toHaveText(/%$/);
   await openLegacyStory(page);
   await expect(research).toBeVisible();
   await expect(page.locator('.ix-story-dialog')).toHaveCount(0);

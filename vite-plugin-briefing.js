@@ -106,8 +106,8 @@ export default function briefing(){
         if (file.endsWith('/orbitRows.js')) {
           // A separate lightweight projection lets the reader explore every
           // market without downloading the valuation engine or its full cases.
-          return 'export const ORBIT_ROWS='+JSON.stringify(all.map(({id,name,slug,play,label,call,hold,target,currency,evidence,action,priced}) =>
-            ({id,name,slug,play,label,call,hold,target,currency,evidence,action,priced})))+';';
+          return 'export const ORBIT_ROWS='+JSON.stringify(all.map(({id,name,slug,play,label,call,hold,levered,secured,target,currency,evidence,action,priced}) =>
+            ({id,name,slug,play,label,call,hold,levered,secured,target,currency,evidence,action,priced})))+';';
         }
         return 'export const FUND_SCREEN='+JSON.stringify(screen)+';';
       }

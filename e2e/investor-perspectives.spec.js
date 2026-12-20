@@ -6,9 +6,10 @@ for(const old of ['developer','foreignFirstTimer','strategic','constructor']){
   await expect(page.locator('.ix-featured [data-investor=infraFund]')).toBeVisible();
   await expect(page.locator('.ix-perspectives,[data-perspective],select[aria-label="Investor profile"]')).toHaveCount(0);
   await page.locator('.ix-feature-foot a').first().click();
-  await expect(page.locator('#decision [data-investor=infraFund]')).toBeVisible();
+  await expect(page.locator('#investment-options[data-investor=infraFund]')).toBeVisible();
   await page.reload();
-  await expect(page.locator('#capital-at-risk [aria-busy=false]')).toBeVisible();
+  await expect(page.locator('#investment-options .option-irr').first()).toHaveText(/%$/);
+  await expect(page.locator('#decision,#revenue')).toHaveCount(0);
   expect(await page.evaluate(()=>localStorage.getItem('hub_lens'))).toBe('infraFund');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  });

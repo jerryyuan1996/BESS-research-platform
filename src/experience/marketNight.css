@@ -518,3 +518,16 @@
 .geo-review[hidden] { display:none; }
 .geo-review a { color:var(--link); text-underline-offset:3px; white-space:nowrap; }
 .geo-review span { flex:1 1 36ch; }
+
+.ix-market-page .market-options{margin:clamp(16px,2.1vw,32px) 0;scroll-margin-top:86px}
+.market-options-heading,.market-options-list .market-option{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:1rem}
+.market-options-heading{padding:0 0 12px;border-bottom:1px solid var(--rule)}
+.market-options-heading h2,.market-risks h2{font-size:clamp(19px,1.65vw,25px);color:var(--headline);margin:0}
+.market-options-heading span,.market-option small{font-size:var(--fs-sm);color:var(--secondary)}
+.market-options-list .market-option{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;color:var(--headline);padding:16px 12px;width:100%;text-align:left;font:inherit;min-width:0;min-height:auto;line-height:1.5}
+.market-options-list button.market-option:is([aria-pressed=true],:hover,:focus-visible){background:color-mix(in srgb,var(--link) 7%,transparent);box-shadow:inset 2px 0 var(--link)}
+.market-options-list div.market-option{cursor:default}
+.market-option small{display:block;margin-top:4px}
+.market-options-list .option-irr{white-space:nowrap;font-size:clamp(17px,1.5vw,24px);font-weight:var(--fw-medium);font-variant-numeric:tabular-nums}
+.market-risks ul{padding-left:1.3em;line-height:1.7;max-width:85ch}
+.market-risks li+li{margin-top:.6em}

@@ -5,16 +5,25 @@ import {SITE_VALUE} from '../../src/acquisition/siteValue.js';
 const number=v=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:1}).format(v);
 
 export async function expectInvestorLayout(page,id,locale){
-  const decision=page.locator('#decision');await expect(decision).toHaveCount(1);
-  await expect(decision.locator('.ic-case-identity')).toBeVisible();
+  const decision=page.locator('#investment-options');await expect(decision).toHaveCount(1);
+  await expect(decision.locator('.market-option').first()).toBeVisible();
+  await expect(decision).toHaveAttribute('data-market',id);
+  await expect(page.locator('#decision,#revenue,.ix-cumulative-equity,.ix-downside-table,[data-risk-chart]')).toHaveCount(0);
+  const risks=page.locator('#downside');
+  await expect(risks.locator('li').first()).toBeVisible();
+  await expect(risks).not.toContainText(/IRR|DSCR|%|\d/);
+  const returns=decision.locator('.option-irr');
+  expect(await returns.count()).toBe(await decision.locator('.market-option').count());
   await expect(decision.locator('.ix-decision-reasons')).toHaveCount(0);
   await expect(decision).not.toContainText(locale==='en'?'Declared downside':'既定下行');
   await expect(decision).not.toContainText(locale==='en'?'Project-rights price ceiling':'项目权利对价上限');
   await expect(page.locator('#route-options')).toHaveCount(0);
   if(id==='sa'){
-    await expect(decision.locator('.ix-metric')).toHaveCount(0);
+    await expect(returns.first()).toHaveText(locale==='en'?'Unpriced':'暂未测算');
     await expect(page.locator('#bankable .ic-bankable-case')).toHaveCount(0);
   }else{
+    const active=decision.locator('.market-option[aria-pressed=true] .option-irr,div.market-option .option-irr');
+    await expect(active).toHaveText(/^-?\d+\.\d{2}%$/);
     const bankable=page.locator('#bankable .ic-bankable-case');await expect(bankable).toBeVisible();
     await expect(bankable.locator('details:not(.ix-risk-table)')).toHaveCount(0);
     await expect(bankable.locator('[data-risk-chart],details.ix-risk-table')).toHaveCount(0);
@@ -35,12 +44,11 @@ export async function expectInvestorLayout(page,id,locale){
     expect(await bankable.locator('.ic-debt-table th,.ic-debt-table td').evaluateAll(cells=>cells.every(c=>c.scrollWidth<=c.clientWidth+1))).toBe(true);
     await expect(bankable.locator('.ic-debt-table tfoot')).toContainText('%');
     if(id.startsWith('jp_')){
-      await expect(decision).toContainText('LTDA');await expect(decision).not.toContainText('MACSE');
-      await expect(decision.locator('.ic-case-size strong')).toContainText('9');
+      await expect(decision).not.toContainText('MACSE');
       await expect(bankable).toContainText('2.45% → 2.20% → 2.00%');
     }
-    if(id==='nem')await expect(decision).toContainText('CIS');
-    if(id==='fi')await expect(decision).toContainText(locale==='en'?'floor':'保底');
+    if(id==='nem')await expect(decision).toContainText('NEM');
+    if(id==='fi')await expect(decision.locator('[data-play=fi-toll-2h] .option-irr')).toHaveText(/%$/);
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)).toBe(false);
 }
