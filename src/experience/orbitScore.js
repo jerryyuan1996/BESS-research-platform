@@ -18,7 +18,6 @@ export function soundtrack(hero, signal) {
 			const label = muted ? local('开启配乐', 'Enable music') : local('关闭配乐', 'Mute music');
 			el.setAttribute('aria-label', label);
 			el.setAttribute('title', label + ' (M)');
-			el.textContent = el.id === 'playing-sound' ? local(muted ? '已静音' : '配乐', muted ? 'Muted' : 'Music') : '';
 			el.setAttribute('data-muted', String(muted));
 		}
 	}

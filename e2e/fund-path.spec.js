@@ -10,14 +10,22 @@ test('the opening plays on demand, mutes and skips without trapping the user',as
   await page.locator('#play-score').click();
   expect((await music).ok()).toBe(true);
   const mute=page.locator('#playing-sound');
+  await expect(page.locator('[data-sound]')).toHaveCount(1);
   await expect(mute).toBeVisible();
+  const control=await mute.elementHandle();
   await mute.click();
   await expect(mute).toHaveAttribute('data-muted','true');
   await page.keyboard.press('Escape');
   await expect(page.locator('.orbit-intro')).toBeHidden();
+  await expect(mute).toBeVisible();
+  expect(await control.evaluate(el=>el===document.querySelector('#playing-sound'))).toBe(true);
+  await expect(mute).toHaveAccessibleName('Enable music');
   await page.locator('.orbit-replay').click();
+  await expect(mute).toBeVisible();
   await expect(mute).toHaveAttribute('data-muted','true');
-  await page.locator('#skip-opening').click();
+  await page.keyboard.press('Escape');
+  await mute.click();
+  await expect(mute).toHaveAccessibleName('Mute music');
   await expect(page.locator('.orbit-browse')).toBeEnabled();
 });
 

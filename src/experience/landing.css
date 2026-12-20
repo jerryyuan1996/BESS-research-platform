@@ -761,7 +761,7 @@ html[data-atlas] body {
 	display: none;
 }
 .landing-hero.is-opening
-	:is(.orbit-dateline, .orbit-title h1, .orbit-deck, .orbit-actions, .orbit-tools, .orbit-rail, .orbit-pins) {
+	:is(.orbit-dateline, .orbit-title h1, .orbit-deck, .orbit-actions, .orbit-snapshot, .orbit-navigation, .orbit-replay, .orbit-rail, .orbit-pins) {
 	opacity: 0;
 }
 .is-opening .orbit-map::after {
@@ -812,8 +812,7 @@ html[data-atlas] body {
 	letter-spacing: 0.08em;
 	padding: 13px 14px;
 }
-#skip-opening,
-#playing-sound {
+#skip-opening {
 	position: absolute;
 	top: 3.7dvh;
 	right: var(--gutter);
@@ -830,8 +829,9 @@ html[data-atlas] body {
 	margin-left: 14px;
 }
 #playing-sound {
-	left: var(--gutter);
-	right: auto;
+	color: #d2dbe5;
+	min-width: 36px;
+	min-height: 36px;
 }
 [data-sound]::before {
 	content: '';
