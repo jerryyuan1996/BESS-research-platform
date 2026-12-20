@@ -22,7 +22,7 @@ test('market brief discloses actual financing assumptions in English and Chinese
   await expect(page.locator('#bankable')).toContainText('7.9%');
   await expect(page.locator('#bankable .ic-debt-table')).toContainText('1.20×');
   await expect(page.locator('#bankable .ic-debt-table')).toContainText('2.00×');
-  await expect(page.locator('#downside')).toContainText('统一现金流口径');
+  await expect(page.locator('#downside')).toContainText('高峰履约');
   await page.screenshot({path:testInfo.outputPath('market-brief-zh.png'),timeout:15000});
   expect(errors).toEqual([]);
 });

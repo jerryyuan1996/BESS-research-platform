@@ -75,7 +75,7 @@ function watchForBreakage(page){
 
 /** Routes chosen because each one exercises a different part of the shell. */
 const ROUTES = {
-  home: { path: '/', ready: '.landing-enter' },
+  home: { path: '/', ready: '.orbit-browse' },
   briefing: { path: '/briefing', ready: '.ix-featured [data-investor="infraFund"]' },
   gb: { path: '/markets/great-britain', ready: '#bankable' },
   wa: { path: '/markets/western-australia', ready: '#bankable' },
@@ -87,18 +87,21 @@ test('the homepage opens the infrastructure fund brief', async ({ page }) => {
   const problems = watchForBreakage(page);
 
   await page.goto(ROUTES.home.path);
+  if (!await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)) await page.locator('#skip-opening').click();
   await expect(page.locator(ROUTES.home.ready)).toBeVisible();
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.locator('h1')).not.toBeEmpty();
   await expect(page.locator('[data-logic],.landing-framework')).toHaveCount(0);
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   await expect(page.locator('.orbit-browse')).toBeEnabled();
-  await expect(page.locator('[data-fund-row]')).toHaveCount(3);
-  const {width,height}=page.viewportSize();
-  expect(await page.locator('.orbit-map').boundingBox()).toEqual({x:0,y:0,width,height});
+  await expect(page.locator('[data-orbit-pin] span')).toHaveCount(18);
+  await expect(page.locator('.fund-key b')).toHaveCount(3);
+  const {width}=page.viewportSize();
+  expect((await page.locator('.orbit-map').boundingBox()).width).toBe(width);
   await expect(page.locator('[data-investor-choice]')).toHaveCount(0);
-  await expect(page.locator('[data-fund-row]').first()).toBeVisible();
-  await page.locator(ROUTES.home.ready).click();
+  const menu=page.locator('.ix-menu-toggle');
+  if(await menu.isVisible())await menu.click();
+  await page.locator('.landing-enter').click();
   await expect(page).toHaveURL(/\/briefing$/);
   await expect(page.locator(ROUTES.briefing.ready)).toBeVisible();
 
@@ -117,6 +120,9 @@ test('both representative market dashboards render, chunk and all', async ({ pag
     await page.goto(route.path);
     await expect(page.locator(route.ready), `${route.path} did not render ${route.ready}`).toBeVisible();
     await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('.option-irr').first()).toHaveText(/%$/);
+    await expect(page.locator('#decision,#revenue,[data-risk-chart="cumulative-equity"]')).toHaveCount(0);
+    await expect(page.locator('#downside li').first()).toBeVisible();
   }
 
   /* The detail renderer is the chunk a deploy would most plausibly drop: the

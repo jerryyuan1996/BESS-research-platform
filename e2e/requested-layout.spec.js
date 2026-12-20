@@ -12,11 +12,11 @@ test('the matrix fills its panel above the compact market card and uses raw IRR'
   await page.locator('.ix-matrix-panel').screenshot({path:info.outputPath('matrix-irr.png')});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)).toBe(false);
 });
-test('downside gives compound adverse conditions without probability wording just before sources',async({page})=>{
+test('downside shows local commercial risks without forecasts just before sources',async({page})=>{
   await page.goto('/markets/western-australia');
-  await expect(page.locator('.ix-downside-explanation')).toHaveAttribute('aria-busy','false');
-  await expect(page.locator('.ix-downside-conditions')).toContainText('15 to 60 months');
-  await expect(page.locator('#downside')).toContainText('all factors at once');
+  await expect(page.locator('#downside li')).toHaveCount(3);
+  await expect(page.locator('#downside')).toContainText('capacity credits');
+  await expect(page.locator('#downside')).not.toContainText(/\d|%|DSCR|IRR/);
   await expect(page.locator('#downside')).not.toContainText(/probab|概率/i);
   expect(await page.locator('#downside').evaluate(e=>e.nextElementSibling.id)).toBe('sources');
 });

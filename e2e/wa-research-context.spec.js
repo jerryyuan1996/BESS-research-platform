@@ -22,25 +22,26 @@ test('WA controls repaint connected excerpts without closing disclosures or chan
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await visit(page);
   const bankable = context(page, 'bankable');
-  const revenue = context(page, 'revenue');
-  const downside = context(page, 'downside');
+  await expect(context(page, 'revenue')).toHaveCount(0);
+  await expect(context(page, 'downside')).toHaveCount(0);
+  const downside=page.locator('#downside');
+  await expect(downside.locator('li')).toHaveCount(3);
+  await expect(downside.locator('input, table, svg')).toHaveCount(0);
   const decision = await page.locator('#bankable').evaluate(el => {
     const clone = el.cloneNode(true); clone.querySelectorAll('.ix-research-context').forEach(n => n.remove()); return clone.textContent;
   });
-  await open(bankable); await open(revenue); await open(downside);
+  await open(bankable);
   const rcm = tab(bankable, 'rcm');
   await rcm.getByRole('button', { name: 'Real (2028 A$)', exact: true }).click();
   await expect(rcm.getByRole('button', { name: 'Real (2028 A$)', exact: true })).toHaveClass(/active/);
-  const duration = tab(revenue, 'duration');
+  await page.locator('#revenue-duration > summary').click();
+  const duration=page.locator('#revenue-duration .market-revenue-body');
+  await expect(duration).toHaveAttribute('aria-busy','false');
   await expect(duration.locator('select.inp')).toHaveCount(0);
   await expect(duration).toContainText('Duration for new credit cohorts');
   await expect(duration).toContainText('The 2026 cycle requires seven hours');
-  const pipeline = tab(downside, 'pipeline');
-  const probability = pipeline.locator('input[type="number"]').first();
-  await probability.fill('50'); await probability.press('Tab');
-  await expect(pipeline.locator('input[type="number"]').first()).toHaveValue('50');
-  for (const node of [bankable, revenue, downside]) await expect(node).toHaveAttribute('open', '');
-  await expect(page).toHaveURL(/\/markets\/western-australia$/);
+  for (const node of [bankable, page.locator('#revenue-duration')]) await expect(node).toHaveAttribute('open', '');
+  await expect(page).toHaveURL(/\/markets\/western-australia(?:#revenue-duration)?$/);
   expect(await page.locator('#bankable').evaluate(el => {
     const clone = el.cloneNode(true); clone.querySelectorAll('.ix-research-context').forEach(n => n.remove()); return clone.textContent;
   })).toBe(decision);

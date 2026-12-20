@@ -4,6 +4,7 @@ test('study a payment from home without fetching 3D on the investment page', asy
 	const loads = [];
 	page.on('request', (r) => loads.push(r.url()));
 	await page.addInitScript(() => sessionStorage.setItem('hub_lang', 'zh'));
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/');
 	const entrance = page.locator('.landing-hero a[href^="/storage.html"]');
 	await expect(entrance).toBeVisible();

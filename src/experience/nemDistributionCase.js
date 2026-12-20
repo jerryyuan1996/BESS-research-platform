@@ -2,7 +2,7 @@ import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { NEM_SUB5_REFERENCE } from '../opportunities/nemDistributionReference.js';
 import { networkReplay, sa1CycleReplay } from '../opportunities/nemNetworkReplay.js';
-import { link, metric, sectionTitle } from './chrome.js';
+import { link, sectionTitle } from './chrome.js';
 import { marketResearchLink } from './marketResearchLink.js';
 import { tradingExercise } from './marketStrategy.js';
 
@@ -20,30 +20,13 @@ const source = (url, label) => h('a', { href: url, target: '_blank', rel: 'noope
 
 export function nemDistributionCase(row) {
 	const { powerMW, hours } = NEM_SUB5_REFERENCE;
-	const size = `${powerMW} MW / ${powerMW * hours} MWh`;
 	return h(
 		'div',
 		{ id: 'overview' },
+		marketResearchLink(row.id, 'grid'),
 		h(
 			'section',
-			{ id: 'decision', class: 'ix-section ix-panel ix-decision-panel ic-decision-panel' },
-			sectionTitle(['SOUTH AUSTRALIA · SA1', '南澳 · SA1'], ['Investment decision', '投资判断']),
-			h(
-				'div',
-				{ class: 'ic-decision-returns' },
-				metric(['Reference battery', '参考储能'], size, ['Standalone screening design', '独立储能筛选原型']),
-				metric(['Asset stage', '资产阶段'], L(['Reference only', '参考方案'])),
-				metric(['Financing and project IRR', '融资与项目 IRR'], L(['Pending evidence', '待核验']), [
-					'Pending site costs, the two-way operating envelope, aggregation terms and lender sizing.',
-					'待核验场址成本、双向运行边界、聚合条款和贷款额度。',
-				]),
-			),
-			h('p', {}, L(row.play.action.text)),
-      marketResearchLink(row.id,'grid'),
-		),
-		h(
-			'section',
-			{ id: 'revenue', class: 'ix-section' },
+			{ id: 'tariff-replay', class: 'ix-section' },
 			sectionTitle(['REVENUE', '收入'], ['SA1 trading and network charges', 'SA1 交易与配网费用']),
 			h(
 				'p',
@@ -100,8 +83,8 @@ export function nemDistributionCase(row) {
 				'p',
 				{},
 				L([
-					'At 33 kV, local netting, dispatch priority and exposure to upstream constraints still depend on the connection, settlement and operating arrangements. Confirm feeder, transformer and upstream limits, contractual curtailment and applicable loss factors separately.',
-					'33 kV 接入下，本地抵销、出清顺序和上游约束仍由接入、结算和运行安排决定。须分别核验馈线、变压器及上游限额、合同限运条款和适用线损系数。',
+					'Feeder and transformer constraints can limit dispatch, even when the site has a connection agreement.',
+					'即使已签接入协议，馈线及变压器容量仍可能限制调度。',
 				]),
 			),
 			h(

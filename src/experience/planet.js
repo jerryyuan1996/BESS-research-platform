@@ -17,7 +17,7 @@ export function frame(view, w, h, inverse = 0, area = { width: w, height: h, top
 		sin = Math.sin(a),
 		cos = Math.cos(a);
 	const { width, height, top } = area;
-	const x = width / 2,
+	const x = (area.left || 0) + width / 2,
 		y = top + height / 2 + (width < 570 ? 4 : 7);
 	const radius = Math.min(width * 0.47, height * (width < 570 ? 0.38 : 0.442)) * zoom;
 	const focal = Math.sqrt(1 - inverse * inverse);

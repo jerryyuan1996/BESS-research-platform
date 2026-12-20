@@ -4,34 +4,43 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hub_lang', 'en'));
 });
 
-test('the fund comparison follows the selected project and language', async ({ page }) => {
+test('the opening plays on demand, mutes and skips without trapping the user',async({page})=>{
   await page.goto('/');
-  const rows = page.locator('[data-fund-row]');
-  await expect(rows).toHaveCount(3);
-  const links = page.locator('#case-check a[target="_blank"]');
-  for (const [market, count] of [['it', 3], ['wa', 3], ['fi', 3]]) {
-    const row = page.locator('[data-fund-row="' + market + '"]');
-    await row.click();
-    await expect(row).toHaveAttribute('aria-pressed', 'true');
-    await expect(links).toHaveCount(count);
-    await expect(links.first()).toHaveAttribute('href', /^https:\/\//);
+  const music=page.waitForResponse(r=>/orbit-score-.*\.mp3/.test(r.url()));
+  await page.locator('#play-score').click();
+  expect((await music).ok()).toBe(true);
+  const mute=page.locator('#playing-sound');
+  await expect(mute).toBeVisible();
+  await mute.click();
+  await expect(mute).toHaveAttribute('data-muted','true');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.orbit-intro')).toBeHidden();
+  await page.locator('.orbit-replay').click();
+  await expect(mute).toHaveAttribute('data-muted','true');
+  await page.locator('#skip-opening').click();
+  await expect(page.locator('.orbit-browse')).toBeEnabled();
+});
+
+test('the fund comparison follows the selected project and language', async ({ page }) => {
+  await page.goto('/?orbit=it');
+  for (const market of ['it', 'wa', 'fi']) {
+    await page.locator('.orbit-browse').click();
+    await page.locator('[data-orbit-market="' + market + '"]').click();
+    await expect(page.locator('.orbit-map')).toHaveAttribute('data-orbit',market);
+    await expect(page.locator('.fund-key b')).toHaveText([/%$/,/[%—]$/,/[%—]$/]);
     await expect(page.locator('#case-check .ix-text-link')).toHaveAttribute('href', /\?play=/);
   }
-  await page.locator('.fund-reading summary').click();
-  await expect(page.locator('.fund-reading p')).toBeVisible();
   await page.locator('.ix-language').click();
   await expect(page.locator('#case-check')).toContainText('芬兰');
   await expect(page.locator('.orbit-map')).toHaveAttribute('data-orbit','fi');
-  await expect(page.locator('.fund-reading summary')).toContainText('怎么看');
+  const irr=await page.locator('.fund-key b').first().innerText();
   await page.locator('#case-check .ix-text-link').click();
   await expect(page).toHaveURL(/\/markets\/finland\?play=fi-toll-2h/);
-  const originals = page.locator('#decision .ic-primary-checks');
-  await originals.locator('summary').click();
-  await expect(originals.locator('a')).toHaveCount(3);
-  await expect(originals.locator('a').last()).toHaveAttribute('href', /datasets\/316$/);
+  await expect(page.locator('[data-play=fi-toll-2h] .option-irr')).toHaveText(irr);
 });
 
 test('the header keeps pricing reachable and the mobile menu can be dismissed', async ({ page }) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
   const menu = page.locator('.ix-menu-toggle');
   const nav = page.locator('#ix-primary-nav');

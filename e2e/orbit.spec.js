@@ -38,7 +38,8 @@ test('satellite atlas connects all 18 cases to attributed grids, even after rapi
     await menu.click();
   }
   await page.keyboard.press('Escape');
-  await page.locator('[data-fund-row=wa]').click();
+  await menu.click();
+  await page.locator('[data-orbit-market=wa]').click();
   await expect(page.locator('.orbit-grid-key')).toContainText('132 kV+');
   await page.locator('.orbit-layer').click();
   await expect(page.locator('.orbit-flow')).toBeHidden();
@@ -47,7 +48,7 @@ test('satellite atlas connects all 18 cases to attributed grids, even after rapi
   await expect(page.locator('.orbit-flow')).toBeVisible();
   await page.locator('.orbit-level').click();
   await expect(page.locator('.orbit-grid-key')).toContainText('330 kV+');
-  await page.evaluate(()=>['it','wa','fi'].forEach(id=>document.querySelector('[data-fund-row='+id+']').click()));
+  await page.evaluate(()=>['it','wa','fi'].forEach(id=>document.querySelector('[data-orbit-market='+id+']').click()));
   await expect(map).toHaveAttribute('data-orbit','fi');
   await expect(page.locator('.orbit-grid-key')).toContainText('Fingrid');
   await page.locator('.ix-language').click();
@@ -90,11 +91,11 @@ test('English is the default even after an old visit in Chinese, and language fo
   await context.addInitScript(()=>localStorage.setItem('hub_lang','zh'));
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang','en');
-  await expect(page.locator('.orbit-title h1')).toHaveText('Global BESS atlas');
+  await expect(page.locator('.orbit-title h1')).toHaveText('Global power markets');
   await page.locator('.ix-language').click();
   await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');
   await page.reload();
-  await expect(page.locator('.orbit-title h1')).toContainText('全球储能');
+  await expect(page.locator('.orbit-title h1')).toContainText('全球电力市场');
   await page.goto('/?lang=en&orbit=it');
   await expect(page.locator('.orbit-title h1')).toHaveText('Italy');
   await page.locator('.ix-language').click();

@@ -185,12 +185,15 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
     const links=await page.locator('a[href^="/markets/"]').evaluateAll(a=>a.map(x=>x.pathname));
     expect(links.filter(p=>/^\/markets\/[^/]+\/(?!policy$)/.test(p))).toEqual([]);
     const fees=page.locator('#capital-at-risk');
-    await expect(fees.locator('[aria-busy=false]')).toBeVisible();
-    await expect(fees.locator('button')).toHaveCount(0);
-    if(id!=='sa'){
+    if(['ca_on','wa'].includes(id)){
+      await expect(fees.locator('[aria-busy=false]')).toBeVisible();
+      await expect(fees.locator('button')).toHaveCount(0);
       await fees.locator('summary').first().click();
       await expect(fees.locator('details[open] dd').first()).toBeVisible();
-    }else await expect(fees).toContainText(lang==='zh'?'暂未取得收费依据':'Charges have not been confirmed');
+    }else{
+      await expect(fees).toHaveCount(0);
+      await expect(page.locator('a[href="#capital-at-risk"]')).toHaveCount(0);
+    }
   }
   expect(errors).toEqual([]);
 });

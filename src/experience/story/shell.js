@@ -157,6 +157,9 @@ export function openStory(ctx) {
 		);
 	};
 
+	// Keep the archived story content intact while routing its Revenue exit
+	// to the current market research chapter.
+	const destination = (anchor) => (anchor === 'revenue' ? 'revenue-drivers' : anchor);
 	const goToSection = (anchor) => {
 		if (ctx.embed) {
 			ctx.onInvest?.(anchor);
@@ -258,11 +261,11 @@ export function openStory(ctx) {
 						h(
 							'a',
 							{
-								href: `#${e.anchor}`,
+								href: `#${destination(e.anchor)}`,
 								class: 'ix-button ix-outline',
 								onclick: (ev) => {
 									ev.preventDefault();
-									goToSection(e.anchor);
+									goToSection(destination(e.anchor));
 								},
 							},
 							L(e.label),

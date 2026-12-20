@@ -61,7 +61,7 @@ test('Italy direct links, refresh, Back and section handoffs retain the reading 
  await dialog.getByRole('button',{name:'Next →',exact:true}).click();await expect(dialog.locator('#ix-shot-it-02')).toBeFocused();
  await page.goBack();await expect(dialog.locator('#ix-shot-it-01')).toBeFocused();
  await page.reload();await expect(page.locator('.ix-story-dialog #ix-shot-it-01')).toBeFocused();
- for(const anchor of ['bankable','revenue','execution','downside']){
+ for(const anchor of ['bankable','revenue-drivers','execution','downside']){
   await page.goto('/markets/italy?view=story&chapter=investment&shot=it-11');
   await page.locator('[data-shot="it-11"] .ix-story-exits a[href="#'+anchor+'"]').click();
   await expect(page.locator('.ix-story-dialog')).toHaveCount(0);await expect(page.locator('#'+anchor)).toBeFocused();

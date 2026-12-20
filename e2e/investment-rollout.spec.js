@@ -10,20 +10,20 @@ for(const [slug,first,second,dscr] of [['poland','pl-grant-4h','pl-cap-4h','1.20
   test(slug+' selection updates its own returns and financing across language, reload and history',async({page},info)=>{
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto('/markets/'+slug);
-    const irr=await page.locator('#decision .ix-metric strong').first().innerText();
+    const irr=await page.locator('#investment-options [aria-pressed=true] .option-irr').first().innerText();
     const debt=await page.locator('#bankable .ic-debt-table').innerText();
-    const cash=await page.locator('#revenue').innerText();
+    const cases=await page.locator('#investment-options .option-irr').allTextContents();
     await expect(page.locator(`.ic-play-option[data-play=${first}]`)).toHaveAttribute('aria-pressed','true');
     const next=page.locator(`.ic-play-option[data-play=${second}]`);await next.focus();await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp('play='+second));await expect(next).toHaveAttribute('aria-pressed','true');
     await expect(page.locator('#bankable .ic-debt-table')).toContainText(dscr);
-    expect(await page.locator('#decision .ix-metric strong').first().innerText()).not.toBe(irr);
+    expect(await page.locator('#investment-options [aria-pressed=true] .option-irr').first().innerText()).not.toBe(irr);
     expect(await page.locator('#bankable .ic-debt-table').innerText()).not.toBe(debt);
-    expect(await page.locator('#revenue').innerText()).not.toBe(cash);
+    expect(await page.locator('#investment-options .option-irr').allTextContents()).toEqual(cases);
+    await expect(page.locator('#revenue,#decision')).toHaveCount(0);
     if(slug==='germany'){
       await expect(page.locator('#bankable [data-debt-stream=toll]')).toHaveCount(0);
-      await expect(next).toContainText('Reference alternative');
-      await expect(page.locator('#decision')).toContainText('36 months');
+      await expect(next.locator('.option-irr')).toHaveText(/%$/);
     }
     await page.locator('.ix-language').click();await expect(next).toHaveAttribute('aria-pressed','true');
     await page.reload();await expect(next).toHaveAttribute('aria-pressed','true');

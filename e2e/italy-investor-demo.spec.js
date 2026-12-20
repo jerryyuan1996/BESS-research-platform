@@ -8,16 +8,11 @@ test.beforeEach(async({page})=>{
 
 test('Italy decision and financing explain the actual case with visible available assumptions',async({page},info)=>{
   await page.goto('/markets/italy');
-  const decision=page.locator('#decision');
-  await expect(decision.locator('.ic-case-identity')).toHaveAttribute('data-revenue-route','cap');
-  await expect(decision).toContainText('100 MW / 400 MWh');
-  await expect(decision).toContainText('4 小时');
-  await expect(decision).toContainText('11.6%');
-  await expect(decision).not.toContainText('既定下行');
-  await expect(decision).not.toContainText('对价上限');
-  await expect(decision.locator('.ix-decision-reasons')).toHaveCount(0);
-  await expect(page.locator('#route-options')).toHaveCount(0);
-  await expect(decision).toContainText('20% / 80%');
+  const decision=page.locator('#investment-options');
+  await expect(decision.locator('[aria-pressed=true]')).toContainText('容量市场');
+  await expect(decision.locator('.option-irr')).toHaveText(['11.61%','4.82%']);
+  await expect(decision).not.toContainText(/目标|复核|下行|证据|收费/);
+  await expect(page.locator('#decision,#route-options,#revenue')).toHaveCount(0);
   const bankable=page.locator('#bankable');
   await expect(bankable.locator('.ic-bankable-case')).toBeVisible();
   await expect(bankable.locator('.ic-bankable-case details:not(.ix-risk-table)')).toHaveCount(0);
@@ -34,7 +29,7 @@ test('Italy decision and financing explain the actual case with visible availabl
   await bankable.screenshot({path:`${screenshots}/${info.project.name}-bankable.png`});
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);expect(overflow).toBe(false);
   await page.locator('.ix-language').click();
-  await expect(page.locator('#decision')).toContainText('Capacity market + trading');
+  await expect(decision).toContainText('Capacity market');
   await expect(page.locator('#bankable')).toContainText('Minimum annual DSCR');
 });
 
@@ -94,39 +89,37 @@ test('Italy public reading has a scoped overview, comparable charts and nested s
   expect(errors).toEqual([]);
 });
 
-test('selecting MACSE changes returns, cash flow and financing and survives language, reload and Back',async({page},info)=>{
+test('selecting MACSE changes selected return and financing and survives language, reload and Back',async({page},info)=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/markets/italy');
   const options=page.locator('#investment-options');
-  const initialCash=await page.locator('#revenue').innerText();
+  const selected=options.locator('[aria-pressed=true] .option-irr');
+  await expect(selected).toHaveText('11.61%');
   await options.locator('[data-play=it-ltda-6h]').click();
   await expect(page).toHaveURL(/play=it-ltda-6h/);
-  await expect(page.locator('#decision .ic-case-identity')).toHaveAttribute('data-revenue-route','ltda');
-  await expect(page.locator('#decision')).toContainText('600 MWh');
-  await expect(page.locator('#decision')).toContainText('4.8%');
+  await expect(selected).toHaveText('4.82%');
   const bankable=page.locator('#bankable');
   await expect(bankable).toContainText('1.33×');
   await expect(bankable.locator('[data-debt-stream=cap]')).toHaveCount(0);
   await expect(bankable.locator('[data-debt-stream=ltda]')).toContainText('49.0%');
   await expect(bankable.locator('[data-debt-stream=merchant]')).toContainText('10.8%');
   await expect(bankable.locator('.ic-debt-table tfoot')).toContainText('59.8%');
-  expect(await page.locator('#revenue').innerText()).not.toEqual(initialCash);
+  await expect(page.locator('#revenue')).toHaveCount(0);
   await mkdir(screenshots,{recursive:true});
   await bankable.screenshot({path:`${screenshots}/${info.project.name}-macse-financing.png`});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   await page.locator('.ix-language').click();
-  await expect(page.locator('#decision')).toContainText('MACSE storage contract');
+  await expect(options).toContainText('MACSE');
   await expect(options.locator('[data-play=it-ltda-6h]')).toHaveAttribute('aria-pressed','true');
-  await page.reload();await expect(page.locator('#decision')).toContainText('600 MWh');
+  await page.reload();await expect(selected).toHaveText('4.82%');
   await page.goBack();
-  await expect(page.locator('#decision .ic-case-identity')).toHaveAttribute('data-revenue-route','cap');
-  await expect(page.locator('#decision')).toContainText('11.6%');
+  await expect(selected).toHaveText('11.61%');
   expect(errors).toEqual([]);
 });
 
 test('Germany receives the shared investor layout and its own overview',async({page})=>{
   await page.goto('/markets/germany');
-  await expect(page.locator('#decision')).not.toContainText('既定下行');
+  await expect(page.locator('#investment-options')).not.toContainText('既定下行');
   await expect(page.locator('#bankable .ic-bankable-kpis')).not.toContainText('投资者目标回报');
   await page.locator('.public-story-trigger').click();
   await expect(page.locator('.public-story-nav button')).toHaveCount(6);

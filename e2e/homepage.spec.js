@@ -16,30 +16,25 @@ for (const lang of ['en', 'zh']) {
     const atlas = page.locator('.orbit-map');
     await expect(atlas.locator('[data-projection] canvas')).toBeVisible();
     const {width,height}=page.viewportSize();
-    expect(await atlas.boundingBox()).toEqual({x:0,y:0,width,height});
-    expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBe(height);
-    for(const selector of ['.ix-header','.ix-nav','.orbit-rail']) {
-      const bg=await page.locator(selector).evaluate(node=>getComputedStyle(node).backgroundColor);
-      expect(bg.match(/[\d.]+/g).slice(0,3).map(Number).every(v=>v<80)).toBe(true);
-    }
-    const fold = page.locator('.orbit-fold');
-    await fold.click();
-    await expect(page.locator('.orbit-panel')).toBeHidden();
-    await expect(fold).toHaveAttribute('aria-expanded','false');
-    await fold.click();
-    await expect(page.locator('.orbit-panel')).toBeVisible();
-    const rows=page.locator('[data-fund-row]');
-    await expect(rows).toHaveCount(3);
-    for (const row of await rows.all()) {
-      await row.focus();
-      await page.keyboard.press('Enter');
-      await expect(row).toHaveAttribute('aria-pressed','true');
-      await expect(page.locator('.fund-explain strong')).toContainText(await row.locator('strong').innerText());
-      await expect(page.locator('.fund-parts')).toContainText('=');
-      await expect(page.locator('.fund-explain a')).toHaveAttribute('href',/\/markets\/.+\?play=.+/);
-    }
-    await expect(page.locator('.orbit-lab')).toHaveAttribute('href', /market=fi/);
+    expect((await atlas.boundingBox()).width).toBe(width);
+    if(width>=1000)expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBe(height);
+    await expect(page.locator('.orbit-intro')).toBeHidden();
+    await expect(page.locator('.orbit-title h1')).toHaveText(lang==='en'?'Global power markets':'全球电力市场');
+    const pins = page.locator('[data-orbit-pin] span');
+    await expect(pins).toHaveCount(18);
+    expect((await pins.allTextContents()).every(name=>name.trim().length>0)).toBe(true);
+    await expect(page.locator('.orbit-pin:visible span').first()).toBeVisible();
+    await expect(page.locator('.fund-key b')).toHaveCount(3);
+    await expect(page.locator('#case-check')).not.toContainText(/下行|20 年|downside|20.year/i);
+    const starting=await page.locator('.fund-name strong').textContent();
+    await page.locator('.focus-step').last().press('Enter');
+    await expect(page.locator('.fund-name strong')).not.toHaveText(starting);
+    await expect(page.locator('.fund-explain a')).toHaveAttribute('href',/\/markets\/.+\?play=.+/);
+    await page.locator('.focus-step').first().click();
+    await expect(page.locator('.fund-name strong')).toHaveText(starting);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    const menu=page.locator('.ix-menu-toggle');
+    if(await menu.isVisible())await menu.click();
     await page.locator('.landing-enter').focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/briefing$/);
@@ -54,7 +49,8 @@ test('the atlas loads on demand and the seven questions remain available in mark
   const requested = [];
   page.on('request', request => requested.push(request.url()));
   await page.goto('/');
-  await expect(page.locator('.landing-enter')).toBeVisible();
+  await page.locator('#skip-opening').click();
+  await expect(page.locator('.orbit-browse')).toBeVisible();
   expect(requested.filter(url => /\/(infraFund|strategic|foreignFirstTimer|developer)-[^/]+\.js/.test(url))).toEqual([]);
   await page.goto('/markets/japan-kyushu#overview');
   await expect(page.locator('[data-storyline-market="jp_kyushu"]')).toBeVisible();
@@ -99,11 +95,13 @@ test('the atlas loads on demand and the seven questions remain available in mark
 test('old settings and bookmarks open the atlas and its research menu links to all markets', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hub_lens', 'constructor'));
   await page.goto('/');
-  await expect(page.locator('.fund-row').first()).toBeVisible();
+  await page.locator('#skip-opening').click();
+  await expect(page.locator('.fund-name')).toBeVisible();
   expect(await page.evaluate(()=>localStorage.getItem('hub_lens'))).toBe('infraFund');
   await page.goto('/#investment-logics');
   await expect(page).toHaveURL(/\/$/);
   const resources=page.locator('.atlas-open');
+  if(await page.locator('#skip-opening').isVisible())await page.locator('#skip-opening').click();
   await resources.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.atlas-resources')).toBeVisible();
