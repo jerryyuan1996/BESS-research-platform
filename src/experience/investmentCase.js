@@ -45,7 +45,18 @@ const routeExplanation = (row) =>
 					'A MACSE award pays for contracted storage energy. Time-shifting rights are transferred; any retained trading income follows the modelled contract rules.',
 					'MACSE 按签约储能电量付费，时移权利交出；可保留的交易收入按模型中的合同规则计入。',
 				]
-			: row.play?.why;
+			: row.id === 'wa' && strategy(row) === 'cap'
+				? [
+						'Check assigned MW and the fixed price election. Long-duration eligibility for the ten-year option is a separate test from annual capacity certification.',
+						'核实获配容量与固定价回执。走长时储能路径申请十年固定价，需在年度容量认证之外另核时长条件。',
+					]
+				: row.id === 'de' && strategy(row) === 'toll'
+					? [
+							'Assumed rent covers the lease term. Check grid constraints and exposure to trading after expiry.',
+							'模型仅在租期内计入租金，需核实接网限制与到期后的市场交易风险。',
+						]
+					: row.play?.why;
+const floorBasis = (economics) => economics.merchGross * (1 - economics.feePct / 100) + economics.services;
 function contractIncomeLabel(row) {
 	const kind = row.investment?.contract?.kind,
 		route = strategy(row);
@@ -272,6 +283,22 @@ export function bankableInvestmentCase(row) {
 			: inflation;
 	const income = [
 		[['Revenue route', '收入模式'], revenueRoute(row)],
+		[
+			['Contract evidence', '合同证据'],
+			i.securedYears > 0 && ['it', 'fi', 'wa', 'de'].includes(row.id)
+				? i.contractConfirmed
+					? ['Confirmed by user. Check settlement terms.', '用户确认已签，仍需核对结算条款。']
+					: ['Model assumption. Verify transfer and payment rights.', '模型假设，待核验合同、转让权与收款权。']
+				: null,
+		],
+		[
+			['Original floor basis / MW', '原保底计算分母／MW'],
+			row.id === 'fi' && i.contract?.kind === 'floor' ? money(floorBasis(row.market.comparison.economics), i.currency) : null,
+		],
+		[
+			['Coverage of modelled first-year income', '模型首年收入覆盖率'],
+			row.id === 'fi' && i.contract?.kind === 'floor' && finite(i.secured) ? (100 * i.secured).toFixed(2) + '%' : null,
+		],
 		[['Model contract term', '模型合同期限'], i.securedYears > 0 ? [`${i.securedYears} years`, `${i.securedYears} 年`] : null],
 		[
 			['Modelled fixed income / MW · year one, after model indexation', '首年模型固定收入／MW · 含模型指数化'],

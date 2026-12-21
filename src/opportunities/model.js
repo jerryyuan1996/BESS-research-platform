@@ -119,7 +119,8 @@ export function compareOpportunity(market, opportunity, investor, play = null, v
   // Preserve development success/delay/failure weights. A smaller project is
   // not silently awarded a higher probability of success.
   special.input.scenarios.forEach((s,i) => { s.probability = baseline.input.scenarios[i].probability; });
-  baseline.input.targetReturn = special.input.targetReturn = targetReturn;
+  // A special-opportunity comparison intentionally uses one common hurdle.
+  // Keep its standard case separate from the independent market valuation.
   baseline.input.revenueQualificationMonths = values.baselineQualificationMonths ?? 0;
   special.input.revenueQualificationMonths = values.specialQualificationMonths ?? 0;
   const commonPrice = values.purchasePricePerMW ?? 0, premium = values.nodePremiumPerMW ?? 0;
@@ -140,7 +141,7 @@ export function compareOpportunity(market, opportunity, investor, play = null, v
     ? alternative.ceiling.pricePerMW - commonPrice : null;
   const safePremium = targetHeadroom != null && targetHeadroom >= 0 && relativeCeiling != null
     ? Math.min(targetHeadroom, relativeCeiling) : null;
-  return { standard, alternative, investor, stage, opportunity, conventionalPlay, specialPlay,
+  return { standard, alternative, marketReference:baseline, investor, stage, opportunity, conventionalPlay, specialPlay,
     currency:baseline.input.currency, fxToUSD:baseline.input.fxToUSD,
     targetReturn, commonPrice, premium, relativeCeiling, targetHeadroom, safePremium,
     safePremiumPerMWh:safePremium == null ? null : safePremium / special.input.durationHours,

@@ -152,3 +152,36 @@
   .acq-range>div { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:5px; }
   .acq-range-track { grid-row:2; grid-column:1/-1; height:6px; }
 }
+
+/* The target belongs to the case open in the Lab. Keep the editor stable
+   and let mobile users see the result without passing the full form. */
+.acq-review-select { margin: 10px 0 14px; }
+.acq-return-settings { clear: both; margin-bottom: 16px; font-size: var(--fs-sm); color: var(--muted); }
+.acq-return-settings summary { cursor: pointer; padding: 6px 0; border-bottom: 1px solid var(--ix-line); }
+.acq-hurdle-status { float:right; font-variant-numeric:tabular-nums; color:var(--ix-green); }
+.acq-target-controls { display:flex; align-items:end; gap:12px; margin-top:14px; }
+.acq-target-controls label { flex:1; min-width:0; }
+.acq-target-controls input { min-height:42px; width:100%; }
+.acq-target-controls button { font-size:var(--fs-sm); min-height:42px; }
+.acq-target-controls button:disabled { opacity:.55; cursor:default; }
+#acq-target-help { margin:8px 0 0; line-height:1.6; }
+#acq-target-error:empty { display:none; }
+#acq-target-error { color:var(--ink); font-weight:var(--fw-bold); }
+.acq-lab-output .acq-price-body>.btn { margin-top:12px; background:var(--ix-night); color:var(--headline); padding:10px 16px; }
+.acq-route-audit { margin:14px 0; font-size:var(--fs-sm); font-variant-numeric:tabular-nums; }
+.acq-total { display:flex; justify-content:space-between; gap:6px 12px; flex-wrap:wrap; }
+.acq-total strong { color:var(--ix-green); }
+.acq-route-line { display:grid; grid-template-columns:minmax(0,1.05fr) .8fr .8fr minmax(0,1.45fr); gap:4px 6px;
+  padding:9px 0; align-items:baseline; text-align:right; border-bottom:1px solid var(--ix-line); overflow-wrap:anywhere; }
+.acq-route-line>:first-child { text-align:left; }
+.acq-route-line small { grid-column:1/-1; color:var(--muted); font-size:var(--fs-xs); }
+.acq-route-key { color:var(--muted); font-size:var(--fs-xs); }
+.acq-evidence { padding:12px 14px; margin:12px 0; border-left:2px solid var(--ix-green);
+  background:var(--sheet); font-size:var(--fs-sm); line-height:1.55; overflow-wrap:anywhere; }
+.acq-evidence p { margin:4px 0; }
+.acq-evidence a { display:inline-block; margin-right:12px; color:var(--ix-green); text-decoration:underline; }
+@media(max-width:560px) {
+  .acq-route-line { font-size:var(--fs-xs); }
+  .acq-target-controls { flex-wrap:wrap; }
+  .acq-target-controls label { min-width:120px; }
+}

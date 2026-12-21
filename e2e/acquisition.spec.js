@@ -179,6 +179,7 @@ test('income, lifetime and return inputs expose workable contract and connection
   await page.getByRole('button',{name:'Model this market ↗',exact:true}).click();
   const panel=page.locator('.acq-lab');await expect(panel).toBeVisible();
   await panel.getByRole('combobox',{name:'Income arrangement',exact:true}).selectOption('conditional-toll');
+  await panel.locator('.acq-return-settings > summary').click();
   for(const [label,value] of [
     ['Seller asking price / MW (optional)','50000'],['Your target annual return (%)','10'],
     ['Total operating life from commissioning (years)','20'],['Fixed annual contract income / MW','60000'],

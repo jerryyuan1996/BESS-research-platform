@@ -19,10 +19,10 @@ export function workableTerms(market,stage,investor,overrides={},caseKey='base')
   if(!input)return null;
   const solved=valueAcquisition(input,investor);
   if(!solved.audit)return null;
-  const target=overrides.targetReturn??Math.max(...solved.audit.map(a=>a.target));
+  const target=solved.targetReturn??overrides.targetReturn??Math.max(...solved.audit.map(a=>a.target));
   const price=overrides.purchasePricePerMW??0;
-  const fixed={...overrides,targetReturn:target};
-  const at=u=>pick(market,stage,{...fixed,...u},caseKey);
+  // Preserve the separate route hurdles unless the reader supplies a common one.
+  const at=u=>pick(market,stage,{...overrides,...u},caseKey);
   const check=u=>{const c=at(u);return c?acquisitionHeadroom(c,investor,price):null;};
   const scale=Math.max(1,input.annual[0].secured+input.annual[0].renewal+input.annual[0].merchant);
   const contractYears=overrides.contractTenorYears??10;

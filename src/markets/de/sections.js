@@ -507,7 +507,7 @@ SEC_B.data = function (){
    shared component, which reads this market's view and ledger as its dashboard
    registered them. Germany has no build pathway yet, so Entry is the ledger. */
 SEC_B.case = () => ({ head: ['Investment Case — who should enter, and by which route', '投资判断 — 谁应该进入，走哪条路径'], blocks: [
-  { t: 'p', text: ['One of the higher modelled returns here with nothing secured in the reference project, and transmission connection requests from batteries several times what the grid plan sees a need for.', '模型回报在各市场中居前，但参考项目没有任何锁定收入；电池提出的输电网并网申请，是电网规划所需规模的数倍。'] },
+  { t: 'p', text: ['The merchant case has no fixed income. The tolling case assumes rent during the contract term. Verify the signed agreement, transfer rights and grid access before pricing.', '纯交易方案没有固定收入，租赁方案在合同期内假设收取租金。定价前核实已签合同、转让权和接网条件。'] },
   { t: 'investment-case', marketId: 'de' },
 ] });
 SEC_B.entry = () => ({ head: ['Entry — what it costs before the first dollar of revenue', '进入成本 — 第一笔收入之前要付出什么'], blocks: [

@@ -1,24 +1,12 @@
 /* Analyst-entered publication records, fixed at this vintage. This lazy module
    is not a time series, an ETL snapshot, or an investment-model input.
    Every numeric field is covered by its row's primary-source locator. */
+import { zoneGroups, ratingRows, ratingUrl } from './capacityFactors.js';
 const checkedOn = '2026-11-01';
 const cmUrl = 'https://download.terna.it/terna/Rendiconto-Esiti-Asta-Madre_2027_8dd97982c75d724.pdf';
-const ratingUrl = 'https://www.mase.gov.it/portale/documents/d/guest/all_4_dtf_2-pdf';
 const macseUrl = 'https://download.terna.it/terna/Rendiconto_EsitiMacse2028_aggiornati_8de05c1e38635fd.pdf';
 const rulesUrl = 'https://download.terna.it/terna/Disciplina_MACSE_finale_8dc5adee4100d68.pdf';
 const reference = (url, locator) => ({url, locator, checkedOn});
-const zoneGroups = [
-  ['north', ['North and Centre-North', '北部与中北部']],
-  ['centreSouth', ['Centre-South', '中南部']],
-  ['south', ['South and Calabria', '南部与卡拉布里亚']],
-  ['islands', ['Sicily and Sardinia', '西西里与撒丁岛']],
-];
-/* Hand transcription, Annex 4 Table 11, printed/PDF p. 33. Percentages
-   converted to shares by dividing by 100; no interpolation or extrapolation. */
-const ratingRows = [
-  [1,11,13,7,7], [2,21,26,13,13], [3,30,39,17,17], [4,40,51,21,21],
-  [5,44,58,24,24], [6,49,64,26,27], [7,52,68,28,30], [8,55,71,29,33],
-];
 
 export const IT_AUCTION_RESULTS = {
   id: 'it-auction-results', kind: 'fixed-vintage-table', vintage: checkedOn,

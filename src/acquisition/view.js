@@ -14,8 +14,8 @@ export const BUYER_ADVICE = {
   operating:['Look for transferable contracts and verified equipment condition, for long-term ownership.','优先收购合同可承接、设备状态可核实的资产，长期持有。'],
 };
 
-export function acquisitionPrice(result,{displayUSD=false}={}){
-  if(result.status==='reference')return referencePrice(result,{displayUSD});
+export function acquisitionPrice(result,{displayUSD=false,lab=false}={}){
+  if(result.status==='reference')return referencePrice(result,{displayUSD,lab});
   const fx=displayUSD?result.fxToUSD:1,currency=displayUSD?'USD':result.currency;
   const amount=x=>money(x*fx,currency)+'/MW';
   const basis=result.returnBasis==='equity'?['Equity return','股东回报']:['All-cash return','全现金回报'];
@@ -57,14 +57,14 @@ export function referenceContract(result){
   return labels[result.strategyId]||['Reference revenue model','参考收入模型'];
 }
 
-function referencePrice(result,{displayUSD=false}={}){
+function referencePrice(result,{displayUSD=false,lab=false}={}){
   const fx=displayUSD?result.fxToUSD:1,currency=displayUSD?'USD':result.currency,cases=result.referenceCases;
   // Round reference prices down to thousands, never imply single-dollar precision.
-  const amount=x=>money(Math.floor(x*fx/1000)*1000,currency);
+  const amount=x=>money(lab?x*fx:Math.floor(x*fx/1000)*1000,currency);
   const positive=cases.filter(c=>c.status==='priced'),base=cases.find(c=>c.key===result.baseCaseKey)||cases[0];
-  const displayed=displayedCase(result);
+  const displayed=lab?base:displayedCase(result);
   const priceLabel=base.status==='priced'?amount(base.pricePerMW)
-    :positive.length?L(['With improved terms, up to ','条件改善后最高 '])+amount(displayed.pricePerMW):L(['Improve cost or income terms','需改善建设或收入条件']);
+    :lab?L(['No positive price','无正买价']):positive.length?L(['With improved terms, up to ','条件改善后最高 '])+amount(displayed.pricePerMW):L(['Improve cost or income terms','需改善建设或收入条件']);
   const assumptions=h('div',{},h('p',{},L(REFERENCE_METHOD)),
     h('p',{},L(['Assumptions dated ','假设日期：']),result.asOf),
     cases.map(c=>{
@@ -103,12 +103,12 @@ function referencePrice(result,{displayUSD=false}={}){
       const s=REFERENCE_SOURCES[id];return h('p',{},h('a',{href:s.url,target:'_blank',rel:'noopener noreferrer'},L(s.label)));
     }),...(result.customSources||[]).map(source=>h('p',{},L(['Your source: ','你提供的资料：']),typeof source==='string'?source:source.label||source.url||''))));
   const price=explanation(priceLabel,['Reference price and assumptions','参考价格与假设'],assumptions,{className:'acq-price'});
-  const targets=pct(displayed.targetReturn);
+  const targets=lab?(displayed.targetReturn*100).toFixed(2)+'%':pct(displayed.targetReturn);
   const target=explanation(L(['Target annual return ','目标年化收益率 '])+targets,['Price and return belong together','价格与回报如何对应'],h('div',{},
     h('p',{},L(['Each endpoint pairs its own price, completion timetable, income and return. It is not a range of returns at a single purchase price.','每个端点对应自己的价格、投运时间、收入和回报；并非同一收购价可以取得整段收益。'])),
     cases.map(c=>h('p',{},referenceLabel(c.key),'：',c.status==='priced'?amount(c.pricePerMW)+'/MW → '+pct(c.targetReturn):L(['Target not reached at zero acquisition payment: ','不付收购款仍未达目标：'])+pct(c.targetReturn),' · ',routeText(c))),
-    h('p',{},L([`The displayed price and ${targets} target use the ${displayed.key} case. The target is your buying requirement; the return at a seller's asking price is calculated separately.`,
-      `当前价格与${targets}目标属于同一情景。目标是买入要求；卖方实际报价下能赚多少，需要另行测算。`])),
+    displayed.status==='priced'?h('p',{},L([`The displayed price and ${targets} target use the ${displayed.key} case. The target is your buying requirement; the return at a seller's asking price is calculated separately.`,
+      `当前价格与${targets}目标属于同一情景。目标是买入要求；卖方实际报价下能赚多少，需要另行测算。`])):null,
     h('p',{},L([`Nominal ${result.currency} cash flows, after modelled tax and costs. The ${pct(result.baseRate)} currency benchmark is a dated screening proxy. Reference premiums are house conventions calibrated against disclosed valuations, not a claim about every institution's target.`,
       `按含通胀的${result.currency}现金流计算，已扣模型税费与成本。${pct(result.baseRate)}本币基准是有日期的初筛代理值；风险补偿参考公开估值校准，为平台约定，不能代表所有机构的要求。`])),
     displayed.returnBasis==='equity'?h('p',{},L(['Loan interest and principal repayments are included.','已计入贷款利息及偿还本金。'])):null,
