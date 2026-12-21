@@ -40,6 +40,13 @@ export function operatingReference(market,strategyId,years=15,options={}){
       }
       opex=e.opexPerMW*fx+serviceCostPerMW(e,y)*fx;
     }
+    // The fixed-price quantity replaces the ordinary 7h capacity haircut
+    // during the elected term. Merchant income, opex and renewals stay intact.
+    const share=options.committedCapacityShares?.[i];
+    if(strategyId==='cap' && y<=primaryTerm && share!=null){
+      if(!Number.isFinite(share)||share<0||share>1)throw RangeError('Invalid committed capacity share');
+      secured=r.secY[0]*share;
+    }
     const supportEligibleRevenue=(strategyId==='ltda'&&e.ltda?.cis||strategyId==='toll'&&e.tollIsFloor)
       ?(y<=15?merchantCase.mchY[i]:merchantCase.mchY[14]*degradationFactor(e,y)/degradationFactor(e,15)):undefined;
     annual.push({secured,renewal,merchant,opex,capex:augmentation,tax:0,...(supportEligibleRevenue==null?{}:{supportEligibleRevenue})});

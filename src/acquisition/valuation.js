@@ -234,6 +234,23 @@ export function valueAcquisition(input,investor,{snapshot=RATE_SNAPSHOT}={}){
     sources:input.sources,audit};
 }
 
+// The Lab shows returns at the asking price separately from the buying
+// requirement. Use exactly the schedules and targets that priced each route.
+export function acquisitionDiagnostics(input,investor,valuation,price=0){
+  const scenario=input.scenarios.find(s=>s.operates);
+  const first=scenario && nominalAnnual(input,scenario)[0];
+  const gross=first && first.secured+first.renewal+first.merchant;
+  return {
+    powerMW:input.powerMW, price, gross, fixed:first?.secured,
+    routes:valuation.audit.map(({route,target,status,pricePerMW})=>{
+      const {flows,debt}=acquisitionCashFlows(input,investor,route,price);
+      return {route,target,status,pricePerMW:pricePerMW??null,
+        irr:returnAtAcquisitionPrice(input,investor,price,{route})?.annualReturn??null,
+        npv:debt.invalid?null:npvOf(flows,target)};
+    })
+  };
+}
+
 export function publicAcquisition(result){
   if(result?.status!=='priced' || !(result.pricePerMW>0) || !finite(result.targetReturn)) return null;
   const {audit,...publicResult}=result;

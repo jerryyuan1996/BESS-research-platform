@@ -99,6 +99,12 @@ Home remains a compact market/design, price/target and timing/income list. Refer
 
 Displayed references use thousand-unit money; the home projection pools assumptions, packs case tuples and rounds indicative money to approximately USD100/MW before display. Full-precision valuation and downloads are unaffected. Three scenarios and added provenance measured 36.8 KiB shared data and 213.9 KiB first view after packing, within revised 40/220 KiB budgets. Calculator code stays lazy.
 
+### Project valuation settings and market scenarios · 2026-12-21
+
+The analyst approved the first two review steps and requested an optional annual return in the project calculator. The collapsed valuation settings are local to that market in the current page session. Clearing the input restores each route's own target. A manual 0–100% annual target applies to every applicable route, including the reverse budget and delay checks. The lower admissible price binds. A failed route means no positive price. The IRR at a fixed asking price is independent of the target. Calculator amounts round to currency units for comparison. The explicit download includes the active input. No change to published hurdle assumptions, scoring, market ratings or the home controls.
+
+The RTB scenario menu isolates indicative terms from the published base. Italy distinguishes the older award, unawarded assets and 2028 delivery by zone and duration. Finland's annual reserve line and additional hourly net line are independent. The earlier annual-removal sensitivity retains hourly earnings. Removing both while keeping the same floor eliminates the positive bid. Western Australia tests a conservative flat credited quantity and annual quantities separately for the first ten years without a second duration haircut. Neither establishes eligibility. Germany uses the fund's 36-month base schedule unless overridden. Fixed rent replaces trading through expiry. The separate paired comparison still uses a common hurdle for like-for-like comparisons.
+
 ## Verification
 
 Hand checks cover CIS regions/caps, nominal/real equivalence, VAT principal, depreciation/losses/interest, inherited basis, exit basis, contract expiry, no duplicate trading income, conditional credits and reverse-budget roots. Browser checks cover desktop/mobile, both languages, popovers, quotes, debt, contracts, lifetime and workable terms. Frozen legacy regression fixtures remain intact; the intentional NEM CIS arithmetic correction is reviewed separately.

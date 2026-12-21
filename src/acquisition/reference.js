@@ -1,7 +1,7 @@
 import { runCase } from '../comparison/engine.js';
 import { withOverrides } from '../comparison/scenario.js';
 import { baseStrategy, securedTenor } from '../comparison/strategies.js';
-import { valueAcquisition, publicAcquisition, debtRiskClass, returnAtAcquisitionPrice } from './valuation.js';
+import { acquisitionDiagnostics, valueAcquisition, publicAcquisition, debtRiskClass, returnAtAcquisitionPrice } from './valuation.js';
 import { STAGES, RATE_SNAPSHOT, INFLATION, ITC_TRANSFER_PRICE } from './parameters.js';
 import { usSupplyCapex } from '../comparison/supplierQuote.js';
 import { MARKET_REFERENCE, REFERENCE_CASES, REFERENCE_DATE, REFERENCE_SOURCES } from './referencePolicy.js';
@@ -209,6 +209,9 @@ export function marketAcquisitionReference(market,stage,investor,overrides={}){
   const endpoints=valued.map(({key,input,result:r,assumptions})=>{
     const binding=r.status==='priced'?r:r.audit.filter(a=>a.status!=='priced').sort((a,b)=>a.npvAtFloor-b.npvAtFloor)[0];
     return {key,status:r.status,pricePerMW:r.pricePerMW??0,targetReturn:r.targetReturn??binding.target,
+      ...(key==='base'&&overrides.includeRouteAudit ? {
+        diagnostics:acquisitionDiagnostics(input,investor,r,overrides.purchasePricePerMW)
+      }:{}),
       route:r.route??binding.route,exitYear:r.exitYear??(binding.route==='sale'?(investor==='developer'?0:5):null),
       returnBasis:r.returnBasis??(input.debt?'equity':'all-cash'),remainingYears:input.annual.length,
       equityPaymentPerMW:r.equityPaymentPerMW??null,closingEquityPerMW:r.closingEquityPerMW??null,

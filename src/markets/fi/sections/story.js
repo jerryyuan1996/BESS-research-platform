@@ -2,7 +2,7 @@ import {isoStage} from '../../../experience/story/kit/symbols.js';
 /* Signature-scale and reserve-price evidence sections for the immersive story. */
 import {h,L,s,fill,words,shared,bound,parts,scene,note,readout,example,narrow,evidence,toggleGroup,stateFor,text} from '../story/ui.js';
 import {timeChart} from '../story/chart.js';
-import {loadSnapshot} from '../story/data.js';
+import {loadSnapshot,capacityJump} from '../story/data.js';
 import {datePair,priceValues} from '../storyBindings.js';
 import {FI_STORY_NEED,fastObligationRange} from '../data/storyNeed.js';
 import {FI_PRICE_SERIES} from '../data/storyEvidence.js';
@@ -44,6 +44,11 @@ export function need(shot,{values,load=loadSnapshot}){
         h('dt',{},L(w.label('connected'))),h('dd',{},L(values.connectedMW)+' · '+L(values.connectedDate)),
         h('dt',{},L(w.label('obligations'))),h('dd',{},L(values.fastObligationMW)),
         h('dt',{},L(w.label('technical'))),h('dd',{},points.length?mw(points.at(-1).v):L(parts('Loading / retry')[3]))));
+      const spike=capacityJump(points);
+      if(spike)status.append(note([
+        'Check the jump at '+L(datePair(spike.t))+' ('+mw(spike.v)+'). Adjacent readings differ by more than twofold. Technical capacity does not establish reserve qualification.',
+        L(datePair(spike.t))+' 的 '+mw(spike.v)+' 待核实。相邻记录相差超过两倍，技术容量不能证明已获备用市场资格。'
+      ]));
       if(points.length)fill(inspect,inspector(points,index,parts('Signature chart axis / definition')[1],i=>{state.index=i;save();draw();}));
       else fill(inspect);
       legend.hidden=false;

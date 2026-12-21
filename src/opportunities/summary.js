@@ -26,7 +26,7 @@ export function opportunitySummary(briefing, views = []) {
     const marketMetrics=Object.fromEntries(markets.map(market=>{
       const id=market.manifest.id,play=playFor(id),o=SPECIAL_OPPORTUNITIES.find(o=>o.market===id);
       const c=screens[o.id];
-      const s=c.standard||referenceInvestment(market,investor,play)?.result;
+      const s=c.marketReference||referenceInvestment(market,investor,play,o.screeningByInvestor?.[investor])?.result;
       const metrics=investmentMetrics(s);
       if(metrics){
         const chosen=play||{route:s.input.strategyId,hours:s.input.durationHours};
