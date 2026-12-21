@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-20T12:33:59.524Z",
+  "fetchedAt": "2026-12-21T15:42:32.483Z",
   "coverage": {
-    "from": "2025-12-20T13:00:00.000Z",
-    "to": "2026-12-20T22:00:00.000Z",
+    "from": "2025-12-21T16:00:00.000Z",
+    "to": "2026-12-21T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8770
+    "points": 8767
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-20",
-      "n": 11,
-      "mean": 1.99,
-      "min": 1.52,
-      "max": 2.23,
-      "spread": 1.99,
-      "charge": null,
-      "discharge": 1.99
-    },
-    {
       "d": "2025-12-21",
-      "n": 24,
-      "mean": 2.18,
+      "n": 8,
+      "mean": 2.01,
       "min": 1.9,
-      "max": 2.62,
-      "spread": 2.18,
+      "max": 2.16,
+      "spread": 2.01,
       "charge": null,
-      "discharge": 2.18
+      "discharge": 2.01
     },
     {
       "d": "2025-12-22",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-20",
-      "n": 23,
-      "mean": 3.38,
+      "n": 24,
+      "mean": 3.37,
       "min": 2.08,
       "max": 5.4,
-      "spread": 3.38,
+      "spread": 3.37,
       "charge": null,
-      "discharge": 3.38
+      "discharge": 3.37
+    },
+    {
+      "d": "2026-12-21",
+      "n": 23,
+      "mean": 3.25,
+      "min": 2.22,
+      "max": 4.93,
+      "spread": 3.25,
+      "charge": null,
+      "discharge": 3.25
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-down.json",
-    "contentChecksum": "sha256:b1c7633c6abc9ebd03b1fab7ccf0f9c5ec791245b5262e2d53dc93c414d9f07f",
-    "points": 8770
+    "contentChecksum": "sha256:41fcc65a129a3b829914102a985061ba8bab6172db401d35e9987d83b98c531f",
+    "points": 8767
   },
-  "summaryChecksum": "sha256:737cd888b1a0cbd04abd54855cf8be6b32f1b6211c3d32365559faf7ba1ef7ef"
+  "summaryChecksum": "sha256:4c45a8ab90bf4a815c6dd15cc5f2e2d28251659aa76f8a5d1a912a4c7cb640f5"
 }

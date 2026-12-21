@@ -14,10 +14,10 @@
     "licenceUrl": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
     "attribution": "Source: Australian Energy Market Operator, regional reference prices from NEMWEB DISPATCHIS."
   },
-  "fetchedAt": "2026-12-20T12:33:40.739Z",
+  "fetchedAt": "2026-12-21T15:42:18.057Z",
   "coverage": {
-    "from": "2025-12-16T14:00:00.000Z",
-    "to": "2026-12-18T13:55:00.000Z",
+    "from": "2025-12-18T14:00:00.000Z",
+    "to": "2026-12-20T13:55:00.000Z",
     "resolution": "PT5M",
     "points": 105675
   },
@@ -35,28 +35,28 @@
     "points": 104832,
     "coverageDays": 364,
     "pointsPerHour": 12,
-    "mean": 82.41,
+    "mean": 81.72,
     "median": 76.99,
-    "stdev": 240.8,
+    "stdev": 227.9,
     "p5": 0,
-    "p95": 150.37,
-    "negativeHoursPct": 0.04586385836385836,
-    "spreadMean": 116.67,
-    "spreadMedian": 82.29,
-    "spreadP25": 62.27,
-    "spreadP75": 106.77,
+    "p95": 150.01,
+    "negativeHoursPct": 0.04558722527472527,
+    "spreadMean": 112.68,
+    "spreadMedian": 81.93,
+    "spreadP25": 61.71,
+    "spreadP75": 106.01,
     "spreadDays": 364,
-    "chargeMean": 31.79,
-    "dischargeMean": 148.46,
+    "chargeMean": 32.04,
+    "dischargeMean": 144.72,
     "durationHours": 4
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 110094,
-    "marginPerCycle": 444.22,
+    "revenuePerMW": 106096,
+    "marginPerCycle": 428.09,
     "inputs": {
-      "chargeMean": 31.79162821371336,
-      "dischargeMean": 148.457156042239,
+      "chargeMean": 32.038763737980766,
+      "dischargeMean": 144.7153932972756,
       "durationHours": 4,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
@@ -70,26 +70,6 @@
     ]
   },
   "daily": [
-    {
-      "d": "2025-12-19",
-      "n": 288,
-      "mean": 316.21,
-      "min": -689.99,
-      "max": 14001.01,
-      "spread": 1396.52,
-      "charge": 6.09,
-      "discharge": 1402.61
-    },
-    {
-      "d": "2025-12-20",
-      "n": 288,
-      "mean": 88.83,
-      "min": -8.18,
-      "max": 405.61,
-      "spread": 167.4,
-      "charge": -0.2,
-      "discharge": 167.2
-    },
     {
       "d": "2025-12-21",
       "n": 288,
@@ -3709,27 +3689,47 @@
       "spread": 59.47,
       "charge": 65.43,
       "discharge": 124.9
+    },
+    {
+      "d": "2026-12-19",
+      "n": 288,
+      "mean": 91.06,
+      "min": 16.46,
+      "max": 150.01,
+      "spread": 55.98,
+      "charge": 63.33,
+      "discharge": 119.31
+    },
+    {
+      "d": "2026-12-20",
+      "n": 288,
+      "mean": 65.6,
+      "min": 0.02,
+      "max": 97,
+      "spread": 55.98,
+      "charge": 32.51,
+      "discharge": 88.49
     }
   ],
   "sourceSnapshot": {
     "file": "nem-nsw1-prices.json",
-    "contentChecksum": "sha256:f5eda1bf19e5dc59d8882e1fad380827f437ad6a0fe996d9cdf8bf7651b42f8d",
+    "contentChecksum": "sha256:e02b4fff08891198efbd15e49add2f42c1a7dcf2f7c23a3062ca863bee1a67f1",
     "points": 105675
   },
   "dispatch": {
     "region": "NSW1",
     "calendar": "AEST UTC+10",
     "completeDays": 364,
-    "underReviewAtIssue": 5323
+    "underReviewAtIssue": 5329
   },
   "storageTariffs": {
     "essential": {
       "status": "observed-prices",
       "days": 364,
-      "from": "2025-12-19",
-      "to": "2026-12-18",
-      "merchantPerMWYear": 108032.61351105021,
-      "variableNetworkPerMWYear": -293.8096245421245,
+      "from": "2025-12-21",
+      "to": "2026-12-20",
+      "merchantPerMWYear": 104059.47612193483,
+      "variableNetworkPerMWYear": -278.6401058836996,
       "fixedPerMWYear": 2225.0318888888887,
       "demandPerMWYearAtUnity": 267580.6305882352,
       "needsPowerFactor": true,
@@ -3749,10 +3749,10 @@
     "endeavour": {
       "status": "observed-prices",
       "days": 364,
-      "from": "2025-12-19",
-      "to": "2026-12-18",
-      "merchantPerMWYear": 108065.0688147658,
-      "variableNetworkPerMWYear": -45472.40212824695,
+      "from": "2025-12-21",
+      "to": "2026-12-20",
+      "merchantPerMWYear": 104092.59499818904,
+      "variableNetworkPerMWYear": -45470.81619823322,
       "fixedPerMWYear": 6866.055555555557,
       "demandPerMWYearAtUnity": 108320.88,
       "needsPowerFactor": true,
@@ -3763,6 +3763,6 @@
       "durationHours": 4
     }
   },
-  "contentChecksum": "sha256:36b3db3eeb484a7737b32530851d1527f092481482ee788dac22e5fc0a483a28",
-  "summaryChecksum": "sha256:3f500e5bf549d4a8bf61d4b4d771995d29efa65dd2943fc42d44190f66e89927"
+  "contentChecksum": "sha256:47f69035b88af07caae326c7ebd6d89b6951dc9a7b9195d7a7e61cab18dbf4d0",
+  "summaryChecksum": "sha256:63ca60bb4c768272c1a83bade6cb87e317084a538cb1aa80f214fc3ad9a68f90"
 }

@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/",
     "attribution": "Contains BMRS data © Elexon Limited copyright and database right 2026."
   },
-  "fetchedAt": "2026-12-20T12:33:40.739Z",
+  "fetchedAt": "2026-12-21T15:42:18.057Z",
   "coverage": {
-    "from": "2026-05-07T23:00:00.000Z",
-    "to": "2026-12-19T23:30:00.000Z",
+    "from": "2026-05-03T23:00:00.000Z",
+    "to": "2026-12-20T23:30:00.000Z",
     "resolution": "PT30M",
-    "points": 10850
+    "points": 11090
   },
   "units": {
     "energy": "MWh"
@@ -45,6 +45,42 @@
   },
   "dailyTimezone": "Europe/London",
   "daily": [
+    {
+      "d": "2026-05-04",
+      "n": 48,
+      "expected": 48,
+      "mean": 42.2968,
+      "min": -374.63729205761086,
+      "max": 495.0807677579365,
+      "netMWh": 2030.2484
+    },
+    {
+      "d": "2026-05-05",
+      "n": 48,
+      "expected": 48,
+      "mean": 7.5092,
+      "min": -591.1672048611111,
+      "max": 580.2959414146499,
+      "netMWh": 360.4421
+    },
+    {
+      "d": "2026-05-06",
+      "n": 48,
+      "expected": 48,
+      "mean": -166.6344,
+      "min": -1018.7479161800334,
+      "max": 499.30833333333334,
+      "netMWh": -7998.4527
+    },
+    {
+      "d": "2026-05-07",
+      "n": 48,
+      "expected": 48,
+      "mean": 42.3673,
+      "min": -427.3565693162393,
+      "max": 918.9052845345872,
+      "netMWh": 2033.6326
+    },
     {
       "d": "2026-05-08",
       "n": 48,
@@ -2078,13 +2114,22 @@
       "min": -589.7799119921964,
       "max": 493.74876070505013,
       "netMWh": -2869.7703
+    },
+    {
+      "d": "2026-12-20",
+      "n": 48,
+      "expected": 48,
+      "mean": -131.3787,
+      "min": -556.2912694470324,
+      "max": 217.35412125,
+      "netMWh": -6306.1786
     }
   ],
   "sourceSnapshot": {
     "file": "gb-net-imbalance-volume.json",
-    "contentChecksum": "sha256:507233826013f731eda5a7baa874d85444f26b85bd55554569af552b251c9cf2",
-    "points": 10850
+    "contentChecksum": "sha256:c1f37e4916f24e1d9bf90031dab181de90656702fb73aa986300bc19183fde73",
+    "points": 11090
   },
-  "contentChecksum": "sha256:e96929a560e06852001bf71b4addd7d665e4eef82ac244af22a04b65c6da3a5f",
-  "summaryChecksum": "sha256:5047b75a78b5ab0f4f9459849eb559f5c706e3a7595ec1c970ba598f354e0827"
+  "contentChecksum": "sha256:a3e466852ca64bfac12e2a29748e171d76142a1731ced3f516b6858e817cb254",
+  "summaryChecksum": "sha256:6e09f4c5a57d793fd150181df5faece65ae825ab18b4b4c9f0708e65a11ae16a"
 }

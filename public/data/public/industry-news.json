@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-19T12:27:20.683Z",
+  "fetchedAt": "2026-12-21T15:42:18.057Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-19T09:30:00.000Z",
+    "to": "2026-12-21T14:44:28.000Z",
     "resolution": "event",
-    "points": 43
+    "points": 40
   },
   "units": {
     "record": "published article metadata"
@@ -237,106 +237,6 @@
         "summary": [
           "Battery storage offtake in Germany is changing fast. As BESS revenues fall and tolling prices drop, the hedge a developer signs now decides how much risk they really carry and how much debt they can raise. Ed Porter is joined by Martin Daronnat, Head of Flexibility & Structured Origination at ENGIE. He's back on Tra…",
           "德国储能交易收入和容量租赁价格下行。开发商签订的合同将影响其承担的市场风险，以及银行愿意提供的贷款额度。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-15T04:23:58.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/australia-trims-cheaper-home-batteries-program-by-au3-2-billion-in-myefo/",
-      "source": "Energy-Storage.news",
-      "title": "Australia trims Cheaper Home Batteries Program subsidies for residential energy storage by AU$3.2 billion",
-      "url": "https://www.energy-storage.news/australia-trims-cheaper-home-batteries-program-by-au3-2-billion-in-myefo/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "The Australian government will cut AU$3.2 billion (US$2.08 billion) from its Cheaper Home Batteries Program, capping eligible system sizes and closing the scheme a year early.",
-      "zh": {
-        "title": [
-          "Australia trims Cheaper Home Batteries Program subsidies for residential energy storage by AU$3.2 billion",
-          "澳大利亚为住宅能源储存提供32亿澳元的廉价家用电池方案补贴"
-        ],
-        "summary": [
-          "The Australian government will cut AU$3.2 billion (US$2.08 billion) from its Cheaper Home Batteries Program, capping eligible system sizes and closing the scheme a year early.",
-          "澳大利亚政府将削减其廉价家用电池方案的32亿澳元(20.8亿美元),限制合格系统的规模,并提前一年结束该计划。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-15T04:27:33.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/australia-nem-bess-revenue-november-2026-nempulse/",
-      "source": "Energy-Storage.news",
-      "title": "Australia’s NEM BESS fleet earns AU$35.38 million in November as capture climbs to 50%",
-      "url": "https://www.energy-storage.news/australia-nem-bess-revenue-november-2026-nempulse/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Australia's grid-scale BESS fleet earned an estimated AU$35.38 million (US$23.05 million) in the NEM in November 2026.",
-      "zh": {
-        "title": [
-          "Australia’s NEM BESS fleet earns AU$35.38 million in November as capture climbs to 50%",
-          "澳大利亚NEM BESS船队在11月赚取3 538万澳元,因为捕获量攀升到50%"
-        ],
-        "summary": [
-          "Australia's grid-scale BESS fleet earned an estimated AU$35.38 million (US$23.05 million) in the NEM in November 2026.",
-          "澳大利亚的BESS电网规模船队在2026年11月在NEM中赚取了3 538万澳元(2 305万美元)。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-15T04:34:57.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/energy-vault-aemo-connection-approval-1gwh-stoney-creek-bess-nsw-australia/",
-      "source": "Energy-Storage.news",
-      "title": "Energy Vault gets AEMO connection approval for 1GWh build-own-operate BESS project in NSW, Australia",
-      "url": "https://www.energy-storage.news/energy-vault-aemo-connection-approval-1gwh-stoney-creek-bess-nsw-australia/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Energy Vault has secured grid connection approval for its 125MW/1,000MWh Stoney Creek BESS in New South Wales (NSW), Australia.",
-      "zh": {
-        "title": [
-          "Energy Vault gets AEMO connection approval for 1GWh build-own-operate BESS project in NSW, Australia",
-          "澳大利亚新南威尔士州1GWh建设-拥有-运营BESS项目的能源空洞获得 AEMO 连接批准"
-        ],
-        "summary": [
-          "Energy Vault has secured grid connection approval for its 125MW/1,000MWh Stoney Creek BESS in New South Wales (NSW), Australia.",
-          "澳大利亚新南威尔士州(新南威尔士州)的125MW/1,000MWh Stoney Creek BESS的网格连接已获得批准。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-15T09:10:04.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/the-investment-case-meets-reality-managing-value-in-a-maturing-uk-bess-market/",
-      "source": "Energy-Storage.news",
-      "title": "The investment case meets reality: Managing value in a maturing UK BESS market",
-      "url": "https://www.energy-storage.news/the-investment-case-meets-reality-managing-value-in-a-maturing-uk-bess-market/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "As the UK BESS market matures, the gap between investment assumptions and market reality is putting pressure on returns and forcing investors to rethink how value is managed across an asset's lifecycle, writes Oscar Cole of management and advisory firm Neptune Infrastructure Associates.",
-      "zh": {
-        "title": [
-          "The investment case meets reality: Managing value in a maturing UK BESS market",
-          "投资案例符合现实:在英国BESS市场成熟中管理价值"
-        ],
-        "summary": [
-          "As the UK BESS market matures, the gap between investment assumptions and market reality is putting pressure on returns and forcing investors to rethink how value is managed across an asset's lifecycle, writes Oscar Cole of management and advisory firm Neptune Infrastructure Associates.",
-          "随着联合王国BESS市场的成熟,投资假设与市场现实之间的差距正在对回报造成压力,迫使投资者重新考虑如何在资产生命周期内管理价值,这是管理公司Oscar Cole和Neptune基础设施联营咨询公司所写的。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-15T11:44:33.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/aypa-power-receives-county-approval-for-9-2gwh-california-bess-project/",
-      "source": "Energy-Storage.news",
-      "title": "Aypa Power receives County approval for 9.2GWh California BESS project",
-      "url": "https://www.energy-storage.news/aypa-power-receives-county-approval-for-9-2gwh-california-bess-project/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Developer-operator Aypa Power has received approval for its 1,150MW/9,200MWh Euismod Energy Storage Project in Kern County, California, US.",
-      "zh": {
-        "title": [
-          "Aypa Power receives County approval for 9.2GWh California BESS project",
-          "Aypa Power获得县政府批准,用于加利福尼亚9.2GWh BESS项目"
-        ],
-        "summary": [
-          "Developer-operator Aypa Power has received approval for its 1,150MW/9,200MWh Euismod Energy Storage Project in Kern County, California, US.",
-          "Aypa Power公司在美国加利福尼亚州Kern县获得1,150MW/9,200MWh Euismod能源储存项目的核准。"
         ]
       }
     },
@@ -681,26 +581,6 @@
       }
     },
     {
-      "t": "2026-12-18T15:27:16.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/18/german-bundesrat-approves-2027-renewables-law-and-grid-package/",
-      "source": "pv magazine",
-      "title": "German Bundesrat approves 2027 renewables law and grid package",
-      "url": "https://www.pv-magazine.com/2026/12/18/german-bundesrat-approves-2027-renewables-law-and-grid-package/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Germany's Bundesrat has approved the 2027 Renewable Energy Sources Act (EEG) and a separate grid connection package without seeking further mediation, clearing the way for both laws to take effect. Key provisions of the renewables law still require state aid approval from the European Commission. The post German Bun…",
-      "zh": {
-        "title": [
-          "German Bundesrat approves 2027 renewables law and grid package",
-          "德国联邦参议院批准2027年可再生能源法和电网包"
-        ],
-        "summary": [
-          "Germany's Bundesrat has approved the 2027 Renewable Energy Sources Act (EEG) and a separate grid connection package without seeking further mediation, clearing the way for both laws to take effect. Key provisions of the renewables law still require state aid approval from the European Commission. The post German Bun…",
-          "德国联邦参议院批准了2027年《可再生能源法》和单独的电网连接方案,但没有寻求进一步的调解,为这两项法律的生效扫清了道路。 可再生能源法的关键条款仍然需要欧盟委员会批准。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-18T16:12:41.000Z",
       "id": "Utility Dive:https://www.utilitydive.com/news/new-york-other-states-sue-trump-administration-over-122b-offshore-wind-b/886319/",
       "source": "Utility Dive",
@@ -721,176 +601,236 @@
       }
     },
     {
-      "t": "2026-12-18T16:40:36.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/18/france-ireland-electricity-interconnector-retains-late-2028-delivery-target-after-eu-grant-action/",
-      "source": "pv magazine",
-      "title": "France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action",
-      "url": "https://www.pv-magazine.com/2026/12/18/france-ireland-electricity-interconnector-retains-late-2028-delivery-target-after-eu-grant-action/",
+      "t": "2026-12-21T09:00:46.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/turkiye-made-energy-storage-the-price-of-grid-access-heres-what-four-years-of-data-since-shows/",
+      "source": "Energy-Storage.news",
+      "title": "Türkiye made energy storage the price of grid access: here’s what four years of data since shows",
+      "url": "https://www.energy-storage.news/turkiye-made-energy-storage-the-price-of-grid-access-heres-what-four-years-of-data-since-shows/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "The European Union has extended its grant action period supporting the Celtic Interconnector electricity cable until September 2029, French and Irish grid operators confirmed. The post France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action appeared first on pv magazine Glo…",
+      "summary": "Türkiye's renewables developers were handed an energy storage-shaped 'golden ticket' for grid access that could hold lessons for other regions reshaping their grid connection processes, writes Ihsan Bahadir.",
       "zh": {
         "title": [
-          "France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action",
-          "在欧盟赠款行动之后,法国-爱尔兰电力连接商保留了2028年底的交付目标"
+          "Türkiye made energy storage the price of grid access: here’s what four years of data since shows",
+          "Türkiye将能源储存作为电网接入的价格:这是四年来的数据显示的"
         ],
         "summary": [
-          "The European Union has extended its grant action period supporting the Celtic Interconnector electricity cable until September 2029, French and Irish grid operators confirmed. The post France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action appeared first on pv magazine Glo…",
-          "欧洲联盟将其支持凯尔特互联电缆的赠款行动期延长至2029年9月,法国和爱尔兰电网运营商证实了这一点。"
+          "Türkiye's renewables developers were handed an energy storage-shaped 'golden ticket' for grid access that could hold lessons for other regions reshaping their grid connection processes, writes Ihsan Bahadir.",
+          "Ihsan Bahadir写道: Türkiye的可再生能源开发商被授予一个能存储的“黄金票”,"
         ]
       }
     },
     {
-      "t": "2026-12-19T05:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/storage-takes-center-stage-in-italy/",
+      "t": "2026-12-21T09:32:16.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/21/sonnedix-to-supply-bondalti-from-iberian-solar-and-storage-portfolio/",
       "source": "pv magazine",
-      "title": "Storage takes center stage in Italy",
-      "url": "https://www.pv-magazine.com/2026/12/19/storage-takes-center-stage-in-italy/",
+      "title": "Sonnedix to supply Bondalti from Iberian solar and storage portfolio",
+      "url": "https://www.pv-magazine.com/2026/12/21/sonnedix-to-supply-bondalti-from-iberian-solar-and-storage-portfolio/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Italy’s day-ahead market recorded negative electricity prices in some zones for the first time on Oct. 14, 2026, marking a milestone for a country that – unlike other European markets – had not previously experienced negative prices at the national level, partly due to its slower pace of renewable energy deployment.…",
+      "summary": "Sonnedix says it will supply 1.02 TWh of renewable electricity over 10 years to chemical group Bondalti's sites in Portugal and Spain, drawing on its Iberian solar and storage portfolio to match the company's consumption profile. The post Sonnedix to supply Bondalti from Iberian solar and storage portfolio appeared…",
       "zh": {
         "title": [
-          "Storage takes center stage in Italy",
-          "储存在意大利占据中心舞台"
+          "Sonnedix to supply Bondalti from Iberian solar and storage portfolio",
+          "Sonnedix 提供来自Iberian太阳能和储存组合的Bondalti"
         ],
         "summary": [
-          "Italy’s day-ahead market recorded negative electricity prices in some zones for the first time on Oct. 14, 2026, marking a milestone for a country that – unlike other European markets – had not previously experienced negative prices at the national level, partly due to its slower pace of renewable energy deployment.…",
-          "2026年10月14日, 意大利的日头市场首次在一些地区记录了负电价, 这标志着一个里程碑, 这个国家与其他欧洲市场不同,"
+          "Sonnedix says it will supply 1.02 TWh of renewable electricity over 10 years to chemical group Bondalti's sites in Portugal and Spain, drawing on its Iberian solar and storage portfolio to match the company's consumption profile. The post Sonnedix to supply Bondalti from Iberian solar and storage portfolio appeared…",
+          "Sonnedix说,它将在10年内向葡萄牙和西班牙的化学集团Bondalti的场址提供1.02 TWH可再生电力,利用它的Iberian太阳能和储量组合与该公司的消费情况相符。"
         ]
       }
     },
     {
-      "t": "2026-12-19T06:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/celloraa-energy-commits-inr-3000-crore-to-solar-manufacturing-in-gujarat/",
+      "t": "2026-12-21T11:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/21/pakistans-solar-capacity-to-nearly-double-by-2035/",
       "source": "pv magazine",
-      "title": "Celloraa Energy plans $325 million solar manufacturing investment in India",
-      "url": "https://www.pv-magazine.com/2026/12/19/celloraa-energy-commits-inr-3000-crore-to-solar-manufacturing-in-gujarat/",
-      "category": "capital",
-      "categoryLabel": "Capital & M&A",
-      "summary": "Celloraa Energy plans to invest more than $325 million in solar cell, ingot and wafer manufacturing in Gujarat. Its 1.2 GW TOPCon solar cell facility in Surat is expected to be commissioned by the end of 2027. The post Celloraa Energy plans $325 million solar manufacturing investment in India appeared first on pv ma…",
+      "title": "Pakistan’s solar capacity to nearly double by 2035",
+      "url": "https://www.pv-magazine.com/2026/12/21/pakistans-solar-capacity-to-nearly-double-by-2035/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "GlobalData finds that Pakistan’s rapid build out of distributed solar has pushed grid demand below 2021 levels, adding to financial challenges facing the power sector. The post Pakistan’s solar capacity to nearly double by 2035 appeared first on pv magazine Global .",
       "zh": {
         "title": [
-          "Celloraa Energy plans $325 million solar manufacturing investment in India",
-          "Celoraa 能源计划 3.25亿美元印度太阳能制造投资"
+          "Pakistan’s solar capacity to nearly double by 2035",
+          "巴基斯坦的太阳能能力到2035年几乎翻一番"
         ],
         "summary": [
-          "Celloraa Energy plans to invest more than $325 million in solar cell, ingot and wafer manufacturing in Gujarat. Its 1.2 GW TOPCon solar cell facility in Surat is expected to be commissioned by the end of 2027. The post Celloraa Energy plans $325 million solar manufacturing investment in India appeared first on pv ma…",
-          "Celloraa能源公司计划在古吉拉特邦的太阳能电池制造上投资3.25亿多美元,预计在2027年底将委托在苏拉特建造其1.2GWTOPCon太阳能电池设施。"
+          "GlobalData finds that Pakistan’s rapid build out of distributed solar has pushed grid demand below 2021 levels, adding to financial challenges facing the power sector. The post Pakistan’s solar capacity to nearly double by 2035 appeared first on pv magazine Global .",
+          "GlobalData发现,巴基斯坦迅速从分布式太阳能中建立起来,将电网需求推到2021年以下,加剧了电力部门面临的金融挑战。"
         ]
       }
     },
     {
-      "t": "2026-12-19T07:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/active-surfaces-raises-8-million-to-bring-ultralight-solar-to-weight-restricted-roofs/",
+      "t": "2026-12-21T11:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/21/ai-data-centers-to-drive-new-global-storage-demand-in-2035/",
       "source": "pv magazine",
-      "title": "Active Surfaces raises $8 million to bring ultralight solar to weight-restricted roofs",
-      "url": "https://www.pv-magazine.com/2026/12/19/active-surfaces-raises-8-million-to-bring-ultralight-solar-to-weight-restricted-roofs/",
+      "title": "AI data centers to drive new global storage demand in 2035",
+      "url": "https://www.pv-magazine.com/2026/12/21/ai-data-centers-to-drive-new-global-storage-demand-in-2035/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "MIT spinout Active Surfaces has raised $8 million to scale ultralight solar modules that weigh 0.3 pounds per square foot, targeting buildings and surfaces too weight-constrained for conventional solar panels. The post Active Surfaces raises $8 million to bring ultralight solar to weight-restricted roofs appeared fi…",
+      "summary": "Over the past decade, global energy storage demand has largely been driven by the expansion of solar and wind power, with energy storage initially deployed to facilitate grid integration and renewable energy utilization. As AI computing capacity expands rapidly, a new source of demand is emerging: AI data centers. T…",
       "zh": {
         "title": [
-          "Active Surfaces raises $8 million to bring ultralight solar to weight-restricted roofs",
-          "活动表面筹集800万美元,将超光太阳带到有重量限制的屋顶上"
+          "AI data centers to drive new global storage demand in 2035",
+          "2035年AI数据中心驱动新的全球储存需求"
         ],
         "summary": [
-          "MIT spinout Active Surfaces has raised $8 million to scale ultralight solar modules that weigh 0.3 pounds per square foot, targeting buildings and surfaces too weight-constrained for conventional solar panels. The post Active Surfaces raises $8 million to bring ultralight solar to weight-restricted roofs appeared fi…",
-          "麻省理工学院的脊柱活性表面已筹集800万美元,用于规模超光太阳组件,每平方英尺重0.3磅,其目标建筑物和表面对常规太阳能电池板的重量限制过大。"
+          "Over the past decade, global energy storage demand has largely been driven by the expansion of solar and wind power, with energy storage initially deployed to facilitate grid integration and renewable energy utilization. As AI computing capacity expands rapidly, a new source of demand is emerging: AI data centers. T…",
+          "过去十年来,全球能源储存需求主要由太阳能和风能的扩展驱动,能源储存最初用于促进电网整合和可再生能源利用。 随着AI计算能力迅速扩大,一个新的需求源正在出现:AI数据中心。 T..."
         ]
       }
     },
     {
-      "t": "2026-12-19T08:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/6-mw-rooftop-pv-goes-live-in-ireland-thanks-to-funded-ppa-model/",
+      "t": "2026-12-21T12:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/21/poland-names-russian-fsb-unit-behind-attacks-on-30-solar-and-wind-farms/",
       "source": "pv magazine",
-      "title": "6 MW rooftop PV goes live in Ireland thanks to funded PPA model",
-      "url": "https://www.pv-magazine.com/2026/12/19/6-mw-rooftop-pv-goes-live-in-ireland-thanks-to-funded-ppa-model/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Activ8 Solar Energies CEO and founder Ciaran Marron told pv magazine how the company's funded PPA model works and the projects it has funded since it was introduced in May 2026. The post 6 MW rooftop PV goes live in Ireland thanks to funded PPA model appeared first on pv magazine Global .",
+      "title": "Poland names Russian FSB unit behind attacks on 30 solar and wind farms",
+      "url": "https://www.pv-magazine.com/2026/12/21/poland-names-russian-fsb-unit-behind-attacks-on-30-solar-and-wind-farms/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "The Polish government says a Russian intelligence unit carried out the December 2025 attacks on at least 30 wind and solar farms, as renewable operators work toward new cybersecurity obligations under the country's NIS2 law. The post Poland names Russian FSB unit behind attacks on 30 solar and wind farms appeared fi…",
       "zh": {
         "title": [
-          "6 MW rooftop PV goes live in Ireland thanks to funded PPA model",
-          "6兆瓦屋顶的光电在爱尔兰直播,"
+          "Poland names Russian FSB unit behind attacks on 30 solar and wind farms",
+          "波兰称俄罗斯FSB单位为袭击30个太阳能和风力农场的幕后策划单位。"
         ],
         "summary": [
-          "Activ8 Solar Energies CEO and founder Ciaran Marron told pv magazine how the company's funded PPA model works and the projects it has funded since it was introduced in May 2026. The post 6 MW rooftop PV goes live in Ireland thanks to funded PPA model appeared first on pv magazine Global .",
-          "Actioniv8 Solar Energies CEO和创始人Ciaran Marron告诉Pv杂志公司资助的PPA模型如何运作,以及自2026年5月推出以来所资助的项目。"
+          "The Polish government says a Russian intelligence unit carried out the December 2025 attacks on at least 30 wind and solar farms, as renewable operators work toward new cybersecurity obligations under the country's NIS2 law. The post Poland names Russian FSB unit behind attacks on 30 solar and wind farms appeared fi…",
+          "波兰政府说,一个俄罗斯情报单位在2025年12月对至少30个风力和太阳能农场发动袭击,因为可再生运营商根据波兰第2号新独立国家法致力于新的网络安全义务。"
         ]
       }
     },
     {
-      "t": "2026-12-19T09:10:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/im-determined-to-build-the-balanced-inclusive-team-i-never-had-the-chance-to-work-in-myself/",
+      "t": "2026-12-21T13:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/21/how-a-350-mw-solar-farm-in-china-powered-its-own-maintenance/",
       "source": "pv magazine",
-      "title": "‘I’m determined to build the balanced, inclusive team I never had the chance to work in myself’",
-      "url": "https://www.pv-magazine.com/2026/12/19/im-determined-to-build-the-balanced-inclusive-team-i-never-had-the-chance-to-work-in-myself/",
+      "title": "How a 350 MW solar farm in China powered its own maintenance",
+      "url": "https://www.pv-magazine.com/2026/12/21/how-a-350-mw-solar-farm-in-china-powered-its-own-maintenance/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "This week, Women in Solar+ Europe gives voice to Courtney Clark, Head of Streetwork & Project Delivery at UK's Bauer Energy. shares her journey in the male-dominated energy sector, highlighting the importance of resilience, leadership and allyship. She advocates for greater gender diversity, equal opportunities and…",
+      "summary": "Sungrow says a single 3.2 MW array and 20 MWh of batteries formed an islanded microgrid that powered crews at CHN Energy's Puxi plant for nearly a month. The post How a 350 MW solar farm in China powered its own maintenance appeared first on pv magazine Global .",
       "zh": {
         "title": [
-          "‘I’m determined to build the balanced, inclusive team I never had the chance to work in myself’",
-          "我决心建立一支平衡、包容的团队,"
+          "How a 350 MW solar farm in China powered its own maintenance",
+          "中国350兆瓦太阳能农场如何为自己的维修供电"
         ],
         "summary": [
-          "This week, Women in Solar+ Europe gives voice to Courtney Clark, Head of Streetwork & Project Delivery at UK's Bauer Energy. shares her journey in the male-dominated energy sector, highlighting the importance of resilience, leadership and allyship. She advocates for greater gender diversity, equal opportunities and…",
-          "本周,“太阳+欧洲妇女”组织让英国鲍尔能源公司街头工作与项目交付负责人Courtney Clark发表意见。 她分享她在以男性为主的能源部门的旅程,强调复原力、领导力和盟友的重要性。 她倡导更大的性别多样性、平等机会和..."
+          "Sungrow says a single 3.2 MW array and 20 MWh of batteries formed an islanded microgrid that powered crews at CHN Energy's Puxi plant for nearly a month. The post How a 350 MW solar farm in China powered its own maintenance appeared first on pv magazine Global .",
+          "Sungrow说,一个3.2兆瓦的电池阵列和20兆瓦的电池组形成了一个环岛微型电网,在CHN能源公司的Pixi工厂为机组人员供电将近一个月。"
         ]
       }
     },
     {
-      "t": "2026-12-19T09:28:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/new-metric-assesses-pole-mounted-solar-performance-based-on-footprint/",
-      "source": "pv magazine",
-      "title": "New metric assesses pole-mounted solar performance based on footprint",
-      "url": "https://www.pv-magazine.com/2026/12/19/new-metric-assesses-pole-mounted-solar-performance-based-on-footprint/",
+      "t": "2026-12-21T13:05:55.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/dominican-republic-president-inaugurates-first-battery-storage-project-main-power-grid/",
+      "source": "Energy-Storage.news",
+      "title": "Dominican Republic’s President Abinader inaugurates first battery storage project to connect to main power grid",
+      "url": "https://www.energy-storage.news/dominican-republic-president-inaugurates-first-battery-storage-project-main-power-grid/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Researchers have developed a performance metric that evaluates pole-mounted PV systems based on energy yield per unit of horizontal footprint rather than installed capacity. Testing across five configurations revealed that vertical PV tubes performed best under the new metric, despite recording the lowest yield per…",
+      "summary": "The first large-scale battery energy storage system (BESS) to connect to the Dominican Republic’s main power grid has gone into commercial operation.",
       "zh": {
         "title": [
-          "New metric assesses pole-mounted solar performance based on footprint",
-          "新的衡量标准根据足迹对极架太阳性能进行评估"
+          "Dominican Republic’s President Abinader inaugurates first battery storage project to connect to main power grid",
+          "多米尼加共和国总统阿比纳德尔启动了第一个连接主电网的电池储存项目。"
         ],
         "summary": [
-          "Researchers have developed a performance metric that evaluates pole-mounted PV systems based on energy yield per unit of horizontal footprint rather than installed capacity. Testing across five configurations revealed that vertical PV tubes performed best under the new metric, despite recording the lowest yield per…",
-          "研究人员开发了一种性能衡量标准,根据单位水平足迹而不是安装容量的能量收益率来评估极架光电池系统。 通过五个配置进行的测试显示,尽管记录到每单位的收益率最低,但垂直光电池管在新度量下表现最佳。"
+          "The first large-scale battery energy storage system (BESS) to connect to the Dominican Republic’s main power grid has gone into commercial operation.",
+          "连接多米尼加共和国主要电网的第一个大型电池能源储存系统已投入商业运行。"
         ]
       }
     },
     {
-      "t": "2026-12-19T09:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/19/u-s-energy-storage-deploys-record-6-7-gw-in-q3-outlook-tops-231-gw-by-2031/",
+      "t": "2026-12-21T13:45:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/21/ads-tec-energy-secures-permit-for-1-gw-4-gwh-german-battery-project/",
       "source": "pv magazine",
-      "title": "U.S. energy storage deploys record 6.7 GW in Q3, outlook tops 231 GW by 2031",
-      "url": "https://www.pv-magazine.com/2026/12/19/u-s-energy-storage-deploys-record-6-7-gw-in-q3-outlook-tops-231-gw-by-2031/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "U.S. energy storage installations reached a quarterly record of 6.7 GW (16.2 GWh) in Q3 2026, driven by data center storage and utility-scale deployments, while Wood Mackenzie and the American Clean Power Association project cumulative capacity will exceed 231 GW (787 GWh) by 2031. The post U.S. energy storage deplo…",
+      "title": "Ads-Tec Energy secures permit for 1 GW/4 GWh German battery project",
+      "url": "https://www.pv-magazine.com/2026/12/21/ads-tec-energy-secures-permit-for-1-gw-4-gwh-german-battery-project/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "German battery developer Ads-Tec Energy has secured construction and environmental permits for its 1 GW/4 GWh battery energy storage project in Baden-Württemberg. The company expects to complete its investor process in the first quarter of 2027. The post Ads-Tec Energy secures permit for 1 GW/4 GWh German battery pr…",
       "zh": {
         "title": [
-          "U.S. energy storage deploys record 6.7 GW in Q3, outlook tops 231 GW by 2031",
-          "美国能源储存部署在问题3中达到6.7千兆瓦,到2031年展望最高231千兆瓦"
+          "Ads-Tec Energy secures permit for 1 GW/4 GWh German battery project",
+          "1个GW/4德国GWh电池项目的Ads-Tec能源安全许可证"
         ],
         "summary": [
-          "U.S. energy storage installations reached a quarterly record of 6.7 GW (16.2 GWh) in Q3 2026, driven by data center storage and utility-scale deployments, while Wood Mackenzie and the American Clean Power Association project cumulative capacity will exceed 231 GW (787 GWh) by 2031. The post U.S. energy storage deplo…",
-          "美国能源储存设施在数据中心储存和公用事业规模部署的驱动下,季度记录为Q3 2026年6.7千兆瓦(16.2千兆瓦小时),而Wood Mackenzie和美国清洁电力协会项目的累积能力到2031年将超过231千兆瓦(787千兆瓦小时)。"
+          "German battery developer Ads-Tec Energy has secured construction and environmental permits for its 1 GW/4 GWh battery energy storage project in Baden-Württemberg. The company expects to complete its investor process in the first quarter of 2027. The post Ads-Tec Energy secures permit for 1 GW/4 GWh German battery pr…",
+          "德国电池开发商Ads-Tec Energy已经为其在巴登-符腾堡的1 GW/4 GWh电池能源储存项目取得了建筑和环境许可。 该公司预计将在2027年第一季度完成投资者流程。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-21T14:02:08.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/new-jersey-approves-810mw-of-bess-through-state-energy-storage-programme/",
+      "source": "Energy-Storage.news",
+      "title": "New Jersey approves 810MW of BESS through state energy storage programme",
+      "url": "https://www.energy-storage.news/new-jersey-approves-810mw-of-bess-through-state-energy-storage-programme/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The New Jersey Board of Public Utilities (NJBPU) has approved 810MW of battery energy storage system (BESS) capacity across five projects in the US state.",
+      "zh": {
+        "title": [
+          "New Jersey approves 810MW of BESS through state energy storage programme",
+          "新泽西州通过州能源储存方案批准810兆瓦的BESS"
+        ],
+        "summary": [
+          "The New Jersey Board of Public Utilities (NJBPU) has approved 810MW of battery energy storage system (BESS) capacity across five projects in the US state.",
+          "新泽西州公共事业委员会(NJBPU)批准了美国州五个项目的810兆瓦电池能源储存系统容量。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-21T14:04:11.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/massachusetts-city-council-approves-us280-million-agreement-for-2800mwh-jupiter-power-bess/",
+      "source": "Energy-Storage.news",
+      "title": "Massachusetts city council approves US$280 million agreement for 2,800MWh Jupiter Power BESS",
+      "url": "https://www.energy-storage.news/massachusetts-city-council-approves-us280-million-agreement-for-2800mwh-jupiter-power-bess/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The Everett City Council of Massachusetts has approved an agreement with developer Jupiter Power for its 700MW/2,800MWh Trimount energy storage project in the US state.",
+      "zh": {
+        "title": [
+          "Massachusetts city council approves US$280 million agreement for 2,800MWh Jupiter Power BESS",
+          "马萨诸塞市议会批准2800亿元协议 用于2800兆瓦木星电力公司"
+        ],
+        "summary": [
+          "The Everett City Council of Massachusetts has approved an agreement with developer Jupiter Power for its 700MW/2,800MWh Trimount energy storage project in the US state.",
+          "马萨诸塞州埃弗雷特市委员会批准了一项与木星动力开发商的协议,在美国州实施其700MW/2 800MWh Trimount能源储存项目。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-21T14:44:28.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/leag-and-hyperstrong-partner-for-second-1-6gwh-bess-in-germany/",
+      "source": "Energy-Storage.news",
+      "title": "LEAG and HyperStrong partner for second 1.6GWh BESS in Germany",
+      "url": "https://www.energy-storage.news/leag-and-hyperstrong-partner-for-second-1-6gwh-bess-in-germany/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Power firm LEAG and system integrator HyperStrong have partnered for a 400MW/1.6GWh BESS in Germany, the Mehrum Power Plant, their second project of that size.",
+      "zh": {
+        "title": [
+          "LEAG and HyperStrong partner for second 1.6GWh BESS in Germany",
+          "德国第二个1.6GWH BESS的LEAG和超音速伙伴"
+        ],
+        "summary": [
+          "Power firm LEAG and system integrator HyperStrong have partnered for a 400MW/1.6GWh BESS in Germany, the Mehrum Power Plant, their second project of that size.",
+          "LEAG电力公司和系统集成器HyperScrong公司为德国的400兆瓦/1.6GWh BESS,即Mehrum发电厂提供了合作,这是它们第二个规模如此大的项目。"
         ]
       }
     }
   ],
   "derived": {
     "authority": "derived",
-    "items": 43,
+    "items": 40,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 7,
+      "policy": 8,
       "technology": 3,
-      "capital": 4,
-      "grid": 29
+      "capital": 3,
+      "grid": 26
     },
     "sourceStatus": [
       {
@@ -915,7 +855,7 @@
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 9
+        "items": 6
       }
     ]
   },
@@ -924,6 +864,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:00cbb9224f1bd4617355ffbea1b16bc6262ef15e505e6808e922a15b4e0f89dd",
-  "envelopeChecksum": "sha256:7781d963cafa96bef1b271d2b4589ec0aaff2385381be5a3c07ab83431632f0e"
+  "contentChecksum": "sha256:0e9fc0098c89161bbad12f59519a3d47f9d5960171ba8f015387c4da46de689d",
+  "envelopeChecksum": "sha256:f2d78e739552e23aaffbec408429f03ffebe56696b5c73a480e5db65272bfe55"
 }
