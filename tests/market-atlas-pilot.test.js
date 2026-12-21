@@ -8,7 +8,7 @@ import italy from '../src/experience/story/public/content/it.js';
 
 test('atlas counts each country once and includes Saudi even though project terms remain unpriced',()=>{
  const countries=atlasCountries(marketIds());
- assert.equal(countries.length,13);assert.ok(countries.some(c=>c.id==='sa'));
+ assert.equal(countries.length,17);assert.ok(countries.some(c=>c.id==='sa'));
  assert.deepEqual(atlasCountries(['pjm','ercot','caiso']).map(c=>c.id),['us']);
  assert.deepEqual(atlasCountries(['sa']).map(c=>c.id),['sa']);
  // The published country tables round totals and sectors independently.

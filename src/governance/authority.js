@@ -322,6 +322,17 @@ export const COMPARISON_AUTHORITY = {
   /* Why a required field carries no value. Methodology, not analyst assumption:
      it is a statement about what the evidence supports, and automation must
      never be able to close it by supplying a number. */
+  // A missing-input reason is a methodology constraint. Observed feeds cannot author it.
+  'economics.unavailable.capexPerMW': AUTHORITY.METHODOLOGY,
+  'economics.unavailable.opexPerMW': AUTHORITY.METHODOLOGY,
+  'economics.unavailable.merchGross': AUTHORITY.METHODOLOGY,
+  'economics.unavailable.feePct': AUTHORITY.METHODOLOGY,
+  'economics.unavailable.grantPct': AUTHORITY.METHODOLOGY,
+  'economics.unavailable.degr': AUTHORITY.METHODOLOGY,
+  'economics.unavailable.toll': AUTHORITY.METHODOLOGY,
+  'economics.unavailable.tollYears': AUTHORITY.METHODOLOGY,
+  'economics.unavailable.contractYears': AUTHORITY.METHODOLOGY,
+  'economics.unavailable.postFactor': AUTHORITY.METHODOLOGY,
   'economics.unavailable.services': AUTHORITY.METHODOLOGY,
   /* Saudi Arabia's withheld SSA price (2026-10-29). */
   'economics.unavailable.contracted': AUTHORITY.METHODOLOGY,
@@ -445,6 +456,7 @@ export const COMPARISON_AUTHORITY = {
   // ---- engine participation ------------------------------------------------
   // Whether a market's inputs are complete enough to publish a number is an
   // analyst's call about data quality, not a threshold a script should trip.
+  'researchOnly': AUTHORITY.METHODOLOGY,
   'engineReady': AUTHORITY.METHODOLOGY,
 
   // Which route a market is PRESENTED under. Japan moving from the annual

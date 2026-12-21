@@ -52,6 +52,37 @@ export function labelPositions(points, box) {
 	}
 	return placed;
 }
+// Unconnected names stay beside their own marker, even near the horizon.
+// Try the same side first throughout a turn so labels do not flip at the meridian.
+const westLabels = new Set(['ie', 'gb', 'nl', 'es', 'pt', 'wa', 'caiso', 'jp_kyushu']);
+function placeCountries(points, area) {
+	const placed = [];
+	const gap = area.width < 500 ? 20 : 23;
+	const left = area.left + 4, right = left + area.width - 8;
+	const top = area.top + gap / 2, bottom = top + area.height - gap;
+	for (const p of points) {
+		const side = westLabels.has(p.id) ? -1 : 1;
+		const w = p.width;
+		const offsets = [[side, 0], [-side, 0], [0, -1], [0, 1], [side, -1], [side, 1], [-side, -1], [-side, 1]];
+		let best;
+		for (const [dx, dy] of offsets) {
+			const x = p.x - w / 2 + dx * (w / 2 + (dy ? 0 : 7));
+			const y = p.y + dy * (gap - 3);
+			if (x < left || x + w > right || y < top || y > bottom) continue;
+			if (placed.some(b => Math.abs(y - b.y) < gap && b.x < x + w + 4 && x < b.end + 4)) continue;
+			if (points.some(q => q !== p && q.x >= x - 4 && q.x <= x + w + 4 && Math.abs(y - q.y) < gap / 2 + 2)) continue;
+			best = { x, y, end: x + w };
+			break;
+		}
+		// In a dense cluster, leave the dot selectable and reveal its name on focus.
+		p.pin.classList.toggle('is-crowded', !best);
+		if (best) placed.push(best);
+		const x = best?.x ?? clamp(p.x - w / 2, left, right - w);
+		const y = best?.y ?? clamp(p.y - gap, top, bottom);
+		p.label.style.transform = 'translate(' + (x - p.x) + 'px,' + (y - p.y) + 'px) translateY(-50%)';
+	}
+}
+
 export function placePins(pins, cam) {
 	const points = [];
 	for (const entry of pins) {
@@ -68,6 +99,8 @@ export function placePins(pins, cam) {
 		if (!entry.width) entry.width = entry.label.offsetWidth;
 		points.push({ ...entry, width: entry.width || 70, x, y });
 	}
+	if (!points.length) return;
+	if (!points[0].line) return placeCountries(points, cam.area);
 	const labels = labelPositions(points, cam.area);
 	for (const place of labels) {
 		const p = points.find((x) => x.id === place.id);

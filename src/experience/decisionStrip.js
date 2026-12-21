@@ -22,6 +22,7 @@ const evidenceLabel = { strong: ['Strong', '充分'], fair: ['Fair', '尚可'], 
 
 export function hurdleSummary(row) {
   const i=row.investment;
+  if (row.market.comparison.researchOnly) return h('p',{class:'ix-unpriced'},L(['Research only · return pending','研究阶段 · 暂未测算回报']));
   if (!Number.isFinite(i?.test?.target)) return h('p',{class:'ix-unpriced'},L(['Awaiting payment terms','待核实付费条件']));
   const op=i.operatingPurchase;
   const delta=(i.holdIRR-i.test.target)*100;

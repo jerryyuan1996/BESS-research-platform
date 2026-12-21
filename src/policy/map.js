@@ -3,7 +3,7 @@ import { feature } from 'topojson-client';
 import topology from 'world-atlas/countries-110m.json';
 import { L } from '../app/i18n.js';
 import { h } from '../utils/dom.js';
-const CENTRES={DE:[10,51],GB:[-2,54],IT:[12,42],IE:[-8,53],FI:[26,64],PL:[20,52],RO:[25,46],ES:[-4,40],SA:[45,24],'AU-NEM':[145,-28],'AU-WA':[118,-27],EU:[7,47],US:[-99,39],JP:[138,37],CA:[-105,57],NZ:[173,-41],KZ:[67,48],NL:[5,52],SE:[16,62],CD:[23,-3],MX:[-102,24],CN:[104,35],HR:[16,45],TR:[35,39]};
+const CENTRES={DE:[10,51],GB:[-2,54],IT:[12,42],IE:[-8,53],FI:[26,64],PL:[20,52],RO:[25,46],ES:[-4,40],PT:[-8,40],GR:[23,39],CL:[-71,-30],SA:[45,24],'AU-NEM':[145,-28],'AU-WA':[118,-27],EU:[7,47],US:[-99,39],JP:[138,37],CA:[-105,57],NZ:[173,-41],KZ:[67,48],NL:[5,52],SE:[16,62],CD:[23,-3],MX:[-102,24],CN:[104,35],HR:[16,45],TR:[35,39]};
 // The satellite composite is equirectangular. Fit its edges to the same
 // projection as the national outlines, even after changing the SVG viewBox.
 const NS = 'http://www.w3.org/2000/svg';

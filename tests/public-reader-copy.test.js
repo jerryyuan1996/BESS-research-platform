@@ -24,11 +24,13 @@ async function historyFor(id){
   }
   return {...h,owner,marketId:id};
 }
-test('all eighteen public readers retain research and evidence without internal editorial labels in either language',async()=>{
+test('all registered public readers retain research and evidence without internal editorial labels in either language',async()=>{
   const previous=globalThis.document;
   globalThis.document={createElement:element,createTextNode:text=>({nodeType:3,textContent:String(text)})};
   try{
-    for(const id of Object.keys(PUBLIC_READING_CATALOG)){
+    const ids=Object.keys(PUBLIC_READING_CATALOG);
+    assert.equal(ids.length,22);
+    for(const id of ids){
       const data={...await loadPublicContent(id),historyResearch:await historyFor(id)};
       const approvalBefore=JSON.stringify(data.approvalRecords);
       for(const lang of ['en','zh']){

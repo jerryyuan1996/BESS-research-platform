@@ -18,8 +18,17 @@ test('generic national news has geography without an invented allocation market'
   assert.deepEqual(news[0].jurisdictions,['US']);
   assert.equal(filterNews(news,new URLSearchParams('market=ercot')).length,0);
   assert.equal(filterNews(news,new URLSearchParams('jurisdiction=US')).length,1);
-  const extra=newsItems({series:[item('Dutch battery storage')]});
-  assert.deepEqual(extra[0].markets,[]);assert.deepEqual(extra[0].jurisdictions,['NL']);
+  const extra=newsItems({series:[item('Swedish battery storage')]});
+  assert.deepEqual(extra[0].markets,[]);assert.deepEqual(extra[0].jurisdictions,['SE']);
+});
+test('a newly covered market retains its country in both news filters, once per item',()=>{
+  for(const [term,market,geo] of [['Dutch','nl','NL'],['Greek','gr','GR'],['Portuguese','pt','PT'],['Chilean','cl','CL']]){
+    const news=newsItems({series:[item(term+' battery storage')]});
+    assert.deepEqual(news[0].markets,[market]);
+    assert.deepEqual(news[0].jurisdictions,[geo]);
+    assert.equal(filterNews(news,new URLSearchParams({market,jurisdiction:geo})).length,1);
+    assert.equal(coverageRows([],news,e=>e.jurisdiction).find(r=>r.id===geo).newsCount,1);
+  }
 });
 test('unsafe and malformed feed records are dropped; duplicate items do not inflate map counts',()=>{
   const news=newsItems({series:[item('Italy battery storage'),item('Italy battery storage'),item('X','javascript:alert(1)'),{...item('Undated'),t:'bad'},item('Y','https://user:password@example.org')]});

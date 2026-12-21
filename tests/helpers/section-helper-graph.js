@@ -5,7 +5,8 @@ export const NEM_SECTION_HELPER_IMPORTS=new Set([
   './shared.js','../gridMapData.js','../../gridMapRegistry.js','../../congestionRegistry.js',
 ]);
 const MAP_MODULES=new Set(['src/markets/nem/gridMapData.js','src/markets/gridMapRegistry.js','src/markets/congestionRegistry.js','src/governance/congestion.js',
-  ...['wa','nem','gb','de','it','ie','ro','pl','jp','pjm','ercot','caiso','fi','ca_on','sa','es'].map(id=>'src/markets/'+id+'/congestion.js')]);
+  'src/markets/constraintCitations.js',
+  ...['wa','nem','gb','de','it','ie','ro','pl','jp','pjm','ercot','caiso','fi','ca_on','sa','es','nl','gr','pt','cl'].map(id=>'src/markets/'+id+'/congestion.js')]);
 const MAP_JSON=new Set(['src/markets/nem/au-boundary.json','src/markets/nem/nem-zones.json']);
 
 function walk(node,visit){

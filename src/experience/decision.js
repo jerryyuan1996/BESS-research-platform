@@ -21,6 +21,7 @@ export const marginText = (row, basis = 'hold') => {
 			];
 };
 export function availability(row) {
+	if (row.market.comparison.researchOnly) return row.market.comparison.refinement.currentUpdate;
 	return row.market.comparison.engineReady === false
 		? [
 				'The contracted payment is unpublished. To estimate a return, check the fee schedule, payment formula and availability requirements in the storage services agreement (SSA).',

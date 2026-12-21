@@ -877,6 +877,273 @@ export const ELECTRICITY_OVERVIEW = {
 				'GWh ÷ 1,000 = TWh。行业用电之和 = 340.430 TWh；供电量与毛发电量分开记录。',
 			],
 		},
+		{
+			"id": "nl",
+			"name": [
+				"Netherlands",
+				"荷兰"
+			],
+			"markets": [
+				"nl"
+			],
+			"checkedOn": "2026-12-21",
+			"period": "2024",
+			"scope": [
+				"National electricity balance. Site constraints and market zones are assessed separately.",
+				"全国电力平衡表。具体场站约束和报价区另行核查。"
+			],
+			"generation": {
+				"total": 124.157831,
+				"mix": {
+					"coal": 7.46701,
+					"gas": 44.351083,
+					"nuclear": 3.573592,
+					"hydro": 0.085391,
+					"wind": 33.519187,
+					"solar": 21.941686,
+					"otherRenewables": 6.828036,
+					"other": 6.391846
+				},
+				"mixTotal": 124.157831,
+				"basis": [
+					"Gross generation. Other includes storage output and remaining fuels.",
+					"毛发电量。其他项含储能放电和其余燃料。"
+				],
+				"kind": "gross"
+			},
+			"demand": {
+				"total": 103.418887,
+				"mix": {
+					"industry": 30.375039,
+					"households": 21.967959,
+					"services": 37.919789,
+					"transport": 4.645645,
+					"agriculture": 8.414285,
+					"other": 0.09617
+				},
+				"mixTotal": 103.418887,
+				"basis": [
+					"Final electricity consumption excluding network losses and energy-industry use.",
+					"终端用电，不含网损与能源行业自用。"
+				]
+			},
+			"sources": [
+				{
+					"name": "Eurostat",
+					"title": "nrg_bal_c · NL",
+					"url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=NL&time=2024&unit=GWH&nrg_bal=GEP",
+					"locator": "GEP by fuel, RA000 less hydro, wind and solar for other renewables"
+				},
+				{
+					"name": "Eurostat",
+					"title": "nrg_bal_c · NL",
+					"url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=NL&time=2024&unit=GWH&siec=E7000",
+					"locator": "FC_E, FC_IND_E, FC_TRA_E, FC_OTH_*_E, energy balance updated 18 Dec 2026"
+				}
+			],
+			"calculation": [
+				"GWh ÷ 1,000 = TWh. Industry, households, services, transport, agriculture with fishing and remaining final uses sum to final consumption.",
+				"吉瓦时除以一千得到太瓦时。工业、居民、服务、交通、农渔业和其他用电合计为终端用电。"
+			]
+		},
+		{
+			"id": "gr",
+			"name": [
+				"Greece",
+				"希腊"
+			],
+			"markets": [
+				"gr"
+			],
+			"checkedOn": "2026-12-21",
+			"period": "2024",
+			"scope": [
+				"National electricity balance. Site constraints and market zones are assessed separately.",
+				"全国电力平衡表。具体场站约束和报价区另行核查。"
+			],
+			"generation": {
+				"total": 57.925987,
+				"mix": {
+					"coal": 3.269523,
+					"gas": 21.52923,
+					"nuclear": 0,
+					"hydro": 3.58168,
+					"wind": 12.136202,
+					"solar": 11.259999,
+					"otherRenewables": 0.714775,
+					"other": 5.434578
+				},
+				"mixTotal": 57.925987,
+				"basis": [
+					"Gross generation. Other includes storage output and remaining fuels.",
+					"毛发电量。其他项含储能放电和其余燃料。"
+				],
+				"kind": "gross"
+			},
+			"demand": {
+				"total": 49.519075,
+				"mix": {
+					"industry": 11.593675,
+					"households": 17.2435,
+					"services": 17.7635,
+					"transport": 0.2146,
+					"agriculture": 2.7038,
+					"other": 0
+				},
+				"mixTotal": 49.519075,
+				"basis": [
+					"Final electricity consumption excluding network losses and energy-industry use.",
+					"终端用电，不含网损与能源行业自用。"
+				]
+			},
+			"sources": [
+				{
+					"name": "Eurostat",
+					"title": "nrg_bal_c · EL",
+					"url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=EL&time=2024&unit=GWH&nrg_bal=GEP",
+					"locator": "GEP by fuel, RA000 less hydro, wind and solar for other renewables"
+				},
+				{
+					"name": "Eurostat",
+					"title": "nrg_bal_c · EL",
+					"url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=EL&time=2024&unit=GWH&siec=E7000",
+					"locator": "FC_E, FC_IND_E, FC_TRA_E, FC_OTH_*_E, energy balance updated 18 Dec 2026"
+				}
+			],
+			"calculation": [
+				"GWh ÷ 1,000 = TWh. Industry, households, services, transport, agriculture with fishing and remaining final uses sum to final consumption.",
+				"吉瓦时除以一千得到太瓦时。工业、居民、服务、交通、农渔业和其他用电合计为终端用电。"
+			]
+		},
+		{
+			"id": "pt",
+			"name": [
+				"Portugal",
+				"葡萄牙"
+			],
+			"markets": [
+				"pt"
+			],
+			"checkedOn": "2026-12-21",
+			"period": "2024",
+			"scope": [
+				"National electricity balance. Site constraints and market zones are assessed separately.",
+				"全国电力平衡表。具体场站约束和报价区另行核查。"
+			],
+			"generation": {
+				"total": 51.090077,
+				"mix": {
+					"coal": 0,
+					"gas": 5.634081,
+					"nuclear": 0,
+					"hydro": 14.892597,
+					"wind": 14.418962,
+					"solar": 7.08801,
+					"otherRenewables": 3.953635,
+					"other": 5.102792
+				},
+				"mixTotal": 51.090077,
+				"basis": [
+					"Gross generation. Other includes storage output and remaining fuels.",
+					"毛发电量。其他项含储能放电和其余燃料。"
+				],
+				"kind": "gross"
+			},
+			"demand": {
+				"total": 50.534067,
+				"mix": {
+					"industry": 16.994151,
+					"households": 14.767429,
+					"services": 16.739537,
+					"transport": 0.918926,
+					"agriculture": 1.114024,
+					"other": 0
+				},
+				"mixTotal": 50.534067,
+				"basis": [
+					"Final electricity consumption excluding network losses and energy-industry use.",
+					"终端用电，不含网损与能源行业自用。"
+				]
+			},
+			"sources": [
+				{
+					"name": "Eurostat",
+					"title": "nrg_bal_c · PT",
+					"url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=PT&time=2024&unit=GWH&nrg_bal=GEP",
+					"locator": "GEP by fuel, RA000 less hydro, wind and solar for other renewables"
+				},
+				{
+					"name": "Eurostat",
+					"title": "nrg_bal_c · PT",
+					"url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=PT&time=2024&unit=GWH&siec=E7000",
+					"locator": "FC_E, FC_IND_E, FC_TRA_E, FC_OTH_*_E, energy balance updated 18 Dec 2026"
+				}
+			],
+			"calculation": [
+				"GWh ÷ 1,000 = TWh. Industry, households, services, transport, agriculture with fishing and remaining final uses sum to final consumption.",
+				"吉瓦时除以一千得到太瓦时。工业、居民、服务、交通、农渔业和其他用电合计为终端用电。"
+			]
+		},
+		{
+			"id": "cl",
+			"name": [
+				"Chile",
+				"智利"
+			],
+			"markets": [
+				"cl"
+			],
+			"checkedOn": "2026-12-21",
+			"period": "2024",
+			"scope": [
+				"National electricity system (SEN). Consumption here means metered withdrawals by customers on regulated and freely negotiated terms.",
+				"智利国家电力系统（SEN）。用电按受监管与自由议价两类客户的取电量统计。"
+			],
+			"generation": {
+				"total": 85.519,
+				"mix": {
+					"wind": 11.083,
+					"solar": 18.6129,
+					"other": 55.8231
+				},
+				"mixTotal": 85.519,
+				"basis": [
+					"SEN generation. Remaining generation includes hydro, thermal and other technologies.",
+					"国家电力系统发电量。其余发电含水电、火电和其他技术。"
+				],
+				"kind": "gross"
+			},
+			"demand": {
+				"total": 79.6895,
+				"mix": {
+					"regulated": 31.0084,
+					"free": 48.6811
+				},
+				"mixTotal": 79.6895,
+				"basis": [
+					"SEN customer withdrawals by contract type, excluding grid losses.",
+					"按合同类别划分的用户取电量，不含网损。"
+				]
+			},
+			"sources": [
+				{
+					"name": "CEN",
+					"title": "Reporte de desempeño del SEN 2024",
+					"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/CEN-Reporte-Art-72-15-ano-2024.pdf#page=6",
+					"locator": "II.3–II.5, pp. 6–8. System production, solar and wind, customer withdrawals."
+				},
+				{
+					"name": "CEN",
+					"title": "Reporte energético SEN · enero 2025",
+					"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/CEN_Reporte_Energetico_SEN_Ene25.pdf#page=1",
+					"locator": "December 2024, regulated withdrawals in the annual balance."
+				}
+			],
+			"calculation": [
+				"Other = 85.519 − 18.6129 − 11.083 TWh. Free customers = total withdrawals less regulated withdrawals.",
+				"其他发电量为85.519减18.6129再减11.083太瓦时。自由议价客户取电量等于总取电量扣除受监管客户取电量。"
+			]
+		},
 	],
 	italy: {
 		year: 2024,
@@ -956,7 +1223,7 @@ export const ELECTRICITY_OVERVIEW = {
 		],
 	},
 	methodology: [
-		'Country contexts for all 18 platform markets. National generation and final-use definitions remain source-specific; fiscal periods are explicit. A missing source series is omitted, never zero-filled. No investment-model inputs or ETL observations are changed.',
-		'覆盖平台全部 18 个市场的国家背景。发电及终端用电保留各来源口径，财年明确标注；未取得的序列不填零。投资模型与既有 ETL 观测不变。',
+		'Country context for each platform market. National generation and final-use definitions remain source-specific; fiscal periods are explicit. A missing source series is omitted, never zero-filled. No investment-model inputs or ETL observations are changed.',
+		'各市场的国家电力背景。发电及终端用电保留各来源口径，财年明确标注；未取得的序列不填零。投资模型与既有 ETL 观测不变。',
 	],
 };

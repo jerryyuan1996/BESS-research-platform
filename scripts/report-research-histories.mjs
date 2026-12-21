@@ -19,7 +19,10 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 await mkdir(root,{recursive:true});
 async function write(name,value){const text=typeof value==='string'?value:JSON.stringify(value,null,2);assert.equal(scanText(text,markers).length,0,'Report confidentiality: '+name);await writeFile(path.join(root,name),text.trimEnd()+'\n');}
 const names={wa:'西澳 WEM',nem:'澳洲 NEM',gb:'英国',de:'德国',it:'意大利',ie:'爱尔兰',ro:'罗马尼亚',pl:'波兰',jp_tokyo:'日本东京／关东',jp_kyushu:'日本九州',jp_hokkaido:'日本北海道',pjm:'美国 PJM',ercot:'美国 ERCOT',caiso:'美国 CAISO',fi:'芬兰',ca_on:'安大略',sa:'沙特',es:'西班牙'};
-const ids=marketIds(),owners={};
+// This report reproduces the original, hash-locked migration. Later markets
+// have native history entries and are checked in tests/research-history.test.js.
+const ids=marketIds().filter(id => Object.hasOwn(contract.owners, id.startsWith('jp_') ? 'jp' : id)),owners={};
+assert.equal(ids.length,18,'all markets covered by the original migration remain registered');
 for(const [owner,c]of Object.entries(contract.owners)){
   const {readHistory}=await import(`../src/markets/${owner}/historyEntry.js`),history=readHistory();
   const nodes=history.cards.flatMap(card=>card.blocks.filter(b=>b.t==='timeline').flatMap(b=>b.items));
@@ -34,7 +37,7 @@ assert.equal(Object.keys(owners).length,16);assert.equal(Object.values(owners).r
 const originalUrl=file=>`https://github.com/jerryyuan1996/BESS-research-platform/blob/${contract.sourceCommit}/${file}`;
 const rows=ids.map(id=>{const owner=id.startsWith('jp_')?'jp':id,o=owners[owner];assert.ok(o,id+' source owner');return {id,name:names[id],owner,nodes:o.nodes.length,scope:['ca_on','sa','es'].includes(id)?'history-only':'full-public-story',...o.contexts};});
 await write('source-mapping.json',{sourceCommit:contract.sourceCommit,publicVersion:PUBLIC_VERSION,markets:rows,owners,uniqueNodes:90,renderedNodeInstances:104});
-await write('coverage.md',`# 完整研究历程迁移 · 来源覆盖\n\n公共版本 ${PUBLIC_VERSION}。18 个注册市场、16 个研究所有者、90 个独立原始节点；日本全国 7 节点在三区共享，共 104 个路由展示实例。\n\n本表是来源与迁移完整性记录，不能替代浏览器验收或公共内容签核。原事实、原资本视角、计划／预测措辞和数值单位保留；公共迁移与此前公共改写仍待确认。\n\n|市场|所有者／节点|原来源|开篇／解释／来源块／支撑序列|入口边界|\n|---|---|---|---|---|\n${rows.map(r=>`|${r.name} \`${r.id}\`|${r.owner} · ${r.nodes}|[原研究](${originalUrl(owners[r.owner].original)}#L${owners[r.owner].originalLine})|${r.intro}／${r.why}／${r.sources}／${r.supportingSeries}|${r.scope==='history-only'?'仅既有历史与来源，无新增投资逻辑或G-1':'保留原六章公共叙事及SVG'}|`).join('\n')}\n\n西澳两条轴共15节点，重复年份的不同事件未合并；另保留基准技术、ESR及储能进入前后解释。日本全国节点、三条地区路径及其尾解全部保留，当前地区独立标注，2018年事件仍为九州。未来节点不改为已观察事实。\n\n完整逐节点时期、双语标题、原行号、四字段哈希、数据／格式输入和新位置见 [机器可读映射](source-mapping.json)。原先没有逐事件引用的卡片保留原来源登记，不伪造新核验。当前注册表18市场均有现成历程，没有用新写的历史补造来源缺口。\n\n运行时读取同一套 \`researchHistory()\`、\`historyData.js\` 与时间轴渲染。\`M/O/CIS/SEED\` 仍由原表达式求值；完整数据集回读相同权威字段。未重新生成模型fixture、修改折现率、策略或投资数字。\n`);
+await write('coverage.md',`# 完整研究历程迁移 · 来源覆盖\n\n公共版本 ${PUBLIC_VERSION}。原迁移范围含 18 个注册市场、16 个研究所有者、90 个独立原始节点；日本全国 7 节点在三区共享，共 104 个路由展示实例。\n\n本表是来源与迁移完整性记录，不能替代浏览器验收或公共内容签核。原事实、原资本视角、计划／预测措辞和数值单位保留；公共迁移与此前公共改写仍待确认。\n\n|市场|所有者／节点|原来源|开篇／解释／来源块／支撑序列|入口边界|\n|---|---|---|---|---|\n${rows.map(r=>`|${r.name} \`${r.id}\`|${r.owner} · ${r.nodes}|[原研究](${originalUrl(owners[r.owner].original)}#L${owners[r.owner].originalLine})|${r.intro}／${r.why}／${r.sources}／${r.supportingSeries}|${r.scope==='history-only'?'仅既有历史与来源，无新增投资逻辑或G-1':'保留原六章公共叙事及SVG'}|`).join('\n')}\n\n西澳两条轴共15节点，重复年份的不同事件未合并；另保留基准技术、ESR及储能进入前后解释。日本全国节点、三条地区路径及其尾解全部保留，当前地区独立标注，2018年事件仍为九州。未来节点不改为已观察事实。\n\n完整逐节点时期、双语标题、原行号、四字段哈希、数据／格式输入和新位置见 [机器可读映射](source-mapping.json)。原先没有逐事件引用的卡片保留原来源登记，不伪造新核验。当前注册表18市场均有现成历程，没有用新写的历史补造来源缺口。\n\n运行时读取同一套 \`researchHistory()\`、\`historyData.js\` 与时间轴渲染。\`M/O/CIS/SEED\` 仍由原表达式求值；完整数据集回读相同权威字段。未重新生成模型fixture、修改折现率、策略或投资数字。\n`);
 await writeApprovalDateAudit(write,names);
 if(sourceOnly){console.log('Source-only reports written; no browser or final-QA claim.');process.exit(0);}
 const measured=await readJson(path.join(evidence,'performance.json'));

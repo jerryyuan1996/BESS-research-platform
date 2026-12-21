@@ -93,17 +93,17 @@ function countryDetails(c) {
 		valueList(c.demand.mix, c.demand.mixTotal, USE, c.demand.sectorLabels),
 		text(c.calculation),
 		sourcesList(c.sources),
-		text(['Checked ' + DATA.checkedOn, '核对日期 ' + DATA.checkedOn]),
+		text(['Checked ' + (c.checkedOn || DATA.checkedOn), '核对日期 ' + (c.checkedOn || DATA.checkedOn)]),
 	);
 }
-function sourceNote(sources, calculation, period = '2024') {
+function sourceNote(sources, calculation, period = '2024', checkedOn = DATA.checkedOn) {
 	return sourceButton(() =>
 		h(
 			'div',
 			{},
 			text([
-				'Official statistics · ' + period + ' · checked ' + DATA.checkedOn,
-				'官方统计 · ' + period + ' · 核对于 ' + DATA.checkedOn,
+				'Official statistics · ' + period + ' · checked ' + checkedOn,
+				'官方统计 · ' + period + ' · 核对于 ' + checkedOn,
 			]),
 			sourcesList(sources),
 			text(calculation),
@@ -241,12 +241,12 @@ function comparison(country, marketId, selection) {
 						]
 					: mode === 'demand'
 						? [
-								'Sector shares use final use; U.S. direct use is separate. Japan’s industry line is manufacturing. Australia’s sectors use rounded published totals.',
-								'行业占比以终端用电为基础；美国直接自用单列，日本工业项为制造业，澳大利亚行业按官方取整合计。',
+								'Chile groups withdrawals by contract type. US direct use is separate and Japanese industry covers manufacturing.',
+								'智利按合同类别统计取电量，美国单列直接自用，日本工业项为制造业。',
 							]
 						: [
-								'Bars share one linear scale. Gross generation, U.S. net generation and Saudi grid-sent electricity retain their labels; demand is final use, not system load.',
-								'条形使用同一线性尺度。毛发电、美国净发电与沙特入网电量分别标注；需求为终端用电，不是含网损的系统负荷。',
+								'Bars share one linear scale. See each country for gross or net generation and for final use, sales or withdrawals.',
+								'条形使用同一线性尺度。各国分别标明毛发电、净发电或入网供电，以及终端用电、售电或取电量。',
 							],
 				'po-method-note',
 			),
@@ -279,7 +279,7 @@ function comparison(country, marketId, selection) {
 			h(
 				'div',
 				{},
-				h('span', { class: 'po-eyebrow' }, L(['13 COUNTRIES · 18 PLATFORM MARKETS', '13 个国家 · 覆盖 18 个平台市场'])),
+				h('span', { class: 'po-eyebrow' }, L([DATA.countries.length + ' COUNTRIES · ' + DATA.countries.flatMap((row) => row.markets).length + ' PLATFORM MARKETS', DATA.countries.length + ' 个国家 · 覆盖 ' + DATA.countries.flatMap((row) => row.markets).length + ' 个平台市场'])),
 				h('h4', {}, L(['Put ' + country.name[0] + ' in context', '把' + country.name[1] + '放在全球背景中'])),
 			),
 			controls,
@@ -446,7 +446,7 @@ export function renderChapter(data = { marketId: 'it' }, id, { selection = {} } 
 	const c = countryForMarket(data.marketId);
 	if (!c) throw new Error('Country overview is unavailable');
 	const largest = c.generation ? positiveEntries(c.generation.mix).sort((a, b) => b[1] - a[1])[0] : null;
-	const title = largest
+	const title = c.id === 'cl' ? ['Generation outside wind and solar', '风光以外的发电占比'] : largest
 		? [GEN[largest[0]].label[0] + ' leads annual generation', GEN[largest[0]].label[1] + '发电量占比最高']
 		: ['Grid supply and final sales', '入网供电与终端售电'];
 	return h(
@@ -461,7 +461,7 @@ export function renderChapter(data = { marketId: 'it' }, id, { selection = {} } 
 				h('span', { class: 'po-eyebrow' }, L(['MARKET OVERVIEW', '市场概览']), ' / ', c.period),
 				h('h3', { tabindex: '-1' }, L(c.name), ' · ', L(['The electricity system', '电力系统'])),
 			),
-			sourceNote(c.sources, c.calculation, c.period),
+			sourceNote(c.sources, c.calculation, c.period, c.checkedOn),
 		),
 		text(c.scope, 'po-method-note'),
 		h(

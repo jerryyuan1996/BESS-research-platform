@@ -102,13 +102,11 @@ const files = async (root) => (await readdir(root, { recursive: true })).map(f =
 
 /* ---- the roster ---------------------------------------------------------------- */
 
-test('the roster is the first batch less Ontario, which was registered, and none is a registered market', async () => {
-  /* Ontario left on 2026-10-23, registered by the analyst's ruling
-     (docs/ontario-registration-plan.md); the Americas scouts two until a third is named. */
-  assert.deepEqual(SCOUT_IDS, ['se', 'ee', 'lt', 'nl', 'bg', 'cl']);
+test('the roster contains only current candidates and is disjoint from registered markets', async () => {
+  assert.deepEqual(SCOUT_IDS, ['se', 'ee', 'lt', 'bg']);
   assert.deepEqual(SCOUT_REGION_IDS, ['nordics-baltics', 'southern-eastern-europe', 'americas-middle-east']);
   for (const region of SCOUT_REGION_IDS){
-    assert.equal(scoutIdsIn(region).length, { 'nordics-baltics': 3, 'southern-eastern-europe': 2, 'americas-middle-east': 1 }[region], region);
+    assert.equal(scoutIdsIn(region).length, { 'nordics-baltics': 3, 'southern-eastern-europe': 1, 'americas-middle-east': 0 }[region], region);
     assert.ok(SCOUT_REGIONS[region].label[0] && SCOUT_REGIONS[region].label[1]);
   }
   assert.equal(MAX_SCOUT_CARDS_PER_RUN, 3, 'a run covers one region');
@@ -169,7 +167,7 @@ test('every listed page is https, says who publishes it and what its terms were 
     assert.equal(s.authority, 'third-party', `${where}: a page admitted on private use is listed as official`);
     assert.match(s.terms.url, /^https:\/\//, where);
   }
-  assert.deepEqual(Object.keys(admittedSources('nl', UNREAD)), []);
+  assert.deepEqual(Object.keys(admittedSources('bg', UNREAD)), []);
 });
 
 /* ---- the wall -------------------------------------------------------------------- */
@@ -341,9 +339,9 @@ test('A — every record the agent creates quotes a page fetched in that run, fr
      (2026-10-29), so the list is the test's own. */
   const unreadPage = UNREAD['unread-page'];
   assert.ok(scoutMachineProblems({
-    market: 'nl', path: 'grades.gridScarcity', to: grade({ evidence: ['unread-page'] }), author: agent, reason,
+    market: 'bg', path: 'grades.gridScarcity', to: grade({ evidence: ['unread-page'] }), author: agent, reason,
     evidence: [quoted(unreadPage)],
-  }, emptyCard('nl'), { today: NOW.toISOString().slice(0, 10), sources: UNREAD }).some(p => /its terms have not been read/.test(p)));
+  }, emptyCard('bg'), { today: NOW.toISOString().slice(0, 10), sources: UNREAD }).some(p => /its terms have not been read/.test(p)));
 
   /* Facts and the signal show only quotations the change verified. */
   const fact = { text: reason, evidence: [{ publisher: STORAGE.publisher, url: STORAGE.url, quote: quoted().quote }] };
@@ -442,10 +440,10 @@ test('E — a scout run touches at most three cards and replaces at most three e
   const line = (market, record, from) => ({ entry: { market, path: record, from } });
   assert.deepEqual(scoutRunProblems([]), []);
   /* Creating a whole card is not a breach: it overwrites nothing. */
-  const creation = ['nl', 'bg', 'cl'].flatMap(id => SCOUT_DIMENSION_IDS.map(d => line(id, `grades.${d}`, null)));
+  const creation = scoutIdsIn('nordics-baltics').flatMap(id => SCOUT_DIMENSION_IDS.map(d => line(id, `grades.${d}`, null)));
   assert.equal(creation.length, 36);
   assert.deepEqual(scoutRunProblems(creation), []);
-  assert.match(scoutRunProblems([...creation, line('se', 'facts', null)])[0], /touch 4 cards and the cap is 3/);
+  assert.match(scoutRunProblems([...creation, line('bg', 'facts', null)])[0], /touch 4 cards and the cap is 3/);
   assert.equal(MAX_MACHINE_CHANGES_PER_RUN, 3, 'the cap on replacing is the one a market has, unchanged');
   const replaced = (n) => Array.from({ length: n }, (_, i) => line('bg', `grades.${SCOUT_DIMENSION_IDS[i]}`, {}));
   assert.deepEqual(scoutRunProblems(replaced(3)), []);
@@ -517,6 +515,7 @@ test('a pass is clean only when every card was read and answered for and nothing
     return { ...p, clean: patch.clean ?? passIsClean(p) };
   };
   assert.equal(passIsClean(pass()), true);
+  assert.equal(passIsClean(pass({ region: 'americas-middle-east', cards: [] })), false, 'an empty region never earns a clean pass');
   assert.equal(passIsClean(pass({ proposed: 0, written: 0 })), true, 'a review that found nothing to change is a clean pass');
   assert.equal(passIsClean(pass({ rejected: [{ card: 'se', record: 'grades.gridScarcity', why: 'the quotation is not in the page it cites' }] })), false);
   /* Stricter than "rejected for evidence": a refusal for any reason counts. */
@@ -539,8 +538,9 @@ test('a pass is clean only when every card was read and answered for and nothing
 test('the exit condition is six consecutive clean passes, and a repeat inside 25 days is not a review', () => {
   assert.equal(SCOUT_EXIT_STREAK, 6, 'every card created once and reviewed once');
   assert.equal(SCOUT_REVIEW_MIN_DAYS, 25);
-  const pass = (run, region, clean = true) => ({ run: `${run}T04:30:00.000Z`, cards: scoutIdsIn(region), clean });
-  const [a, b, c] = SCOUT_REGION_IDS;
+  // Retain the historical composition for these November passes.
+  const pass = (run, cards, clean = true) => ({ run: `${run}T04:30:00.000Z`, cards, clean });
+  const [a, b, c] = [['se', 'ee', 'lt'], ['nl', 'bg'], ['cl']];
   const creation = [pass('2026-11-01', a), pass('2026-11-11', b), pass('2026-11-21', c)];
   const review = [pass('2026-12-01', a), pass('2026-12-11', b), pass('2026-12-21', c)];
   assert.equal(cleanStreak([]), 0);
@@ -594,12 +594,9 @@ const answer = (patch = {}) => ({
 });
 const EMPTY = { notes: 'Nothing to add.', grades: [], verdicts: [], triggers: [], facts: [], return_signal: { present: false, note_en: '', note_zh: '', evidence: [] } };
 
-/* The pass is tested against the analyst's real list for Bulgaria,
-   and against a list of one unread page for the Netherlands, so that what is
-   asserted about an unread page does not depend on which markets happen to
-   have one this month. */
+/* Include an unread page beside the approved Bulgarian pages. */
 const UNREAD = { 'unread-page': { publisher: 'A publisher nobody has checked', url: 'https://unread.example/storage', authority: 'official', terms: { url: null, readOn: null, status: 'unread' } } };
-const testSources = (id) => (id === 'nl' ? UNREAD : scoutSources(id));
+const testSources = (id) => ({ ...scoutSources(id), ...UNREAD });
 
 const scoutPass = (store, answers, patch = {}) => {
   const asked = [], fetched = [];
@@ -614,14 +611,15 @@ const scoutPass = (store, answers, patch = {}) => {
 
 test('the scout pass reads only listed pages, shows the model only those whose terms were read, and has no tool', () => scratch(async (store) => {
   const result = await scoutPass(store, { bg: answer() });
-  /* Bulgaria has an admitted page. The Netherlands' is unread: it
-     is probed for reachability and the model never sees it. */
   assert.deepEqual(result.asked.map(a => /\(id (\w+)\)/.exec(a.message)[1]), ['bg']);
-  assert.deepEqual(result.pass.unfetched, ['nl']);
+  assert.deepEqual(result.pass.unfetched, []);
   assert.ok(result.fetched.includes(UNREAD['unread-page'].url), 'an unread page is still probed');
   assert.ok(result.asked.every(a => !a.message.includes('unread.example')), 'an unread page reached the model');
-  assert.equal(result.pass.pages.find(p => p.card === 'nl').status, 'reachable, terms not read');
-  const listed = ['nl', 'bg'].flatMap(id => Object.values(testSources(id)).map(s => s.url));
+  assert.ok(result.pass.pages.some(p => p.card === 'bg' && p.status === 'reachable, terms not read'));
+  const listed = Object.values(testSources('bg')).map(s => s.url);
+  const unreadOnly = await scoutPass(store, {}, { sources: () => UNREAD });
+  assert.deepEqual(unreadOnly.pass.unfetched, ['bg']);
+  assert.deepEqual(unreadOnly.asked, [], 'a card with only unread pages must be skipped');
   assert.deepEqual([...result.fetched].sort(), [...listed].sort(), 'every listed page was fetched once, and nothing off the list');
   for (const a of result.asked){
     assert.equal(a.options.system, SCOUT_SYSTEM);
@@ -666,7 +664,7 @@ test('the scout pass runs dry: it reports the card it would write, with a spot-c
   assert.match(report, /\*\*CHECK\*\* \*\*grades\.gridScarcity\*\* `3`/);
   assert.match(report, /Anchor for 3: /);
   assert.match(report, /“A first capacity auction is planned for June 2027\.” — Electricity System Operator \(ESO EAD\)/);
-  assert.match(report, /nl `unread-page` — reachable, terms not read/);
+  assert.match(report, /bg `unread-page` — reachable, terms not read/);
   /* The sample is every verdict, every extreme, every knock-out dimension, and three more by the run id. */
   const written = [...SCOUT_DIMENSION_IDS.map(d => ({ record: `grades.${d}`, to: { grade: d === 'policyStability' ? 5 : 3 } })), { record: 'verdicts.developer', to: {} }];
   const sample = spotCheckSample('bg', written, RUN);
@@ -799,7 +797,7 @@ test('the model is told what an over-long quotation costs, and the limit is not 
 test('the model is not asked what it remembers: no page read, no question, and a robots file is obeyed', () => scratch(async (store) => {
   const offline = await scoutPass(store, { bg: answer() }, { fetchPage: async () => { throw new Error('HTTP 403'); } });
   assert.deepEqual(offline.asked, []);
-  assert.deepEqual(offline.pass.unfetched, ['nl', 'bg']);
+  assert.deepEqual(offline.pass.unfetched, ['bg']);
   assert.ok(offline.pass.pages.every(p => p.status === 'not fetched (HTTP 403)'));
   assert.equal(offline.wouldWrite, 0);
 
@@ -830,7 +828,7 @@ test('a scout pass cannot write even when a supplied store advertises live permi
   assert.equal(result.live, false);
   assert.equal(result.pass.written, 0);
   assert.equal(result.wouldWrite, 4);
-  assert.deepEqual(result.pass.unfetched, ['nl']);
+  assert.deepEqual(result.pass.unfetched, []);
   assert.deepEqual(await files(root), []);
   assert.match(renderScoutReport(result), /Report-only scout analysis/);
 }));
@@ -849,10 +847,10 @@ test('the scout page shows three pillars, no fit and no return, and leads with a
   assert.equal(data.streak, 0);
 
   const page = buildScoutPage(data, { on: '2026-11-12' });
-  assert.equal(page.total, 6);
+  assert.equal(page.total, 4);
   assert.equal(page.writtenCount, 1);
   assert.equal(page.streakNeeded, SCOUT_EXIT_STREAK);
-  assert.deepEqual(page.regions.map(r => r.rows.length), [3, 2, 1]);
+  assert.deepEqual(page.regions.map(r => r.rows.length), [3, 1], 'hide regions with no active candidates');
   const rows = page.regions.flatMap(r => r.rows);
   assert.ok(rows.filter(r => r.market.id !== 'bg').every(r => r.written === false), 'a market with no card is shown as having none');
 
@@ -879,7 +877,7 @@ test('the status command reports the streak, each card and whether it was checke
   assert.equal(before.live, false);
   assert.equal(before.streak, 0);
   assert.equal(before.needed, 6);
-  assert.ok(before.rows.length === 6 && before.rows.every(r => !r.written));
+  assert.ok(before.rows.length === SCOUT_IDS.length && before.rows.every(r => !r.written));
   assert.match(renderScoutStatus(before), /Consecutive clean passes: 0 of 6/);
   assert.match(renderScoutStatus(before), /The exit condition is not met\./);
 

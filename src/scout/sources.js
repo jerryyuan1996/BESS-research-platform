@@ -80,12 +80,8 @@ const TERMS = {
   litgrid:    { url: 'https://www.litgrid.eu/en/power-system/eu-network-codes/connection-codes-and-requirements', readOn: OPENED, status: 'silent' },
   ree:        { url: 'https://www.ree.es/en/legal-notice-privacy-policy', readOn: OPENED, status: 'permits' },
   comercio:   { url: 'https://comercio.gob.es/es-es/Paginas/Aviso_Legal.aspx', readOn: OPENED, status: 'permits' },
-  acm:        { url: 'https://www.acm.nl/en/about-site', readOn: OPENED, status: 'permits' },
-  bti:        { url: 'https://www.bureautoetsinginvesteringen.nl/service/copyright', readOn: OPENED, status: 'permits' },
   eso:        { url: 'https://www.eso.bg/?en', readOn: OPENED, status: 'silent' },
   investbg:   { url: 'https://investbg.government.bg/fdi-screening/', readOn: OPENED, status: 'silent' },
-  cne:        { url: 'https://www.cne.cl/', readOn: OPENED, status: 'silent' },
-  investchile: { url: 'https://www.investchile.gob.cl/legal-notice/', readOn: OPENED, status: 'silent' },
   /* Third parties, approved 2026-10-11. */
   bgen:       { url: 'https://balkangreenenergynews.com/disclaimer/', readOn: OPENED, status: 'permits' },
   canrea:     { url: 'https://renewablesassociation.ca/by-the-numbers/', readOn: OPENED, status: 'silent' },
@@ -119,22 +115,12 @@ export const SCOUT_SOURCES = {
     'litgrid-storage-connection': official('Litgrid', 'https://www.litgrid.eu/paslaugos/prijungimo-paslaugos/elektriniu-ir-energijos-kaupimo-irenginiu-vystytojams', null, TERMS.litgrid),
     'litgrid-balancing': official('Litgrid', 'https://www.litgrid.eu/paslaugos/sistemos-paslaugos/balansavimo-paslaugos', null, TERMS.litgrid),
   },
-  nl: {
-    'acm-flexible-contracts': official('Authority for Consumers and Markets', 'https://www.acm.nl/en/publications/acm-and-system-operators-make-binding-arrangements-offering-flexible-contracts-use-congestion-management-and-increased-insight-grid-utilization', OPENED, TERMS.acm),
-    'bti-energy': official('Bureau Toetsing Investeringen', 'https://www.bureautoetsinginvesteringen.nl/het-stelsel-van-toetsen/energie', OPENED, TERMS.bti),
-    'essnews-netherlands': thirdParty('ESS News (pv magazine)', 'https://www.ess-news.com/tag/netherlands/', OPENED, TERMS.pvMagazine),
-  },
   bg: {
     'eso-home': official('Electricity System Operator (ESO EAD)', 'https://www.eso.bg/?en', OPENED, TERMS.eso),
     'investbg-fdi': official('InvestBulgaria Agency', 'https://investbg.government.bg/fdi-screening/', OPENED, TERMS.investbg),
     'bgen-restore': thirdParty('Balkan Green Energy News', 'https://balkangreenenergynews.com/bulgaria-approves-restore-funds-for-over-4-gwh-in-bess-projects/', OPENED, TERMS.bgen),
     'ebrd-storage-loan': thirdParty('European Bank for Reconstruction and Development', 'https://www.ebrd.com/home/work-with-us/projects/psd/57347.html', OPENED, TERMS.ebrd),
     'essnews-bulgaria': thirdParty('ESS News (pv magazine)', 'https://www.ess-news.com/tag/bulgaria/', OPENED, TERMS.pvMagazine),
-  },
-  cl: {
-    'cne-home': official('Comisión Nacional de Energía', 'https://www.cne.cl/', OPENED, TERMS.cne),
-    'investchile-storage': official('InvestChile', 'https://blog.investchile.gob.cl/en/chile-energy-storage-approved-projects', OPENED, TERMS.investchile),
-    'essnews-chile': thirdParty('ESS News (pv magazine)', 'https://www.ess-news.com/tag/chile/', OPENED, TERMS.pvMagazine),
   },
 };
 

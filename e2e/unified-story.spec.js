@@ -7,7 +7,7 @@ for(const [id,slug] of Object.entries(historySlugs))test(id+(id==='pl'?' keeps c
  await page.goto('/');await page.evaluate(()=>sessionStorage.setItem('hub_lang','zh'));await page.goto('/markets/'+slug);
  await expect(page.locator('.ix-full-research')).toHaveCount(0);const trigger=page.locator('.public-story-trigger');await expect(trigger).toContainText('市场背景与投资逻辑');
  await trigger.click();const dialog=page.locator('.public-story-dialog');
- const hasStory=!['es','sa','ca_on'].includes(id),seen=[];
+ const hasStory=!['es','sa','ca_on','nl','gr','pt','cl'].includes(id),seen=[];
  if(id==='pl'){
   for(const lang of ['zh','en']){
    for(const chapter of ['history','overview','system','mechanism','investment']){

@@ -112,6 +112,9 @@ export function validateMerchantVintage(market, strategyId){
   const cmp = market?.comparison;
   const e = cmp?.economics;
   if (!e) return problems;
+  // No pricing year exists until either merchant leg has actually been priced.
+  if (cmp.researchOnly === true && cmp.engineReady === false && !cmp.merchantVintage &&
+      ['merchGross', 'services'].every(k => e[k] === null && Array.isArray(e.unavailable?.[k]) && e.unavailable[k].length === 2)) return problems;
   const v = cmp.merchantVintage;
   const expected = firstUncoveredMerchantYear(market, strategyId);
 

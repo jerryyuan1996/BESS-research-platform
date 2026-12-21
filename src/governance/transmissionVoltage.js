@@ -183,6 +183,26 @@ export const TRANSMISSION_VOLTAGE = {
       '输电网由Red Eléctrica拥有并运营：截至2023年底，400kV线路约22,000公里、220kV约20,200公里，132kV不足3,000公里且多在岛屿。主干层取400kV，细节层止于220kV，参照爱尔兰先例。',
     ],
   },
+  nl: {
+    bulkKV: 380, detailKV: 220, operator: 'TenneT',
+    levels: ['380 kV', '220 kV'], url: 'https://www.acm.nl/nl/publicaties/tarievenbesluit-tennet-2027',
+    basis: ['380 kV trunk and 220 kV detail for regional orientation.', '以380千伏为主干，220千伏补充区域细节。'],
+  },
+  gr: {
+    bulkKV: 400, detailKV: 150, operator: 'IPTO',
+    levels: ['400 kV', '150 kV'], url: 'https://www.admie.gr/en/grid/description/asset-management-data',
+    basis: ['400 kV trunk and 150 kV detail for regional orientation.', '以400千伏为主干，150千伏补充区域细节。'],
+  },
+  pt: {
+    bulkKV: 400, detailKV: 220, operator: 'REN',
+    levels: ['400 kV', '220 kV'], url: 'https://www.ren.pt/en-gb/activity/electricity',
+    basis: ['400 kV trunk and 220 kV detail for regional orientation.', '以400千伏为主干，220千伏补充区域细节。'],
+  },
+  cl: {
+    bulkKV: 500, detailKV: 220, operator: 'Coordinador Eléctrico Nacional',
+    levels: ['500 kV', '220 kV'], url: 'https://www.coordinador.cl/wp-content/uploads/2026/11/Anexo-III-Analisis-del-Diagnostico-Zonal-PET-2027.pdf#page=7',
+    basis: ['500 kV trunk and 220 kV detail for regional orientation.', '以500千伏为主干，220千伏补充区域细节。'],
+  },
   sa: {
     bulkKV: 380, detailKV: 132,
     operator: 'National Grid SA (Saudi Electricity Company)',

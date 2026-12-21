@@ -61,7 +61,7 @@ const contextFacts = {
 async function loadEntryEvidence(host, row) {
 	const key = contextFacts[row.id];
 	// Italy's reference investment buys capacity rights, separate from the MACSE auctions.
-	if (!key) {
+	if (!key && !row.market.comparison.researchOnly) {
 		const source = row.market.sources?.capacityMarket;
 		if (source?.url) host.replaceChildren(
 			h('h4', {}, L(['Capacity market', '容量市场']), ' · ', source.date),
@@ -74,7 +74,7 @@ async function loadEntryEvidence(host, row) {
 	try {
 		const { loadMarketOutlook } = await import('../marketOutlook/load.js');
 		const data = await loadMarketOutlook(row.id);
-		const fact = data.facts.find(fact => fact.id === key);
+		const fact = key ? data.facts.find(fact => fact.id === key) : data.facts[0];
 		if (!host.isConnected || !fact) return;
 		const sources = fact.sourceIds.map(id => data.sources[id]).filter(Boolean);
 		host.replaceChildren(
@@ -100,7 +100,7 @@ function durationView(rows, selected, selectMarket, routeName) {
 		for (const b of list.querySelectorAll('[data-duration-market]')) b.setAttribute('aria-pressed', String(b === button));
 		selectMarket(row);
 		const evidence = h('div', { class: 'duration-evidence' });
-		const power = row.investment?.powerMW;
+		const power = row.investment?.powerMW ?? (row.market.comparison.researchOnly ? row.market.comparison.archetype.powerMW : null);
 		const energy = finite(power) && finite(duration(row)) ? Number((power * duration(row)).toFixed(1)) : null;
 		detail.replaceChildren(
 			eyebrow(['REFERENCE DESIGN', '参考设计']),

@@ -6,11 +6,24 @@ import { analyseRisk } from '../src/experience/riskAnalysis.js';
 import { eventDue, eventCountdown } from '../src/news/eventDates.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' != '+b);
 
-test('all investor cases describe the current after-tax model, including the two new markets',()=>{
+test('all investor cases explain after-tax returns or cite the market-specific pricing gap',()=>{
   for(const lens of Object.keys(LENSES))for(const row of opportunities(lens)){
     const words=currentThesis(row).join(' ');
     if(row.market.comparison.engineReady===false){
-      assert.equal(row.investment,null);assert.equal(row.econ.hold,null);assert.match(words,/unpublished/);continue;
+      assert.equal(row.investment,null);
+      assert.equal(row.econ.hold,null);
+      assert.equal(row.econ.levered,null);
+      if (row.market.comparison.researchOnly) {
+        const gap=row.market.comparison.refinement.currentUpdate;
+        assert.deepEqual(currentThesis(row),gap);
+        assert.equal(gap.length,2);
+        assert.ok(gap.every(t=>t.trim()));
+        assert.doesNotMatch(words,/storage services agreement|储能服务协议（SSA）/);
+      } else {
+        assert.equal(row.id,'sa');
+        assert.match(words,/unpublished/);
+      }
+      continue;
     }
     assert.match(words,new RegExp((row.econ.hold*100).toFixed(1).replace('.','\\.')+'%'));
     assert.match(words,/nominal after project tax/);

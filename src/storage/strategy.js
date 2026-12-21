@@ -77,7 +77,7 @@ export function strategy(market, variant, t) {
 			),
 		};
 	} else if (mode === 'contract') {
-		const instructed = market.id === 'sa';
+		const instructed = ['sa', 'nl'].includes(market.id);
 		const early = [0, 5, 10, 20];
 		const used = early[variant];
 		const hours = 4;

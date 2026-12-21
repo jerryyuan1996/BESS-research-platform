@@ -8,10 +8,8 @@
    The tier exists so the platform can screen about thirty markets instead of
    going deep on fifteen (revision plan §6.4).
 
-   THIS FILE IS METHODOLOGY. The agent may write a card. It may not decide
-   which markets have one, what a card may hold, how far one run may go, or
-   when the tier has earned anything. All of that is here, in src/, which no
-   machine author can write, and the file is named in METHODOLOGY_SURFACES.
+   THIS FILE IS METHODOLOGY. The analyst controls the roster and card rules.
+   Agent passes are report-only. This file is in METHODOLOGY_SURFACES.
 
    The pages the agent may read for each market are in src/scout/sources.js,
    behind the same wall.
@@ -32,11 +30,9 @@ export const SCOUT_REGIONS = {
 export const SCOUT_REGION_IDS = Object.keys(SCOUT_REGIONS);
 
 /**
- * The roster: every market that may have a card. The first batch of plan
- * §6.4 had three a region. Ontario was registered on 2026-10-23, and Spain
- * and Saudi Arabia on 2026-10-29, so Southern and Eastern Europe scouts two
- * and the Americas and Middle East one. An id that is not here has no file name the view writer
- * will accept, so adding a market is an edit to this list and to nothing else.
+ * These are the only ids the view writer recognises as cards. The Netherlands
+ * and Chile now have dedicated research. The original regional identifiers
+ * remain available for past passes, including regions with no current cards.
  *
  * No id here is a registered market: tests/scout.test.js asserts it. The tier
  * of a change is decided by which of the two sets its id is in.
@@ -47,14 +43,9 @@ export const SCOUT_ROSTER = [
   { id: 'lt',    name: ['Lithuania', '立陶宛'],       region: 'nordics-baltics',         flag: 'lt' },
   /* Spain left the roster on 2026-10-29, registered as a core market by the
      analyst's ruling (docs/spain-registration-plan.md). No card existed. */
-  { id: 'nl',    name: ['Netherlands', '荷兰'],       region: 'southern-eastern-europe', flag: 'nl' },
   { id: 'bg',    name: ['Bulgaria', '保加利亚'],      region: 'southern-eastern-europe', flag: 'bg' },
-  { id: 'cl',    name: ['Chile', '智利'],             region: 'americas-middle-east',    flag: 'cl' },
-  /* Ontario left the roster on 2026-10-23, when the analyst registered it as a
-     core market by ruling (docs/ontario-registration-plan.md). It had no card,
-     so nothing was graduated; the region scouts two until he names a third. */
-  /* Saudi Arabia left the same day (docs/saudi-registration-plan.md), so the
-     region scouts Chile alone until the analyst names replacements. */
+  /* Earlier registrations include Ontario and Saudi Arabia.
+     See docs/ontario-registration-plan.md and docs/saudi-registration-plan.md. */
 ];
 
 export const SCOUT_IDS = SCOUT_ROSTER.map(m => m.id);

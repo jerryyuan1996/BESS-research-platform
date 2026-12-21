@@ -33,7 +33,9 @@ async function greatLakes(file) {
 
 // Douglas–Peucker in projected screen space. Keep the original geographic
 // vertices, not projected points, so resizing and latitude changes stay aligned.
-const tolerance = 0.0028;
+// Allow about three pixels of simplification per 1,000 px of camera span.
+// Apply the same limit to every region within the shared shoreline budget.
+const tolerance = 0.00315;
 function simplify(points,precision) {
   const keep = [points[0].geo];
   function visit(i,j) {

@@ -108,9 +108,7 @@ function card(row){
       se:['svk-ancillary',['Check reserve market access','核对辅助服务准入条件']],
       ee:['elering-connecting',['Check the grid application process','核对并网申请流程']],
       lt:['litgrid-connection-codes',['Review grid requirements','查阅接网技术要求']],
-      nl:['acm-flexible-contracts',['Review flexible grid contracts','查阅灵活接入合同']],
       bg:['investbg-fdi',['Check foreign investment screening','核对外资审查要求']],
-      cl:['investchile-storage',['Review the project pipeline','查看储能项目储备']],
     }[m.id];
     const source = first && scoutSources(m.id)[first[0]];
     const ready = source?.authority === 'official' && source.opened;
@@ -168,9 +166,7 @@ export function renderScoutPage(app){
     ]))));
   main.append(link('/returns',['Compare markets with investment research →','查看已覆盖市场的投资比较 →'],'ix-text-link'));
   for (const { region, rows } of page.regions){
-    const label = rows.every(r=>r.market.id==='cl') ? ['South America','南美洲']
-      : rows.some(r=>r.market.id==='nl') ? ['Other European markets','其他欧洲市场'] : region.label;
-    const block = sectionCard(label, []);
+    const block = sectionCard(region.label, []);
     block.append(h('div', { class: 'sc-region' }, rows.map(card)));
     main.append(block);
   }

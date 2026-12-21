@@ -3,12 +3,13 @@ import { L } from '../../../app/i18n.js';
 import { sourceButton } from '../../../components/sourcePopup.js';
 import { BATTERY_CAPACITY as DATA } from './data/batteryCapacity.js';
 
-const format = (v) => new Intl.NumberFormat('en-GB', { maximumFractionDigits: v < 1 ? 3 : 1 }).format(v);
+const format = (v, digits = v < 1 ? 3 : 1) => new Intl.NumberFormat('en-GB', { maximumFractionDigits: digits }).format(v);
 const bounds = (v) => (Array.isArray(v) ? v : [v, v]);
-const amount = (v) => {
+const amount = (v, digits) => {
 	const [lo, hi] = bounds(v);
-	return format(lo) + (hi !== lo ? '–' + format(hi) : '');
+	return format(lo, digits) + (hi !== lo ? '–' + format(hi, digits) : '');
 };
+const checked = (row) => L(['Checked ', '核对日期 ']) + (row.checkedOn ?? DATA.checkedOn);
 const present = (row, unit) => Number.isFinite(row?.[unit]) || Array.isArray(row?.[unit]);
 const TYPES = {
 	target: ['Policy target', '政策目标'],
@@ -36,7 +37,7 @@ function details(row) {
 					h('h4', {}, L(v.date) || '2030', ' · ', L(TYPES[v.kind] || TYPES[key === 'current' ? 'observed' : 'scenario'])),
 					...['gw', 'gwh']
 						.filter((unit) => present(v, unit))
-						.map((unit) => h('p', {}, amount(v[unit]), ' ', unit === 'gw' ? 'GW' : 'GWh')),
+						.map((unit) => h('p', {}, amount(v[unit], row.digits), ' ', unit === 'gw' ? 'GW' : 'GWh')),
 					v.label ? h('p', {}, L(v.label)) : null,
 				),
 			),
@@ -56,10 +57,7 @@ function details(row) {
 		h(
 			'p',
 			{},
-			L([
-				'Checked ' + DATA.checkedOn + ' · MW ÷ 1,000 = GW; MWh ÷ 1,000 = GWh.',
-				'核对日期 ' + DATA.checkedOn + ' · MW ÷ 1,000 = GW；MWh ÷ 1,000 = GWh。',
-			]),
+			checked(row) + ' · MW ÷ 1,000 = GW · MWh ÷ 1,000 = GWh',
 		),
 	);
 }
@@ -84,6 +82,9 @@ export function renderBatteryOverview({ countryId = null, marketId = null, selec
 		const groups = batteryGroups(unit),
 			all = Object.values(groups).flat(),
 			suffix = unit === 'gw' ? 'GW' : 'GWh';
+		const missing = countryId && !all.some((row) => row.country === countryId)
+			? DATA.review.find((entry) => entry.id === countryId)
+			: null;
 		const max = Math.max(
 			...all.flatMap((r) => [r.current, r.outlook].filter((v) => present(v, unit)).map((v) => bounds(v[unit])[1])),
 		);
@@ -116,14 +117,14 @@ export function renderBatteryOverview({ countryId = null, marketId = null, selec
 								{
 									class: 'po-battery-track',
 									role: 'img',
-									'aria-label': L(row.name) + ' · ' + label + ' · ' + amount(v[unit]) + ' ' + suffix,
+									'aria-label': L(row.name) + ' · ' + label + ' · ' + amount(v[unit], row.digits) + ' ' + suffix,
 								},
 								h('i', { class: key, style: `width:${(hi / max) * 100}%` }),
 								hi !== lo
 									? h('i', { class: 'po-battery-range', style: `left:${(lo / max) * 100}%;width:${((hi - lo) / max) * 100}%` })
 									: null,
 							),
-							h('strong', {}, v.approximate ? '≈' : '', amount(v[unit])),
+							h('strong', {}, v.approximate ? '≈' : '', amount(v[unit], row.digits)),
 						);
 					}),
 					row.caption ? h('small', { class: 'po-battery-caption' }, L(row.caption)) : null,
@@ -136,6 +137,10 @@ export function renderBatteryOverview({ countryId = null, marketId = null, selec
 			['model', ['Official model paths · baseline is not current installed stock', '官方模型路径 · 基期不代表当前装机']],
 		];
 		chart.replaceChildren(
+			...(missing ? [h('p', { class: 'po-method-note' },
+				h('strong', {}, L(missing.name), L([` · No verified figure in ${suffix}. `, ` · 暂无已核实的 ${suffix} 数据。`])),
+				L(missing.note),
+			)] : []),
 			h('div', { class: 'po-battery-scale' }, L(['Shared linear scale', '统一线性尺度']), ' · 0–', format(max), ' ', suffix),
 			...sections
 				.filter(([key]) => groups[key].length)
@@ -192,12 +197,13 @@ export function renderBatteryOverview({ countryId = null, marketId = null, selec
 				h(
 					'div',
 					{},
-					h('h4', {}, L(['13-country coverage and definitions', '13 个国家的来源与统计口径'])),
+					h('h4', {}, L([`Coverage and definitions for ${DATA.countryCount} countries`, `${DATA.countryCount} 个国家的来源与统计口径`])),
 					DATA.review.map((r) =>
 						h(
 							'section',
 							{},
 							h('h4', {}, L(r.name)),
+							h('small', {}, checked(r)),
 							h('p', {}, L(r.note)),
 							h(
 								'ul',
@@ -214,7 +220,7 @@ export function renderBatteryOverview({ countryId = null, marketId = null, selec
 						),
 					),
 				),
-			['Source: Official · 13 countries', '来源：官方 · 13 个国家'],
+			[`Official sources · ${DATA.countryCount} countries`, `官方来源 · ${DATA.countryCount} 个国家`],
 		),
 		h(
 			'div',
@@ -228,8 +234,8 @@ export function renderBatteryOverview({ countryId = null, marketId = null, selec
 			'p',
 			{ class: 'po-method-note' },
 			L([
-				'Power (GW) and energy (GWh) are separate views. Japan’s derived GW uses the source’s stated 3-hour assumption. All 13 countries were reviewed; only verified values are plotted. Click a country for definitions and primary sources.',
-				'功率 GW 与容量 GWh 分开比较；日本推算功率采用来源明确给出的 3 小时假设。已核对 13 个国家，仅将有明确数据的项绘入图中；点击国家可查看定义、算式与官方来源。',
+				`We reviewed ${DATA.countryCount} countries across ${DATA.marketCount} markets. Each view shows only verified power (GW) or energy (GWh). Japan’s power estimate uses the source’s three-hour assumption. Select a country for definitions and sources.`,
+				`已核对 ${DATA.countryCount} 个国家、${DATA.marketCount} 个市场。功率 GW 与容量 GWh 分开比较，仅绘出有据可查的数字。日本按来源给出的 3 小时假设推算功率。点击国家可查定义与原始来源。`,
 			]),
 		),
 	);

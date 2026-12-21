@@ -58,53 +58,17 @@ function softLight(ctx, x, y, radius, opacity) {
 	ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
 }
 
-function captions(ctx, { w, h, project, area }, nodes) {
-	const { width, height, top } = area ?? { width: w, height: h, top: 0 };
-	const boxes = [];
-	ctx.font = (width < 540 ? '12' : '14') + 'px "Segoe UI","Microsoft YaHei",sans-serif';
-	ctx.textBaseline = 'middle';
-	for (const { lon, lat, name } of nodes) {
+// Keep the physical grid nodes distinct from the city labels. They do not
+// necessarily refer to the same place (load areas can span several cities).
+function lightNodes(ctx, { w, h, project }, nodes) {
+	for (const { lon, lat } of nodes) {
 		const [x, y, z] = project(lon, lat);
-		if (z < 0 || x < 2 || y < 2 || x > w || y > h) continue;
+		if (z <= 0 || x < 0 || y < 0 || x > w || y > h) continue;
 		softLight(ctx, x, y, 12, 0.84);
 		ctx.beginPath();
 		ctx.arc(x, y, 1.9, 0, tau);
 		ctx.fillStyle = '#fffbdd';
 		ctx.fill();
-		const length = ctx.measureText(name).width + 14;
-		const rects = [
-			[7, -12],
-			[-length - 7, -12],
-			[-length / 2, -31],
-			[-length / 2, 7],
-		];
-		for (const [dx, dy] of rects) {
-			const l = x + dx,
-				t = y + dy,
-				r = l + length,
-				b = t + 24;
-			if (
-				l < 6 ||
-				t < top + 60 ||
-				r > width - 6 ||
-				b > top + height - (width < 560 ? 56 : 54) ||
-				boxes.some((p) => p.r > l - 4 && p.l < r + 4 && p.b > t - 4 && p.t < b + 4)
-			)
-				continue;
-			boxes.push({ l, t, r, b });
-			// A feathered shadow keeps labels legible without masking the map.
-			ctx.save();
-			ctx.shadowColor = '#030810';
-			ctx.shadowBlur = 6;
-			ctx.lineJoin = 'round';
-			ctx.strokeStyle = 'rgba(3,8,16,.76)';
-			ctx.lineWidth = 3.3;
-			ctx.strokeText(name, l + 7, t + 12);
-			ctx.fillStyle = '#fff9ea';
-			ctx.fillText(name, l + 7, t + 12);
-			ctx.restore();
-			break;
-		}
 	}
 }
 
@@ -146,7 +110,7 @@ export function network(ctx, camera, grid) {
 		if (distance > 8 * scale)
 			samples.push({ path, distance, phase: random(), speed: (10 + 16 * random()) * scale, reverse: random() < 0.5 });
 	}
-	captions(ctx, camera, grid.nodes);
+	lightNodes(ctx, camera, grid.nodes);
 	ctx.restore();
 	// Bound work in dense regions, favouring trunks over very short spans.
 	const limit = w < 560 ? 22 : 47;

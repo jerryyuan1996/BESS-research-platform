@@ -20,4 +20,8 @@ export const positions = {
   ca_on:       { lon: -79.0, lat:  44.6, span: 10.0 },
   sa:          { lon:  44.8, lat:  24.5, span: 16.0 },
   es:          { lon:  -3.4, lat:  40.1, span: 13.5 },
+  nl:          { lon:   5.6, lat:  52.2, span:  3.8 },
+  gr:          { lon:  23.6, lat:  38.4, span:  8.5 },
+  pt:          { lon:  -8.1, lat:  39.7, span:  6.5 },
+  cl:          { lon: -71.2, lat: -30.3, span: 28.0 },
 };

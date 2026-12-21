@@ -182,7 +182,47 @@ const ES_GRID = source(
 	'https://www.ree.es/es/clientes/titular-de-almacenamiento/acceso-conexion',
 );
 
+const nlRef = source('ACM · TDTR', 'ACM · 时长型输电权', 'https://www.acm.nl/nl/publicaties/codebesluit-operationalisering-tdtr-tijdsduurgebonden-transportrecht');
+const nlTerms = source('ACM · 2027 tariffs', 'ACM · 2027年费率', 'https://www.acm.nl/nl/publicaties/tarievenbesluit-tennet-2027');
+const grRef = source('YPEN · Connection queue', '能源部 · 接网排序', 'https://ypen.gov.gr/epitachynetai-i-anaptyxi-tis-apothikefsis-energeias-anoigei-o-dromos-gia-erga-ischyos-4-700-mw/');
+const grTerms = source('RAAEY · Auction terms', '监管机构 · 招标条款', 'https://www.ceer.eu/wp-content/uploads/2026/02/National-Report-2025_Greece.pdf#page=85');
+const ptRef = source('OMIP · Tender lots', '招标平台 · 标段表', 'https://www.omip.pt/sites/default/files/2026-10/programa-do-procedimento_armazenamento-autonomo.pdf#page=34');
+const ptTerms = source('OMIP · Restrictions', '招标平台 · 限用规则', 'https://www.omip.pt/sites/default/files/2026-10/programa-do-procedimento_armazenamento-autonomo.pdf#page=35');
+
 export const EUROPE_GRID = {
+  nl: {
+    entrySources: [nlRef, nlTerms],
+    steps: [
+      step("Verify the access product","确认输电权品种", ["Compare firm access with the annual hours offered under TDTR. Obtain the actual limit on each direction.","把固定接网与时长型输电权的全年可用时数对照，索取两个方向的实际限额。"], nlRef),
+      step("Match the notice to the dispatch schedule","把限用通知与调度表对齐", ["Replay the missed charging and delivery windows before accepting availability deductions.","重放受限充电和交付窗口，再检查可用率扣减。"], nlRef, nlTerms),
+      step("Reconcile the network bill","复核网络账单", ["Separate contracted capacity and metered peak charges for the applicable tariff year.","按适用年度拆开合同容量费和实测峰值费。"], nlTerms),
+    ],
+    entry: ["Value the signed hours that overlap profitable dispatch.","按已签可用时段与有利调度窗口的重合程度评估价值。"],
+    conditions: ["Match the signed import schedule to guaranteed availability and deductions.","将已签充电时段表与可用率承诺、扣费条款逐项对齐。"],
+    regions: [region("Groningen and the western load centres","格罗宁根与西部负荷中心", ["Time-limited access makes otherwise comparable sites difficult to price by MW alone.","即使额定容量相同，分时输电权也会使两处场站的价值不同。"], ["The network can restrict charging in the cheapest hours.","最便宜的充电时段可能恰好受电网限制。"], nlRef, nlTerms)],
+  },
+  gr: {
+    entrySources: [grRef, grTerms],
+    steps: [
+      step("Identify the route","确认接网路径", ["Match the application number to the ranking or the supported auction award. Keep the two populations separate.","按申请号匹配接网排序或获支持的中标文件，两类项目分别统计。"], grRef),
+      step("Verify the grid offer","核查接网要约", ["Obtain the exact connection point, securities, construction milestones and deadlines.","取得准确的接入点、担保、施工节点及到期日。"], grRef, grTerms),
+      step("Test transfer and operation","核查转让与运营条件", ["Confirm whether the licence, award and grid rights survive the proposed ownership change.","核实股权变更后许可、中标资格和接网权是否继续有效。"], grTerms),
+    ],
+    entry: ["A project with a binding offer can be assessed separately from queued applications.","取得约束性接网要约的项目应与排队申请分开评估。"],
+    conditions: ["Match the award, licence and settlement group before estimating net support.","先匹配中标轮次、运行许可和结算组，再估算支持净额。"],
+    regions: [region("Western Macedonia and mainland demand","西马其顿与大陆负荷区", ["Rankings cover more applications than the capacity available for offers.","排队申请规模高于可发要约容量。"], ["A ranking can expire before a firm grid offer arrives.","排队名次可能在取得正式接网要约前失效。"], grRef, grTerms)],
+  },
+  pt: {
+    entrySources: [ptRef, ptTerms],
+    steps: [
+      step("Read the lot schedule","读取标段表", ["Locate the named substation and compare MVA with maximum injection MW.","定位指定变电站，核对兆伏安与最大注入兆瓦数。"], ptRef),
+      step("Check the obligation","核查履约义务", ["Reconcile the bid amount, security release, four-hour discharge and construction deadlines.","核对报价、担保释放、四小时放电要求及建设期限。"], ptRef, ptTerms),
+      step("Replay restricted hours","重放受限时段", ["Apply the combined equivalent-hour rule to both directions and rerun the local trading margin.","按合计等效小时规则在双向施加限制，重算当地交易毛利。"], ptTerms),
+    ],
+    entry: ["Only bid against cycles allowed at the awarded point.","只按获配接入点允许执行的循环评估出价。"],
+    conditions: ["Price the bid only after simulating both directions and checking the guarantee release.","模拟双向限制、核实保函释放后再评估接网出价。"],
+    regions: [region("Mainland tender substations","葡萄牙大陆招标变电站", ["The access tender prices the right to connect. A future payment for adequacy would need separate approval.","接入拍卖为接网权定价。未来如有充裕性付费，仍须单独获批。"], ["Winning access creates a payment obligation for the bidder.","中标后，竞买人要承担接入价款。"], ptRef, ptTerms)],
+  },
 	gb: {
 		steps: [
 			step(

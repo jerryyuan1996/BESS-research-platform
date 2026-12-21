@@ -2,6 +2,62 @@
 // or fee is inferred from a public market rule. New sources checked 14 Nov 2026.
 const source = (title, url, locator) => ({ title, url, locator, checkedOn: '2026-11-14' });
 export const LOGIC_SOURCES = {
+	nl: {
+		'LOGIC-NL-ACCESS': {
+			title: "ACM · TDTR", url: 'https://www.acm.nl/nl/publicaties/codebesluit-operationalisering-tdtr-tijdsduurgebonden-transportrecht',
+			locator: "Minimum transport hours and the timetable for notices.", checkedOn: '2026-12-21',
+		},
+		'LOGIC-NL-TOLL': {
+			title: "Dutch four-hour storage agreement", url: 'https://return.energy/news/return-and-vattenfall-sign-long-term-agreement-for-sirius-as-project-reaches-financial-close',
+			locator: "Contract announcement. No site fee assumed.", checkedOn: '2026-12-21',
+		},
+		'LOGIC-NL-TARIFF': {
+			title: "ACM · 2027 network tariffs", url: 'https://www.acm.nl/nl/publicaties/tarievenbesluit-tennet-2027',
+			locator: "Separate contracted power from metered peak charges.", checkedOn: '2026-12-21',
+		},
+	},
+	gr: {
+		'LOGIC-GR-AWARD': {
+			title: "Greek regulator · National report 2025", url: 'https://www.ceer.eu/wp-content/uploads/2026/02/National-Report-2025_Greece.pdf#page=85',
+			locator: "Storage award terms and period of operating support.", checkedOn: '2026-12-21',
+		},
+		'LOGIC-GR-SETTLE': {
+			title: "RAAEY · Operating aid methodology", url: 'https://www.raaey.gr/energeia/wp-content/uploads/2025/10/%CE%A8%CE%97%CE%918%CE%99%CE%94%CE%9E-989.pdf#page=16',
+			locator: "Group reference revenue and two-way settlement.", checkedOn: '2026-12-21',
+		},
+		'LOGIC-GR-QUEUE': {
+			title: "YPEN · Standalone connections", url: 'https://ypen.gov.gr/epitachynetai-i-anaptyxi-tis-apothikefsis-energeias-anoigei-o-dromos-gia-erga-ischyos-4-700-mw/',
+			locator: "Ranked applications and eligibility for connection offers.", checkedOn: '2026-12-21',
+		},
+	},
+	pt: {
+		'LOGIC-PT-LOT': {
+			title: "OMIP · Access lots", url: 'https://www.omip.pt/sites/default/files/2026-10/programa-do-procedimento_armazenamento-autonomo.pdf#page=34',
+			locator: "Lot capacities and connection points.", checkedOn: '2026-12-21',
+		},
+		'LOGIC-PT-LIMIT': {
+			title: "OMIP · Operating limits", url: 'https://www.omip.pt/sites/default/files/2026-10/programa-do-procedimento_armazenamento-autonomo.pdf#page=35',
+			locator: "Combined equivalent hours in both directions.", checkedOn: '2026-12-21',
+		},
+		'LOGIC-PT-ZONE': {
+			title: "OMIE · Public data formats", url: 'https://www.omie.es/sites/default/files/2025-09/formato_ficheros_inf_pub_137_1.pdf',
+			locator: "Distinct Portuguese and Spanish settlement prices.", checkedOn: '2026-12-21',
+		},
+	},
+	cl: {
+		'LOGIC-CL-BUS': {
+			title: "CEN · Costos marginales", url: 'https://www.coordinador.cl/costos-marginales/',
+			locator: "Local marginal cost by bus and interval.", checkedOn: '2026-12-21',
+		},
+		'LOGIC-CL-POWER': {
+			title: "Decreto 70 · Chile", url: 'https://www.bcn.cl/leychile/navegar?idNorma=1204012',
+			locator: "Transitional table of initial storage power by duration.", checkedOn: '2026-12-21',
+		},
+		'LOGIC-CL-NODES': {
+			title: "CNE · November 2026", url: 'https://www.cne.cl/wp-content/uploads/2026/11/RMensual_v202611.pdf',
+			locator: "Separate monthly node prices and contract averages.", checkedOn: '2026-12-21',
+		},
+	},
 	de: {
 		'LOGIC-DE-RESERVES': source(
 			'German TSOs · Balancing services and prequalification',

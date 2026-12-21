@@ -73,7 +73,7 @@ test('route links select the corresponding investment and financing case',async(
 });
 test('responsive decision cards, shared navigation and comparison margins remain usable',async({page},info)=>{
   await page.goto('/returns');
-  await expect(page.locator('.ix-opportunity-set tbody tr')).toHaveCount(18);
+  await expect(page.locator('.ix-opportunity-set tbody tr')).toHaveCount(22);
   await expect(page.locator('.ix-matrix-svg')).toContainText('All-equity IRR (%)');
   await expect(page.locator('.ix-matrix-svg')).not.toContainText('minus target');
   await expect(page.locator('[data-market-row=sa]')).toHaveCount(1);
@@ -102,15 +102,19 @@ test('traceable calls cover every comparison case and matrix targets follow the 
   test.setTimeout(120000);
   await page.goto('/returns');
   const strips=page.locator('.ix-opportunity-set .ix-decision-strip');
- await expect(page.locator('.ix-opportunity-set .ix-decision-strip[data-investor=infraFund]')).toHaveCount(18);
+ await expect(page.locator('.ix-opportunity-set .ix-decision-strip[data-investor=infraFund]')).toHaveCount(22);
     const complete=await strips.evaluateAll(nodes=>nodes.every(n=>['call','target','debt','gate','evidence'].every(k=>n.querySelector(`[data-strip-element=${k}]`))&&!/NaN|undefined/.test(n.textContent)));
     expect(complete).toBe(true);
- await expect(strips).toHaveCount(18);
+ await expect(strips).toHaveCount(22);
   for(const strip of await strips.all()){
     const keys=await strip.locator('[data-strip-element]').evaluateAll(nodes=>nodes.map(n=>n.dataset.stripElement));
   expect(keys.filter(k=>!['event','review'].includes(k))).toEqual(['call','target','debt','gate','evidence']);
   expect(new Set(keys).size).toBe(keys.length);
-  if(await strip.getAttribute('data-market')==='sa'){
+  const marketId = await strip.getAttribute('data-market');
+  if(['nl','gr','pt','cl'].includes(marketId)){
+    await expect(strip.locator('.ix-unpriced')).toHaveText('Research only · return pending');
+    await expect(strip.locator('.ix-target-build-up')).toHaveCount(0);
+  } else if(marketId==='sa'){
     await expect(strip.locator('.ix-unpriced')).toContainText('Awaiting payment terms');
     await expect(strip.locator('[data-strip-element=debt]')).not.toContainText('N/M');
   } else {

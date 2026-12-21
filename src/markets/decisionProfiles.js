@@ -51,6 +51,21 @@ const profile = config => Object.freeze({
   ...config,
 });
 
+// No grade, forecast or priced income is implied by research coverage.
+const researchProfile = (summary, currentUpdate, investmentGate, sources) => {
+  const reviewDate = '2026-12-21';
+  const line = (basis) => ({ ...proxy(basis, sources), asOf: reviewDate });
+  return profile({
+    reviewDate, researchOnly: true, confidenceScore: null,
+    consensus: { status: 'pending', summary }, currentUpdate, investmentGate,
+    revenueEvidence: {
+      cap: line(investmentGate[0]), toll: line(investmentGate[1]),
+      ltda: line(['No qualifying long-term award assumed.', '未假定取得长期中标权。']),
+      merchant: line(currentUpdate),
+      services: line(['Verify qualification, cleared volumes and overlap with dispatch obligations.', '核对准入、实际中标量及与调度义务重叠的时段。']),
+    },
+  });
+};
 export const MARKET_DECISION_PROFILES = {
   wa: profile({
     confidenceScore: 7,
@@ -180,6 +195,30 @@ export const MARKET_DECISION_PROFILES = {
       services: proxy(['Balancing revenue is not counted until REE band prices are read.', '在读取REE调频容量价格前不计入平衡服务收入。'], ['REE esios (token required)']),
     },
   }),
+  nl: researchProfile(
+    ["Who bears lost hours under the toll?","限用损失由包租双方中的谁承担？"],
+    ["Match the signed import schedule to guaranteed availability and deductions.","将已签充电时段表与可用率承诺、扣费条款逐项对齐。"],
+    [["Hourly access annex","逐时接网附件"],["Fixed fee and outage exclusions","固定包租费与免责范围"],["Metered peak and tariff year","计费峰值与适用年度"]],
+    ["https://www.acm.nl/nl/publicaties/codebesluit-operationalisering-tdtr-tijdsduurgebonden-transportrecht","https://return.energy/news/return-and-vattenfall-sign-long-term-agreement-for-sirius-as-project-reaches-financial-close","https://www.acm.nl/nl/publicaties/tarievenbesluit-tennet-2027"],
+  ),
+  gr: researchProfile(
+    ["Which settlement applies to this unit?","这座电站适用哪套结算规则？"],
+    ["Match the award, licence and settlement group before estimating net support.","先匹配中标轮次、运行许可和结算组，再估算支持净额。"],
+    [["Award and licence","中标文件与运行许可"],["Group reference and recovery","组内参考收入与返还"],["Unsubsidised grid offer","无补贴项目接网要约"]],
+    ["https://www.raaey.gr/energeia/wp-content/uploads/2025/10/%CE%A8%CE%97%CE%918%CE%99%CE%94%CE%9E-989.pdf#page=16","https://www.ceer.eu/wp-content/uploads/2026/02/National-Report-2025_Greece.pdf#page=85","https://ypen.gov.gr/epitachynetai-i-anaptyxi-tis-apothikefsis-energeias-anoigei-o-dromos-gia-erga-ischyos-4-700-mw/"],
+  ),
+  pt: researchProfile(
+    ["What is one usable hour of access worth?","一小时可用接网权值多少钱？"],
+    ["Price the bid only after simulating both directions and checking the guarantee release.","模拟双向限制、核实保函释放后再评估接网出价。"],
+    [["Lot and permitted power","标段与允许功率"],["Bid payment and security release","价款支付与担保释放"],["Portuguese settlement series","葡萄牙本区结算序列"]],
+    ["https://www.omip.pt/sites/default/files/2026-10/programa-do-procedimento_armazenamento-autonomo.pdf#page=35","https://www.omip.pt/pt/leilao-de-armazenamento-autonomo","https://www.omie.es/sites/default/files/2025-09/formato_ficheros_inf_pub_137_1.pdf"],
+  ),
+  cl: researchProfile(
+    ["What does a fifth hour earn at this bus?","在这条母线上，第五小时能多赚多少？"],
+    ["Reconcile initial power, final sufficiency payments and the extra hour of trading.","将初始功率、最终充裕性结算和新增一小时交易分开核算。"],
+    [["Settlement bus and loss factors","结算母线与损耗系数"],["Final recognised capacity","最终认定容量"],["Currency and contract coverage","币种与合同覆盖期"]],
+    ["https://www.bcn.cl/leychile/navegar?idNorma=1204012","https://www.coordinador.cl/costos-marginales/","https://www.cne.cl/wp-content/uploads/2026/11/RMensual_v202611.pdf"],
+  ),
   sa: profile({
     reviewDate: '2026-10-29',
     confidenceScore: 3,
@@ -331,10 +370,12 @@ export function validateDecisionProfiles(marketIds){
   for (const id of marketIds || Object.keys(MARKET_DECISION_PROFILES)){
     const item = MARKET_DECISION_PROFILES[id];
     if (!item){ problems.push(id + ': profile missing'); continue; }
-    if (!Number.isInteger(item.confidenceScore) || item.confidenceScore < 0 || item.confidenceScore > 10){
+    if (item.researchOnly) {
+      if (item.confidenceScore !== null || item.consensus?.status !== 'pending') problems.push(id + ': ungraded research must remain pending');
+    } else if (!Number.isInteger(item.confidenceScore) || item.confidenceScore < 0 || item.confidenceScore > 10){
       problems.push(id + ': confidenceScore must be 0-10');
     }
-    if (!['aligned', 'more_bullish', 'more_bearish', 'stale'].includes(item.consensus?.status)){
+    if (!item.researchOnly && !['aligned', 'more_bullish', 'more_bearish', 'stale'].includes(item.consensus?.status)){
       problems.push(id + ': invalid consensus status');
     }
     if (!Array.isArray(item.investmentGate) || item.investmentGate.length === 0){

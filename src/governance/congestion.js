@@ -75,6 +75,14 @@ export const CAPTURE = {
      BALANCING, which requires a dispatch instruction. */
   ZONAL_PRICE: 'zonal-price',
 
+  // Chile settles storage against the marginal cost of its own bus. A
+  // difference between two buses is not a spread one battery can trade.
+  NODAL_PRICE: 'nodal-price',
+
+  // A ranked application can progress to a connection offer. The ranking
+  // itself neither pays the operator nor sets a clearing price for access.
+  CONNECTION_RANKING: 'connection-ranking',
+
   /* The operator is PAID to relieve the constraint, in an auction it can win,
      at a price the buyer publishes by zone. Terna's MACSE is the case this
      exists for: the requirement was set at zero GWh in the North and the whole
@@ -111,6 +119,8 @@ export const CAPTURE_LABEL = {
   [CAPTURE.UNCOMPENSATED]: ['No compensation', '无补偿机制'],
   [CAPTURE.LOSS_FACTOR]: ['Loss factor', '边际损耗系数'],
   [CAPTURE.ZONAL_PRICE]: ['Zonal price', '分区电价'],
+  [CAPTURE.NODAL_PRICE]: ['Nodal price', '节点电价'],
+  [CAPTURE.CONNECTION_RANKING]: ['Connection ranking', '接网排序'],
   [CAPTURE.CONNECTION_MORATORIUM]: ['Connection moratorium', '并网暂停'],
   [CAPTURE.LOCATIONAL_PROCUREMENT]: ['Zonal procurement', '分区采购'],
 };
@@ -133,6 +143,8 @@ export const CAPTURE_FLOW = {
   /* Italy: the zonal settlement price and Terna's zonal procurement both put
      money in the operator's pocket for being on the right side of a boundary. */
   [CAPTURE.ZONAL_PRICE]: 'pays',
+  [CAPTURE.NODAL_PRICE]: 'pays',
+  [CAPTURE.CONNECTION_RANKING]: 'neither',
   [CAPTURE.LOCATIONAL_PROCUREMENT]: 'pays',
   /* Romania: congestion is charged to the developer at the connection auction
      rather than paid to the operator afterwards. */

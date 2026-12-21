@@ -38,3 +38,7 @@ import './fi/gridMapData.js';
 import './ca_on/gridMapData.js';
 import './sa/gridMapData.js';
 import './es/gridMapData.js';
+import './nl/gridMapData.js';
+import './gr/gridMapData.js';
+import './pt/gridMapData.js';
+import './cl/gridMapData.js';

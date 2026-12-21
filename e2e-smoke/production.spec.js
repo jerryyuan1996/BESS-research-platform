@@ -94,7 +94,8 @@ test('the homepage opens the infrastructure fund brief', async ({ page }) => {
   await expect(page.locator('[data-logic],.landing-framework')).toHaveCount(0);
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   await expect(page.locator('.orbit-browse')).toBeEnabled();
-  await expect(page.locator('[data-orbit-pin] span')).toHaveCount(18);
+  await expect(page.locator('[data-orbit-pin] span')).toHaveCount(22);
+  await expect(page.locator('[data-preview-market]')).toHaveCount(22);
   await expect(page.locator('.fund-key b')).toHaveCount(3);
   const {width}=page.viewportSize();
   expect((await page.locator('.orbit-map').boundingBox()).width).toBe(width);

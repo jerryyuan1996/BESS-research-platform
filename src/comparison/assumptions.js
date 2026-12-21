@@ -11,6 +11,9 @@
 
 /** USD per unit of local currency — illustrative mid-rates. */
 export const FX = {
+  // Chilean tax authority, observed pesos per dollar on the existing seed date, 28 July 2026.
+  // https://www.sii.cl/valores_y_fechas/dolar/dolar2026.htm (Julio, day 28)
+  CLP: 1 / 941.93,
   AUD: 0.66,
   GBP: 1.27,
   EUR: 1.08,

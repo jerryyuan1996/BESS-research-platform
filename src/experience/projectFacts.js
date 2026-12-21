@@ -20,6 +20,10 @@ const countries = {
 	ca_on: 'canada',
 	es: 'spain',
 	sa: 'saudi',
+	nl: 'netherlands',
+	gr: 'greece',
+	pt: 'portugal',
+	cl: 'chile',
 };
 export function countryAttrs(id) {
 	const country = countries[id];

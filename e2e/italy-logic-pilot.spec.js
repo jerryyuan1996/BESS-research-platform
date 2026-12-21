@@ -23,7 +23,7 @@ test('one matrix switches views with correct country scopes, units, filtering an
  await expect(page.locator('[data-market-row=sa]')).toHaveCount(1);
  await page.locator('[data-region=all]').click();
  await page.locator('[data-matrix-view=overview]').click();const atlas=page.locator('.market-atlas');
- await expect(atlas.locator('[data-atlas-country]')).toHaveCount(13);
+ await expect(atlas.locator('[data-atlas-country]')).toHaveCount(17);
  await expect(atlas.locator('[data-atlas-country=sa]')).toContainText('暂无可比发电结构');
  await expect(atlas.locator('[data-atlas-country=sa] .atlas-scale .supply')).toHaveCount(0);await expect(page.locator('.ix-matrix-svg')).toHaveCount(0);
  await expect(atlas.locator('[data-battery-id=us]')).toContainText('52');await expect(atlas.locator('[data-battery-id=us-model]')).toHaveCount(0);
@@ -66,7 +66,7 @@ test('Italy logic follows physical constraints, revenue rights, reduced motion a
 test('English country matrix and playback controls keep the selected reading usable',async({page})=>{
  await page.goto('/returns?matrix=overview');await expect(page.locator('.market-atlas')).toBeVisible();
  await page.locator('.ix-language').click();
- const atlas=page.locator('.market-atlas');await expect(atlas).toContainText('13 COUNTRIES / 18 MARKETS');
+ const atlas=page.locator('.market-atlas');await expect(atlas).toContainText('17 COUNTRIES / 22 MARKETS');
  await atlas.locator('[data-atlas-country=ca] .atlas-country-select').click();await expect(atlas.locator('.atlas-insight')).toContainText('Canada');
  await atlas.locator('[data-atlas-country=ca] .source-popup-trigger').click();await expect(page.locator('.source-popup')).toContainText('Statistics Canada');await page.keyboard.press('Escape');
  await page.goto(`/markets/italy?view=story&chapter=system&shot=public-en-${PUBLIC_VERSION.replace('.','-')}-system`);

@@ -23,12 +23,12 @@ export const REGIONS = {
 	europe: ['Europe', '欧洲'],
 	mea: ['Middle East', '中东'],
 	apac: ['Asia Pacific', '亚太'],
-	americas: ['North America', '北美'],
+	americas: ['Americas', '美洲'],
 };
 export const snapshotDate = HOME_BRIEFING.on;
 export function regionFor(market) {
 	const currency = market.manifest.currency;
-	return ['USD', 'CAD'].includes(currency)
+	return ['USD', 'CAD', 'CLP'].includes(currency)
 		? 'americas'
 		: ['AUD', 'JPY'].includes(currency)
 			? 'apac'

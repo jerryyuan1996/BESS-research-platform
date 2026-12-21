@@ -69,6 +69,26 @@ const risks = {
 		['Congestion can restrict discharge at the hours of highest value.', '网络拥堵可能限制高价时段放电。'],
 		['More storage competing in evening peaks can compress trading margins.', '储能集中在晚高峰放电，可能压缩交易利润。'],
 	],
+	nl: [
+		["The network can restrict charging in the cheapest hours.","最便宜的充电时段可能恰好受电网限制。"],
+		["A toller may pass availability deductions to the owner.","包租方可能将可用率扣款转给业主。"],
+		["Peak charges can absorb the benefit of a lower network tariff.","实测峰值费用可能抵消较低网费的好处。"],
+	],
+	gr: [
+		["A ranking can expire before a firm grid offer arrives.","排队名次可能在取得正式接网要约前失效。"],
+		["High reference earnings can trigger repayment.","参考收入上升可能触发返还。"],
+		["A plant can earn less than the group used for settlement.","本项目实收可能低于结算采用的同组参考收入。"],
+	],
+	pt: [
+		["Winning access creates a payment obligation for the bidder.","中标后，竞买人要承担接入价款。"],
+		["A short restriction during the evening peak can erase most of a day’s margin.","晚高峰短时限用就可能抹去当天大部分毛利。"],
+		["Portuguese prices can separate from Spanish prices in critical hours.","关键时段葡萄牙电价可能与西班牙分离。"],
+	],
+	cl: [
+		["Northern charging prices and central sales prices may belong to different buses.","北部充电价与中部售电价可能来自不同结算母线。"],
+		["New transmission can narrow the daily spread.","输电扩容可能压缩日内价差。"],
+		["The initial duration factor does not fix the final capacity payment.","初始时长系数无法锁定最终容量收入。"],
+	],
 	sa: [
 		['Service payments depend on the availability tests in the contract.', '未达到合同可用率要求时，服务费可能被扣减。'],
 		['Frequent dispatch can increase battery wear and replacement costs.', '频繁调度可能加快电池衰减并增加更换成本。'],

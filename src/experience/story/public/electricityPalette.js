@@ -10,6 +10,8 @@ export const GEN = {
 	other: { label: ['Other generation', '其他发电'], color: '#c2c3ba' },
 };
 export const USE = {
+	regulated: { label: ['Regulated customers', '受监管客户'], color: '#538da7' },
+	free: { label: ['Free-price customers', '自由议价客户'], color: '#b48547' },
 	industry: { label: ['Industry', '工业'], color: '#406954' },
 	households: { label: ['Households', '居民'], color: '#bca56f' },
 	services: { label: ['Services & public sector', '服务及公共部门'], color: '#79a0ab' },

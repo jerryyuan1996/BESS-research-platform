@@ -41,7 +41,13 @@ export const STRONG_TERMS = {
   fi:          [w('\\bFinland\\b'), w('\\bFinnish\\b'), w('\\bFingrid\\b'), w('\\bOlkiluoto\\b')],
   ca_on:       [w('\\bOntario\\b'), w('\\bIESO\\b'), w('\\bLT2\\b'), w('\\bHydro One\\b')],
   sa:          [w('\\bSaudi\\b'), w('\\bSPPC\\b'), w('Saudi Power Procurement'), w('\\bNational Grid SA\\b')],
-  es:          [w('\\bSpain\\b'), w('\\bSpanish\\b'), w('\\bRed Eléctrica\\b'), w('\\bOMIE\\b'), w('\\bMITECO\\b')],
+  nl:          [w('\\bNetherlands\\b'), w('\\bDutch\\b'), w('\\bNederland(?:se?)?\\b'), w('荷兰')],
+  gr:          [w('\\bGreece\\b'), w('\\bGreek\\b'), w('\\bHEnEx\\b'), w('\\bADMIE\\b'), w('Ελλάδα'), w('希腊')],
+  cl:          [w('\\bChile(?:an|n[ao]s?)?\\b'), w('\\bCoordinador El[eé]ctrico Nacional\\b'), w('智利')],
+  // OMIE covers both Iberian bidding zones. Look for a country or a local authority.
+  pt:          [w('\\bPortugal\\b'), w('\\bPortuguese\\b'), w('\\bPortugu[eê]s(?:a|es|as)?\\b'), w('\\bERSE\\b'), w('葡萄牙')],
+  // Lower-case "red eléctrica" is a generic power grid in Spanish-language news.
+  es:          [w('西班牙'), w('\\bEspaña\\b'), w('\\bSpain\\b'), w('\\bSpanish\\b'), /\bRed Eléctrica\b/, w('\\bMITECO\\b')],
 };
 
 /** A country-level term, and the markets it stands for when no strong term placed the headline. */
@@ -52,7 +58,7 @@ export const WEAK_GROUPS = [
 
 /**
  * The markets a headline is about, in id order. Empty when it names none of
- * them — a headline about El Salvador or Greece reaches no briefing.
+ * them — a headline about El Salvador or Uruguay reaches no briefing.
  */
 export function tagHeadline(item){
   const text = `${item?.title || ''} ${item?.summary || ''}`;

@@ -61,9 +61,13 @@ import caOn from './ca_on/index.js';
    unpublished. */
 import sa from './sa/index.js';
 import es from './es/index.js';
+import nl from './nl/index.js';
+import gr from './gr/index.js';
+import pt from './pt/index.js';
+import cl from './cl/index.js';
 import { applySponsorAssumptions } from '../comparison/sponsorAssumptions.js';
 
-const registeredMarkets = [wa, nem, gb, de, it, ie, ro, pl, jpTokyo, jpKyushu, jpHokkaido, pjm, ercot, caiso, fi, caOn, sa, es];
+const registeredMarkets = [wa, nem, gb, de, it, ie, ro, pl, jpTokyo, jpKyushu, jpHokkaido, pjm, ercot, caiso, fi, caOn, sa, es, nl, gr, pt, cl];
 
 /* Decision metadata is a comparison concern shared by every global component.
    Attach it once at registration without mutating the market module, so detail

@@ -84,8 +84,8 @@ test('unassessed markets provide source links without fabricated grades', async 
   await page.goto('/scout');
   await expect(page.locator('.sc-method summary')).toBeVisible();
   const empty = page.locator('.sc-empty');
-  await expect(empty).toHaveCount(6);
-  await expect(empty.locator('a[href^="https://"]')).toHaveCount(6);
+  await expect(empty).toHaveCount(4);
+  await expect(empty.locator('a[href^="https://"]')).toHaveCount(4);
   await expect(empty.locator('.sc-grades')).toHaveCount(0);
   await page.locator('.ix-language').click();
   await expect(page.locator('.sc-method summary')).toContainText('初筛卡');

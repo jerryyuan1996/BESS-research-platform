@@ -7,8 +7,8 @@ import {countryForMarket,countryIndicators} from '../src/experience/story/public
 const sum = object => Object.values(object).reduce((a,b)=>a+b,0);
 const close = (a,b,tolerance=.0002) => assert.ok(Math.abs(a-b)<=tolerance,`${a} != ${b}`);
 
-test('all eighteen markets map once to thirteen dated, sourced country contexts',()=>{
-  assert.equal(data.countries.length,13);
+test('all twenty-two markets map once to seventeen dated, sourced country contexts',()=>{
+  assert.equal(data.countries.length,17);
   assert.deepEqual(data.countries.flatMap(c=>c.markets).sort(),marketIds().sort());
   for(const c of data.countries){
     assert.equal(c.name.length,2);assert.equal(c.scope.length,2);assert.ok(c.period.includes('2024'));

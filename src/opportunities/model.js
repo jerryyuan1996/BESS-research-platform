@@ -41,6 +41,8 @@ export function compareOpportunity(market, opportunity, investor, play = null, v
   if (!ARCHETYPES[investor]?.entersAt.includes(stage) || stage === 'operating')
     return fail('Choose an eligible pre-operation entry stage.', '请选择符合条件的投运前进入阶段。');
   if (opportunity.market !== market.manifest.id) return fail('Market mismatch.', '市场不匹配。');
+  if (opportunity.researchOnly || market.comparison.researchOnly)
+    return fail(...market.comparison.refinement.currentUpdate);
   if (opportunity.kind === 'small' && !(Number.isFinite(opportunity.hours) && opportunity.hours > 0))
     return fail('A small route must declare its own duration', '小型路径须声明自身的储能时长');
   const distribution = opportunity.distribution && Object.fromEntries(

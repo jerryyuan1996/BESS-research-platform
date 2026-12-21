@@ -118,6 +118,118 @@ const connectionSteps = (a, b, c) => [
 ];
 
 export const SYSTEMS = {
+	nl: system(
+		'connection', ["A leased battery still needs permission to charge","签了包租合同，低价时能充电吗？"],
+		["Offshore wind","海上风电"], ["Timed access","分时接网"], ["Evening call","晚间调用"],
+		connectionSteps(
+			[
+				["A windy hour can fill the local network.","大风时段也可能遇到局部拥堵。"],
+				["Locate both sides of the connection before assigning a national trading spread to it.","先查清接入点的充电与放电上限，再看全国价差有多少能做。"],
+				["Ask for separate import and export limits.","分别索取取电和送电限额。"],
+			],
+			[
+				["The annual percentage hides the clock.","年度可用比例掩盖了具体时段。"],
+				["A time-limited right guarantees full transport for at least 85% of the year. The curtailed hours can cluster around cheap energy.","时长型输电权保证每年至少85%的时间可用全额容量。受限时段可能集中在电价最低的时候。"],
+				["Replay actual notices against the charging order.","按真实限用通知重放充电指令。"],
+			],
+			[
+				["Trace a missed call back to the contract.","少交一次电，谁承担损失？"],
+				["If recharge is blocked, check whether the toller still pays the fixed fee and whether the owner faces deductions.","一旦补电受阻，查清承租方是否照付固定费用、业主是否面临扣款。"],
+				["Reconcile the metered peak and outage exclusions.","核对计费峰值及限用免责条款。"],
+			],
+		),
+		["LOGIC-NL-ACCESS","LOGIC-NL-TOLL","LOGIC-NL-TARIFF"],
+		{ condition: {
+			try: ["Block the cheapest charging window","移除最低价充电时段"],
+			restore: ['Restore the original schedule', '恢复原调度计划'],
+			alert: ["The battery may miss a later dispatch call. The grid notice and the toll agreement determine whether the owner still earns rent.","电池可能无法在下一次调用时交足电量。业主能否照收租金，取决于电网通知及包租合同。"],
+			check: ["Match the notice to the exact hours excluded from the availability test.","逐时核对限用通知和可用率测试的免责时段。"],
+		} },
+	),
+	gr: system(
+		'shift', ["Two batteries can earn the same spread and keep different amounts","两座电站赚到相同价差，最终能留下多少？"],
+		["Solar surplus","光伏富余"], ["Daytime charge","日间充电"], ["Evening sales","晚间售电"],
+		shiftSteps(
+			[
+				["Start with the actual site.","先认准场站。"],
+				["Match the operating licence to its award round. A ranked application for an unsubsidised connection is a separate route.","先把运行许可与中标轮次匹配。无补贴接网排序走另一条路径。"],
+				["Keep the two cases separate.","两类项目分开建账。"],
+			],
+			[
+				["Store one afternoon’s surplus.","储存午后的富余电量。"],
+				["Compare the same available MW over two and four hours. Allow for charge limits and energy held for reserves.","用同样的可用功率比较两小时和四小时，扣除充电限制及为备用保留的电量。"],
+				["Use delivered MWh for the comparison.","按实际交付电量比较。"],
+			],
+			[
+				["Reconcile earnings after discharge.","放电后再核对结算单。"],
+				["An awarded site may receive a top-up or owe money back against group reference revenue. Its own earnings may differ.","获支持项目按组内参考收入结算，可能获补也可能返还。本站实收可能与参考值不同。"],
+				["Test the gap to the group before financing.","融资前测试本站和组内参考值的偏差。"],
+			],
+		),
+		["LOGIC-GR-AWARD","LOGIC-GR-SETTLE","LOGIC-GR-QUEUE"],
+		{ condition: {
+			try: ["Limit this plant’s evening export","限制本站晚间送出"],
+			restore: ['Restore the original schedule', '恢复原调度计划'],
+			alert: ["Lost sales lower this plant’s earnings. The settlement group may still have a strong evening, so support need not replace the loss.","本站受限少卖了电，同组其他电站仍可能赚到高价。支持结算未必补回本站损失。"],
+			check: ["Compare the site’s actual sales with the group reference and check relief for instructed restrictions.","对照本站实收与组内参考收益，检查调度限用能否获得豁免。"],
+		} },
+	),
+	pt: system(
+		'connection', ["What did the bidder buy at the substation?","竞买人在变电站买到了什么？"],
+		["Solar hours","光伏时段"], ["Access lot","接入标段"], ["Portuguese bids","葡萄牙本区报价"],
+		connectionSteps(
+			[
+				["Locate the lot.","先找到标段。"],
+				["A bidder pays for network capacity. Check the winning MVA against the permitted injection MW and the duration requirement.","竞买人支付接入价款。把中标兆伏安与允许注入的兆瓦数和时长要求逐一核对。"],
+				["Do not count the bid as income.","接入出价列入成本。"],
+			],
+			[
+				["Remove restricted intervals.","扣掉受限时段。"],
+				["Combine restrictions in both directions under the tender’s equivalent-hour rule. Their timing determines the economic loss.","按招标的等效小时规则合计双向限制。限制落在哪些时段，决定实际损失。"],
+				["Test the loss of a cheap charging interval.","测试错过低价充电窗口的影响。"],
+			],
+			[
+				["Settle the remaining cycle locally.","剩余循环按本区价格结算。"],
+				["Pair permitted imports and exports with the Portuguese price series. A different Spanish price can change the sign of a trade.","按葡萄牙价格序列匹配可执行的充放电时段。西班牙的分区价格差异可能让一笔交易盈亏反转。"],
+				["Deduct the access price separately.","单独扣除接入价款。"],
+			],
+		),
+		["LOGIC-PT-LOT","LOGIC-PT-LIMIT","LOGIC-PT-ZONE"],
+		{ condition: {
+			try: ["Lose the midday import window","午间充电受限"],
+			restore: ['Restore the original schedule', '恢复原调度计划'],
+			alert: ["The same number of restricted hours can cost more when they remove the cheapest charge. The access payment is still due.","相同的受限时数，若挤掉最低价充电窗口，损失会更大。接入价款仍须支付。"],
+			check: ["Replay the lot’s two-way restrictions against Portuguese prices, then deduct the access cost once.","按葡萄牙本区价格重放标段双向限制，接入价款只扣一次。"],
+		} },
+	),
+	cl: system(
+		'shift', ["One battery settles at one bus","同一座电池按哪条母线的价格结算？"],
+		["Northern solar","北部光伏"], ["Local bus","当地母线"], ["Evening dispatch","晚间调度"],
+		shiftSteps(
+			[
+				["Choose the settlement bus first.","先选定结算母线。"],
+				["A low northern price and a high central price at the same time describe a network constraint. A stationary battery moves energy through time.","同一时刻北低中高的价格反映输电约束。固定式电池能搬移的是同一地点不同时段的电量。"],
+				["Keep the bus fixed when comparing hours.","比较不同时段时固定母线。"],
+			],
+			[
+				["Replay the same bus after sunset.","日落后再看同一条母线。"],
+				["Apply losses to the measured charging volume and check dispatch eligibility before valuing evening injection.","按计量充电量扣除损耗，确认调度资格后再计晚间注入价值。"],
+				["Stress the spread after transmission expands.","测试输电扩容后的价差。"],
+			],
+			[
+				["Separate the fifth hour from the first four.","把第五小时拆开看。"],
+				["Under the transitional schedule the initial power factor rises from 98% at four hours to 100% at five. The additional energy needs its own trading case.","过渡表中，四小时到五小时的初始功率系数从98%升至100%。多出来的电量还要单独检验交易价值。"],
+				["Reconcile final accredited power before pricing.","定价前核对最终认定功率。"],
+			],
+		),
+		["LOGIC-CL-BUS","LOGIC-CL-POWER","LOGIC-CL-NODES"],
+		{ condition: {
+			try: ["Restrict northern discharge","限制北部放电"],
+			restore: ['Restore the original schedule', '恢复原调度计划'],
+			alert: ["A high price near Santiago does not pay for energy stranded in the north. The project needs a dispatch instruction and a settlement price at its own bus.","圣地亚哥附近的高价无法兑现北部受限的电量。要核对本站调度指令和当地母线结算价。"],
+			check: ["Separate lost MWh from the final recognised capacity and check both statements.","将损失的电量与最终认定功率分列，分别核对结算单。"],
+		} },
+	),
 	wa: system(
 		'adequacy',
 		['An island grid needs energy after the rooftop-solar peak.', '孤岛电网，需要在屋顶光伏退场后仍有电可用。'],
@@ -283,6 +395,12 @@ export const SYSTEMS = {
 			],
 		),
 		['SRC-DE-01', 'SRC-DE-03', 'SRC-DE-05', 'SRC-DE-17'],
+		{ condition: {
+			try: ["Restrict discharge at the site","限制本站放电"],
+			restore: ['Restore the original schedule', '恢复原调度计划'],
+			alert: ["The wholesale price still rises, but the battery cannot deliver the scheduled volume. A congestion payment requires its own settlement record.","批发电价仍然上升，本站却交不出计划电量。拥堵补偿需要单独的结算记录。"],
+			check: ["Compare the metered export, trading schedule and network instruction for the same interval.","将同一时段的计量送出、交易计划与电网指令逐一比对。"],
+		} },
 	),
 	fi: system(
 		'response',
@@ -705,6 +823,12 @@ export const SYSTEMS = {
 			],
 		),
 		['LOGIC-ES-OMIE', 'LOGIC-ES-REE', 'LOGIC-ES-CAPACITY'],
+		{ condition: {
+			try: ["Miss the evening sale","错过晚间售电"],
+			restore: ['Restore the original schedule', '恢复原调度计划'],
+			alert: ["The battery paid for midday energy but could not export at the peak. A possible future capacity award cannot settle today’s missed sale.","电池已为午间充电付费，却未能在高峰送出。未来可能获得的容量合同无法填补当天损失。"],
+			check: ["Recalculate from the next permitted Spanish sale interval and check any award separately.","从西班牙区下一个允许放电的时段重算，容量中标条件另行核对。"],
+		} },
 	),
 	ca_on: system(
 		'adequacy',
@@ -745,6 +869,12 @@ export const SYSTEMS = {
 			],
 		),
 		['LOGIC-ON-PROCUREMENT', 'LOGIC-ON-CONTRACT'],
+		{ condition: {
+			try: ["Shorten the delivery window","缩短可持续交付时长"],
+			restore: ['Restore the original schedule', '恢复原调度计划'],
+			alert: ["An early energy sale depletes the battery before the contracted call ends. The last hour can determine how much power the site can promise.","提前卖电可能导致合同调用结束前电量耗尽。最后一小时能否交足，会影响整段可承诺功率。"],
+			check: ["Test usable energy against the entire delivery window after losses and degradation.","扣除损耗与衰减，再按完整交付窗口核验可用电量。"],
+		} },
 	),
 	sa: system(
 		'adequacy',
@@ -890,6 +1020,28 @@ const localTrades = [
 ];
 
 export const ROUTES = {
+	nl: {
+		toll: toll(['Fixed toll', '固定包租'], ['Match grid restrictions to contract exclusions and metered peak charges.', '将电网限用与合同免责条款、实测峰值计费逐项对齐。'], ['LOGIC-NL-TOLL', 'LOGIC-NL-ACCESS', 'LOGIC-NL-TARIFF']),
+	},
+	gr: {
+		support: route('clawback', ['Two-way support', '双向支持结算'], 'MW',
+			['DAPEEP under the award terms', '按中标条款由 DAPEEP 结算'], ['Eligible plant operating under its licence', '按运行许可履约的获支持电站'],
+			['The plant trades under its award obligations.', '电站在中标义务范围内交易。'], ['The target is reconciled with group reference earnings over the support term.', '支持期内按目标收入和组内参考收益结算。'],
+			['Actual market income plus top-ups less repayments and costs', '市场实收加补足款，减返还款与成本'],
+			['Check the ten-year clock from the operating licence and the exact award group.', '按运行许可核对十年起算日及具体中标组别。'], ['LOGIC-GR-AWARD', 'LOGIC-GR-SETTLE']),
+		merchant: trading(['Unsubsidised trading', '无补贴交易'], ['Market counterparties', '市场交易对手方'], ['Dispatch within the grid offer', '按接网要约限制调度'], ['Verify the signed offer before assuming access.', '核实签署的接网要约后再确认接入权。'], ['LOGIC-GR-QUEUE']),
+	},
+	pt: {
+		merchant: trading(['Portuguese zone trading', '葡萄牙分区交易'], ['Iberian market counterparties', '伊比利亚市场交易对手方'], ['Operate inside the awarded access envelope.', '在获配接入范围内运行。'], ['Pay for access separately and rerun both directional limits.', '单列接入成本，按双向限制重算。'], ['LOGIC-PT-LOT', 'LOGIC-PT-LIMIT', 'LOGIC-PT-ZONE']),
+	},
+	cl: {
+		merchant: trading(['Local energy balance', '节点电量结算'], ['Participants in the system energy balance', '系统电量结算参与方'], ['Meter withdrawals and injections at the settlement bus.', '按结算母线计量取电与注入。'], ['Reconcile dispatch and losses interval by interval.', '逐时段核对调度和损耗。'], ['LOGIC-CL-BUS', 'LOGIC-CL-NODES']),
+		capacity: route('capacity', ['Sufficiency power', '充裕性功率'], 'MW',
+			['Participants in the capacity balance', '容量平衡结算参与方'], ['Accredited dependable power', '经认定的可靠功率'],
+			['The published method determines the initial power input.', '按公布办法计算初始功率。'], ['Final power transfers follow the system calculation.', '按系统最终核算的功率结算。'],
+			['Credited power payment less settlement adjustments', '认定功率应收款扣除结算调整'],
+			['Check the applicable year, final MW and nodal price before valuing the fifth hour.', '评估第五小时之前先核对适用年度、最终兆瓦数和节点功率价格。'], ['LOGIC-CL-POWER']),
+	},
 	wa: {
 		capacity: route(
 			'capacity',

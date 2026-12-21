@@ -107,7 +107,7 @@ function scaleRange(range, quoted){
 
 /** Returns a registry entry carrying the sponsor's executable cost basis. */
 export function applySponsorAssumptions(market){
-  if (!market?.comparison?.economics) return market;
+  if (!market?.comparison?.economics || market.comparison.researchOnly) return market;
   const comparison = market.comparison;
   const economics = comparison.economics;
   return {

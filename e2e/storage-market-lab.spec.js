@@ -81,7 +81,7 @@ test('each market opens a local dispatch case with a working return path and exp
 	await page.goto('/storage.html?market=wa');
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 	const picker = page.locator('#desk');
-	await expect(picker.locator('option')).toHaveCount(18);
+	await expect(picker.locator('option')).toHaveCount(22);
 	const keys = await picker.locator('option').evaluateAll((options) => options.map((e) => e.value));
 	for (const id of keys) {
 		await picker.selectOption(id);
