@@ -22,7 +22,7 @@ test('every market has a bilingual causal chain with resolvable source evidence'
   }
   assert.equal(physicalState(s,2,true),'constrained');assert.notEqual(physicalState(s,2,false),'constrained');
  }
- assert.equal(new Set(Object.values(SYSTEMS).map(s=>s.title[1])).size,17);
+ assert.equal(new Set(Object.values(SYSTEMS).map(s=>s.title[1])).size,21);
 });
 test('mechanisms preserve the differences that change investment logic',()=>{
  assert.equal(SYSTEMS.fi.kind,'response');assert.equal(SYSTEMS.pjm.kind,'adequacy');assert.equal(SYSTEMS.jp_hokkaido.kind,'connection');
@@ -34,7 +34,7 @@ test('mechanisms preserve the differences that change investment logic',()=>{
 });
 test('all original story content is assigned exactly once in the integrated reader',async()=>{
  let count=0;
- for(const id of marketIds().filter(id=>!['sa','es','ca_on'].includes(id))){
+ for(const id of marketIds().filter(id=>!['sa','es','ca_on','nl','gr','pt','cl'].includes(id))){
   const owner=id.startsWith('jp_')?'jp':id,m=await import('../src/markets/'+owner+'/story.js');
   const story=m.story||m.composeStory(id),shots=[story.opening,...story.chapters.flatMap(c=>c.shots)];
   assert.equal(new Set(shots.map(s=>s.id)).size,shots.length);

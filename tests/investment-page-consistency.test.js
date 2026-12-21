@@ -92,7 +92,7 @@ test('the German existing-node build cut is the same for every investor',()=>{
 });
 
 test('every opportunity country watermark is a local SVG asset',()=>{
-  for(const country of ['australia','germany','britain','ireland','romania','poland','japan','usa','finland','italy','canada']){
+  for(const country of ['australia','germany','britain','ireland','romania','poland','japan','usa','finland','italy','canada','saudi','spain','netherlands','greece','portugal','chile']){
     const text=fs.readFileSync('public/country-maps/'+country+'.svg','utf8');
     assert.match(text,/<svg[^>]*viewBox="0 0 300 300"/);
     assert.match(text,/<path fill=/);

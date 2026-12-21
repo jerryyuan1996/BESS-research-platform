@@ -214,6 +214,50 @@ const focus = {
     text: ['Toronto draws power from Bruce, Niagara and the southwest. Check how constraints on these transfers affect the site’s local price.',
       '多伦多从布鲁斯、尼亚加拉和西南部受电。先查这些通道受限时，项目节点电价如何变化。'],
   },
+  nl: {
+    places: [[[4.9,52.37],"Amsterdam","阿姆斯特丹"],[[4.48,51.92],"Rotterdam","鹿特丹"],[[6.57,53.22],"Groningen","格罗宁根"],[[5.12,52.09],"Utrecht","乌得勒支"],[[5.48,51.44],"Eindhoven","埃因霍温"],[[6.9,53.14],"Meeden","梅登"]],
+    paths: [
+      [[6.57,53.22],[6.9,53.14],[6.1,52.5],[5.12,52.09],[4.9,52.37]],
+      [[4.9,52.37],[4.6,52.1],[4.48,51.92]],
+      [[4.48,51.92],[4.8,51.6],[5.48,51.44],[5.9,51.2]],
+    ],
+    source: ['ACM · Transport tariffs', 'ACM · 输电费率'],
+    url: 'https://www.acm.nl/nl/publicaties/tarievenbesluit-tennet-2027',
+    text: ["Network tariffs distinguish contracted capacity from measured peak use. Check the connection voltage and the tariff year together.","电网费用区分合同容量和实测峰值。核对接入电压和适用费率年度。"],
+  },
+  gr: {
+    places: [[[23.73,37.98],"Athens","雅典"],[[22.94,40.64],"Thessaloniki","塞萨洛尼基"],[[21.73,38.25],"Patras","帕特雷"],[[22.42,39.64],"Larissa","拉里萨"],[[21.68,40.51],"Ptolemaida","托勒迈达"],[[21.68,40.69],"Amyntaio","阿明泰奥"]],
+    paths: [
+      [[22.94,40.64],[22.42,39.64],[22.45,38.9],[23.73,37.98]],
+      [[21.68,40.69],[21.68,40.51],[21.78,40.28],[22.42,39.64]],
+      [[23.73,37.98],[22.9,37.95],[21.73,38.25]],
+    ],
+    source: ['IPTO · Transmission assets', 'IPTO · 输电资产'],
+    url: 'https://www.admie.gr/en/grid/description/asset-management-data',
+    text: ["The mainland grid includes 400 and 150 kV assets. An island link does not establish local headroom.","大陆电网包含400和150千伏设备。海岛互联不能证明当地有接入余量。"],
+  },
+  pt: {
+    places: [[[-9.14,38.72],"Lisbon","里斯本"],[[-8.61,41.15],"Porto","波尔图"],[[-7.93,37.02],"Faro","法鲁"],[[-8.43,40.21],"Coimbra","科英布拉"],[[-8.93,39.34],"Rio Maior","里奥马约尔"],[[-8.87,37.96],"Sines","锡尼什"]],
+    paths: [
+      [[-8.61,41.15],[-8.43,40.21],[-8.93,39.34],[-9.14,38.72]],
+      [[-9.14,38.72],[-8.87,37.96],[-8.28,37.25],[-7.93,37.02]],
+      [[-8.93,39.34],[-8.35,39.42],[-7.65,39.75]],
+    ],
+    source: ['REN · National transmission network', 'REN · 国家输电网'],
+    url: 'https://www.ren.pt/en-gb/activity/electricity',
+    text: ["The map simplifies mainland transmission links. A tender lot needs a separate check of both operating directions.","地图简化了大陆输电联系。各标段须单独核对充电和放电两个方向的约束。"],
+  },
+  cl: {
+    places: [[[-70.67,-33.45],"Santiago","圣地亚哥"],[[-70.4,-23.65],"Antofagasta","安托法加斯塔"],[[-73.05,-36.83],"Concepción","康塞普西翁"],[[-71.62,-33.05],"Valparaíso","瓦尔帕莱索"],[[-68.93,-22.46],"Calama","卡拉马"],[[-72.94,-41.47],"Puerto Montt","蒙特港"],[[-71.25,-32.88],"Quillota","基约塔"]],
+    paths: [
+      [[-68.93,-22.46],[-70.4,-23.65],[-70.25,-26.4],[-70.34,-27.45],[-71.17,-30.3],[-71.25,-32.88],[-70.67,-33.45]],
+      [[-71.25,-32.88],[-71.62,-33.05]],
+      [[-70.67,-33.45],[-71.65,-35.4],[-73.05,-36.83],[-72.58,-38.74],[-72.94,-41.47]],
+    ],
+    source: ['SEN · Diagnóstico zonal', 'SEN · 分区分析'],
+    url: 'https://www.coordinador.cl/wp-content/uploads/2026/11/Anexo-III-Analisis-del-Diagnostico-Zonal-PET-2027.pdf#page=7',
+    text: ["The north–central axis is schematic. Check flows and marginal costs at the actual settlement bus.","南北主轴为示意。应在实际结算母线核对潮流与边际成本。"],
+  },
   sa: {
     places: [
       [[46.68,24.71],'Riyadh','利雅得'], [[39.19,21.49],'Jeddah','吉达'],

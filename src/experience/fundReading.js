@@ -16,6 +16,10 @@ const checks = {
   'caiso-cap-4h': ['Verify the signed resource adequacy contract, accredited capacity and discharge test before pricing an operating asset.', '收购在运资产前，核实资源充裕度合同、合格容量和持续放电测试结果。'],
 };
 const research = {
+  nl:['Confirm whether grid restrictions excuse a missed call and preserve the lease fee.', '核对电网限用能否免除未履约责任，包租费是否照付。'],
+  gr:['Check the licence date, settlement group and repayment terms for the award.', '核实运行许可起算日、结算组别与中标返还条款。'],
+  pt:['Deduct both the cost of access and the value lost in restricted hours.', '扣除接入价款以及限充限放时段损失。'],
+  cl:['Reconcile one bus and compare the extra trading margin and final power payment from hour five.', '按同一母线结算，核对第五小时新增的交易毛利和最终功率付费。'],
   sa:['Obtain the storage services fee schedule, indexation and availability requirements before estimating returns.', '取得储能服务费率、调价公式和可用率要求后，才能测算回报。'],
   ca_on:['Verify the procurement window, delivery and capacity tests. This is a research case.', '核对招标批次、交付条件和容量测试要求。当前只提供研究测算。'],
   es:['Verify the named grant recipient, payment milestones and grid access for the site.', '核实补助受益人、付款节点和站点的并网权。'],

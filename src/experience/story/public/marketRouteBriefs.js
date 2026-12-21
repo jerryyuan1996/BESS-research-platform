@@ -190,7 +190,54 @@ const SHARED_JP = {
 	},
 };
 
+// Distinguish the party settling the trade from the party bearing price risk.
+const settledTrade = (settler, basis, check) => ({
+	uses: [
+		u(['Charge during a permitted interval', '在获准时段充电'], basis),
+		u(['Deliver against a sale', '按成交电量交付'], check),
+	],
+	parties: [
+		p(SETTLES, settler, basis),
+		p(BUYERS, ['Market participants', '市场参与者'], ['Pay for energy delivered under the market rules.', '按市场规则为交付的电量付费。']),
+		p(BEARS, ['Merchant owner', '市场化项目业主'], ['Bears local price, losses and missed dispatch risk.', '承担当地电价、损耗和未能调度的风险。']),
+	],
+});
+
 export const ROUTE_BRIEFS = {
+	nl: {
+		toll: toll(['Private offtaker', '签约包租方'], ['Check whether restricted import hours excuse a missed call.', '核对取电受限能否免除未履约责任。']),
+	},
+	gr: {
+		support: {
+			uses: [
+				u(['Sell into the market', '参与市场交易'], ['Record actual income at the plant.', '记录本站交易实收。']),
+				u(['Reconcile operating support', '核算运营支持'], ['Apply the reference group and the award formula separately.', '单独套用组内参考收入和中标公式。']),
+			],
+			parties: [
+				p(SETTLES, ['DAPEEP', '结算机构 DAPEEP'], ['Calculates the two-way adjustment.', '核算双向差额。']),
+				p(USES, ['Power market participants', '电力市场参与方'], ['Trade the physical output.', '交易实际输出的电量。']),
+				p(BEARS, ['The awarded plant', '中标电站'], ['Retains the difference between realised and reference earnings.', '承担本站实收与参考收益之间的偏差。']),
+			],
+		},
+		merchant: settledTrade(['Greek market clearing', '希腊市场清算机构'], ['Verify the site’s import limits first.', '先核对本站用电限制。'], ['Leave out all auction support.', '排除招标支持款。']),
+	},
+	pt: {
+		merchant: settledTrade(['Iberian market settlement', '伊比利亚市场结算机构'], ['Use the Portuguese price for the actual interval.', '采用实际时段的葡萄牙分区价。'], ['Confirm the lot permits injection at that time.', '确认标段在该时段允许注入。']),
+	},
+	cl: {
+		merchant: settledTrade(['National system coordinator', '国家电力系统协调机构'], ['Use a single settlement bus.', '固定同一结算母线。'], ['Use metered delivery, including the effect of losses.', '按考虑损耗后的计量交付量结算。']),
+		capacity: {
+			uses: [
+				u(['Accredit power', '认定功率'], ['Apply the duration rule for the relevant year.', '按适用年度的时长规则计算。']),
+				u(['Check dependable output', '核对可靠出力'], ['Reconcile final credited MW with the transfer statement.', '核对最终认定功率及结算单。']),
+			],
+			parties: [
+				p(SETTLES, ['National system coordinator', '国家电力系统协调机构'], ['Calculates power transfers.', '计算功率转移结算。']),
+				p(USES, ['System users', '系统用户'], ['Rely on dependable capacity.', '依赖系统可靠供电。']),
+				p(BEARS, ['Participants with a capacity deficit', '容量缺额方'], ['Settle their net capacity obligation.', '按容量净义务结算。']),
+			],
+		},
+	},
 	wa: {
 		capacity: {
 			uses: [

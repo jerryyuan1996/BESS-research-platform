@@ -9,9 +9,9 @@ import {placeSearch} from '../src/experience/story/place.js';
 import {composeStory,SHARED_SHOTS,JP_CLAIMS} from '../src/markets/jp/story.js';
 import {SCRIPT_APPROVAL_RECORDS} from '../src/experience/story/public/approvalRecords.js';
 
-test('the authorised fifteen share public scope; three unapproved additions stay outside it',()=>{
+test('the authorised fifteen share public scope; research-only additions stay outside it',()=>{
   assert.deepEqual(PUBLIC_MARKET_IDS,PUBLIC_STORY_IDS);
-  for(const id of ['ca_on','sa','es']){assert.equal(publicStoryFor(id),null);assert.equal(PUBLIC_CATALOG[id],undefined);}
+  for(const id of ['ca_on','sa','es','nl','gr','pt','cl']){assert.equal(publicStoryFor(id),null);assert.equal(PUBLIC_CATALOG[id],undefined);}
   assert.equal(STORIES.ercot.released,true,'the analyst-authorised ERCOT original story is released');
   assert.equal(Object.values(STORIES).filter(x=>x.released).length,15,'original release decisions preserved');
 });

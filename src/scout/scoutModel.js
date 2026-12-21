@@ -93,7 +93,7 @@ export function buildScoutPage(data, { on }){
     rows: SCOUT_ROSTER.filter(m => m.region === id).map(m => scoutRow(m, data.cards?.[m.id] ?? null, {
       on, lastPass: data.lastPass?.[m.id] ?? null, graduation: data.graduation?.[m.id] ?? null,
     })),
-  }));
+  })).filter(group => group.rows.length > 0);
   const rows = regions.flatMap(r => r.rows);
   return {
     regions,

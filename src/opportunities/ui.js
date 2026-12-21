@@ -120,7 +120,7 @@ export function smallRoutePanel(row, investor, screen) {
 /** This same workbench is mounted in the overview and the Investment Lab.
  * Input state is session-local; deal prices are not sent to a service or URL. */
 export function opportunityComparison(row, investor, {compact=false,only=null,embedded=false}={}) {
-  const available = opportunitiesFor(row.id).filter(o => !only || only.some(v => v.id === o.id));
+  const available = opportunitiesFor(row.id).filter(o => !o.researchOnly && (!only || only.some(v => v.id === o.id)));
   if (!available.length) return null;
   /* Embedded in the small-route section, the workbench drops its own title and
      thesis (the section carries them) and keeps a separate session state. */

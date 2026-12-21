@@ -7,6 +7,8 @@ import { network } from './lineLight.js';
 import { orbitalFrame as frame, makePlanet } from './planet.js';
 import { opening } from './orbitIntro.js';
 import { placePins, pinText } from './orbitLabels.js';
+import { cities } from './orbitCities.js';
+import { marketTicker } from './orbitTicker.js';
 export { ORBIT_ROWS };
 
 const world = { lon: 30, lat: 31, zoom: 1 };
@@ -36,8 +38,9 @@ function marketDirectory(hero, browse, select, labels) {
 		list,
 	);
 	const regions = [
-		[['Europe', '欧洲'], 'it fi de pl gb ie es ro'],
+		[['Europe', '欧洲'], 'it fi de pl gb ie es ro nl gr pt'],
 		[['North America', '北美洲'], 'caiso ercot pjm ca_on'],
+		[['South America', '南美洲'], 'cl'],
 		[['Asia Pacific & Middle East', '亚太及中东'], 'wa nem jp_tokyo jp_kyushu jp_hokkaido sa'],
 	];
 	const render = () => {
@@ -88,7 +91,7 @@ function marketDirectory(hero, browse, select, labels) {
 	});
 }
 
-export function mountOrbit({ stage, map, browse, foot, select, labels, rows, hero }) {
+export function mountOrbit({ stage, map, browse, foot, select, preview, labels, rows, hero }) {
 	marketDirectory(hero, browse, select, labels);
 	const lang = app.lang;
 	const projection = h('div', { class: 'orbit-projection' });
@@ -122,6 +125,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	let w, hgt, area;
 	const viewport = stage.querySelector('.orbit-window');
 	const events = new AbortController();
+	const pauseTicker = marketTicker(hero, rows, select, preview, events.signal);
 	let intro,
 		marks = true,
 		zoom = 1;
@@ -145,8 +149,9 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	const mark = button('orbit-mark', ['Market labels', '市场标注'], {
 		'aria-pressed': 'true',
 		onclick: () => {
-			marks = !marks;
-			mark.setAttribute('aria-pressed', String(marks));
+			if (focused) showCities = !showCities;
+			else marks = !marks;
+			mark.setAttribute('aria-pressed', String(focused ? showCities : marks));
 			invalidate();
 		},
 	});
@@ -195,21 +200,23 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 			title: name,
 			onclick: () => select(row),
 		});
-		const label = h('span', {}, pinText(row)),
-			line = h('i', { 'aria-hidden': 'true' });
-		pin.append(line, label);
-		return { id: row.id, pin, label, line, p: positions[row.id] };
+		const label = h('span', {}, pinText(row));
+		pin.append(label);
+		return { id: row.id, pin, label, p: positions[row.id] };
 	});
 	const targets = h(
 		'div',
 		{ class: 'orbit-pins' },
 		pins.map((p) => p.pin),
 	);
-	map.append(projection, overlay, sparks, targets);
+	const cityLayer = h('div', { class: 'orbit-cities', hidden: '' });
+	let cityPins = [], showCities = true;
+	map.append(projection, overlay, sparks, targets, cityLayer);
 	targets.addEventListener('focusout', invalidate);
 	targets.addEventListener('pointerout', invalidate);
 	tools.append(h('div', { class: 'orbit-navigation' }, level, mark, less, more, reset, pause, expand));
 	function state() {
+		pauseTicker(stop);
 		pause.textContent = L(stop ? ['Play', '播放'] : ['Pause', '暂停']);
 		pause.setAttribute('aria-pressed', String(stop));
 		pause.setAttribute('aria-label', pause.textContent);
@@ -236,7 +243,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	const resize = new ResizeObserver(() => {
 		measure();
 		if (!w || !hgt) return;
-		for (const p of pins) p.width = 0;
+		for (const p of [...pins, ...cityPins]) p.width = 0;
 		const dpr = Math.min(2, 2800 / w);
 		overlay.width = Math.round(w * dpr);
 		overlay.height = Math.round(hgt * dpr);
@@ -292,21 +299,19 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		const extent = Math.min(area.width * 0.97, area.height * (area.width < 560 ? 0.75 : 0.85));
 		return { lon: shortest(view.lon, lon), lat, zoom: extent / (((span * Math.PI) / 180) * radius) };
 	}
+	// World rotation has its own clock. A market preview never steers the globe.
+	function canSpin() {
+		return planet && !stop && !focused && !flight && !drag && !intro?.active() &&
+			!targets.matches(':hover, :focus-within');
+	}
 	function tick(now) {
 		raf = 0;
 		if (!alive || !visible || !w || !hgt || document.hidden) return;
 		const active = !!(flight || drag || intro?.running());
 		const circulating = !!(focused && grid && !stop && !flight && !sparks.hidden);
-		const animated =
-			circulating ||
-			(planet &&
-				!stop &&
-				!focused &&
-				!intro?.active() &&
-				!drag &&
-				!targets.matches(':focus-within') &&
-				!targets.querySelector('button:hover'));
-		if (!dirty && !active && (!animated || now - last < (circulating ? 32 : planet?.cpu ? 165 : 31))) {
+		const spinning = canSpin();
+		const animated = circulating || spinning;
+		if (!dirty && !active && (!animated || now - last < (spinning && planet.cpu ? 165 : 32))) {
 			if (animated) schedule();
 			return;
 		}
@@ -314,6 +319,7 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		last = now;
 		if (!stop) clock += dt;
 		const shot = intro?.frame(now, !!planet, w, hgt, area);
+		if (!shot && spinning) view.lon = ((view.lon + dt * 1.6 + 540) % 360) - 180;
 		if (!shot && flight) {
 			const { begin, end, start, duration } = flight;
 			const t = clamp((now - start) / duration, 0, 1);
@@ -332,9 +338,10 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 				flight = null;
 				dirty = true;
 			}
-		} else if (!shot && animated && !focused) view.lon = ((view.lon + dt * 0.56 + 540) % 360) - 180;
+		}
 		const cam = frame(shot?.view || view, w, hgt, shot?.area || area);
 		if (!focused || dirty || active) planet?.draw(cam, clock, !!flight || !!drag || (!!shot && intro.running()));
+		const refreshLabels = dirty || active;
 		if (dirty) {
 			ctx.clearRect(0, 0, w, hgt);
 			layer.clearRect(0, 0, w, hgt);
@@ -348,7 +355,9 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		}
 		targets.hidden = !!(focused || flight || !planet || !marks);
 		if (!targets.hidden) placePins(pins, cam);
-		if (flight || animated || intro?.running()) schedule();
+		cityLayer.hidden = !focused || !!flight || !showCities || !!shot;
+		if (!cityLayer.hidden && refreshLabels) placePins(cityPins, cam);
+		if (flight || (illuminate && !stop && !sparks.hidden) || intro?.running() || canSpin()) schedule();
 	}
 	function showGrid(data) {
 		grid = { ...data, coast: shore?.[focused.id] };
@@ -364,7 +373,6 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 		});
 		function updateLayer() {
 			toggleLayer.textContent = L(sparks.hidden ? ['Show grid', '显示电网'] : ['Hide grid', '隐藏电网']);
-			pause.hidden = sparks.hidden;
 			level.hidden = sparks.hidden || !mapped || !data.detailKV;
 		}
 		const name = mapped ? L(['Transmission lines', '输电线路地理分布']) : L(['Schematic corridors', '电网走廊示意']);
@@ -405,9 +413,20 @@ export function mountOrbit({ stage, map, browse, foot, select, labels, rows, her
 	function focus(row) {
 		const token = ++request;
 		focused = row;
+		mark.textContent = row ? L(['City labels', '城市标注']) : L(['Market labels', '市场标注']);
+		mark.setAttribute('aria-label', mark.textContent);
+		mark.setAttribute('aria-pressed', String(row ? showCities : marks));
+		cityLayer.hidden = true;
+		cityPins = (cities[row?.id] || []).map(([lon, lat, en, zh]) => {
+			const label = h('span', {}, L([en, zh]));
+			const line = h('i', { 'aria-hidden': 'true' });
+			const pin = h('div', { class: 'orbit-city', 'data-orbit-city': en }, line, label);
+			return { id: en, pin, label, line, p: { lon, lat } };
+		});
+		cityLayer.replaceChildren(...cityPins.map(c => c.pin));
 		zoom = 1;
 		map.classList.remove('satellite-only');
-		sparks.hidden = overlay.hidden = pause.hidden = false;
+		sparks.hidden = overlay.hidden = false;
 		grid = null;
 		level.hidden = true;
 		drag = null;

@@ -169,9 +169,9 @@ test.describe('touch panning',()=>{
 
 // Keep one continuous visit to all markets per language. Each locale gets its
 // own browser context instead of keeping both sets of maps and dialogs alive.
-for (const locale of ['en','zh']) test(`all eighteen markets expose clean reader copy and same-market research links (${locale})`,async({page})=>{
+for (const locale of ['en','zh']) test(`all registered markets expose clean reader copy and same-market research links (${locale})`,async({page})=>{
   test.setTimeout(240000);
-  const allSlugs={...slugs,ca_on:'ontario',sa:'saudi-arabia',es:'spain'};
+  const allSlugs={...slugs,ca_on:'ontario',sa:'saudi-arabia',es:'spain',nl:'netherlands',gr:'greece',pt:'portugal',cl:'chile'};
   const internal=/G-[12]|sign.off|签核|公共(?:逻辑|解读|迁移|重组)待确认|(?:public|relocation|interpretation) review pending|current review draft|no new Jerry/i;
     await page.addInitScript(language=>sessionStorage.setItem('hub_lang',language),locale);
     let firstMarket=true;

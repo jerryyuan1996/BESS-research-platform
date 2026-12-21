@@ -26,6 +26,10 @@ import { FI_CONGESTION } from './fi/congestion.js';
 import { CA_ON_CONGESTION } from './ca_on/congestion.js';
 import { SA_CONGESTION } from './sa/congestion.js';
 import { ES_CONGESTION } from './es/congestion.js';
+import { NL_CONGESTION } from './nl/congestion.js';
+import { GR_CONGESTION } from './gr/congestion.js';
+import { PT_CONGESTION } from './pt/congestion.js';
+import { CL_CONGESTION } from './cl/congestion.js';
 
 export const CONGESTION_REGISTERS = [
   WA_CONGESTION,
@@ -46,6 +50,10 @@ export const CONGESTION_REGISTERS = [
   CA_ON_CONGESTION,
   SA_CONGESTION,
   ES_CONGESTION,
+  NL_CONGESTION,
+  GR_CONGESTION,
+  PT_CONGESTION,
+  CL_CONGESTION,
 ];
 
 const byMarket = new Map(CONGESTION_REGISTERS.map(r => [r.marketId, r]));

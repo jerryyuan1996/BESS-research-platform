@@ -12,7 +12,7 @@ import {
 } from './helpers/grid-map-validation.js';
 
 test('every allocation dashboard has an investor-grade public-source grid map', () => {
-  assert.equal(allGridMaps().length, 18);
+  assert.equal(allGridMaps().length, 22);
   assert.deepEqual(
     allGridMaps().map(map => map.id),
     [
@@ -20,6 +20,7 @@ test('every allocation dashboard has an investor-grade public-source grid map', 
       'ie-grid-map', 'ro-grid-map', 'pl-grid-map',
       'jp-tokyo-grid-map', 'jp-kyushu-grid-map', 'jp-hokkaido-grid-map',
       'pjm-grid-map', 'ercot-grid-map', 'caiso-grid-map', 'fi-grid-map', 'ca_on-grid-map', 'sa-grid-map', 'es-grid-map',
+      'nl-grid-map', 'gr-grid-map', 'pt-grid-map', 'cl-grid-map',
     ],
   );
   assert.deepEqual(validateGridMapCollection(allGridMaps()), []);

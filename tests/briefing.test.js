@@ -161,7 +161,25 @@ test('a headline is tagged by its terms, a market before its country', () => {
   assert.deepEqual(tag('Terna sets MACSE cap'), ['it']);
   assert.deepEqual(tag('GB Energy backs storage'), ['gb']);
   assert.deepEqual(tag('El Salvador announces 1 GWh battery push'), []);
-  assert.deepEqual(tag('Greek PM inaugurates 790MWh BESS'), []);
+  assert.deepEqual(tag('Greek PM inaugurates 790MWh BESS'), ['gr']);
+  assert.deepEqual(tag('New battery fleet', 'Dutch network access in the Netherlands'), ['nl']);
+  assert.deepEqual(tag('Nederlandse batterijen'), ['nl']);
+  assert.deepEqual(tag('Chilean storage auction'), ['cl']);
+  assert.deepEqual(tag('Chile amplía la red eléctrica'), ['cl']);
+  assert.deepEqual(tag('La red eléctrica chilena'), ['cl']);
+  assert.deepEqual(tag('荷兰与希腊储能', '葡萄牙和智利同步更新'), ['cl', 'gr', 'nl', 'pt']);
+});
+
+test('shared market operators alone do not identify a country in a headline', () => {
+  const tag = (title, summary = '') => tagHeadline({ title, summary });
+  assert.deepEqual(tag('OMIE publishes Iberian day-ahead clearing results'), []);
+  assert.deepEqual(tag('OMIE day-ahead results', 'Portuguese prices turn negative'), ['pt']);
+  assert.deepEqual(tag('OMIE publishes Portugal and Spain volumes'), ['es', 'pt']);
+  assert.deepEqual(tag('OMIE auction in España'), ['es']);
+  assert.deepEqual(tag('OMIE', 'ERSE reviews the auction'), ['pt']);
+  assert.deepEqual(tag('Red Eléctrica updates grid capacity'), ['es']);
+  assert.deepEqual(tag('TenneT publishes offshore transmission plans'), []);
+  assert.deepEqual(tag('TenneT expands the German grid'), ['de']);
 });
 
 /* ---- the data ------------------------------------------------------------------ */

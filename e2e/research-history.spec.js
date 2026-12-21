@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {historySlugs,historyInvestors,expectCompleteHistory} from './helpers/research-history.js';
 import {PUBLIC_VERSION} from '../src/experience/story/public/catalog.js';
 import {expectInvestorLayout,expectCountryOverview} from './helpers/investor-rollout.js';
-const historyOnly=['ca_on','sa','es'];
+const historyOnly=['ca_on','sa','es','nl','gr','pt','cl'];
 test.beforeEach(async({page})=>{await page.route(/^https:\/\//,route=>route.abort());});
 function coverage(){for(const id of historyOnly)test(id+' · existing history for every investor and language',async({page})=>{
   test.setTimeout(180000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -15,9 +15,15 @@ function coverage(){for(const id of historyOnly)test(id+' · existing history fo
     const context=page.locator('.market-overview-context');
     await expect(context).toHaveAttribute('aria-busy','false');
     await expect(context.locator('.market-context-card')).toBeVisible();
-    const bounds=await trigger.boundingBox(),card=await context.boundingBox();
-    expect(bounds.y).toBeGreaterThanOrEqual(card.y+card.height);
-    expect(bounds.y-card.y-card.height).toBeLessThanOrEqual(21);
+    const overview=page.locator('.market-overview');
+    await expect(overview.locator('.market-overview-map')).toHaveAttribute('aria-busy','false');
+    await expect(overview.locator('.public-core-storyline')).toHaveAttribute('aria-busy','false');
+    // Read both edges in one frame so a late layout shift cannot mix two positions.
+    const gap=await overview.evaluate(section =>
+      section.querySelector('.public-story-trigger').getBoundingClientRect().top -
+      section.querySelector('.market-overview-context').getBoundingClientRect().bottom);
+    expect(gap).toBeGreaterThanOrEqual(0);
+    expect(gap).toBeLessThanOrEqual(21);
   await expect(page.locator('#investment-options[data-investor=infraFund]')).toBeVisible();
     await expect(page.locator('#overview [data-date-kind=g1]')).toHaveCount(0);
     await trigger.click();await expectCompleteHistory(page,id,locale);

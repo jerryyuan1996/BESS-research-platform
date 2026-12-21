@@ -92,7 +92,9 @@ const BUDGET = {
   // 1 Dec: defer the data-status page and catalogue until needed. Transfer
   // six KiB of the former entry allowance to the newly lazy dependencies
   // below; the combined allowance falls, while the new landing stays light.
-  entry: 164.5,
+  // Four bilingual registrations add manifests, entry checks and withheld-input explanations.
+  // First 22-market build measured 171.95 KiB including all static imports.
+  entry: 164.5 + 4 * 2.25,
 
   /* THE HOME PAGE'S FIRST VIEW: the entry chunk plus everything the verdict
      board loads — the board itself and the method layer (anchors, investor
@@ -212,6 +214,7 @@ const BUDGET = {
     // never cut content). No other market cap moves.
     ercot: 62.5,
      // The Rule 21 review event brings the measured CAISO payload to 47.11 KiB.
+     nl: 12, gr: 12, pt: 12, cl: 12,
      sa: 16, es: 20, ca_on: 28, fi: 40, caiso: 48, de: 64, pjm: 65, it: 75, ro: 34,
     // R4 Japan sections are now lazy: 86.24 KiB for the dashboard itself,
     // down from 115.51. WA's public tab adapter factors its former monolith
@@ -324,7 +327,9 @@ const BUDGET = {
      were added, for all sixteen dashboards at once; 0.29 of room is left. */
   // 1 Dec: the current-reading mount adds a small shared async boundary, and
   // the entry no longer prepays data-page helpers. Measured 140.92 KiB.
-  sharedTotal: 141.5,
+  // The shared research grid and section renderer are used only after opening a market.
+  // 144.99 KiB measured across 44 chunks, including the new grid factory.
+  sharedTotal: 141.5 + 4,
 
   /* Chunks belonging to one feature, fetched only on that feature's route. */
   features: {
@@ -545,7 +550,7 @@ const BUDGET = {
 
 /** Every registered market must have its own chunk. Thirteen dashboards for
  *  fifteen allocation points — Japan shares one across its three. */
-const EXPECTED_MARKET_CHUNKS = 16;   // 16 since Saudi Arabia and Spain, 2026-10-29
+const EXPECTED_MARKET_CHUNKS = 20;   // 22 markets, three Japanese regions share a dashboard.
 
 /**
  * Shared modules that must live OUTSIDE the entry chunk, identified by a marker
@@ -607,6 +612,9 @@ const MUST_NOT_BE_IN_ENTRY = {
   ca_on: 'ca_on-grid-map',
   sa: 'sa-grid-map',
   es: 'es-grid-map',
+  // The new maps share an id factory. Check one real research passage per dashboard.
+  nl: 'Who bears a grid restriction?', gr: 'What does the operating contract pay?',
+  pt: 'When does the Spanish proxy fail?', cl: 'Can one battery earn a spread between two buses?',
 };
 
 function skipWithoutDist(t){
@@ -745,6 +753,7 @@ test('the entry chunk is within its budget', async (t) => {
      alone; measuring the closure means a chunk Rollup later hoists out of it
      is still counted as part of the first load. */
   const first = closure(entry, byName);
+  t.diagnostic('Entry with all static imports: '+kB(gzipOf(first))+' KiB');
   assert.ok(kB(gzipOf(first)) <= BUDGET.entry,
     `the entry chunk is ${kB(gzipOf(first))} kB gzipped (${kB(entry.raw)} kB raw), over its ` +
     `${BUDGET.entry} kB budget.\n` +
@@ -767,6 +776,12 @@ test('the investment brief\'s first view is within its budget', async (t) => {
   assert.ok(pricing,'the infrastructure fund pricing chunk is required');
   for(const chunk of byName.values()) assert.doesNotMatch(chunk.name,/^(strategic|foreignFirstTimer|developer)-/);
   const first=closure(pricing,byName,new Set(common));
+  // A citation shared with a map must not bring the map's full register into the brief.
+  for (const id of ['nl-meeden','gr-ranking','pt-rio-maior','cl-north-central']) {
+    const owners = [...byName.values()].filter(chunk => chunk.text.includes(id));
+    assert.ok(owners.length && owners.every(chunk => !first.has(chunk)), id+' must load with the map, outside the entry and brief');
+  }
+  t.diagnostic('Brief including the entry: '+kB(gzipOf(first))+' KiB');
   assert.ok(kB(gzipOf(first)) <= BUDGET.home,
     `the investment brief's first view is ${kB(gzipOf(first))} kB gzipped across ${first.size} chunks ` +
     `(${[...first].map(c => c.name).join(', ')}), over its ${BUDGET.home} kB budget.\n` +
@@ -782,8 +797,8 @@ test('the investment brief\'s first view is within its budget', async (t) => {
   const scout = features.get('scout-page');
   assert.ok(scout, 'no scout-page chunk');
   assert.ok(!first.has(scout), 'the scouting page is being loaded with the home page');
-  /* The third marker was REE's terms page until Spain left the roster (2026-10-29). */
-  for (const marker of ['What a scouting card is', 'svk.se/en/', 'acm.nl/en/about-site']){
+  /* The third marker follows an active scout after the Netherlands joined the atlas. */
+  for (const marker of ['What a scouting card is', 'svk.se/en/', 'investbg.government.bg/fdi-screening/']){
     assert.ok(scout.text.includes(marker), `the marker "${marker}" has gone stale`);
     for (const chunk of first) assert.ok(!chunk.text.includes(marker), `${chunk.name}: carries "${marker}", which belongs to the scouting page`);
   }
@@ -938,7 +953,7 @@ test('new market outlook bytes are bounded, owner-specific and absent from the e
     }
     total+=bytes;
   }
-  t.diagnostic(`18 new market records: ${kB(total)} KiB in total, fetched individually`);
+  t.diagnostic(`${graph.outlooks.size} market records: ${kB(total)} KiB in total, fetched individually`);
 });
 
 test('the introductory homepage does not load investment projections or market evidence', async (t) => {

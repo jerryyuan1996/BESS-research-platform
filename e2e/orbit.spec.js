@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion:'reduce' });
 });
 
-test('satellite atlas connects all 18 cases to attributed grids, even after rapid switching', async ({page}) => {
+test('satellite atlas connects all 22 cases to attributed grids, even after rapid switching', async ({page}) => {
   test.setTimeout(180000);
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -14,13 +14,29 @@ test('satellite atlas connects all 18 cases to attributed grids, even after rapi
   const listing=page.locator('[data-orbit-market]');
   await expect(map.locator('[data-projection] canvas')).toBeVisible();
   await menu.click();
-  await expect(listing).toHaveCount(18);
+  await expect(listing).toHaveCount(22);
   const ids=await listing.evaluateAll(buttons=>buttons.map(b=>b.dataset.orbitMarket));
+  expect(ids).toEqual(expect.arrayContaining(['nl', 'gr', 'pt', 'cl']));
   for (const id of ids) {
     const item=page.locator('[data-orbit-market="'+id+'"]');
     const name=await item.locator('span').textContent();
     await item.click();
     await expect(map).toHaveAttribute('data-orbit',id);
+    const cities = map.locator('.orbit-city span:visible');
+    await expect(cities.nth(2)).toBeVisible();
+    // A mask on the whole map also fades cities on the left of a phone.
+    await expect(map).toHaveCSS('mask-image', 'none');
+    const anchor = {nl:'Amsterdam',gr:'Athens',pt:'Lisbon',cl:'Santiago'}[id];
+    if (anchor) await expect(cities.first()).toHaveText(anchor);
+    const bounds = await cities.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
+    for (let i=0; i<bounds.length; i++) {
+      const a = bounds[i];
+      expect(a.left, id).toBeGreaterThanOrEqual(0);
+      expect(a.right, id).toBeLessThanOrEqual(page.viewportSize().width);
+      for (const b of bounds.slice(i+1)) {
+        expect(a.right<=b.left || b.right<=a.left || a.top>=b.bottom || b.top>=a.bottom, id).toBe(true);
+      }
+    }
     const links = page.locator('.orbit-grid-key a');
     await expect(links).toHaveCount(2);
     await expect(links.first()).toHaveAttribute('href',/^https:\/\//);
@@ -33,16 +49,27 @@ test('satellite atlas connects all 18 cases to attributed grids, even after rapi
     await expect(page.locator('.orbit-pause')).toBeVisible();
     await expect(page.locator('.orbit-flow')).toBeVisible();
     await expect(page.locator('#case-check')).not.toContainText(/null|NaN|undefined/);
-    await expect(page.locator('.fund-key')).toHaveCount(id==='sa'?0:1);
+    const unpriced = ['sa','nl','gr','pt','cl'].includes(id);
+    await expect(page.locator('.fund-key')).toHaveCount(unpriced?0:1);
+    await expect(page.locator('.orbit-unpriced')).toHaveCount(unpriced?1:0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width+1);
     await menu.click();
   }
   await page.keyboard.press('Escape');
   await menu.click();
   await page.locator('[data-orbit-market=wa]').click();
+  await expect(page.locator('[data-orbit-city="Perth"] span')).toBeVisible();
+  // The longest toolbar (mapped grid + voltage switch) must leave music reachable.
+  await expect(page.locator('.orbit-level')).toBeVisible();
+  await page.locator('[data-sound]').click({ trial: true });
+  await page.locator('.orbit-mark').click();
+  await expect(page.locator('.orbit-cities')).toBeHidden();
+  await page.locator('.orbit-mark').click();
+  await expect(page.locator('.orbit-cities')).toBeVisible();
   await expect(page.locator('.orbit-grid-key')).toContainText('132 kV+');
   await page.locator('.orbit-layer').click();
   await expect(page.locator('.orbit-flow')).toBeHidden();
+  await expect(page.locator('[data-orbit-city="Perth"] span')).toBeVisible();
   await expect(page.locator('.orbit-level')).toBeHidden();
   await page.locator('.orbit-layer').click();
   await expect(page.locator('.orbit-flow')).toBeVisible();
@@ -55,8 +82,10 @@ test('satellite atlas connects all 18 cases to attributed grids, even after rapi
   await expect(page.locator('.orbit-grid-key')).toContainText('示意');
   await page.reload();
   await expect(page.locator('.orbit-title h1')).toContainText('芬兰');
+  await expect(page.locator('[data-orbit-city="Helsinki"] span')).toHaveText('赫尔辛基');
   await page.locator('.orbit-global').click();
   await expect(page.locator('.orbit-map')).toHaveAttribute('data-orbit','world');
+  await expect(page.locator('.orbit-cities')).toBeHidden();
   expect(new URL(page.url()).searchParams.has('orbit')).toBe(false);
   expect(errors).toEqual([]);
 });
@@ -71,6 +100,7 @@ test('keyboard, canvas fallback and partial line downloads keep the market acces
   await page.route(/it-transmission-380plus\.json/,r=>r.abort());
   await page.goto('/?orbit=it');
   await expect(page.locator('[data-projection=canvas] canvas')).toBeVisible();
+  await expect(page.locator('[data-orbit-city="Rome"] span')).toBeVisible();
   await expect(page.locator('.orbit-grid-key')).toContainText('Schematic');
   await page.locator('.orbit-browse').focus();
   await page.keyboard.press('Enter');

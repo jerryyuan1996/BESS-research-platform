@@ -66,7 +66,7 @@ test('every registered market is on the board, and every one with a view is grad
   assert.deepEqual(new Set(b.rows.map(r => r.market.manifest.id)), new Set(markets.map(m => m.manifest.id)));
   /* Four until plan phase 5 graded the other eleven; Ontario (2026-10-23),
      Saudi Arabia and Spain (2026-10-29) are registered and not yet graded. */
-  assert.deepEqual(UNGRADED, ['ca_on', 'sa', 'es']);
+  assert.deepEqual(UNGRADED, ['ca_on', 'sa', 'es', 'nl', 'gr', 'pt', 'cl']);
   assert.equal(b.gradedCount, markets.length - UNGRADED.length);
   assert.equal(b.ungradedCount, UNGRADED.length);
   for (const r of b.rows) assert.equal(r.graded, hasView(r.market.manifest.id));

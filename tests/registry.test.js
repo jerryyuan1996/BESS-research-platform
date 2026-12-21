@@ -18,13 +18,13 @@ import { supportedStrategies, baseStrategy, STRATEGIES } from '../src/comparison
 import { merchantVintage, firstUncoveredMerchantYear } from '../src/comparison/vintage.js';
 
 test('the registry contains every allocation market', () => {
-  assert.deepEqual(marketIds(), ['wa', 'nem', 'gb', 'de', 'it', 'ie', 'ro', 'pl', 'jp_tokyo', 'jp_kyushu', 'jp_hokkaido', 'pjm', 'ercot', 'caiso', 'fi', 'ca_on', 'sa', 'es']);
+  assert.deepEqual(marketIds(), ['wa', 'nem', 'gb', 'de', 'it', 'ie', 'ro', 'pl', 'jp_tokyo', 'jp_kyushu', 'jp_hokkaido', 'pjm', 'ercot', 'caiso', 'fi', 'ca_on', 'sa', 'es', 'nl', 'gr', 'pt', 'cl']);
 });
 
 test('allocation markets and detail dashboards are counted separately', () => {
   // Three Japan allocation points share one research dashboard.
-  assert.equal(ALLOCATION_MARKETS().length, 18);
-  assert.equal(DETAIL_DASHBOARDS().length, 16);
+  assert.equal(ALLOCATION_MARKETS().length, 22);
+  assert.equal(DETAIL_DASHBOARDS().length, 20);
   const jp = ALLOCATION_MARKETS().filter(m => m.manifest.dashboardId === 'jp');
   assert.equal(jp.length, 3);
   assert.deepEqual(jp.map(m => m.manifest.region), ['tokyo', 'kyushu', 'hokkaido']);
@@ -33,6 +33,23 @@ test('allocation markets and detail dashboards are counted separately', () => {
      checked here any more: since every market loads on demand, `m.dashboard` is
      undefined for all of them, and a Set of three undefineds has size 1 — the
      assertion would pass without testing anything. */
+});
+
+test('research markets retain source gaps across every strategy and cannot acquire a numeric seed by accident', () => {
+  const research = markets.filter(m => m.comparison.researchOnly);
+  assert.deepEqual(research.map(m => m.manifest.id), ['nl', 'gr', 'pt', 'cl']);
+  for (const m of research) {
+    const c = m.comparison;
+    assert.equal(c.refinement.confidenceScore, null);
+    assert.equal(c.refinement.consensus.status, 'pending');
+    assert.equal(engineReadyMarkets().includes(m), false);
+    for (const id of [baseStrategy(m), 'mer', 'cap', 'toll']) assert.ok(runCase(m, id, 5).na, m.manifest.id + '/' + id);
+    for (const field of Object.keys(c.economics.unavailable)) {
+      const invalid = { ...c, economics: { ...c.economics, [field]: 0 } };
+      assert.ok(validateMarket({ ...m, comparison: invalid }).some(x => x.includes(field)), field);
+    }
+    assert.ok(validateMarket({ ...m, comparison: { ...c, engineReady: true } }).length);
+  }
 });
 
 test('the whole registry validates', () => {
@@ -105,7 +122,8 @@ test('capability flags match the economics that back them', () => {
     const capBacking = e.riskClass === 'auction-renewal' ? e.securedContracted : (withheld || e.contracted);
     assert.equal(Boolean(c.capacityMarket), Boolean(capBacking),
       `${m.manifest.id}: capacityMarket flag disagrees with its backing revenue field`);
-    assert.equal(Boolean(c.tolling), Boolean(e.toll),
+    assert.equal(Boolean(c.tolling), Boolean(e.toll || (m.comparison.researchOnly && m.comparison.engineReady === false &&
+      e.toll === null && e.tollYears === null && e.unavailable?.toll && e.unavailable?.tollYears)),
       `${m.manifest.id}: tolling flag disagrees with the presence of a toll`);
   }
 });
@@ -153,7 +171,7 @@ test('base strategies: capacity-backed by default, overridden where a market say
     /* Ontario, 2026-10-23: the LT2 capacity contract, declared explicitly. */
     /* Saudi Arabia and Spain, 2026-10-29: the SPPC Storage Services Agreement
        (declared), and merchant with no capacity award yet. */
-    ['cap', 'ltda', 'cap', 'mer', 'cap', 'cap', 'mer', 'mer', 'ltda', 'ltda', 'ltda', 'cap', 'toll', 'cap', 'toll', 'cap', 'cap', 'mer']);
+    ['cap', 'ltda', 'cap', 'mer', 'cap', 'cap', 'mer', 'mer', 'ltda', 'ltda', 'ltda', 'cap', 'toll', 'cap', 'toll', 'cap', 'cap', 'mer', 'toll', 'mer', 'mer', 'mer']);
 
   // An override is only honoured when the market actually supports the route.
   for (const m of markets){
@@ -177,6 +195,15 @@ test('every market prices both merchant legs at the same declared year', () => {
   for (const m of markets){
     if (!m.comparison.capabilities?.merchant) continue;
     const v = m.comparison.merchantVintage;
+    if (m.comparison.researchOnly) {
+      assert.equal(m.comparison.engineReady, false);
+      assert.equal(v, undefined);
+      for (const field of ['merchGross', 'services']) {
+        assert.equal(m.comparison.economics[field], null);
+        assert.equal(m.comparison.economics.unavailable[field].length, 2);
+      }
+      continue;
+    }
     assert.ok(v, `${m.manifest.id}: no merchant vintage declared`);
     assert.equal(v.year, firstUncoveredMerchantYear(m, baseStrategy(m)),
       `${m.manifest.id}: vintage year disagrees with what its base route leaves exposed`);
@@ -197,7 +224,7 @@ test('a toll-led market prices merchant from the year the toll stops paying', ()
   assert.equal(ercot.comparison.merchantVintage.year, ercot.comparison.economics.tollYears + 1);
 
   for (const m of markets){
-    if (m.manifest.id === 'ercot' || !m.comparison.capabilities?.merchant) continue;
+    if (m.manifest.id === 'ercot' || m.comparison.researchOnly || !m.comparison.capabilities?.merchant) continue;
     assert.equal(m.comparison.merchantVintage.year, 1,
       `${m.manifest.id}: contracted revenue is additive, so merchant is exposed from year 1`);
   }

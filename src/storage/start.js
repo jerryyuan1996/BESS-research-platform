@@ -435,7 +435,7 @@ function more() {
 					'Storage observations can differ in coverage and date. Pins identify countries, not battery sites. Gold marks the selected country, ice blue the others. The night lights are a historical satellite composite. Changes in brightness are illustrative.',
 				),
 			) +
-			p(txt('平台电力统计来源核对日期 ', 'Electricity sources checked ') + sample.checked) +
+			p(txt('平台电力统计来源核对日期 ', 'Electricity sources checked ') + (c.checked || sample.checked)) +
 			c.sources.map(link).join('') +
 			c.batteries.map((r) => h(L(r.n) + ' · ' + L(r.date)) + p(L(r.scope)) + r.sources.map(link).join('')).join('') +
 			p('Natural Earth · world-atlas 110m') +

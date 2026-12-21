@@ -71,11 +71,11 @@ test('NEM history separates the Very Fast FCAS final rule from market commenceme
   assert.equal(source.src.lastChecked,'2026-11-10');
 });
 
-test('all registered histories are covered without asserting three missing original Story approvals',async()=>{
+test('all registered histories are covered without claiming approvals for history-only markets',async()=>{
   assert.deepEqual(Object.keys(PUBLIC_READING_CATALOG).sort(),marketIds().sort());
   assert.equal(Object.keys(contract.owners).length,16);
   assert.equal(Object.values(contract.owners).reduce((n,c)=>n+c.nodes.length,0),90);
-  assert.equal([...PUBLIC_STORY_IDS,...HISTORY_ONLY_IDS].length,18);
+  assert.equal([...PUBLIC_STORY_IDS,...HISTORY_ONLY_IDS].length,22);
   for(const id of marketIds())assert.ok(publicReadingFor(id),id);
   for(const id of HISTORY_ONLY_IDS){
     assert.equal(publicStoryFor(id),null);
@@ -176,12 +176,13 @@ test('shared histories retain live data owners and original number formatters',a
    just counting arrays. Browser tests exercise native layout and interactions. */
 function element(tag){return {nodeType:1,tag,attrs:{},children:[],style:{},setAttribute(k,v){this.attrs[k]=v;},addEventListener(){},append(...children){this.children.push(...children);},get textContent(){return this.children.map(x=>x.textContent??String(x)).join('');}};}
 function descendants(node,predicate){return [node,...(node.children||[]).flatMap(n=>descendants(n,predicate))].filter(predicate);}
-test('actual EN/ZH rendering includes every full field and all original explanations across eighteen routes',async()=>{
+test('actual EN/ZH rendering includes every full field and all explanations across twenty-two routes',async()=>{
   const previous=globalThis.document;
   globalThis.document={createElement:element,createTextNode:text=>({nodeType:3,textContent:String(text)})};
   try{
     for(const lang of ['en','zh']){
       app.lang=lang;let instances=0;
+      const extensions = new Map();
       for(const id of marketIds()){
         const owner=id.startsWith('jp_')?'jp':id,h=await historyFor(owner),index=lang==='en'?0:1;
         const rendered=renderResearchHistory({...h,owner,marketId:id});
@@ -199,7 +200,9 @@ test('actual EN/ZH rendering includes every full field and all original explanat
           (b.blocks||b.cards||[]).forEach(fullText);
           if(b.t==='src')for(const key of ['file','date','cy'])if(b.src[key])assert.ok(rendered.textContent.includes(b.src[key]),id+'/source/'+key);
         }
-        fullText(h);h.cards.forEach(fullText);instances+=actual.length;
+        fullText(h);h.cards.forEach(fullText);
+        if (['nl', 'gr', 'pt', 'cl'].includes(id)) extensions.set(id, actual.length);
+        else instances+=actual.length;
         const authority=[];
         function classifications(block){
           if(block.badges?.length)authority.push(block.badges.map(kind=>badge(kind).textContent).join(''));
@@ -215,6 +218,8 @@ test('actual EN/ZH rendering includes every full field and all original explanat
         }
       }
       assert.equal(instances,104,'Japan national seven shared across three routes');
+      assert.deepEqual(Object.fromEntries(extensions), { nl: 5, gr: 5, pt: 5, cl: 5 },
+        'Four research histories add twenty complete events in ' + lang);
     }
   }finally{globalThis.document=previous;app.lang='en';}
 });

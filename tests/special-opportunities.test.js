@@ -14,11 +14,15 @@ test('every modelled market has a sourced opportunity; scouts remain unpriced',(
   assert.deepEqual(new Set(SPECIAL_OPPORTUNITIES.map(o=>o.market)),new Set(markets.map(m=>m.manifest.id)));
   assert.equal(new Set(SPECIAL_OPPORTUNITIES.map(o=>o.id)).size,SPECIAL_OPPORTUNITIES.length);
   /* Eight until Spain and Saudi Arabia were registered (2026-10-29). */
-  assert.equal(SCOUT_OPPORTUNITIES.length,6);
+  assert.equal(SCOUT_OPPORTUNITIES.length,4);
+  for (const [id] of SCOUT_OPPORTUNITIES) assert.ok(!byId(id), id + ' cannot be covered and scouting simultaneously');
   for(const o of SPECIAL_OPPORTUNITIES){
     assert.match(o.source,/^https:\/\//);
     for(const key of ['label','thesis','conditions','risk'])assert.equal(o[key].length,2);
-    assert.ok(o.months[1]>=o.months[0]);
+    if (o.researchOnly) {
+      assert.equal(byId(o.market).comparison.engineReady, false);
+      assert.equal(o.months, null);
+    } else assert.ok(o.months[1]>=o.months[0]);
   }
 });
 

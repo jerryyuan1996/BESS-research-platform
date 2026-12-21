@@ -35,8 +35,7 @@ function cover({ rows, on, total }) {
 	const browse = action('orbit-browse', ['Explore markets', '探索市场']);
 	browse.setAttribute('aria-haspopup', 'dialog');
 	browse.disabled = true;
-	const marketPicker = action('fund-name', ['Switch market', '切换市场'], '');
-	marketPicker.onclick = () => browse.click();
+	const marketPicker = action('fund-name', ['View on globe', '在地球仪上查看'], '');
 	const lab = h('a', { class: 'orbit-lab' });
 	const title = h(
 		'div',
@@ -82,7 +81,7 @@ function cover({ rows, on, total }) {
 	const values = h('div', { class: 'fund-metrics' });
 	const detail = h(
 		'div',
-		{ class: 'fund-check', id: 'case-check', 'aria-live': 'polite', 'aria-atomic': 'true' },
+		{ class: 'fund-check', id: 'case-check', 'aria-live': 'off', 'aria-atomic': 'true' },
 		h(
 			'div',
 			{ class: 'fund-check-header' },
@@ -110,22 +109,19 @@ function cover({ rows, on, total }) {
 	const step = (dir) => select(catalog[(index + dir + catalog.length) % catalog.length]);
 	previous.onclick = () => step(-1);
 	next.onclick = () => step(1);
+	marketPicker.onclick = () => selected ? browse.click() : select(catalog[index]);
 	const metric = (title, n) => h('div', {}, h('span', {}, L(title)), h('b', {}, n));
-	function select(row, zoom = true) {
-		if (!row) return;
-		const r = rows.find((x) => x.id === row.id) || row;
+	function preview(r) {
 		index = catalog.findIndex((x) => x.id === r.id);
-		selected = zoom ? r : null;
-		heading.textContent = zoom ? L(r.name) : L(overview);
-		hero.classList.toggle('is-focused', zoom);
-		lab.href = '/storage.html?lang=' + app.lang + (zoom ? '&market=' + encodeURIComponent(r.id) : '');
-		lab.textContent = zoom
-			? L(['Trading simulator ↗', '模拟交易策略 ↗'])
-			: L(['Battery dispatch in 3D ↗', '储能交易 3D 演示 ↗']);
-		number.textContent = String(index + 1).padStart(2, '0') + ' / ' + total;
+		detail.classList.toggle('has-transition', !!detail.dataset.preview && detail.dataset.preview !== r.id);
+		detail.dataset.preview = r.id;
+		number.replaceChildren(h('span', {}, String(index + 1).padStart(2, '0') + ' / ' + total));
+		const view = selected ? L(['Switch market', '切换市场']) : L(['View on globe', '在地球仪上查看']);
+		marketPicker.title = view;
+		marketPicker.setAttribute('aria-label', L(r.name) + ' · ' + view);
 		marketPicker.replaceChildren(h('strong', {}, L(r.name)));
-		status.textContent = L(labels[r.call]);
-		design.textContent = L(r.label || ['Research only', '仅作研究']);
+		status.replaceChildren(h('span', {}, L(labels[r.call])));
+		design.replaceChildren(h('span', {}, L(r.label || ['Research only', '仅作研究'])));
 		destination.replaceChildren(
 			link(
 				path(r),
@@ -147,6 +143,19 @@ function cover({ rows, on, total }) {
 					)
 				: h('p', { class: 'orbit-unpriced' }, L(['Insufficient inputs to price this case', '资料不足，暂不测算回报'])),
 		);
+	}
+	function select(row, zoom = true) {
+		if (!row) return;
+		const r = rows.find((x) => x.id === row.id) || row;
+		selected = zoom ? r : null;
+		heading.textContent = zoom ? L(r.name) : L(overview);
+		hero.classList.toggle('is-focused', zoom);
+		lab.href = '/storage.html?lang=' + app.lang + (zoom ? '&market=' + encodeURIComponent(r.id) : '');
+		lab.textContent = zoom
+			? L(['Trading simulator ↗', '模拟交易策略 ↗'])
+			: L(['Battery dispatch in 3D ↗', '储能交易 3D 演示 ↗']);
+		detail.setAttribute('aria-live', zoom ? 'polite' : 'off');
+		preview(r);
 		if (!hero.isConnected) return;
 		const url = new URL(location.href);
 		if (zoom) url.searchParams.set('orbit', r.id);
@@ -159,7 +168,9 @@ function cover({ rows, on, total }) {
 		.then(({ mountOrbit, ORBIT_ROWS }) => {
 			if (!hero.isConnected) return;
 			catalog = [...rows, ...ORBIT_ROWS.filter((r) => !rows.some((x) => x.id === r.id))];
-			globe = mountOrbit({ stage, map, browse, foot, select, labels, rows, hero });
+			globe = mountOrbit({ stage, map, browse, foot, select, labels, rows: catalog, hero,
+				preview: (row) => { if (!selected) preview(row); },
+			});
 			const deepLink = catalog.find((r) => r.id === initial);
 			if (selected || deepLink) select(selected || deepLink);
 		})

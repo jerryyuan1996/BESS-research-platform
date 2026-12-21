@@ -185,11 +185,23 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
     const links=await page.locator('a[href^="/markets/"]').evaluateAll(a=>a.map(x=>x.pathname));
     expect(links.filter(p=>/^\/markets\/[^/]+\/(?!policy$)/.test(p))).toEqual([]);
     const fees=page.locator('#capital-at-risk');
-    if(['ca_on','wa'].includes(id)){
+    if(['ca_on','wa','pt'].includes(id)){
       await expect(fees.locator('[aria-busy=false]')).toBeVisible();
       await expect(fees.locator('button')).toHaveCount(0);
       await fees.locator('summary').first().click();
       await expect(fees.locator('details[open] dd').first()).toBeVisible();
+      if (id === 'pt') {
+        // The tender fixes an application guarantee, while project returns still depend on the award.
+        const { ENTRY_LEDGER } = await import('../src/markets/pt/entryLedger.js');
+        const item = ENTRY_LEDGER.items.find(item => item.id === 'application-security');
+        const security = fees.locator('[data-fee="application-security"]');
+        await expect(security.locator('summary')).toContainText(text(item.label));
+        await expect(security.locator('summary')).toContainText('EUR 500,000');
+        await expect(security.locator('dl')).toContainText(text(['Releasable','可退还或解除']));
+        await expect(security.locator('dl')).toContainText(text(item.lostIf));
+        await expect(security.locator('a')).toHaveAttribute('href',item.evidence[0].url);
+        await expect(page.locator('#investment-options .option-irr').first()).toHaveText(text(['Unpriced','暂未测算']));
+      }
     }else{
       await expect(fees).toHaveCount(0);
       await expect(page.locator('a[href="#capital-at-risk"]')).toHaveCount(0);

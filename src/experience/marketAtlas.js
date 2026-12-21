@@ -103,7 +103,7 @@ function sources(country, unit) {
 				),
 			),
 		),
-		text(['Source review: ' + ELECTRICITY_OVERVIEW.checkedOn, '来源核对：' + ELECTRICITY_OVERVIEW.checkedOn]),
+		text(['Sources checked ' + (country.checkedOn || ELECTRICITY_OVERVIEW.checkedOn), '来源核对日期 ' + (country.checkedOn || ELECTRICITY_OVERVIEW.checkedOn)]),
 	);
 }
 export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUnit } = {}) {
@@ -137,15 +137,15 @@ export function renderMarketAtlas(rows, { selected, onSelect, unit = 'gw', onUni
 				'div',
 				{},
 				h('strong', {}, gen ? pc(gen.share) : '—'),
-				text(gen ? [GEN[gen.key].label[0] + ' · largest generation source', GEN[gen.key].label[1] + ' · 最大发电来源'] : missingMix),
+				text(country.id === 'cl' ? ['Generation outside wind and solar', '风光以外的发电占比'] : gen ? [GEN[gen.key].label[0] + ' · largest generation source', GEN[gen.key].label[1] + ' · 最大发电来源'] : missingMix),
 			),
 			h(
 				'div',
 				{},
 				h('strong', {}, pc(use.share)),
 				text([
-					(country.demand.sectorLabels?.[use.key] || USE[use.key].label)[0] + ' · largest demand sector',
-					(country.demand.sectorLabels?.[use.key] || USE[use.key].label)[1] + ' · 最大用电部门',
+					(country.demand.sectorLabels?.[use.key] || USE[use.key].label)[0] + (country.id === 'cl' ? ' · larger customer group' : ' · largest demand sector'),
+					(country.demand.sectorLabels?.[use.key] || USE[use.key].label)[1] + (country.id === 'cl' ? ' · 取电量较多的客户组' : ' · 最大用电部门'),
 				]),
 			),
 			h(

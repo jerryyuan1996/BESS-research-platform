@@ -118,7 +118,23 @@ const saCode = source('SERA — Saudi Arabian Grid Code, Chapters 2 and 4', '沙
 const saSites = source('Saudi Press Agency — second battery procurement group and locations', '沙特通讯社 — 第二批储能采购及场址',
   'https://spa.gov.sa/en/N2568317');
 
+
+const clRef = source('CEN · Bus prices', '系统协调机构 · 母线价格', 'https://www.coordinador.cl/costos-marginales/');
+const clTerms = source('Decreto 70 · Power', '第70号法令 · 功率认定', 'https://www.bcn.cl/leychile/navegar?idNorma=1204012');
+
 export const OTHER_GRID = {
+
+  cl: {
+    entrySources: [clRef, clTerms],
+    steps: [
+      step(["Identify the settlement point","确定结算点"], ["Match the connection application to a bus name and voltage. Obtain withdrawal and injection limits.","按接入申请匹配母线和电压，取得取电和注入限额。"], clRef),
+      step(["Replay a constrained day","重放拥堵日"], ["Use the same bus for charging and discharge. Check curtailment and dispatch instructions.","充放电采用同一母线，核查限发和调度指令。"], clRef, clTerms),
+      step(["Reconcile accredited MW","核对认定功率"], ["Apply the duration rule for the relevant year and request the operator’s final capacity statement.","按适用年度套用时长规则，索取运营机构最终容量结算单。"], clTerms),
+    ],
+    entry: ["Check whether a local spread survives the corridor upgrade.","核实输电通道扩容后本站价差能否维持。"],
+    conditions: ["Reconcile initial power, final sufficiency payments and the extra hour of trading.","将初始功率、最终充裕性结算和新增一小时交易分开核算。"],
+    regions: [region(["Northern solar belt and central grid","北部光伏带与中部电网"], ["Congestion can favour storage at a particular bus while restricting dispatch at another.","拥堵可能给某条母线上的储能创造价差，同时限制另一处调度。"], ["Northern charging prices and central sales prices may belong to different buses.","北部充电价与中部售电价可能来自不同结算母线。"], clRef, clTerms)],
+  },
   jp_tokyo: {
     steps: japanSteps(tokyoTerms),
     entrySources: [occto, occtoLoad],

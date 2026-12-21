@@ -5,6 +5,7 @@ const PAGE_CHAPTERS = CHAPTERS.filter((chapter) => !['system', 'mechanism'].incl
 const SLOTS = ['award', 'merchant', 'ancillary'];
 const placed = (across = false, chapters = CHAPTERS) => ({ across, chapters, slots: SLOTS });
 
+const UNPRICED = PAGE_CHAPTERS.filter((chapter) => !['revenue', 'downside'].includes(chapter));
 export const RESEARCH_IN_CONTEXT = {
 	nem: placed(),
 	jp: placed(true),
@@ -20,10 +21,11 @@ export const RESEARCH_IN_CONTEXT = {
 	fi: placed(),
 	ca_on: placed(false, PAGE_CHAPTERS),
 	// The unpriced Saudi case has research and execution, not modelled revenue/downside.
-	sa: placed(
-		false,
-		PAGE_CHAPTERS.filter((chapter) => !['revenue', 'downside'].includes(chapter)),
-	),
+	sa: placed(false, UNPRICED),
+	nl: placed(false, UNPRICED),
+	gr: placed(false, UNPRICED),
+	pt: placed(false, UNPRICED),
+	cl: placed(false, UNPRICED),
 	es: placed(false, PAGE_CHAPTERS),
 	wa: placed(),
 };

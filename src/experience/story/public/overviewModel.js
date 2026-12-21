@@ -23,7 +23,7 @@ export function countryIndicators(id) {
 				},
 		{
 			key: 'demand',
-			label: c.id === 'sa' ? ['Final electricity sales', '终端售电量'] : ['Final electricity use', '终端用电量'],
+			label: c.id === 'cl' ? ['Customer withdrawals', '用户取电量'] : c.id === 'sa' ? ['Final electricity sales', '终端售电量'] : ['Final electricity use', '终端用电量'],
 			value: c.demand.total,
 			unit: 'TWh',
 			basis: c.demand.basis,
@@ -54,6 +54,11 @@ export function countryIndicators(id) {
 			value: (c.demand.mix.households / c.demand.mixTotal) * 100,
 			unit: '%',
 			basis: ['Share of the stated sector total', '按该行业用电合计计算'],
+		});
+	if (Number.isFinite(c.demand.mix.free))
+		result.push({
+			key: 'free', label: ['Free-price customers', '自由议价客户用电占比'],
+			value: (c.demand.mix.free / c.demand.mixTotal) * 100, unit: '%', basis: c.demand.basis,
 		});
 	return result;
 }

@@ -307,7 +307,7 @@ html[data-atlas] body {
 }
 .landing-hero {
 	--cn: 'Noto Sans SC', 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
-	--bar: clamp(176px, 21dvh, 225px);
+	--bar: clamp(193px, 22dvh, 244px);
 	font:
 		400 14px/1.55 'Segoe UI',
 		var(--cn);
@@ -377,14 +377,19 @@ html[data-atlas] body {
 	display: none;
 }
 .landing-hero.is-focused .orbit-map {
-	mask-image: linear-gradient(90deg, transparent 12%, #0004 39%, black 59%);
+	/* Shade the imagery behind the copy. Keep the city layer above the
+	   shade, inside the map's own stacking context and below the controls. */
+	--orbit-shade: linear-gradient(90deg, #000 12%, #000b 39%, transparent 48%);
+	isolation: isolate;
 	cursor: auto;
 }
 .orbit-map::after {
 	position: absolute;
 	inset: 0;
 	content: '';
-	background: linear-gradient(0deg, #000e, transparent calc(var(--bar) + 75px));
+	background:
+		linear-gradient(0deg, #000e, transparent calc(var(--bar) + 75px)),
+		var(--orbit-shade, none);
 	pointer-events: none;
 }
 .landing-hero .orbit-pin {
@@ -408,31 +413,24 @@ html[data-atlas] body {
 	background: #151e26;
 	box-shadow: 0 0 0 1px #0005;
 }
-.orbit-pin span,
-.orbit-pin i {
+.orbit-pin span {
 	position: absolute;
 	top: 50%;
 	left: 50%;
-}
-.orbit-pin span {
 	font-size: clamp(11px, 0.87vw, 15px);
 	letter-spacing: 0.03em;
 	line-height: 1.5;
 	white-space: nowrap;
-	padding: 0 4px;
-	text-shadow:
-		0 1px 3px #000,
-		0 0 6px #000;
-	background: #01050b80;
+	padding: 0 3px;
+	border-radius: var(--r-xs);
+	background: #02081155;
+	text-shadow: 0 1px 3px #000, 0 0 6px #000, 0 0 10px #000;
 }
-.orbit-pin i {
-	height: 1px;
-	width: 1px;
-	pointer-events: none;
-	transform-origin: left;
-	opacity: 0.5;
-	background: currentColor;
-	z-index: -1;
+.orbit-pin.is-crowded:not(:hover, :focus-visible) span {
+	visibility: hidden;
+}
+.landing-hero .orbit-pin:is(:hover, :focus-visible) {
+	z-index: 3;
 }
 .orbit-pin:is(:hover, :focus-visible) span {
 	background: #0b1622;
@@ -441,6 +439,55 @@ html[data-atlas] body {
 }
 .orbit-pin:is(:hover, :focus-visible)::before {
 	background: #fff;
+}
+.orbit-cities {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1;
+}
+.orbit-city,
+.orbit-city::before,
+.orbit-city span,
+.orbit-city i {
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+.orbit-city {
+	color: #f1f8ff;
+	font-size: clamp(12px, 0.95vw, 16px);
+	line-height: 1.42;
+	font-weight: var(--fw-medium);
+}
+.orbit-city::before {
+	content: '';
+	width: 6px;
+	height: 6px;
+	border: 1px solid;
+	border-radius: 50%;
+	background: #092231;
+	transform: translate(-50%, -50%);
+	box-shadow: 0 0 0 2px #0007;
+}
+.orbit-city:first-child::before {
+	width: 8px;
+	height: 8px;
+	background: #d7f5ff;
+}
+.orbit-city span {
+	white-space: nowrap;
+	padding: 0 5px;
+	border-radius: var(--r-xs);
+	background: #000915b8;
+	text-shadow: 0 1px 3px #000;
+}
+.orbit-city i {
+	height: 1px;
+	width: 1px;
+	background: #bcdaeeab;
+	transform-origin: left;
+	z-index: -1;
 }
 .orbit-title {
 	position: absolute;
@@ -643,7 +690,7 @@ html[data-atlas] body {
 	border-right: none;
 	border-left: 9px solid currentColor;
 }
-.is-focused .orbit-navigation :is(.orbit-mark, .orbit-plus, .orbit-minus, .orbit-expand) {
+.is-focused .orbit-navigation :is(.orbit-plus, .orbit-minus, .orbit-expand) {
 	display: none;
 }
 .is-focused .orbit-global::before {
@@ -661,8 +708,34 @@ html[data-atlas] body {
 	left: var(--gutter);
 	right: var(--gutter);
 	height: var(--bar);
-	padding-top: clamp(18px, 3dvh, 37px);
 	border-top: 1px solid #ffffff32;
+}
+.orbit-ticker {
+	overflow: clip;
+	margin-bottom: clamp(3px, 0.8dvh, 11px);
+	mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.orbit-track {
+	display: flex;
+	width: max-content;
+}
+.orbit-track button {
+	display: flex;
+	align-items: center;
+	gap: 22px;
+	padding-right: 22px;
+	font-size: clamp(12px, 0.94vw, 15px);
+	letter-spacing: 0.04em;
+	color: #b9c7d6;
+	white-space: nowrap;
+	min-height: 36px;
+}
+.orbit-track button::before {
+	content: '';
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: #7598b6;
 }
 .fund-check-header {
 	font-size: clamp(12px, 0.96vw, 16px);
@@ -692,7 +765,7 @@ html[data-atlas] body {
 	grid-template-columns: 34% 1fr;
 	align-items: center;
 	gap: 2%;
-	margin-top: clamp(14px, 2.35dvh, 33px);
+	margin-top: clamp(10px, 1.6dvh, 24px);
 }
 .fund-identity > div {
 	gap: 15px;
@@ -711,6 +784,9 @@ html[data-atlas] body {
 .fund-name::after {
 	content: '⌄';
 	color: #939ba7;
+}
+.landing-hero:not(.is-focused) .fund-name::after {
+	content: '↗';
 }
 .focus-call {
 	font-size: var(--fs-xs);
@@ -744,6 +820,30 @@ html[data-atlas] body {
 	font-size: clamp(25px, 2.42vw, 48px);
 	line-height: 1.25;
 	letter-spacing: 0.012em;
+}
+/* Each replacement reveals the new market and its actual values in order.
+   The controls, columns and dividers stay put during a change. */
+@media (prefers-reduced-motion: no-preference) {
+	.fund-check.has-transition :is(.fund-name strong, .focus-call span, .fund-design span, .focus-position span, .fund-key b, .orbit-unpriced) {
+		display: block;
+		animation: orbit-focus-in 480ms cubic-bezier(.2, .72, .25, 1) backwards;
+	}
+	.fund-check.has-transition :is(.focus-call span, .fund-design span) {
+		animation-delay: 50ms;
+	}
+	.fund-check.has-transition :is(.fund-key b, .orbit-unpriced) {
+		animation-delay: 90ms;
+	}
+	.fund-check.has-transition .fund-key > div:nth-child(2) b {
+		animation-delay: 145ms;
+	}
+	.fund-check.has-transition .fund-key > div:nth-child(3) b {
+		animation-delay: 200ms;
+	}
+}
+@keyframes orbit-focus-in {
+	from { opacity: 0; transform: translateY(9px); }
+	to { opacity: 1; transform: translateY(0); }
 }
 .is-immersive .orbit-window {
 	inset: 0 1vw 6dvh;
@@ -880,8 +980,8 @@ html[data-atlas] body {
 		--mast: 60px;
 	}
 	.landing-hero {
-		--bar: 225px;
-		height: max(910px, 100svh);
+		--bar: 252px;
+		height: max(837px, 100svh);
 	}
 	.orbit-title {
 		top: calc(var(--mast) + 13px);
@@ -964,8 +1064,8 @@ html[data-atlas] body {
 	.is-focused .orbit-tools {
 		justify-content: space-evenly;
 	}
-	.is-focused .orbit-map {
-		mask-image: linear-gradient(to bottom, #0004 8%, black 37%, black 68%, #0002 88%);
+	.landing-hero.is-focused .orbit-map {
+		--orbit-shade: linear-gradient(to bottom, #000b 8%, transparent 37%, transparent 68%, #000d 88%);
 	}
 	.orbit-replay::before {
 		margin-right: 4px;
@@ -974,8 +1074,12 @@ html[data-atlas] body {
 		min-width: 27px;
 		min-height: 35px;
 	}
-	.orbit-rail {
-		padding-top: 15px;
+	.orbit-ticker {
+		margin-bottom: 2px;
+	}
+	.orbit-track button {
+		gap: 15px;
+		padding-right: 15px;
 	}
 	.fund-check-body {
 		grid-template-columns: 1fr;

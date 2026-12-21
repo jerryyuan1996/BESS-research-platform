@@ -6,6 +6,7 @@ export const JURISDICTIONS = {
   DE:['Germany','德国'], GB:['Great Britain','英国'], IT:['Italy','意大利'],
   IE:['Ireland','爱尔兰'], FI:['Finland','芬兰'], PL:['Poland','波兰'],
   RO:['Romania','罗马尼亚'], ES:['Spain','西班牙'],
+  GR:['Greece','希腊'], PT:['Portugal','葡萄牙'], CL:['Chile','智利'],
   'AU-NEM':['Australia · NEM','澳大利亚 · NEM'], 'AU-WA':['Western Australia · WEM','西澳 · WEM'],
   JP:['Japan','日本'], US:['United States','美国'], CA:['Canada','加拿大'],
   SA:['Saudi Arabia','沙特阿拉伯'], EU:['European Union','欧盟'], NZ:['New Zealand','新西兰'],
@@ -13,7 +14,7 @@ export const JURISDICTIONS = {
   CD:['DR Congo','刚果（金）'], MX:['Mexico','墨西哥'], CN:['China','中国'],
   HR:['Croatia','克罗地亚'], TR:['Türkiye','土耳其'],
 };
-export const MARKET_JURISDICTION = {de:'DE',gb:'GB',it:'IT',ie:'IE',fi:'FI',pl:'PL',ro:'RO',es:'ES',nem:'AU-NEM',wa:'AU-WA',jp_tokyo:'JP',jp_kyushu:'JP',jp_hokkaido:'JP',pjm:'US',ercot:'US',caiso:'US',ca_on:'CA',sa:'SA'};
+export const MARKET_JURISDICTION = {de:'DE',gb:'GB',it:'IT',ie:'IE',fi:'FI',pl:'PL',ro:'RO',es:'ES',nem:'AU-NEM',wa:'AU-WA',jp_tokyo:'JP',jp_kyushu:'JP',jp_hokkaido:'JP',pjm:'US',ercot:'US',caiso:'US',ca_on:'CA',sa:'SA',nl:'NL',gr:'GR',pt:'PT',cl:'CL'};
 export const NEWS_CATEGORIES = {capital:['Capital & M&A','资本与并购'],policy:['Policy & trade','政策与贸易'],grid:['Grid & markets','电网与市场'],technology:['Technology','储能技术']};
 const COUNTRY_TERMS = {US:/\b(?:United States|USA|American)\b|\bU\.S\.(?=\W|$)/i,CA:/\bCanad(?:a|ian)\b/i,EU:/\b(?:European Union|EU)\b/i,NZ:/\bNew Zealand\b/i};
 const ADDITIONAL_COUNTRY_TERMS = {KZ:/\bKazakh(?:stan)?\b/i,NL:/\b(?:Netherlands|Dutch)\b/i,SE:/\b(?:Sweden|Swedish)\b/i,CD:/\b(?:DRC|DR Congo|Democratic Republic of (?:the )?Congo)\b/i,MX:/\bMexic(?:o|an)\b/i,CN:/\b(?:China|Chinese|Hong Kong)\b/i,HR:/\bCroatia(?:n)?\b/i,TR:/\b(?:Türkiye|Turkey|Turkish)\b/i,US:/\b(?:Louisiana|Indiana|Utah)\b/i};

@@ -72,10 +72,10 @@ test('the global matrix and investment brief load without browser errors',async(
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/returns');
   await expect(page.getByRole('heading',{name:'Which projects fit the fund?',exact:true})).toBeVisible();
-  await expect(page.locator('.ix-results tbody tr')).toHaveCount(18);
+  await expect(page.locator('.ix-results tbody tr')).toHaveCount(22);
   const plotted=await page.locator('.ix-matrix-svg [role="button"]').count();
   const unpriced=await page.locator('.ix-unpriced-market').count();
-  expect(plotted+unpriced).toBe(18);
+  expect(plotted+unpriced).toBe(22);
   await expect(page.locator('[data-market-row=sa] .ix-unpriced')).toContainText('Awaiting payment terms');
   expect(plotted).toBeGreaterThan(0);
   if(unpriced)await expect(page.locator('.ix-unpriced-market').first()).toContainText('N/M');

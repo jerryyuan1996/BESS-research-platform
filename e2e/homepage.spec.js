@@ -21,9 +21,10 @@ for (const lang of ['en', 'zh']) {
     await expect(page.locator('.orbit-intro')).toBeHidden();
     await expect(page.locator('.orbit-title h1')).toHaveText(lang==='en'?'Global power markets':'全球电力市场');
     const pins = page.locator('[data-orbit-pin] span');
-    await expect(pins).toHaveCount(18);
+    await expect(pins).toHaveCount(22);
+    await expect(page.locator('[data-preview-market]')).toHaveCount(22);
     expect((await pins.allTextContents()).every(name=>name.trim().length>0)).toBe(true);
-    await expect(page.locator('.orbit-pin:visible span').first()).toBeVisible();
+    await expect(page.locator('.orbit-pin span:visible').first()).toBeVisible();
     await expect(page.locator('.fund-key b')).toHaveCount(3);
     await expect(page.locator('#case-check')).not.toContainText(/下行|20 年|downside|20.year/i);
     const starting=await page.locator('.fund-name strong').textContent();
@@ -66,8 +67,8 @@ test('the atlas loads on demand and the seven questions remain available in mark
   await expect(findingsTitle).toBeInViewport();
   await page.goto('/data?logic=L2#market-conclusions');
   const table = page.locator('[data-market-conclusions] table');
-  await expect(table.locator('tbody tr')).toHaveCount(18);
-  await expect(table.locator('[data-conclusion-logic="L2"]')).toHaveCount(18);
+  await expect(table.locator('tbody tr')).toHaveCount(22);
+  await expect(table.locator('[data-conclusion-logic="L2"]')).toHaveCount(22);
   const finland = await loadMarketOutlook('fi');
   const cell = table.locator('[data-conclusion-market="fi"]');
   await expect(cell.locator('.compare-conclusion')).toHaveText(finland.logics[1].reading[0]);
@@ -113,14 +114,14 @@ test('old settings and bookmarks open the atlas and its research menu links to a
   await expect(page.locator('#market-question option')).toHaveCount(7);
   await page.locator('#market-question').selectOption('L4');
   await expect(page.locator('#market-question')).toHaveValue('L4');
-  await expect(page.locator('[data-conclusion-logic="L4"]')).toHaveCount(18);
+  await expect(page.locator('[data-conclusion-logic="L4"]')).toHaveCount(22);
 });
 
 test('a missing market download leaves the other conclusions readable', async ({ page }) => {
   await page.route(/\/assets\/outlook-jp_hokkaido-[^/]+\.js(?:\?.*)?$/, route => route.abort());
   await page.goto('/data#market-conclusions');
   const rows = page.locator('[data-conclusion-market]');
-  await expect(rows).toHaveCount(18);
+  await expect(rows).toHaveCount(22);
   const missing = page.locator('[data-conclusion-market="jp_hokkaido"]');
   await expect(missing.getByRole('button', { name: 'Retry this market' })).toBeVisible();
   await expect(page.locator('[data-conclusion-market="fi"] .compare-conclusion')).not.toBeEmpty();

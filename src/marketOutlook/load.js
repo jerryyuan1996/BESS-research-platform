@@ -1,5 +1,4 @@
-// Public editorial research is loaded by allocation market, never as a full
-// eighteen-market payload on the homepage. No observation changes a model input.
+// Load one market’s research on demand. Observations never change model inputs.
 const loaders = {
   wa: () => import('./data/wa.js'), nem: () => import('./data/nem.js'),
   gb: () => import('./data/gb.js'), de: () => import('./data/de.js'),
@@ -12,6 +11,8 @@ const loaders = {
   caiso: () => import('./data/caiso.js'), fi: () => import('./data/fi.js'),
   ca_on: () => import('./data/ca_on.js'), sa: () => import('./data/sa.js'),
   es: () => import('./data/es.js'),
+  nl: () => import('./data/nl.js'), gr: () => import('./data/gr.js'),
+  pt: () => import('./data/pt.js'), cl: () => import('./data/cl.js'),
 };
 const cache = new Map();
 export const OUTLOOK_MARKETS = Object.keys(loaders);

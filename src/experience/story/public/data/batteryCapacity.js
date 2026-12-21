@@ -1,8 +1,67 @@
 // Public primary-source storage context. Dates, units and scenario boundaries are deliberate.
+// The same reviewed scope and citations appear in the comparison and the source list.
+const expansionCheckedOn = '2026-12-21';
+const netherlands = {
+	id: 'nl',
+	name: ['Netherlands', '荷兰'],
+	checkedOn: expansionCheckedOn,
+	note: [
+		'The provisional 2025 survey covers 286 batteries larger than 1 MWh. They total 753 MW and 1,575 MWh. The size threshold does not distinguish standalone plants from co-located batteries.',
+		'2025 年初值覆盖 286 套单体容量大于 1 MWh 的电池，共 753 MW、1,575 MWh。容量门槛无法区分独立储能与配建电池。',
+	],
+	sources: [{
+		title: 'CBS · Grote batterijen voor opslag van elektriciteit',
+		url: 'https://www.cbs.nl/nl-nl/cijfers/detail/85929NED',
+		locator: '85929NED, all sizes above 1 MWh, provisional 2025 row',
+	}],
+};
+const greece = {
+	id: 'gr',
+	name: ['Greece', '希腊'],
+	checkedOn: expansionCheckedOn,
+	note: [
+		'In October 2026, large and small storage stations reported 799 + 40 = 839 MW of net injection capacity and 850 MW of absorption capacity. The table excludes pumping but does not isolate battery technology. The 59.6 GWh injected is monthly output. We exclude both measures from the installed battery chart.',
+		'2026 年 10 月，大、小型储能净注入功率合计 799 + 40 = 839 MW，吸收功率 850 MW。月报剔除抽蓄，但未单列纯电池技术。59.6 GWh 是当月注入电量。仅作背景参考，暂不将这些数字绘入电池装机图。',
+	],
+	sources: [{
+		title: 'IPTO · Monthly Energy Bulletin, October 2026',
+		url: 'https://www.admie.gr/sites/default/files/attached-files/type-file/2026/12/Energy_Report_202610_v1.1_en.pdf#page=25',
+		locator: 'Page 25, storage by size, injection and absorption, total and note',
+	}],
+};
+const portugal = {
+	id: 'pt',
+	name: ['Portugal', '葡萄牙'],
+	checkedOn: expansionCheckedOn,
+	note: [
+		'In November 2026, batteries connected to the public grid totalled 109 MW. The peak column records 70 MW. Pumping accounts for a separate 3,585 MW. The table gives no installed battery energy.',
+		'2026 年 11 月，公共电网电池接入功率合计 109 MW。峰值栏为 70 MW，抽水功率 3,585 MW 另列。该表未列电池装机容量 MWh。',
+	],
+	sources: [{
+		title: 'REN · Balanço mensal, novembro de 2026',
+		url: 'https://datahub.ren.pt/pt/eletricidade/balanco-mensal',
+		locator: 'Select November 2026, Potência Instalada, Baterias, nov 26 [MW]',
+	}],
+};
+const chile = {
+	id: 'cl',
+	name: ['Chile', '智利'],
+	checkedOn: expansionCheckedOn,
+	note: [
+		'The operator records 5.1 GW of installed battery power in the national system in September 2026. Project queues, monthly dispatch and capacity credits are separate measures. The operator’s power figure gives no energy capacity.',
+		'运营方披露，2026 年 9 月国家电力系统电池装机功率为 5.1 GW。接入排队规模、月发电量和充裕度认定功率另计。仅凭功率数据无法确定电池容量。',
+	],
+	sources: [{
+		title: 'Coordinador Eléctrico Nacional · Fortaleza de la red',
+		url: 'https://www.coordinador.cl/wp-content/uploads/2026/11/2026-11-24-PPT-FORTALEZA-DE-LA-RED-SEMINARIO-UTFSM-GUACOLDA_rev2-3.pdf#page=4',
+		locator: 'Page 4, Capacidad instalada del SEN, September 2026 battery note',
+	}],
+};
+
 export const BATTERY_CAPACITY = {
 	checkedOn: '2026-11-13',
-	countryCount: 13,
-	marketCount: 18,
+	countryCount: 17,
+	marketCount: 22,
 	rows: [
 		{
 			id: 'it',
@@ -202,6 +261,19 @@ export const BATTERY_CAPACITY = {
 					locator: 'Preamble describing PNIEC2023–2030 storage objective',
 				},
 			],
+		},
+		{
+			...netherlands,
+			country: 'nl',
+			scope: ['Above 1 MWh · provisional', '大于 1 MWh · 初值'],
+			current: { date: '2025-12-31', kind: 'observed', gw: 0.753, gwh: 1.575 },
+			digits: 3,
+		},
+		{
+			...portugal,
+			country: 'pt',
+			scope: ['Public grid connections', '公共电网接入功率'],
+			current: { date: '2026-11', kind: 'observed', gw: 0.109 },
 		},
 		{
 			id: 'jp',
@@ -420,6 +492,12 @@ export const BATTERY_CAPACITY = {
 					url: 'https://www.eia.gov/outlooks/aeo/narrative/',
 				},
 			],
+		},
+		{
+			...chile,
+			country: 'cl',
+			scope: ['National system batteries', '国家电力系统电池'],
+			current: { date: '2026-09', kind: 'observed', gw: 5.1 },
 		},
 		{
 			id: 'ca',
@@ -647,6 +725,9 @@ export const BATTERY_CAPACITY = {
 				'2025 年末电池为 96 MW；西班牙 2030 年 22.5 GW 储能目标包含多种技术，不是纯电池预测，因此不进入配对图。',
 			],
 		},
+		netherlands,
+		greece,
+		portugal,
 		{
 			id: 'jp',
 			name: ['Japan', '日本'],
@@ -744,6 +825,7 @@ export const BATTERY_CAPACITY = {
 				},
 			],
 		},
+		chile,
 		{
 			id: 'ca',
 			name: ['Canada', '加拿大'],

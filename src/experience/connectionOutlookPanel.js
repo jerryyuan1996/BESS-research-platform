@@ -92,7 +92,7 @@ export function connectionOutlookPanel(marketId) {
 					h('li', {}, h('a', { href: src.url, target: '_blank', rel: 'noopener noreferrer' }, L(src.label), ' ↗')),
 				),
 			),
-			h('p', { class: 'co-asof' }, L([`As of ${OUTLOOK_AS_OF}`, `截至${OUTLOOK_AS_OF}`])),
+			h('p', { class: 'co-asof' }, L([`As of ${entry.asOf || OUTLOOK_AS_OF}`, `截至${entry.asOf || OUTLOOK_AS_OF}`])),
 		),
 	);
 }

@@ -526,6 +526,10 @@ const CA_ON = {
 	},
 };
 
+const RESEARCH_ONLY = {
+	home: { 'Investment question': ['bankable'] },
+	duration: { 'Duration comparison': ['execution'] },
+};
 const SA = {
 	home: {
 		'#card': ['bankable'],
@@ -600,6 +604,10 @@ export const MARKET_MAPS = {
 	fi: FI,
 	ca_on: CA_ON,
 	sa: SA,
+	nl: RESEARCH_ONLY,
+	gr: RESEARCH_ONLY,
+	pt: RESEARCH_ONLY,
+	cl: RESEARCH_ONLY,
 	es: ES,
 	wa: WA,
 };
@@ -647,7 +655,7 @@ export function picksFor(owner, chapter, slot = null) {
 				: ['rcm', 'fcess'].includes(section)
 		)
 			return [];
-		if (['ca_on', 'sa', 'es'].includes(owner) && ['case', 'entry'].includes(section)) return [];
+		if (['ca_on', 'sa', 'es', 'nl', 'gr', 'pt', 'cl'].includes(owner) && ['case', 'entry'].includes(section)) return [];
 		const mine = owned(owner, section);
 		const cards = mine.filter(([, to]) => to.includes(target)).map(([phrase]) => phrase);
 		const rest = DEFAULT_MAP[section] === target;

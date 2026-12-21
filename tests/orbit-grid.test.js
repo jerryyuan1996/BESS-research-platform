@@ -102,7 +102,8 @@ test('each market distinguishes its public network review from the geometry vint
   assert.deepEqual(Object.keys(gridReviews).sort(), [...ids].sort());
   for (const id of ids) {
     const map = await gridFor(id, 'en', local);
-    assert.equal(map.reviewDate, gridReviewDate);
+    assert.equal(map.reviewDate, gridReviews[id].checkedOn || gridReviewDate);
+    assert.match(map.reviewDate, /^\d{4}-\d{2}-\d{2}$/);
     assert.match(map.review, /^https:\/\//);
     assert.doesNotMatch(gridReviews[id].note[0], /[一-龥]/u);
     assert.match(gridReviews[id].note[1], /[一-龥]/u);

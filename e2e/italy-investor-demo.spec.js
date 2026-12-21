@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {mkdir} from 'node:fs/promises';
+import {ELECTRICITY_OVERVIEW} from '../src/experience/story/public/data/electricity2024.js';
 const screenshots='.tmp/italy-demo-research/screenshots';
 test.beforeEach(async({page})=>{
   await page.route(/^https:\/\//,r=>r.abort());
@@ -53,9 +54,19 @@ test('Italy public reading has a scoped overview, comparable charts and nested s
   const overview=dialog.locator('.power-overview');await expect(overview).toBeVisible();
   await expect(overview).toContainText('Eurostat');
   await expect(overview.locator('.po-kpis')).toContainText('311.9');
-  await expect(overview.locator('.po-country-row')).toHaveCount(12);
-  await overview.locator('[data-metric=demand]').click();await expect(overview.locator('.po-country-row')).toHaveCount(13);
-  await overview.locator('[data-metric=scale]').click();await expect(overview.locator('.po-volume-pair')).toHaveCount(13);
+  const {countries}=ELECTRICITY_OVERVIEW;
+  const rows=overview.locator('.po-country-row');
+  const listed=()=>rows.evaluateAll(els=>els.map(el=>el.dataset.country).sort());
+  const ids=countries.map(c=>c.id).sort();
+  expect(ids).toHaveLength(17);
+  expect(ids).toEqual(expect.arrayContaining(['nl','gr','pt','cl']));
+  // Demand and paired scale bars include grid sent-out where generation is unavailable.
+  await expect.poll(listed).toEqual(countries.filter(c=>c.generation).map(c=>c.id).sort());
+  await overview.locator('[data-metric=demand]').click();
+  await expect.poll(listed).toEqual(ids);
+  await overview.locator('[data-metric=scale]').click();
+  await expect.poll(listed).toEqual(ids);
+  await expect(overview.locator('.po-volume-pair')).toHaveCount(ids.length);
   await overview.locator('.po-country-row[data-country=sa] .po-country').click();
   await expect(page.locator('.source-popup')).toContainText('入网电量');
   await page.keyboard.press('Escape');

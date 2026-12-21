@@ -43,6 +43,10 @@ const COUNTRY_FLAGS = {
   ca_on: 'ca',
   sa: 'sa',
   es: 'es',
+  nl: 'nl',
+  gr: 'gr',
+  pt: 'pt',
+  cl: 'cl',
 };
 export const marketFlagCode = market => COUNTRY_FLAGS[market.manifest.id]
   || COUNTRY_FLAGS[market.manifest.dashboardId]

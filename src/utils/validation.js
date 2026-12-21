@@ -141,8 +141,16 @@ export function validateMarket(market){
     /* A capability-conditional field may be withheld the same way, but only
        where the capability is claimed: Saudi Arabia (2026-10-29) has a capacity
        contract whose price is unpublished. */
-    const conditional = cmp.capabilities?.capacityMarket && e.riskClass !== 'auction-renewal'
-      ? ECONOMICS_FIELDS.capacityMarket : [];
+    const conditional = [
+      ...(cmp.capabilities?.capacityMarket && e.riskClass !== 'auction-renewal' ? ECONOMICS_FIELDS.capacityMarket : []),
+      ...(cmp.capabilities?.tolling && cmp.researchOnly ? ECONOMICS_FIELDS.tolling : []),
+    ];
+    if (cmp.researchOnly) {
+      if (cmp.engineReady !== false || Object.keys(cmp.ranges || {}).length) at('researchOnly requires an unavailable engine and no priced ranges');
+      for (const field of [...ECONOMICS_FIELDS.required, ...conditional]) {
+        if (e[field] !== null || !isPair(unavailable[field])) at(`researchOnly requires a withheld ${field} with a bilingual reason`);
+      }
+    }
     const withheld = (f) => e[f] === null && unavailable[f] && unready;
     for (const f of Object.keys(unavailable)){
       if (!ECONOMICS_FIELDS.required.includes(f) && !conditional.includes(f)){
@@ -218,7 +226,7 @@ export function validateMarket(market){
       at(`unknown economics.riskClass "${e.riskClass}"`);
     }
     if (cmp.capabilities?.tolling){
-      if (!isNum(e.toll)) at('economics.toll is required because capabilities.tolling is true');
+      if (!isNum(e.toll) && !(cmp.researchOnly && withheld('toll'))) at('economics.toll is required because capabilities.tolling is true');
     }
     if (isNum(e.postFactor) && (e.postFactor < 0 || e.postFactor > 1)){
       at('economics.postFactor should be a fraction between 0 and 1');

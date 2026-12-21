@@ -79,7 +79,7 @@ export function publicStoryFor(id) {
 		: null;
 }
 /* Existing-history coverage is wider than the fifteen original Story scripts. */
-export const HISTORY_ONLY_IDS = Object.freeze(['ca_on', 'sa', 'es']);
+export const HISTORY_ONLY_IDS = Object.freeze(['ca_on', 'sa', 'es', 'nl', 'gr', 'pt', 'cl']);
 export function publicReadingFor(id) {
 	return (
 		publicStoryFor(id) ||

@@ -18,7 +18,7 @@ export async function expectInvestorLayout(page,id,locale){
   await expect(decision).not.toContainText(locale==='en'?'Declared downside':'既定下行');
   await expect(decision).not.toContainText(locale==='en'?'Project-rights price ceiling':'项目权利对价上限');
   await expect(page.locator('#route-options')).toHaveCount(0);
-  if(id==='sa'){
+  if(['sa','nl','gr','pt','cl'].includes(id)){
     await expect(returns.first()).toHaveText(locale==='en'?'Unpriced':'暂未测算');
     await expect(page.locator('#bankable .ic-bankable-case')).toHaveCount(0);
   }else{
@@ -68,7 +68,7 @@ export async function expectCountryOverview(page,id,locale,{restricted=false}={}
   await overview.locator('[data-metric=battery]').click();
   if(id==='sa')await overview.locator('[data-unit=gwh]').click();
   if(['wa','nem'].includes(id))await expect(overview.locator('.po-battery-row.is-active')).toHaveAttribute('data-battery-country',id==='wa'?'au-wem':'au-nem');
-  if(!['fi','pl'].includes(id))expect(await overview.locator('.po-battery-row.is-active').count()).toBeGreaterThan(0);
+  if(!['fi','pl','gr'].includes(id))expect(await overview.locator('.po-battery-row.is-active').count()).toBeGreaterThan(0);
   const body=dialog.locator('.public-story-body');expect(await body.evaluate(el=>el.scrollWidth>el.clientWidth+1)).toBe(false);
   if(id!=='it')await expect(overview).not.toContainText(/Terna|MACSE/);
   await dialog.locator('.public-story-nav [data-chapter=history]').click();

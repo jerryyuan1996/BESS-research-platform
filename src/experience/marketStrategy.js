@@ -5,6 +5,10 @@ import { marketLesson } from '../storage/entry.js';
 // Frame the exercise as a question. The simulation owns the assumptions
 // and settlement results and loads only after a reader opens it.
 const questions = {
+	nl: ['Can the battery meet a second call before its next charging window?', '下次允许充电前，电池还能接第二次调用吗？'],
+	gr: ['What trading margin remains before support is settled?', '结算支持款前，交易本身能留下多少毛利？'],
+	pt: ['If the evening peak is inaccessible, what sale price covers charging?', '错过晚高峰，卖价还要多高才能收回购电成本？'],
+	cl: ['Can a narrower spread at the same bus still cover losses?', '同一母线的价差收窄后，还能覆盖损耗吗？'],
 	wa: ['How much power can the battery sustain throughout the peak?', '整个高峰时段内，电池能持续输出多少功率？'],
 	nem: ['Can the same midday purchase and evening sale lose money on another day?', '午间买电、晚间卖电，换一天照做会亏钱吗？'],
 	gb: ['How does the delivery period affect the fast response fee?', '换个交付时段，快速响应服务费会变多少？'],

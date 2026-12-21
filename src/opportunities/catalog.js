@@ -7,6 +7,31 @@ const SMALL_RESEARCH_DATE = '2026-11-26';
 const opportunity = (id, market, kind, label, months, thesis, conditions, risk, source, extra = {}) =>
   ({ id, market, kind, label, months, thesis, conditions, risk, source, ...extra });
 export const SPECIAL_OPPORTUNITIES = [
+  // A research route has no authorised timing or price. Never seed these from a different market.
+  opportunity('nl-transport', 'nl', 'toll',
+    ["Toll with restricted hours","限时接网下的包租"], null,
+    ["Who bears lost hours under the toll?","限用损失由包租双方中的谁承担？"],
+    ["Match the signed import schedule to guaranteed availability and deductions.","将已签充电时段表与可用率承诺、扣费条款逐项对齐。"],
+    ["The network can restrict charging in the cheapest hours.","最便宜的充电时段可能恰好受电网限制。"],
+    'https://www.acm.nl/nl/publicaties/codebesluit-operationalisering-tdtr-tijdsduurgebonden-transportrecht', { researchOnly: true, researchDate: '2026-12-21' }),
+  opportunity('gr-settlement', 'gr', 'award',
+    ["Supported storage settlement","获支持储能结算"], null,
+    ["Which settlement applies to this unit?","这座电站适用哪套结算规则？"],
+    ["Match the award, licence and settlement group before estimating net support.","先匹配中标轮次、运行许可和结算组，再估算支持净额。"],
+    ["A ranking can expire before a firm grid offer arrives.","排队名次可能在取得正式接网要约前失效。"],
+    'https://www.raaey.gr/energeia/wp-content/uploads/2025/10/%CE%A8%CE%97%CE%918%CE%99%CE%94%CE%9E-989.pdf#page=16', { researchOnly: true, researchDate: '2026-12-21' }),
+  opportunity('pt-access', 'pt', 'access',
+    ["Access auction","接入权拍卖"], null,
+    ["What is one usable hour of access worth?","一小时可用接网权值多少钱？"],
+    ["Price the bid only after simulating both directions and checking the guarantee release.","模拟双向限制、核实保函释放后再评估接网出价。"],
+    ["Winning access creates a payment obligation for the bidder.","中标后，竞买人要承担接入价款。"],
+    'https://www.omip.pt/sites/default/files/2026-10/programa-do-procedimento_armazenamento-autonomo.pdf#page=35', { researchOnly: true, researchDate: '2026-12-21' }),
+  opportunity('cl-bus', 'cl', 'merchant',
+    ["Same-bus energy and power","同母线电量与功率结算"], null,
+    ["What does a fifth hour earn at this bus?","在这条母线上，第五小时能多赚多少？"],
+    ["Reconcile initial power, final sufficiency payments and the extra hour of trading.","将初始功率、最终充裕性结算和新增一小时交易分开核算。"],
+    ["Northern charging prices and central sales prices may belong to different buses.","北部充电价与中部售电价可能来自不同结算母线。"],
+    'https://www.bcn.cl/leychile/navegar?idNorma=1204012', { researchOnly: true, researchDate: '2026-12-21' }),
   opportunity(NEM_SUB5_REFERENCE.id, NEM_SUB5_REFERENCE.market, 'small', ['Sub-5 MW distribution portfolio', '低于 5 MW 的配网储能组合'], [18,21],
     ['This generic distribution scenario represents a small standalone battery trading through an Integrated Resource Provider, Small Resource Aggregator (IRP-SRA).', '通用配网情景以小型独立储能为参考，经注册为综合资源提供商的小型资源聚合商（IRP-SRA）交易。'],
     ['Verify the AEMO exemption criteria, metering, IRP-SRA agreement, written import and export rights and the assigned network tariff. Include contingency FCAS only after ancillary service unit approval.', '核实 AEMO 豁免条件、计量、IRP-SRA 聚合协议、书面充放电权及实际指定的配网费率。取得辅助服务单元资格后才计入事故备用类调频。'],
@@ -132,7 +157,7 @@ export const SCOUT_OPPORTUNITIES = [
   ['se',['Sweden: industrial nodes + multiple products','瑞典：工业节点与多产品运营']],
   ['ee',['Estonia: Baltic balancing market','爱沙尼亚：波罗的海平衡市场']],
   ['lt',['Lithuania: awarded support + connection','立陶宛：已获支持与接入']],
-  ['nl',['Netherlands: time-limited transport rights','荷兰：时段受限输电权']],
+
   ['bg',['Bulgaria: awarded, near-completion assets','保加利亚：已获补助、接近投运资产']],
-  ['cl',['Chile: solar shifting + existing node','智利：光伏移峰与既有节点']],
+
 ];

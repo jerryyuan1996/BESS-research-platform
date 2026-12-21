@@ -15,7 +15,7 @@ test('the public mandate and the fund screen use approved infrastructure inputs'
  const {OPPORTUNITY_SUMMARY}=await import('../src/opportunities/summaryData.js');
  const screen=projectFundScreen(HOME_BRIEFING,OPPORTUNITY_SUMMARY.infraFund,markets);
  const rows=opportunities();
- assert.equal(screen.total,18);
+ assert.equal(screen.total,22);
  assert.equal(screen.priced,17);
  assert.equal(screen.rows.length,3);
  assert.equal(screen.rows[0].id,featuredOpportunity(rows,'infraFund').id);
@@ -34,7 +34,7 @@ test('no picker can restore a retired mandate',async()=>{
  }
 });
 test('each market keeps its public reading entrance and history-only boundary',async()=>{
- assert.equal(Object.keys(PUBLIC_READING_CATALOG).length,18);
+ assert.equal(Object.keys(PUBLIC_READING_CATALOG).length,22);
  const overview=await source('src/experience/story/public/overview.js');
  assert.match(overview,/open\(trigger\)/);assert.match(overview,/historyOnly/);
  assert.doesNotMatch(overview,/G-1|G-2|review pending|待确认|read at your pace/);

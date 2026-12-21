@@ -2,9 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {BATTERY_CAPACITY as data} from '../src/experience/story/public/data/batteryCapacity.js';
 
-test('storage research covers thirteen countries and every plotted number has a date and public source',()=>{
-  assert.equal(data.review.length,13);
-  assert.deepEqual(data.review.map(r=>r.id).sort(),['it','de','uk','ie','fi','pl','ro','es','jp','au','sa','us','ca'].sort());
+test('storage research covers all seventeen countries and every plotted number has a date and public source',()=>{
+  assert.equal(data.countryCount,17);
+  assert.equal(data.marketCount,22);
+  assert.equal(data.review.length,data.countryCount);
+  assert.deepEqual(data.review.map(r=>r.id).sort(),['it','de','uk','ie','fi','pl','ro','es','nl','gr','pt','jp','au','sa','us','ca','cl'].sort());
+  for(const review of data.review){
+    assert.equal(review.note.length,2);
+    assert.ok(review.sources.length,review.id);
+    for(const source of review.sources)assert.equal(new URL(source.url).protocol,'https:');
+    assert.match(review.checkedOn??data.checkedOn,/^\d{4}-\d{2}-\d{2}$/);
+  }
   for(const r of data.rows){
     assert.equal(r.name.length,2);assert.equal(r.scope.length,2);assert.equal(r.note.length,2);
     assert.ok(r.sources.length);r.sources.forEach(s=>assert.equal(new URL(s.url).protocol,'https:'));
@@ -17,6 +25,23 @@ test('storage research covers thirteen countries and every plotted number has a 
       }
     }
     for(const unit of r.comparable||[])assert.ok(r.current[unit]!=null&&r.outlook[unit]!=null);
+  }
+});
+
+test('the new series separate connection power from peak dispatch, non-battery storage and energy throughput',()=>{
+  const row=id=>data.rows.find(r=>r.id===id);
+  assert.equal(row('nl').current.gw,753/1000);
+  assert.equal(row('nl').current.gwh,1575/1000);
+  assert.equal(row('pt').current.gw,109/1000);
+  assert.equal(row('cl').current.gw,5.1);
+  for(const id of ['pt','cl'])assert.equal(row(id).current.gwh,undefined);
+  assert.equal(row('gr'),undefined,'the storage portfolio includes no verified battery-only inventory');
+  for(const id of ['nl','pt','cl']){
+    const review=data.review.find(r=>r.id===id);
+    assert.equal(row(id).checkedOn,review.checkedOn);
+    assert.equal(row(id).current.kind,'observed');
+    assert.equal(row(id).outlook,undefined,'no auction or development pipeline is plotted as a forecast');
+    assert.deepEqual(row(id).sources,review.sources);
   }
 });
 

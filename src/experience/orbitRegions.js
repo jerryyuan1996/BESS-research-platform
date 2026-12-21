@@ -4,6 +4,7 @@
 export const windows = {
 	europe: [-20, 76, 46, 30],
 	america: [-134, 60, -56, 18],
+	chile: [-88, -10, -54, -58],
 	japan: [120, 50, 154, 24],
 	australia: [100, -6, 166, -50],
 	arabia: [22, 42, 68, 6],
@@ -15,6 +16,7 @@ export const detailWindows = {
 	japan: [118.125, 50.625, 157.5, 22.5],
 };
 export function rasterRegion(id) {
+	if (id === 'cl') return 'chile';
 	if (id.startsWith('jp_')) return 'japan';
 	if (['ca_on', 'ercot', 'caiso', 'pjm'].includes(id)) return 'america';
 	if (id === 'wa' || id === 'nem') return 'australia';

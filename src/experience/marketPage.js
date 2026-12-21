@@ -554,7 +554,7 @@ export function createMarketRenderer(ui) {
 			const excluded = row.id === 'it' ? 'Executed MACSE award or separately evidenced toll' : 'Named grant eligibility';
 			return [...commitmentGates(row), ...gates.filter((g) => g !== excluded).map(gateLabel)];
 		}
-		return gates.map(gateLabel);
+		return gates.map((g) => Array.isArray(g) ? g : gateLabel(g));
 	}
 
 	function executionSection(row) {

@@ -19,7 +19,7 @@ test('the teaching samples stay separate from returns and retain the observed pr
 		Array(7).fill(24),
 	);
 	assert.equal(sample.powe * sample.dur, sample.ener);
-	assert.equal(sample.countries.length, 13);
+	assert.equal(sample.countries.length, 17);
 	assert.equal(sample.raw.dc.length, 6);
 	for (const [name, n, step, first, last, mwh] of [
 		['sa', 288, 5, 156, 228, 1],

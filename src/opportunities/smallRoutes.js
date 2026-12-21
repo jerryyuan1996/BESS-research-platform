@@ -45,6 +45,34 @@ const permit = (id, title, avoids, changesIf, extra = []) => ({
 });
 
 export const SMALL_ROUTES = {
+	nl: {
+		kind: 'none',
+		title: ['Small-scale route under review', '小规模路径待核验'],
+		status: ['No comparable small-project return has been established.', '尚缺可比的小项目回报。'],
+		rule: ["Verify whether a smaller site changes peak charges or the transport right.","核实缩小规模是否改变峰值费或输电权。"],
+		sources: [],
+	},
+	gr: {
+		kind: 'none',
+		title: ['Small-scale route under review', '小规模路径待核验'],
+		status: ['No comparable small-project return has been established.', '尚缺可比的小项目回报。'],
+		rule: ["Check whether the smaller unit qualifies for the same connection process and settlement group.","核实小机组是否适用同一接入程序与结算组。"],
+		sources: [],
+	},
+	pt: {
+		kind: 'none',
+		title: ['Small-scale route under review', '小规模路径待核验'],
+		status: ['No comparable small-project return has been established.', '尚缺可比的小项目回报。'],
+		rule: ["Check lot eligibility, guarantee cost and permitted injection for the smaller unit.","核实小机组的标段资格、担保成本及允许注入功率。"],
+		sources: [],
+	},
+	cl: {
+		kind: 'none',
+		title: ['Small-scale route under review', '小规模路径待核验'],
+		status: ['No comparable small-project return has been established.', '尚缺可比的小项目回报。'],
+		rule: ["A smaller unit needs its own settlement regime, bus and dispatch evidence.","小机组需单独核实结算制度、母线及调度记录。"],
+		sources: [],
+	},
 	nem: {
 		kind: 'priced',
 		opportunity: 'nem-sub5',

@@ -123,12 +123,16 @@ test('a failed research load offers a retry without replacing the chapter',async
    both configured viewports. Open every available chapter, not just the first
    dashboard, so an empty mapping or a missing adapter cannot hide behind a
    working market. */
+const RESEARCH_MARKETS = [
+  ['nl','netherlands'], ['gr','greece'], ['pt','portugal'], ['cl','chile'],
+];
 const ROLLOUT = [
   ['nem','nem'], ['jp','japan-tokyo'], ['jp','japan-kyushu'], ['jp','japan-hokkaido'],
   ['wa','western-australia'], ['gb','great-britain'], ['de','germany'],
   ['it','italy'], ['ie','ireland'], ['ro','romania'], ['pl','poland'],
   ['pjm','pjm'], ['ercot','ercot'], ['caiso','caiso'], ['fi','finland'],
   ['ca_on','ontario'], ['sa','saudi-arabia'], ['es','spain'],
+  ...RESEARCH_MARKETS,
 ];
 for (const [owner, slug] of ROLLOUT) for (const locale of ['en','zh']){
   test(`${slug} research chapters reuse public research (${locale})`, async ({page}) => {
@@ -138,6 +142,21 @@ for (const [owner, slug] of ROLLOUT) for (const locale of ['en','zh']){
     await visit(page,slug,locale);
     expect(fetched.some(url => /\/assets\/research-context-/.test(url))).toBe(false);
     await expect(page.locator('[data-market-research="grid"]')).toHaveCount(1);
+    const researchOnly = RESEARCH_MARKETS.some(([id]) => id === owner);
+    if (researchOnly) {
+      await expect(page.locator('#grid-map .geo-grid-map svg').first()).toBeVisible();
+      await expect(page.locator('#bankable > .ix-kpis')).toHaveCount(0);
+      await expect(page.locator('#revenue-drivers .market-revenue-chapter')).toHaveCount(4);
+      for (const section of ['capacity', 'energy', 'services', 'duration']) {
+        const chapter = page.locator('#revenue-' + section);
+        await chapter.locator(':scope > summary').click();
+        const body = chapter.locator('.market-revenue-body');
+        await expect(body).toHaveAttribute('aria-busy', 'false');
+        await expect(body.locator('.market-revenue-decision .why')).toBeVisible();
+        await expect(body.locator('[data-research-card]').first()).toBeVisible();
+        await chapter.locator(':scope > summary').click();
+      }
+    }
     const panels=page.locator('main .ix-research-context');
     const expectedTargets=[...PAGE_CHAPTERS];
     expect(await panels.evaluateAll(nodes=>nodes.map(node=>node.dataset.researchChapter+
@@ -168,7 +187,7 @@ for (const [owner, slug] of ROLLOUT) for (const locale of ['en','zh']){
       expect(await cards.count()).toBeGreaterThan(0);
       expect(await cards.evaluateAll(nodes => nodes.filter(node => node.open).length)).toBe(1);
       await expect(body.locator('.ix-research-card[open] .ix-research-card-body').first()).not.toBeEmpty();
-      if(owner==='sa') for(const card of await cards.all()){
+      if(owner==='sa' || researchOnly) for(const card of await cards.all()){
         /* Open each remaining context card even in an unpriced market. */
         surfaced.add(await card.evaluate(node=>node.closest('[data-research-section]').dataset.researchSection+'/'+node.dataset.researchCard));
         await card.evaluate(node=>{node.open=true;});

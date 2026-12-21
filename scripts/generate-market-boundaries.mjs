@@ -27,6 +27,10 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
    whole continent; the outline is the country and the market's extent is carried
    by `viewBounds` on its map, exactly as WA's map narrows to one state. */
 const TARGETS = [
+  { id: 528, out: 'src/markets/nl/nl-boundary.json', name: 'Netherlands' },
+  { id: 300, out: 'src/markets/gr/gr-boundary.json', name: 'Greece' },
+  { id: 620, out: 'src/markets/pt/pt-boundary.json', name: 'Portugal' },
+  { id: 152, out: 'src/markets/cl/cl-boundary.json', name: 'Chile' },
   { id: 276, out: 'src/markets/de/de-boundary.json', name: 'Germany' },
   { id: 380, out: 'src/markets/it/it-boundary.json', name: 'Italy' },
   { id: 36, out: 'src/markets/nem/au-boundary.json', name: 'Australia' },

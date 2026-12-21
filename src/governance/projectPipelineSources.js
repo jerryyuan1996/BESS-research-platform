@@ -132,6 +132,10 @@ export const PIPELINE_SOURCES = {
     'MITECO publishes storage approvals and IDAE the PINALM awards by project name and municipality, not coordinates, and REE counts installed batteries as a national total (96 MW at the end of 2025). No project-level register with locations was found. The Spanish map plots the sourced reference points on its own thematic layer instead.',
     'MITECO公布储能审批、IDAE公布PINALM资助结果，均仅含项目名称与市镇，不含坐标；REE仅公布全国已装电池总量（2025年底96MW）。未找到含位置的项目级登记册。西班牙地图在其主题图层上标注有来源的参照点。',
   ]),
+  nl: NO_SOURCE(['National stock totals do not identify individual sites or connection rights.', '全国存量统计没有逐站位置和接网权。']),
+  gr: NO_SOURCE(['Ranked applications can overlap awards and do not prove commissioning.', '排队申请可能与中标名单重叠，无法证明已投运。']),
+  pt: NO_SOURCE(['An access lot can serve several bids. Its MVA is not an operating asset register.', '一个接入标段可对应多份申请，标段兆伏安数不能用来统计投运项目。']),
+  cl: NO_SOURCE(['System totals do not resolve storage and hybrid units at the same bus.', '系统合计无法对同一母线下的独立储能与配建储能去重。']),
   sa: NO_SOURCE([
     'SPPC announces each storage site by name and region (Group 1: Al Muwayh, Haden, Al Kahfah, Al Khushaybi; Group 2: six sites), not by coordinates, and no project-level register was found. The Saudi map plots the ten sites at the towns they are named after on its own thematic layer; a storage layer built from those would claim a precision the sources do not give.',
     'SPPC按名称与地区公布各储能场址（第一组：Al Muwayh、Haden、Al Kahfah、Al Khushaybi；第二组六个场址），不含坐标，亦未找到项目级登记册。沙特地图在其主题图层上以场址同名城镇标注十个场址；据此构建储能图层将宣称来源所不具备的精度。',

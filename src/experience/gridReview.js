@@ -74,6 +74,26 @@ export const gridReviews = {
     url: 'https://www.ieso.ca/-/media/Images/Maps/OES/index.html',
     note: ["Only southern Ontario interfaces are shown. The operator’s map covers the full province.","图中仅展示安大略南部的输电断面，运营商地图覆盖全省。"],
   },
+  nl: {
+    checkedOn: '2026-12-21',
+    url: 'https://www.acm.nl/nl/publicaties/tarievenbesluit-tennet-2027',
+    note: ["Network tariffs distinguish contracted capacity from measured peak use. Check the connection voltage and the tariff year together.","电网费用区分合同容量和实测峰值。核对接入电压和适用费率年度。"],
+  },
+  gr: {
+    checkedOn: '2026-12-21',
+    url: 'https://www.admie.gr/en/grid/description/asset-management-data',
+    note: ["The mainland grid includes 400 and 150 kV assets. An island link does not establish local headroom.","大陆电网包含400和150千伏设备。海岛互联不能证明当地有接入余量。"],
+  },
+  pt: {
+    checkedOn: '2026-12-21',
+    url: 'https://www.ren.pt/en-gb/activity/electricity',
+    note: ["The map simplifies mainland transmission links. A tender lot needs a separate check of both operating directions.","地图简化了大陆输电联系。各标段须单独核对充电和放电两个方向的约束。"],
+  },
+  cl: {
+    checkedOn: '2026-12-21',
+    url: 'https://www.coordinador.cl/wp-content/uploads/2026/11/Anexo-III-Analisis-del-Diagnostico-Zonal-PET-2027.pdf#page=7',
+    note: ["The north–central axis is schematic. Check flows and marginal costs at the actual settlement bus.","南北主轴为示意。应在实际结算母线核对潮流与边际成本。"],
+  },
   sa: {
     url: 'https://www.se.com.sa/en/News/CorporateNews/CorporateNews56',
     note: ["Regional connections are indicative. The 2026 expansion update does not locate individual circuits.","仅示意分区联络关系，2026 年扩建进展未列出每条线路的具体走向。"],

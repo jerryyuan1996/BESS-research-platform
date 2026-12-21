@@ -48,7 +48,7 @@ export async function gridFor(id, lang = 'en', request = globalThis.fetch, detai
 	return {
 		nodes,
 		description: item.text[i],
-		reviewDate: gridReviewDate,
+		reviewDate: gridReviews[id].checkedOn || gridReviewDate,
 		review: gridReviews[id].url,
 		boundary: item.boundary,
 		...(mapped || {

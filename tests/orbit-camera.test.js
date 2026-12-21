@@ -2,6 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { orbitalFrame as frame } from '../src/experience/planet.js';
 import { positions } from '../src/experience/orbitPositions.js';
+import { cities } from '../src/experience/orbitCities.js';
+import { rasterRegion, windows } from '../src/experience/orbitRegions.js';
+
+test('each market has bilingual city landmarks in its own night-light tile and camera frame', () => {
+  assert.deepEqual(Object.keys(cities).sort(), Object.keys(positions).sort());
+  for (const [id, places] of Object.entries(cities)) {
+    const [west,north,east,south] = windows[rasterRegion(id)];
+    const view = positions[id];
+    const cam = frame({...view,zoom:3},1000,1000);
+    const span = cam.radius * view.span * Math.PI / 180;
+    assert.ok(places.length >= 3, id);
+    assert.equal(new Set(places.map(p=>p[2])).size, places.length, id);
+    for (const [lon,lat,en,zh] of places) {
+      const label = id+' / '+en;
+      assert.match(en, /[a-z]/i, label);
+      assert.match(zh, /\p{Script=Han}/u, label);
+      assert.ok(lon>west && lon<east && lat>south && lat<north, label);
+      const [x,y,z] = cam.project(lon,lat);
+      assert.ok(z>0 && Math.abs(x-cam.x)<span/2 && Math.abs(y-cam.y)<span/2, label);
+    }
+  }
+});
 
 test('city pins, night lights and the network project to the same location across the antimeridian and zoom', () => {
   for(const [w,h] of [[390,480],[970,802]]) {

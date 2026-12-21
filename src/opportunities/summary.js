@@ -25,6 +25,8 @@ export function opportunitySummary(briefing, views = []) {
     }));
     const marketMetrics=Object.fromEntries(markets.map(market=>{
       const id=market.manifest.id,play=playFor(id),o=SPECIAL_OPPORTUNITIES.find(o=>o.market===id);
+      // Coverage can precede a priced case. Never construct returns from a null research input.
+      if (market.comparison.researchOnly) return [id, null];
       const c=screens[o.id];
       const s=c.marketReference||referenceInvestment(market,investor,play,o.screeningByInvestor?.[investor])?.result;
       const metrics=investmentMetrics(s);

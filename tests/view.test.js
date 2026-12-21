@@ -175,14 +175,13 @@ test('every committed grade cites evidence a reader can open, or says it is prac
   }
 });
 
+const UNGRADED = ['ca_on', 'sa', 'es', 'nl', 'gr', 'pt', 'cl'];
+
 test('a graded market is graded on every dimension, so every archetype has a score', async () => {
   /* Half-graded is the state the arithmetic refuses to paper over: one missing
      dimension blanks its pillar and the fit. A market is entered whole. */
   const graded = (await committed.readAll()).filter(v => Object.keys(v.grades).length);
-  /* The four corners first, then the other eleven as the analyst graded them
-     (plan phase 5). Every registered market is graded except Ontario
-     (2026-10-23), Saudi Arabia and Spain (2026-10-29), not yet graded. */
-  const UNGRADED = ['ca_on', 'sa', 'es'];
+  // Research coverage is separate from the fifteen analyst-approved grades.
   assert.deepEqual(graded.map(v => v.marketId).sort(), registered.map(m => m.manifest.id).filter(id => !UNGRADED.includes(id)).sort());
   for (const view of graded){
     assert.deepEqual(Object.keys(view.grades).sort(), [...DIMENSION_IDS].sort(), `${view.marketId}: not graded on every dimension`);
@@ -243,9 +242,7 @@ test('a committed verdict the score disagrees with says why', async () => {
         `${view.marketId}/${flag.archetype}: "${flag.call}" disagrees with its score (${flag.kind}) and carries no scoreNote`);
     }
   }
-  /* Every graded market by four archetypes; Ontario, Saudi Arabia and Spain
-     are not yet graded. */
-  assert.equal(verdicts, (registered.length - 3) * ARCHETYPE_IDS.length, 'every graded market by four archetypes');
+  assert.equal(verdicts, (registered.length - UNGRADED.length) * ARCHETYPE_IDS.length, 'every graded market by four archetypes');
 });
 
 test('every machine-written line in the committed store is accounted for', async () => {

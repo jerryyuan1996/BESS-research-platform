@@ -4,7 +4,7 @@ test('duration distinguishes the selected design from the dated delivery rule', 
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/returns?matrix=duration&market=wa');
 	const detail = page.locator('.duration-detail');
-	await expect(page.locator('[data-duration-market]')).toHaveCount(18);
+	await expect(page.locator('[data-duration-market]')).toHaveCount(22);
 	await expect(page.locator('[data-duration-market=wa]')).toHaveAttribute('aria-pressed', 'true');
 	await expect(detail.locator('h3')).toContainText('8 h');
 	await expect(detail.locator('.duration-evidence')).toContainText('seven hours');
@@ -106,7 +106,7 @@ test('fund stake moves the cheque, keeps IRR and shows capital per MW alongside 
 test('each chart filter, market row, duration and country opens a local trading scenario', async ({page}) => {
 	await page.goto('/returns');
 	const all = page.locator('[data-market-row]');
-	await expect(all).toHaveCount(18);
+	await expect(all).toHaveCount(22);
 	expect(await all.evaluateAll(rows => rows.every(el =>
 		el.querySelector('a[href^="/storage.html"]')?.getAttribute('href') === '/storage.html?lang=en&market=' + el.dataset.marketRow
 	))).toBe(true);
