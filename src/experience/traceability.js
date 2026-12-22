@@ -13,6 +13,7 @@ export const DEBT_LABEL = {
 	adds: ['Borrowing raises equity IRR', '借款提高股权回报'],
 	dilutes: ['Borrowing lowers equity IRR', '借款降低股权回报'],
 	neutral: ['Borrowing leaves equity IRR unchanged', '借款前后股权回报相同'],
+	noIRR: ['No valid levered equity IRR', '杠杆后股权现金流无有效内部收益率'],
 	unavailable: ['Financing impact not yet assessed', '暂未测算融资影响'],
 };
 
@@ -33,6 +34,7 @@ export function returnPosition(row) {
 export const situationalQualifier = (row) => (row.call === 'opportunistic' ? returnPosition(row) : null);
 export function debtEffect(investment) {
 	const { holdIRR, leveredIRR } = investment || {};
+	if (finite(holdIRR) && investment.leverage && !finite(leveredIRR)) return 'noIRR';
 	return !finite(holdIRR) || !finite(leveredIRR)
 		? 'unavailable'
 		: leveredIRR < holdIRR

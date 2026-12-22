@@ -175,7 +175,7 @@ test('every committed grade cites evidence a reader can open, or says it is prac
   }
 });
 
-const UNGRADED = ['ca_on', 'sa', 'es', 'nl', 'gr', 'pt', 'cl'];
+const UNGRADED = ['ca_on', 'sa', 'es'];
 
 test('a graded market is graded on every dimension, so every archetype has a score', async () => {
   /* Half-graded is the state the arithmetic refuses to paper over: one missing
@@ -664,6 +664,13 @@ test('a derived asset-return grade is the market\'s fifth in the investment mode
   const grades = briefing.returnGrades;
   for (const [id, by] of Object.entries(grades)){
     for (const g of Object.values(by)) assert.equal(g.grade, fifthGrade(g.rank, g.count), `${id}: the fifths rule`);
+    if (['pl','ro'].includes(id)) {
+      // The new entrant uses Poland's capacity case. Never substitute the fund's ranking.
+      assert.equal(commonGrade(by), null);
+      for (const a of ARCHETYPE_IDS)
+        assert.equal(by[a].grade, (id === 'pl') === (a !== 'foreignFirstTimer') ? 5 : 4);
+      continue;
+    }
     assert.notEqual(commonGrade(by), null, `${id}: the four investors' cards no longer give one grade; the analyst rules on it`);
   }
   const drift = [];
@@ -673,6 +680,10 @@ test('a derived asset-return grade is the market\'s fifth in the investment mode
     assert.ok(grades[view.marketId], `${view.marketId}: a derived asset-return grade on a market the model does not price`);
     assert.deepEqual(record.evidence, ['investment-model'], `${view.marketId}: a derived asset-return grade cites the investment model`);
     const expected = commonGrade(grades[view.marketId]);
+    if (expected === null && ['pl','ro'].includes(view.marketId)) {
+      assert.equal(record.grade, 4, 'retain the last agreed grade until every investor converges');
+      continue;
+    }
     if (record.grade !== expected){
       const g = grades[view.marketId].infraFund;
       drift.push(`${view.marketId}: stored ${record.grade}, and rank ${g.rank} of ${g.count} is ${expected}`);

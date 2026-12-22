@@ -7,11 +7,8 @@
    reader receives are the bytes the confidentiality scan saw and there is no
    fetch, no flash and no second copy.
 
-   Static imports, one per market file. EVERY REGISTERED MARKET IS GRADED since
-   plan phase 5: the four corners first, then the other eleven on the
-   analyst's answers. So the graded list and the list of files are the same
-   list today; they are still kept apart, because a market added later starts
-   with triggers only and is not graded until it has all fourteen dimensions.
+   A market can have triggers before it is graded. Only records with all
+   fourteen dimensions and investor calls join the graded list.
 
    NOT FOR A PAGE. This module holds every graded market whole, so a page that
    imported it would carry all of them. The home page reads the projection in
@@ -36,11 +33,15 @@ import nem from '../../view/markets/nem.json' with { type: 'json' };
 import pjm from '../../view/markets/pjm.json' with { type: 'json' };
 import pl from '../../view/markets/pl.json' with { type: 'json' };
 
+import nl from '../../view/markets/nl.json' with { type: 'json' };
+import pt from '../../view/markets/pt.json' with { type: 'json' };
+import gr from '../../view/markets/gr.json' with { type: 'json' };
+import cl from '../../view/markets/cl.json' with { type: 'json' };
 import caOn from '../../view/markets/ca_on.json' with { type: 'json' };
 import es from '../../view/markets/es.json' with { type: 'json' };
 import sa from '../../view/markets/sa.json' with { type: 'json' };
 
-const VIEWS = [wa, fi, gb, ro, de, it, pl, ie, nem, pjm, ercot, caiso, jpTokyo, jpKyushu, jpHokkaido];
+const VIEWS = [wa, fi, gb, ro, de, it, pl, ie, nem, pjm, ercot, caiso, jpTokyo, jpKyushu, jpHokkaido, nl, gr, pt, cl];
 
 /* Every market file in view/markets, graded or not. tests/view.test.js checks
    this list against the directory, so a new file cannot be left out of the

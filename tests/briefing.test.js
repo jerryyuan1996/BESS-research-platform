@@ -273,10 +273,10 @@ test('a stored return grade the model no longer gives is queued, and the analyst
   assert.deepEqual(gradeChecks(derived(), undefined, '2026-11-16'), []);
   /* A held layer sits on top of the stored grade and is not what is compared. */
   assert.deepEqual(gradeChecks(derived({ held: { grade: 1 } }), all(4), '2026-11-16'), []);
-  /* The committed store agrees with the model today. (Read without the
-     October draft overlay, which swaps plays and so moves two cards.) */
+  /* Only the Poland/Romania boundary differs for the first-time foreign investor. */
   const b = await briefingFromDisk({ now: NOW });
-  assert.deepEqual(b.queue.filter(q => q.kind === 'grade'), []);
+  assert.deepEqual(b.queue.filter(q => q.kind === 'grade').map(q => q.market + '/' + q.flag).sort(),
+    ['pl/divergence', 'ro/divergence']);
 });
 
 /* ---- the wall ------------------------------------------------------------------ */

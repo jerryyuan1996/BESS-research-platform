@@ -3,6 +3,12 @@ import { GR_CITATION as CONSTRAINT_SOURCE } from '../constraintCitations.js';
 
 // Dates on live series are review cutoffs. The locator identifies the underlying period.
 export const SRC = {
+  operations: ref('PPC · corporate presentation', '2025-05', 'Awarded projects, p.42',
+    'https://www.ppcgroup.com/media/ya4dvy4n/ppc-corporate-presentation_may-2025.pdf#page=42',
+    ['Cross-check the supported portfolio separately from the merchant case', '支持项目组合与纯交易方案分别核实'], { issuer: true, format: 'PDF', checked: '2026-12-22' }),
+  marketPrices: ref('HEnEx · monthly report', '2026-03', 'Day-ahead market, p.12',
+    'https://www.enexgroup.gr/documents/20126/464140/202603%2BElectricity%2Band%2BNGAS%2BMarkets%2BMonthly%2B%28English%29.pdf/5af94a65-bcf7-3228-7f90-a76c81cb37cb?download=true&t=1775136820722#page=12',
+    ['Monthly price cross-check only. Site capture is assumed.', '月度价格仅作交叉核对，项目捕获收入采用假设。'], { format: 'PDF', checked: '2026-12-22' }),
   stock: ref('ADMIE · Monthly Energy Bulletin', '2026-10', 'Storage injection and absorption, p.25',
     'https://www.admie.gr/sites/default/files/attached-files/type-file/2026/12/Energy_Report_202610_v1.1_en.pdf#page=25',
     ['Installed storage power and monthly energy in each direction', '储能双向装机功率及月度电量'], { format: 'PDF', frequency: 'Monthly' }),

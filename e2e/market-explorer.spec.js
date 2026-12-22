@@ -191,7 +191,7 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
       await fees.locator('summary').first().click();
       await expect(fees.locator('details[open] dd').first()).toBeVisible();
       if (id === 'pt') {
-        // The tender fixes an application guarantee, while project returns still depend on the award.
+        // The tender fixes a releasable guarantee. The trading reference assumes no award.
         const { ENTRY_LEDGER } = await import('../src/markets/pt/entryLedger.js');
         const item = ENTRY_LEDGER.items.find(item => item.id === 'application-security');
         const security = fees.locator('[data-fee="application-security"]');
@@ -200,7 +200,7 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
         await expect(security.locator('dl')).toContainText(text(['Releasable','可退还或解除']));
         await expect(security.locator('dl')).toContainText(text(item.lostIf));
         await expect(security.locator('a')).toHaveAttribute('href',item.evidence[0].url);
-        await expect(page.locator('#investment-options .option-irr').first()).toHaveText(text(['Unpriced','暂未测算']));
+        await expect(page.locator('#investment-options .option-irr').first()).toHaveText('1.75%');
       }
     }else{
       await expect(fees).toHaveCount(0);

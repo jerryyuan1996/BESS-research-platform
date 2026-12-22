@@ -24,6 +24,12 @@ export const M = {
   ...HISTORY_DATA,
   title: ["Chile battery investment research","智利储能投资研究"],
   sub: comparison.narrative.thesis,
+  screen: {
+    basis: comparison.ranges.merchGross.basis,
+    treatment: ['Energy uses solar and evening prices at one bus after losses. Capacity uses the ratio of preliminary recognised power to net initial power, then a lower share after transition. Neither payment is guaranteed.',
+      '按同一母线光伏时段与晚间价格扣损耗后计算电量收入。按暂定认可功率占净初始功率的比例估算功率收入，过渡期结束后下调。两项收入均无保底。'],
+    refs: [SRC.powerPrice, SRC.spread, SRC.initialPower, SRC.accreditation],
+  },
   seedWarn: manifest.sourceHealth,
   nextMilestone: ["Obtain final site accreditation, interval dispatch and settlement records in the contract currency.","取得最终容量核定结果、逐时段调度及原币结算单。"],
   footerNote: manifest.sourceHealth,

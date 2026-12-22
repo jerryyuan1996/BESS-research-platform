@@ -18,7 +18,7 @@ export async function expectInvestorLayout(page,id,locale){
   await expect(decision).not.toContainText(locale==='en'?'Declared downside':'既定下行');
   await expect(decision).not.toContainText(locale==='en'?'Project-rights price ceiling':'项目权利对价上限');
   await expect(page.locator('#route-options')).toHaveCount(0);
-  if(['sa','nl','gr','pt','cl'].includes(id)){
+  if(id === 'sa'){
     await expect(returns.first()).toHaveText(locale==='en'?'Unpriced':'暂未测算');
     await expect(page.locator('#bankable .ic-bankable-case')).toHaveCount(0);
   }else{
@@ -39,6 +39,11 @@ export async function expectInvestorLayout(page,id,locale){
       await expect(scenario.locator('small')).toContainText(locale==='en'?/[+-]?\d+\.\d{2} percentage points/:/[+-]?\d+\.\d{2} 个百分点/);
     }
     await expect(bankable.locator('.ic-bankable-kpis .ix-metric > span')).toHaveText(labels);
+    if (id === 'nl') {
+      const levered = bankable.locator('.ic-bankable-kpis .ix-metric').filter({ hasText:labels[1] });
+      await expect(levered.locator('strong')).toHaveText('N/M');
+      await expect(levered.locator('small')).toContainText(locale === 'en' ? 'No valid IRR' : '无有效内部收益率');
+    }
     await expect(bankable).not.toContainText(/NaN|undefined|Unknown|未知/);
     const debt=await bankable.locator('.ic-debt-table tbody tr').count();expect(debt).toBeGreaterThanOrEqual(1);
     expect(await bankable.locator('.ic-debt-table th,.ic-debt-table td').evaluateAll(cells=>cells.every(c=>c.scrollWidth<=c.clientWidth+1))).toBe(true);

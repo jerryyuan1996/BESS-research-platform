@@ -1,12 +1,15 @@
-import { unpricedComparison } from '../_shared/researchMarket.js';
+import { fourHourScreen, euroService } from '../_shared/fourHourScreen.js';
 
-export const comparison = unpricedComparison({
-  pathway: ["Mainland standalone storage","大陆独立储能"],
-  thesis: ["Start with the Portuguese price series and a feasible connection date. The winning bidder pays for access. Exclude prospective capacity revenue from a bid.","先按葡萄牙分区价格和实际接网工期反推竞标上限。中标人需支付接入对价。尚未获授的容量收入不计入报价。"],
-  pipelineRatio: '—',
-  gaps: {
-    merchGross: ["Replay the Portuguese bidding zone under the awarded injection, charging and congestion limits.","需按获授的注入和充电上限及拥堵限制回放葡萄牙分区价格。"],
-    services: ["Confirm local qualification, volumes and fees for each service before adding revenue.","需逐项确认本地服务资格、成交量和费用后才能计入收入。"],
+// A co-located four-hour budget. No grant or capacity payment transfers to a new site.
+export const comparison = fourHourScreen({
+  economics: {
+    ...euroService, capexPerMW: 26762518 / 30, screenedBuildCost: true, vatPct: 23,
+    merchGross: 101133.86 * .97 * .95 * .90,
+    merchantCurve: [1, .89 / .90, .88 / .90],
   },
+  pathway: ['Standalone trading with restricted access', '受限接网下的独立储能交易'],
+  thesis: ['Pay no premium for access while the reference fails the exit test. Verify both charging and export limits and the release of guarantees.', '退出测算达标前不为接入权付溢价。核实充放电双向限制和担保释放条件。'],
+  basis: ['First-year Portuguese scheduling assumption with 97% availability, 5% lost value and 90% retention before fees. No access award assumed.', '按葡萄牙本区排程测算首年，假设可用率97%、损失5%价值、扣费前保留90%。未假定获配接入权。'],
+  source: 'https://edp.com/en/innovation/innovation-projects/bess-cerca-co-located-energy-storage-project',
 });
 export default comparison;

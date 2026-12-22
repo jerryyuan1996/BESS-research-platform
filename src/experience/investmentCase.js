@@ -11,6 +11,9 @@ export function revenueRoute(row) {
 	const route = strategy(row),
 		kind = row.investment?.contract?.kind;
 	if (row.id === 'sa') return ['Storage Services Agreement (SSA)', '储能服务协议（SSA）'];
+	if (row.id === 'nl' && route === 'toll') return ['Indexed rent, then trading', '指数化租金，到期后交易'];
+	if (row.id === 'cl') return ['Nodal trading and variable capacity payments', '节点交易及浮动功率付费'];
+	if (['pt', 'gr'].includes(row.id)) return ['Energy trading without support', '无补贴电量交易'];
 	if (kind === 'collar') return ['CIS revenue support + trading', 'CIS 收入支持 + 电能交易'];
 	if (kind === 'floor') return ['Optimiser floor + trading and reserves', '优化商保底 + 交易与备用'];
 	if (route === 'ltda')
@@ -285,7 +288,7 @@ export function bankableInvestmentCase(row) {
 		[['Revenue route', '收入模式'], revenueRoute(row)],
 		[
 			['Contract evidence', '合同证据'],
-			i.securedYears > 0 && ['it', 'fi', 'wa', 'de'].includes(row.id)
+			i.securedYears > 0 && ['it', 'fi', 'wa', 'de', 'nl'].includes(row.id)
 				? i.contractConfirmed
 					? ['Confirmed by user. Check settlement terms.', '用户确认已签，仍需核对结算条款。']
 					: ['Model assumption. Verify transfer and payment rights.', '模型假设，待核验合同、转让权与收款权。']
@@ -305,7 +308,12 @@ export function bankableInvestmentCase(row) {
 			localMoney(b?.fixed),
 		],
 		[['Trading & ancillary / MW · year one', '首年交易及辅助服务／MW'], localMoney(b?.trading)],
-		[['Uncontracted renewals / MW · year one', '首年未锁定续约收入／MW'], b?.renewal > 0 ? localMoney(b.renewal) : null],
+		[
+			row.id === 'cl'
+				? ['Variable capacity income / MW · year one', '首年浮动功率收入／MW']
+				: ['Uncontracted renewals / MW · year one', '首年未锁定续约收入／MW'],
+			b?.renewal > 0 ? localMoney(b.renewal) : null,
+		],
 		[['Contract indexation assumption', '合同指数化假设'], i.secured > 0 ? contractIndexation : null],
 		[[path ? 'Inflation path from closing' : 'Model inflation', path ? '交割起通胀路径' : '模型通胀'], inflation],
 		[
@@ -399,7 +407,10 @@ export function bankableInvestmentCase(row) {
 			{ class: 'ix-kpis ic-bankable-kpis' },
 			finite(i.holdIRR) ? metric(['All-equity IRR (hold)', '全股权 IRR（长持）'], returnPct(i.holdIRR)) : null,
 			siteValueMetric(i),
-			finite(i.leveredIRR) ? metric(['Levered equity IRR', '杠杆后股权 IRR'], returnPct(i.leveredIRR)) : null,
+			finite(i.leveredIRR) || l
+				? metric(['Levered equity IRR', '杠杆后股权 IRR'], returnPct(i.leveredIRR),
+					finite(i.leveredIRR) ? null : ['No valid IRR for these equity cash flows', '该股权现金流无有效内部收益率'])
+				: null,
 			finite(l?.gearing)
 				? metric(['Debt ratio', '债务比例'], pct(l.gearing), ['Of build & grid budget', '占建设及并网预算'])
 				: null,

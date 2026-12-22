@@ -103,7 +103,7 @@ const isValid = beatsConventional;
 export function specialOpportunityScreen(row, investor) {
   const values = selectedSupplyOptions(row);
   const screened = opportunitiesFor(row.id).map(o => ({ o, c: compareOpportunity(row.market, o, investor, row.play, values) }));
-  const priced = screened.find(x => !x.c.unavailable)?.c;
+  const priced = screened.find(x => x.c.standard)?.c;
   const small = screened.find(x => x.o.kind === 'small' && !x.c.unavailable);
   return { values, valid: screened.filter(x => isValid(x.c)).map(x => x.o),
     conventional: priced ? { standard: priced.standard, stage: priced.stage } : null,

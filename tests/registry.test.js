@@ -11,6 +11,7 @@ import {
   ALLOCATION_MARKETS, DETAIL_DASHBOARDS, hasDashboard, resolveDashboard, engineReadyMarkets,
 } from '../src/markets/registry.js';
 import { validateMarket, validateRegistry } from '../src/utils/validation.js';
+import { unpricedComparison } from '../src/markets/_shared/researchMarket.js';
 import { runCase } from '../src/comparison/engine.js';
 import { REQUIRED_MANIFEST_FIELDS, RETIRED_MANIFEST_FIELDS, METADATA_FIELDS } from '../src/markets/schema.js';
 import { FX } from '../src/comparison/assumptions.js';
@@ -35,13 +36,15 @@ test('allocation markets and detail dashboards are counted separately', () => {
      assertion would pass without testing anything. */
 });
 
-test('research markets retain source gaps across every strategy and cannot acquire a numeric seed by accident', () => {
-  const research = markets.filter(m => m.comparison.researchOnly);
-  assert.deepEqual(research.map(m => m.manifest.id), ['nl', 'gr', 'pt', 'cl']);
-  for (const m of research) {
-    const c = m.comparison;
-    assert.equal(c.refinement.confidenceScore, null);
-    assert.equal(c.refinement.consensus.status, 'pending');
+test('a research-only comparison cannot acquire a numeric seed by accident', () => {
+  assert.deepEqual(markets.filter(m => m.comparison.researchOnly), []);
+  for (const toll of [true, false]) {
+    const market = byId(toll ? 'nl' : 'pt');
+    const c = unpricedComparison({
+      thesis: market.comparison.narrative.thesis, pathway: market.manifest.name,
+      gaps: { merchGross: ['Unknown price', '价格未知'] }, toll,
+    });
+    const m = { ...market, comparison: c };
     assert.equal(engineReadyMarkets().includes(m), false);
     for (const id of [baseStrategy(m), 'mer', 'cap', 'toll']) assert.ok(runCase(m, id, 5).na, m.manifest.id + '/' + id);
     for (const field of Object.keys(c.economics.unavailable)) {
@@ -219,12 +222,14 @@ test('a toll-led market prices merchant from the year the toll stops paying', ()
      never sees. Anywhere the contracted revenue is ADDITIVE to merchant rather
      than a substitute for it, exposure starts at commissioning and the vintage
      is year 1 — which is every other market here. */
-  const ercot = byId('ercot');
-  assert.equal(baseStrategy(ercot), 'toll');
-  assert.equal(ercot.comparison.merchantVintage.year, ercot.comparison.economics.tollYears + 1);
+  for (const id of ['ercot', 'nl']) {
+    const lease = byId(id);
+    assert.equal(baseStrategy(lease), 'toll');
+    assert.equal(lease.comparison.merchantVintage.year, lease.comparison.economics.tollYears + 1);
+  }
 
   for (const m of markets){
-    if (m.manifest.id === 'ercot' || m.comparison.researchOnly || !m.comparison.capabilities?.merchant) continue;
+    if (['ercot', 'nl'].includes(m.manifest.id) || m.comparison.researchOnly || !m.comparison.capabilities?.merchant) continue;
     assert.equal(m.comparison.merchantVintage.year, 1,
       `${m.manifest.id}: contracted revenue is additive, so merchant is exposed from year 1`);
   }

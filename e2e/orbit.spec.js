@@ -49,7 +49,7 @@ test('satellite atlas connects all 22 cases to attributed grids, even after rapi
     await expect(page.locator('.orbit-pause')).toBeVisible();
     await expect(page.locator('.orbit-flow')).toBeVisible();
     await expect(page.locator('#case-check')).not.toContainText(/null|NaN|undefined/);
-    const unpriced = ['sa','nl','gr','pt','cl'].includes(id);
+    const unpriced = id === 'sa';
     await expect(page.locator('.fund-key')).toHaveCount(unpriced?0:1);
     await expect(page.locator('.orbit-unpriced')).toHaveCount(unpriced?1:0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width+1);

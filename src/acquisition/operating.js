@@ -1,4 +1,4 @@
-import { runCase, serviceCostPerMW, degradationFactor } from '../comparison/engine.js';
+import { runCase, serviceCostPerMW, degradationFactor, atRiskPower, unleasedGridCost } from '../comparison/engine.js';
 import { cisRevenue } from '../economics/revenueSupport.js';
 
 /** Complete operating line in the comparison model's real USD. The first 15
@@ -38,7 +38,9 @@ export function operatingReference(market,strategyId,years=15,options={}){
         const f=Math.min(1,options.capacityFloor.hours*degradationFactor(e,y)/options.capacityFloor.requiredHours)/atCod;
         secured*=f;renewal*=f;
       }
-      opex=e.opexPerMW*fx+serviceCostPerMW(e,y)*fx;
+      const ownerDispatch = strategyId!=='toll' || e.tollIsFloor || (e.tollRevertsToMerchant && y>primaryTerm);
+      renewal+=atRiskPower(e,y,ownerDispatch)*fx;
+      opex=e.opexPerMW*fx+(serviceCostPerMW(e,y)+unleasedGridCost(e,ownerDispatch))*fx;
     }
     // The fixed-price quantity replaces the ordinary 7h capacity haircut
     // during the elected term. Merchant income, opex and renewals stay intact.

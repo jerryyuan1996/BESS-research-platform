@@ -149,7 +149,9 @@ const BUDGET = {
   // Package 1: shared decision trace, evidence vocabulary and target components.
   // Measured 276.42 KiB; keep the complete bilingual content (+15 KiB cap).
   // The approved small-connection evidence and review events measure 281.21 KiB.
-  home: 282,
+  // Four additional rated markets, including cash flows, calls and triggers.
+  // First measurement 289.53 KiB. Preserve the content under the Nov 5 rule.
+  home: 291,
   // 1 Dec 2026: user-requested bilingual stage/demand review, seven evidence
   // readings and primary sources for each of 18 allocation markets. These are
   // additional content, separately capped and charged to the owning market.
@@ -329,7 +331,9 @@ const BUDGET = {
   // the entry no longer prepays data-page helpers. Measured 140.92 KiB.
   // The shared research grid and section renderer are used only after opening a market.
   // 144.99 KiB measured across 44 chunks, including the new grid factory.
-  sharedTotal: 141.5 + 4,
+  // The reference treatment and its evidence are shared across four dashboards.
+  // Measured 145.54 KiB before final copy adjustments.
+  sharedTotal: 146.5,
 
   /* Chunks belonging to one feature, fetched only on that feature's route. */
   features: {
@@ -369,7 +373,8 @@ const BUDGET = {
     'public-sequence-ercot': 4.25, 'public-sequence-caiso': 4.25,
     'public-sequence-fi': 4.25,
     // Independently fetched pricing data: only the active investor is awaited.
-    infraFund:17,
+    // 21 priced fund cases, up from 17. Measured 19.15 KiB.
+    infraFund: 19.5,
     'delivery-wa': 8,
     /* The Western Australia market story (immersive-experience plan, WP-03):
        the story shell, the isometric kit and the WA content in two languages,
@@ -490,7 +495,8 @@ const BUDGET = {
     // each market's computed return grade and rank (46.13 KiB measured). Raised
     // 45 -> 47 under the analyst's standing rule (5 Nov: raise the cap, never
     // cut content). No engine is loaded on the home page.
-    'briefing-data': 47,
+    // Nineteen rated markets and 21 ranks in each lens. Measured 47.85 KiB.
+    'briefing-data': 48.5,
     /* The analyst desk with the briefing's queue. Rollup keeps only the fields
        the desk reads. Measured 3.44. */
     // 1 Dec: the dated briefing queue now includes the November events that

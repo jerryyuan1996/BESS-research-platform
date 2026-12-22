@@ -24,6 +24,12 @@ export const M = {
   ...HISTORY_DATA,
   title: ["Netherlands battery investment research","荷兰储能投资研究"],
   sub: comparison.narrative.thesis,
+  screen: {
+    basis: comparison.ranges.merchGross.basis,
+    treatment: ['The tenant pays the principal network charges and keeps trading proceeds. At expiry the owner pays the metered peak charge and trades for its own account. Verify the rent against an assignable lease.',
+      '承租方负担主要网费并取得交易收入。到期后由业主支付实测峰值费并自行交易。租金须用可转让租约核实。'],
+    refs: [SRC.networkRate, SRC.rentSurvey],
+  },
   seedWarn: manifest.sourceHealth,
   nextMilestone: ["Request the signed fee schedule, grid notices and a statement reconciling deductions with the meter.","取得租金附表、限电通知及表计与扣款对账单。"],
   footerNote: manifest.sourceHealth,

@@ -1,0 +1,362 @@
+{
+  "marketId": "gr",
+  "thesis": [
+    "Screen operating acquisitions against remaining support and actual net settlement. The new-build comparison receives no grant or operating support.",
+    "择机收购在运资产，核对剩余支持和实际净结算。新建站对照方案不计建设补助或运营支持。"
+  ],
+  "grades": {
+    "assetReturn": {
+      "dimension": "assetReturn",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "derived",
+      "evidence": [
+        "investment-model"
+      ],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "reason": [
+        "2026-12-22: The investment model ranks the ready-to-build case by its all-equity hold return across all priced markets. Each fifth sets one grade.",
+        "2026-12-22：投资模型按可开工方案的全股权长持回报，在全部已测算市场中排序，按五分位评级。"
+      ]
+    },
+    "revenueCertainty": {
+      "dimension": "revenueCertainty",
+      "grade": 2,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "capitalAtRisk": {
+      "dimension": "capitalAtRisk",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "approvalTransparency": {
+      "dimension": "approvalTransparency",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "timeToRevenue": {
+      "dimension": "timeToRevenue",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "gridScarcity": {
+      "dimension": "gridScarcity",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "foreignEntry": {
+      "dimension": "foreignEntry",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "supplyChainOrigin": {
+      "dimension": "supplyChainOrigin",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "policyStability": {
+      "dimension": "policyStability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "demandGrowth": {
+      "dimension": "demandGrowth",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "saturation": {
+      "dimension": "saturation",
+      "grade": 2,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "debtAvailability": {
+      "dimension": "debtAvailability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "exitLiquidity": {
+      "dimension": "exitLiquidity",
+      "grade": 2,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "scaleRepeatability": {
+      "dimension": "scaleRepeatability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    }
+  },
+  "verdicts": {
+    "infraFund": {
+      "archetype": "infraFund",
+      "call": "opportunistic",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Screen operating acquisitions against remaining support and actual net settlement. The new-build comparison receives no grant or operating support.",
+            "择机收购在运资产，核对剩余支持和实际净结算。新建站对照方案不计建设补助或运营支持。"
+          ]
+        },
+        {
+          "dimension": "saturation",
+          "text": [
+            "New capacity competes for spreads. The trading assumption falls as more projects enter.",
+            "新增装机挤压价差，交易收入假设随项目投运逐步下调。"
+          ]
+        }
+      ],
+      "despite": [
+        "Operating support could improve acquisition economics. Its remaining term and transferability depend on the individual award.",
+        "运营支持可能改善收购回报，剩余期限及可转让性取决于具体中标文件。"
+      ],
+      "changesIf": [
+        "gr-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "gr-mer-4h",
+      "scoreNote": [
+        "Seek operating assets with verifiable awards. Check group settlement, clawbacks and transfer consent before pricing an acquisition.",
+        "筛选中标文件可核验的在运资产。收购定价前核对组内结算、追回机制和转让同意。"
+      ]
+    },
+    "strategic": {
+      "archetype": "strategic",
+      "call": "build-position",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Screen operating acquisitions against remaining support and actual net settlement. The new-build comparison receives no grant or operating support.",
+            "择机收购在运资产，核对剩余支持和实际净结算。新建站对照方案不计建设补助或运营支持。"
+          ]
+        },
+        {
+          "dimension": "saturation",
+          "text": [
+            "New capacity competes for spreads. The trading assumption falls as more projects enter.",
+            "新增装机挤压价差，交易收入假设随项目投运逐步下调。"
+          ]
+        }
+      ],
+      "despite": [
+        "Operating support could improve acquisition economics. Its remaining term and transferability depend on the individual award.",
+        "运营支持可能改善收购回报，剩余期限及可转让性取决于具体中标文件。"
+      ],
+      "changesIf": [
+        "gr-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "gr-mer-4h",
+      "scoreNote": [
+        "Build local knowledge of dispatch and grid access before committing capital.",
+        "先建立本地调度与接网能力，再投入资本。"
+      ]
+    },
+    "foreignFirstTimer": {
+      "archetype": "foreignFirstTimer",
+      "call": "opportunistic",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Screen operating acquisitions against remaining support and actual net settlement. The new-build comparison receives no grant or operating support.",
+            "择机收购在运资产，核对剩余支持和实际净结算。新建站对照方案不计建设补助或运营支持。"
+          ]
+        },
+        {
+          "dimension": "saturation",
+          "text": [
+            "New capacity competes for spreads. The trading assumption falls as more projects enter.",
+            "新增装机挤压价差，交易收入假设随项目投运逐步下调。"
+          ]
+        }
+      ],
+      "despite": [
+        "Operating support could improve acquisition economics. Its remaining term and transferability depend on the individual award.",
+        "运营支持可能改善收购回报，剩余期限及可转让性取决于具体中标文件。"
+      ],
+      "changesIf": [
+        "gr-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "gr-mer-4h",
+      "scoreNote": [
+        "Use a local partner to verify rights and settlements before a first investment.",
+        "首次投资前由当地合作方核实权利与结算。"
+      ]
+    },
+    "developer": {
+      "archetype": "developer",
+      "call": "build-position",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Screen operating acquisitions against remaining support and actual net settlement. The new-build comparison receives no grant or operating support.",
+            "择机收购在运资产，核对剩余支持和实际净结算。新建站对照方案不计建设补助或运营支持。"
+          ]
+        },
+        {
+          "dimension": "saturation",
+          "text": [
+            "New capacity competes for spreads. The trading assumption falls as more projects enter.",
+            "新增装机挤压价差，交易收入假设随项目投运逐步下调。"
+          ]
+        }
+      ],
+      "despite": [
+        "Operating support could improve acquisition economics. Its remaining term and transferability depend on the individual award.",
+        "运营支持可能改善收购回报，剩余期限及可转让性取决于具体中标文件。"
+      ],
+      "changesIf": [
+        "gr-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "gr-mer-4h",
+      "scoreNote": [
+        "Limit development spend until the site rights and exit buyer are clear.",
+        "场址权利及退出买方明确前，限制开发支出。"
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "id": "gr-verified-terms",
+      "kind": "event",
+      "market": "gr",
+      "label": [
+        "Net support and change of control cleared for an operating asset",
+        "在运资产的净支持款和控制权变更已核实"
+      ],
+      "expected": null,
+      "watches": [
+        "revenueCertainty",
+        "assetReturn"
+      ],
+      "direction": "up",
+      "source": {
+        "publisher": "PPC",
+        "url": "https://www.ppcgroup.com/media/ya4dvy4n/ppc-corporate-presentation_may-2025.pdf#page=42",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "Seek operating assets with verifiable awards. Check group settlement, clawbacks and transfer consent before pricing an acquisition.",
+        "筛选中标文件可核验的在运资产。收购定价前核对组内结算、追回机制和转让同意。"
+      ]
+    }
+  ],
+  "plays": {
+    "gr-mer-4h": {
+      "id": "gr-mer-4h",
+      "label": [
+        "Unsubsidised new-build benchmark · 4h",
+        "无补贴新建对照 · 4小时"
+      ],
+      "route": "mer",
+      "hours": 4,
+      "stage": "ready-to-build",
+      "why": [
+        "Screen operating acquisitions against remaining support and actual net settlement. The new-build comparison receives no grant or operating support.",
+        "择机收购在运资产，核对剩余支持和实际净结算。新建站对照方案不计建设补助或运营支持。"
+      ],
+      "action": {
+        "text": [
+          "Seek operating assets with verifiable awards. Check group settlement, clawbacks and transfer consent before pricing an acquisition.",
+          "筛选中标文件可核验的在运资产。收购定价前核对组内结算、追回机制和转让同意。"
+        ],
+        "due": "2027-01-22"
+      },
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    }
+  }
+}

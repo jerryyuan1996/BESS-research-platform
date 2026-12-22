@@ -111,10 +111,7 @@ test('traceable calls cover every comparison case and matrix targets follow the 
   expect(keys.filter(k=>!['event','review'].includes(k))).toEqual(['call','target','debt','gate','evidence']);
   expect(new Set(keys).size).toBe(keys.length);
   const marketId = await strip.getAttribute('data-market');
-  if(['nl','gr','pt','cl'].includes(marketId)){
-    await expect(strip.locator('.ix-unpriced')).toHaveText('Research only · return pending');
-    await expect(strip.locator('.ix-target-build-up')).toHaveCount(0);
-  } else if(marketId==='sa'){
+  if(marketId==='sa'){
     await expect(strip.locator('.ix-unpriced')).toContainText('Awaiting payment terms');
     await expect(strip.locator('[data-strip-element=debt]')).not.toContainText('N/M');
   } else {
@@ -158,7 +155,10 @@ test('built decision strip and compact market options work bilingually at 375px'
   for(const lang of ['en','zh']){
     for(const route of ['/briefing','/returns','/markets/italy','/markets/finland']){
       await page.goto(route);
-      if(lang==='zh'&&await page.getByRole('button',{name:'Switch to Chinese',exact:true}).count())await page.getByRole('button',{name:'Switch to Chinese',exact:true}).click();
+      // Wait for the language switch to mount, then verify it persists across routes.
+      if(lang==='zh' && route==='/briefing')
+        await page.getByRole('button',{name:'Switch to Chinese',exact:true}).click();
+      await expect(page.locator('.ix-header .ix-language')).toHaveAttribute('aria-label',lang==='en'?'Switch to Chinese':'切换到英文');
       if(route.startsWith('/markets/')){
         const strip=page.locator('#investment-options');await expect(strip).toHaveCount(1);
         await expect(strip.locator('h2')).toHaveText(lang==='en'?'Investment options':'投资方案');

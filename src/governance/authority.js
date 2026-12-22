@@ -197,6 +197,10 @@ export const COMPARISON_AUTHORITY = {
 
   // ---- economics: assumptions, several with public observable counterparts --
   'economics.capexPerMW': AUTHORITY.ANALYST,
+  'economics.screenedBuildCost': AUTHORITY.METHODOLOGY,
+  'economics.unleasedGridDeltaPerMW': AUTHORITY.ANALYST,
+  'economics.atRiskPowerPerMW': AUTHORITY.ANALYST_SCENARIO,
+  'economics.transitionYears': AUTHORITY.ANALYST_SCENARIO,
   'economics.opexPerMW': AUTHORITY.ANALYST,
 
   /* The supplier quotation (src/comparison/supplierQuote.js, 2026-10-17). The

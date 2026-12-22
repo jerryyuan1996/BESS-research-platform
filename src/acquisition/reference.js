@@ -125,7 +125,7 @@ export function referenceInputs(market,stage,overrides={}){
     const years=u.monthsToOperation!=null?u.monthsToOperation/12:stage==='operating'?0:Math.max(defaultYears,(e.constructionMonths??0)/12);
     const development=u.developmentPerMW??build*c.developmentShare;
     const remainingBuild=u.remainingBuildPerMW??build;
-    const contingency=u.unfixedConstructionPerMW!=null?u.unfixedConstructionPerMW*(stage==='greenfield'?.10:.075):remainingBuild*(c.buildFactor-1);
+    const contingency=u.unfixedConstructionPerMW!=null?u.unfixedConstructionPerMW*(stage==='greenfield'?.10:.075):policy.contingencyIncluded?0:remainingBuild*(c.buildFactor-1);
     // Existing grid contributions are in buildCapexG. Never add them twice.
     const grid=u.remainingBuildPerMW!=null || e.gridContributionPerMW!=null?0:build*c.gridReserve;
     const budget=remainingBuild+contingency+grid;
@@ -158,7 +158,7 @@ export function referenceInputs(market,stage,overrides={}){
     const defaults={cashFlowCurrency:currency,fxToUSD:fx,strategyId:chosen,
       economicLifeYears:c.lifeYears,operatingAgeYears:age,cashTaxRate:tax,turnoverTaxRate:policy.turnoverTax??0,
       unsecuredRevenueFactor:c.revenueFactor,operatingCostFactor:c.opexFactor,
-      fixedFeesPerMW:build*(cautious?.005:.002),existingNetDebtPerMW:0,
+      fixedFeesPerMW:build*(cautious?.005:.002)+(stage==='operating'?0:policy.guaranteeFeePerMW??0),existingNetDebtPerMW:0,
       decommissioningPerMW:e.decommissioningPerMW!=null?e.decommissioningPerMW*r.fxRate/fx:build*c.retirementShare,
       conditionsAssumed:true,developmentRiskAssumed:true,contractConfirmed:false,contractAssumed:u.contractMode!=='none',scenarios,
       saleTax:{rate:policy.saleTaxRate??tax,basisPerMW:Math.max(0,budget+(stage==='greenfield'?development:0)-grossCredit*.5-grant),includePurchase:true,transactionType:'asset'},
