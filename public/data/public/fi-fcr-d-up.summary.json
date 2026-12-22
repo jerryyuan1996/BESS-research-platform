@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-21T15:42:29.985Z",
+  "fetchedAt": "2026-12-22T14:17:57.026Z",
   "coverage": {
-    "from": "2025-12-21T16:00:00.000Z",
-    "to": "2026-12-21T22:00:00.000Z",
+    "from": "2025-12-22T15:00:00.000Z",
+    "to": "2026-12-22T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8767
+    "points": 8768
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-21",
-      "n": 8,
-      "mean": 2.01,
-      "min": 1.51,
-      "max": 2.54,
-      "spread": 2.01,
-      "charge": null,
-      "discharge": 2.01
-    },
-    {
       "d": "2025-12-22",
-      "n": 24,
-      "mean": 2.14,
-      "min": 1.43,
+      "n": 9,
+      "mean": 2.89,
+      "min": 1.5,
       "max": 4.23,
-      "spread": 2.14,
+      "spread": 2.89,
       "charge": null,
-      "discharge": 2.14
+      "discharge": 2.89
     },
     {
       "d": "2025-12-23",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-21",
-      "n": 23,
-      "mean": 3.04,
+      "n": 24,
+      "mean": 3.02,
       "min": 1.9,
       "max": 6.4,
-      "spread": 3.04,
+      "spread": 3.02,
       "charge": null,
-      "discharge": 3.04
+      "discharge": 3.02
+    },
+    {
+      "d": "2026-12-22",
+      "n": 23,
+      "mean": 23.47,
+      "min": 2,
+      "max": 284.7,
+      "spread": 23.47,
+      "charge": null,
+      "discharge": 23.47
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-up.json",
-    "contentChecksum": "sha256:7d34345cffa20e28ca33cec8586d885ea6ebbd392f99603a469bdbd93e187ab7",
-    "points": 8767
+    "contentChecksum": "sha256:ead1d040b44a29fa04f871340add1ef190f26f39e7ce86a2624515355c545e81",
+    "points": 8768
   },
-  "summaryChecksum": "sha256:82465eebb48fa5f6e9723598b93eb334c96badee90456f5668ca84af09bc3558"
+  "summaryChecksum": "sha256:5cddfcea3f2fe66b695b0ffa90f46f959975bbb173387cbeb5159c3c366d2e3b"
 }
