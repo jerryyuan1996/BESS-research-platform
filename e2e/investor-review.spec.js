@@ -120,8 +120,14 @@ test('traceable calls cover every comparison case and matrix targets follow the 
   }
   await expect(strip.locator('[data-strip-element=evidence]')).toContainText('Reassess when');
   }
-  await expect(page.locator('[data-market-row=de] .ix-call-qualifier')).toHaveText(' · below target');
-  await expect(page.locator('[data-market-row=ro] .ix-call-qualifier')).toHaveText(' · subject to price');
+  for (const id of ['de', 'ro']) {
+    const strip = page.locator(`[data-market-row=${id}] .ix-decision-strip`);
+    await expect(strip.locator('[data-call=wait]')).toHaveText('Watch');
+    await expect(strip.locator('.ix-call-qualifier')).toHaveCount(0);
+    await expect(strip.locator('.fund-gap')).toHaveText(/^-/);
+  }
+  await expect(page.locator('[data-market-row=de] .ix-market-interest')).toHaveText('Priority research');
+  await expect(page.locator('[data-market-row=ro] .fund-operating')).toContainText('Price ceiling');
   await expect(page.locator('[data-market-row=fi] .ix-call-qualifier')).toHaveText(' · clears target');
   await expect(page.locator('.ix-legend')).not.toContainText('capex');
   await expect(page.locator('.ix-point[data-market=ca_on] .ix-point-label')).not.toHaveText('CA_ON');

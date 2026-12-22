@@ -244,22 +244,29 @@
         "以达到门槛收益的价格收购已投运的中标资产"
       ],
       "reviewBy": "2027-03-31",
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
       "play": "jp-tokyo-ltda-6h",
       "because": [
         {
+          "dimension": "assetReturn",
+          "text": [
+            "New-build returns fall short even with an award. In Tokyo, value operating sites using realised load, connection dates and delivery costs.",
+            "长期授标下新建仍不达标。东京按实际新增负荷、接网工期和履约成本核定在运价值。"
+          ]
+        },
+        {
           "dimension": "revenueCertainty",
           "text": [
-            "A long-term auction award secures nearly all revenue for its term, and only for a project that wins one.",
-            "长期拍卖中标可在合同期内锁定几乎全部收入，但仅限于中标项目。"
+            "Use actual load connections and reinforcement costs to price remaining net contracted receipts after rebates.",
+            "按实际负荷接入与增容成本折现剩余合同净回款，先扣除交易收益返还。"
           ]
         },
         {
           "dimension": "debtAvailability",
           "text": [
-            "Domestic banks lend against an award.",
-            "本土银行愿意以中标合同为基础提供贷款。"
+            "Obtain lender terms against the remaining net award after rebates. Keep reinforcement and late-delivery liabilities separate.",
+            "按返还后的授标净收入和合同余期落实银行贷款条件，单列增容与迟交责任。"
           ]
         }
       ],
@@ -271,11 +278,11 @@
         "jp-tokyo-ltda-round-4-bids"
       ],
       "author": "analyst",
-      "asOf": "2026-10-31",
+      "asOf": "2026-12-22",
       "lockedUntil": null,
       "scoreNote": [
-        "The score reads how secure the award is, and it is: nearly all revenue for twenty years. What it cannot read is the price: a battery bid may carry at most a 4.5% pre-tax return, so a new build loses value at a fund's yields. A fund buys an operating award at a price that clears, or not at all.",
-        "评分反映中标合同的安全性，而它确实安全：二十年内锁定几乎全部收入。评分无法反映的是价格：蓄电池报价可计入的税前回报上限为4.5%，因此新建项目按基金收益率会损失价值。基金只能以达标价格收购已投运的中标资产，否则不投。"
+        "New-build returns fall short even with an award. In Tokyo, value operating sites using realised load, connection dates and delivery costs.",
+        "长期授标下新建仍不达标。东京按实际新增负荷、接网工期和履约成本核定在运价值。"
       ]
     },
     "foreignFirstTimer": {

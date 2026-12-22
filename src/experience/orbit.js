@@ -50,7 +50,7 @@ function marketDirectory(hero, browse, select, labels) {
 			const rows = ids
 				.split(' ')
 				.map((id) => ORBIT_ROWS.find((r) => r.id === id))
-				.filter((r) => r && [...region, ...r.name, r.id, r.slug, ...labels[r.call]].join(' ').toLowerCase().includes(query));
+				.filter((r) => r && [...region, ...r.name, r.id, r.slug, ...r.interest, ...labels[r.call]].join(' ').toLowerCase().includes(query));
 			if (!rows.length) continue;
 			list.append(h('h3', {}, L(region)));
 			for (const row of rows) {
@@ -66,7 +66,7 @@ function marketDirectory(hero, browse, select, labels) {
 							},
 						},
 						h('span', {}, L(row.name)),
-						h('small', {}, L(labels[row.call]), '  ↗'),
+						h('small', {}, L(row.interest), ' · ', L(labels[row.call]), '  ↗'),
 					),
 				);
 			}

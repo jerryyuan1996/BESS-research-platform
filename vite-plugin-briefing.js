@@ -106,8 +106,8 @@ export default function briefing(){
         if (file.endsWith('/orbitRows.js')) {
           // A separate lightweight projection lets the reader explore every
           // market without downloading the valuation engine or its full cases.
-          return 'export const ORBIT_ROWS='+JSON.stringify(all.map(({id,name,slug,play,label,call,hold,levered,secured,target,currency,evidence,action,priced}) =>
-            ({id,name,slug,play,label,call,hold,levered,secured,target,currency,evidence,action,priced})))+';';
+          return 'export const ORBIT_ROWS='+JSON.stringify(all.map(({id,name,slug,play,label,interest,driver,level,call,hold,levered,secured,priced}) =>
+            ({id,name,slug,play,label,interest,driver,level,call,hold,levered,secured,priced})))+';';
         }
         return 'export const FUND_SCREEN='+JSON.stringify(screen)+';';
       }
@@ -124,7 +124,9 @@ export default function briefing(){
         const lens=id.slice(('\0'+prefix).length);
         if(!investors.includes(lens))return null;
         const {summary}=await fundData(watch);
-        return 'export default '+JSON.stringify(summary)+';';
+        // Annual operating cash flows are calculated on the case page. The
+        // overview only uses aggregate metrics and the first-year bridge.
+        return 'export default '+JSON.stringify(summary,(key,value)=>key==='operatingUSD'?undefined:value)+';';
       }
       return null;
     },

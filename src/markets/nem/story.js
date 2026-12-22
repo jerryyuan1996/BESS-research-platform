@@ -14,7 +14,7 @@ export const story = {
   systemBoundary: ['National Electricity Market, east coast', '澳大利亚国家电力市场（东海岸）'],
   supportedLocales: ['en', 'zh'],
   playRef: 'nem-ltda-4h',
-  reviewedAgainst: { playRef: 'nem-ltda-4h', hours: 4, call: 'opportunistic', on: '2026-11-05' },
+  reviewedAgainst: { playRef: 'nem-ltda-4h', hours: 4, call: 'wait', on: '2026-12-22' },
   sources: E.sources,
   claims: {
     'CL-NEM-02': { sources: ['SRC-NEM-03', 'SRC-NEM-04', 'SRC-NEM-01'] },

@@ -251,7 +251,7 @@
     },
     "infraFund": {
       "archetype": "infraFund",
-      "call": "opportunistic",
+      "call": "wait",
       "route": "ready-to-build",
       "where": [
         "A project with a signed toll or floor",
@@ -259,17 +259,24 @@
       ],
       "because": [
         {
+          "dimension": "assetReturn",
+          "text": [
+            "A five-year toll falls short at the standard lead time. Price earlier energisation separately from construction savings.",
+            "五年租赁不足以支持常规工期。只为能够提前送电且不依赖额外降本的接网权核价。"
+          ]
+        },
+        {
           "dimension": "revenueCertainty",
           "text": [
-            "The reference project secures nothing; tolls are being signed, and a project that holds one is a different case.",
-            "参考项目没有任何锁定收入；市场上已有租赁协议签订，持有此类协议的项目则另当别论。"
+            "Price a transferable connection against the verified energisation date. Keep engineering savings separate.",
+            "按可核验的送电日期给双向接网权定价，另算工程降本。"
           ]
         },
         {
           "dimension": "debtAvailability",
           "text": [
-            "Lenders are financing storage portfolios here.",
-            "贷款人正在为这里的储能资产组合提供融资。"
+            "A five-year lease demonstrates a financing route, but the lender still has to accept the rent, delay risk and refinancing terms.",
+            "五年租赁说明融资有路径，仍须取得银行对租金、延期风险和再融资条款的书面确认。"
           ]
         }
       ],
@@ -282,9 +289,13 @@
       ],
       "reviewBy": "2027-03-31",
       "author": "analyst",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-22",
       "lockedUntil": null,
-      "play": "de-toll-4h"
+      "play": "de-toll-4h",
+      "scoreNote": [
+        "A five-year toll falls short at the standard lead time. Price earlier energisation separately from construction savings.",
+        "五年租赁不足以支持常规工期。只为能够提前送电且不依赖额外降本的接网权核价。"
+      ]
     },
     "foreignFirstTimer": {
       "archetype": "foreignFirstTimer",

@@ -4,6 +4,7 @@ import { HOME_BRIEFING } from '../briefing/homeData.js';
 import { CALLS, money, returnPct } from './model.js';
 import { RATE_SNAPSHOT } from '../acquisition/parameters.js';
 import { fundAction, fundReview } from './fundReading.js';
+import { interestLevels, marketFocus } from '../briefing/marketFocus.js';
 import { decisionTrace, situationalQualifier, QUALIFIER_LABEL, DEBT_LABEL, statedPrice } from './traceability.js';
 
 export function callTag(row) {
@@ -49,7 +50,9 @@ export function hurdleSummary(row) {
     h('strong',{},rate(i.holdIRR),' / ',rate(i.test.target)),
     h('span',{class:'fund-gap'},gap),
     terms(['Hurdle breakdown & debt','目标构成与融资'],i.targetBuildUp,
-      h('small',{}, L(['Levered IRR / hurdle ','杠杆后 IRR / 目标 ']),rate(i.leveredIRR),' / ',rate(i.test.leveredTarget),
+      h('small',{}, L(['Levered IRR / hurdle ','杠杆后 IRR / 目标 ']),
+        Number.isFinite(i.leveredIRR)?rate(i.leveredIRR):L(['No valid IRR','无有效 IRR']),' / ',rate(i.test.leveredTarget),
+        Number.isFinite(i.saleTarget)?h('span',{class:'fund-sale'},h('br'),L(['Year-five sale / target ','第五年出售 / 目标 ']),rate(i.saleIRR),' / ',rate(i.saleTarget)):null,
         h('br'),L(['IRR is the annualised return implied by project cash flows. The all-equity case assumes no borrowing and no payment for project rights. Construction costs are included. Returns are nominal and after project tax.', '内部收益率（IRR）是按现金流测算的年化回报率。全股权方案不借款，项目权收购价按零计算，建设成本已计入。这里显示项目税后的名义回报。']))));
 }
 
@@ -70,7 +73,8 @@ export function decisionStrip(row) {
 		},
 		item(
 			'call',
-      ['Fund decision', '基金建议'],
+      ['Market appeal / Reference project', '市场吸引力 / 基准项目评级'],
+      marketFocus[row.id] ? h('strong',{class:'ix-market-interest'},L(interestLevels[marketFocus[row.id].level])) : null,
 			callTag(row),
       h('small', {class:'fund-action'}, L(fundAction(row))),
 		),

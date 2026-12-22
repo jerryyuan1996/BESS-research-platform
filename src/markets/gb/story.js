@@ -15,13 +15,12 @@ export const story = {
   "playRef": "gb-toll-4h",
   "reviewedAgainst": {
     "playRef": "gb-toll-4h",
-    "call": "opportunistic",
+    "call": "wait",
     "hours": 4,
     "lens": "infraFund",
     "stage": "operating",
     "route": "toll",
-    "on": "2026-11-01",
-    "commit": "26a678b8bf0c01e8b04c3b9553b2e877c68497bb"
+    "on": "2026-12-22"
   },
   "tokens": [
     "call",

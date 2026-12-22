@@ -25,11 +25,12 @@ test('target and gap follow the active financing basis, including return to the 
 	const detail = page.locator('.ix-matrix-detail');
 	const spread = detail.locator('.screen-spread');
 	const hold = await spread.innerText();
-	const funded = page.locator('[data-market-row=it] .screen-gap').nth(1);
+	const first = page.locator('[data-market-row=wa]');
+	await expect(first).toHaveClass(/is-selected/);
+	const funded = first.locator('.screen-gap').nth(1);
 	await page.getByRole('button', { name: 'Levered', exact: true }).click();
 	await expect(spread).not.toHaveText(hold);
 	await expect(spread).toContainText(await funded.innerText());
-	const first = page.locator('[data-market-row=it]');
 	await expect(first.locator('.fund-action')).toBeHidden();
 	await first.locator('.screen-row-toggle').press('Enter');
 	await expect(first.locator('.fund-action')).toBeVisible();

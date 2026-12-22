@@ -2,7 +2,7 @@ import { macse2029FinalNotice } from '../../markets/it/data/macse2029FinalNotice
 
 export default {
   "marketId": "it",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-22",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -13,8 +13,8 @@ export default {
     "两轮竞争采购已定标，进入履约建设期"
   ],
   "headline": [
-    "Italy’s second MACSE auction drew 43 GWh of offers for 16 GWh of contracts",
-    "意大利第二轮 MACSE 招标收到 43 GWh 报价，最终采购 16 GWh"
+    "Price each Italian capacity award by vintage and value MACSE payments and dispatch rights separately.",
+    "意大利容量合同要按授标批次定价，另算 MACSE 的调度权与付款。"
   ],
   "summary": [
     "Southern Italy, Sicily and Sardinia have growing renewable output and limited exports through interzonal lines and cables. Terna buys storage by zone to hold energy until demand rises. MACSE awarded 10 GWh for 2028. Round two drew about 43 GWh of bids and awarded 16 GWh for 2029, including 9.6 GWh in the South–Calabria area and 3 GWh in Sicily.",

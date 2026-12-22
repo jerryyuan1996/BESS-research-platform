@@ -242,22 +242,29 @@
         "以达到门槛收益的价格收购已投运的中标资产"
       ],
       "reviewBy": "2027-03-31",
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
       "play": "jp-kyushu-ltda-6h",
       "because": [
         {
+          "dimension": "assetReturn",
+          "text": [
+            "New-build returns fall short even with an award. In Kyushu, check charging access during curtailment and price net receipts after rebates.",
+            "长期授标下新建仍不达标。九州先核限发时段能否充电，再按返还后的收入核收购价。"
+          ]
+        },
+        {
           "dimension": "revenueCertainty",
           "text": [
-            "A long-term auction award secures nearly all revenue for its term, and only for a project that wins one.",
-            "长期拍卖中标可在合同期内锁定几乎全部收入，但仅限于中标项目。"
+            "For an awarded operating site, verify import rights during curtailment and deduct revenue rebates before pricing.",
+            "收购中标在运站前，核实限发时段的充电权，扣除交易收益返还后再定价。"
           ]
         },
         {
           "dimension": "debtAvailability",
           "text": [
-            "Domestic banks lend against an award.",
-            "本土银行愿意以中标合同为基础提供贷款。"
+            "Verify lender recognition of paid capacity after charging restrictions and deductions. An award alone leaves leverage unconfirmed.",
+            "核实银行如何认定充电限制和扣款后的付费容量。仅凭授标不能确认贷款额度。"
           ]
         }
       ],
@@ -269,8 +276,12 @@
         "jp-kyushu-ltda-round-4-bids"
       ],
       "author": "analyst",
-      "asOf": "2026-10-16",
-      "lockedUntil": null
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "scoreNote": [
+        "New-build returns fall short even with an award. In Kyushu, check charging access during curtailment and price net receipts after rebates.",
+        "长期授标下新建仍不达标。九州先核限发时段能否充电，再按返还后的收入核收购价。"
+      ]
     },
     "foreignFirstTimer": {
       "archetype": "foreignFirstTimer",

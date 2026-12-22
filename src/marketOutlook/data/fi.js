@@ -1,6 +1,6 @@
 export default {
   "marketId": "fi",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-22",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -11,8 +11,8 @@ export default {
     "调频市场已成熟，各备用产品需求分化"
   ],
   "headline": [
-    "Finland has far more capacity qualified for FCR-N than Fingrid expects to buy on average",
-    "芬兰常规调频备用（FCR-N）的合格容量远高于预计平均采购量"
+    "Finland moves FCR purchases to the hourly market in 2027. Recheck net reserve income and trading opportunity costs by site.",
+    "芬兰 2027 年 FCR 转向逐时采购，按站点重算备用实收和交易机会成本。"
   ],
   "summary": [
     "Over 70% of Finnish generation is on the west coast and in the north, while over half of demand is in the south. Fingrid extended restrictions on new storage connections in parts of the south to 2029. In one wholesale price zone, location chiefly determines access and operating rights. Reserve income depends on awards.",

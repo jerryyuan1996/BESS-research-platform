@@ -3,7 +3,7 @@ const checks = {
   'it-cap-4h': ['Ask for the original capacity award. Verify paid MW, delivery dates and the right to transfer the contract before bidding.', '先索取早期批次的容量合同。报价前核实付费容量、交付期限和合同能否随项目转让。'],
   'it-ltda-6h': ['The second MACSE auction has closed. Check the winning site, contracted energy, dispatch rights and payment schedule. The reference case uses the earlier round.', '第二轮 MACSE 已结束。先查中标站点、签约电量、调度权和付款安排。参考测算沿用早期批次。'],
   'wa-cap-8h': ['Capacity credits have been assigned for 2028/29. Check site credits, network access and the size of the available minority stake.', '2028/29 年度容量额度已分配。先核对站点的峰值与灵活容量、接入量，再确认可跟投的股权份额。'],
-  'fi-toll-2h': ['Look for contracted payments covering at least half of revenue. Confirm the floor and grid position in writing. The priority bill is still before Parliament.', '优先寻找合同收入至少占一半的项目。核实保底合同和书面并网排位。并网优先法案仍在审议中。'],
+  'fi-toll-2h': ['Screen for a signed floor of at least half of revenue for seven years. Verify the grid position and hourly reserve stack.', '筛选已签七年或更久、覆盖至少一半预期收入的保底，核实并网排位和逐时备用。'],
   'ro-mer-2h': ['Request a binding revenue floor for the operating asset. The trading case assumes no floor. Check grant transfer and guarantee release separately.', '只筛选能落实收入保底的在运项目。当前市场化测算未计入保底。另查补助能否转让、保函何时解除。'],
   'pl-grant-4h': ['Verify the award, payment and transfer consent. Check how the subsidy reduces other revenue before the next review.', '取得补助批文、到账记录和转让同意文件。复核前确认补助会抵减哪些收入。'],
   'pl-cap-4h': ['Check the signed capacity obligation, credited power and delivery year. Assess any grant separately.', '核实容量合同、获认可的功率和交付年份。补助另行评估。'],

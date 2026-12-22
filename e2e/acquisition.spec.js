@@ -13,10 +13,10 @@ test('the fund brief shows a priority and three alternatives',async({page},testI
   await expect(profile).toHaveCount(0);
   await expect(page.locator('.ix-featured .ix-metric')).toHaveCount(3);
   await expect(page.locator('.ix-picks article')).toHaveCount(3);
-  await expect(page.locator('h1')).toContainText('Italy');
+  await expect(page.locator('h1')).toContainText('Western Australia');
   await expect(page.locator('.acq-popover')).toHaveCount(0);
   await page.getByRole('button',{name:'Switch to Chinese',exact:true}).click();
-  await expect(page.locator('h1')).toContainText('意大利');
+  await expect(page.locator('h1')).toContainText('西澳');
   await expect(page.locator('.ix-fund-next')).not.toBeEmpty();
   await expect(page.locator('.ix-featured .fund-hurdle')).toBeVisible();
   await expect(page.locator('main')).not.toContainText('what-if');

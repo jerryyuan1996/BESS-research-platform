@@ -289,7 +289,8 @@ test('the card and design figures come from the page, not from a pasted string',
   assert.equal(values.marketCall[0], 'Watch');
   assert.equal(values.call[0], 'Watch');
   assert.match(values.marketNextAction[0], /successor/i);
-  assert.match(values.nextAction[0], /30 November/);
+  assert.doesNotMatch(values.nextAction[0], /30 November/);
+  assert.match(values.nextAction[0], /grant and transfer terms/);
   assert.match(values.nextAction[0], /31 January/);
 });
 

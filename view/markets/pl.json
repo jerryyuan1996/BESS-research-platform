@@ -428,10 +428,10 @@
       ],
       "action": {
         "text": [
-          "Fund/strategic Watch: verify grant and target terms on 30 November; propose scoped Pass if absent on 31 January. No automatic extension.",
-          "基金和战略投资者观察：11月30日核实补贴及项目条款；1月31日仍缺失则提交该范围的放弃建议，不自动顺延。"
+          "Fund/strategic Watch: verify grant and transfer terms by 31 January. Propose a scoped Pass if missing. No automatic extension.",
+          "基金和战略投资者在1月31日前核实补助与转让条款。仍缺件则提交该范围的放弃建议，不自动顺延。"
         ],
-        "due": "2026-11-30"
+        "due": null
       },
       "calls": {
         "infraFund": {
@@ -479,7 +479,7 @@
         }
       },
       "author": "analyst",
-      "asOf": "2026-11-15",
+      "asOf": "2026-12-22",
       "lockedUntil": null
     }
   }

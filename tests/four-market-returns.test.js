@@ -9,9 +9,9 @@ const fund = id => referenceInvestment(byId(id), 'infraFund').result;
 // Approval values are percentages rounded to two decimals. The screen has
 // no project-rights premium, grant or assumed support transfer.
 const approved = {
-  nl: [0.83, null, 0.73, 8.47, 'opportunistic', 'EUR'],
+  nl: [0.83, null, 0.73, 8.47, 'wait', 'EUR'],
   pt: [1.75, 1.14, -4.54, 10.50, 'wait', 'EUR'],
-  gr: [5.60, 5.45, 2.11, 10.50, 'opportunistic', 'EUR'],
+  gr: [5.60, 5.45, 2.11, 10.50, 'wait', 'EUR'],
   cl: [5.87, 5.58, 1.90, 12.25, 'wait', 'USD'],
 };
 for (const [id, [hold, debt, exit, hurdle, call, currency]] of Object.entries(approved)) {

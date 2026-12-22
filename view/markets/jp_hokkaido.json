@@ -243,22 +243,29 @@
         "以达到门槛收益的价格收购已投运的中标资产"
       ],
       "reviewBy": "2027-03-31",
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
       "play": "jp-hokkaido-ltda-6h",
       "because": [
         {
+          "dimension": "assetReturn",
+          "text": [
+            "New-build returns fall short even with an award. In Hokkaido, check charging windows and reinforcement dates against the six-hour obligation.",
+            "长期授标下新建仍不达标。北海道要单独核定可充电时段和增容工期，再检验六小时交付。"
+          ]
+        },
+        {
           "dimension": "revenueCertainty",
           "text": [
-            "A long-term auction award secures nearly all revenue for its term, and only for a project that wins one.",
-            "长期拍卖中标可在合同期内锁定几乎全部收入，但仅限于中标项目。"
+            "Test the six-hour obligation against charging controls, reinforcement dates and degradation before pricing an operating site.",
+            "在运站按充电控制、增容日期与衰减检验六小时交付，再核收购价。"
           ]
         },
         {
           "dimension": "debtAvailability",
           "text": [
-            "Domestic banks lend against an award.",
-            "本土银行愿意以中标合同为基础提供贷款。"
+            "Confirm how lenders treat charging constraints and penalties on a six-hour obligation before assuming the loan amount.",
+            "先确认银行如何计入充电限制和六小时履约罚款，再确定贷款额度。"
           ]
         }
       ],
@@ -270,8 +277,12 @@
         "jp-hokkaido-ltda-round-4-bids"
       ],
       "author": "analyst",
-      "asOf": "2026-10-16",
-      "lockedUntil": null
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "scoreNote": [
+        "New-build returns fall short even with an award. In Hokkaido, check charging windows and reinforcement dates against the six-hour obligation.",
+        "长期授标下新建仍不达标。北海道要单独核定可充电时段和增容工期，再检验六小时交付。"
+      ]
     },
     "foreignFirstTimer": {
       "archetype": "foreignFirstTimer",

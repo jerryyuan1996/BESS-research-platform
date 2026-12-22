@@ -73,7 +73,7 @@ test('every approved page-text word is transcribed exactly in both languages',()
 test('the reviewed tuples and all marker levels retain G-1 decisions',()=>{
   const strong=new Set(['jp-03','jp-04','jp-05','jp-06','jp-kyushu-07']);
   for(const story of stories){
-    assert.deepEqual(story.reviewedAgainst,{playRef:story.playRef,hours:9,call:'opportunistic',lens:'infraFund',route:'ltda',stage:'operating',on:'2026-11-05',commit:'13dacf0e1e3874bd888452f694fc7c90240a97aa'});
+    assert.deepEqual(story.reviewedAgainst,{playRef:story.playRef,hours:9,call:'wait',lens:'infraFund',route:'ltda',stage:'operating',on:'2026-12-22'});
     for(const shot of shots(story))assert.equal(shot.marker.level,shot.id==='jp-00'?'play':strong.has(shot.id)?'strong':'fair');
     assert.equal(story.claims['CL-JP-18'].type,'interpretation');assert.equal(story.claims['CL-JP-28'].type,'interpretation');
     assert.equal(story.claims['CL-JP-26'],undefined);assert.equal(story.sources['SRC-JP-02'],undefined);assert.equal(story.sources['SRC-JP-16'],undefined);
@@ -147,7 +147,7 @@ test('row, lens, route, stage, duration and stale checks apply independently to 
   for(const row of rows){
     const story=composeStory(row.id);assert.ok(reviewed({row,ui}));
     for(const other of rows.filter(r=>r.id!==row.id))assert.equal(storyMatches(story,other),false);
-    for(const changed of [{...row,call:'wait'},{...row,stage:'ready-to-build'},{...row,play:{...row.play,hours:6}},{...row,play:{...row.play,route:'mer'}}])assert.equal(reviewed({row:changed,ui}),null);
+    for(const changed of [{...row,call:'opportunistic'},{...row,stage:'ready-to-build'},{...row,play:{...row.play,hours:6}},{...row,play:{...row.play,route:'mer'}}])assert.equal(reviewed({row:changed,ui}),null);
     assert.equal(reviewed({row,lens:'developer',ui}),null);
     assert.ok(rows.filter(r=>r.id!==row.id).every(r=>reviewed({row:r,ui})));
   }

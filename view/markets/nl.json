@@ -155,22 +155,22 @@
   "verdicts": {
     "infraFund": {
       "archetype": "infraFund",
-      "call": "opportunistic",
+      "call": "wait",
       "route": "ready-to-build",
       "where": null,
       "because": [
         {
           "dimension": "revenueCertainty",
           "text": [
-            "Seek a longer lease that assigns charging and network costs to the tenant. Reprice unrestricted trading and the owner’s peak charges at expiry.",
-            "优先谈由承租方承担充电和主要网费的长租。租约到期后，重新核算交易和业主需付的峰值网费。"
+            "Seek a longer lease with charging and peak fees paid by the tenant. Verify dispatch restrictions and the cost after expiry.",
+            "另谈由承租方支付充电和峰值网费的长租，核实限用免责和到期后成本。"
           ]
         },
         {
           "dimension": "gridScarcity",
           "text": [
-            "Time-limited access can reduce network charges and restrict dispatch in valuable hours.",
-            "限时接入可降低网费，也可能限制高价值时段调度。"
+            "Limited access can cut grid charges and also restrict dispatch in valuable hours. Check both directions in the connection agreement.",
+            "限时接入可降低网费，也会限制高价值时段调度。须按并网合同核对充放电两个方向。"
           ]
         }
       ],
@@ -187,8 +187,8 @@
       "lockedUntil": null,
       "play": "nl-toll-4h",
       "scoreNote": [
-        "Secure a ten-year lease with charging and peak costs paid by the tenant. Verify transfer rights, deductions and the cost after expiry.",
-        "争取十年租赁，充电与峰值网费由承租方承担。核实转让权、租金扣减及到期后的成本。"
+        "Grid charges after the seven-year lease erode returns. Test a ten-year lease with clear charging, peak-fee and access provisions.",
+        "七年租约到期后的网费侵蚀回报。另谈十年租赁，写明充电费、峰值网费和限用责任。"
       ]
     },
     "strategic": {

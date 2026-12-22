@@ -259,22 +259,22 @@
         "附带优化商保底的两小时在运资产"
       ],
       "reviewBy": "2027-01-31",
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
       "play": "ro-mer-2h",
       "because": [
         {
           "dimension": "assetReturn",
           "text": [
-            "Two hours is the best design here on merchant revenue alone; the return shown prices no floor.",
-            "仅按市场化收入测算，两小时是这里的最佳设计；所示回报未计入任何保底。"
+            "Trading falls short even with a capital grant. For operating assets, verify the floor, grant rights and purchase price.",
+            "即使假设获得建设补助，交易收入仍不足。另核在运项目的保底、补助归属和实际买价。"
           ]
         },
         {
           "dimension": "revenueCertainty",
           "text": [
-            "An optimiser has announced a five-year minimum revenue guarantee for a 127 MW battery, so a floor is a route a fund can buy into.",
-            "已有优化商为一个127MW电池宣布五年期最低收入保障，基金可以通过保底路径进入。"
+            "For an operating acquisition, verify the floor, grant transfer, repayments and seller’s price. Retain the January review.",
+            "收购在运站另核保底、补助转让、返还责任和卖价。保留一月底复核。"
           ]
         }
       ],
@@ -288,8 +288,12 @@
         "ro-grant-status-review"
       ],
       "author": "analyst",
-      "asOf": "2026-10-31",
-      "lockedUntil": null
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "scoreNote": [
+        "Trading falls short even with a capital grant. For operating assets, verify the floor, grant rights and purchase price.",
+        "即使假设获得建设补助，交易收入仍不足。另核在运项目的保底、补助归属和实际买价。"
+      ]
     },
     "foreignFirstTimer": {
       "archetype": "foreignFirstTimer",
@@ -482,13 +486,13 @@
       ],
       "action": {
         "text": [
-          "Strategic Watch: check grant, priced floor and no-grant valuation on 30 November; propose scoped Pass if no target/terms on 31 January.",
-          "战略投资者观察：11月30日核实补贴、保底报价及无补贴估值；1月31日仍无目标和条款则提交该范围的放弃建议。"
+          "Fund and strategic review by 31 January. Verify grant, binding floor and no-grant value. Propose a scoped Pass if terms remain missing.",
+          "基金和战略投资者在1月31日前核实补助、保底报价及无补助估值。仍缺条款则提交该范围的放弃建议。"
         ],
-        "due": "2026-11-30"
+        "due": null
       },
       "author": "analyst",
-      "asOf": "2026-11-15",
+      "asOf": "2026-12-22",
       "lockedUntil": null
     }
   }

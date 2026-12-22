@@ -17,8 +17,8 @@ export const story = {
   "reviewedAgainst": {
     "playRef": "de-toll-4h",
     "hours": 4,
-    "call": "opportunistic",
-    "on": "2026-10-31"
+    "call": "wait",
+    "on": "2026-12-22"
   },
   "tokens": [
     "researchDate",

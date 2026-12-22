@@ -15,7 +15,7 @@ test('only the reviewed fund, operating route and play can open the GB story',()
 });
 
 test('a changed call, play, duration, route or entry stage falls back to research',()=>{
-  for(const changed of [{...row,call:'wait'},{...row,play:{...row.play,id:'changed'}},{...row,play:{...row.play,hours:6}},{...row,play:{...row.play,route:'capacity'}},{...row,stage:'rtb'}])assert.equal(canOpen(changed,'infraFund'),false);
+  for(const changed of [{...row,call:'opportunistic'},{...row,play:{...row.play,id:'changed'}},{...row,play:{...row.play,hours:6}},{...row,play:{...row.play,route:'capacity'}},{...row,stage:'rtb'}])assert.equal(canOpen(changed,'infraFund'),false);
   assert.equal(canOpen(null,'infraFund'),false);
 });
 

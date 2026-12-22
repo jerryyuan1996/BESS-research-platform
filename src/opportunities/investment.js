@@ -43,6 +43,8 @@ export function referenceInvestment(market, investor, play, values={}){
   const options={play:chosen,strategyId:chosen.route,economicLifeYears:values.lifeYears??INVESTMENT_LIFE,
     operatingAgeYears:0,debt:null,runOptions:pricingOptions(market,chosen),
     economicOverrides:values.economicOverrides,
+    ...(values.capitalSupportPerMW == null ? {} : {capitalSupportPerMW:values.capitalSupportPerMW}),
+    ...(values.additionalReserveNetPerMW == null ? {} : {additionalReserveNetPerMW:values.additionalReserveNetPerMW}),
     ...(values.usSupply==null?{}:{usSupply:values.usSupply}),
     ...(values.baselineMonths==null?{}:{monthsToOperation:values.baselineMonths})};
   const reference=referenceInputs(market,stage,options).find(c=>c.key==='base');
@@ -70,13 +72,18 @@ export function investmentMetrics(reference, { debtBreakdown = false } = {}){
   const fx=input.fxToUSD;
   const holdIRR=reference.holdReturn?.annualReturn??null,lev=reference.levered;
   const leveredIRR=lev?.annualReturn??null;
-  // Expose the components of the existing target; never recalculate that target.
+  // The binding purchase ceiling can belong to the exit route. Each IRR
+  // must be tested against its own cash-flow horizon, including explicit overrides.
+  const audit=reference.ceiling.audit || [];
+  const holdTarget=audit.find(r=>r.route==='hold')?.target ?? targetReturn;
+  const saleTarget=audit.find(r=>r.route==='sale')?.target ?? null;
   const government=RATE_SNAPSHOT[input.currency]?.rate;
   const investorStage=REFERENCE_PREMIUM[reference.investor]?.[input.stage];
   return {...fundingMetrics(reference),irr:reference.atPrice?.annualReturn??null,holdIRR,
     holdIRRWithSite:reference.holdReturnWithSite?.annualReturn??null,
     siteValuePerMW:reference.siteValuePerMW??null,
-    targetBuildUp:{government,investorStage,merchant:targetReturn-government-investorStage},
+    holdTarget,saleTarget,
+    targetBuildUp:{government,investorStage,merchant:holdTarget-government-investorStage},
     ...(debtBreakdown ? {strategyId:input.strategyId,contract:reference.assumptions.terms,
       fixedRevenueEvidence:reference.fixedRevenueEvidence,
       contractConfirmed:reference.assumptions.contractConfirmed,
@@ -87,7 +94,7 @@ export function investmentMetrics(reference, { debtBreakdown = false } = {}){
       merchantDSCR:lev.merchantDSCR,legalYears:lev.legalYears,notionalYears:lev.notionalYears,rate:lev.rate,
       minCover:lev.minCover,balloonShare:lev.balloonShare,capBinds:lev.capBinds,fee:lev.fee,reserve:lev.reserve,
       ...(debtBreakdown ? { contributions:lev.contributions,capacityPerMW:lev.capacityPerMW,capShare:lev.capShare,coverByYear:lev.coverByYear } : {})}:null,
-    test:targetTest(holdIRR,leveredIRR,targetReturn),
+    test:targetTest(holdIRR,leveredIRR,holdTarget),
     usSupply:reference.assumptions.usSupply??null,
     currency:input.currency,fxToUSD:fx,powerMW:input.powerMW,hours:input.durationHours,
     capexPerMW:reference.assumptions.buildBudget,capexPerMWh:reference.assumptions.buildBudget/input.durationHours,

@@ -80,7 +80,7 @@ test('the global matrix and investment brief load without browser errors',async(
   expect(plotted).toBeGreaterThan(0);
   if(unpriced)await expect(page.locator('.ix-unpriced-market').first()).toContainText('N/M');
   await page.goto('/briefing');
- await expect(page.locator('h1')).toHaveText('Italy');
+ await expect(page.locator('h1')).toHaveText('Western Australia');
  await expect(page.locator('.ix-featured [data-investor="infraFund"]')).toBeVisible();
   await expect(page.locator('.bf-call-flag')).toHaveCount(0);
   await page.screenshot({path:testInfo.outputPath('home-en.png')});
