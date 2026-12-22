@@ -7,7 +7,7 @@ import { countryAttrs, projectFacts, operatingPrice } from './projectFacts.js';
 import { basisNote, decisionReasons, contractEvidence, marginText, margin } from './decision.js';
 import { fundAction } from './fundReading.js';
 import { decisionStrip, hurdleSummary } from './decisionStrip.js';
-import { passLast, meetsTarget } from './traceability.js';
+import { passLast, meetsTarget, debtEffect, DEBT_LABEL } from './traceability.js';
 import {
 	readScenario, saveScenario, scenarioControls, horizontalAxis, tradeLink, fundingReadout, fundingNotes,
 	fundingPair, hours as duration, fits, cheque, usd,
@@ -646,17 +646,20 @@ export function createComparisonRenderer(ui) {
 						h(
 							'div',
 							{ class: 'ix-unpriced-markets' },
-							h('strong', {}, L(['Returns not priced — see the evidence gap', '暂未定价：先核查缺失的依据'])),
+							h('strong', {}, L(['Outside the selected chart', '当前图表无法显示的市场'])),
 							unpriced.map((row) =>
 								h(
 									'button',
 									{
 										type: 'button',
 										class: 'ix-unpriced-market',
+										'data-unpriced-market': row.id,
 										onclick: () => pick(row),
 									},
 									name(row),
-									L([' · Return not yet available (N/M)', ' · 暂无法测算回报（N/M）']),
+									state.basis === 'levered' && debtEffect(row.investment) === 'noIRR'
+										? ' · ' + L(DEBT_LABEL.noIRR) + ' (N/M)'
+										: L([' · Return not yet available (N/M)', ' · 暂无法测算回报（N/M）']),
 								),
 							),
 						),

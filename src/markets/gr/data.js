@@ -25,6 +25,12 @@ export const M = {
   ...HISTORY_DATA,
   title: ["Greece battery investment research","希腊储能投资研究"],
   sub: comparison.narrative.thesis,
+  screen: {
+    basis: comparison.ranges.merchGross.basis,
+    treatment: ['The trading case uses the regional construction cost. Monthly exchange totals can check the price level but cannot establish an individual site’s realised dispatch margin. Test a supported acquisition separately.',
+      '交易方案采用区域工程造价。交易所月度数据可核对价格水平，无法证明单站实际调度收益。享受支持的收购项目另算。'],
+    refs: [SRC.operations, SRC.marketPrices],
+  },
   seedWarn: manifest.sourceHealth,
   nextMilestone: ["Match the operating licence to the award, transfer consent and latest settlement, including repayments.","用运营许可核对中标文件、转让同意书和最新结算单，逐笔确认返还。"],
   footerNote: manifest.sourceHealth,

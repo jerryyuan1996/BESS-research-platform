@@ -3,6 +3,12 @@ import { PT_CITATION as CONSTRAINT_SOURCE } from '../constraintCitations.js';
 
 // Dates on live series are review cutoffs. The locator identifies the underlying period.
 export const SRC = {
+  siteCost: ref('EDP · co-located storage', '2026-12-22', 'Published budget, review date',
+    'https://edp.com/en/innovation/innovation-projects/bess-cerca-co-located-energy-storage-project',
+    ['Co-located works benchmark before standalone grid adjustments', '共址工程预算参照，独立接网另作调整'], { issuer: true, format: 'HTML', checked: '2026-12-22' }),
+  prices: ref('OMIE · marginalpdbc', '2025-12-31', 'Portugal, price file',
+    'https://www.omie.es/es/file-download?parents=marginalpdbc&filename=marginalpdbc_20251231.1',
+    ['Portuguese day-ahead price column, before trading costs and site constraints', '葡萄牙日前价格列，未扣交易成本及场站限制'], { format: 'TXT', checked: '2026-12-22' }),
   stock: ref('REN · Balanço mensal', '2026-11', 'Potência instalada, Baterias / Bombagem',
     'https://datahub.ren.pt/pt/eletricidade/balanco-mensal',
     ['Installed battery and pumping power', '电池装机与抽水功率'], { frequency: 'Monthly' }),

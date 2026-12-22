@@ -177,6 +177,17 @@ export function serviceCostPerMW(e, year){
   return Number.isFinite(v) ? v : 0;
 }
 
+// A fixed toll transfers dispatch. At expiry the owner resumes both the
+// measured grid charge and any uncontracted power settlement, even after Y15.
+export function unleasedGridCost(e, merchantAccess){
+  return merchantAccess ? e.unleasedGridDeltaPerMW ?? 0 : 0;
+}
+export function atRiskPower(e, year, merchantAccess){
+  if (!merchantAccess || !e.atRiskPowerPerMW) return 0;
+  const rate = e.atRiskPowerPerMW[year <= e.transitionYears ? 0 : 1];
+  return rate * degradationFactor(e, year);
+}
+
 /** Fixed opex as a flat seed would state it: the rest of opex plus the package's LIFE-year mean. */
 export function opexSeedPerMW(e){
   let sum = 0;
@@ -390,8 +401,10 @@ function runLegacyCase(market, strategyId, exitYear, options){
         mm=settled.total*fx-c;
       }else c=secured=0;
     }
+    const ownerDispatch = y >= marketFrom;
+    c += atRiskPower(e, y, ownerDispatch) * fx * yearFactor(options, 'capacity', y);
     secY.push(secured);aucY.push(c-secured);
-    const sv = serviceCostPerMW(e, y) * fx;
+    const sv = (serviceCostPerMW(e, y) + unleasedGridCost(e, ownerDispatch)) * fx;
     capY.push(c); mchY.push(mm); svcY.push(sv); eb.push(c + mm - opex - sv - lifecycleCost(e, capexG, fx, y));
   }
 
@@ -411,7 +424,7 @@ function runLegacyCase(market, strategyId, exitYear, options){
   const irrExit = irrOf(exitFlows);
   const cumOp = eb.slice(0, X).reduce((a, b) => a + b, 0);
   const moic = (cumOp + exitVal) / net;
-  const contractedShare = eb[0] > 0 ? capY[0] / (capY[0] + mchY[0]) : 0;
+  const contractedShare = eb[0] > 0 ? secY[0] / (capY[0] + mchY[0]) : 0;
 
   return {
     marketId: market.manifest.id, strategyId, exitYear: X,

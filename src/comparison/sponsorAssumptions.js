@@ -110,6 +110,8 @@ export function applySponsorAssumptions(market){
   if (!market?.comparison?.economics || market.comparison.researchOnly) return market;
   const comparison = market.comparison;
   const economics = comparison.economics;
+  // An approved project-level budget is already the executable benchmark.
+  if (economics.screenedBuildCost) return market;
   return {
     ...market,
     comparison:{

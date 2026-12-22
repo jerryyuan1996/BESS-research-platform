@@ -71,6 +71,7 @@
 
 import { runBaseCase, serviceCostPerMW, opexSeedPerMW } from '../comparison/engine.js';
 import { LIFE, LONG_LIFE_YEARS, MAINTAINED_FOM_SHARE } from '../comparison/assumptions.js';
+import { investmentFlows } from '../economics/cashFlowCalendar.js';
 import { irrOf, irrSolutions } from '../utils/finance.js';
 
 const finite = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -115,8 +116,10 @@ export function extendedOperatingLine(result, economics, years, maintained){
  * With years = LIFE and maintained = false this is the engine's own IRR.
  */
 export function longLifeIrr(result, economics, years, maintained){
-  const capital = result.holdFlows.slice(0, result.holdFlows.length - LIFE);
-  return irrOf(capital.concat(extendedOperatingLine(result, economics, years, maintained)));
+  // With a staged build, a recoverable tax payment can land in the first
+  // operating year. Retain its date and add operating income on top.
+  const operations = extendedOperatingLine(result, economics, years, maintained);
+  return irrOf(investmentFlows(result.capitalFlows, result.codOffset, operations));
 }
 
 /** Separate expiry sensitivity; the analyst's continuation case stays intact.
@@ -145,8 +148,7 @@ export function contractAwareLife(result, economics, years, merchantOnly = false
     continuation[y-1]+=secured-fixedAt15;
     secY.push(secured);aucY.push(0);
   }
-  const capital=result.holdFlows.slice(0,result.holdFlows.length-LIFE);
-  const flows=capital.concat(continuation);
+  const flows=investmentFlows(result.capitalFlows,result.codOffset,continuation);
   const roots=irrSolutions(flows);
   return {irr:roots.length===1?roots[0]:null,irrRoots:roots,flows,secY,aucY,
     tailPolicy:merchantOnly?'merchant-only-after-year-15':'contract-expiry-no-renewal'};

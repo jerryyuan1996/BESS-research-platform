@@ -1,0 +1,362 @@
+{
+  "marketId": "nl",
+  "thesis": [
+    "Seek a longer lease that assigns charging and network costs to the tenant. Reprice unrestricted trading and the owner’s peak charges at expiry.",
+    "优先谈由承租方承担充电和主要网费的长租。租约到期后，重新核算交易和业主需付的峰值网费。"
+  ],
+  "grades": {
+    "assetReturn": {
+      "dimension": "assetReturn",
+      "grade": 1,
+      "trend": "stable",
+      "basis": "derived",
+      "evidence": [
+        "investment-model"
+      ],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "reason": [
+        "2026-12-22: The investment model ranks the ready-to-build case by its all-equity hold return across all priced markets. Each fifth sets one grade.",
+        "2026-12-22：投资模型按可开工方案的全股权长持回报，在全部已测算市场中排序，按五分位评级。"
+      ]
+    },
+    "revenueCertainty": {
+      "dimension": "revenueCertainty",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "capitalAtRisk": {
+      "dimension": "capitalAtRisk",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "approvalTransparency": {
+      "dimension": "approvalTransparency",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "timeToRevenue": {
+      "dimension": "timeToRevenue",
+      "grade": 2,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "gridScarcity": {
+      "dimension": "gridScarcity",
+      "grade": 2,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "foreignEntry": {
+      "dimension": "foreignEntry",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "supplyChainOrigin": {
+      "dimension": "supplyChainOrigin",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "policyStability": {
+      "dimension": "policyStability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "demandGrowth": {
+      "dimension": "demandGrowth",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "saturation": {
+      "dimension": "saturation",
+      "grade": 2,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "debtAvailability": {
+      "dimension": "debtAvailability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "exitLiquidity": {
+      "dimension": "exitLiquidity",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "scaleRepeatability": {
+      "dimension": "scaleRepeatability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    }
+  },
+  "verdicts": {
+    "infraFund": {
+      "archetype": "infraFund",
+      "call": "opportunistic",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Seek a longer lease that assigns charging and network costs to the tenant. Reprice unrestricted trading and the owner’s peak charges at expiry.",
+            "优先谈由承租方承担充电和主要网费的长租。租约到期后，重新核算交易和业主需付的峰值网费。"
+          ]
+        },
+        {
+          "dimension": "gridScarcity",
+          "text": [
+            "Time-limited access can reduce network charges and restrict dispatch in valuable hours.",
+            "限时接入可降低网费，也可能限制高价值时段调度。"
+          ]
+        }
+      ],
+      "despite": [
+        "A long lease can stabilise income, but public disclosures do not establish the rent available to a new owner.",
+        "长期租赁可稳定收入，公开信息尚无法证明新业主能取得的租金水平。"
+      ],
+      "changesIf": [
+        "nl-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "nl-toll-4h",
+      "scoreNote": [
+        "Secure a ten-year lease with charging and peak costs paid by the tenant. Verify transfer rights, deductions and the cost after expiry.",
+        "争取十年租赁，充电与峰值网费由承租方承担。核实转让权、租金扣减及到期后的成本。"
+      ]
+    },
+    "strategic": {
+      "archetype": "strategic",
+      "call": "build-position",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Seek a longer lease that assigns charging and network costs to the tenant. Reprice unrestricted trading and the owner’s peak charges at expiry.",
+            "优先谈由承租方承担充电和主要网费的长租。租约到期后，重新核算交易和业主需付的峰值网费。"
+          ]
+        },
+        {
+          "dimension": "gridScarcity",
+          "text": [
+            "Time-limited access can reduce network charges and restrict dispatch in valuable hours.",
+            "限时接入可降低网费，也可能限制高价值时段调度。"
+          ]
+        }
+      ],
+      "despite": [
+        "A long lease can stabilise income, but public disclosures do not establish the rent available to a new owner.",
+        "长期租赁可稳定收入，公开信息尚无法证明新业主能取得的租金水平。"
+      ],
+      "changesIf": [
+        "nl-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "nl-toll-4h",
+      "scoreNote": [
+        "Build local knowledge of dispatch and grid access before committing capital.",
+        "先建立本地调度与接网能力，再投入资本。"
+      ]
+    },
+    "foreignFirstTimer": {
+      "archetype": "foreignFirstTimer",
+      "call": "wait",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Seek a longer lease that assigns charging and network costs to the tenant. Reprice unrestricted trading and the owner’s peak charges at expiry.",
+            "优先谈由承租方承担充电和主要网费的长租。租约到期后，重新核算交易和业主需付的峰值网费。"
+          ]
+        },
+        {
+          "dimension": "gridScarcity",
+          "text": [
+            "Time-limited access can reduce network charges and restrict dispatch in valuable hours.",
+            "限时接入可降低网费，也可能限制高价值时段调度。"
+          ]
+        }
+      ],
+      "despite": [
+        "A long lease can stabilise income, but public disclosures do not establish the rent available to a new owner.",
+        "长期租赁可稳定收入，公开信息尚无法证明新业主能取得的租金水平。"
+      ],
+      "changesIf": [
+        "nl-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "nl-toll-4h",
+      "scoreNote": [
+        "Use a local partner to verify rights and settlements before a first investment.",
+        "首次投资前由当地合作方核实权利与结算。"
+      ]
+    },
+    "developer": {
+      "archetype": "developer",
+      "call": "opportunistic",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Seek a longer lease that assigns charging and network costs to the tenant. Reprice unrestricted trading and the owner’s peak charges at expiry.",
+            "优先谈由承租方承担充电和主要网费的长租。租约到期后，重新核算交易和业主需付的峰值网费。"
+          ]
+        },
+        {
+          "dimension": "gridScarcity",
+          "text": [
+            "Time-limited access can reduce network charges and restrict dispatch in valuable hours.",
+            "限时接入可降低网费，也可能限制高价值时段调度。"
+          ]
+        }
+      ],
+      "despite": [
+        "A long lease can stabilise income, but public disclosures do not establish the rent available to a new owner.",
+        "长期租赁可稳定收入，公开信息尚无法证明新业主能取得的租金水平。"
+      ],
+      "changesIf": [
+        "nl-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "nl-toll-4h",
+      "scoreNote": [
+        "Limit development spend until the site rights and exit buyer are clear.",
+        "场址权利及退出买方明确前，限制开发支出。"
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "id": "nl-verified-terms",
+      "kind": "event",
+      "market": "nl",
+      "label": [
+        "Transferable long lease with network costs allocated",
+        "可转让的长期租约已明确网费承担方"
+      ],
+      "expected": null,
+      "watches": [
+        "revenueCertainty",
+        "assetReturn"
+      ],
+      "direction": "up",
+      "source": {
+        "publisher": "ACM",
+        "url": "https://www.acm.nl/system/files/documents/tarievenbesluit-tennet.pdf#page=24",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "Secure a ten-year lease with charging and peak costs paid by the tenant. Verify transfer rights, deductions and the cost after expiry.",
+        "争取十年租赁，充电与峰值网费由承租方承担。核实转让权、租金扣减及到期后的成本。"
+      ]
+    }
+  ],
+  "plays": {
+    "nl-toll-4h": {
+      "id": "nl-toll-4h",
+      "label": [
+        "Indexed rent and merchant tail · 4h",
+        "指数化租金及到期交易 · 4小时"
+      ],
+      "route": "toll",
+      "hours": 4,
+      "stage": "ready-to-build",
+      "why": [
+        "Seek a longer lease that assigns charging and network costs to the tenant. Reprice unrestricted trading and the owner’s peak charges at expiry.",
+        "优先谈由承租方承担充电和主要网费的长租。租约到期后，重新核算交易和业主需付的峰值网费。"
+      ],
+      "action": {
+        "text": [
+          "Secure a ten-year lease with charging and peak costs paid by the tenant. Verify transfer rights, deductions and the cost after expiry.",
+          "争取十年租赁，充电与峰值网费由承租方承担。核实转让权、租金扣减及到期后的成本。"
+        ],
+        "due": "2027-01-22"
+      },
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    }
+  }
+}

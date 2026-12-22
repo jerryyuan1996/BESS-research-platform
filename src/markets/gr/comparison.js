@@ -1,13 +1,15 @@
-import { unpricedComparison } from '../_shared/researchMarket.js';
+import { fourHourScreen, euroService, euroBuild } from '../_shared/fourHourScreen.js';
 
-export const comparison = unpricedComparison({
-  pathway: ["Unsupported trading comparison","无补助交易对照"],
-  thesis: ["Value support only for the remaining eligible years after a transfer. Price a new, unsupported plant on its own dispatch and grid offer.","存量收购只评估过户后仍有效的剩余支持。无补助新建项目另按自身调度记录和接入条件估值。"],
-  pipelineRatio: '1.65×',
-  gaps: {
-    merchGross: ["A plant needs a Greek price series and its own dispatch constraints, separate from settlement support.","需按希腊电价和本站调度限制测算，运营支持另行结算。"],
-    services: ["Match awarded reserve volumes with activations, energy costs and paybacks.","需将备用中标量与调用、购电成本和返还账单核对。"],
-    grantPct: ["Round-specific grants are denominated in euros per kW. Confirm eligibility, receipts and repayment exposure before converting to a share of cost.","分轮次补助以欧元/千瓦计。折算为成本比例前需核实资格、到账及追索风险。"],
+// Approved first-year owner income assumption, rounded to EUR 100. No exchange
+// time series or awarded support is represented as income observed at this site.
+export const comparison = fourHourScreen({
+  economics: {
+    ...euroBuild, ...euroService, vatPct: 24,
+    merchGross: 120800 / .9, merchantCurve: [1, .775 / .85, .70 / .85],
   },
+  pathway: ['Unsupported trading benchmark', '无补贴交易基准'],
+  thesis: ['Screen operating acquisitions against remaining support and actual net settlement. The new-build comparison receives no grant or operating support.', '择机收购在运资产，核对剩余支持和实际净结算。新建站对照方案不计建设补助或运营支持。'],
+  basis: ['First-year trading is a house assumption. Monthly market statistics cannot establish interval capture. Competition retention falls from 85% to 70% by year three.', '首年交易采用研究假设。月度统计无法确认分时交易实收。竞争后留存由85%降至第三年的70%。'],
+  source: 'https://www.enexgroup.gr/documents/20126/464140/202603%2BElectricity%2Band%2BNGAS%2BMarkets%2BMonthly%2B%28English%29.pdf/5af94a65-bcf7-3228-7f90-a76c81cb37cb?download=true&t=1775136820722#page=12',
 });
 export default comparison;

@@ -26,7 +26,7 @@ test('fund Situational groups reflect the approved Polish grant Watch',()=>{
   assert.deepEqual(groups('clears'),['fi','wa']);
   assert.deepEqual(groups('price'),['caiso','gb','jp_hokkaido','jp_kyushu','jp_tokyo','nem','ro']);
   /* ERCOT left the Situational group on 16 November 2026: the fund call is Pass. */
-  assert.deepEqual(groups('below'),['de']);
+  assert.deepEqual(groups('below'),['de','gr','nl']);
   assert.equal(opportunities('infraFund').find(r=>r.id==='pl').call,'wait');
   const rows=opportunities('infraFund');
   assert.equal(rows.find(r=>r.id==='ercot').call,'avoid');
@@ -56,16 +56,17 @@ test('Pass acquisitions are visible, last and never promoted; not-accessible sta
   assert.equal([...rows].sort(passLast).at(-1).id,'fi');
   assert.equal(featuredOpportunity(rows,'foreignFirstTimer').id,'it');
 });
-test('all 17 priced cases in every lens have the trace fields and a reconciled target',()=>{
+test('all 21 priced cases in every lens have the trace fields and a reconciled target',()=>{
   for(const lens of Object.keys(HOME_BRIEFING.lenses)){
     const rows=opportunities(lens).filter(r=>r.investment);
-    assert.equal(rows.length,17);
+    assert.equal(rows.length,21);
     for(const row of rows){
       const trace=decisionTrace(row,Object.values(HOME_BRIEFING.triggers),'2026-11-14');
       assert.ok(trace.gate.every(Boolean),`${lens}/${row.id}: gate`);
       assert.ok(trace.changes.every(x=>x.length===2&&x.every(Boolean)));
       assert.ok(['strong','fair','thin'].includes(trace.evidence));
       assert.notEqual(trace.debt,'unavailable');
+      assert.equal(trace.debt === 'noIRR', row.id === 'nl', lens + '/' + row.id);
       const b=row.investment.targetBuildUp;
       assert.ok(Object.values(b).every(Number.isFinite));
       assert.ok(Math.abs(b.government+b.investorStage+b.merchant-row.investment.test.target)<1e-12);

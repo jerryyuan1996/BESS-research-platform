@@ -41,7 +41,7 @@ export function compareOpportunity(market, opportunity, investor, play = null, v
   if (!ARCHETYPES[investor]?.entersAt.includes(stage) || stage === 'operating')
     return fail('Choose an eligible pre-operation entry stage.', '请选择符合条件的投运前进入阶段。');
   if (opportunity.market !== market.manifest.id) return fail('Market mismatch.', '市场不匹配。');
-  if (opportunity.researchOnly || market.comparison.researchOnly)
+  if (market.comparison.researchOnly)
     return fail(...market.comparison.refinement.currentUpdate);
   if (opportunity.kind === 'small' && !(Number.isFinite(opportunity.hours) && opportunity.hours > 0))
     return fail('A small route must declare its own duration', '小型路径须声明自身的储能时长');
@@ -67,6 +67,12 @@ export function compareOpportunity(market, opportunity, investor, play = null, v
   const conventionalPlay=standardCase.play,shared=standardCase.options,baseline=standardCase.result;
   const targetReturn=standardCase.target;
   if (!Number.isFinite(targetReturn)) return fail('The common target could not be established.', '无法确定统一目标回报。');
+  // The ordinary case has a cost and delivery date even when a separate
+  // opportunity still lacks executable terms. Never infer its timing or premium.
+  if (opportunity.researchOnly) return {
+    ...fail(...market.comparison.refinement.currentUpdate),
+    standard: baseline, marketReference: baseline, stage, investor, targetReturn,
+  };
   const specialRoute = opportunity.route || conventionalPlay.route;
   if (!supports(market, specialRoute))
     return fail('This special route is not supported by the market model.', '该市场模型不支持这条特殊收入路径。');

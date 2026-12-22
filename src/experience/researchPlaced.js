@@ -22,10 +22,10 @@ export const RESEARCH_IN_CONTEXT = {
 	ca_on: placed(false, PAGE_CHAPTERS),
 	// The unpriced Saudi case has research and execution, not modelled revenue/downside.
 	sa: placed(false, UNPRICED),
-	nl: placed(false, UNPRICED),
-	gr: placed(false, UNPRICED),
-	pt: placed(false, UNPRICED),
-	cl: placed(false, UNPRICED),
+	nl: placed(false, PAGE_CHAPTERS),
+	gr: placed(false, PAGE_CHAPTERS),
+	pt: placed(false, PAGE_CHAPTERS),
+	cl: placed(false, PAGE_CHAPTERS),
 	es: placed(false, PAGE_CHAPTERS),
 	wa: placed(),
 };

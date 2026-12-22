@@ -37,7 +37,12 @@ test('target and gap follow the active financing basis, including return to the 
 	await expect(first.locator('.fund-action')).toBeVisible();
 	await first.locator('.screen-row-toggle').click();
 	await expect(first.locator('.fund-action')).toBeHidden();
-	await page.locator('.ix-unpriced-market').first().click();
+	const lease = page.locator('[data-unpriced-market=nl]');
+	await expect(lease).toContainText('No valid levered equity IRR');
+	await lease.click();
+	await expect(page.locator('[data-market-row=nl]')).toHaveClass(/is-selected/);
+	await expect(spread).toHaveText('Not assessed');
+	await page.locator('[data-unpriced-market=sa]').click();
 	await expect(spread).toHaveText('Not assessed');
 	await expect(page.locator('[data-market-row=sa] .ix-revenue-bar')).toHaveCount(0);
 	await expect(page.locator('[data-market-row=sa]')).toHaveClass(/is-selected/);

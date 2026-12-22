@@ -142,10 +142,10 @@ for (const [owner, slug] of ROLLOUT) for (const locale of ['en','zh']){
     await visit(page,slug,locale);
     expect(fetched.some(url => /\/assets\/research-context-/.test(url))).toBe(false);
     await expect(page.locator('[data-market-research="grid"]')).toHaveCount(1);
-    const researchOnly = RESEARCH_MARKETS.some(([id]) => id === owner);
-    if (researchOnly) {
+    const fourHour = RESEARCH_MARKETS.some(([id]) => id === owner);
+    if (fourHour) {
       await expect(page.locator('#grid-map .geo-grid-map svg').first()).toBeVisible();
-      await expect(page.locator('#bankable > .ix-kpis')).toHaveCount(0);
+      await expect(page.locator('#bankable .ic-bankable-case')).toBeVisible();
       await expect(page.locator('#revenue-drivers .market-revenue-chapter')).toHaveCount(4);
       for (const section of ['capacity', 'energy', 'services', 'duration']) {
         const chapter = page.locator('#revenue-' + section);
@@ -187,8 +187,8 @@ for (const [owner, slug] of ROLLOUT) for (const locale of ['en','zh']){
       expect(await cards.count()).toBeGreaterThan(0);
       expect(await cards.evaluateAll(nodes => nodes.filter(node => node.open).length)).toBe(1);
       await expect(body.locator('.ix-research-card[open] .ix-research-card-body').first()).not.toBeEmpty();
-      if(owner==='sa' || researchOnly) for(const card of await cards.all()){
-        /* Open each remaining context card even in an unpriced market. */
+      if(owner==='sa' || fourHour) for(const card of await cards.all()){
+        /* Check every remaining card for the new markets and the unpriced case. */
         surfaced.add(await card.evaluate(node=>node.closest('[data-research-section]').dataset.researchSection+'/'+node.dataset.researchCard));
         await card.evaluate(node=>{node.open=true;});
         await expect(card.locator('.ix-research-card-body')).not.toBeEmpty();

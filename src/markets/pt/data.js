@@ -24,6 +24,12 @@ export const M = {
   ...HISTORY_DATA,
   title: ["Portugal battery investment research","葡萄牙储能投资研究"],
   sub: comparison.narrative.thesis,
+  screen: {
+    basis: comparison.ranges.merchGross.basis,
+    treatment: ['The budget starts from a co-located plant and allows for separate grid works. Include the guarantee fee once. A winning access bid, a grant and a capacity award are all excluded.',
+      '以共址电站预算为起点，另计独立接网工程。担保费用仅计一次，未计入接入权中标价格、建设补助或容量中标收入。'],
+    refs: [SRC.siteCost, SRC.prices],
+  },
   seedWarn: manifest.sourceHealth,
   nextMilestone: ["Check amendments, the final award and connection contract, including responsibility for shared works.","核对最新修订、最终分配和接网合同，查清共用工程分摊。"],
   footerNote: manifest.sourceHealth,

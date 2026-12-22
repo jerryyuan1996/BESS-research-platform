@@ -16,7 +16,8 @@ test('the public mandate and the fund screen use approved infrastructure inputs'
  const screen=projectFundScreen(HOME_BRIEFING,OPPORTUNITY_SUMMARY.infraFund,markets);
  const rows=opportunities();
  assert.equal(screen.total,22);
- assert.equal(screen.priced,17);
+ assert.equal(screen.priced,21);
+ assert.deepEqual(screen.all.filter(r=>!r.priced).map(r=>r.id),['sa']);
  assert.equal(screen.rows.length,3);
  assert.equal(screen.rows[0].id,featuredOpportunity(rows,'infraFund').id);
  assert.equal(Object.values(screen.counts).reduce((a,b)=>a+b,0),screen.total);

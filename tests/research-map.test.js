@@ -34,8 +34,9 @@ import { REVENUE_MECHANISMS, MECHANISM_RESEARCH } from '../src/opportunities/rev
 
 const research = { en: await readResearch({ lang: 'en' }), zh: await readResearch({ lang: 'zh' }) };
 const rows = await collect({ lang: 'en' });
-const researchOnly = ['nl', 'gr', 'pt', 'cl'];
-const withoutCase = ['ca_on', 'sa', 'es', ...researchOnly];
+const fourHour = ['nl', 'gr', 'pt', 'cl'];
+const historyOnly = ['ca_on', 'sa', 'es', ...fourHour];
+const withoutCase = ['ca_on', 'sa', 'es'];
 const at = (row) => `${row.market}${row.lens ? '/' + row.lens : ''} ${row.section} "${row.key}"`;
 
 test('a section is split into cards, with what follows a card travelling with it', () => {
@@ -77,7 +78,7 @@ test('a pick takes the cards named, the rest of the section when asked, in readi
 });
 
 test('the map is well formed', () => {
-  assert.deepEqual([...mappedOwners()].sort(), ['wa', 'nem', 'jp', 'gb', 'de', 'it', 'ie', 'ro', 'pl', 'pjm', 'ercot', 'caiso', 'fi', ...withoutCase].sort(), 'all dashboards are placed');
+  assert.deepEqual([...mappedOwners()].sort(), ['wa', 'nem', 'jp', 'gb', 'de', 'it', 'ie', 'ro', 'pl', 'pjm', 'ercot', 'caiso', 'fi', ...historyOnly].sort(), 'all dashboards are placed');
   for (const [section, target] of Object.entries(DEFAULT_MAP)) assert.ok(SECTION_ORDER.includes(section) && valid(target), section);
   for (const [owner, sections] of Object.entries(MARKET_MAPS)){
     for (const [section, cards] of Object.entries(sections)){
@@ -194,8 +195,8 @@ test('no chapter opens on an empty disclosure, and no card is left out of its ch
           return section ? pickUnits(section.units, pick).map(unit => pick.section + '/' + unit.key) : [];
         });
         assert.deepEqual([...picked].sort(), [...(expected.get(target) || [])].sort(), `${id} ${target} (${lang})`);
-        const absent = (withoutCase.includes(market) && ['system','mechanism'].includes(target))
-          || (['sa', ...researchOnly].includes(market) && ['revenue','downside'].includes(target));
+        const absent = (historyOnly.includes(market) && ['system','mechanism'].includes(target))
+          || (market === 'sa' && ['revenue','downside'].includes(target));
         if (targets.includes(target) && !absent)
           assert.ok(picked.length, `${id}: ${target} has research behind it`);
         if (absent) assert.equal(picked.length, 0, `${id}: ${target} remains outside its reading scope`);
@@ -236,7 +237,7 @@ test('availability matches cards, and the history-only reading stays history onl
     const entry = researchPlaced(market);
     const actual = rows.filter(r => r.market === owner).flatMap(r => r.placements);
     for (const chapter of Object.keys(CHAPTERS).filter(c => !CHAPTERS[c].wired)){
-      const intended = withoutCase.includes(owner) && ['system','mechanism'].includes(chapter)
+      const intended = historyOnly.includes(owner) && ['system','mechanism'].includes(chapter)
         ? false : actual.some(t => t.split(':')[0] === chapter);
       assert.equal(Boolean(researchPlaced(market, chapter)), intended, owner + ' ' + chapter);
     }
@@ -264,15 +265,15 @@ test('WA context uses a strict public renderer list and never imports its portfo
 });
 
 test('each new research market has an accessible question, history and duration comparison in both languages', () => {
-  for (const id of researchOnly) {
+  for (const id of fourHour) {
     for (const lang of ['en', 'zh']) {
       const units = Object.fromEntries(research[lang].filter(s => s.market === id).map(s => [s.section, s.units]));
-      for (const chapter of ['home', 'story', 'capacity', 'energy', 'services', 'duration', 'pipeline', 'grid', 'portfolio', 'data']) {
+      for (const chapter of ['home', 'story', 'case', 'entry', 'capacity', 'energy', 'services', 'duration', 'pipeline', 'grid', 'portfolio', 'data']) {
         assert.ok(units[chapter]?.length, id + ' ' + lang + ' ' + chapter);
       }
       assert.deepEqual(placementsOf(id, 'home', units.home[0].key), ['bankable']);
       assert.deepEqual(placementsOf(id, 'story', units.story[0].key), ['history']);
-      assert.deepEqual(placementsOf(id, 'duration', units.duration[0].key), ['execution']);
+      assert.deepEqual(placementsOf(id, 'duration', units.duration[0].key), ['execution', 'revenue']);
     }
   }
 });

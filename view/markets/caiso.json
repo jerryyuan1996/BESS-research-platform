@@ -7,17 +7,17 @@
   "grades": {
     "assetReturn": {
       "dimension": "assetReturn",
-      "grade": 3,
+      "grade": 4,
       "trend": "stable",
       "basis": "derived",
       "evidence": [
         "investment-model"
       ],
       "reason": [
-        "2026-11-16: Graded on the investment model: the all-equity hold return of the recommended play, priced ready-to-build, ranked among the priced markets and graded by fifths. The return and rank are shown from the model on this page; the earlier dated rationale remains in history.",
-        "2026-11-16：按投资模型评级：以推荐方案按可开工阶段定价的全股权长持回报，在已定价市场中排序并按五分位评级。回报与排名由本页模型结果给出；原有日期的依据保留在历史中。"
+        "2026-12-22: The investment model ranks the ready-to-build case by its all-equity hold return across all priced markets. Each fifth sets one grade. The expanded sample moves this grade with unchanged local inputs.",
+        "2026-12-22：投资模型按可开工方案的全股权长持回报，在全部已测算市场中排序，按五分位评级。本次变化来自样本扩充，本地参数未变。"
       ],
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-22",
       "author": "analyst",
       "lockedUntil": null
     },

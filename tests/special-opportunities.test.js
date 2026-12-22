@@ -20,7 +20,8 @@ test('every modelled market has a sourced opportunity; scouts remain unpriced',(
     assert.match(o.source,/^https:\/\//);
     for(const key of ['label','thesis','conditions','risk'])assert.equal(o[key].length,2);
     if (o.researchOnly) {
-      assert.equal(byId(o.market).comparison.engineReady, false);
+      assert.ok(['nl', 'gr', 'pt', 'cl'].includes(o.market));
+      assert.equal(byId(o.market).comparison.engineReady, true);
       assert.equal(o.months, null);
     } else assert.ok(o.months[1]>=o.months[0]);
   }
@@ -113,6 +114,13 @@ test('all investor comparisons validate, retain currencies and preserve original
       const row=rows.find(r=>r.id===o.market),playBefore=JSON.stringify(row.play);
       const c=compareOpportunity(row.market,o,investor,row.play);
       if(row.market.comparison.engineReady===false){assert.ok(c.unavailable,investor+'/'+o.id+' must stay unpriced');continue;}
+      if (o.researchOnly) {
+        assert.ok(c.unavailable);
+        assert.equal(c.alternative, undefined);
+        assert.ok(Number.isFinite(c.standard.holdReturn.annualReturn));
+        assert.deepEqual(validateAcquisition(c.standard.input), []);
+        continue;
+      }
       assert.ok(!c.unavailable,investor+'/'+o.id+': '+c.unavailable);
       for(const side of [c.standard,c.alternative]){
         assert.deepEqual(validateAcquisition(side.input),[]);

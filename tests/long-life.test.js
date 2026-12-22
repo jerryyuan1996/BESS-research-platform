@@ -69,8 +69,10 @@ test('the fading years are the engine\'s year 15 carried on, by hand', () => {
       const byHand = r.secY[14] + r.aucY[14] + r.mchY[14] * (1 - g) ** (y - 15) - cost15 - svcStep(r, e, y);
       near(line[y - 1], byHand, 1e-6, `${m.manifest.id} year ${y}`);
     }
-    const capital = r.holdFlows.slice(0, r.holdFlows.length - 15);
-    near(longLife(m).windows[2].fading, irrOf(capital.concat(line)), 1e-12, `${m.manifest.id}: 25-year IRR`);
+    // Independent calendar includes capital receipts overlapping operations.
+    const expected = Array.from({ length: r.codOffset + line.length + 1 }, (_, t) =>
+      (r.capitalFlows[t] ?? 0) + (line[t - r.codOffset - 1] ?? 0));
+    near(longLife(m).windows[2].fading, irrOf(expected), 1e-12, `${m.manifest.id}: 25-year IRR`);
   }
 });
 

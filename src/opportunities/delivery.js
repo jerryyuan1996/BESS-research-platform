@@ -18,6 +18,10 @@ const local={
   fi:[['DSO / Fingrid: confirmed available node and connection tests','配网／Fingrid：可用节点确认及接入测试'],['Fingrid product prequalification, telemetry and optimiser onboarding','Fingrid产品预认证、遥测及优化商接入']],
   es:[['REE / DSO: access and connection permit, guarantee and energisation works','REE／配网：接入与并网许可、担保及送电工程'],['OMIE market entry and REE balancing qualification','进入OMIE市场及REE平衡服务资格认证']],
   sa:[['SPPC / National Grid SA: site handover and connection at the named site','SPPC／沙特国家电网公司：指定场址移交与并网'],['SPPC acceptance and availability payments under the SSA','SPPC验收及按储能服务协议收取可用性付费']],
+  nl:[['Verify the time-limited grid right and the charging tariff','核实限时输电权与充电费率'],['Lease acceptance, dispatch authority and deductions for lost hours','租约验收、调度权与限用时段扣款']],
+  pt:[['Confirm import and export limits and the allocation of shared works','确认双向接网限制及共用工程分摊'],['Market registration, meter validation and release of guarantees','入市登记、表计核验和担保释放']],
+  gr:[['Verify the independent connection offer and security schedule','核实独立接网要约与担保计划'],['Trading registration and metering without assumed public support','交易注册与计量，不假定获得公共支持']],
+  cl:[['Verify the settlement bus, dedicated connection works and grid tests','核实结算母线、专用接入工程与并网测试'],['Validate dispatch records and confirm annual power accreditation','核对调度记录，确认年度功率核定结果']],
   ca_on:[['Utility / IESO: connection, LT2 milestones and usable duration','电网／IESO：接入、LT2里程碑及可用时长'],['IESO acceptance and capacity payments under the contract calendar','IESO验收及按合同日历收取容量费']],
 };
 export function deliveryTimeline(reference, investor, marketId, options={}){

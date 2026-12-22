@@ -1,0 +1,362 @@
+{
+  "marketId": "cl",
+  "thesis": [
+    "Reconcile both legs at the same bus and confirm who keeps the capacity settlement. Recheck annual accreditation and currency protection before bidding.",
+    "按同一母线核对充放电价格和功率结算归属，出价前核实年度核定结果和汇率保护。"
+  ],
+  "grades": {
+    "assetReturn": {
+      "dimension": "assetReturn",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "derived",
+      "evidence": [
+        "investment-model"
+      ],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "reason": [
+        "2026-12-22: The investment model ranks the ready-to-build case by its all-equity hold return across all priced markets. Each fifth sets one grade.",
+        "2026-12-22：投资模型按可开工方案的全股权长持回报，在全部已测算市场中排序，按五分位评级。"
+      ]
+    },
+    "revenueCertainty": {
+      "dimension": "revenueCertainty",
+      "grade": 2,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "capitalAtRisk": {
+      "dimension": "capitalAtRisk",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "approvalTransparency": {
+      "dimension": "approvalTransparency",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "timeToRevenue": {
+      "dimension": "timeToRevenue",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "gridScarcity": {
+      "dimension": "gridScarcity",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "foreignEntry": {
+      "dimension": "foreignEntry",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "supplyChainOrigin": {
+      "dimension": "supplyChainOrigin",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "policyStability": {
+      "dimension": "policyStability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "demandGrowth": {
+      "dimension": "demandGrowth",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "saturation": {
+      "dimension": "saturation",
+      "grade": 2,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "debtAvailability": {
+      "dimension": "debtAvailability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "exitLiquidity": {
+      "dimension": "exitLiquidity",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "scaleRepeatability": {
+      "dimension": "scaleRepeatability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    }
+  },
+  "verdicts": {
+    "infraFund": {
+      "archetype": "infraFund",
+      "call": "wait",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Reconcile both legs at the same bus and confirm who keeps the capacity settlement. Recheck annual accreditation and currency protection before bidding.",
+            "按同一母线核对充放电价格和功率结算归属，出价前核实年度核定结果和汇率保护。"
+          ]
+        },
+        {
+          "dimension": "policyStability",
+          "text": [
+            "Recognised power can fall after the transition. Both energy and capacity remain exposed to market risk.",
+            "过渡期后认定功率可能下降，电量和功率收入均承担市场风险。"
+          ]
+        }
+      ],
+      "despite": [
+        "Solar curtailment offers cheap charging, subject to dispatch limits and congestion at the settlement bus.",
+        "弃光可提供低成本充电机会，仍受调度限制与结算母线拥堵影响。"
+      ],
+      "changesIf": [
+        "cl-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "cl-mer-4h",
+      "scoreNote": [
+        "Match interval dispatch to the same bus. Obtain final accredited power and check the transfer of revenue and exchange-rate exposure.",
+        "按同一母线核对逐时调度。取得最终核定功率，查清收入归属和汇率风险。"
+      ]
+    },
+    "strategic": {
+      "archetype": "strategic",
+      "call": "opportunistic",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Reconcile both legs at the same bus and confirm who keeps the capacity settlement. Recheck annual accreditation and currency protection before bidding.",
+            "按同一母线核对充放电价格和功率结算归属，出价前核实年度核定结果和汇率保护。"
+          ]
+        },
+        {
+          "dimension": "policyStability",
+          "text": [
+            "Recognised power can fall after the transition. Both energy and capacity remain exposed to market risk.",
+            "过渡期后认定功率可能下降，电量和功率收入均承担市场风险。"
+          ]
+        }
+      ],
+      "despite": [
+        "Solar curtailment offers cheap charging, subject to dispatch limits and congestion at the settlement bus.",
+        "弃光可提供低成本充电机会，仍受调度限制与结算母线拥堵影响。"
+      ],
+      "changesIf": [
+        "cl-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "cl-mer-4h",
+      "scoreNote": [
+        "Build local knowledge of dispatch and grid access before committing capital.",
+        "先建立本地调度与接网能力，再投入资本。"
+      ]
+    },
+    "foreignFirstTimer": {
+      "archetype": "foreignFirstTimer",
+      "call": "wait",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Reconcile both legs at the same bus and confirm who keeps the capacity settlement. Recheck annual accreditation and currency protection before bidding.",
+            "按同一母线核对充放电价格和功率结算归属，出价前核实年度核定结果和汇率保护。"
+          ]
+        },
+        {
+          "dimension": "policyStability",
+          "text": [
+            "Recognised power can fall after the transition. Both energy and capacity remain exposed to market risk.",
+            "过渡期后认定功率可能下降，电量和功率收入均承担市场风险。"
+          ]
+        }
+      ],
+      "despite": [
+        "Solar curtailment offers cheap charging, subject to dispatch limits and congestion at the settlement bus.",
+        "弃光可提供低成本充电机会，仍受调度限制与结算母线拥堵影响。"
+      ],
+      "changesIf": [
+        "cl-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "cl-mer-4h",
+      "scoreNote": [
+        "Use a local partner to verify rights and settlements before a first investment.",
+        "首次投资前由当地合作方核实权利与结算。"
+      ]
+    },
+    "developer": {
+      "archetype": "developer",
+      "call": "opportunistic",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Reconcile both legs at the same bus and confirm who keeps the capacity settlement. Recheck annual accreditation and currency protection before bidding.",
+            "按同一母线核对充放电价格和功率结算归属，出价前核实年度核定结果和汇率保护。"
+          ]
+        },
+        {
+          "dimension": "policyStability",
+          "text": [
+            "Recognised power can fall after the transition. Both energy and capacity remain exposed to market risk.",
+            "过渡期后认定功率可能下降，电量和功率收入均承担市场风险。"
+          ]
+        }
+      ],
+      "despite": [
+        "Solar curtailment offers cheap charging, subject to dispatch limits and congestion at the settlement bus.",
+        "弃光可提供低成本充电机会，仍受调度限制与结算母线拥堵影响。"
+      ],
+      "changesIf": [
+        "cl-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "cl-mer-4h",
+      "scoreNote": [
+        "Limit development spend until the site rights and exit buyer are clear.",
+        "场址权利及退出买方明确前，限制开发支出。"
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "id": "cl-verified-terms",
+      "kind": "event",
+      "market": "cl",
+      "label": [
+        "Final site accreditation and matching settlement records",
+        "场站最终容量核定和对应结算记录齐备"
+      ],
+      "expected": null,
+      "watches": [
+        "revenueCertainty",
+        "assetReturn"
+      ],
+      "direction": "up",
+      "source": {
+        "publisher": "Coordinador",
+        "url": "https://www.coordinador.cl/mercados/documentos/potencia-de-suficiencia/calculo-preliminar-de-potencia-de-suficiencia/2026-calculo-preliminar-de-potencia-de-suficiencia/",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "Match interval dispatch to the same bus. Obtain final accredited power and check the transfer of revenue and exchange-rate exposure.",
+        "按同一母线核对逐时调度。取得最终核定功率，查清收入归属和汇率风险。"
+      ]
+    }
+  ],
+  "plays": {
+    "cl-mer-4h": {
+      "id": "cl-mer-4h",
+      "label": [
+        "Northern node with variable power income · 4h",
+        "北部节点与浮动功率收入 · 4小时"
+      ],
+      "route": "mer",
+      "hours": 4,
+      "stage": "ready-to-build",
+      "why": [
+        "Reconcile both legs at the same bus and confirm who keeps the capacity settlement. Recheck annual accreditation and currency protection before bidding.",
+        "按同一母线核对充放电价格和功率结算归属，出价前核实年度核定结果和汇率保护。"
+      ],
+      "action": {
+        "text": [
+          "Match interval dispatch to the same bus. Obtain final accredited power and check the transfer of revenue and exchange-rate exposure.",
+          "按同一母线核对逐时调度。取得最终核定功率，查清收入归属和汇率风险。"
+        ],
+        "due": "2027-01-22"
+      },
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    }
+  }
+}

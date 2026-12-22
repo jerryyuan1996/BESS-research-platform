@@ -37,6 +37,7 @@ const snapshot = () => Object.fromEntries(markets.map(m => {
 
 test('the engine\'s base case is the same before and after the entry return is computed', () => {
   const before = snapshot();
+  const buildMonths = new Map(markets.map(m => [m.manifest.id, m.comparison.economics.constructionMonths]));
   for (const m of markets) entryReturn(m, ledgerFor(m.manifest.id), FX);
   assert.deepEqual(snapshot(), before, 'the entry return moved a number the comparison engine publishes');
 
@@ -44,7 +45,7 @@ test('the engine\'s base case is the same before and after the entry return is c
      build is priced on a copy. */
   for (const m of markets){
     if (m.comparison.engineReady === false) continue;
-    assert.ok((m.comparison.economics.constructionMonths ?? 12) <= 12, `${m.manifest.id}: the seed build period was changed`);
+    assert.equal(m.comparison.economics.constructionMonths, buildMonths.get(m.manifest.id), `${m.manifest.id}: the seed build period was changed`);
   }
 });
 

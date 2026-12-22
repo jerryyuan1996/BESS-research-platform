@@ -65,23 +65,20 @@ test('the figure ranked is the figure on the card, for every priced market and i
       compared++;
     }
   }
-  assert.equal(compared, 17 * 4);
+  assert.equal(compared, 21 * 4);
   assert.equal(briefing.returnGrades.sa, undefined, 'Saudi Arabia is not priced and is not ranked');
 });
 
 test('the published ranking: five fifths, the stored moves and the four boundaries', () => {
   const by = (investor) => Object.fromEntries(Object.entries(briefing.returnGrades).map(([id, g]) => [id, g[investor].grade]));
-  const expected = { wa: 5, fi: 5, it: 5, pl: 4, ro: 4, de: 4, nem: 3, caiso: 3, gb: 3, ca_on: 3, ie: 2, jp_kyushu: 2, es: 2, jp_tokyo: 1, jp_hokkaido: 1, pjm: 1, ercot: 1 };
-  /* All four investors' cards give the same grade today; the plays differ in
-     Great Britain, Germany and Poland without crossing a boundary. */
-  for (const investor of ARCHETYPE_IDS) assert.deepEqual(by(investor), expected, investor);
-  for (const [id, g] of Object.entries(briefing.returnGrades)) assert.equal(commonGrade(g), expected[id], id);
-
-  /* The boundaries sit after ranks 3, 6, 10 and 13. The markets either side
-     are pinned so a near-tie that flips is a visible, reviewed change. */
+  const expected = { wa: 5, fi: 5, it: 5, pl: 5, ro: 4, de: 4, nem: 4, caiso: 4, cl: 3, gr: 3, gb: 3, ca_on: 3, ie: 2, jp_kyushu: 2, es: 2, jp_tokyo: 2, jp_hokkaido: 1, pjm: 1, pt: 1, nl: 1, ercot: 1 };
+  for (const investor of ARCHETYPE_IDS)
+    assert.deepEqual(by(investor), investor === 'foreignFirstTimer' ? { ...expected, pl: 4, ro: 5 } : expected, investor);
+  for (const [id, g] of Object.entries(briefing.returnGrades))
+    assert.equal(commonGrade(g), ['pl', 'ro'].includes(id) ? null : expected[id], id);
   const order = Object.entries(briefing.returnGrades).sort((a, b) => a[1].infraFund.rank - b[1].infraFund.rank).map(([id]) => id);
-  assert.deepEqual([3, 6, 10, 13].map(cut => [order[cut - 1], order[cut]]), [['it', 'pl'], ['de', 'nem'], ['ca_on', 'ie'], ['es', 'jp_tokyo']]);
-  assert.equal(briefing.returnGrades.it.infraFund.count, 17, 'Ontario and Spain are ranked; they stay ungraded');
+  assert.deepEqual([4, 8, 12, 16].map(cut => [order[cut - 1], order[cut]]), [['pl', 'ro'], ['caiso', 'cl'], ['ca_on', 'ie'], ['jp_tokyo', 'jp_hokkaido']]);
+  assert.equal(briefing.returnGrades.it.infraFund.count, 21, 'Ontario and Spain are ranked; they stay ungraded');
 });
 
 test('Poland is graded on two different cases: the grant cohort, and the capacity case for the new entrant', () => {
@@ -89,7 +86,17 @@ test('Poland is graded on two different cases: the grant cohort, and the capacit
   assert.equal(play('infraFund'), 'pl-grant-4h');
   assert.equal(play('foreignFirstTimer'), 'pl-cap-4h');
   assert.notEqual(briefing.returnGrades.pl.infraFund.value, briefing.returnGrades.pl.foreignFirstTimer.value);
-  assert.equal(briefing.returnGrades.pl.infraFund.grade, briefing.returnGrades.pl.foreignFirstTimer.grade);
+  assert.notEqual(briefing.returnGrades.pl.infraFund.grade, briefing.returnGrades.pl.foreignFirstTimer.grade);
+});
+
+test('Poland and Romania use the investor’s rank without overwriting their shared record', () => {
+  for (const id of ['pl', 'ro']) {
+    const view = views.find(v => v.marketId === id);
+    const assessed = assessMarket(view, byId(id), ledgerFor(id), FX, { on: '2026-12-22', returnGrades: briefing.returnGrades });
+    for (const investor of ARCHETYPE_IDS)
+      assert.equal(assessed.byArchetype[investor].grades.assetReturn.grade, briefing.returnGrades[id][investor].grade);
+    assert.equal(view.grades.assetReturn.grade, 4);
+  }
 });
 
 test('a common asset benchmark: each investor keeps its own return objective and tests', () => {

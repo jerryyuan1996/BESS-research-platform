@@ -3,6 +3,15 @@ import { CL_CITATION as CONSTRAINT_SOURCE } from '../constraintCitations.js';
 
 // Dates on live series are review cutoffs. The locator identifies the underlying period.
 export const SRC = {
+  powerPrice: ref('CNE · ITD PNCP', '2026-07', 'Power price, p.45',
+    'https://www.cne.cl/wp-content/uploads/2026/08/ITD-PNCP-Jul-2026.pdf#page=45',
+    ['Reference power price and unit conversion', '功率参考价格与单位换算'], { format: 'PDF', checked: '2026-12-22' }),
+  spread: ref('Coordinador · UMC', '2026-11', 'Northern bus, p.82',
+    'https://www.coordinador.cl/wp-content/uploads/2026/11/INFORME_SEMESTRAL_UMC_NOV_2026.pdf#page=82',
+    ['Compare charging and discharge blocks at a single bus', '同一母线充放电时段价格对照'], { format: 'PDF', checked: '2026-12-22' }),
+  initialPower: ref('Coordinador · maximum power', '2025-08', 'Technical test, p.10',
+    'https://www.coordinador.cl/wp-content/uploads/2025/08/ee-en-2025-1091-rb_potencia_maxima_bess_del_desierto.pdf#page=10',
+    ['Tested power and auxiliary use before annual accreditation', '年度核定前的测试功率和厂用电'], { format: 'PDF', checked: '2026-12-22' }),
   rule: ref("Diario Oficial · DS 70", "2024-06-05", "Art. 1 transitorio",
     "https://www.diariooficial.interior.gob.cl/publicaciones/2024/06/05/43868/01/2501270.pdf",
     ["Initial storage power and transition period","储能初始功率与过渡期"], { format: 'PDF' }),

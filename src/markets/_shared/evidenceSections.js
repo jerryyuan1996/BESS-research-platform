@@ -35,6 +35,8 @@ export function evidenceSections(api, tabs, outlook, history, chapters) {
       { t: 'kpis', items: chapters.kpis },
       { t: 'why', text: M.nextMilestone },
     ], chapters.refs, ['official'])]),
+    case: section('case', [{ t: 'investment-case', marketId: id }]),
+    entry: section('entry', [{ t: 'entry-ledger', marketId: id }]),
     story: { head: history.head, blocks: history.cards },
     capacity: section('capacity', chapters.capacity),
     energy: section('energy', chapters.energy),
@@ -48,9 +50,16 @@ export function evidenceSections(api, tabs, outlook, history, chapters) {
       { t: 'congestion', data: congestionFor(id) },
       ...chapters.grid,
     ]),
-    portfolio: section('portfolio', chapters.portfolio),
+    portfolio: section('portfolio', [
+      card(['How the reference case earns its return', '基准项目的收入和成本口径'], [
+        { t: 'p', text: M.screen.treatment },
+        { t: 'p', text: M.screen.basis },
+        { t: 'why', text: M.sub },
+      ], M.screen.refs),
+      ...chapters.portfolio,
+    ]),
     data: section('data', [
-      card(['Evidence needed before pricing', '估值前待核实的证据'], [
+      card(['Evidence needed for a project bid', '项目出价前待核实的证据'], [
         { t: 'p', text: M.seedWarn },
         table([['Evidence', '证据'], ['How it changes the decision', '如何影响判断']], chapters.checks),
         { t: 'why', text: M.nextMilestone },

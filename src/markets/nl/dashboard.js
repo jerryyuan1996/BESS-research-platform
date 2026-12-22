@@ -7,6 +7,11 @@ import { TABS } from './tabs.js';
 import { SRC } from './sources.js';
 import { buildSections } from './sections.js';
 import './gridMapData.js';
+import VIEW from '../../../view/markets/nl.json' with { type: 'json' };
+import { ENTRY_LEDGER } from './entryLedger.js';
+import { registerCase } from '../caseRegistry.js';
+
+registerCase('nl', { view: VIEW, ledger: ENTRY_LEDGER });
 
 const engine = createMarketEngine({ MKT, TABS, SRC, M, buildSections });
 export const state = engine.state;

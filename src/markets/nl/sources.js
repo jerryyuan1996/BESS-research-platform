@@ -3,6 +3,12 @@ import { NL_CITATION as CONSTRAINT_SOURCE } from '../constraintCitations.js';
 
 // Dates on live series are review cutoffs. The locator identifies the underlying period.
 export const SRC = {
+  networkRate: ref('ACM · EHS 2027', '2027-01-01', 'Tarievenblad, p.24',
+    'https://www.acm.nl/system/files/documents/tarievenbesluit-tennet.pdf#page=24',
+    ['Fixed and measured charges after lease expiry', '租约到期后的固定与实测峰值费用'], { format: 'PDF', checked: '2026-12-22' }),
+  rentSurvey: ref('Energy Storage NL · Marktonderzoek', '2026-11', 'Tolling, p.40',
+    'https://www.energystoragenl.nl/wp-content/uploads/2026/11/Marktonderzoek-2026-Energieopslag_-Energy-Storage-NL.pdf#page=40',
+    ['Rent and tenor sensitivity only. Actual deductions need the lease.', '租金与期限敏感性参考，实际扣减看租约。'], { issuer: true, format: 'PDF', checked: '2026-12-22' }),
   fleet: ref("CBS 85929NED", "2026-10-08", "2023–25, >1 MWh, 2025*",
     "https://www.cbs.nl/nl-nl/cijfers/detail/85929NED",
     ["Installed batteries, MW and MWh","大型电池数量、功率及电量"]),

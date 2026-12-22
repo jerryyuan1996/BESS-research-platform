@@ -1,15 +1,18 @@
-import { unpricedComparison } from '../_shared/researchMarket.js';
+import { fourHourScreen, euroService } from '../_shared/fourHourScreen.js';
 
-export const comparison = unpricedComparison({
-  pathway: ["Four-hour fixed lease","四小时固定租赁"],
-  thesis: ["Start with a four-hour lease. Confirm that the offtaker keeps paying during grid restrictions and check the tariff against the actual connection.","先查四小时租赁合同。电网受限时承租方是否继续付租金，取决于免责条款。网费需按接入电压和负荷曲线复核。"],
-  pipelineRatio: '—',
-  toll: true,
-  gaps: {
-    merchGross: ["Replay Dutch prices within the connection schedule and exclude rights assigned to the lessee.","需按接网时段回放荷兰价格，剔除已交给承租方的交易权。"],
-    services: ["Confirm which reserve and congestion payments accrue to the owner.","需确认备用与拥堵管理收入中归业主的份额。"],
-    toll: ["The issuer confirms fixed rent but omits its amount and availability deductions.","业主确认有固定租金，未披露租金水平与可用率扣款。"],
-    tollYears: ["The published lease announcement gives no exact term.","公开租赁公告未说明准确年限。"],
+// Time-limited EHS access waives the reserved kW charge. Monthly measured peaks remain.
+const network = 12478.96 / 50 + 4.44 * 12000 * .90;
+export const comparison = fourHourScreen({
+  economics: {
+    ...euroService, capexPerMW: 900000, screenedBuildCost: true, vatPct: 21, gridContributionPerMW: 0,
+    opexPerMW: euroService.opexPerMW - 3000 + 10000,
+    unleasedGridDeltaPerMW: network - 10000,
+    toll: 170000, tollYears: 7, tollRevertsToMerchant: true,
+    merchGross: 120977.43 * .97 * .75,
   },
+  pathway: ['Indexed lease and merchant tail', '指数化租赁与到期交易'],
+  thesis: ['Seek a longer lease that assigns charging and network costs to the tenant. Reprice unrestricted trading and the owner’s peak charges at expiry.', '优先谈由承租方承担充电和主要网费的长租。租约到期后，重新核算交易和业主需付的峰值网费。'],
+  basis: ['Use the Dutch scheduling assumption only after the seven-year lease. Allow 97% availability and retain 75% before trading fees.', '七年租约到期后才计荷兰排程收入。假设可用率97%，交易费前保留75%。'],
+  source: 'https://www.acm.nl/system/files/documents/tarievenbesluit-tennet.pdf#page=24',
 });
 export default comparison;

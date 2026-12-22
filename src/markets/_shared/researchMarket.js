@@ -30,7 +30,7 @@ export function unpricedComparison({ thesis, pathway, pipelineRatio, gaps, capac
 }
 
 // The source drawers and dataset register share the same evidence records.
-export function researchSource(file, date, cy, url, use, { issuer = false, format = 'HTML', frequency = 'On update' } = {}) {
+export function researchSource(file, date, cy, url, use, { issuer = false, format = 'HTML', frequency = 'On update', checked = '2026-12-21' } = {}) {
   return {
     file, date, cy, url, use,
     status: issuer ? ['Issuer disclosure', '业主披露'] : ['Public authority or operator', '监管或运营机构'],
@@ -39,12 +39,14 @@ export function researchSource(file, date, cy, url, use, { issuer = false, forma
       publication: 'final', availability: 'public', verification: 'verified',
     },
     authority: 'observed', historical: date, forecast: '—', frequency, format,
-    machineReadable: 'No', automation: 'D — read', lastChecked: '2026-12-21', freshness: 'Current',
+    machineReadable: 'No', automation: 'D — read', lastChecked: checked, freshness: 'Current',
   };
 }
 
 export const researchTabs = ({ name, support, energy, services }) => [
   ['home', ['Overview', '总览']],
+  ['case', ['Investment Case', '投资判断']],
+  ['entry', ['Entry costs', '进入成本']],
   ['story', [name[0] + ' market history', name[1] + '市场演进']],
   ['capacity', support],
   ['energy', energy],

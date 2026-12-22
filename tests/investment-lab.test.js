@@ -80,14 +80,7 @@ test('every market declares a bounded, cited range for every field the Lab expos
 
   for (const m of comparableMarkets()){
     const ranges = m.comparison.ranges;
-    if (m.comparison.researchOnly) {
-      assert.ok(['nl', 'gr', 'pt', 'cl'].includes(m.manifest.id), 'unexpected change to an existing market');
-      assert.equal(m.comparison.engineReady, false);
-      assert.deepEqual(ranges, {}, 'unpriced research must never suggest an assumption band');
-      assert.deepEqual(labFieldsFor(m), [], 'research alone cannot enable editable inputs');
-      assert.ok(runBaseCase(m, 5).na, 'research alone cannot produce a return');
-      continue;
-    }
+    assert.ok(!m.comparison.researchOnly, m.manifest.id);
     assert.ok(ranges && Object.keys(ranges).length,
       `${m.manifest.id}: no assumption ranges declared — the Lab would render no form`);
 

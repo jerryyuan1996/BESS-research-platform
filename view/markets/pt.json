@@ -1,0 +1,362 @@
+{
+  "marketId": "pt",
+  "thesis": [
+    "Pay no premium for access while the reference fails the exit test. Verify both charging and export limits and the release of guarantees.",
+    "退出测算达标前不为接入权付溢价。核实充放电双向限制和担保释放条件。"
+  ],
+  "grades": {
+    "assetReturn": {
+      "dimension": "assetReturn",
+      "grade": 1,
+      "trend": "stable",
+      "basis": "derived",
+      "evidence": [
+        "investment-model"
+      ],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "reason": [
+        "2026-12-22: The investment model ranks the ready-to-build case by its all-equity hold return across all priced markets. Each fifth sets one grade.",
+        "2026-12-22：投资模型按可开工方案的全股权长持回报，在全部已测算市场中排序，按五分位评级。"
+      ]
+    },
+    "revenueCertainty": {
+      "dimension": "revenueCertainty",
+      "grade": 2,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "capitalAtRisk": {
+      "dimension": "capitalAtRisk",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "approvalTransparency": {
+      "dimension": "approvalTransparency",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "timeToRevenue": {
+      "dimension": "timeToRevenue",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "gridScarcity": {
+      "dimension": "gridScarcity",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "foreignEntry": {
+      "dimension": "foreignEntry",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "supplyChainOrigin": {
+      "dimension": "supplyChainOrigin",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "policyStability": {
+      "dimension": "policyStability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "demandGrowth": {
+      "dimension": "demandGrowth",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "saturation": {
+      "dimension": "saturation",
+      "grade": 4,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "debtAvailability": {
+      "dimension": "debtAvailability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "exitLiquidity": {
+      "dimension": "exitLiquidity",
+      "grade": 2,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    },
+    "scaleRepeatability": {
+      "dimension": "scaleRepeatability",
+      "grade": 3,
+      "trend": "stable",
+      "basis": "practitioner",
+      "evidence": [],
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    }
+  },
+  "verdicts": {
+    "infraFund": {
+      "archetype": "infraFund",
+      "call": "wait",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Pay no premium for access while the reference fails the exit test. Verify both charging and export limits and the release of guarantees.",
+            "退出测算达标前不为接入权付溢价。核实充放电双向限制和担保释放条件。"
+          ]
+        },
+        {
+          "dimension": "capitalAtRisk",
+          "text": [
+            "Guarantees tie up capital before first revenue. A co-located budget alone cannot price a standalone connection.",
+            "担保在产生收入前占用资金。仅凭共址预算无法确定独立项目的接网成本。"
+          ]
+        }
+      ],
+      "despite": [
+        "An existing connection can save on works. Independent projects still need a separate budget.",
+        "利用已有接入点可节省工程费，独立项目仍需另行核价。"
+      ],
+      "changesIf": [
+        "pt-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "pt-mer-4h",
+      "scoreNote": [
+        "Check the award, metered losses, works allocation and guarantee release. Test the exit before committing to an access payment.",
+        "核实分配结果、实际损失、工程分摊及保函释放。承诺支付接网价款前先检验退出回报。"
+      ]
+    },
+    "strategic": {
+      "archetype": "strategic",
+      "call": "opportunistic",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Pay no premium for access while the reference fails the exit test. Verify both charging and export limits and the release of guarantees.",
+            "退出测算达标前不为接入权付溢价。核实充放电双向限制和担保释放条件。"
+          ]
+        },
+        {
+          "dimension": "capitalAtRisk",
+          "text": [
+            "Guarantees tie up capital before first revenue. A co-located budget alone cannot price a standalone connection.",
+            "担保在产生收入前占用资金。仅凭共址预算无法确定独立项目的接网成本。"
+          ]
+        }
+      ],
+      "despite": [
+        "An existing connection can save on works. Independent projects still need a separate budget.",
+        "利用已有接入点可节省工程费，独立项目仍需另行核价。"
+      ],
+      "changesIf": [
+        "pt-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "pt-mer-4h",
+      "scoreNote": [
+        "Build local knowledge of dispatch and grid access before committing capital.",
+        "先建立本地调度与接网能力，再投入资本。"
+      ]
+    },
+    "foreignFirstTimer": {
+      "archetype": "foreignFirstTimer",
+      "call": "wait",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Pay no premium for access while the reference fails the exit test. Verify both charging and export limits and the release of guarantees.",
+            "退出测算达标前不为接入权付溢价。核实充放电双向限制和担保释放条件。"
+          ]
+        },
+        {
+          "dimension": "capitalAtRisk",
+          "text": [
+            "Guarantees tie up capital before first revenue. A co-located budget alone cannot price a standalone connection.",
+            "担保在产生收入前占用资金。仅凭共址预算无法确定独立项目的接网成本。"
+          ]
+        }
+      ],
+      "despite": [
+        "An existing connection can save on works. Independent projects still need a separate budget.",
+        "利用已有接入点可节省工程费，独立项目仍需另行核价。"
+      ],
+      "changesIf": [
+        "pt-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "pt-mer-4h",
+      "scoreNote": [
+        "Use a local partner to verify rights and settlements before a first investment.",
+        "首次投资前由当地合作方核实权利与结算。"
+      ]
+    },
+    "developer": {
+      "archetype": "developer",
+      "call": "opportunistic",
+      "route": "ready-to-build",
+      "where": null,
+      "because": [
+        {
+          "dimension": "revenueCertainty",
+          "text": [
+            "Pay no premium for access while the reference fails the exit test. Verify both charging and export limits and the release of guarantees.",
+            "退出测算达标前不为接入权付溢价。核实充放电双向限制和担保释放条件。"
+          ]
+        },
+        {
+          "dimension": "capitalAtRisk",
+          "text": [
+            "Guarantees tie up capital before first revenue. A co-located budget alone cannot price a standalone connection.",
+            "担保在产生收入前占用资金。仅凭共址预算无法确定独立项目的接网成本。"
+          ]
+        }
+      ],
+      "despite": [
+        "An existing connection can save on works. Independent projects still need a separate budget.",
+        "利用已有接入点可节省工程费，独立项目仍需另行核价。"
+      ],
+      "changesIf": [
+        "pt-verified-terms"
+      ],
+      "reviewBy": "2027-01-22",
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "play": "pt-mer-4h",
+      "scoreNote": [
+        "Limit development spend until the site rights and exit buyer are clear.",
+        "场址权利及退出买方明确前，限制开发支出。"
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "id": "pt-verified-terms",
+      "kind": "event",
+      "market": "pt",
+      "label": [
+        "Award and usable import and export windows confirmed",
+        "获配接网权且双向可用时段已确认"
+      ],
+      "expected": null,
+      "watches": [
+        "revenueCertainty",
+        "assetReturn"
+      ],
+      "direction": "up",
+      "source": {
+        "publisher": "EDP",
+        "url": "https://edp.com/en/innovation/innovation-projects/bess-cerca-co-located-energy-storage-project",
+        "access": "opened"
+      },
+      "effect": null,
+      "note": [
+        "Check the award, metered losses, works allocation and guarantee release. Test the exit before committing to an access payment.",
+        "核实分配结果、实际损失、工程分摊及保函释放。承诺支付接网价款前先检验退出回报。"
+      ]
+    }
+  ],
+  "plays": {
+    "pt-mer-4h": {
+      "id": "pt-mer-4h",
+      "label": [
+        "Standalone trading with restricted access · 4h",
+        "受限接网的独立储能交易 · 4小时"
+      ],
+      "route": "mer",
+      "hours": 4,
+      "stage": "ready-to-build",
+      "why": [
+        "Pay no premium for access while the reference fails the exit test. Verify both charging and export limits and the release of guarantees.",
+        "退出测算达标前不为接入权付溢价。核实充放电双向限制和担保释放条件。"
+      ],
+      "action": {
+        "text": [
+          "Check the award, metered losses, works allocation and guarantee release. Test the exit before committing to an access payment.",
+          "核实分配结果、实际损失、工程分摊及保函释放。承诺支付接网价款前先检验退出回报。"
+        ],
+        "due": "2027-01-22"
+      },
+      "author": "analyst",
+      "asOf": "2026-12-22",
+      "lockedUntil": null
+    }
+  }
+}
