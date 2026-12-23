@@ -20,7 +20,7 @@ function graphic(tag, attrs, ...children) {
 export function renderPolicyMap(parent,{jurisdictions,selected,scope,onSelect}){
   const svg = graphic('svg',{
     role:'group',viewBox:'0 0 900 450',
-    'aria-label':L(['Global policy and news coverage. Select a location or use the region buttons below.','全球政策与新闻覆盖。选择地图上的标记或下方地区按钮。']),
+    'aria-label':L(['Global intelligence coverage. Select a location or use the region buttons below.','全球情报覆盖。选择地图上的标记或下方地区按钮。']),
   });
   svg.append(graphic('g',{'aria-hidden':'true'},
     graphic('image',{href:'/orbit/night.jpg',width:900,height:450,class:'policy-night-layer'}),
@@ -28,7 +28,9 @@ export function renderPolicyMap(parent,{jurisdictions,selected,scope,onSelect}){
   const home = [selected,scope].find(id=>Object.hasOwn(CENTRES,id));
   const focus = home ? project(CENTRES[home]) : project([14,42]);
   const start = home && jurisdictions.find(j=>j.id===home);
-  const describe = row => L(row.label)+' · '+row.policyCount+' '+L(['policy','条政策'])+' / '+row.newsCount+' '+L(['news','条新闻']);
+  const describe = row => L(row.label)+' · '+(row.pendingCount ? row.pendingCount+' '+L(['awaiting review','条待审']) :
+    row.policyCount+' '+L(['policy','条政策'])+' / '+row.newsCount+' '+L(['news','条新闻'])+
+    (row.observationCount ? ' / '+row.observationCount+' '+L(['observations','条观察']) : ''));
   const hint = start ? describe(start) : L(['Select a region to filter','选择区域筛选']);
   const caption = h('span',{class:'policy-map-caption'},hint);
   const pins=[];
@@ -43,7 +45,9 @@ export function renderPolicyMap(parent,{jurisdictions,selected,scope,onSelect}){
       'aria-pressed':String(selected===row.id),'aria-label':label,
     },graphic('circle',{r:12,class:'intelligence-map-hit'}));
     if(row.newsCount)pin.append(graphic('circle',{r:7.5,class:'intelligence-map-news'}));
-    if(row.policyCount||!row.newsCount)pin.append(graphic('circle',{r:4.7,class:row.policyCount?'intelligence-map-policy':'intelligence-map-empty'}));
+    if(row.policyCount||!row.count)pin.append(graphic('circle',{r:4.7,class:row.policyCount?'intelligence-map-policy':'intelligence-map-empty'}));
+    if(row.observationCount||row.pendingCount)pin.append(graphic('path',{
+      d:'M0 -5 L5 0 L0 5 L-5 0 Z',transform:row.policyCount||row.newsCount?'translate(7 -7)':'',class:'intelligence-map-note'}));
     for(const event of ['pointerenter','focus'])pin.addEventListener(event,()=>{caption.textContent=label;});
     for(const event of ['pointerleave','blur'])pin.addEventListener(event,()=>{caption.textContent=hint;});
     pin.addEventListener('click',()=>onSelect(row.id));

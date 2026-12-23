@@ -1,5 +1,18 @@
 // Display labels only. Original evidence titles, locators and immutable hashes remain intact.
 const titles={
+  'AgNes – Netzentgelte für Stromspeicher':'AgNes 储能电网费公告',
+  'Festlegung AgNes, GBK-25-01-1#3':'AgNes 正式决定 GBK-25-01-1#3',
+  'AEPC_2026_19 Identification of Affected Dispatch Intervals':'西澳受影响调度时段识别程序征求意见',
+  'Electricity grid connection delays inquiry terms of reference':'英国电网接入延误调查范围',
+  'Market Visibility Framework Consultation':'澳洲市场可见性框架最终报告及建议',
+  '462/2026/R/eel – Approvvigionamento a mercato della FCR e modifiche al TIDE':'意大利一次调频备用市场采购与 TIDE 修订咨询',
+  '459/2026/R/eel – Settlement elettrico e perdite di rete':'意大利电力结算及网络损耗延期决定',
+  'Decision to approve CMP470':'英国 Ofgem 批准 CMP470 的决定',
+  'CMP470 Oversubscribed Technologies Commitment Fee':'英国 CMP470 超额技术类别承诺费实施记录',
+  'Reserve Capacity Cycle timetable':'西澳备用容量机制日程公告',
+  '2027 Reserve Capacity Cycle timetable':'西澳 2027 年备用容量周期时间表',
+  'Esiti definitivi asta MACSE per anno di consegna 2029':'意大利 2029 年交付的 MACSE 最终拍卖结果确认',
+  'Second MACSE auction completed':'意大利第二次 MACSE 拍卖容量和价格',
   'Bundesnetzagentur storage FAQ: Baukostenzuschuss':'德国联邦网络局储能问答：建设成本分摊费（BKZ）',
   'AgNes, proceeding GBK-25-01-1#3':'AgNes 网络电价改革程序：GBK-25-01-1#3',
   'Entwurf der Festlegung AgNes, GBK-25-01-1#3':'AgNes 决定草案：GBK-25-01-1#3',

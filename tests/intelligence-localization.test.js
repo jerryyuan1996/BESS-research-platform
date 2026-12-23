@@ -96,7 +96,7 @@ test('daily refresh translates new fields, reuses exact matches and retries miss
 });
 test('current policy titles, subtitles and official evidence labels all support Chinese',()=>{
   const index=JSON.parse(readFileSync(new URL('../public/data/public/policy/index.json',import.meta.url)));
-  const file='366275d243854a017d6b8ef54ac5fc94d58a5d06e10406d469622fac21091a8b.json';
+  const file=index.head+'.json';
   const p=JSON.parse(readFileSync(new URL('../public/data/public/policy/snapshots/'+file,import.meta.url)));
   for(const item of [...p.instruments,...p.events,...p.stories])for(const field of ['title','summary','subtitle'])if(item[field])assert.match(item[field][1]||item[field].zh,/[\u3400-\u9fff]/);
   for(const source of p.sources){assert.equal(policySourceTitle(source)[0],source.title);assert.match(policySourceTitle(source)[1],/[\u3400-\u9fff]/);}

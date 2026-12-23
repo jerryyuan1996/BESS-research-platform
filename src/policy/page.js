@@ -10,10 +10,11 @@ import { impactCompatibility } from '../../policy/compare.mjs';
 import './policy.css';
 import './policyNight.css';
 import { loadNews } from './intelligence.js';
+import { loadResearch } from './observations.js';
 import { renderIntelligenceRadar } from './radar.js';
 import { policySourceTitle } from './source-titles.zh.js';
 
-const STATE={draft:['Draft','草案'],consultation:['Consultation','征询意见'],amended:['Amended proposal','修订提案'],adopted:['Adopted','已通过'],effective:['Effective','已生效'],suspended:['Suspended','已暂停'],withdrawn:['Withdrawn','已撤回'],repealed:['Repealed','已废止'],superseded:['Superseded','已取代']};
+const STATE={draft:['Draft','草案'],consultation:['Consultation','征询意见'],amended:['Amended proposal','修订提案'],adopted:['Adopted','已通过'],effective:['Effective','已生效'],published:['Notice published','公告已发布'],suspended:['Suspended','已暂停'],withdrawn:['Withdrawn','已撤回'],repealed:['Repealed','已废止'],superseded:['Superseded','已取代']};
 const MECHANISM={eligibility:['Eligibility','资格'],grid_access:['Grid access','并网准入'],grid_cost:['Grid cost','并网成本'],revenue_right:['Revenue entitlement','收入权利'],deadline:['Deadline','期限'],investment_call:['Investment interpretation','投资解读'],context:['Context','背景']};
 const LANE={official_observed:['Official observed','官方观测'],attributed_forecast:['Attributed forecast','具名预测'],scenario:['Transparent scenario','透明情景'],not_quantifiable:['Not yet quantifiable','尚无法量化']};
 const TOPICS=MECHANISMS.map(id=>[id,MECHANISM[id]]);
@@ -34,7 +35,7 @@ const cleanBack=value=>/^\/(?:policy|markets\/[a-z0-9-]+\/policy)(?:[/?]|$)/.tes
 const resourceURL=(type,id,version=null)=>'/policy/'+type+(id?'/'+encodeURIComponent(id):'')+'?'+new URLSearchParams({
   from:window.location.pathname+window.location.search,...(version?{version}:{})
 });
-const evidenceFor=(snapshot,claim)=>claim.evidence.map(item=>({item,source:snapshot.sources.find(s=>s.id===item.source)}));
+const evidenceFor=(snapshot,claim)=>claim.evidence.filter((item,index,all)=>item.reproduction!=='withheld'||all.findIndex(e=>e.source===item.source&&e.locator===item.locator)===index).map(item=>({item,source:snapshot.sources.find(s=>s.id===item.source)}));
 function evidenceCard(snapshot,claim){
   return h('article',{class:'policy-evidence',id:`claim-${claim.id}`},h('span',{class:'policy-badge'},claim.kind==='inference'||claim.kind==='scenario'?L(['Policy interpretation / scenario','政策解读／情景']):L(['Verified policy fact','已核实政策事实'])),h('p',{},L(claim.text)),...evidenceFor(snapshot,claim).map(({item,source})=>h('div',{},sourceLink(source),item.reproduction==='withheld'?h('small',{'data-policy-reproduction':'withheld'},L(['Original excerpt omitted; the factual summary links to the cited source.','原文引文已省略；事实摘要链接至所引来源。'])):h('blockquote',{},item.quote),source?.rights?.attribution?h('p',{class:'policy-meta','data-policy-attribution':source.id},L(source.rights.attribution)):null,source?.rights?.license?h('p',{class:'policy-meta'},L(source.rights.license)):null,source?.rights?.changes?h('p',{class:'policy-meta'},L(source.rights.changes)):null,h('small',{class:'policy-meta'},`${source?.language||''} · ${source?.contentHash||''} · ${L(['Retrieved / availability checked','获取／可访问性检查'])} ${date(source?.checkedAt)}`))));
 }
@@ -52,6 +53,8 @@ function reviewNotice(snapshot,claimIds,markets){
     h('strong',{},L(['Pending investment reassessment','投资结论待复核'])),
     h('p',{},L(['The approved call stands. Check how the cited rule applies to the project before changing an assumption.',
       '沿用已批准的投资判断。调整假设前，请核实相关条款是否适用于该项目。'])),
+    h('details',{},h('summary',{},L(['What to verify','待核事项'])),
+      ...[...new Set(reviews.map(r=>L(r.action)))].map(action=>h('p',{},action))),
     h('div',{class:'policy-links'},markets.filter(m=>affected.has(m.manifest.id)).map(m=>link('/markets/'+m.manifest.slug,m.manifest.name))));
 }
 function shell(app,market){const main=h('main',{id:'ix-main',class:'policy-page',tabindex:'-1'});app.replaceChildren(siteHeader(market?'market':'policy'),main,siteFooter());return main;}
@@ -59,7 +62,7 @@ function eventClaims(snapshot,event){return event.claimIds.map(id=>snapshot.clai
 function recordJurisdiction(snapshot,event){return snapshot.instruments.find(i=>i.id===event.instrument)?.jurisdiction||'';}
 function filterEvents(snapshot,params,market){
   const cutoff=Date.now();
-  if(params.get('type')==='news'||params.get('category')||params.get('period'))return [];
+  if((params.get('type') && params.get('type')!=='policy')||params.get('category')||params.get('period')||params.get('topic'))return [];
   return snapshot.events.filter(event=>{
     const query=params.get('q')?.trim().toLowerCase();
     if(query&&!JSON.stringify([snapshot.instruments.find(i=>i.id===event.instrument)?.title,event.summary]).toLowerCase().includes(query))return false;
@@ -68,7 +71,7 @@ function filterEvents(snapshot,params,market){
     if(params.get('jurisdiction')&&recordJurisdiction(snapshot,event)!==params.get('jurisdiction'))return false;
     if(params.get('lifecycle')&&event.to!==params.get('lifecycle'))return false;
     if(params.get('mechanism')&&!claims.some(c=>c.mechanism===params.get('mechanism')))return false;
-    const dates=[event.effectiveAt,event.consultationClosesAt].filter(Boolean).map(Date.parse);
+    const dates=[event.effectiveAt,event.consultationClosesAt,...claims.filter(c=>c.kind==='date' && c.predicate==='deadline_at').map(c=>c.value)].filter(Boolean).map(value=>Date.parse(value)+(/^\d{4}-\d{2}-\d{2}$/.test(value)?86400000-1:0));
     if(params.get('deadline')==='upcoming'&&!dates.some(t=>t>=cutoff&&t<=cutoff+90*86400000))return false;
     if(!matchesVerificationFreshness(event,params.get('freshness'),cutoff))return false;
     if(params.get('review')==='pending'&&!snapshot.reviews.some(r=>r.status==='pending_reassessment'&&event.claimIds.includes(r.claim)))return false;
@@ -109,7 +112,20 @@ function renderDossier(main,{snapshot,index,route,markets}){
 function renderStory(main,{snapshot,index,route,markets}){
   const story=snapshot.stories.find(s=>s.id===route.id);if(!story){main.append(heading(['POLICY STORY','政策叙事'],['No verified story at this address','此地址暂无已核实叙事']),empty(['Unreviewed policy drafts are not published here.','此处不发布未经复核的政策草稿。']));return;}
   const params=getParams();const depth=['brief','guided','explorer'].includes(params.get('depth'))?params.get('depth'):'guided';main.classList.add('policy-story');
-  main.append(link(cleanBack(params.get('from')),['← Back to research','← 返回研究']),heading(['POLICY GUIDE','政策解读'],story.title),h('p',{},L(story.answer)),h('p',{class:'policy-meta'},L(['Policy interpretation is separate from the approved investment thesis.','政策解读独立于已批准投资论点。'])),reviewNotice(snapshot,story.claimIds,markets),h('nav',{class:'policy-links','aria-label':L(['Reading depth','阅读深度'])},...[[ 'brief',['Summary','结论']],['guided',['Full analysis','完整解读']],['explorer',['Evidence explorer','证据探索']]].map(([id,label])=>{const next=getParams();next.set('depth',id);return link(`${location.pathname}?${next}`,label,depth===id?'is-active':'',depth===id?{'aria-current':'page'}:{});})),h('h2',{},L(['What could change this policy interpretation','什么会改变本项政策解读'])),h('p',{},L(story.changesIf)));
+  main.append(link(cleanBack(params.get('from')),['← Back to research','← 返回研究']),heading(['POLICY GUIDE','政策解读'],story.title));
+  // Keep prior narratives intact, including on historical routes. Surface
+  // subsequent transitions outside the guide's original evidence graph.
+  for (const id of story.instrumentIds) {
+    const history=snapshot.events.filter(e=>e.instrument===id);
+    const lastCited=history.findLastIndex(e=>e.claimIds.some(c=>story.claimIds.includes(c)));
+    if(lastCited<0 || !history.slice(lastCited+1).some(e=>e.kind==='transition')) continue;
+    const latest=history.at(-1);
+    main.append(h('aside',{class:'policy-notice','data-newer-policy':id},
+      h('strong',{},L(['This guide covers an earlier stage.','本解读基于较早阶段的文件。'])),
+      h('p',{},L(latest.summary)),
+      link(resourceURL('dossiers',id,params.get('version')),['Read the subsequent decision','查看后续决定'])));
+  }
+  main.append(h('p',{},L(story.answer)),h('p',{class:'policy-meta'},L(['Policy interpretation is separate from the approved investment thesis.','政策解读独立于已批准投资论点。'])),reviewNotice(snapshot,story.claimIds,markets),h('nav',{class:'policy-links','aria-label':L(['Reading depth','阅读深度'])},...[[ 'brief',['Summary','结论']],['guided',['Full analysis','完整解读']],['explorer',['Evidence explorer','证据探索']]].map(([id,label])=>{const next=getParams();next.set('depth',id);return link(`${location.pathname}?${next}`,label,depth===id?'is-active':'',depth===id?{'aria-current':'page'}:{});})),h('h2',{},L(['What could change this policy interpretation','什么会改变本项政策解读'])),h('p',{},L(story.changesIf)));
   if(depth==='guided'){
     main.append(h('nav',{class:'policy-links','aria-label':L(['Story chapters','叙事章节'])},...story.chapters.map(c=>link(`#policy-section-${c.id}`,c.title))),...story.chapters.map(c=>h('article',{id:`policy-section-${c.id}`,'data-policy-section':c.id},h('h2',{},L(c.title)),h('p',{},L(c.text)),c.scene?renderPolicyScene(c.scene,snapshot):null,h('div',{class:'policy-links'},
           c.claimIds.map((id,i)=>link(`${location.pathname}?${new URLSearchParams({...Object.fromEntries(params),depth:'explorer'})}#claim-${id}`,
@@ -174,9 +190,10 @@ export async function renderPolicyPage(app,{route,market=null,markets=[]}){
   try{
     const isRadar=!['dossier','story','compare'].includes(route.kind);
     const blank={instruments:[],events:[],claims:[],sources:[],stories:[],impacts:[],links:[],reviews:[]};
-    const [policyResult,newsResult]=await Promise.allSettled([
+    const [policyResult,newsResult,researchResult]=await Promise.allSettled([
       (async()=>{const index=await loadPolicyIndex();return {index,snapshot:index?await loadPolicySnapshot(index,{version:route.version||index.head,marketIds:markets.map(m=>m.manifest.id)}):blank};})(),
       isRadar?loadNews():Promise.resolve(null),
+      isRadar && !getParams().has('version') ? loadResearch() : null,
     ]);
     if(!isRadar&&policyResult.status==='rejected')throw policyResult.reason;
     const {index,snapshot}=policyResult.status==='fulfilled'?policyResult.value:{index:null,snapshot:blank};
@@ -197,6 +214,8 @@ export async function renderPolicyPage(app,{route,market=null,markets=[]}){
       return;
     }
     if(route.kind==='compare')return renderComparison(main,{snapshot,index,route,markets});
-    renderRadar(main,{snapshot,index,route,market,markets,news:newsResult.status==='fulfilled'?newsResult.value:null,policyError:policyResult.status==='rejected',newsError:newsResult.status==='rejected'});
+    renderRadar(main,{snapshot,index,route,market,markets,news:newsResult.status==='fulfilled'?newsResult.value:null,
+      research:researchResult.value,researchError:researchResult.status==='rejected',
+      policyError:policyResult.status==='rejected',newsError:newsResult.status==='rejected'});
   }catch{if(!main.isConnected)return;main.replaceChildren(heading(['POLICY INTELLIGENCE','政策情报'],['Verified policy evidence is unavailable','已核实政策证据暂不可用']),empty(['The published snapshot failed to load or validate. It has not been replaced with drafts or guessed facts.','发布快照未能读取或通过校验。系统不会以草稿或推测事实替代。']),link('/policy',['Return to the Radar','返回雷达']));main.removeAttribute('aria-busy');}
 }

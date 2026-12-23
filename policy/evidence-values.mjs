@@ -22,6 +22,13 @@ export function calendarDatesInQuote(quote,{language=''}={}){
   // German dotted dates require original-locale metadata. Slash dates remain
   // ambiguous and are never guessed from investment market or UI language.
   if(/^de(?:-|$)/i.test(language))for(const match of text.matchAll(/\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/g))dates.add(day(match[3],match[2],match[1]));
+  if(/^it(?:-|$)/i.test(language)){
+    const months=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+    for(const m of text.matchAll(/\b(\d{1,2})°?\s+([a-z]+)\s+(\d{4})\b/g)){
+      const month=months.indexOf(m[2])+1;
+      if(month)dates.add(day(m[3],month,m[1]));
+    }
+  }
   return [...dates].filter(isCalendarDate);
 }
 const WORDS={draft:['draft','entwurf','festlegungsentwurf'],consultation:['consultation','konsultation'],amended:['amended','amendment','geändert'],adopted:['adopted','approved','beschlossen','genehmigt'],effective:['effective','in force','commences operation','come into operation'],suspended:['suspended','ausgesetzt'],withdrawn:['withdrawn','zurückgezogen'],repealed:['repealed','aufgehoben'],superseded:['superseded','ersetzt']};
@@ -40,6 +47,17 @@ export function criticalValueInQuote(claim,quote,{language=''}={}){
   }
   if(claim.kind!=='legal_status')return true;
   const text=quote.normalize('NFC').toLowerCase().replace(/\s+/g,' ');
+  // A dated inquiry, report, timetable or results notice attests publication
+  // alone. Never allow its procedural language to imply an operative rule.
+  if(claim.value==='published'){
+    if(/^it(?:-|$)/i.test(language))return /\bsono confermati gli esiti dell[’']asta macse\b/u.test(text) && !/\bnon sono\b/u.test(text);
+    return /^en(?:-|$)/i.test(language) && /\b(?:publication date:|stage final report\b|reserve capacity cycle timetable was prepared\b)/u.test(text);
+  }
+  if(/^it(?:-|$)/i.test(language)){
+    if(claim.value==='consultation' && /^consultazione \d{1,2} [a-z]+ \d{4}\b/u.test(text))return true;
+    if(claim.value==='adopted' && /^delibera \d{1,2} [a-z]+ \d{4}\b/u.test(text))return true;
+  }
+  if(claim.value==='effective' && /^en(?:-|$)/i.test(language) && /^implemented - concluded(?:\s|$)/u.test(text))return true;
   const words=WORDS[claim.value]||[];
   const officialForms={adopted:/\b(?:has made a final determination and rule|market rules made|have decided to approve|makes the following rule|the authority consents|the authority agrees that the timetable)\b/u,effective:/\b(?:come(?:s)? into force|commence(?:s)?)\b/u};
   if(!words.some(word=>new RegExp(`\\b${word}\\b`,'u').test(text))&&!officialForms[claim.value]?.test(text))return false;
