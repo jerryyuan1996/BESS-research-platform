@@ -34,7 +34,7 @@ const sources = storySources();
 const composed = { ...story, sources };
 const values = storyValues(row, { CALLS, returnPct, marginText });
 const shots = [story.opening, ...story.chapters.flatMap(c => c.shots)];
-const md = readFileSync(new URL('../docs/immersive-experience-plan/romania-storyboard.md', import.meta.url), 'utf8');
+import approved from './fixtures/approved-copy/ro.json' with { type: 'json' };
 
 /* The script's phrase for a token, so a swapped binding is caught even when
    the sentence keeps its words. */
@@ -66,19 +66,7 @@ const phraseOrder = (text) => [...text.matchAll(/‹bound: ([^›]+)›/g)].map(
 const tokenOrder = (text) => tokensIn(text).map(t => PHRASE[t] || `?${t}`);
 
 /** One shot's page-text table from the storyboard. */
-function cellsOf(id){
-  const start = md.indexOf('### ' + id + ' — ');
-  const next = md.indexOf('\n### ro-', start + 1);
-  const block = md.slice(start, next < 0 ? md.indexOf('## 9.') : next);
-  const page = block.slice(block.indexOf('| Page text |'));
-  const rows = {};
-  for (const line of page.split('\n')){
-    if (!line.startsWith('| ') || line.startsWith('| ---') || line.startsWith('| Page text')) continue;
-    const cells = line.slice(2, -2).split(' | ');
-    if (cells.length === 3) rows[cells[0]] = [cells[1], cells[2]];
-  }
-  return rows;
-}
+const cellsOf = id => approved.pages[id];
 const splitCell = (pair) => pair[0].split(' · ').map((en, i) => [en, pair[1].split(' · ')[i]]);
 
 /* ---- 1. script parity ---------------------------------------------------- */
@@ -258,35 +246,7 @@ test('dated helpers keep day, month and year precision apart', () => {
 });
 
 test('every timeline node keeps the four approved fields in both languages', () => {
-  const block = (id) => {
-    const start = md.indexOf('### ' + id + ' — ');
-    const next = md.indexOf('\n### ro-', start + 1);
-    return md.slice(start, next < 0 ? md.indexOf('## 9.') : next);
-  };
-  const nodesOf = (id) => {
-    const text = block(id).slice(block(id).indexOf('Timeline nodes (page text):'));
-    const rows = [];
-    let current = null;
-    for (const line of text.split('\n')){
-      if (!line.startsWith('|') || line.startsWith('| ---') || line.startsWith('| Node')) continue;
-      const cells = line.replace(/^\|/, '').replace(/\|\s*$/, '').split('|').map(c => c.trim());
-      if (cells.length < 4) continue;
-      if (cells[0]) current = cells[0];
-      rows.push([cells[1], cells[2], cells[3]]);
-    }
-    const order = [...new Set(rows.map(() => null))];
-    void order;
-    const field = { Constraint: 'constraint', Choice: 'choice', 'What remains': 'remains', 'Effect today': 'effect' };
-    const grouped = [];
-    for (const [name, en, zh] of rows){
-      const key = field[name];
-      assert.ok(key, `unknown field ${name}`);
-      const at = grouped.findIndex(node => !node[key]);
-      const node = at < 0 ? (grouped.push({}), grouped[grouped.length - 1]) : grouped[at];
-      node[key] = [en, zh];
-    }
-    return grouped;
-  };
+  const nodesOf = id => approved.history[id];
   for (const id of ['ro-02', 'ro-03']){
     const shot = shots.find(s => s.id === id);
     const expected = nodesOf(id);

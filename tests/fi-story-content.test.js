@@ -10,7 +10,7 @@ import {opportunities,CALLS,returnPct} from '../src/experience/model.js';
 const row=opportunities('infraFund').find(r=>r.id==='fi');
 const ui={CALLS,returnPct},values=storyValues(row,ui);
 const shots=[story.opening,...story.chapters.flatMap(c=>c.shots)];
-const md=readFileSync(new URL('../docs/immersive-experience-plan/finland-storyboard.md',import.meta.url),'utf8');
+import approved from './fixtures/approved-copy/fi.json' with { type: 'json' };
 const normal=s=>s.replaceAll('**','').replace(/‹bound: [^›]+›|\{[A-Za-z][A-Za-z0-9]*\}|OL3/g,'<value>').trim();
 
 test('the complete Finland script follows the live signed-off play and all source references resolve',()=>{
@@ -21,12 +21,9 @@ test('the complete Finland script follows the live signed-off play and all sourc
   assert.equal(isStale(story,row),false);
   assert.equal(story.reviewedAgainst.on,'2026-10-31');
 });
-test('every bilingual page sentence and control matches its signed-off Markdown cell',()=>{
+test('every bilingual page sentence and control matches its signed-off cells cell',()=>{
   for(const shot of shots){
-    const start=md.indexOf('### '+shot.id+' — '),next=md.indexOf('\n### fi-',start+1);
-    const block=md.slice(start,next<0?md.indexOf('## 9.'):next);
-    const page=block.slice(block.indexOf('| Page text |'));
-    const fields=Object.fromEntries(page.split('\n').filter(l=>l.startsWith('| ')&&!l.startsWith('| ---')).map(l=>l.slice(2,-2).split(' | ')).filter(c=>c.length===3).map(([key,en,zh])=>[key,[en,zh]]));
+    const fields=approved.pages[shot.id];
     for(const [field,name] of [['question','Question'],['copy','Copy'],['meaning','Meaning']]){
       if(shot.meaning===null&&field==='meaning')continue;
       assert.deepEqual(shot[field].map(normal),fields[name].map(normal),shot.id+' '+field);
@@ -68,15 +65,15 @@ test('dated evidence keeps the selected node, product, source check and price vi
 test('content imports no rendering code and no financial figure is typed into the script',()=>{
   const src=readFileSync(new URL('../src/markets/fi/story.js',import.meta.url),'utf8');
   assert.equal(/^\s*import\s/m.test(src),false);
-  assert.ok(md.includes('G-1 met'));
+  assert.equal(approved.approved, true);
 });
 
 
 test('the additional approved history fields match the sign-off table in both languages',()=>{
   const shot=shots.find(s=>s.id==='fi-03');
   for(let i=0;i<6;i++)for(const key of ['constraint','choice','remains','effect']){
-    const line=md.split('\n').find(l=>l.startsWith('| H-FI-0'+(i+1)+' | '+key+' | '));
-    assert.ok(line,'approved field exists');
-    assert.deepEqual(shot.extra.historyNodes[i][key].map(normal),line.slice(2,-2).split(' | ').slice(2,4).map(normal));
+    const pair=approved.history['H-FI-0'+(i+1)][key];
+    assert.ok(pair,'approved field exists');
+    assert.deepEqual(shot.extra.historyNodes[i][key].map(normal),pair.map(normal));
   }
 });

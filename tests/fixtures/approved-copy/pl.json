@@ -1,0 +1,338 @@
+{
+  "pages": {
+    "pl-00": {
+      "Question": [
+        "What are the calls here, and why are there two?",
+        "这里的投资判断是什么？为什么有两个？"
+      ],
+      "Copy": [
+        "**Grant cohort · own call:** ‹bound: call› · ‹bound: play name› · ‹bound: card figures› · ‹bound: next action›. **Market verdict:** ‹bound: market call› · ‹bound: market play name› · ‹bound: market next action›. Poland holds two cohorts that are separate investments: projects in the grant cohort, and assets holding an earlier capacity agreement. Without a grant, every design loses value at the platform's yields.",
+        "**补贴批次 · 独立判断：** ‹bound: call› · ‹bound: play name› · ‹bound: card figures› · ‹bound: next action›。**市场判断：** ‹bound: market call› · ‹bound: market play name› · ‹bound: market next action›。波兰有两个批次，属于不同的投资：补贴批次中的项目，以及持有早期容量合同的资产。没有补贴，每种设计按本平台收益率都会损失价值。"
+      ],
+      "Marker": [
+        "Each card keeps its play's own marker",
+        "两张卡片各自沿用方案自身的证据标记"
+      ],
+      "Controls": [
+        "Start the story · [Go to the investment case](/markets/poland#bankable)",
+        "开始阅读 · [查看投资方案](/markets/poland#bankable)"
+      ]
+    },
+    "pl-01": {
+      "Question": [
+        "What kind of system is this?",
+        "这是一个怎样的电力系统？"
+      ],
+      "Copy": [
+        "Poland's power system was built around coal. Many units were old and due to close, and in the summer of ‹bound: H-PL-01 year› supply to large industrial users had to be limited.",
+        "波兰的电力系统围绕煤电建成。许多机组已经老化、即将关停；‹bound: H-PL-01 year›年夏天，大型工业用户的供电不得不受到限制。"
+      ],
+      "Meaning": [
+        "Poland pays for capacity to keep the system adequate; that payment is the route the market's verdict watches.",
+        "波兰为容量付费，是为了保证系统供电充足；该市场的判断所关注的，正是这条付费路径。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: PSE's dated record of the ‹bound: H-PL-01 year› supply limits and a primary generation-mix series.",
+        "证据尚可。会改变判断的证据：PSE关于‹bound: H-PL-01 year›年限电的带日期记录，以及一手的发电结构数据。"
+      ],
+      "Controls": [
+        "The coal fleet · Summer ‹bound: H-PL-01 year›",
+        "燃煤机组 · ‹bound: H-PL-01 year›年夏季"
+      ],
+      "Labels": [
+        "Coal-fired units (schematic) · Large industrial users · Supply limited",
+        "燃煤机组（示意） · 大型工业用户 · 供电受限"
+      ],
+      "Caption": [
+        "Schematic. Plant locations are not shown.",
+        "示意图，不显示电厂位置。"
+      ]
+    },
+    "pl-02": {
+      "Question": [
+        "Why does Poland pay for capacity?",
+        "波兰为什么为容量付费？"
+      ],
+      "Copy": [
+        "To keep enough capacity, Poland created a capacity market in ‹bound: H-PL-02 act year›. The grid operator, PSE, runs the auctions; winners are paid for being available and penalised if they fail to deliver. New plant meeting an emission standard could win agreements of up to ‹bound: new-build term› years, and batteries meet it.",
+        "为保证足够的容量，波兰于‹bound: H-PL-02 act year›年建立容量市场。由电网运营商PSE组织拍卖；中标者因保持可用而获得付费，未能履约则受罚。满足排放标准的新建机组，可获得最长‹bound: new-build term›年的合同，电池符合这一标准。"
+      ],
+      "Meaning": [
+        "An earlier capacity agreement is long, fixed income; an asset holding one is a different investment from a new entrant.",
+        "早期容量合同是一笔长期、固定的收入；持有此类合同的资产，与新进入者是不同的投资。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: an amendment changing the terms of agreements already signed.",
+        "证据充分。会改变判断的证据：修改已签合同条款的法律修订。"
+      ],
+      "Controls": [
+        "Existing units · Modernised units · New units · Select a node",
+        "既有机组 · 改造机组 · 新建机组 · 选择节点"
+      ],
+      "Labels": [
+        "Up to ‹bound: existing term› year · Up to ‹bound: modernised term› years · Up to ‹bound: new-build term› years · Paid for availability · Penalty for failing to deliver",
+        "最长‹bound: existing term›年 · 最长‹bound: modernised term›年 · 最长‹bound: new-build term›年 · 因保持可用而付费 · 未履约受罚"
+      ]
+    },
+    "pl-03": {
+      "Question": [
+        "Why did the earlier auctions build a contracted battery fleet?",
+        "为什么早期拍卖催生了一批签约电池？"
+      ],
+      "Copy": [
+        "Because a battery could commit almost all of its power. In the auctions for delivery in ‹bound: first battery delivery year› and ‹bound: second battery delivery year›, the correction factor for batteries was ‹bound: battery factor, early auctions›, so a battery could commit nearly its full output for ‹bound: new-build term› years. Battery obligations grew from ‹bound: battery obligation, first auction› to ‹bound: battery obligation, second auction›, across ‹bound: battery units, second auction› units.",
+        "因为电池几乎可以把全部功率签进合同。在交付年为‹bound: first battery delivery year›和‹bound: second battery delivery year›的拍卖中，电池的可用性修正系数为‹bound: battery factor, early auctions›，电池几乎能以全部出力签订‹bound: new-build term›年的合同。电池的容量义务由‹bound: battery obligation, first auction›增至‹bound: battery obligation, second auction›，涉及‹bound: battery units, second auction›个机组。"
+      ],
+      "Meaning": [
+        "Those agreements keep the terms of the auction that awarded them; this is the cohort the market's verdict prices, and only below replacement cost.",
+        "这些合同沿用授予时那一轮拍卖的条款；该市场的判断所定价的正是这一批次，且仅以低于重置成本的价格。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: URE revising the battery volumes in its storage report.",
+        "证据充分。会改变判断的证据：URE修订其储能报告中的电池签约量。"
+      ],
+      "Controls": [
+        "Delivery ‹bound: first battery delivery year› · Delivery ‹bound: second battery delivery year› · How the obligation is counted",
+        "交付年‹bound: first battery delivery year› · 交付年‹bound: second battery delivery year› · 容量义务如何计算"
+      ],
+      "Labels": [
+        "Certified power · Correction factor · Capacity obligation · Battery agreements",
+        "认证功率 · 可用性修正系数 · 容量义务 · 电池合同"
+      ]
+    },
+    "pl-04": {
+      "Question": [
+        "Why did the long contracts stop?",
+        "长期合同为什么停了？"
+      ],
+      "Copy": [
+        "The capacity market was approved for a fixed period. The law schedules main auctions only up to the one held in ‹bound: last main auction year›, for delivery in ‹bound: last main delivery year›. EU emission rules also ended coal's long contracts: coal may stay only in one-year auctions until ‹bound: supplementary end year›.",
+        "容量市场只获批固定期限。法律排定的主拍卖到‹bound: last main auction year›年那一轮为止，对应交付年为‹bound: last main delivery year›年。欧盟排放规则也终止了煤电的长期合同：煤电只能在‹bound: supplementary end year›年前参加一年期拍卖。"
+      ],
+      "Meaning": [
+        "Signed agreements run their full term; what has ended is the route to a new one, which is the event the market's verdict watches.",
+        "已签合同照常履行至期满；终止的是取得新合同的路径，这正是该市场的判断所关注的事件。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: ‹bound: watched event›.",
+        "证据充分。会改变判断的证据：‹bound: watched event›。"
+      ],
+      "Controls": [
+        "Main auctions · One-year auctions · After ‹bound: last main delivery year›",
+        "主拍卖 · 一年期拍卖 · ‹bound: last main delivery year›年以后"
+      ],
+      "Labels": [
+        "Scheduled main auction · No main auction scheduled · One-year auctions for existing units · Coal derogation ends",
+        "已排期主拍卖 · 无主拍卖排期 · 既有机组一年期拍卖 · 煤电豁免到期"
+      ],
+      "Caption": [
+        "Dashed: not scheduled in law at ‹bound: research check date›.",
+        "虚线：截至‹bound: research check date›，法律未作排期。"
+      ]
+    },
+    "pl-05": {
+      "Question": [
+        "What could one battery contract, auction by auction?",
+        "同一台电池，在各轮拍卖中能签下多少合同？"
+      ],
+      "Copy": [
+        "A battery's contract is the clearing price times its correction factor. In the auction for delivery in ‹bound: first battery delivery year›, that came to ‹bound: contract value, first battery auction› per kW. By the auction for ‹bound: last main delivery year›, the factor had fallen to ‹bound: battery factor, last main auction›, and the same battery could contract ‹bound: contract value, last main auction›. No main auction is scheduled after it.",
+        "电池能签下的合同，等于出清价乘以其可用性修正系数。在交付年为‹bound: first battery delivery year›的拍卖中，这一数值为每千瓦‹bound: contract value, first battery auction›。到交付年为‹bound: last main delivery year›的拍卖，修正系数已降至‹bound: battery factor, last main auction›，同一台电池只能签下‹bound: contract value, last main auction›。此后再无主拍卖排期。"
+      ],
+      "Meaning": [
+        "What an earlier agreement is worth depends on the auction that awarded it, so an asset holding one is priced one by one, below replacement cost.",
+        "早期合同的价值取决于授予它的那一轮拍卖，因此持有此类合同的资产须逐一定价，且须低于重置成本。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the analyst's sign-off of the contract-value calculation and URE's technology split for the last two auctions.",
+        "证据尚可。会改变判断的证据：分析师确认合同价值的计算方法，以及URE公布最近两轮拍卖的技术构成。"
+      ],
+      "Controls": [
+        "Clearing price · Correction factor · Contract per kW · How measured",
+        "出清价 · 修正系数 · 每千瓦合同额 · 计算方法"
+      ],
+      "Labels": [
+        "Delivery year · Clearing price, PLN/kW/year · Battery correction factor · Contract per kW of battery, PLN/kW/year · Battery obligations awarded, MW · Technology split pending · Catch-up auction · No main auction scheduled",
+        "交付年 · 出清价（兹罗提/千瓦/年） · 电池修正系数 · 每千瓦电池合同额（兹罗提/千瓦/年） · 电池获授容量义务（MW） · 技术构成待公布 · 追加拍卖 · 无主拍卖排期"
+      ],
+      "Caption": [
+        "Sources: URE final auction results; auction-parameter regulations in Dziennik Ustaw; URE storage report. Contract per kW is price × factor, before any aid deduction.",
+        "来源：URE拍卖最终结果；《法律公报》所载拍卖参数条例；URE储能报告。每千瓦合同额＝出清价×修正系数，未扣除任何补贴抵减。"
+      ]
+    },
+    "pl-06": {
+      "Question": [
+        "Can a new battery still win a capacity contract?",
+        "新建电池还能拿到容量合同吗？"
+      ],
+      "Copy": [
+        "Not a long one. No main auction is scheduled after the one for ‹bound: last main delivery year›. The auctions that remain buy capacity a quarter or a year at a time, only from units already connected and commissioned, and only until ‹bound: supplementary end year›. A successor framework is not yet law.",
+        "拿不到长期合同。交付年‹bound: last main delivery year›之后不再有主拍卖排期。剩下的拍卖每次只采购一个季度或一年的容量，只向已并网投运的机组采购，并且只持续到‹bound: supplementary end year›年。接续机制尚未立法。"
+      ],
+      "Meaning": [
+        "Until a successor exists, a new capacity battery has no contract to underwrite, so the market's verdict waits for one.",
+        "在接续机制出现之前，新建的容量型电池没有可承保的合同，因此该市场的判断是等待。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a legislated successor framework with a route for new storage.",
+        "证据充分。会改变判断的证据：完成立法的接续机制，并为新建储能提供参与路径。"
+      ],
+      "Controls": [
+        "Main auction · Quarterly auctions · One-year auctions · Successor",
+        "主拍卖 · 季度拍卖 · 一年期拍卖 · 接续机制"
+      ],
+      "Labels": [
+        "Closed after ‹bound: last main delivery year› · Existing units only · A quarter at a time · A year at a time, until ‹bound: supplementary end year› · Not legislated",
+        "‹bound: last main delivery year›年后关闭 · 仅限既有机组 · 每次一个季度 · 每次一年，至‹bound: supplementary end year›年 · 尚未立法"
+      ]
+    },
+    "pl-07": {
+      "Question": [
+        "What does a new battery earn without a contract or a grant?",
+        "既无合同又无补贴的新建电池，靠什么赚钱？"
+      ],
+      "Copy": [
+        "Trading. It charges when day-ahead prices are low and sells when they are high. On the platform's model that is not enough: at the platform's yields, the same battery is worth ‹bound: ungranted merchant value› per MW, and even the best ungranted design, which holds a capacity agreement, is worth ‹bound: ungranted best value›.",
+        "靠交易。日前电价低时充电，高时售电。按本平台模型，这还不够：按本平台收益率，同样的电池每MW价值为‹bound: ungranted merchant value›；即便是持有容量合同的最优无补贴设计，每MW价值也只有‹bound: ungranted best value›。"
+      ],
+      "Meaning": [
+        "A new entrant's case rests on trading alone and does not clear the yields; an asset holding an earlier agreement clears them only if bought below replacement cost.",
+        "新进入者的投资逻辑只能依靠交易，达不到收益率要求；持有早期合同的资产，只有以低于重置成本的价格买入才能达到。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: realised Polish trading results and a compression curve fitted on Poland's own fleet.",
+        "证据尚可。会改变判断的证据：波兰电池的实际交易收益，以及按波兰自身储能规模拟合的价差压缩曲线。"
+      ],
+      "Controls": [
+        "Charge · Discharge · Show model values",
+        "充电 · 放电 · 显示模型价值"
+      ],
+      "Labels": [
+        "Example · Day-ahead price (unscaled) · Model value per MW at the platform's yields",
+        "示例 · 日前电价（无刻度） · 按本平台收益率计的每MW模型价值"
+      ]
+    },
+    "pl-08": {
+      "Question": [
+        "Why are both plays ‹bound: play duration› hours?",
+        "为什么两条路线都是‹bound: play duration›小时？"
+      ],
+      "Copy": [
+        "For capacity, the test sets it: a battery is certified only for the power it can hold for ‹bound: certification hours› uninterrupted hours, so a shorter battery is credited as a smaller one. For trading, the platform's model cannot separate ‹bound: merchant band› hours by value. Both plays use ‹bound: play duration› hours.",
+        "对容量而言，认证测试决定时长：电池只按其能连续保持‹bound: certification hours›小时的功率获得认证，时长较短的电池只能按更小的电池计入。对交易而言，平台模型在价值上无法区分‹bound: merchant band›小时。两条路线都采用‹bound: play duration›小时。"
+      ],
+      "Meaning": [
+        "This duration keeps a battery fully creditable for capacity and inside the model's best band for trading, so it fits both cohorts.",
+        "这一时长既能让电池获得全额容量认证，又处于模型交易价值的最优区间，因此适用于两个批次。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: PSE confirming how a battery shorter than the test is certified, or a design result that moves the trading band.",
+        "证据尚可。会改变判断的证据：PSE确认时长不足的电池如何认证，或设计测算结果改变交易最优区间。"
+      ],
+      "Controls": [
+        "Shorter battery (Example) · ‹bound: play duration› hours · Certification test",
+        "较短电池（示例） · ‹bound: play duration›小时 · 认证测试"
+      ],
+      "Labels": [
+        "Certified power · Hours held at full power · Example",
+        "认证功率 · 满功率持续小时数 · 示例"
+      ]
+    },
+    "pl-09": {
+      "Question": [
+        "What does a fund actually buy in a ready-to-build project here?",
+        "在这里，基金买下一个具备开工条件的项目，究竟买到什么？"
+      ],
+      "Copy": [
+        "Rights with obligations attached. A capacity agreement pays only once the battery passes its delivery test, and lapses if a new unit has not passed by the end of its ‹bound: milestone delivery year› delivery year. A grant is paid against eligible costs, is cut for late completion and must be repaid if its conditions are broken.",
+        "权利，附带义务。容量合同只有在电池通过交付测试后才开始付费；新建机组若在第‹bound: milestone delivery year›个交付年结束前仍未通过，合同即告终止。补贴按合格成本拨付，延期完工会被扣减，违反条件则须返还。"
+      ],
+      "Meaning": [
+        "The entry price must carry every condition: the capacity cohort's delivery test and term, and the grant cohort's completion deadline and repayment terms.",
+        "进入价格必须涵盖每一项条件：容量批次的交付测试与合同期限，补贴批次的完工期限与返还条款。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the target project's capacity agreement, milestone records and signed grant agreement.",
+        "证据尚可。会改变判断的证据：目标项目的容量合同、里程碑记录及已签补贴协议。"
+      ],
+      "Controls": [
+        "Equipment · Rights and obligations",
+        "设备 · 权利与义务"
+      ]
+    },
+    "pl-10": {
+      "Question": [
+        "Who pays each cohort, and how?",
+        "谁为每个批次付钱？怎么付？"
+      ],
+      "Copy": [
+        "An earlier capacity agreement is paid every month, through a charge on electricity users, for as long as it runs. The grant cohort's money arrives during construction, not every year: NFOŚiGW pays part of the build cost as eligible costs are incurred. It ranked the applications in ‹bound: cohort list date› and lists ‹bound: cohort signed grants› signed grant agreements. Both cohorts earn the rest by trading.",
+        "早期容量合同按月付款，资金来自向电力用户收取的容量费，在合同期内持续支付。补贴批次的资金在建设期间拨付，而不是每年支付：国家环保基金在合格成本发生时承担部分建设成本。该基金于‹bound: cohort list date›对申请排序，并列出‹bound: cohort signed grants›份已签补贴协议。两个批次其余的收入都来自交易。"
+      ],
+      "Meaning": [
+        "The capacity cohort holds a recurring payment; the grant cohort holds a smaller capital bill. That is why they are separate investments.",
+        "容量批次持有的是持续性付款；补贴批次持有的是更低的资本支出。这正是二者属于不同投资的原因。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: reconciling the cohort count the play uses with NFOŚiGW's list and signed agreements.",
+        "证据尚可。会改变判断的证据：将该方案所用的批次数量与国家环保基金的排名清单及已签协议核对一致。"
+      ],
+      "Controls": [
+        "Capacity cohort · Grant cohort · Trading",
+        "容量批次 · 补贴批次 · 交易"
+      ],
+      "Labels": [
+        "Paid monthly for the agreement's term · Paid during construction, against eligible costs · Market margin · Recurring · Not recurring",
+        "合同期内按月支付 · 建设期间按合格成本拨付 · 市场价差 · 持续性 · 非持续性"
+      ]
+    },
+    "pl-11": {
+      "Question": [
+        "Why does the grant cohort carry its own call?",
+        "为什么补贴批次有自己的投资判断？"
+      ],
+      "Copy": [
+        "Because the grant pays part of the build cost before the battery earns anything. The revenue is the same trading case; the capital at risk is smaller. The play prices the cohort's average grant, ‹bound: grant share› of the build cost, and the same design moves from ‹bound: ungranted merchant value› to ‹bound: grant play value› per MW at the platform's yields. If a project also holds a capacity agreement, the law deducts the grant from that payment.",
+        "因为补贴在电池产生任何收入之前，就承担了部分建设成本。收入仍是同样的交易逻辑，承担风险的资本却更少。该方案按批次平均补贴定价，即建设成本的‹bound: grant share›；按本平台收益率，同一设计的每MW价值由‹bound: ungranted merchant value›变为‹bound: grant play value›。若项目同时持有容量合同，法律规定须从该合同付款中扣减补贴。"
+      ],
+      "Meaning": [
+        "The grant cohort clears the platform's yields only with its grant in place and its conditions met.",
+        "补贴批次只有在补贴到位、且满足所附条件时，才能达到本平台收益率。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the target project's signed grant amount, and URE's practice for deducting a grant from a capacity payment.",
+        "证据尚可。会改变判断的证据：目标项目已签署的补贴金额，以及URE从容量付款中扣减补贴的实际做法。"
+      ],
+      "Controls": [
+        "Without the grant · With the grant · Also holds a capacity agreement",
+        "无补贴 · 有补贴 · 同时持有容量合同"
+      ],
+      "Labels": [
+        "Build cost · Grant · Capital at risk · Same trading revenue · Capacity price reduced by the grant over the agreement · Model value per MW at the platform's yields",
+        "建设成本 · 补贴 · 承担风险的资本 · 同样的交易收入 · 在合同期内按补贴扣减容量价格 · 按本平台收益率计的每MW模型价值"
+      ]
+    },
+    "pl-12": {
+      "Question": [
+        "What would make these plays less attractive?",
+        "什么变化会让这两条路线失去吸引力？"
+      ],
+      "Copy": [
+        "For the grant cohort: trading margins squeezed as both cohorts' batteries arrive, and late completion that cuts the grant. For the capacity cohort: paying more than replacement cost for an earlier agreement. For both: connection, where refusals are common. Next, for each: ‹bound: next action› · ‹bound: market next action›",
+        "对补贴批次：两个批次的电池陆续投运会压缩交易价差，延期完工则会扣减补贴。对容量批次：为早期合同支付高于重置成本的价格。对两者：并网，申请被拒的情况很常见。下一步，分别是：‹bound: next action› · ‹bound: market next action›"
+      ],
+      "Meaning": [
+        "The grant cohort's case is a trading case with a smaller capital bill; the capacity cohort's case is the price paid for an agreement. Test each on its own terms.",
+        "补贴批次的投资逻辑，是资本支出更低的交易逻辑；容量批次的投资逻辑，是为一份合同所付的价格。两者须各按自身条件检验。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: realised Polish trading results, the target projects' completion records, and a legislated successor framework.",
+        "证据尚可。会改变判断的证据：波兰电池的实际交易收益、目标项目的完工记录，以及完成立法的接续机制。"
+      ],
+      "Controls": [
+        "Trading margins · Late completion · Price paid · Connection · [Bankable case](/markets/poland#bankable) · [Revenue](/markets/poland#revenue) · [Execution](/markets/poland#execution) · [Downside](/markets/poland#downside)",
+        "交易价差 · 延期完工 · 支付价格 · 并网 · [可融资方案](/markets/poland#bankable) · [收益拆解](/markets/poland#revenue) · [执行步骤](/markets/poland#execution) · [下行风险](/markets/poland#downside)"
+      ]
+    }
+  }
+}

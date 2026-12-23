@@ -1,12 +1,10 @@
 import {openLegacyStory} from './helpers/legacy-story.js';
+import {localAssets} from './helpers/market-reader.js';
 /* The market story (immersive-experience plan, WP-03 to WP-07 and WP-10), on
    the built site. Released at G-2, so it needs no preview flag. */
 import { test, expect } from '@playwright/test';
 
-test.beforeEach(async ({ page }) => {
-  // committed assets only, as in platform.spec.js
-  await page.route(/^https:\/\//, route => new URL(route.request().url()).origin === process.env.PLATFORM_TEST_BASE_URL ? route.continue() : route.abort());
-});
+test.beforeEach(async ({ page, baseURL }) => { await localAssets(page,baseURL,{allowSite:true}); });
 
 const open = async (page) => {
   await page.goto('/markets/western-australia');
@@ -20,7 +18,10 @@ const open = async (page) => {
 
 test('the WA story reads end to end, in both languages, and gives focus back', async ({ page }, info) => {
   const errors = []; page.on('pageerror', e => errors.push(e.message));
-  const { trigger, dialog } = await open(page);
+  await page.goto('/markets/western-australia?view=story&chapter=opening');
+  const trigger = page.locator('.public-story-trigger'), dialog = page.locator('.ix-story-dialog');
+  await expect(trigger).toBeVisible();
+  await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('button', { name: 'Close the story' })).toBeFocused();
   await expect(dialog.locator('article.ix-shot')).toHaveCount(13);
   await expect(dialog.locator('.ix-marker')).toHaveCount(13);
@@ -238,8 +239,13 @@ test('the story hands the reader to the investment case', async ({ page }) => {
 });
 
 test('every exit in the last chapter reaches its market-page section', async ({ page }) => {
-  for (const [label, anchor] of [['Revenue', 'revenue-drivers'], ['Execution', 'execution'], ['Downside', 'downside']]){
-    const { dialog } = await open(page);
+  const { dialog } = await open(page);
+  const exits = [['Revenue', 'revenue-drivers'], ['Execution', 'execution'], ['Downside', 'downside']];
+  for (const [index, [label, anchor]] of exits.entries()){
+    if (index) {
+      await page.goBack();
+      await expect(dialog).toBeVisible();
+    }
     await dialog.locator('.ix-story-exits').getByRole('link', { name: label, exact: true }).click();
     await expect(dialog).toHaveCount(0);
     await expect(page.locator(`#${anchor}`)).toBeFocused();
@@ -429,6 +435,8 @@ test('Finland reads the signed-off play in both languages and returns focus',asy
 test('Finland teaching controls preserve the case, URL and history',async({page})=>{
   await page.goto(FI+'?view=story&chapter=battery&shot=fi-08');
   const dialog=page.locator('.ix-story-dialog');
+  await expect(page.locator('#overview .public-story-trigger')).toBeVisible();
+  await expect(dialog).toBeVisible();
   await expect(dialog.locator('#ix-shot-fi-08')).toBeFocused();
   const before=await page.locator('#bankable').innerText();
   const duration=dialog.locator('[data-shot=fi-08]');
@@ -527,8 +535,10 @@ test('Finland fits four widths in English and Chinese with keyboard controls',as
 test('Finland evidence and investment exits reach the existing market sections',async({page})=>{
   const exits=[['fi-08','Open duration evidence','bankable'],['fi-11','Contract evidence','bankable'],['fi-12','Bankable case','bankable'],['fi-12','Revenue','revenue-drivers'],['fi-12','Execution','execution'],['fi-12','Downside','downside']];
   await page.goto(FI);
-  for(const [shot,label,anchor]of exits){
-    await openLegacyStory(page);const dialog=page.locator('.ix-story-dialog');await expect(dialog).toBeVisible();
+  for(const [index,[shot,label,anchor]]of exits.entries()){
+    if(index===0)await openLegacyStory(page);
+    else await page.goBack();
+    const dialog=page.locator('.ix-story-dialog');await expect(dialog).toBeVisible();
     await dialog.locator('[data-shot='+shot+'] .ix-story-exits').getByRole('link',{name:label,exact:true}).click();
     await expect(dialog).toHaveCount(0);await expect(page.locator('#'+anchor)).toBeFocused();
   }

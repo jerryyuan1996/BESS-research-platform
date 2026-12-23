@@ -140,6 +140,12 @@ jobs:
       # A fork pull request cannot read secrets and will fail this step. That is
       # the correct direction to fail for a private repository — the alternative
       # is a green run that scanned nothing.
+      - name: Check branch, commit and pull request metadata
+        if: env.SUPERSEDED != 'true'
+        run: node scripts/ci/metadata.mjs
+        env:
+          GUARD_MARKER_SET: ${{ secrets.GUARD_MARKER_SET }}
+
       - name: Test
         if: env.SUPERSEDED != 'true'
         run: node scripts/ci/timed.mjs "unit and governance tests" -- npm test
@@ -315,7 +321,7 @@ jobs:
           [ -z "$VERCEL_PROJECT_ID" ] && missing="$missing VERCEL_PROJECT_ID"
           if [ -n "$missing" ]; then
             echo "::error::Missing repository secret(s):$missing"
-            echo "::error::See docs/publishing.md — until they are set, CI publishes nothing."
+            echo "::error::Publication disabled. For setup run npm run decision:source -- docs/publishing.md in a full clone."
             exit 1
           fi
 

@@ -216,6 +216,10 @@ export async function fetchMarketGrid(marketId, { log = () => {} } = {}){
   let payload;
   try {
     payload = await overpass(queryFor(bbox, definition.detailKV), { log });
+    // Overpass may return HTTP 200 and some elements before a query timeout.
+    if (!Array.isArray(payload?.elements) || payload.remark || payload.error) {
+      throw new Error('incomplete Overpass response');
+    }
   } catch (error){
     /* Named explicitly so a run that fails here is not mistaken for a market
        that genuinely has no transmission network at this voltage. */

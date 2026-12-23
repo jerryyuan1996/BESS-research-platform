@@ -39,7 +39,7 @@ const sources = storySources();
 const composed = { ...story, sources };
 const values = storyValues(row, ui);
 const shots = [story.opening, ...story.chapters.flatMap(c => c.shots)];
-const md = readFileSync(new URL('../docs/immersive-experience-plan/poland-storyboard.md', import.meta.url), 'utf8');
+import approved from './fixtures/approved-copy/pl.json' with { type: 'json' };
 
 /* The script's phrase for a token, so a swapped binding is caught even when
    the sentence keeps its words. */
@@ -79,19 +79,7 @@ const phraseOrder = (text) => [...text.matchAll(/‹bound: ([^›]+)›/g)].map(
 const tokenOrder = (text) => tokensIn(text).map(t => PHRASE[t] || `?${t}`);
 
 /** One shot's page-text table from the storyboard. */
-function cellsOf(id){
-  const start = md.indexOf('### ' + id + ' — ');
-  const next = md.indexOf('\n### pl-', start + 1);
-  const block = md.slice(start, next < 0 ? md.indexOf('## 9.') : next);
-  const page = block.slice(block.indexOf('| Page text |'));
-  const rows = {};
-  for (const line of page.split('\n')){
-    if (!line.startsWith('| ') || line.startsWith('| ---') || line.startsWith('| Page text')) continue;
-    const cells = line.slice(2, -2).split(' | ');
-    if (cells.length === 3) rows[cells[0]] = [cells[1], cells[2]];
-  }
-  return rows;
-}
+const cellsOf = id => approved.pages[id];
 const splitCell = (pair) => pair[0].split(' · ').map((en, i) => [en, pair[1].split(' · ')[i]]);
 
 /* Cells whose wording the decision record replaces, so parity is asserted

@@ -1,0 +1,449 @@
+{
+  "pages": {
+    "fi-00": {
+      "Question": [
+        "What is the call here, and what must be secured?",
+        "这里的投资判断是什么，必须先锁定什么？"
+      ],
+      "Copy": [
+        "**‹bound: call› · ‹bound: play name› · ‹bound: card figures› · ‹bound: next action›**. Trading carries this case. The modelled floor secures part of revenue for ‹bound: secured tenor› years, with merchant exposure after expiry unless a new contract is signed. Follow the story from shared frequency to the contract.",
+        "**‹bound: call› · ‹bound: play name› · ‹bound: card figures› · ‹bound: next action›**。这项投资靠交易支撑。模型保底锁定部分收入，期限为‹bound: secured tenor›年；到期后若未签新合同，则承担市场风险。沿着故事，从共享频率看到合同。"
+      ],
+      "Marker": [
+        "The play's own marker, already on the card",
+        "沿用方案卡上该方案自身的证据标记"
+      ],
+      "Controls": [
+        "Start the story · Go to the investment case",
+        "开始阅读 · 查看投资方案"
+      ]
+    },
+    "fi-01": {
+      "Question": [
+        "Whose frequency does Finland share?",
+        "芬兰与谁共享电网频率？"
+      ],
+      "Copy": [
+        "Finland shares frequency with Sweden, Norway and eastern Denmark. When supply and demand diverge, the shared system needs a fast response. Trading across a border is a separate relationship.",
+        "芬兰与瑞典、挪威和丹麦东部共享频率。供需失衡时，这个同步系统需要快速响应；跨境电力交易则是另一层关系。"
+      ],
+      "Meaning": [
+        "Shared Nordic frequency sets the reserve task; trading and a negotiated floor carry this play.",
+        "北欧共享频率带来备用任务；本方案由交易和协商保底支撑。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the analyst's review of the system boundary, or revised Nordic sharing rules.",
+        "证据尚可。会改变判断的证据：分析师复核系统边界，或北欧分担规则调整。"
+      ],
+      "Controls": [
+        "Shared frequency · Trading links",
+        "共享频率 · 交易联系"
+      ],
+      "Labels": [
+        "Connected by AC · Power transfer by DC · Finland · Sweden · Norway · Eastern Denmark · Nordic synchronous area",
+        "交流连接 · 直流输电 · 芬兰 · 瑞典 · 挪威 · 丹麦东部 · 北欧同步区"
+      ]
+    },
+    "fi-02": {
+      "Question": [
+        "Why are there several reserve products?",
+        "为什么备用要分成不同品种？"
+      ],
+      "Copy": [
+        "The job determines the product. FFR arrests a fast fall when inertia is low; FCR contains frequency deviations; aFRR and mFRR restore balance and free the faster services for the next event.",
+        "先有任务，才有品种。惯量低时，FFR抑制频率快速下跌；FCR遏制频率偏差；aFRR和mFRR恢复平衡，让更快的备用重新待命。"
+      ],
+      "Meaning": [
+        "This play earns reserve income only where the battery meets the product's requirements.",
+        "本方案只有在电池满足相应品种要求时，才能获得备用收入。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: reviewed effective technical terms and resolution of the qualification-document gaps.",
+        "证据尚可。会改变判断的证据：核对现行技术条款，并解决资格文件中的缺口。"
+      ],
+      "Controls": [
+        "FFR · FCR-N · FCR-D ↑ · FCR-D ↓ · aFRR · mFRR · Purpose · Requirements",
+        "FFR · FCR-N · FCR-D ↑ · FCR-D ↓ · aFRR · mFRR · 任务 · 要求"
+      ],
+      "Labels": [
+        "Activation · Support duration · Direction · Approval",
+        "响应时间 · 持续支撑 · 调节方向 · 资格审批"
+      ]
+    },
+    "fi-03": {
+      "Question": [
+        "Which choices led to today's crowded response market?",
+        "哪些历史选择形成了今天拥挤的响应市场？"
+      ],
+      "Copy": [
+        "Shared operation came first, power trading followed, and reserve products became more specific. Batteries entered a market that already bought response by the hour. A vision for future growth is a different kind of evidence.",
+        "先有联合运行，再有电力交易，随后备用品种不断细分。电池进入时，这个市场已经按小时采购响应能力。未来增长愿景属于另一类证据。"
+      ],
+      "Meaning": [
+        "The same market access that suits this battery also lets competing supply enter.",
+        "适合本方案电池的市场准入条件，也让竞争供给得以进入。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: review of the historical causal links; future quantities require the underlying scenario tables.",
+        "证据尚可。会改变判断的证据：复核历史因果关系；未来数量还须核对原始情景表。"
+      ],
+      "Controls": [
+        "History · Future plans · Open source",
+        "历史 · 未来计划 · 查看来源"
+      ],
+      "Labels": [
+        "Observed event · Announced plan · Scenario",
+        "已发生事件 · 已公布计划 · 情景"
+      ],
+      "Caption": [
+        "Alternative paths, not committed construction.",
+        "这是发展情景，并非已承诺的建设。"
+      ]
+    },
+    "fi-04": {
+      "Question": [
+        "What changed when OL3 entered regular operation?",
+        "OL3开始常规发电后，系统面临什么变化？"
+      ],
+      "Copy": [
+        "OL3 began regular production on ‹bound: OL3 regular date›. A large unit can disappear suddenly, so its connection required special protection and reserve preparations. The protection reduces the net loss the grid must cover.",
+        "OL3于‹bound: OL3 regular date›开始常规发电。大型机组可能突然停机，因此接入时需要专门保护和备用准备；保护措施会降低电网实际需要承受的净缺口。"
+      ],
+      "Meaning": [
+        "The reserve task gives this battery a market to compete in; it still needs trading and a negotiated floor.",
+        "备用任务为本方案的电池提供了竞争市场；投资仍需交易和协商保底支撑。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a reviewed, comparable reserve series quantifying the increment attributable to OL3.",
+        "证据尚可。会改变判断的证据：经复核、口径可比的备用序列，量化OL3带来的新增需求。"
+      ],
+      "Controls": [
+        "Unit trips · Show protection",
+        "机组停机 · 显示保护措施"
+      ],
+      "Labels": [
+        "Unit output: ‹bound: OL3 output› · Protected net step: ‹bound: OL3 net step›",
+        "机组出力：‹bound: OL3 output› · 保护后净缺口：‹bound: OL3 net step›"
+      ]
+    },
+    "fi-05": {
+      "Question": [
+        "Is fast-reserve need growing as fast as potential supply?",
+        "快速备用需求，增长得和潜在供给一样快吗？"
+      ],
+      "Copy": [
+        "Storage was already above Finland's gross fast-reserve scale by ‹bound: connected observation date›. The chart marks that observation; the exact crossing date is unknown. Connected power is potential supply, not qualified bids.",
+        "到‹bound: connected observation date›，储能装机已超过芬兰各快速备用品种的合计规模。图中标的是观测时点，准确越过日期尚不清楚。并网功率是潜在供给，并非合格报价量。"
+      ],
+      "Meaning": [
+        "Trading and a negotiated floor carry this play because the fast-reserve market is small relative to connected storage.",
+        "快速备用市场相对并网储能规模较小，因此本方案由交易和协商保底支撑。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: comparable earlier connected-capacity observations and reviewed product-level available supply.",
+        "证据尚可。会改变判断的证据：更早且口径可比的并网容量观测，以及经复核的各品种可用供给。"
+      ],
+      "Controls": [
+        "Current scale · Procurement history · Show definitions",
+        "当前规模 · 采购历史 · 查看口径"
+      ],
+      "Labels": [
+        "Connected estimate · Technical capacity in network model · Fast product obligations",
+        "并网容量估计 · 网模技术容量 · 快速备用品种义务量"
+      ],
+      "Caption": [
+        "Already above by ‹bound: connected observation date›; exact crossing date unknown",
+        "截至‹bound: connected observation date›已超过；准确越过日期未知"
+      ]
+    },
+    "fi-06": {
+      "Question": [
+        "Does a reserve price tell me what a battery earns?",
+        "备用价格能直接告诉我电池赚多少吗？"
+      ],
+      "Copy": [
+        "Fingrid bought less from the yearly route at lower prices, and bought no FCR-N there for ‹bound: annual delivery year›. That is no purchase, not a zero-price award. Hourly capacity prices show the auction; earnings depend on what the battery wins and delivers.",
+        "在‹bound: annual delivery year›交付期，Fingrid年度采购量和价格下降，并未通过年度市场采购FCR-N。这是没有采购，并非零价中标。小时容量价格反映拍卖结果；电池收入取决于实际中标与履约。"
+      ],
+      "Meaning": [
+        "The reserve line depends on accepted and delivered MW; trading and the floor carry the wider case.",
+        "备用收入取决于获接受且履约的MW；整体投资逻辑则由交易和保底支撑。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: reviewed bids, delivered MW, activation and net-cost evidence for the proposed asset.",
+        "证据尚可。会改变判断的证据：核验拟投项目的报价、履约MW、调用及净成本证据。"
+      ],
+      "Controls": [
+        "Inspect capacity prices · Choose product · Coverage and source",
+        "查看容量价格 · 选择品种 · 覆盖期与来源"
+      ],
+      "Labels": [
+        "Capacity price · EUR/MW/h · Auction price · Captured earnings require dispatch and cost evidence",
+        "容量价格 · 欧元/MW/小时 · 拍卖价格 · 实际收益还须有调度与成本证据"
+      ]
+    },
+    "fi-07": {
+      "Question": [
+        "What does the battery change physically?",
+        "电池在物理上改变了什么？"
+      ],
+      "Copy": [
+        "The battery changes its power quickly. Discharging or reducing charging can help an upward response; charging or reducing discharge can help downward. Its stored energy and empty space limit how long that response lasts.",
+        "电池可以迅速改变功率。放电或减少充电可帮助上调，充电或减少放电可帮助下调。已存电量与剩余可充空间，决定响应能持续多久。"
+      ],
+      "Meaning": [
+        "Usable energy and headroom determine how much response this play can deliver.",
+        "可用电量和功率余量决定本方案能够提供多少响应。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: tested usable energy, control performance and connection limits for the asset.",
+        "证据尚可。会改变判断的证据：项目可用电量、控制性能及并网限制的测试结果。"
+      ],
+      "Controls": [
+        "Respond upward · Respond downward · Reset example",
+        "向上响应 · 向下响应 · 重置示例"
+      ],
+      "Labels": [
+        "Energy available · Space to charge · Power headroom · Example",
+        "可放电量 · 可充空间 · 功率余量 · 示例"
+      ]
+    },
+    "fi-08": {
+      "Question": [
+        "Why is this play ‹bound: play duration› hours?",
+        "为什么这条投资路线选择‹bound: play duration›小时？"
+      ],
+      "Copy": [
+        "The current play uses ‹bound: play duration› hours. Trading carries its revenue, while reserves reward qualified response capability. The model prefers this design on its present cost and revenue assumptions; product rules still require enough usable energy and headroom.",
+        "当前路线采用‹bound: play duration›小时。交易支撑收入，备用则奖励符合要求的响应能力。在现有成本与收入假设下，模型优选这一设计；产品规则仍要求足够的可用电量和功率余量。"
+      ],
+      "Meaning": [
+        "The play's ‹bound: play duration›-hour design balances trading value and reserve capability against capital cost.",
+        "本方案采用‹bound: play duration›小时设计，权衡交易价值、备用能力与资本成本。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a changed duration result, trading capture, usable-energy specification or qualification requirement.",
+        "证据尚可。会改变判断的证据：时长测算、交易收益实现、可用电量规格或资格要求发生变化。"
+      ],
+      "Controls": [
+        "Current play · Longer teaching battery · Open duration evidence",
+        "当前路线 · 更长时长示例 · 查看时长依据"
+      ],
+      "Labels": [
+        "More energy · More capital · Value depends on use",
+        "更多电量 · 更多资本投入 · 价值取决于用途"
+      ]
+    },
+    "fi-09": {
+      "Question": [
+        "Does a connected battery have a right to reserve income?",
+        "电池并网后，就有权获得备用收入吗？"
+      ],
+      "Copy": [
+        "Connection opens the physical route. Reserve participation still needs the current product approval, agreements, communications and an accepted bid. Shared power and energy cannot be promised twice.",
+        "并网打通的是物理通道。参与备用市场仍须完成现行品种审批、签订协议、建立通信，并获得报价接受。同一份功率和电量不能重复承诺。"
+      ],
+      "Meaning": [
+        "The play needs qualified, compatible commitments before reserve revenue can support the case.",
+        "备用收入要支撑本方案，须先具备相应资格，并确保各项承诺彼此兼容。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: current approval, communications tests and compatible dispatch obligations for the project.",
+        "证据尚可。会改变判断的证据：项目现行资格批准、通信测试及彼此兼容的调度义务得到核实。"
+      ],
+      "Controls": [
+        "Requirements · Show a conflict",
+        "参与要求 · 显示冲突示例"
+      ],
+      "Labels": [
+        "Headroom already committed · Project feasibility unknown",
+        "余量已被占用 · 项目可行性尚未核实"
+      ]
+    },
+    "fi-10": {
+      "Question": [
+        "Who pays for what?",
+        "谁为何种服务付钱？"
+      ],
+      "Copy": [
+        "Fingrid pays for accepted reserve capability held ready. Activation energy is settled under the relevant product's rules; trading earns a separate market margin. A reserve-capacity award is a delivery obligation, not a long-term revenue floor.",
+        "Fingrid为获接受并保持待命的备用能力付费。调用电量按相应品种规则结算，交易另赚市场价差。备用容量中标带来履约义务，并不等于长期收入保底。"
+      ],
+      "Meaning": [
+        "The modelled floor secures part of revenue for ‹bound: secured tenor› years, followed by merchant exposure.",
+        "模型保底在‹bound: secured tenor›年内锁定部分收入，此后承担市场风险。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: verified settlement and owner-payment terms, deductions and permitted market rights.",
+        "证据尚可。会改变判断的证据：结算、业主收款、扣款及获准市场权利等条款得到核实。"
+      ],
+      "Controls": [
+        "Capacity · Activation energy · Trading",
+        "容量 · 调用电量 · 电力交易"
+      ],
+      "Labels": [
+        "EUR/MW/h · EUR/MWh · FCR-N: energy settlement · FCR-D / FFR: no separate energy-market fee shown · aFRR / mFRR: energy settlement",
+        "容量欧元/MW/小时 · 电量欧元/MWh · FCR-N：调用电量另行结算 · FCR-D / FFR：此处不列独立电量市场报酬 · aFRR / mFRR：调用电量另行结算"
+      ]
+    },
+    "fi-11": {
+      "Question": [
+        "What is actually secured, and until when?",
+        "究竟锁定了什么，锁定到什么时候？"
+      ],
+      "Copy": [
+        "The optimiser floor is the secured part of this modelled route: ‹bound: secured share› of first-year revenue for ‹bound: secured tenor› years. The model keeps revenue above the floor. After the floor expires, revenue reverts to merchant exposure unless a replacement contract is signed.",
+        "这条模型路线的锁定部分来自优化商保底：首年收入的‹bound: secured share›，期限为‹bound: secured tenor›年。模型保留高于保底的收入；保底到期后，若未签新合同，收入恢复市场风险敞口。"
+      ],
+      "Meaning": [
+        "The floor's value depends on the counterparty and terms the owner can enforce.",
+        "保底的价值取决于对手方，以及业主能够执行的合同条款。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a signed, enforceable floor with reviewed counterparty, deductions, termination and expiry terms.",
+        "证据尚可。会改变判断的证据：取得已签署且可执行的保底合同，并核验对手方、扣款、终止与到期条款。"
+      ],
+      "Controls": [
+        "During the floor · After expiry · Contract evidence",
+        "保底期内 · 到期以后 · 合同证据"
+      ],
+      "Labels": [
+        "Modelled floor · Market upside · Merchant after expiry · Project contract not verified",
+        "模型保底 · 市场超额收入 · 到期后承担市场风险 · 项目合同尚未核验"
+      ]
+    },
+    "fi-12": {
+      "Question": [
+        "What would make this play less attractive?",
+        "什么变化会让这条投资路线失去吸引力？"
+      ],
+      "Copy": [
+        "More competing storage, lower reserve prices or a weaker floor can erode the case. Domestic FCR procurement moves to hourly auctions in ‹bound: FCR hourly delivery year›; later yearly-market policy is undecided. The government submitted its grid priority bill in ‹bound: bill submission month›. Parliament is reviewing it. Check the signed floor and connection before pricing. Then ‹bound: next action›.",
+        "更多储能竞争、更低备用价格或更弱保底，都可能侵蚀投资逻辑。‹bound: FCR hourly delivery year›年，芬兰国内FCR转为小时采购；此后年度市场是否继续尚未决定。政府已于‹bound: bill submission month›向议会提交并网优先法案，仍待审议。定价前，先核验已签保底与并网条件。下一步，‹bound: next action›。"
+      ],
+      "Meaning": [
+        "The entry price must work with the signed floor, connection conditions and downside.",
+        "进入价格须与已签保底、并网条件及下行情景相匹配。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the enacted priority rules, updated qualified supply and prices, or the project's signed floor and downside.",
+        "证据尚可。会改变判断的证据：正式生效的并网优先规则、更新后的合格供给与价格，或项目已签保底与下行情景。"
+      ],
+      "Controls": [
+        "More storage · Lower clearing prices · Procurement and connection rules · Floor expiry · Bankable case · Revenue · Execution · Downside",
+        "更多储能 · 出清价格下降 · 采购与并网规则 · 保底到期 · 可融资方案 · 收益拆解 · 执行步骤 · 下行风险"
+      ]
+    }
+  },
+  "history": {
+    "H-FI-01": {
+      "constraint": [
+        "Sharing power across the border required a physical link.",
+        "跨境共享电力，需要先连接电网。"
+      ],
+      "choice": [
+        "Finland and Sweden opened a cross-border transmission line.",
+        "芬兰与瑞典开通跨境输电线路。"
+      ],
+      "remains": [
+        "Finland now shares Nordic frequency through AC-connected grids.",
+        "如今，芬兰通过交流互联电网共享北欧频率。"
+      ],
+      "effect": [
+        "Shared frequency creates a reserve task. Trading and a negotiated project floor support this ‹bound: play duration›-hour case.",
+        "共享频率带来备用任务；本方案采用‹bound: play duration›小时设计，由交易和项目协商保底支撑。"
+      ]
+    },
+    "H-FI-02": {
+      "constraint": [
+        "Plans could change between the day-ahead auction and delivery.",
+        "从日前拍卖到实际交割，电量计划仍可能变化。"
+      ],
+      "choice": [
+        "Finland joined Elspot; Elbas then added trading closer to delivery.",
+        "芬兰加入Elspot；随后，Elbas让交易更接近交割时点。"
+      ],
+      "remains": [
+        "A separate intraday market let participants adjust energy purchases and sales.",
+        "独立的日内市场让参与者调整电量买卖安排。"
+      ],
+      "effect": [
+        "Trading is central to this ‹bound: play duration›-hour case. The project floor must be negotiated separately.",
+        "交易是这项‹bound: play duration›小时投资方案的支撑；项目保底仍须另行协商。"
+      ]
+    },
+    "H-FI-03": {
+      "constraint": [
+        "Low inertia and frequency deviations called for different kinds of response.",
+        "低惯量和频率偏差，需要不同类型的响应。"
+      ],
+      "choice": [
+        "Hourly FCR is recorded; FFR was introduced, then FCR-D down procurement began.",
+        "可查小时FCR采购记录；其后引入FFR，再开始FCR-D下调采购。"
+      ],
+      "remains": [
+        "Qualified storage, generation and flexible demand can compete for response services.",
+        "满足要求的储能、发电和灵活用电，都可以竞争响应服务。"
+      ],
+      "effect": [
+        "Market access offers a chance to compete. This ‹bound: play duration›-hour case still needs trading and a negotiated project floor.",
+        "市场准入提供竞争机会；这项‹bound: play duration›小时方案仍需交易和项目协商保底支撑。"
+      ]
+    },
+    "H-FI-04": {
+      "constraint": [
+        "Losing the larger unit at once required special protection.",
+        "更大的机组一旦突然停机，需要专门的系统保护。"
+      ],
+      "choice": [
+        "The connection plan combined rapid industrial load cuts, reserve preparation and transmission adjustments.",
+        "接入方案结合了快速切除工业负荷、备用准备和输电安排调整。"
+      ],
+      "remains": [
+        "With protection available, the grid faces a smaller net loss.",
+        "保护可用时，电网承受的净缺口更小。"
+      ],
+      "effect": [
+        "Security need creates a market to compete in. This ‹bound: play duration›-hour case still needs trading and a negotiated project floor.",
+        "安全需求带来可以竞争的市场；这项‹bound: play duration›小时方案仍需交易和项目协商保底支撑。"
+      ]
+    },
+    "H-FI-05": {
+      "constraint": [
+        "Reserve demand follows system tasks; more batteries do not create matching demand.",
+        "备用需求取决于系统任务；电池增加，并不会自动带来等量需求。"
+      ],
+      "choice": [
+        "Storage participated in reserves and increasingly in energy trading.",
+        "储能参与备用，也越来越多地参与电力交易。"
+      ],
+      "remains": [
+        "The larger connected fleet means more potential competitors for fast reserves.",
+        "更大的并网储能规模，意味着快速备用有更多潜在竞争者。"
+      ],
+      "effect": [
+        "System need alone cannot support this ‹bound: play duration›-hour case. Trading and a negotiated project floor remain central.",
+        "单靠系统需求，不足以支撑这项‹bound: play duration›小时方案；核心仍是交易和项目协商保底。"
+      ]
+    },
+    "H-FI-06": {
+      "constraint": [
+        "Fingrid sought lower procurement costs and better hourly reserve availability.",
+        "Fingrid希望降低采购成本，让小时市场更容易买到备用。"
+      ],
+      "choice": [
+        "Fingrid announced hourly-only domestic FCR procurement for ‹bound: FCR hourly delivery year›.",
+        "Fingrid宣布，‹bound: FCR hourly delivery year›年的国内FCR仅通过小时市场采购。"
+      ],
+      "remains": [
+        "Under the announced plan, more procurement would move to hourly auctions.",
+        "按计划，更多采购量将转入小时拍卖。"
+      ],
+      "effect": [
+        "An hourly auction is a bidding route. Trading and a separately negotiated floor support this ‹bound: play duration›-hour case.",
+        "小时拍卖提供报价渠道；这项‹bound: play duration›小时方案仍由交易和另行协商的项目保底支撑。"
+      ]
+    }
+  },
+  "approved": true
+}

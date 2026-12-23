@@ -1,0 +1,338 @@
+{
+  "pages": {
+    "pjm-00": {
+      "Question": [
+        "What is the call here, and why should I read on?",
+        "这里的投资判断是什么？为什么值得读下去？"
+      ],
+      "Copy": [
+        "The existing play card: ‹bound: call›, ‹bound: play›, the figures the card already shows, ‹bound: next action›. Beneath it: \"Why: the best-published capacity price on the platform, but secured a single delivery year at a time, on a credit that is falling.\"",
+        "沿用现有投资方案卡：‹bound: call›、‹bound: play›、卡片已显示的各项数据、‹bound: next action›。卡片下方一行：“原因在于：这是本平台公开最充分的容量价格，但每次只能锁定一个交付年度，而计入的认证系数正在下降。”"
+      ],
+      "Marker": [
+        "The play's own marker, already on the card",
+        "沿用方案卡上该方案自身的证据标记"
+      ],
+      "Controls": [
+        "Start the story · Go to the investment case",
+        "开始阅读 · 前往投资方案"
+      ]
+    },
+    "pjm-01": {
+      "Question": [
+        "Which market is this, and what does a battery sell into?",
+        "这是哪个市场？电池在这里向谁出售服务？"
+      ],
+      "Copy": [
+        "PJM began in 1927 as the world's first continuing power pool. It now runs one grid, one energy market and one capacity auction from New Jersey to Illinois and North Carolina. Since the 2026-27 auction, the whole region has cleared at a single capacity price.",
+        "PJM始于1927年，是世界上第一个持续运作的电力联营体。如今，它在从新泽西到伊利诺伊、再到北卡罗来纳的广大区域内，运营一张电网、一个电能量市场和一场容量拍卖。自2026-27交付年度拍卖以来，整个区域均以统一的容量价格出清。"
+      ],
+      "Meaning": [
+        "Capacity revenue here comes from one regional auction, not from the site; the site still decides energy revenue and the connection.",
+        "这里的容量收入来自统一的区域拍卖，而非具体站址；但电能量收入和并网条件仍取决于站址。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: an auction in which an import-limited zone, such as Virginia or northern Illinois, clears above the rest of the region.",
+        "证据充分。会改变判断的证据：某次拍卖中，弗吉尼亚或伊利诺伊北部等受输入能力限制的区域，出清价格高于区域其他部分。"
+      ],
+      "Controls": [
+        "One price · Zones that can split",
+        "统一价格 · 可能单独定价的区域"
+      ],
+      "Labels": [
+        "PJM region (approximate) · Zones modelled separately · One clearing price",
+        "PJM区域（近似） · 单独建模的区域 · 统一出清价格"
+      ],
+      "Caption": [
+        "Approximate. Outline: Natural Earth. Region: PJM.",
+        "近似范围。轮廓：Natural Earth。区域：PJM。"
+      ]
+    },
+    "pjm-02": {
+      "Question": [
+        "How does PJM pay for reliability?",
+        "PJM如何为可靠性付费？"
+      ],
+      "Copy": [
+        "Through an auction held ahead of time. Since the 2007-08 delivery year, PJM has bought capacity in a Base Residual Auction, and each auction buys a single delivery year, from June to May. The next year has to clear again in the next auction.",
+        "通过提前举行的拍卖。自2007-08交付年度起，PJM通过基础剩余容量拍卖采购容量，每次拍卖只采购一个交付年度，即当年六月至次年五月。下一年的容量必须在下一次拍卖中重新出清。"
+      ],
+      "Meaning": [
+        "A cleared battery holds its capacity price for that year only, which is why this play counts capacity as secured for ‹bound: secured tenor› year and treats later years as scenarios.",
+        "出清的电池只在该年度内锁定容量价格；因此本方案仅把‹bound: secured tenor›年的容量收入计为锁定收入，其后各年均按情景处理。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a rule that commits auction capacity for more than one delivery year, such as the backstop taking effect for the project.",
+        "证据充分。会改变判断的证据：出现把拍卖容量承诺延长至多个交付年度的规则，例如兜底采购对该项目生效。"
+      ],
+      "Controls": [
+        "Select a node · Constraint · Choice · What remains · Effect today",
+        "选择节点 · 约束 · 选择 · 遗留 · 今日影响"
+      ]
+    },
+    "pjm-03": {
+      "Question": [
+        "What does a capacity resource promise in PJM?",
+        "在PJM，容量资源承诺了什么？"
+      ],
+      "Copy": [
+        "To deliver when the grid is in trouble. After many plants failed in the 2014 Polar Vortex, PJM brought in Capacity Performance rules in 2016: a resource that falls short during an emergency pays a charge. Winter Storm Elliott, in December 2022, was their first wide-scale use.",
+        "在电网告急时如约供电。2014年极地涡旋期间大量机组失灵，PJM随后于2016年推出“容量绩效”规则：紧急状态下未能履约的资源须缴纳罚款。2022年末的冬季风暴Elliott是这套规则首次大范围实施。"
+      ],
+      "Meaning": [
+        "For a battery the obligation falls in winter emergencies that can last for days, so its value depends on how long it can keep delivering.",
+        "对电池而言，这项义务集中在可能持续数日的冬季紧急状态，因此其价值取决于它能持续供电多久。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a change to the Capacity Performance charges, or to the emergencies that trigger them.",
+        "证据充分。会改变判断的证据：容量绩效罚款规则，或触发罚款的紧急状态规则发生变化。"
+      ],
+      "Controls": [
+        "2014 Polar Vortex · Winter Storm Elliott · Show the obligation",
+        "2014年极地涡旋 · 冬季风暴Elliott · 显示履约义务"
+      ],
+      "Labels": [
+        "Forced outage · Emergency (Performance Assessment Interval) · Example: battery state of charge",
+        "强迫停运 · 紧急状态（绩效评估时段） · 示例：电池荷电状态"
+      ]
+    },
+    "pjm-04": {
+      "Question": [
+        "If I own a ‹bound: play duration›-hour battery, how much of it is paid for capacity?",
+        "如果我拥有一台‹bound: play duration›小时电池，其中多少容量能获得付费？"
+      ],
+      "Copy": [
+        "Only part of its power. Since the 2025-26 auction, PJM credits every resource for what it adds in the hours of greatest risk. For the next auction a ‹bound: play duration›-hour battery is credited ‹bound: class rating next auction› of its power; longer batteries are credited more.",
+        "只有部分功率。自2025-26交付年度拍卖起，PJM按每种资源在风险最高时段的边际贡献核定认证系数。在下一次拍卖中，‹bound: play duration›小时电池按其功率的‹bound: class rating next auction›计入；时长更长的电池计入比例更高。"
+      ],
+      "Meaning": [
+        "A battery is paid the auction price on its credited power only, so a lower credit cuts revenue even when the price holds.",
+        "电池只能按计入的功率获得拍卖价格，因此即使价格不变，认证系数下降也会减少收入。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a FERC-approved change to how PJM accredits storage.",
+        "证据充分。会改变判断的证据：经FERC批准的PJM储能认证方法变更。"
+      ],
+      "Controls": [
+        "Nameplate · Credited · By duration",
+        "铭牌功率 · 计入功率 · 按时长"
+      ],
+      "Labels": [
+        "Example: 100 MW battery · Credited MW · Class rating, next auction · ‹bound: play duration›-hour storage",
+        "示例：100MW电池 · 计入的MW · 下一次拍卖的类别核定值 · ‹bound: play duration›小时储能"
+      ]
+    },
+    "pjm-05": {
+      "Question": [
+        "Why is the capacity price so high?",
+        "为什么容量价格这么高？"
+      ],
+      "Copy": [
+        "Demand is growing faster than new supply, led by data centres. In December 2025, for the first time, an auction cleared well short of PJM's reliability requirement; the July 2026 auction fell short again. Both cleared at the price cap.",
+        "需求增长快于新增供给，数据中心是主要推手。2025年底，拍卖出清量首次明显低于PJM的可靠性需求；2026年七月的拍卖再次出现缺口。两次拍卖均以价格上限出清。"
+      ],
+      "Meaning": [
+        "The scarcity is real, but the price a battery sees is a ceiling, not what the auction would otherwise have cleared.",
+        "稀缺是真实的，但电池看到的价格是上限，而不是拍卖本来会出清的价格。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: an auction that meets the full reliability requirement below the cap.",
+        "证据充分。会改变判断的证据：某次拍卖在上限以下出清并满足全部可靠性需求。"
+      ],
+      "Controls": [
+        "2027-28 auction · 2028-29 auction · Where the demand comes from",
+        "2027-28拍卖 · 2028-29拍卖 · 需求从何而来"
+      ],
+      "Labels": [
+        "Reliability requirement · Cleared · Shortfall · Price cap · New supply waiting to connect",
+        "可靠性需求 · 已出清 · 缺口 · 价格上限 · 等待并网的新增供给"
+      ],
+      "Caption": [
+        "Sources: PJM Base Residual Auction reports for 2027-28 and 2028-29; data-centre attribution from PJM and PJM's Independent Market Monitor.",
+        "来源：PJM 2027-28与2028-29交付年度基础剩余容量拍卖报告；数据中心的影响分析来自PJM及其独立市场监察机构。"
+      ]
+    },
+    "pjm-06": {
+      "Question": [
+        "Is that a market price?",
+        "这是市场形成的价格吗？"
+      ],
+      "Copy": [
+        "Only partly. Since the 2026-27 auction, a cap and floor have held the price in a band. PJM proposed them to settle a complaint by Pennsylvania; FERC approved them in April 2025, and in April 2026 approved their extension through the 2029-30 auction. PJM's own simulation of the July 2026 auction without them cleared far higher.",
+        "只能算部分是。自2026-27交付年度拍卖起，价格上下限把价格限定在一个区间内。这一上下限是PJM为解决宾夕法尼亚州的申诉而提出的，2025年四月获FERC批准；2026年四月，FERC又批准将其延长至2029-30交付年度拍卖。PJM对2026年七月拍卖的模拟显示，若没有上下限，出清价格将远高于此。"
+      ],
+      "Meaning": [
+        "Today's price is a ceiling set by settlement. No cap or floor is approved after the 2029-30 auction, so the price for later years could move either way.",
+        "当前价格是和解协议设定的上限。2029-30交付年度拍卖之后尚无获批的上下限，因此此后各年的价格可能上行，也可能下行。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a FERC-approved cap, floor or other price rule for the 2030-31 auction.",
+        "证据充分。会改变判断的证据：FERC批准适用于2030-31交付年度拍卖的价格上限、下限或其他价格规则。"
+      ],
+      "Controls": [
+        "With the cap · Without it (PJM simulation)",
+        "有上下限 · 无上下限（PJM模拟）"
+      ],
+      "Labels": [
+        "Demand curve · Cap · Floor · Cleared at the cap · Simulation without cap and floor",
+        "需求曲线 · 上限 · 下限 · 以上限出清 · 无上下限模拟"
+      ]
+    },
+    "pjm-07": {
+      "Question": [
+        "If the price is so high, why wait?",
+        "既然价格这么高，为什么还要等待？"
+      ],
+      "Copy": [
+        "Because the price is set a single delivery year at a time, and the credit is falling. For the next auction a ‹bound: play duration›-hour battery is credited ‹bound: class rating next auction›. PJM's indicative ratings put it at ‹bound: indicative rating 2030-31› for 2030-31, the first auction with no cap approved, and lower again in later years.",
+        "因为价格每次只锁定一个交付年度，而认证系数正在下降。在下一次拍卖中，‹bound: play duration›小时电池按‹bound: class rating next auction›计入；按PJM的指示性核定值，2030-31交付年度（首个尚无获批价格上限的拍卖）将降至‹bound: indicative rating 2030-31›，此后还会继续走低。"
+      ],
+      "Meaning": [
+        "The credited power a battery can sell is set to shrink just as the cap ends, so the next auctions, not today's price, decide its value.",
+        "恰在价格上限到期之际，电池可出售的计入功率却将缩水；因此决定其价值的是接下来的几次拍卖，而非当前价格。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: ratings for the 2030-31 auction, which PJM is due to post in January 2027, well above PJM's indicative value.",
+        "证据尚可。会改变判断的证据：PJM预计于2027年一月公布的2030-31交付年度拍卖核定值明显高于其指示性数值。"
+      ],
+      "Controls": [
+        "Price · Credit · Show PJM's indicative ratings",
+        "价格 · 认证系数 · 显示PJM指示性核定值"
+      ],
+      "Labels": [
+        "Clearing price, $/MW-day · Cap and floor · ‹bound: play duration›-hour storage rating · Indicative (PJM, non-binding) · Auction pending · No cap approved · One delivery year",
+        "出清价格（美元/MW·日） · 价格上下限 · ‹bound: play duration›小时储能核定值 · 指示性（PJM，不具约束力） · 拍卖待举行 · 尚无获批上限 · 一个交付年度"
+      ],
+      "Caption": [
+        "Prices: PJM Base Residual Auction reports. Ratings: PJM's ELCC class ratings for each auction; later years from PJM's preliminary ratings of 4 September 2026, which are non-binding.",
+        "价格：PJM基础剩余容量拍卖报告。核定值：PJM各次拍卖的ELCC类别核定值；后续年度取自PJM于2026年9月4日发布的初步核定值，不具约束力。"
+      ]
+    },
+    "pjm-08": {
+      "Question": [
+        "Why this duration?",
+        "为什么是这个时长？"
+      ],
+      "Copy": [
+        "Longer batteries receive more capacity credit but cost more to build. The design test compares each duration’s own indicative renewal credit at the model’s unchanged price scenario. Its best capacity duration is ‹bound: best duration› hours; the current play is ‹bound: play duration› hours. Every displayed design still needs to pass the fund’s target test.",
+        "更长时长可以获得更多计入容量，但建设成本更高。设计测试在模型既定价格情景下，分别采用各时长自身的参考续期计入比例。容量路径的最优时长为‹bound: best duration›小时，当前方案为‹bound: play duration›小时。所有展示的设计仍须通过基金目标回报检验。"
+      ],
+      "Meaning": [
+        "A higher credited share is valuable only relative to its extra capital cost; indicative credit remains non-binding.",
+        "更高计入比例的价值须与额外资本投入比较；参考计入比例仍不具约束力。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a design test run on PJM's indicative ratings, or a battery price, that moves the best duration.",
+        "证据尚可。会改变判断的证据：以PJM指示性核定值重新运行的设计测试，或电池价格变化，使最优时长改变。"
+      ],
+      "Controls": [
+        "One option for each duration in ‹bound: design durations› · Show the design test",
+        "按‹bound: design durations›逐一设置时长选项 · 显示设计测试"
+      ],
+      "Labels": [
+        "Credited share, next auction · More energy · More capital · Design test: ‹bound: design line›",
+        "下一次拍卖的计入比例 · 更多电量 · 更多资本 · 设计测试：‹bound: design line›"
+      ]
+    },
+    "pjm-09": {
+      "Question": [
+        "Why is the credit falling?",
+        "为什么认证系数在下降？"
+      ],
+      "Copy": [
+        "Because PJM's riskiest hours have moved into winter, and winter emergencies can last for days. A battery that empties on the first cold evening cannot recharge if demand stays high through the night. PJM's indicative ratings show the credit for every storage class falling over the period to 2042-43, the shortest batteries most.",
+        "因为PJM风险最高的时段已转向冬季，而冬季紧急状态可能持续数日。电池若在第一个寒冷的傍晚放空，而夜间需求居高不下，就无法再充电。PJM的指示性核定值显示，截至2042-43交付年度，各类储能的认证系数都将下降，时长最短的电池降幅最大。"
+      ],
+      "Meaning": [
+        "A credit set for each auction makes long-run capacity revenue an assumption, not a fact.",
+        "认证系数按每次拍卖重新核定，因此长期容量收入只是假设，而非事实。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: official ratings for later auctions that stop falling, or a change in how PJM models winter risk.",
+        "证据尚可。会改变判断的证据：后续拍卖的正式核定值不再下降，或PJM对冬季风险的建模方式改变。"
+      ],
+      "Controls": [
+        "Next auction · 2030-31 (indicative) · 2035-36 (indicative) · Example battery",
+        "下一次拍卖 · 2030-31（指示性） · 2035-36（指示性） · 示例电池"
+      ],
+      "Labels": [
+        "Example: 100 MW battery · Credited MW · Indicative (PJM, non-binding) · Winter emergency · Cannot recharge",
+        "示例：100MW电池 · 计入的MW · 指示性（PJM，不具约束力） · 冬季紧急状态 · 无法充电"
+      ]
+    },
+    "pjm-10": {
+      "Question": [
+        "Who pays this battery, and for what?",
+        "谁为这台电池付费？为什么付费？"
+      ],
+      "Copy": [
+        "Capacity first. Electricity suppliers pay through PJM, day by day through the delivery year, for capacity that cleared the auction, and the battery must deliver in emergencies. In this play capacity is ‹bound: secured share› of first-year modelled revenue. The model counts it as secured for ‹bound: secured tenor› year and unsecured after; a real project holds that year only once it has cleared an auction. Energy trading and Regulation, both merchant, make up the rest.",
+        "容量收入优先。售电主体通过PJM，在整个交付年度内按日为拍卖中出清的容量付费；电池须在紧急状态下履约。在本方案中，容量收入占首年模型收入的‹bound: secured share›。模型仅将其在‹bound: secured tenor›年内计为锁定收入，此后为非锁定收入；实际项目只有在拍卖中出清后，才真正拥有这一年的收入。其余收入来自电能量交易和调频，均为市场化收入。"
+      ],
+      "Meaning": [
+        "The secured part of this play lasts a single delivery year; everything after it depends on auctions not yet held.",
+        "本方案的锁定收入只覆盖一个交付年度；此后的一切都取决于尚未举行的拍卖。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the settlement clauses for the energy and Regulation routes; the capacity route is already sourced.",
+        "证据尚可。会改变判断的证据：电能量和调频两条路径的结算条款；容量路径已有出处。"
+      ],
+      "Controls": [
+        "Capacity · Energy · Regulation",
+        "容量 · 电能量 · 调频"
+      ],
+      "Labels": [
+        "Paid · Obligation · Evidence",
+        "计价 · 义务 · 证据"
+      ]
+    },
+    "pjm-11": {
+      "Question": [
+        "Could a battery lock in more than one year?",
+        "电池能否锁定超过一年的收入？"
+      ],
+      "Copy": [
+        "Possibly, through PJM's backstop. To fill the shortfall, PJM proposed a one-time procurement of new capacity, batteries included, with commitments of up to ‹bound: backstop term› years. FERC accepted it on 29 September 2026 but suspended it until ‹bound: backstop trigger date› while it settles who pays, and PJM filed an amended plan on 29 October 2026.",
+        "有可能，途径是PJM的兜底采购。为弥补缺口，PJM提出一次性采购新增容量（包括电池），承诺期最长‹bound: backstop term›年。FERC于2026年9月29日接受了这一方案，但在确定由谁付费期间，将其中止至‹bound: backstop trigger date›；PJM已于2026年10月29日提交修订方案。"
+      ],
+      "Meaning": [
+        "A multi-year commitment would change this play's secured revenue, but none is on offer yet, and the platform does not model one.",
+        "多年期承诺将改变本方案的锁定收入，但目前尚无此类承诺可供签订，本平台也未对其建模。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: FERC's ruling on PJM's amended filing, and backstop results that show whether batteries win commitments.",
+        "证据尚可。会改变判断的证据：FERC对PJM修订申请的裁定，以及显示电池能否获得承诺的兜底采购结果。"
+      ],
+      "Controls": [
+        "Auction only · With the backstop (scenario)",
+        "仅拍卖 · 含兜底采购（情景）"
+      ],
+      "Labels": [
+        "Accepted · Suspended · Proposed bid window · Commitment of up to ‹bound: backstop term› years · Scenario",
+        "已接受 · 已中止 · 拟议投标窗口 · 最长‹bound: backstop term›年的承诺 · 情景"
+      ]
+    },
+    "pjm-12": {
+      "Question": [
+        "What would make this play worth pricing, and what would make it worse?",
+        "什么会让这个方案值得定价？什么会让它更糟？"
+      ],
+      "Copy": [
+        "Two events could change the case. The December auction sets the 2029-30 price, and a third large shortfall in a row would also trigger the backstop auction already in PJM's rules. The suspension of PJM's new backstop ends on ‹bound: backstop trigger date›; it could offer batteries longer commitments, or add competing supply. Until then the reference return is ‹bound: hold return› against the fund's target of ‹bound: target return›. Next: ‹bound: next action›",
+        "有两件事可能改变投资方案。十二月的拍卖将确定2029-30交付年度的价格；若连续第三次出现较大缺口，还会触发PJM现行规则中的兜底拍卖。PJM新兜底采购的中止期于‹bound: backstop trigger date›结束；它可能为电池提供更长期的承诺，也可能带来更多竞争性供给。在此之前，参考回报为‹bound: hold return›，而基金的目标为‹bound: target return›。下一步：‹bound: next action›"
+      ],
+      "Meaning": [
+        "Price nothing before the December auction; a longer commitment or a steadier credit is what would move this ‹bound: call› call.",
+        "十二月拍卖之前不对任何资产定价；能改变“‹bound: call›”这一判断的，是更长期的承诺或更稳定的认证系数。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a change to the auction schedule or to the backstop's timetable.",
+        "证据充分。会改变判断的证据：拍卖时间表或兜底采购时间表发生变化。"
+      ],
+      "Controls": [
+        "Auction price · Credit · Backstop · Return · Connection",
+        "拍卖价格 · 认证系数 · 兜底采购 · 回报 · 并网"
+      ]
+    }
+  }
+}

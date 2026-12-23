@@ -905,7 +905,7 @@ test('agent and scout are explicit read-only dispatches without a publish path',
     assert.match(part, /contents: read/);
     assert.match(part, /Confirm .*wrote nothing/);
     assert.ok(!/git add |git push|git commit/.test(part));
-    assert.match(part, /find local-data -mindepth 1 ! -path local-data\/README\.md/);
+    assert.match(part, /mkdir -p local-data\s+PRIVATE=\$\(find local-data -mindepth 1 \| wc -l\)/);
   }
   assert.match(agentJob(wf), /inputs.run_agent == true/);
   assert.match(job, /inputs.scout_region != ''/);

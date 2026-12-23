@@ -339,20 +339,7 @@ jobs:
           echo "" >> etl/out/pr-body.md
           echo "### Legacy baseline" >> etl/out/pr-body.md
           echo "" >> etl/out/pr-body.md
-          if npm run test:baseline --silent > /tmp/new-baseline.json 2>/dev/null \
-             && ! diff -q /tmp/new-baseline.json tests/fixtures/legacy-baseline.json > /dev/null; then
-            echo "This proposal changes outputs pinned by \`tests/fixtures/legacy-baseline.json\`," >> etl/out/pr-body.md
-            echo "which records the original prototype's numbers." >> etl/out/pr-body.md
-            echo "" >> etl/out/pr-body.md
-            echo "That is expected — the fixture verifies the *migration*, not an ongoing" >> etl/out/pr-body.md
-            echo "invariant. If you accept this change, regenerate it in the same commit:" >> etl/out/pr-body.md
-            echo "" >> etl/out/pr-body.md
-            echo '```bash' >> etl/out/pr-body.md
-            echo 'npm run test:baseline' >> etl/out/pr-body.md
-            echo '```' >> etl/out/pr-body.md
-          else
-            echo "No change to the pinned legacy baseline." >> etl/out/pr-body.md
-          fi
+          node scripts/ci/legacy-check.mjs --report >> etl/out/pr-body.md
 
       - name: Commit and open the pull request
         env:
@@ -413,13 +400,10 @@ jobs:
         # pass, and nobody saw that until a model key was added and the job
         # ran for the first time.
         run: |
-          # The folder itself is always here: its README is the one file in it
-          # that is committed. What must not be here is anything else. The
-          # count is reported and never the names, which may themselves be
-          # confidential.
-          PRIVATE=$(find local-data -mindepth 1 ! -path local-data/README.md 2>/dev/null | wc -l)
+          mkdir -p local-data
+          PRIVATE=$(find local-data -mindepth 1 | wc -l)
           if [ "$PRIVATE" -ne 0 ]; then
-            echo "::error::The private folder holds $PRIVATE item(s) besides its README. The agent will not run."
+            echo "::error::The private folder holds $PRIVATE item(s). The agent will not run."
             exit 1
           fi
 
@@ -481,13 +465,10 @@ jobs:
       - name: Confirm the private folder holds nothing private
         if: env.ANTHROPIC_API_KEY != ''
         run: |
-          # The folder itself is always here: its README is the one file in it
-          # that is committed. What must not be here is anything else. The
-          # count is reported and never the names, which may themselves be
-          # confidential.
-          PRIVATE=$(find local-data -mindepth 1 ! -path local-data/README.md 2>/dev/null | wc -l)
+          mkdir -p local-data
+          PRIVATE=$(find local-data -mindepth 1 | wc -l)
           if [ "$PRIVATE" -ne 0 ]; then
-            echo "::error::The private folder holds $PRIVATE item(s) besides its README. The agent will not run."
+            echo "::error::The private folder holds $PRIVATE item(s). The agent will not run."
             exit 1
           fi
 

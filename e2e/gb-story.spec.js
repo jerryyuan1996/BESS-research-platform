@@ -1,12 +1,13 @@
 import {openLegacyStory} from './helpers/legacy-story.js';
+import {localAssets} from './helpers/market-reader.js';
 import {test,expect} from '@playwright/test';
 import {story} from '../src/markets/gb/story.js';
 import {opportunities} from '../src/experience/model.js';
 import {operatingPrice} from '../src/experience/projectFacts.js';
 const GB='/markets/great-britain',PREVIEW=GB+'?story=preview';
 const expectedOperating=operatingPrice(opportunities('infraFund').find(r=>r.id==='gb').investment);
-test.beforeEach(async({page})=>{
-  await page.route(/^https:\/\//,route=>new URL(route.request().url()).origin===process.env.PLATFORM_TEST_BASE_URL?route.continue():route.abort());
+test.beforeEach(async({page,baseURL})=>{
+  await localAssets(page,baseURL,{allowSite:new URL(baseURL).origin===process.env.PLATFORM_TEST_BASE_URL});
 });
 async function open(page,url=PREVIEW){
   await page.goto(url);const trigger=page.locator('.public-story-trigger');await trigger.scrollIntoViewIfNeeded();await openLegacyStory(page);
@@ -88,11 +89,13 @@ test('GB shared URLs restore chapter and shot through refresh, Back and language
 });
 
 test('GB research access and all four handoffs use the existing market sections',async({page})=>{
-  let {dialog}=await open(page);await dialog.getByRole('button',{name:'Full research ↗',exact:true}).click();await expect(page.locator('.ix-research-dialog')).toBeVisible();
+  const {dialog}=await open(page);await dialog.getByRole('button',{name:'Full research ↗',exact:true}).click();await expect(page.locator('.ix-research-dialog')).toBeVisible();
   await page.keyboard.press('Escape');await page.keyboard.press('Escape');await expect(page.locator('.public-story-trigger')).toBeFocused();
-  for(const anchor of ['bankable','revenue-drivers','execution','downside']){
-    // Reopen on the current market page, as a reader does between section handoffs.
-    await openLegacyStory(page);dialog=page.locator('.ix-story-dialog');await expect(dialog).toBeVisible();
+  for(const [index,anchor] of ['bankable','revenue-drivers','execution','downside'].entries()){
+    if(index===0)await openLegacyStory(page);
+    else await page.goBack();
+    await expect(dialog).toBeVisible();
+    await expect(page).toHaveURL(url=>url.pathname===GB && url.searchParams.get('view')==='story');
     await dialog.locator('.ix-story-exits a[href="#'+anchor+'"]').click();await expect(page.locator('.ix-story-dialog')).toHaveCount(0);await expect(page.locator('#'+anchor)).toBeFocused();
   }
   await page.goto(PREVIEW);  await expect(page.locator('#investment-options[data-investor=infraFund]')).toBeVisible();await openLegacyStory(page);

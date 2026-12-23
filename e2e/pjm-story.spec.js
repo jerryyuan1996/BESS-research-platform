@@ -1,8 +1,9 @@
 import {openLegacyStory} from './helpers/legacy-story.js';
+import {localAssets} from './helpers/market-reader.js';
 import {test,expect} from '@playwright/test';
 const preview='/markets/pjm';
-test.beforeEach(async({page})=>{
-  await page.route(/^https:\/\//,route=>new URL(route.request().url()).origin===process.env.PLATFORM_TEST_BASE_URL?route.continue():route.abort());
+test.beforeEach(async({page,baseURL})=>{
+  await localAssets(page,baseURL,{allowSite:new URL(baseURL).origin===process.env.PLATFORM_TEST_BASE_URL});
 });
 async function open(page,url=preview){
   await page.goto(url);const trigger=page.locator('.public-story-trigger');await openLegacyStory(page);

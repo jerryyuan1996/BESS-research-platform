@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {story} from '../src/markets/caiso/story.js';
 import {storyValues} from '../src/markets/caiso/storyBindings.js';
 import {validateStory,isStale,fillPair} from '../src/experience/story/contract.js';
@@ -8,7 +7,7 @@ import {opportunities,CALLS} from '../src/experience/model.js';
 const row=opportunities('infraFund').find(r=>r.id==='caiso');
 const shots=[story.opening,...story.chapters.flatMap(c=>c.shots)];
 const values=storyValues(row,{CALLS},{durationHours:[2,row.play.hours,8]});
-const md=readFileSync(new URL('../docs/immersive-experience-plan/caiso-storyboard.md',import.meta.url),'utf8');
+import approved from './fixtures/approved-copy/caiso.json' with { type: 'json' };
 const restore=(s,lang)=>s.replace(/\{qcBasisHours\}/g,lang?'四':'four').replace(/\{shortHours\}/g,'2').replace(/\{longHours\}/g,'8').replace(/\{crisisPeriod\}/g,'2000–01').replace(/\{outageDates\}/g,lang?'8月14日和15日':'14 and 15 August').replace(/‹bound: [^›]+›|\{[A-Za-z][A-Za-z0-9]*\}/g,'<value>').trim().toLowerCase();
 
 test('CAISO contains all fourteen bilingual shots and matches the reviewed live identity',()=>{
@@ -20,9 +19,7 @@ test('CAISO contains all fourteen bilingual shots and matches the reviewed live 
 
 test('CAISO bilingual shot tables retain script parity and exactly one fixed marker each',()=>{
   for(const shot of shots){
-    const start=md.indexOf('### '+shot.id+' — '),next=md.indexOf('\n### caiso-',start+1);
-    const block=md.slice(start,next<0?md.indexOf('\n## 9.',start):next);
-    const fields=Object.fromEntries(block.split('\n').map(l=>l.split('|').map(t=>t.trim())).filter(p=>['Question','Copy','Meaning','Marker','Controls'].includes(p[1])).map(p=>[p[1],[p[2],p[3]]]));
+    const fields=approved.pages[shot.id];
     for(const [key,label] of [['question','Question'],['copy','Copy'],['meaning','Meaning']]){
       if(shot[key]===null)continue;
       if(shot.id==='caiso-03'&&key==='copy'){

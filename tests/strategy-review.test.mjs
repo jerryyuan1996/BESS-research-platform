@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { buildReviewPacket, savePacket } from '../scripts/review/packet.mjs';
 import { checkReview, changedInputs } from '../scripts/review/check.mjs';
 import { decideReview, currentDataFingerprint } from '../scripts/review/decide.mjs';
-import { hash, json, locations, loadReview, ROOT } from '../scripts/review/common.mjs';
+import { hash, json, locations, loadReview } from '../scripts/review/common.mjs';
 import { reviewProblems, statusForMarket } from '../src/governance/review.js';
 const impact=async()=>({basis:'test engine',baseline:{value:1},proposed:{value:2}});
 async function fixture(t){
@@ -18,7 +18,6 @@ async function fixture(t){
   await writeFile(path.join(root,'public/data/public/wa-example.summary.json'),json({datasetId:'wa-example',marketId:'wa',fetchedAt:'2026-11-10T00:00:00Z',derived:{value:1}}));
   await writeFile(path.join(root,'local-data/private.txt'),'never include this');
   await writeFile(path.join(root,'.gitignore'),'local-data/\netl/out/\n');
-  await writeFile(path.join(root,'docs/strategy-reviews/README.md'),await readFile(path.join(ROOT,'docs/strategy-reviews/README.md')));
   const git=(...args)=>execFileSync('git',['-C',root,...args],{stdio:'pipe',env:{...process.env,GIT_AUTHOR_DATE:'2026-11-10T12:00:00Z',GIT_COMMITTER_DATE:'2026-11-10T12:00:00Z'}}).toString();
   git('init');git('config','user.name','Review test');git('config','user.email','test@example.invalid');git('add','.');git('commit','-m','fixture');
   const packet=await buildReviewPacket({root,markets:['wa']});await savePacket(packet,root);
@@ -238,4 +237,12 @@ test('a different rebuild cannot overwrite the packet referenced by a checked re
   assert.deepEqual(await Promise.all([f.where.packet,reviewFile,reportFile].map(file=>readFile(file,'utf8'))),before);
   await savePacket(f.packet,f.root);
   assert.deepEqual(await Promise.all([f.where.packet,reviewFile,reportFile].map(file=>readFile(file,'utf8'))),before);
+});
+
+test('a missing decision ledger cannot silently replace existing review history', async t => {
+  const f = await fixture(t);
+  const log = path.join(f.root, 'docs/strategy-reviews/README.md');
+  assert.match(await readFile(log, 'utf8'), /<!-- reviews:start -->/);
+  await rm(log);
+  await assert.rejects(savePacket(f.packet, f.root), /Missing decision log/);
 });

@@ -2,13 +2,15 @@ import {test,expect} from '@playwright/test';
 import {SYSTEMS,ROUTES} from '../src/experience/story/public/marketLogicContent.js';
 import {SYSTEM_STEPS,REVENUE_ROUTES} from '../src/experience/story/public/logicChapterContent.js';
 import {historySlugs} from './helpers/research-history.js';
+import {localAssets,visitMarket,waitForOverview} from './helpers/market-reader.js';
 
-test.beforeEach(async({page})=>{await page.route(/^https:\/\//,r=>r.abort());});
+test.beforeEach(async({page,baseURL})=>{await localAssets(page,baseURL);});
 for(const [id,slug] of Object.entries(historySlugs))for(const lang of ['en','zh']){
  test(`${id}: value, payment rights and constraints (${lang})`,async({page},info)=>{
   test.setTimeout(120000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/');await page.evaluate(lang=>sessionStorage.setItem('hub_lang',lang),lang);await page.goto('/markets/'+slug);
+  await visitMarket(page,slug,lang);
   const before=await page.locator('#investment-options').innerText();await expect(page.locator('.ix-full-research')).toHaveCount(0);
+  await waitForOverview(page);
   await page.locator('.public-story-trigger').click();const dialog=page.locator('.public-story-dialog'),i=lang==='zh'?1:0;
   await expect(dialog.locator('.public-story-nav button')).toHaveCount(6);
   await dialog.locator('.public-story-nav [data-chapter=system]').click();const logic=dialog.locator('.market-logic');

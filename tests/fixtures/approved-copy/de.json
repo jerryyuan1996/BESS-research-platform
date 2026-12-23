@@ -1,0 +1,342 @@
+{
+  "pages": {
+    "de-00": {
+      "Question": [
+        "What is the call, and what should I do next?",
+        "投资结论是什么，下一步做什么？"
+      ],
+      "Copy": [
+        "Existing play card: ‹bound: call›; ‹bound: play label›; ‹bound: card figures›; ‹bound: next action›. Beneath: “Start with a contracted project. The story explains the market behind the fee.”",
+        "现有方案卡：‹bound: call›；‹bound: play label›；‹bound: card figures›；‹bound: next action›。下接：“先找合同已落实的项目，再看这笔租赁费背后的市场。”"
+      ],
+      "Marker": [
+        "The play's own marker, already on the card",
+        "沿用方案卡上该方案自身的证据标记"
+      ],
+      "Controls": [
+        "Start the story · [Go to the investment case](/markets/germany#bankable)",
+        "开始阅读 · [查看投资方案](/markets/germany#bankable)"
+      ]
+    },
+    "de-01": {
+      "Question": [
+        "What makes this a merchant opportunity?",
+        "这里为什么有市场化交易机会？"
+      ],
+      "Copy": [
+        "Germany has a deeply traded power benchmark. A battery can sell flexibility into that market; its revenue still depends on the price and its access.",
+        "德国拥有交易活跃的电力基准市场。电池可以向市场出售灵活性，收入仍取决于成交价格和市场准入。"
+      ],
+      "Meaning": [
+        "Liquidity offers a route to sell flexibility and attracts competition; it is no project-specific revenue guarantee.",
+        "流动性为出售灵活性提供渠道，也会吸引竞争；它并不保证某个项目的收入。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: reviewed evidence on market depth and the project's trading access.",
+        "证据尚可。会改变判断的证据：经审核的市场深度证据，以及项目的交易准入条件。"
+      ],
+      "Controls": [
+        "Power trading · Battery access",
+        "电力交易 · 电池准入"
+      ],
+      "Caption": [
+        "Schematic",
+        "示意图"
+      ]
+    },
+    "de-02": {
+      "Question": [
+        "Why does the battery start with market revenue?",
+        "为什么电池先靠市场收入成立？"
+      ],
+      "Copy": [
+        "The starting design was competition and energy prices. Markets opened in ‹bound: H-DE-01 opening year›; the ministry later chose price-led reform in ‹bound: H-DE-01 policy year›. Today's capacity law needs a separate eligibility test.",
+        "市场起点是竞争和电能价格。德国于‹bound: H-DE-01 opening year›开放市场，经济部随后于‹bound: H-DE-01 policy year›选择以价格信号为核心的改革。如今的容量法仍须单独核查项目资格。"
+      ],
+      "Meaning": [
+        "The reference design earns energy/reserve margins unless a separate contract or qualifying capacity route secures income.",
+        "除非有独立合同或符合资格的容量机制锁定收入，否则参考设计依靠电能量和备用交易利润。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a new eligible capacity route or a review that changes the historical reading.",
+        "证据尚可。会改变判断的证据：出现项目可参与的容量机制，或审核后调整对这段历史的理解。"
+      ],
+      "Controls": [
+        "Market opening · Price-led reform · expand Event and source or Why it matters",
+        "市场开放 · 价格机制改革 · 展开事件与来源或投资含义"
+      ]
+    },
+    "de-03": {
+      "Question": [
+        "Why does the time of production matter?",
+        "为什么发电时间越来越重要？"
+      ],
+      "Copy": [
+        "Wind and solar changed when power arrives. Feed-in support began in ‹bound: H-DE-02 support date›; expansion continued in ‹bound: H-DE-02 observation year›. Storage can move energy between periods.",
+        "风电与光伏改变了电力到达市场的时间。上网支持机制于‹bound: H-DE-02 support date›启动，装机扩张持续至‹bound: H-DE-02 observation year›。储能可以把电量移到另一个时段。"
+      ],
+      "Meaning": [
+        "Variable supply creates flexibility demand; the earned margin remains a price and capture question.",
+        "波动的供给产生灵活性需求；赚取多少利润，仍取决于价格及其捕获情况。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: updated build observations and review of the link from production timing to trading opportunity.",
+        "证据尚可。会改变判断的证据：更新的装机观察，以及对发电时序如何形成交易机会的审核。"
+      ],
+      "Controls": [
+        "Earlier fleet · With wind and solar",
+        "较早机组结构 · 加入风电与光伏"
+      ],
+      "Caption": [
+        "Production changes with weather",
+        "发电随天气变化"
+      ]
+    },
+    "de-04": {
+      "Question": [
+        "What did the nuclear exit change for this story?",
+        "核电退出在这段故事中改变了什么？"
+      ],
+      "Copy": [
+        "A changed fleet needs other resources to balance supply. Parliament accelerated the nuclear exit in ‹bound: H-DE-03 decision date›; the final shutdown came in ‹bound: H-DE-03 completion date›.",
+        "发电结构改变后，需要其他资源维持供需平衡。议会于‹bound: H-DE-03 decision date›决定加快退出核电，最终停运发生在‹bound: H-DE-03 completion date›。"
+      ],
+      "Meaning": [
+        "The history explains a changed system; current prices and project economics must carry the battery investment case.",
+        "这段历史解释了系统的变化；电池投资方案仍须由当前价格和项目经济性来支撑。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a reviewed causal study that isolates the effect on the battery's relevant price window.",
+        "证据尚可。会改变判断的证据：经审核、能够识别核电退出对电池相关价格窗口影响的因果研究。"
+      ],
+      "Controls": [
+        "Decision · Completion",
+        "政策决定 · 完成停运"
+      ],
+      "Labels": [
+        "Decision · Completed · Other generation, imports and flexibility",
+        "政策决定 · 已完成 · 其他发电、进口与灵活性资源"
+      ]
+    },
+    "de-05": {
+      "Question": [
+        "Does relieving a bottleneck pay this battery?",
+        "缓解电网瓶颈会给这座电池带来收入吗？"
+      ],
+      "Copy": [
+        "For this play, congestion is a connection and cost issue. Grid boosters recover costs as regulated network assets. SuedLink's original ‹bound: H-DE-04 original target› target is now ‹bound: H-DE-04 current target›.",
+        "在该方案中，拥塞体现为并网限制和成本。电网增强型储能按受监管电网资产回收成本。SuedLink原定的‹bound: H-DE-04 original target›投运目标，现为‹bound: H-DE-04 current target›。"
+      ],
+      "Meaning": [
+        "Social/system value does not establish a bankable merchant revenue right.",
+        "对社会或电力系统有价值，并不等于拥有可融资的市场化收入权利。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a separately awarded service contract or a change in network-cost rules, verified for the project.",
+        "证据尚可。会改变判断的证据：项目取得经核实的独立服务合同，或适用于项目的电网成本规则改变。"
+      ],
+      "Controls": [
+        "Physical constraint · Who bears costs",
+        "物理瓶颈 · 谁承担成本"
+      ],
+      "Labels": [
+        "Connection constraint · Network costs",
+        "并网限制 · 电网成本"
+      ],
+      "Caption": [
+        "Redispatch compensation restores economic position; it is no recurring profit line in this play.",
+        "再调度补偿用于恢复运营方的经济状况，不构成该方案可预期的经常性利润。"
+      ]
+    },
+    "de-06": {
+      "Question": [
+        "How can the same battery face different margins?",
+        "同一座电池为什么会面对不同价差？"
+      ],
+      "Copy": [
+        "The merchant opportunity is the gap between buying and selling periods. Weather, demand, fuel and other flexibility move that gap; a sunny period alone does not determine the return.",
+        "市场化机会来自买电与卖电时段之间的价差。天气、需求、燃料和其他灵活性资源都会改变价差；仅凭阳光充足的时段，不能判断投资回报。"
+      ],
+      "Meaning": [
+        "Merchant retains both price upside and compression risk; an observed gross spread is not distributable cash.",
+        "市场化运营保留价格上行收益，也承担价差收窄风险；观察到的毛价差并非可分配现金。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a licensed, complete DE-LU series and review of the price-opportunity explanation.",
+        "证据尚可。会改变判断的证据：具备使用许可且完整的德卢价格序列，以及对价差机会解释的审核。"
+      ],
+      "Controls": [
+        "Sunny · Windy · Tighter supply",
+        "晴朗 · 多风 · 供给偏紧"
+      ],
+      "Labels": [
+        "Example",
+        "示例"
+      ],
+      "Caption": [
+        "Price opportunity; realised margin depends on operation and costs.",
+        "这是价格机会，实际利润取决于运行和成本。"
+      ]
+    },
+    "de-07": {
+      "Question": [
+        "Could capacity policy change the play?",
+        "容量政策能否改变投资方案？"
+      ],
+      "Copy": [
+        "Current long-duration procurement excludes this standalone ‹bound: play duration›-hour design. The law took effect on ‹bound: H-DE-05 effective date›. A later eligible award could change the route.",
+        "当前长时容量采购不接受这一独立‹bound: play duration›小时设计。相关法律于‹bound: H-DE-05 effective date›生效。今后若取得符合条件的中标资格，投资路径可能改变。"
+      ],
+      "Meaning": [
+        "This design still relies on merchant or toll income; capacity income needs eligibility, an award and fulfilled payment conditions.",
+        "这一设计仍依靠市场化或租赁收入；容量收入须先满足资格要求、取得中标，并达到付款条件。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: published rules admitting this design and a project-specific award with obligations and payment terms.",
+        "证据尚可。会改变判断的证据：公布允许该设计参与的规则，且项目取得载明义务和付款条款的中标文件。"
+      ],
+      "Controls": [
+        "Current eligibility · Future scenario",
+        "当前资格 · 未来情景"
+      ],
+      "Labels": [
+        "Scenario: qualification and award required",
+        "情景：须符合资格并中标"
+      ]
+    },
+    "de-08": {
+      "Question": [
+        "Why the selected duration rather than a longer battery?",
+        "为什么选这个时长，而不做得更长？"
+      ],
+      "Copy": [
+        "The current merchant design grid favours ‹bound: preferred merchant duration› hours over ‹bound: longer merchant duration›. Extra energy can earn more, but its added earnings do not justify its added cost in this model.",
+        "当前市场化设计矩阵更看好‹bound: preferred merchant duration›小时，而非‹bound: longer merchant duration›小时。增加电量可以增加收入，但在本模型中，新增收益不足以覆盖新增成本。"
+      ],
+      "Meaning": [
+        "The duration is an economic choice under current assumptions, not a technical rule that a longer battery cannot earn.",
+        "时长是在当前假设下的经济选择，并不存在更长的电池无法赚取收入这样的技术规则。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: different duration costs or revenue capture that changes the existing grid's preferred cell.",
+        "证据尚可。会改变判断的证据：时长成本或收入捕获能力改变，使现有矩阵的最优单元变化。"
+      ],
+      "Controls": [
+        "‹bound: preferred merchant duration› h merchant · ‹bound: longer merchant duration› h merchant",
+        "‹bound: preferred merchant duration›小时市场化 · ‹bound: longer merchant duration›小时市场化"
+      ],
+      "Labels": [
+        "Model value: ‹bound: selected merchant value›",
+        "模型价值：‹bound: selected merchant value›"
+      ]
+    },
+    "de-09": {
+      "Question": [
+        "Why accept a lower reference return for a toll?",
+        "为什么接受回报较低的租赁参考方案？"
+      ],
+      "Copy": [
+        "The toll buys contractual revenue during its term. Merchant keeps the changing trading margin. The published toll reference earns less; the fund asks for a signed contract before pricing.",
+        "租赁在合同期内换取约定收入，市场化运营则保留波动的交易利润。已发布的租赁参考方案回报更低；基金在定价前要求合同落实。"
+      ],
+      "Meaning": [
+        "A toll transfers price exposure on agreed terms.",
+        "租赁按约定条款转移价格风险。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: owner permission from EPEX SPOT, or SMARD releasing wholesale prices under ‹bound: price reuse licence› once the HEDWIG review ends; verified toll terms and review of the comparison's units and entry stages.",
+        "证据尚可。会改变判断的证据：取得EPEX SPOT的数据所有者许可，或在HEDWIG审查结束后由SMARD以‹bound: price reuse licence›发布批发电价；并核实租赁条款、审核比较的单位与进入阶段。"
+      ],
+      "Controls": [
+        "Merchant · Toll · How measured. Toggle changes emphasis only; both unit labels remain visible",
+        "市场化 · 租赁 · 如何计算。切换仅改变强调内容；两个单位标签始终可见"
+      ],
+      "Labels": [
+        "Daily spread index · EUR/MWh · ‹bound: spread chart labels›; Reference annual toll fee · USD/MW/year · ‹bound: annual fee label›",
+        "每日价差指数·欧元／MWh · ‹bound: spread chart labels›；参考年度租赁费·美元／MW／年 · ‹bound: annual fee label›"
+      ],
+      "Caption": [
+        "Example: changing margin and fixed fee",
+        "示例：波动利润与固定租赁费"
+      ]
+    },
+    "de-10": {
+      "Question": [
+        "What remains exposed after signing a toll?",
+        "签下租赁合同后，哪些风险仍然存在？"
+      ],
+      "Copy": [
+        "The reference fee lasts ‹bound: secured years› years, then the model returns to merchant. Check who dispatches, who pays charging and network costs, and what reduces the fee.",
+        "参考租赁费锁定‹bound: secured years›年，随后模型回到市场化收入。要核查调度权归谁、充电和电网成本由谁承担，以及哪些情形会扣减租赁费。"
+      ],
+      "Meaning": [
+        "Certainty is limited by enforceability, counterparty, performance and tenor. A shorter actual toll exposes more of the holding period to merchant conditions.",
+        "确定性受到合同可执行性、对手方、履约和期限的限制。实际租赁期较短，会使持有期内更多时间暴露于市场化条件。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: an executed contract showing tenor, security, deductions and costs different from the reference.",
+        "证据尚可。会改变判断的证据：已签合同中的期限、担保、扣款和成本分担与参考假设不同。"
+      ],
+      "Controls": [
+        "During the term · After expiry · Contract checks",
+        "合同期内 · 到期之后 · 合同核查"
+      ],
+      "Labels": [
+        "Contractual fee · ‹bound: contract expiry label› · Merchant assumption · Counterparty · availability · deductions · dispatch rights · cost allocation",
+        "约定租赁费 · ‹bound: contract expiry label› · 市场化假设 · 对手方·可用率·扣款·调度权·成本分担"
+      ]
+    },
+    "de-11": {
+      "Question": [
+        "What is still open in the grid-fee draft?",
+        "电网费草案还有哪些未定事项？"
+      ],
+      "Copy": [
+        "Price the project's network exposure before buying. The draft dated ‹bound: H-DE-06 draft date› would charge standalone storage for agreed connection capacity. The final rate and transition treatment still need checking.",
+        "收购前，先明确项目的电网成本敞口。‹bound: H-DE-06 draft date›的草案拟按约定并网容量向独立储能收费。最终费率和过渡安排仍须核查。"
+      ],
+      "Meaning": [
+        "A new annual cost can weaken merchant value or contract economics depending on cost allocation. Transition protection must be evidenced on the actual project.",
+        "新增年度成本可能削弱市场化价值或合同经济性，影响取决于成本分担。实际项目的过渡保护安排必须有证据支持。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the final AgNes decision and written project-specific charging and transition treatment.",
+        "证据尚可。会改变判断的证据：AgNes最终决定，以及项目收费和过渡安排的书面确认。"
+      ],
+      "Controls": [
+        "Draft charge · Transition checks",
+        "草案收费 · 过渡安排核查"
+      ],
+      "Labels": [
+        "Agreed connection capacity · Final decision pending · Connection terms · investment decision · exemption evidence · dynamic charges · contract allocation",
+        "约定并网容量 · 待最终决定 · 并网条款·投资决定·豁免证据·动态收费·合同分担"
+      ]
+    },
+    "de-12": {
+      "Question": [
+        "What would weaken the call, and where do I check it?",
+        "什么会削弱判断，该到哪里核查？"
+      ],
+      "Copy": [
+        "Keep the live call: ‹bound: call›. Advance a contracted case only after pricing network costs, testing tighter spreads and checking the actual toll term. Continue into the investment case.",
+        "沿用当前结论：‹bound: call›。推进已落实合同的项目之前，要明确电网成本、检验价差收窄的影响，并核实实际租赁期限。接着查看投资方案。"
+      ],
+      "Meaning": [
+        "Fees, lower captured margins or less contract coverage can remove the reason to accept this reference valuation.",
+        "费用、实际捕获利润下降或合同保障减少，都可能使接受这一参考估值的理由不再成立。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a different live call, final network costs, narrower captured spreads or an executed toll with different protection.",
+        "证据尚可。会改变判断的证据：当前投资结论改变、电网成本落定、实际可捕获价差收窄，或已签租赁提供不同程度的保障。"
+      ],
+      "Controls": [
+        "Links to [Bankable case](/markets/germany#bankable) · [Revenue](/markets/germany#revenue) · [Execution](/markets/germany#execution) · [Downside](/markets/germany#downside). [Back to the play](#de-00--the-call--投资结论)",
+        "链接到[可融资方案](/markets/germany#bankable) · [收益拆解](/markets/germany#revenue) · [执行步骤](/markets/germany#execution) · [下行风险](/markets/germany#downside)。[返回方案卡](#de-00--the-call--投资结论)"
+      ],
+      "Labels": [
+        "Grid fees · Spread compression · Shorter toll",
+        "电网费 · 价差收窄 · 租赁期限缩短"
+      ]
+    }
+  }
+}

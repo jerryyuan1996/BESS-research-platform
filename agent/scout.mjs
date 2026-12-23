@@ -373,6 +373,6 @@ export function renderScoutReport(result){
   }
   const run = pass.rejected.filter(r => r.card === null);
   if (run.length) lines.push('', ...run.map(r => `The run as a whole was refused: ${r.why}`));
-  lines.push('', 'For each record marked CHECK: is the quotation on the page and does it say what the reason claims; is this the anchor line you would have picked; is the source what the list says it is. Then record the check with the scout-check command in docs/governance.md.');
+  lines.push('', 'For each record marked CHECK: is the quotation on the page and does it say what the reason claims; is this the anchor line you would have picked; is the source what the list says it is. Then record the check with the scout-check command in the original record (npm run decision:source -- docs/governance.md).');
   return lines.join('\n');
 }

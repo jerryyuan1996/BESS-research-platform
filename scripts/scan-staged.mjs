@@ -23,7 +23,7 @@
    Exit codes: 0 clean or nothing staged · 1 marker found · 2 could not scan.
    --------------------------------------------------------------------------- */
 import { execFileSync } from 'node:child_process';
-import { loadMarkers, scanText, REPO } from './lib/markers.mjs';
+import { loadMarkers, loadFingerprintKey, fingerprintOf, MARKER_FINGERPRINT, scanText, REPO } from './lib/markers.mjs';
 
 const git = (args, opts = {}) =>
   execFileSync('git', args, { cwd: REPO, maxBuffer: 1 << 28, ...opts });
@@ -87,6 +87,10 @@ function main(){
   let loaded;
   try {
     loaded = loadMarkers({ required: true });
+    const actual = fingerprintOf(loaded.markers, loadFingerprintKey({ required: true }).key);
+    if (actual.count !== MARKER_FINGERPRINT.count || actual.hmacSha256 !== MARKER_FINGERPRINT.hmacSha256) {
+      throw new Error('Confidential marker fingerprint mismatch.');
+    }
   } catch (err){
     console.error(`\n  confidentiality: ${err.message}\n`);
     /* Distinct from a marker hit. The commit is blocked either way, but "the
@@ -98,6 +102,10 @@ function main(){
 
   const paths = stagedPaths();
   if (paths.length === 0) process.exit(0);
+  if (paths.some(p => /^local-data\//i.test(p) || scanText(p, loaded.markers).length)) {
+    console.error('Commit blocked by a private path or a restricted filename.');
+    process.exit(1);
+  }
 
   const hits = [];
   const refused = [];
@@ -173,7 +181,7 @@ function main(){
     '  Move the content into local-data/, which is git-ignored, and unstage it:\n' +
     '      git restore --staged <path>\n\n' +
     '  Removing it at HEAD later is NOT enough once pushed — the object stays\n' +
-    '  reachable by SHA. See docs/data-policy.md.\n');
+    '  reachable by SHA. Run npm run decision:source -- docs/data-policy.md for the original record.\n');
   process.exit(1);
 }
 

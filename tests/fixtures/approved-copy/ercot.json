@@ -1,0 +1,450 @@
+{
+  "pages": {
+    "ercot-00": {
+      "Question": [
+        "What is the call here, and what would make it investable?",
+        "这里的投资判断是什么？怎样才值得投资？"
+      ],
+      "Copy": [
+        "The existing play card: ‹bound: call› · ‹bound: play› · ‹bound: card figures› · ‹bound: next action›. Beneath it: \"Fastest to connect, hardest to get paid. Even with a toll, the reference case falls short of the fund's target, so only a toll already signed at a known price can make a case.\"",
+        "沿用现有方案卡：‹bound: call› · ‹bound: play› · ‹bound: card figures› · ‹bound: next action›。卡片下方一行：“并网最快，回款最难。即便有租赁，参考情景仍达不到基金的目标回报；只有已经签署、价格明确的租赁，才可能让投资成立。”"
+      ],
+      "Marker": [
+        "The play's own marker, already on the card",
+        "沿用方案卡上该方案自身的证据标记"
+      ],
+      "Controls": [
+        "Start the story · Go to the investment case",
+        "开始阅读 · 前往投资方案"
+      ]
+    },
+    "ercot-01": {
+      "Question": [
+        "Which grid is this, and what sets it apart?",
+        "这是哪张电网？它有何与众不同？"
+      ],
+      "Copy": [
+        "ERCOT runs most of Texas as a grid of its own. It is not synchronously connected to the rest of the US grid: a few direct-current ties, ‹bound: DC tie capacity› in all, link it to its neighbours. Texas, through its Public Utility Commission, regulates ERCOT and its market.",
+        "ERCOT将得州大部分地区作为一张独立电网运行。它与美国其他电网没有同步连接，仅靠几条直流联络线与邻近电网相连，总容量为‹bound: DC tie capacity›。ERCOT及其市场由得州通过公用事业委员会监管。"
+      ],
+      "Meaning": [
+        "A grid with its own regulator could choose its own market design: pay only for energy and reserves, and connect new plants fast.",
+        "拥有自己监管机构的电网，可以自行选择市场设计：只为电能量和备用付费，并让新电源快速并网。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a new synchronous link to a neighbouring grid, or a change in who regulates ERCOT's wholesale market.",
+        "证据充分。会改变判断的证据：与邻近电网新建同步联络，或ERCOT批发市场的监管归属发生变化。"
+      ],
+      "Controls": [
+        "ERCOT's grid · Links to neighbours · Who sets the rules",
+        "ERCOT电网 · 与邻近电网的联络 · 谁制定规则"
+      ],
+      "Labels": [
+        "Texas · ERCOT's grid (schematic) · Direct-current tie · Southwest Power Pool · Mexico · Public Utility Commission of Texas",
+        "得克萨斯州 · ERCOT电网（示意） · 直流联络线 · 西南电力联营 · 墨西哥 · 得州公用事业委员会"
+      ]
+    },
+    "ercot-02": {
+      "Question": [
+        "How does a market without capacity payments pay for reliability?",
+        "没有容量付费的市场，如何为可靠性付费？"
+      ],
+      "Copy": [
+        "ERCOT pays for energy and reserves, not for capacity. Reliability is meant to be paid through scarcity prices, which rise when reserves run short, up to a cap of ‹bound: offer cap›. The regulator adopted a reliability credit in 2023, then decided on 19 December 2024 not to take it forward.",
+        "ERCOT为电能量和备用付费，不为容量付费。可靠性本应通过稀缺电价获得回报：备用不足时电价上升，上限为‹bound: offer cap›。监管机构曾于2023年通过一项可靠性信用机制，又于2024年12月19日决定不再推进。"
+      ],
+      "Meaning": [
+        "Nothing in this market pays the play's battery for being available; it earns only when it sells energy or reserves.",
+        "这个市场不会因本方案的电池“随时可用”而付钱；它只有在出售电能量或备用时才有收入。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: the regulator adopting a capacity or reliability payment that a battery can earn.",
+        "证据充分。会改变判断的证据：监管机构推出电池能够获得的容量或可靠性付费。"
+      ],
+      "Controls": [
+        "Select a node · Constraint · Choice · What remains · Effect today",
+        "选择节点 · 约束 · 选择 · 遗留 · 今日影响"
+      ]
+    },
+    "ercot-03": {
+      "Question": [
+        "Why could so many batteries connect so quickly?",
+        "为什么这么多电池能这么快并网？"
+      ],
+      "Copy": [
+        "ERCOT lets a new plant connect without first paying for wider network upgrades, then manages congestion by redispatching or curtailing it. Its requests reached a signed interconnection agreement in ‹bound: ERCOT months to agreement› on average, faster than comparable requests elsewhere in the US.",
+        "ERCOT允许新电源在无需先承担更大范围电网升级费用的情况下并网，之后再通过再调度或限电管理阻塞。平均而言，其并网申请在‹bound: ERCOT months to agreement›内即可签署并网协议，快于美国其他地区的同类申请。"
+      ],
+      "Meaning": [
+        "Fast connection gets the play's battery to market sooner, and every competitor too.",
+        "快速并网让本方案的电池更早进入市场，也让每一个竞争者同样如此。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: ERCOT's interconnection rules read at source, or queue data showing its timelines lengthening.",
+        "证据尚可。会改变判断的证据：直接核读ERCOT的并网规则，或排队数据显示其并网周期变长。"
+      ],
+      "Controls": [
+        "ERCOT · Elsewhere in the US",
+        "ERCOT · 美国其他地区"
+      ],
+      "Labels": [
+        "Connect, then manage congestion · Upgrade first, then connect · Curtailed when congested · Schematic",
+        "先并网，再管理阻塞 · 先升级，后并网 · 阻塞时限电 · 示意"
+      ]
+    },
+    "ercot-04": {
+      "Question": [
+        "Where did the first batteries earn their money?",
+        "第一批电池靠什么赚钱？"
+      ],
+      "Copy": [
+        "After Winter Storm Uri, ERCOT adopted a more cautious operating posture and increased reserve procurement. ECRS added another product. These changes expanded opportunities that batteries could compete for; the market monitor reports that reserves accounted for much of their early income.",
+        "Uri冬季风暴之后，ERCOT采用更审慎的运行方式并增加备用采购，ECRS又新增了一项产品。这些变化扩大了电池可以争取的收入机会；市场监测报告指出，备用占早期电池收入的较大部分。"
+      ],
+      "Meaning": [
+        "Reserve purchases, battery entry and other market changes jointly shaped the opportunity.",
+        "备用采购、电池进入及其他市场变化共同塑造了这项机会。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the operator’s procurement records or a different explanation supported by the market monitor.",
+        "证据尚可。会改变判断的证据：运营商采购记录，或市场监测报告支持的其他解释。"
+      ],
+      "Controls": [
+        "The storm · A new reserve · Who supplied it",
+        "寒潮 · 新增备用 · 由谁提供"
+      ],
+      "Labels": [
+        "Outages · Reserves bought · Batteries · Gas plants · Schematic",
+        "停电 · 采购的备用 · 电池 · 燃气电厂 · 示意"
+      ]
+    },
+    "ercot-05": {
+      "Question": [
+        "How fast did batteries arrive?",
+        "电池来得有多快？"
+      ],
+      "Copy": [
+        "Battery capacity on ERCOT's grid grew from ‹bound: battery MW start› at the end of 2021 to ‹bound: battery MW latest› at the end of 2025, while average duration rose to ‹bound: fleet average duration›. Nothing in the market capped how many could enter.",
+        "ERCOT电网的电池装机，从2021年底的‹bound: battery MW start›增至2025年底的‹bound: battery MW latest›，平均时长升至‹bound: fleet average duration›。市场中没有任何机制限制进入的数量。"
+      ],
+      "Meaning": [
+        "Every new battery competes with the play's battery for the same reserves and the same price spreads.",
+        "每一个新电池，都在与本方案的电池争夺同样的备用和同样的价差。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: ERCOT's own installed-capacity series differing materially from the market monitor's year-end figures.",
+        "证据充分。会改变判断的证据：ERCOT自身的装机序列与市场监测机构的年末数据存在实质差异。"
+      ],
+      "Controls": [
+        "2021 · 2022 · 2023 · 2024 · 2025",
+        "2021 · 2022 · 2023 · 2024 · 2025"
+      ],
+      "Labels": [
+        "Installed battery power · MW · End of year · Schematic, not to scale",
+        "电池装机功率 · MW · 年末 · 示意，未按比例"
+      ]
+    },
+    "ercot-06": {
+      "Question": [
+        "What happened to reserve prices as batteries arrived?",
+        "电池大量进入后，备用价格发生了什么？"
+      ],
+      "Copy": [
+        "They fell steeply. From 2023 to 2025 the average price of responsive reserve fell from ‹bound: RRS price 2023› to ‹bound: RRS price 2025›, and every other reserve product fell too. ERCOT's market monitor puts it plainly: as batteries flooded these markets, prices fell. Revenue per kilowatt of battery fell by ‹bound: revenue per kW change› in 2025 alone.",
+        "大幅下跌。2023年至2025年，响应备用的年均价格从‹bound: RRS price 2023›降至‹bound: RRS price 2025›，其他各类备用的价格也都下跌。ERCOT的市场监测机构说得很直白：电池涌入这些市场，价格随之下跌。仅2025年，每千瓦电池的收入就下降了‹bound: revenue per kW change›。"
+      ],
+      "Meaning": [
+        "The reserve income that paid the first batteries cannot carry the play's case.",
+        "曾为第一批电池带来收入的备用，已不能支撑本方案的投资逻辑。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: ERCOT buying materially more reserves, or the market monitor revising its price table.",
+        "证据充分。会改变判断的证据：ERCOT大幅增加备用采购量，或市场监测机构修订其价格表。"
+      ],
+      "Controls": [
+        "Responsive reserve · ECRS · Regulation up · Regulation down · Non-spinning reserve · How measured",
+        "响应备用 · ECRS · 上调调频 · 下调调频 · 非旋转备用 · 如何计算"
+      ],
+      "Labels": [
+        "Installed battery power · MW · Average day-ahead reserve price · $ per MW per hour · 2021 off scale: Winter Storm Uri",
+        "电池装机功率 · MW · 日前备用年均价格 · 美元/MW/小时 · 2021年超出刻度：Uri冬季风暴"
+      ],
+      "Caption": [
+        "Annual averages of day-ahead clearing prices. Source: Independent Market Monitor for ERCOT, 2025 State of the Market Report, Figure 25.",
+        "日前出清价格年均值。来源：ERCOT独立市场监测机构《2025 State of the Market Report》图25。"
+      ]
+    },
+    "ercot-07": {
+      "Question": [
+        "Does this market still pay for scarcity?",
+        "这个市场还会为稀缺付费吗？"
+      ],
+      "Copy": [
+        "Rarely. With more batteries and solar and little extra peak demand, reserves stayed ample. In 2025 scarcity pricing was active for only ‹bound: ORDC hours› and added ‹bound: ORDC adder› to the average real-time price, the least since it began in 2014. A tight year can still bring high prices, but no one can say when.",
+        "很少了。电池和光伏增加，而峰值负荷增长有限，备用一直充裕。2025年，稀缺定价仅在‹bound: ORDC hours›内生效，使实时均价仅增加‹bound: ORDC adder›，为2014年启用以来最低。偏紧的年份仍可能带来高价，但无人能预知何时出现。"
+      ],
+      "Meaning": [
+        "Scarcity revenue is real but rare and unpredictable, so it cannot be underwritten; that is why the play needs a contracted fee.",
+        "稀缺收益确实存在，但罕见且难以预测，无法作为承销依据；这正是本方案需要合同固定费用的原因。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a run of tight years, from extreme weather or fast load growth, that brings scarcity pricing back.",
+        "证据充分。会改变判断的证据：极端天气或负荷快速增长带来连续偏紧的年份，使稀缺定价重新频繁出现。"
+      ],
+      "Controls": [
+        "A recent year · A tight year (Example)",
+        "近期年份 · 偏紧年份（示例）"
+      ],
+      "Labels": [
+        "Reserves · Scarcity price · Example",
+        "备用 · 稀缺电价 · 示例"
+      ]
+    },
+    "ercot-08": {
+      "Question": [
+        "What can a ‹bound: play duration›-hour battery sell here?",
+        "‹bound: play duration›小时电池在这里能卖什么？"
+      ],
+      "Copy": [
+        "It can charge when solar floods the middle of the day and discharge into the morning and evening ramps, or hold its power ready as a reserve. Each upward reserve requires the battery to keep energy behind its offer: ‹bound: reserve duration rules›. The same megawatts cannot be sold twice.",
+        "它可以在中午光伏大发时充电，在早晚负荷爬坡时放电；也可以把功率作为备用保持待命。每种上调备用都要求电池为其报价预留电量：‹bound: reserve duration rules›。同样的兆瓦不能卖两次。"
+      ],
+      "Meaning": [
+        "The play's battery earns from moving energy and from reserves, and other batteries keep entering both.",
+        "本方案的电池靠转移电能和提供备用赚钱，而这两个市场都在不断涌入其他电池。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: ERCOT changing the reserve duration rules, or tested limits for the actual battery.",
+        "证据尚可。会改变判断的证据：ERCOT调整备用时长规则，或实际电池的测试限制。"
+      ],
+      "Controls": [
+        "Move energy · Hold a reserve · Reset example",
+        "转移电能 · 保持备用 · 重置示例"
+      ],
+      "Labels": [
+        "Charge at midday · Discharge on the ramps · Energy held for the reserve · Example: 100 MW battery",
+        "中午充电 · 爬坡时放电 · 为备用预留的电量 · 示例：100MW电池"
+      ]
+    },
+    "ercot-09": {
+      "Question": [
+        "Why a toll, and why ‹bound: play duration› hours?",
+        "为什么选择租赁，为什么是‹bound: play duration›小时？"
+      ],
+      "Copy": [
+        "In the platform's design test, a toll at ‹bound: play duration› hours loses the least value of any priced design. Selling at market prices loses more at every duration, and more the longer the battery. Tolls at other durations are not priced. ‹bound: play duration› hours is also close to what ERCOT's fleet builds.",
+        "在本平台的设计测试中，‹bound: play duration›小时的租赁方案在所有已定价设计中价值损失最小。按市场价格运营，在每个时长下损失都更大，且时长越长损失越大。其他时长的租赁尚未定价。‹bound: play duration›小时也接近ERCOT机组的实际建设时长。"
+      ],
+      "Meaning": [
+        "The toll is chosen because it loses the least, not because it clears the fund's target.",
+        "选择租赁是因为它损失最小，而不是因为它达到了基金的目标回报。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a lower battery cost, or a toll priced at another duration, that moves the design grid's best cell.",
+        "证据尚可。会改变判断的证据：电池成本下降，或其他时长的租赁获得定价，使设计表的最优单元改变。"
+      ],
+      "Controls": [
+        "Current play · Merchant at each duration · Open the design grid",
+        "当前方案 · 各时长市场化方案 · 查看设计表"
+      ],
+      "Labels": [
+        "Toll · Merchant · Not priced · Least value lost",
+        "租赁 · 市场化 · 未定价 · 价值损失最小"
+      ]
+    },
+    "ercot-10": {
+      "Question": [
+        "Who pays a battery in ERCOT, and for what?",
+        "在ERCOT，谁为电池付费？为什么付费？"
+      ],
+      "Copy": [
+        "ERCOT's market pays for energy delivered and for reserves held ready, and load-serving entities bear the cost of reserves. Nobody pays for capacity. A toll replaces all of this with one private contract: a counterparty pays a fixed fee and takes the battery's market revenue.",
+        "ERCOT市场为送出的电能量和保持待命的备用付费，备用成本由售电主体承担。没有人为容量付费。租赁以一份私人合同取代上述全部收入：交易对手支付固定费用，并取得电池的市场收入。"
+      ],
+      "Meaning": [
+        "During a toll, the owner's revenue depends on the fee and the counterparty, not on market prices.",
+        "在租赁期内，业主收入取决于租赁费和交易对手，而不是市场价格。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: an executed toll's terms: dispatch rights, deductions, who pays for charging, and termination.",
+        "证据尚可。会改变判断的证据：已签租赁的条款，包括调度权、扣款、充电成本由谁承担及终止条件。"
+      ],
+      "Controls": [
+        "Energy · Reserves · Capacity · Toll",
+        "电能量 · 备用 · 容量 · 租赁"
+      ],
+      "Labels": [
+        "Paid per MWh delivered · Paid per MW held ready, per hour · No capacity payment · Fixed fee from a counterparty",
+        "按送出的MWh付费 · 按待命MW、按小时付费 · 无容量付费 · 交易对手支付的固定费用"
+      ]
+    },
+    "ercot-11": {
+      "Question": [
+        "What must be true before this play is worth buying?",
+        "这个方案要满足什么条件，才值得买入？"
+      ],
+      "Copy": [
+        "The model assumes a toll that fixes ‹bound: secured share› of first-year revenue for ‹bound: secured tenor› years, then market revenue. That toll is an assumption: no price for any toll in ERCOT has been made public. Even with it, the reference case returns ‹bound: hold IRR› all-equity, ‹bound: margin to target›. Only a toll already signed, at a price that can be read and tested, can make the case.",
+        "模型假设一份租赁锁定首年收入的‹bound: secured share›，期限‹bound: secured tenor›年，此后回到市场收入。这份租赁只是假设：ERCOT市场尚无任何租赁价格公开。即便有了它，参考情景的全股权回报也只有‹bound: hold IRR›，‹bound: margin to target›。只有已经签署、价格可以读取并检验的租赁，才可能让投资成立。"
+      ],
+      "Meaning": [
+        "The executed toll's price, not the market's growth, decides whether this play can reach the fund's target.",
+        "决定本方案能否达到基金目标的，是已签租赁的价格，而不是市场的增长。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: an executed toll's price and full terms, including tenor, indexation, availability deductions and counterparty credit.",
+        "证据尚可。会改变判断的证据：已签租赁的价格与完整条款，包括期限、指数化、可用率扣款及交易对手信用。"
+      ],
+      "Controls": [
+        "During the toll · After expiry · Contract checks",
+        "租赁期内 · 到期以后 · 合同核查"
+      ],
+      "Labels": [
+        "Modelled toll (assumption) · Price not disclosed · Market revenue after expiry · Counterparty · Tenor · Indexation · Availability deductions · Dispatch rights",
+        "模型租赁（假设） · 价格未披露 · 到期后的市场收入 · 交易对手 · 期限 · 指数化 · 可用率扣款 · 调度权"
+      ]
+    },
+    "ercot-12": {
+      "Question": [
+        "What would make this play less attractive, and what should I read next?",
+        "什么会让这个方案失去吸引力？下一步该读什么？"
+      ],
+      "Copy": [
+        "More batteries, lower reserve prices, a weaker or shorter toll, and rules that cut how much reserve ERCOT buys can all weaken it. Faster load growth, mostly data centres, is what could tighten the market again; today it is a queue, not committed demand. Next: ‹bound: next action›",
+        "更多电池、更低的备用价格、更弱或更短的租赁，以及削减ERCOT备用采购量的规则，都可能削弱本方案。负荷加速增长（主要来自数据中心）可能使市场重新趋紧；但目前它只是排队申请，并非已确定的需求。下一步：‹bound: next action›"
+      ],
+      "Meaning": [
+        "The toll's price and term decide the case; adequacy reports describe the market behind it, not its price.",
+        "决定方案的是租赁的价格和期限；资源充裕度报告描述的是其背后的市场，而不是租赁价格。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: ERCOT's next adequacy outlook, due on ‹bound: next event date›; the regulator's decision on next year's reserve quantities; or an executed toll.",
+        "证据尚可。会改变判断的证据：预计于‹bound: next event date›发布的ERCOT下一期资源充裕度月报、监管机构对下一年度备用采购量的决定，或已签署的租赁。"
+      ],
+      "Controls": [
+        "More batteries · Reserve rules · Toll terms · Load growth · Ownership check · Bankable case · Revenue · Execution · Downside",
+        "更多电池 · 备用规则 · 租赁条款 · 负荷增长 · 所有权检查 · 可融资方案 · 收益拆解 · 执行步骤 · 下行风险"
+      ]
+    }
+  },
+  "history": {
+    "ercot-02": [
+      {
+        "constraint": [
+          "A market without capacity payments had to pay enough in tight hours to keep and attract plants.",
+          "没有容量付费的市场，必须在供应紧张时付出足够高的价格，才能留住并吸引电厂。"
+        ],
+        "choice": [
+          "Add a price adder that rises automatically as operating reserves fall.",
+          "引入随运行备用下降而自动上升的价格加价。"
+        ],
+        "remains": [
+          "Scarcity is priced inside energy and reserve prices; since December 2025, through reserve demand curves.",
+          "稀缺性计入电能量与备用价格；自2025年12月起改由备用需求曲线定价。"
+        ],
+        "effect": [
+          "A battery earns scarcity value only in the hours when reserves run short.",
+          "电池只有在备用短缺的时段才能获得稀缺价值。"
+        ]
+      },
+      {
+        "constraint": [
+          "Extreme cold cut supply as demand soared, and ERCOT ordered outages for days.",
+          "极寒天气使供给锐减而需求激增，ERCOT连续数日下令停电。"
+        ],
+        "choice": [
+          "Run the grid more cautiously, with far more reserves held ready.",
+          "以更审慎的方式运行电网，保持多得多的备用待命。"
+        ],
+        "remains": [
+          "Larger reserve purchases.",
+          "更大规模的备用采购。"
+        ],
+        "effect": [
+          "Larger reserve purchases expanded an opportunity batteries could compete for.",
+          "备用采购扩大了电池可以争取的收入机会。"
+        ]
+      },
+      {
+        "constraint": [
+          "After the storm, the regulator found the old cap a liability for market participants and customers.",
+          "寒潮之后，监管机构认为原有上限已成为市场参与者和用户的负担。"
+        ],
+        "choice": [
+          "Lower the offer cap from ‹bound: old offer cap› to ‹bound: offer cap›, from 2022, and keep the market's design.",
+          "将报价上限由‹bound: old offer cap›降至‹bound: offer cap›，自2022年起执行，并保留市场设计。"
+        ],
+        "remains": [
+          "The lower cap.",
+          "较低的上限。"
+        ],
+        "effect": [
+          "Scarcity hours pay less than they once could.",
+          "稀缺时段的收益上限低于从前。"
+        ]
+      },
+      {
+        "constraint": [
+          "After the storm, pressure to pay for supply that can run on demand.",
+          "寒潮之后，各方要求为可按需出力的电源付费。"
+        ],
+        "choice": [
+          "Adopt a performance credit mechanism in January 2023 and wait for the legislature; on 19 December 2024, adopt staff's recommendation not to take it forward.",
+          "2023年1月通过绩效信用机制并等待州议会审议；2024年12月19日采纳工作人员建议，不再推进。"
+        ],
+        "remains": [
+          "No capacity payment.",
+          "没有容量付费。"
+        ],
+        "effect": [
+          "A battery earns from energy, reserves or a private contract.",
+          "电池的收入来自电能量、备用或私人合同。"
+        ]
+      },
+      {
+        "constraint": [
+          "ERCOT wanted more reserve that can restore frequency within ten minutes.",
+          "ERCOT需要更多能在十分钟内恢复频率的备用。"
+        ],
+        "choice": [
+          "Add the ERCOT Contingency Reserve Service, almost doubling the ten-minute reserves bought.",
+          "新增ERCOT应急备用服务（ECRS），十分钟备用采购量几乎翻倍。"
+        ],
+        "remains": [
+          "A larger reserve market.",
+          "更大的备用市场。"
+        ],
+        "effect": [
+          "Its prices were high at first, then fell as batteries crowded in.",
+          "其价格起初很高，随电池大量涌入而回落。"
+        ]
+      },
+      {
+        "constraint": [
+          "Reserves were bought only a day ahead.",
+          "备用原先只在日前市场采购。"
+        ],
+        "choice": [
+          "Buy energy and reserves together every five minutes, and shorten the energy a battery must hold behind some reserves.",
+          "每五分钟同时采购电能量与备用，并缩短部分备用要求电池预留电量的时长。"
+        ],
+        "remains": [
+          "More resources can offer each reserve.",
+          "每种备用都有更多资源可以报价。"
+        ],
+        "effect": [
+          "Better dispatch for one battery; more competition for the same reserve.",
+          "单个电池调度更灵活，同一份备用的竞争更激烈。"
+        ]
+      }
+    ]
+  },
+  "amendments": [
+    "Public monitoring reports rapid battery growth. The installed-capacity series is awaiting source verification; the picture is an unscaled Example.",
+    "公开监测报告记载电池装机快速增长。装机序列仍待来源核验；图中展示未按比例绘制的示例。",
+    "The market monitor reports that reserve prices fell as batteries entered. The price series is awaiting publication clearance; the picture is an unscaled Example. Prices are not captured revenue.",
+    "市场监测报告记载，随着电池进入，备用价格下跌。价格序列仍待确认发布权限；图中展示未按比例绘制的示例。价格不等于实际取得的收入。",
+    "The reference case assumes a toll covering ‹bound: secured share› of first-year revenue for ‹bound: secured tenor› years, followed by merchant revenue. These are model assumptions; no executed toll or toll price has been verified for this reference investment. Even with that assumption, its all-equity return is ‹bound: hold IRR›, ‹bound: margin to target›. Only an executed agreement with a readable price, full terms and acceptable counterparty credit can be underwritten.",
+    "参考情景假设一份租赁，覆盖首年收入的‹bound: secured share›，期限为‹bound: secured tenor›年，此后转为市场化收入。这些都是模型假设；本参考投资尚未核验已签租赁及其价格。即便采用这一假设，其全股权回报仍为‹bound: hold IRR›，‹bound: margin to target›。只有价格可读取、条款完整且交易对手信用可接受的已签协议，才可用于投资承销。"
+  ]
+}
