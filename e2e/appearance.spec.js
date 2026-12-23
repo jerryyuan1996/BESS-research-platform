@@ -53,14 +53,18 @@ test('the embedded simulator and its close button follow the chosen theme', asyn
   await page.locator('a.storage-open').first().click();
   const close=page.locator('.storage-back button');
   const sim=page.frameLocator('.storage-dialog iframe');
-  await sim.locator('#nav [data-val="1"]').click();
-  const band=sim.locator('.single rect');
+  await sim.locator('#contract-link').click();
+  const panel=sim.locator('#contracts');
+  await expect(panel).toBeVisible();
   for(const mode of ['dark','light']){
     if(mode==='light') await sim.locator('.appearance-switch').click();
     await expect(sim.locator('html')).toHaveAttribute('data-theme',mode);
     await expect(page.locator('html')).toHaveAttribute('data-theme',mode);
     await expect(close).toHaveCSS('color',await page.locator('.storage-back').evaluate(h=>getComputedStyle(h).color));
-    await expect.poll(()=>band.evaluate(e=>Number(getComputedStyle(e).fill.match(/\d+/)[0])>170)).toBe(mode==='light');
+    await expect.poll(()=>panel.evaluate(e=>{
+      const light=value=>value.match(/[\d.]+/g).slice(0,3).map(Number).reduce((sum,c)=>sum+c,0)>384;
+      return [light(getComputedStyle(e).backgroundColor),light(getComputedStyle(e.querySelector('h2')).color)];
+    })).toEqual([mode==='light',mode==='dark']);
   }
   await close.click();
   await expect(page.locator('.storage-dialog')).toHaveCount(0);
