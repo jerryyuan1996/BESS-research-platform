@@ -1,33 +1,3 @@
-.pin.atlas-sky,
-.pin.atlas-ink,
-.atlas-ink canvas,
-.atlas-sky canvas {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	transform: none;
-	pointer-events: none;
-}
-.atlas-desks {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 5px 16px;
-	margin-top: 12px;
-}
-.atlas-desks span {
-	font-size: var(--fs-sm);
-	color: var(--muted);
-}
-.atlas-desks button {
-	color: var(--gold);
-	font-size: var(--fs-sm);
-	min-height: 32px;
-}
-.atlas-desks button:hover {
-	text-decoration: underline;
-}
 /* The market-specific desk shares the chart, scene and keyboard controls
    with the product library. Its selector stays ahead of the decision. */
 #labmenu.local-menu,
@@ -103,14 +73,13 @@
 .local-menu + .heading #pain {
 	max-width: 970px;
 }
-body[data-tab='3']:has(.local-menu) .outcome {
+body[data-tab='markets']:has(.local-menu) .outcome {
 	background: linear-gradient(100deg, var(--inset), var(--sheet));
 }
-body[data-tab='3']:has(.local-menu) .outcome:has(.neg) {
+body[data-tab='markets']:has(.local-menu) .outcome:has(.neg) {
 	background: var(--warm);
 }
-body[data-tab='3'] #stage:not(.flat):after,
-body[data-tab='0'] #stage:not(.flat):after {
+body[data-tab='markets'] #stage:not(.flat):after {
 	content: '';
 	position: absolute;
 	pointer-events: none;
@@ -232,6 +201,6 @@ body[data-tab='0'] #stage:not(.flat):after {
 	}
 }
 
-:root[data-theme=light] body:is([data-tab="0"],[data-tab="3"]) #stage:not(.flat)::after {
-	background: radial-gradient(ellipse at 48% 51%,transparent 42%,#eaf0f64a 69%,var(--inset) 100%);
+:root[data-theme='light'] body[data-tab='markets'] #stage:not(.flat)::after {
+	background: radial-gradient(ellipse at 48% 51%, transparent 42%, #eaf0f64a 69%, var(--inset) 100%);
 }

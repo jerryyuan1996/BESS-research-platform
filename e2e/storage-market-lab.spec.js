@@ -5,7 +5,13 @@ test('contract simulations isolate index basis, partial coverage and floor payme
 	await page.goto('/storage.html?market=gb&lang=zh');
 	await expect(page.locator('[data-action="mode"], #chart, .flatlab')).toHaveCount(0);
 	await page.locator('#contract-link').click();
-	await expect(page.locator('[data-contract]')).toHaveCount(6);
+	await expect(page.locator('main > section')).toHaveCount(2);
+	await expect(page.locator('#nav button')).toHaveCount(2);
+	await expect(page.locator('#trading')).toBeHidden();
+	await expect(page.locator('[data-contract]')).toHaveCount(3);
+	await expect(page.locator('#payoff svg')).toBeVisible();
+	await expect(page.locator('#comparison tbody tr')).toHaveCount(6);
+	await expect(page.locator('.deal-source a')).toHaveAttribute('href', /^https:\/\/www.edfenergy.com\//);
 	await expect(page.locator('[data-contract="floor"]')).toHaveAttribute('aria-pressed', 'true');
 	await page.locator('[data-preset="1"]').click();
 	await expect(page.locator('#owner-receipt')).toHaveText('40');
@@ -19,7 +25,7 @@ test('contract simulations isolate index basis, partial coverage and floor payme
 	await expect(page.locator('#contract-info')).toContainText('Bankability');
 	await page.locator('[data-field="coverage"]').press('Home');
 	await expect(page.locator('#owner-receipt')).toHaveText('30');
-	await page.locator('#desk').selectOption('nem');
+	await page.locator('#contract-market').selectOption('nem');
 	await expect(page.locator('[data-contract="virtual"]')).toHaveAttribute('aria-pressed', 'true');
 	await expect(page.locator('.contract-local')).toContainText('Western Downs');
 	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
@@ -60,7 +66,7 @@ test('study a payment from home without fetching 3D on the investment page', asy
 	await page.reload();
 	await expect(page.locator('#title')).toContainText('factory');
 	await page.locator('#ideas').click();
-	await expect(page.locator('dialog .matrix button')).toHaveCount(11);
+	await expect(page.locator('dialog .matrix button')).toHaveCount(10);
 	await page.keyboard.press('Escape');
 	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 	await page.locator('#home').click();
@@ -106,8 +112,8 @@ test('each market opens a local dispatch case with a working return path and exp
 	await page.goto('/storage.html?market=wa');
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 	const picker = page.locator('#desk');
-	await expect(picker.locator('option')).toHaveCount(22);
-	const keys = await picker.locator('option').evaluateAll((options) => options.map((e) => e.value));
+	await expect(picker.locator('option')).toHaveCount(23);
+	const keys = await picker.locator('option:not([value=""])').evaluateAll((options) => options.map((e) => e.value));
 	for (const id of keys) {
 		await picker.selectOption(id);
 		await expect(picker).toHaveValue(id);
@@ -132,4 +138,60 @@ test('each market opens a local dispatch case with a working return path and exp
 	await expect(page.locator('#title')).not.toBeEmpty();
 	await expect(page.locator('#crumb')).toContainText('Finland');
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('local disclosures gate direct links, the index and all 22 financial market screens', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	const errors = [];
+	page.on('pageerror', (e) => errors.push(e.message));
+	await page.goto('/storage.html?tab=contracts&market=wa&contract=index&lang=zh');
+	await expect(page.locator('.case-gap')).toContainText('暂无已核实');
+	await expect(page.locator('[data-contract], #payoff, [data-field]')).toHaveCount(0);
+	await page.locator('.case-gap button').click();
+	await page.locator('dialog [data-disclosure]').filter({ hasText: 'SSE × Statkraft' }).click();
+	await expect(page.locator('#contract-market')).toHaveValue('gb');
+	await expect(page.locator('[data-contract="index"]')).toHaveAttribute('aria-pressed', 'true');
+	await page.locator('[data-preset="2"]').click();
+	await page.locator('[data-field="coverage"]').press('ArrowLeft');
+	await page.reload();
+	await expect(page.locator('#owner-receipt')).toHaveText('−8');
+	await expect(page.locator('#payoff svg')).toHaveAccessibleName(/−8/);
+	await page.locator('#payoff').click({ position: { x: 38, y: 50 } });
+	await expect(page.locator('[data-field="index"]')).toHaveValue('-30');
+	await expect(page.locator('#owner-receipt')).toHaveText('106');
+	const markets = page.locator('#contract-market');
+	const options = await markets
+		.locator('option')
+		.evaluateAll((opts) => opts.map((o) => ({ id: o.value, count: Number(o.textContent.split(' · ').at(-1)) || 0 })));
+	expect(options).toHaveLength(22);
+	for (const { id, count } of options) {
+		await markets.selectOption(id);
+		await expect(page.locator('[data-contract]')).toHaveCount(count);
+		await expect(page.locator('#payoff svg')).toHaveCount(count ? 1 : 0);
+		for (const button of await page.locator('[data-contract]').all()) {
+			await button.click();
+			await expect(page.locator('.deal-source a')).toHaveAttribute('href', /^https:\/\//);
+			await expect(page.locator('#payoff svg')).not.toHaveAccessibleName(/NaN|undefined/);
+		}
+		expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+	}
+	await markets.selectOption('jp_kyushu');
+	await expect(page.locator('.deal-source')).toContainText('Ashiya');
+	await page.locator('#trading-link').click();
+	await expect(page.locator('#desk')).toHaveValue('jp_kyushu');
+	await expect(page.locator('#contracts')).toBeHidden();
+	expect(errors).toEqual([]);
+});
+
+test('legacy tolling links open the German financial lesson without rendering a trading case', async ({ page }) => {
+	await page.goto('/storage.html?product=de-tolling&lang=en');
+	await expect(page.locator('[data-contract="toll"]')).toHaveAttribute('aria-pressed', 'true');
+	await expect(page.locator('#contract-market')).toHaveValue('de');
+	await expect(page.locator('#trading')).toBeHidden();
+	await page.locator('[data-preset="4"]').click();
+	await expect(page.locator('#owner-receipt')).toHaveText('50');
+	await expect(page.locator('#partner-result')).toHaveText('−70');
+	await page.locator('#trading-link').click();
+	await expect(page.locator('#desk')).toHaveValue('de');
+	await expect(page.locator('#labmenu [data-action="product"]')).toHaveCount(1);
 });

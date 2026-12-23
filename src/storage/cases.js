@@ -1,5 +1,5 @@
-import { sample } from './sample.js';
-const d = sample.raw;
+import archive from './replay-2026-11.json' with { type: 'json' };
+const d = archive.raw;
 // Comparisons need exact values, including zero and unavailable cases.
 // Keep the original display precision and currency conventions.
 const amount = (n, format = T) => ({ amount: n, value: n === null ? '—' : format(n) });
@@ -9,7 +9,7 @@ const a = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 const pad = (n) => String(n).padStart(2, '0');
 const time = (m) => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
 const top = (p, unit = 'MW') => T(Math.abs(p)) + ' ' + unit;
-export const choices = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1];
+export const choices = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0];
 export const productNames = (t) => [
 	t('实时现货', 'Real time'),
 	t('日前竞价', 'Day ahead'),
@@ -21,14 +21,13 @@ export const productNames = (t) => [
 	t('局部拥堵', 'Congestion'),
 	t('顶峰容量', 'Capacity'),
 	t('用户削峰', 'Peak bill'),
-	t('调度权', 'Tolling'),
 ];
-export const places = ['AU', 'JP', 'DE', 'FI', 'GB', 'FI', 'GB', 'GB', 'CN', 'US', 'DE'];
+export const places = ['AU', 'JP', 'DE', 'FI', 'GB', 'FI', 'GB', 'GB', 'CN', 'US'];
 export const groups = (t) => [
-	[t('电能量', 'Energy'), [0, 1, 2]],
-	[t('调频与备用', 'Reserves'), [3, 4, 5]],
-	[t('电网与用户', 'Grid & load'), [6, 7, 8, 9]],
-	[t('商业合同', 'Contract'), [10]],
+	[t('批发套利', 'Wholesale arbitrage'), [0, 1, 2]],
+	[t('辅助服务', 'Ancillary services'), [4, 6]],
+	[t('备用市场', 'Reserve markets'), [3, 5]],
+	[t('电网与用户', 'Grid & load'), [7, 8, 9]],
 ];
 export function example(id, k, t) {
 	const fixed = t('教学假设', 'Illustration'),
@@ -845,78 +844,5 @@ export function example(id, k, t) {
 			finding: 5,
 		};
 	}
-	const net = [30, 60, 90][k],
-		toll = 50,
-		res = net - toll;
-	return {
-		where: t('德国 · 固定费调度权合同', 'Germany · Fixed-fee tolling'),
-		basis: t('合同示意 · 非实际报价', 'Illustration · no quoted terms'),
-		title: t('业主收固定费，交易商承担市场盈亏', 'The owner collects a fixed fee. The trader takes the market risk.'),
-		pain: t(
-			'交易商想把可调功率放进自己的交易组合。固定费买到的是约定范围内的商业调度权，业主仍需保证设备可用。',
-			'A trader wants flexible power in its portfolio. A fee buys commercial dispatch rights within agreed limits. The owner must keep the asset available.',
-		),
-		selection: t('付费前交易净值 · €/kW/年', 'Market value before the fee · €/kW/yr'),
-		options: [t('低 · 30', 'Low · 30'), t('中 · 60', 'Mid · 60'), t('高 · 90', 'High · 90')],
-		start: net / 5,
-		plot: basis(
-			a(21, (i) => i * 5 - toll),
-			'€/kW/y',
-			t('交易商付费后留存', 'Trader residual after fee'),
-			a(21, (i) => T(i * 5)),
-			{
-				second: a(21, () => toll),
-				axis: [0, 5, 10, 15, 20],
-				fixed: true,
-				tag: t('业主固定费', 'owner fee'),
-				lo: -50,
-				hi: 65,
-			},
-		),
-		frame: (i) =>
-			snap(0, t('合同期内', 'Contract'), {
-				read: t('商业调度权', 'Dispatch rights'),
-
-				station: t('业主保可用', 'Availability'),
-				end: t('电力市场', 'Markets'),
-				power: t('按约定调度', 'Contract limits'),
-			}),
-		steps: [],
-		metric: t('交易商付费后留存', 'Trader residual'),
-		...amount(res, (v) => (v > 0 ? '+' : '') + T(v)),
-		unit: '€/kW/y',
-		bad: res < 0,
-		formula: t(`交易净值 ${net} − 固定费 ${toll} = ${res}`, `Market value ${net} − toll ${toll} = ${res}`),
-		takeaway: t(
-			'三种情景下，合规业主都收 50 €/kW/年。交易商承担下行，也保留超额收益。',
-			'The compliant owner receives €50/kW/year in every case. The trader retains upside and bears downside.',
-		),
-		account: { net, toll },
-		caption: t('固定费现金路径', 'Fixed fee flow'),
-		flow: [
-			[t('市场及交易组合', 'Market portfolio'), t('净交易收益，可能亏损', 'Net result may be negative')],
-			[t('调度权买方', 'Tolling buyer'), t('承接市场波动', 'Bears market volatility')],
-			[asset, t('提供可用性换取固定费', 'Availability for a fee')],
-		],
-		why: t(
-			'当交易商预计调度和组合对冲价值足以覆盖固定费、风险与执行成本，就可能签约。签了合同也会亏损，终端用户不必直接为调度权付款。',
-			'A buyer can contract if expected trading and portfolio hedging value cover the fee, risk and execution costs. It can still lose money. End users need not pay the toll directly.',
-		),
-		test: t(
-			'核对调度边界、循环、充电成本、衰减赔付、可用率扣款和交易对手信用。已让渡的现货与备用收入不能再加到业主固定费。',
-			'Check dispatch limits, cycles, charging, degradation, deductions and credit. Do not add transferred energy and reserve income to the owner’s toll.',
-		),
-		notes: [
-			t(
-				'德国有把多个站点聚合成虚拟电池、按年收固定费的公开案例。这里使用虚拟单位价格，未引用任何具体项目费率或预测。',
-				'Germany has a publicly described virtual portfolio with a fixed annual fee. The displayed values are independent teaching inputs, not project terms.',
-			),
-			t(
-				'净值已扣购电和直接市场成本，尚未扣固定费。未计组合外的对冲价值、担保成本和业主运维费用。',
-				'Market value is after energy purchases and direct trading costs but before toll. External hedge value, credit support and owner operating costs are excluded.',
-			),
-		],
-		refs: 'toll bank pool p2',
-		finding: 9,
-	};
+	throw new RangeError('Unknown trading example');
 }

@@ -497,27 +497,23 @@ export function station({ scene, camera, S, pin, place, holder }) {
 		],
 		0xffcd87,
 	);
-	if (S.tab === 3) {
-		circuit(
-			[
-				[0.55, 0.47, 1.71],
-				[0.58, 0.28, 2.13],
-				[1.17, 0.22, 2.32],
-				[2.75, 0.22, 2.32],
-				[3.53, 0.23, 2.28],
-				[4.66, 0.26, 2.23],
-				[4.86, 0.43, 1.93],
-			],
-			0x92d6f1,
-		);
-	}
+	circuit(
+		[
+			[0.55, 0.47, 1.71],
+			[0.58, 0.28, 2.13],
+			[1.17, 0.22, 2.32],
+			[2.75, 0.22, 2.32],
+			[3.53, 0.23, 2.28],
+			[4.66, 0.26, 2.23],
+			[4.86, 0.43, 1.93],
+		],
+		0x92d6f1,
+	);
 	const storage = pin('sitepin bess'),
-		grid = pin('sitepin grid'),
-		generator = pin('sitepin pv');
+		grid = pin('sitepin grid');
 	const sitept = v(4.84, 1.47, 1.55),
 		batpt = v(-0.28, 1.86, -0.75),
-		gridpt = v(4.65, 4.12, -1.36),
-		pvpt = v(-4.6, 1.21, 0.83);
+		gridpt = v(4.65, 4.12, -1.36);
 	let az = 0.35,
 		tilt = 0.56,
 		scale = 1,
@@ -540,9 +536,9 @@ export function station({ scene, camera, S, pin, place, holder }) {
 		tilt = minmax(tilt + dy * 1.52, 0.32, 1.23);
 	}
 	function update(t, dt) {
-		const deal = S.tab === 3 ? S.flow : null;
-		const active = deal ? deal.route : S.time < 14 ? 0 : S.time >= 17 && S.time < 21 ? 1 : -1;
-		const twilight = deal ? deal.dusk : minmax((S.time - 15) / 5.5, 0, 1);
+		const deal = S.flow;
+		const active = deal.route;
+		const twilight = deal.dusk;
 		const light = document.documentElement.dataset.theme === 'light';
 		if (twilight !== shift || light !== daylight) {
 			daylight = light;
@@ -567,7 +563,7 @@ export function station({ scene, camera, S, pin, place, holder }) {
 		const cy = mobile ? 1.41 : 1.16;
 		camera.position.set(Math.sin(az) * Math.cos(tilt) * 26, cy + Math.sin(tilt) * 26, Math.cos(tilt) * Math.cos(az) * 26);
 		camera.lookAt(0, cy, 0);
-		const charge = deal ? deal.soc : S.soc;
+		const charge = deal.soc;
 		for (const [m, x] of meters) {
 			m.scale.set(Math.max(0.002, 1.425 * charge), 0.048, 0.019);
 			m.position.x = x - 0.717 + 0.713 * charge;
@@ -593,30 +589,18 @@ export function station({ scene, camera, S, pin, place, holder }) {
 				light.material.opacity = 0.9 * Math.min(1, 12 * u, 12 * (1 - u));
 			});
 		});
-		const zh = S.zh;
 		const tag = (e, txt) => {
 			if (e.innerHTML !== txt) e.innerHTML = txt;
 		};
-		if (deal) {
-			tag(storage, deal.station);
-			tag(grid, deal.end);
-			grid.classList.toggle('hot', active > 0);
-			return S.motion;
-		}
-		tag(storage, `${zh ? '储能' : 'Battery'} <b>${Math.round(S.soc * 100)}%</b>`);
-		tag(grid, (zh ? '电网' : 'Grid') + (active === 1 ? ` <b>${S.limit} MW</b>` : ''));
-		tag(generator, zh ? '风电与光伏' : 'Wind & solar');
-		grid.classList.toggle('hot', active === 1);
-		generator.classList.toggle('hot', active === 0);
+		tag(storage, deal.station);
+		tag(grid, deal.end);
+		grid.classList.toggle('hot', active > 0);
 		return S.motion;
 	}
 	function project() {
 		place(storage, batpt, -20, 58);
-		place(grid, S.tab === 3 && S.flow.site ? sitept : gridpt, -13, 58);
+		place(grid, S.flow.site ? sitept : gridpt, -13, 58);
 		if (Number.parseFloat(grid.style.top) < 56) grid.style.top = '56px';
-		// The simulation marks the trading endpoints. The solar array is context only.
-		if (S.tab === 3 || (w < 510 && Math.abs(az) > 0.7)) generator.hidden = true;
-		else place(generator, pvpt, -4, 48);
 	}
 	return {
 		size,
