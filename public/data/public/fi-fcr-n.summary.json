@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-22T14:17:54.976Z",
+  "fetchedAt": "2026-12-23T13:59:48.340Z",
   "coverage": {
-    "from": "2025-12-22T15:00:00.000Z",
-    "to": "2026-12-22T22:00:00.000Z",
+    "from": "2025-12-23T14:00:00.000Z",
+    "to": "2026-12-23T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8768
+    "points": 8769
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-22",
-      "n": 9,
-      "mean": 5.18,
-      "min": 4.96,
-      "max": 5.25,
-      "spread": 5.18,
-      "charge": null,
-      "discharge": 5.18
-    },
-    {
       "d": "2025-12-23",
-      "n": 24,
-      "mean": 4.97,
+      "n": 10,
+      "mean": 4.98,
       "min": 4.88,
       "max": 5.07,
-      "spread": 4.97,
+      "spread": 4.98,
       "charge": null,
-      "discharge": 4.97
+      "discharge": 4.98
     },
     {
       "d": "2025-12-24",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-22",
-      "n": 23,
-      "mean": 10.59,
-      "min": 7.45,
+      "n": 24,
+      "mean": 10.36,
+      "min": 5,
       "max": 18.4,
-      "spread": 10.59,
+      "spread": 10.36,
       "charge": null,
-      "discharge": 10.59
+      "discharge": 10.36
+    },
+    {
+      "d": "2026-12-23",
+      "n": 23,
+      "mean": 5.14,
+      "min": 4.33,
+      "max": 6.2,
+      "spread": 5.14,
+      "charge": null,
+      "discharge": 5.14
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:5ef9dd7cb7047da2fd4e74750abe684a83c5a13db935653888c64b044ad1b1b4",
-    "points": 8768
+    "contentChecksum": "sha256:d2f2ba2825c3a7d3eb1971b54db3f89896442f7696fc969f054c8bc3ae4b7076",
+    "points": 8769
   },
-  "summaryChecksum": "sha256:576de8e833e294bd6bcfc73f5963c3f9526b89f0502de0a118dae9d7e83e34c6"
+  "summaryChecksum": "sha256:da2544ccc8348107cd914b6efd3fcdc8396c867504eb9d06d282994d53694890"
 }

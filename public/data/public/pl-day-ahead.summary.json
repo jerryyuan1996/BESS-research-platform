@@ -13,12 +13,12 @@
     "licence": "PSE public reporting data — reuse with attribution to PSE S.A.",
     "attribution": "Source: PSE S.A.; ECB reference rates"
   },
-  "fetchedAt": "2026-12-20T12:33:55.480Z",
+  "fetchedAt": "2026-12-23T14:00:05.459Z",
   "coverage": {
-    "from": "2025-12-20T13:00:00.000Z",
-    "to": "2026-12-20T22:00:00.000Z",
+    "from": "2025-12-23T14:00:00.000Z",
+    "to": "2026-12-24T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8770
+    "points": 8793
   },
   "units": {
     "price": "EUR/MWh"
@@ -31,37 +31,37 @@
   "staleAfterHours": 72,
   "derived": {
     "authority": "derived",
-    "points": 8770,
-    "coverageDays": 366,
+    "points": 8793,
+    "coverageDays": 367,
     "pointsPerHour": 1,
-    "mean": 139.05,
-    "median": 125.42,
-    "stdev": 93.08,
-    "p5": 1.53,
-    "p95": 302.87,
-    "negativeHoursPct": 0.03489167616875713,
-    "spreadMean": 154.11,
-    "spreadMedian": 145.26,
-    "spreadP25": 90.4,
-    "spreadP75": 186.89,
-    "spreadDays": 365,
-    "chargeMean": 65.09,
-    "dischargeMean": 219.2,
+    "mean": 139.4,
+    "median": 126.27,
+    "stdev": 93.06,
+    "p5": 1.58,
+    "p95": 302.67,
+    "negativeHoursPct": 0.03480040941658137,
+    "spreadMean": 154.38,
+    "spreadMedian": 145.23,
+    "spreadP25": 92.36,
+    "spreadP75": 186.87,
+    "spreadDays": 366,
+    "chargeMean": 65.23,
+    "dischargeMean": 219.61,
     "durationHours": 4
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 141387,
-    "marginPerCycle": 570.49,
+    "revenuePerMW": 141627,
+    "marginPerCycle": 571.46,
     "inputs": {
-      "chargeMean": 65.08891780821914,
-      "dischargeMean": 219.1968356164383,
+      "chargeMean": 65.23454918032785,
+      "dischargeMean": 219.61076502732232,
       "durationHours": 4,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
       "availability": 0.97,
       "spreadRealisation": 0.7,
-      "spreadDays": 365
+      "spreadDays": 366
     },
     "claim": [
       "Wholesale arbitrage only — excludes capacity, ancillary and balancing revenue",
@@ -70,44 +70,14 @@
   },
   "daily": [
     {
-      "d": "2025-12-20",
-      "n": 10,
-      "mean": 122.09,
-      "min": 106.78,
-      "max": 139.35,
-      "spread": 17.85,
-      "charge": 112.84,
-      "discharge": 130.69
-    },
-    {
-      "d": "2025-12-21",
-      "n": 24,
-      "mean": 114.52,
-      "min": 105.85,
-      "max": 125.06,
-      "spread": 17.02,
-      "charge": 107.36,
-      "discharge": 124.38
-    },
-    {
-      "d": "2025-12-22",
-      "n": 24,
-      "mean": 124.69,
-      "min": 99.41,
-      "max": 167.28,
-      "spread": 54.16,
-      "charge": 100.67,
-      "discharge": 154.83
-    },
-    {
       "d": "2025-12-23",
-      "n": 24,
-      "mean": 111.15,
+      "n": 9,
+      "mean": 108.99,
       "min": 99.92,
-      "max": 120.73,
-      "spread": 15.99,
-      "charge": 103.74,
-      "discharge": 119.73
+      "max": 120.16,
+      "spread": 9.59,
+      "charge": 104.37,
+      "discharge": 113.96
     },
     {
       "d": "2025-12-24",
@@ -3728,12 +3698,52 @@
       "spread": 112.43,
       "charge": 100.68,
       "discharge": 213.1
+    },
+    {
+      "d": "2026-12-21",
+      "n": 24,
+      "mean": 178.33,
+      "min": 109.75,
+      "max": 227.62,
+      "spread": 102.61,
+      "charge": 124.01,
+      "discharge": 226.62
+    },
+    {
+      "d": "2026-12-22",
+      "n": 24,
+      "mean": 179.84,
+      "min": 146.13,
+      "max": 216.97,
+      "spread": 66.35,
+      "charge": 147.09,
+      "discharge": 213.45
+    },
+    {
+      "d": "2026-12-23",
+      "n": 24,
+      "mean": 161.98,
+      "min": 102.2,
+      "max": 202.5,
+      "spread": 75.27,
+      "charge": 118.01,
+      "discharge": 193.28
+    },
+    {
+      "d": "2026-12-24",
+      "n": 24,
+      "mean": 101.25,
+      "min": 29.28,
+      "max": 141.59,
+      "spread": 95.25,
+      "charge": 41.03,
+      "discharge": 136.28
     }
   ],
   "sourceSnapshot": {
     "file": "pl-day-ahead.json",
-    "contentChecksum": "sha256:2b3f0dc2d743c2e5a2f337525686ae045a8ca5a23fb56d841b4469d82d84462b",
-    "points": 8770
+    "contentChecksum": "sha256:991fcaef0321db6b7cf2729d74e8eb87cd6403a64ccc4939aff886354c852356",
+    "points": 8793
   },
-  "summaryChecksum": "sha256:c60f22e17d9fd21c9456650eab1c1a2a988db71eefb0dea813a2b944a9f966b5"
+  "summaryChecksum": "sha256:b32c89aa815a067564276aefbfa8488dc0d365be1f0d7f4f952d24dcb6326b84"
 }
