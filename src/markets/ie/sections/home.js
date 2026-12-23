@@ -54,8 +54,8 @@ SEC_B.home = function (){
         { t:'chip', cls:'critical', text:['Repricing risk — the largest near-term reform exposure','重新定价风险 — 最大的近期改革敞口'] },
         { t:'kpis', items:[
           { l:['Effective DS3 revenue decline since 2022','DS3有效收入自2022年降幅'], v:'>' + O.ds3DeclinePct + '<small>%</small>', d:['company-disclosed','公司披露'], cls:'down', b:['dev'] },
-          { l:['Regulated-arrangements long-stop','监管安排最终截止'], v:O.ds3LongStop, d:['or earlier DASSA go-live','或DASSA提前上线'], b:['official'] },
-          { l:['DASSA target go-live','DASSA目标上线'], v:O.dassaTarget, d:['competitive day-ahead auction replaces tariffs','竞争性日前拍卖取代固定费率'], b:['consult'] },
+          { l:['Reserve tariff deadline','备用过渡费率截止'], v:O.reserveTariffEnd, d:['or earlier DASSA launch','若日前拍卖提前启动则同步结束'], b:['official'] },
+          { l:['Latest DASSA launch','日前拍卖最迟启动日'], v:O.dassaLatest, d:['Reserve services move to competitive bids','相关备用服务转向竞价'], b:['official'] },
           { l:['Modelled FASS transition haircut','模型FASS过渡折减'], v:M.fassHaircutPct + '<small>%</small>', d:['illustrative — see the FASS bridge','示例 — 详见FASS桥'], b:['illus'] },
         ] },
         { t:'why', text:['DS3 is the revenue line that built the existing Irish fleet, it has already fallen more than ' + O.ds3DeclinePct + '%, and the mechanism that replaces it is a competitive auction rather than an administered tariff. Every historical Irish battery return series is therefore contaminated by a revenue source that will not exist in the same form at a 2028–2030 COD. Treat legacy DS3 revenue as evidence of what the system needed, never as a floor — and never underwrite a 1-hour asset on it.',

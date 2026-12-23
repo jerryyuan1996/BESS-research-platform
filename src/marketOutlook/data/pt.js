@@ -1,34 +1,34 @@
 export default {
   "marketId": "pt",
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
   ],
   "confidence": "fair",
   "stage": [
-    "Standalone storage projects are applying to bid for grid access",
-    "独立储能项目正申请接入权竞拍资格"
+    "Applications extended to 5 January 2027, with bidding to follow",
+    "申请期已延至 2027 年 1 月 5 日，竞价另行安排"
   ],
   "headline": [
-    "Portugal’s auction asks what a grid connection is worth to the battery owner",
-    "葡萄牙的竞拍，先算储能业主最多能为接入权付多少"
+    "Portugal’s highest sensible bids will come from sites that save grid costs and keep the evening peak",
+    "葡萄牙接网竞拍，既能省下工程费又能保住晚峰的项目最有底气出高价"
   ],
   "summary": [
-    "The winner pays for the right to inject power. Set the bid ceiling by replaying Portuguese prices with both charging and export limits. A separate proposal for reliable capacity has yet to secure an income stream for this plant.",
-    "中标方为注入电网的权利付费。用葡萄牙本区价格逐时段重算充放电受限后的净收入，倒推报价上限。另行筹备的容量机制尚未给项目带来合同收入。"
+    "On 22 December DGEG extended applications for standalone and co-located storage to 5 January 2027 at 23:59. The standalone lots total 1,800 MVA in individual ceilings but the auction can allocate only 750 MVA. Winning bidders pay for grid access. The separate capacity mechanism is still being developed.",
+    "12 月 22 日，葡萄牙能源与地质总局将独立储能和共址储能两项申请的截止时间延至 2027 年 1 月 5 日 23 时 59 分。独立储能九个标包上限合计 1,800 MVA，全场最多分配 750 MVA。竞拍胜出者要为接入权付费，容量付费机制另行推进。"
   ],
   "demandOutlook": [
-    "Pumped storage already moves large volumes across the day. A battery needs a delivery window that remains valuable after the pumps, Spanish trade and new entrants respond. The timing of congestion can determine whether the plant can recharge before that window.",
-    "抽蓄已经在日内搬移大量电量。抽蓄、西葡跨境交易和新增储能响应之后，电池还要找到有价值的供电时段。拥塞发生在何时，决定它能否提前充足电。"
+    "I expect competition for scarce access to push bids up faster than trading profits. The same 500 equivalent hours of qualifying restrictions can cost very little off-peak or wipe out a profitable cycle when they block cheap charging. Existing grid works and a clear route to energisation give bidders room to pay more.",
+    "我预计接网权报价会上涨得比交易利润更快。符合规则的充放电限制共用每年 500 个等效小时。若限制落在平淡时段，损失很小。若恰好挡住低价充电，当天晚峰的利润也会消失。能复用工程、提前送电的项目才有空间加价。"
   ],
   "investmentMeaning": [
-    "Compare Rio Maior with Tavira on the same delivery date, then price the delay and any shared works separately. Divide the value left after construction, connection, guarantees, operating costs, tax and the required return by the awarded MVA. Pass if that ceiling is below the cost of access.",
-    "先按同一交付日期比较里奥马约尔与塔维拉，再分别计入延期和共用工程费用。扣除建设、并网、担保成本、运营、税费及要求回报后，将剩余现值除以获配 MVA。若上限低于接入权成本，就退出竞拍。"
+    "Use the site’s granted active MW to size four hours of usable energy. Replay both directions at Portuguese prices and cap the access bid at the value left after grid works, guarantees and lost trades.",
+    "用权证上的最大注入有功功率 MW 确定四小时所需电量。按葡萄牙本区电价回放双向受限时段，扣掉工程费、保函和错失交易的损失，再定接入权报价上限。"
   ],
   "whatWouldChange": [
-    "Revisit the bid when a signed connection schedule, an operator restriction log and a binding payment contract show how much revenue survives in the most valuable hours.",
-    "取得签署的并网排期、电网限电记录和有约束力的付款合同，验证关键时段能保留多少收入后，再调整报价。"
+    "I would raise the ceiling if shared works bring first revenue forward or a capacity contract adds dependable net receipts. Frequent limits during cheap charging hours would lower it.",
+    "若共用工程能让项目提前收款，或容量合同带来稳定净收入，我会提高报价上限。若限充频繁落在低价时段，我会主动降价。"
   ],
   "facts": [
     {
@@ -77,22 +77,7 @@ export default {
         "auction"
       ]
     },
-    {
-      "id": "calendar",
-      "kind": "pipeline",
-      "text": [
-        "The indicative application deadline is 22 December 2026. Submitting the form accepts the grid restrictions in Annex I. Actual bidding follows a separate timetable.",
-        "参考日程将申请截止日列为 2026 年 12 月 22 日。提交申请表即代表接受附件一的电网限制，实际竞价另行安排。"
-      ],
-      "period": [
-        "November schedule and 14 December 2026 clarification",
-        "2026 年 11 月日程和 12 月 14 日澄清"
-      ],
-      "sourceIds": [
-        "calendar",
-        "acceptance"
-      ]
-    },
+    {"id":"calendar","kind":"rule","text":["DGEG extended applications for both procedures from 22 December to 5 January 2027 at 23:59. Standalone applicants accept Annex I restrictions when they apply. Bidding follows separately.","DGEG 将两项申请截止时间从 12 月 22 日延至 2027 年 1 月 5 日 23 时 59 分。独立储能提交申请即接受附件一的电网限制。实际竞价另行安排。"],"period":["22 December 2026 extension","2026 年 12 月 22 日延期公告"],"sourceIds":["extension","calendar","acceptance"]},
     {
       "id": "spreads",
       "kind": "observed",
@@ -175,8 +160,8 @@ export default {
       "id": "L2",
       "status": "proxy",
       "reading": [
-        "Count bids, awarded access, signed connections and working batteries separately. Several alternatives in the same lot compete for one limit.",
-        "分别统计竞价、获配接入权、签约并网和实际投运。一个标包里的多个备选站点共用同一上限。"
+        "The nine standalone ceilings add to 1,800 MVA against an overall 750 MVA cap. Competition is for a share of that smaller total. The revised application deadline is 5 January 2027.",
+        "九个独立储能标包上限合计 1,800 MVA，实际争夺的是全场 750 MVA 额度。申请截止日已延至 2027 年 1 月 5 日。"
       ],
       "metric": [
         "Awarded MVA and operating MW by lot",
@@ -184,15 +169,15 @@ export default {
       ],
       "sourceIds": [
         "auction",
-        "calendar"
+        "extension"
       ]
     },
     {
       "id": "L3",
       "status": "observed",
       "reading": [
-        "Add the eligible MWh restricted on both sides and divide by awarded maximum MW. Replay each instruction in sequence. A blocked charge can eliminate the evening sale too.",
-        "两侧符合条件的受限 MWh 相加，除以获配最大 MW 得到等效小时。按指令顺序重算，充电受阻还可能令当晚无法售电。"
+        "Eligible curtailed energy in both directions shares one 500-hour annual allowance. Missing a cheap charge also removes the later sale it would have enabled.",
+        "合资格的双向受限电量合并折算，每年共用 500 个等效小时的限额。一次低价充电受阻，还会损失随后本可卖出的电量。"
       ],
       "metric": [
         "Usable four-hour energy and margin lost per restricted MWh",
@@ -290,6 +275,19 @@ export default {
     }
   ],
   "sources": {
+    "extension": {
+      "publisher": "DGEG",
+      "title": "Prorrogação do prazo de apresentação de candidaturas até 5 de janeiro de 2027",
+      "url": "https://dgeg.gov.pt/pt/destaques/procedimentos-concorrenciais-prorrogacao-do-prazo-de-apresentacao-de-candidaturas-ate-5-de-janeiro-de-2027/",
+      "publishedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
+      "locator": "Notice dated 22 December 2026, first paragraph",
+      "access": "full-text",
+      "scope": [
+        "Application deadline for standalone and co-located storage",
+        "独立储能及共址储能申请截止时间"
+      ]
+    },
     "auction": {
       "publisher": "OMIP",
       "title": "Programa do Procedimento, armazenamento autónomo",

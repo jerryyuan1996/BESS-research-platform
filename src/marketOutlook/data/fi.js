@@ -1,6 +1,6 @@
 export default {
   "marketId": "fi",
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -11,24 +11,24 @@ export default {
     "调频市场已成熟，各备用产品需求分化"
   ],
   "headline": [
-    "Finland moves FCR purchases to the hourly market in 2027. Recheck net reserve income and trading opportunity costs by site.",
-    "芬兰 2027 年 FCR 转向逐时采购，按站点重算备用实收和交易机会成本。"
+    "Finland’s next source of growth is upward restoration reserve. Hourly auctions will squeeze single-product batteries.",
+    "芬兰备用需求的增量在向上恢复备用，只做常规调频的电站将面临收入压力"
   ],
   "summary": [
-    "Over 70% of Finnish generation is on the west coast and in the north, while over half of demand is in the south. Fingrid extended restrictions on new storage connections in parts of the south to 2029. In one wholesale price zone, location chiefly determines access and operating rights. Reserve income depends on awards.",
-    "芬兰七成以上的发电集中在西海岸和北部，超过一半的用电却在南部。南部部分地区接网容量紧张，Fingrid 将新储能接入限制延至 2029 年。芬兰只有一个批发电价区，选址首先影响能否接网、何时能充放电。即使某地需要调节，电站的备用收入仍取决于实际中标时段。"
+    "Fingrid moves domestic FCR procurement entirely to hourly auctions in 2027. About 1,007 MW across technologies qualify for FCR-N against average forecast procurement of 128 MW. Southern grid restrictions run into 2029. A bill submitted on 10 December proposes priority for small storage and qualifying projects sharing a connection with renewables or EV charging.",
+    "2027 年芬兰国内调频备用全面转向逐时采购。常规调频备用 FCR-N 已有约 1,007 MW 取得资格，预计平均采购量只有 128 MW。南部部分地区接网限制延至 2029 年。政府 12 月 10 日提交的法案拟优先安排小型储能，以及与可再生能源或电动汽车充电设施共用接入点的储能。"
   ],
   "demandOutlook": [
-    "From 2027 to 2029, Fingrid forecasts average normal frequency reserve procurement rising only from 128 to 131 MW, against 385 to 440 MW for upward manual restoration reserve. Batteries that qualify and sustain output when called can compete for that growth. Domestic frequency containment procurement moves to hourly auctions in 2027, making awarded hours important to annual earnings.",
-    "Fingrid 预计，2027 至 2029 年，常规调频备用的平均采购量仅从 128 增至 131 MW，而供电不足时可调用的向上手动恢复备用从 385 增至 440 MW。能通过后者的资格测试、又能在调用时持续供电的电池，更有机会承接新增需求。2027 年芬兰境内调频备用转为按小时采购，同一电站全年能拿到多少付费小时，也会影响回报。"
+    "From 2027 to 2029 Fingrid expects average FCR-N procurement to rise by 3 MW, versus 55 MW for upward manual restoration reserve. I expect the extra value to go to batteries that can hold energy for a sustained call and move into trading when reserve bids clear too low.",
+    "Fingrid 预计 2027 至 2029 年，FCR-N 平均采购量仅从 128 增至 131 MW，向上手动恢复备用则从 385 增至 440 MW。能留足电量应对持续调用、又能在备用价格偏低时转做电能交易的电站，会拿到更多新增收入。"
   ],
   "investmentMeaning": [
-    "Compare hourly bids and unit awards by product, then simulate the same battery’s feasible use of its energy and power across markets. Value reserve capacity and actual activation costs separately.",
-    "逐品种比较逐时报价与中标，再利用同一电池的功率和能量约束测算可执行组合；分别核算备用容量收入和实际调用成本。"
+    "Use the seven-year floor to cover fixed obligations. For the upside, compare hourly reserve awards with what the same energy would have earned in the spot market.",
+    "以七年保底覆盖固定支出。逐小时比较备用中标收入和同一份电量在现货市场的收益，决定何时切换品种。"
   ],
   "whatWouldChange": [
-    "Rising procurement accompanied by persistent under-supply of qualified hourly bids would improve the case. Persistent oversupply, cheaper imports or lower realised net margins would weaken it.",
-    "若采购持续增加而同品种合格逐时报价长期不足，机会将扩大。若报价持续过剩、进口更便宜或实收净收益下降，判断会转弱。"
+    "If cheaper imports or new qualifying offers absorb most of the 55 MW increase, I would lower the growth premium for upward reserves.",
+    "若低价进口或新增合格报价吃掉向上备用 55 MW 增量的大部分，我会下调这类电站的增长溢价。"
   ],
   "watch": [
     {
@@ -53,6 +53,21 @@ export default {
     }
   ],
   "facts": [
+    {
+      "id": "priority-bill",
+      "kind": "pipeline",
+      "period": [
+        "10 December 2026",
+        "2026 年 12 月 10 日"
+      ],
+      "text": [
+        "The government submitted its bill to Parliament. Small batteries and qualifying projects sharing connections with renewables or EV chargers would be in the top priority group.",
+        "政府已向议会提交法案。小型储能以及与可再生能源或电动汽车充电设施共用接入点的合格储能项目拟列入最高优先组。"
+      ],
+      "sourceIds": [
+        "priority"
+      ]
+    },
     {
       "id": "qualified",
       "kind": "observed",
@@ -183,16 +198,16 @@ export default {
       "id": "L5",
       "status": "proxy",
       "reading": [
-        "A rival starts competing for revenue when it can submit an available bid. Qualification is an earlier milestone.",
-        "竞争电站能提交可用报价时，才开始争夺实际收入。通过预资格审查只是此前的一步。"
+        "The proposed priority rules favour smaller and shared-connection batteries. At constrained substations those projects could reach the hourly market first.",
+        "并网优先法案拟优先安排小型及符合条件的共用接入点储能。在接网容量紧张的变电站，这些项目有望更早进入逐时市场。"
       ],
       "metric": [
         "Qualification date and first paid hour by product",
         "各品种资格日期及首次获付时段"
       ],
       "sourceIds": [
-        "qualified",
-        "channel"
+        "priority",
+        "grid"
       ]
     },
     {
@@ -229,6 +244,19 @@ export default {
     }
   ],
   "sources": {
+    "priority": {
+      "publisher": "Finnish Government",
+      "title": "Government proposes priority procedure for electricity network connections",
+      "url": "https://valtioneuvosto.fi/en/-/1410877/government-proposes-priority-procedure-for-electricity-network-connections",
+      "publishedOn": "2026-12-10",
+      "checkedOn": "2026-12-23",
+      "locator": "Highest priority group and existing applications",
+      "access": "full-text",
+      "scope": [
+        "Government proposal submitted to Parliament",
+        "政府向议会提交的并网优先法案"
+      ]
+    },
     "qualified": {
       "publisher": "Fingrid",
       "title": "Frequency containment reserves — transactions and market-approved capacity",

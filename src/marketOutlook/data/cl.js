@@ -1,34 +1,34 @@
 export default {
   "marketId": "cl",
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
   ],
   "confidence": "fair",
   "stage": [
-    "Mainland grid with heavy renewable curtailment and rising battery output",
-    "智利国家电网风光限发量大，电池放电量快速增长"
+    "Battery generation nearly tripled year on year in November",
+    "11 月电池放电量接近上年同期的三倍"
   ],
   "headline": [
-    "Check net energy and capacity receipts at the same node before comparing long-term offtake with a fifth hour.",
-    "先核对同一母线的交易和功率净收，再比较长期承购与增加第五小时。"
+    "Chile’s fifth hour must earn its keep after the main evening peak",
+    "智利四小时电池已拿到 98% 初始功率认定，第五小时要靠晚峰后段赚钱"
   ],
   "summary": [
-    "On Chile’s national grid, wind and solar curtailment reached 5,283 GWh through November 2026. Batteries supplied 616 GWh in November alone, up from 216 GWh a year earlier. A surplus in the north only helps a battery that can charge in those intervals and discharge later through its own connection.",
-    "2026 年前 11 个月，智利国家电网累计弃风弃光约 5,283 GWh。仅 11 月，电池放电量就从上年同期的 216 GWh 升至 616 GWh。北部风光富余时，电站必须能在当地充电，并能在晚间通过自己的接入点放电，才能赚到价差。"
+    "Chile curtailed about 5,283 GWh of wind and solar in the first eleven months of 2026. Battery generation rose from 215.91 GWh in November 2025 to 616.26 GWh a year later. More batteries are now selling into the same evening peak.",
+    "2026 年前 11 个月，智利风光限发约 5,283 GWh。11 月电池放电量从上年同期的 215.91 GWh 增至 616.26 GWh。越来越多的电池会在同一段晚峰争相卖电。"
   ],
   "demandOutlook": [
-    "Additional batteries and the planned 3,000 MW north–central line could both absorb surplus power. Compare evening prices at each candidate bus before and after more exports become possible.",
-    "新增电池和规划中的 3,000 MW 北部至中部输电线路都可能消化富余电量。应逐个接入点比较外送能力提升前后的晚间电价。"
+    "I expect the first hours after sunset to face the most competition. The best five-hour sites will be the buses where prices stay high after neighbouring four-hour batteries empty. The planned 3,000 MW north–central line will give surplus generation another buyer once it enters service and could raise charging costs in the north.",
+    "我预计竞争会先挤压日落后头几个小时的利润。邻近四小时电池放完电后，价格还能维持高位的母线，才最适合做五小时。规划中的 3,000 MW 北部至中部输电线路投运后，富余电量有了新去处，北部充电成本将面临上行压力。"
   ],
   "investmentMeaning": [
-    "Price four hours first. Add the fifth only if extra trading cash and verified capacity payments cover the added cells, losses and replacements. Check which party keeps the payments under any supply contract.",
-    "先测四小时方案。第五小时多赚的交易净额和经核实的容量费能覆盖新增电芯、损耗与更换成本时，再考虑加长时长。另查供电合同约定由谁保留这两笔收入。"
+    "At each bus, compare the fifth hour’s net energy margin and incremental capacity receipts with cell cost and degradation. Under a long-term agreement, count only the revenues the owner retains.",
+    "逐母线计算第五小时卖电净收益与增量功率费，和新增电芯及衰减成本对照。有长期承购协议的项目，先划清哪部分电量和功率收入归业主。"
   ],
   "whatWouldChange": [
-    "Repeated profitable fifth-hour dispatch at the same bus supports more duration. A new line opening first, lower final capacity or frequent limits on charging would weaken the case.",
-    "若同一节点多次在第五小时仍可获利，可考虑加长时长。若输电先扩容、最终核定功率下降或经常限充，则应下调预期。"
+    "I would move to five hours where net late-evening sales cover the extra cells through both high- and low-solar seasons, or a buyer contracts for the extra hour at that price.",
+    "如果同一母线在光伏旺季和淡季都能靠晚峰后段覆盖增量成本，或买家愿意用长约锁定这个价格，我会转向五小时方案。"
   ],
   "facts": [
     {
@@ -143,8 +143,8 @@ export default {
       "id": "L2",
       "status": "observed",
       "reading": [
-        "Battery generation more than doubled in November year on year. Compare actual injections around sunset to see how much demand rivals already serve.",
-        "11 月电池发电量超过去年同期两倍。对比日落前后的实际注入量，判断同行已满足多少晚峰需求。"
+        "Battery output rose 185% year on year in November. Nodes with a long evening peak offer more room for a second wave of sellers.",
+        "11 月电池放电量同比增长约 185%。晚峰持续较久的节点，更有空间容纳后入场的卖方。"
       ],
       "metric": [
         "Evening battery injections by bus and date",
@@ -159,8 +159,8 @@ export default {
       "id": "L3",
       "status": "observed",
       "reading": [
-        "For 50 MW at full rated output, the fifth hour adds 50 MWh but only 1 MW of initial capacity credit, from 49 to 50 MW. Check final accredited MW separately.",
-        "以最大功率 50 MW 为例，第五小时增加 50 MWh 电量，初始认定功率仅由 49 MW 升至 50 MW。最终核定功率另查。"
+        "Adding 50 MWh to a 50 MW four-hour battery earns just 1 MW of extra initial credit. Late-evening sales must carry most of the cost of the extra hour.",
+        "一座 50 MW 四小时电站多装 50 MWh，初始功率认定只增加 1 MW。第五小时的成本主要得靠晚峰后段的交易利润回收。"
       ],
       "metric": [
         "Initial versus final accredited capacity in MW",

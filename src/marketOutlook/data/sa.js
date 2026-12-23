@@ -1,34 +1,34 @@
 export default {
   "marketId": "sa",
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
   ],
   "confidence": "fair",
   "stage": [
-    "Awarded four-hour projects are moving towards financing and delivery",
-    "四小时独立储能首批已签约，下一步看融资与交付"
+    "Four sites signed in the first group, six in the next procurement",
+    "首批四个场址已签约，第二批采购扩大至六个"
   ],
   "headline": [
-    "Saudi Arabia has signed its first round. Service fees, indexation and deductions determine equity returns.",
-    "沙特首批已签约，服务费、调价和扣款条款决定股东回报。"
+    "Saudi storage margins will depend on how much power a battery can deliver in extreme heat for fifteen summers",
+    "沙特储能合同的利润，取决于电站能否连续十五个夏季在高温下足额出力"
   ],
   "summary": [
-    "Summer cooling lifts Saudi demand, while solar peaks by day. Local networks must deliver power during peak hours. Five substations went into service before the Hajj peak in Makkah. SPPC buys storage at designated sites. It signed four 500 MW, four-hour batteries across Makkah, Hail and Qassim, totalling 8 GWh.",
-    "沙特夏季空调负荷高，光伏集中在白天发电，高峰时还要靠当地电网把电送到用户。麦加曾在朝觐高峰前投运五座变电站，就是负荷集中带来的典型需求。国家购电方 SPPC 按场址采购储能服务，首批在麦加、哈伊勒和卡西姆签下四座电站，每座 500 MW、可连续放电四小时，合计 8 GWh。"
+    "Summer cooling drives peak demand while solar generation concentrates at midday. SPPC buys four hours of storage at specified sites. The first group totals 2 GW and 8 GWh. The second procurement targets 3 GW and 12 GWh.",
+    "沙特夏季空调负荷高，光伏发电集中在中午。SPPC 按指定场址采购四小时储能服务，首批已签约 2 GW、8 GWh，第二批采购目标扩大到 3 GW、12 GWh。"
   ],
   "demandOutlook": [
-    "Three projects have 15-year service terms from operation and target Q3 2028, subject to financing and construction. Another 12 GWh across six sites is in procurement. Summer demand may influence procurement volumes. Individual project revenue depends on a site-specific service contract, grid connection and on-time delivery.",
-    "其中三个项目披露的服务期为商运起十五年，目标在 2028 年第三季度投运，取决于融资和建设进度。第二批六个场址合计 12 GWh，仍处于采购阶段。夏季用电增长会影响采购规模，具体一座电站能取得的收入，则取决于对应场址能否拿到服务合同并按期接网交付。"
+    "Three first-group projects target commercial operation in the third quarter of 2028. I expect the larger second procurement to sharpen price competition. Developers that can limit cooling demand, avoid heat-related derating and negotiate firm augmentation prices will have room to bid more aggressively.",
+    "首批三个项目以 2028 年三季度商运为目标。我预计第二批采购规模扩大后，联合体会进一步压低报价。能减少冷却用电、控制高温降额、提前锁定补容价格的开发商，最有底气报出低价。"
   ],
   "investmentMeaning": [
-    "Underwrite the signed storage service agreement. Establish who pays for charging, who controls dispatch and who bears availability deductions, augmentation and financing costs.",
-    "按已签储能服务协议估值，核实谁承担充电费用、谁调度，以及可用率扣款、补容和融资成本由谁负担。"
+    "Stress-test the hottest month. Subtract cooling energy, availability deductions and replacements from indexed service fees before pricing a consortium stake.",
+    "用全年最热的月份检验合同。先按调价公式计算服务费，再扣除冷却用电、可用率罚款和换芯成本，倒推联合体份额价值。"
   ],
   "whatWouldChange": [
-    "Published second-group awards, first-group financing or construction notices would strengthen delivery visibility. Delays or lower fees would weaken it.",
-    "第二批授标、首批融资落地或发出开工通知会提高交付确定性。项目延期或服务费下降会削弱投资机会。"
+    "If the buyer pays for cooling and accepts heat-related derating, I would put more weight on financing costs and commissioning speed than on thermal performance.",
+    "若购电方承担冷却电费并允许高温降额，我会把定价重点转向融资成本和投运速度。"
   ],
   "watch": [
     {
@@ -43,12 +43,12 @@ export default {
     },
     {
       "indicator": [
-        "Contract fee and availability conditions",
-        "合同服务费及可用率条款"
+        "Hot-weather output, fee deductions and cell replacements",
+        "夏季高温出力、服务费扣款与换芯责任"
       ],
       "why": [
-        "The component retained after deductions supports debt and equity.",
-        "扣罚后留存的现金才可用于偿债和股东分配。"
+        "These show which party bears the cost of keeping the full plant available through summer.",
+        "查清谁承担夏季满功率运行所需的额外成本。"
       ]
     }
   ],
@@ -154,8 +154,8 @@ export default {
       "id": "L2",
       "status": "proxy",
       "reading": [
-        "Round two covers six sites. Prequalification allows a consortium to bid, while final prices and awards determine who earns revenue.",
-        "第二轮覆盖六个场址。预审让联合体有资格投标，最终报价和中标结果决定谁能取得收入。"
+        "With six sites in the second group, bidders can spread procurement costs across more plants. The advantage goes to teams that also control operating costs in extreme heat.",
+        "第二批有六个场址，联合体能靠集中采购摊薄设备成本。要把低报价变成利润，还得控制极端高温下的运营成本。"
       ],
       "metric": [
         "Binding bids per site, award prices and contracted MWh",
@@ -219,16 +219,16 @@ export default {
       "id": "L6",
       "status": "gap",
       "reading": [
-        "SPPC is the buyer. Indexation, charging costs, dispatch risk and availability deductions determine the value of the service fee.",
-        "买方是 SPPC。服务费有多值钱，要看调价、充电成本、调度风险和可用率扣款分别由谁承担。"
+        "Across fifteen summers, availability deductions can compound the cost of degraded cells. A warranty aligned with the service contract protects the owner’s margin.",
+        "十五个夏季里，电芯衰减既增加换芯成本，又可能触发可用率扣款。设备质保能覆盖合同要求的出力，业主更能保住利润。"
       ],
       "metric": [
         "Enforceable payments after penalties and cash available for debt service",
         "扣罚后可执行的付款及可用于偿债的现金"
       ],
       "sourceIds": [
-        "sfiling",
-        "ssecond"
+        "acwa",
+        "sfiling"
       ]
     },
     {
@@ -249,6 +249,19 @@ export default {
     }
   ],
   "sources": {
+    "acwa": {
+      "publisher": "ACWA",
+      "title": "ACWA signs agreements for 6,000 MWh of battery storage in Saudi Arabia",
+      "url": "https://www.acwapower.com/en/media-center/latest-news/acwa-signs-agreements-for-6-000-mwh-of-battery-storage-in-saudi-arabia",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "Three named sites, power, energy and service term",
+      "access": "full-text",
+      "scope": [
+        "Three projects, each with a 15-year service agreement",
+        "首批三个场站的十五年服务协议"
+      ]
+    },
     "sfirst": {
       "publisher": "Saudi government, Saudi Press Agency",
       "title": "Principal Buyer signs four battery storage agreements",

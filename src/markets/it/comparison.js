@@ -402,8 +402,8 @@ export const comparison = {
   narrative: {
     archetype: ['100 MW · 4h · four routes to market', '100MW · 4小时 · 四条售电路径'],
     thesis: [
-      'Price the earlier awarded capacity contract and verify its rights. New delivery-2028 storage requires its decided zonal credit and a separately known auction price. MACSE and tolls remain distinct routes with different dispatch rights; do not combine payments without compatibility evidence.',
-      '须按早先容量授标合同定价并核实权利。2028年新储能须采用已确定的分区计入比例，并另行取得拍卖价格。MACSE和租赁的调度权利不同，仍属独立路径；合同兼容性未核实前不得合并付款。',
+      'Use the original terms for earlier capacity awards. Terna published 2028 zonal results on 22 December. Value each new award at its zonal price and credited MW. Assess MACSE and tolls separately for their dispatch rights.',
+      '早期容量合同沿用原授标条款。Terna 已于 12 月 22 日公布 2028 年交付的分区结果，新授标按分区价格和认可 MW 估值。MACSE 与租赁按各自调度权单独定价。',
     ],
     pipelineRatio: '~8×',
   },

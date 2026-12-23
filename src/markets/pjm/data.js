@@ -51,8 +51,8 @@ const M = {
   title: ['PJM Battery Investment Dashboard', 'PJM储能投资看板'],
   sub: ['Institutional investor storyline: market evolution, forward signals, project underwriting and portfolio application. RTO-wide capacity clearing; reference archetype 90 MW / 4h.',
         '面向机构投资人的投资叙事：市场演进、前瞻信号、项目承销与组合应用。容量按全RTO统一出清；参考原型为90MW/4小时。'],
-  nextMilestone: ['Next milestone: the 2029/2030 Base Residual Auction in December 2026 — the last auction under the price collar, capped at $337.83/MW-day. After it the cap reverts to a Net CONE-based figure PJM estimates near $550/MW-day.',
-                  '下一里程碑：2029/2030年度基准剩余容量拍卖，2026年12月举行 — 这是价格上下限机制下的最后一次拍卖，上限为每MW每日$337.83。此后价格上限将回归至PJM估算约每MW每日$550的净新增成本基准。'],
+  nextMilestone: ['After the 2029/30 auction cleared at $337.83 per UCAP MW-day, the next test is how much of the 16,313 MW gap remains after large users contract supply.',
+                  '2029/30 年度每认可 MW 日价已达 337.83 美元。下一步看大用户自签电源后，16,313 MW 缺口还剩多少。'],
   footerNote: ['Public and official sources collected 3 August 2026. The capacity line is taken from two PJM primary documents and is not an estimate. The merchant line is: no PJM battery revenue index is published, no PJM toll price has ever been disclosed, no US fixed opex series exists, and the Regulation/arbitrage split is estimated from FERC filings by nineteen units. Every merchant figure in this build is derived, not quoted.',
                '公开及官方来源于2026年8月3日采集。容量收入项取自两份PJM官方原始文件，非估算值。市场化收入项则为估算：PJM未发布储能收入指数，从未披露任何PJM租赁价格，不存在美国固定运维成本序列，且调频与套利的拆分系依据十九台机组的FERC申报推算。本版本所有市场化数值均为推导值而非报价。'],
   seedWarn: [SNAPSHOT_INTRO[0]+"Three specific warnings: a Base Residual Auction secures ONE delivery year and everything after it on this page is an analyst scenario; the observed Regulation revenue of the current ~400 MW fleet is not available to a new entrant and is carried as a band ceiling, not a base case; and the §48E investment tax credit is seeded at zero here and is editable in the dedicated Investment Lab page, so returns on this page exclude it.",SNAPSHOT_INTRO[1]+"三点具体警示：基准剩余容量拍卖仅锁定一个实需年度，本页其后所有年份均属分析师情景假设；当前约400MW机组所观测到的调频收入对新进入者并不可得，故仅作为区间上限而非基准情形；§48E投资税收抵免在本页种子值为零、可在首页投资实验室中调整，因此本页收益率不含该抵免。"],
@@ -173,8 +173,8 @@ const M = {
   ],
 
   overall: { confidence: 66, codWindow: '2029–2031',
-    rationale: ['The best-published contracted revenue on this platform, attached to the worst-published merchant revenue, in a market whose queue is thirteen times its expected 2030 fleet. PJM prints both halves of the capacity payment — $325.00/MW-day and a 59% four-hour accreditation — so year one requires no estimate at all. Years two to fifteen require nothing but estimates, and two of them point in opposite directions: the price collar ends after 2029/2030 with the cap reverting toward $550/MW-day, while four-hour ELCC erodes as 67 GW of storage arrives. The merchant leg is where capital is lost, not made: the operating fleet earns Regulation revenue roughly thirteen times what this model publishes, because 400 MW is competing for a 750 MW requirement. Underwrite the capacity line, the node and the queue position. Do not underwrite the Regulation stack.',
-                '本平台披露最完整的合同化收入，与披露最不充分的市场化收入并存，且该市场的排队量达其2030年预期装机的十三倍。PJM同时公布了容量收入的两个组成部分 — 每MW每日$325.00与四小时59%的核证系数 — 因此第一年完全无需估算。第二至十五年则全靠估算，且其中两项方向相反：价格上下限机制在2029/2030年度后结束、上限将回升至约$550/MW-日，而四小时ELCC则随67GW储能到位而下降。资本的亏损点在市场化收入端而非盈利点：在运机组的调频收入约为本模型所发布数值的十三倍，因为当前仅400MW在争夺750MW的系统需求。应基于容量收入、节点位置与排队位次承销，切勿基于调频收入结构承销。'] },
+    rationale: ['Four-hour class credit slipped from 59% in 2028/29 to 57% in 2029/30 while the price rose from $325 to $337.83 per UCAP MW-day. That leaves just 0.4% more per installed MW. Earlier delivery and a stronger trading node will matter more to value.',
+                '四小时类别认定率从 2028/29 年度的 59% 降至 2029/30 年度的 57%，每认可 MW 日价从 325 增至 337.83 美元。按装机折算只增 0.4%，提前送电和优质交易节点对估值更重要。'] },
 
 
   // ---- capacity channel: fully published, and it expires ----

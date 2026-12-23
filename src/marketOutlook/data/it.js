@@ -2,7 +2,7 @@ import { macse2029FinalNotice } from '../../markets/it/data/macse2029FinalNotice
 
 export default {
   "marketId": "it",
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -13,24 +13,24 @@ export default {
     "两轮竞争采购已定标，进入履约建设期"
   ],
   "headline": [
-    "Price each Italian capacity award by vintage and value MACSE payments and dispatch rights separately.",
-    "意大利容量合同要按授标批次定价，另算 MACSE 的调度权与付款。"
+    "Sicily’s MACSE premium has vanished. Delivering on time will decide the next round of deals.",
+    "西西里 MACSE 溢价消失，下一轮收购看谁能按时交付"
   ],
   "summary": [
-    "Southern Italy, Sicily and Sardinia have growing renewable output and limited exports through interzonal lines and cables. Terna buys storage by zone to hold energy until demand rises. MACSE awarded 10 GWh for 2028. Round two drew about 43 GWh of bids and awarded 16 GWh for 2029, including 9.6 GWh in the South–Calabria area and 3 GWh in Sicily.",
-    "南部、西西里和撒丁的风光发电增加，但外送受区际线路和海缆限制。Terna 按地区采购储能，让电量先留在当地，等用电上来再放出。首轮 MACSE 买下 2028 年交付的 10 GWh。第二轮为 2029 年收到约 43 GWh 报价，采购 16 GWh，其中南部及卡拉布里亚占 9.6 GWh，西西里占 3 GWh。"
+    "The South and the islands have more solar and wind than their export links can always carry. Terna awarded 10 GWh under MACSE for 2028, then 16 GWh for 2029 from 43 GWh of bids. Sicily led the first round by 30% over the South and Calabria. In the second, its weighted annual premium fell to €11,467/MWh against €11,575/MWh there.",
+    "南部和两岛风光出力高时，外送线路常常吃紧。Terna 首轮 MACSE 为 2028 年采购 10 GWh，第二轮从约 43 GWh 报价中为 2029 年选出 16 GWh。首轮西西里中标均价比南部及卡拉布里亚高约 30%。第二轮西西里年费降至每 MWh 11,467 欧元，已低于后者的 11,575 欧元。"
   ],
   "demandOutlook": [
-    "Both rounds support construction, but the second average annual fee was 12% lower. Stronger subsea links to the mainland let the islands export more surplus directly. Further local procurement depends on when renewables, transmission and awarded batteries enter service. For unawarded sites, the remaining evening spread in their own bidding zone matters.",
-    "两轮合同已支撑近期建设，但第二轮平均年费比首轮低 12%，说明需求增长也会伴随价格竞争。随着连接西西里、撒丁和意大利本土的海缆扩容，更多电量可以直接外送。下一轮各区还需采购多少，要看新风光、海缆和已中标电池谁先投运。对未中标的场址，尤其要看所在电价区还能留下多少可交易的晚间价差。"
+    "I expect competition to keep zonal fees close as awarded batteries and new subsea links absorb the same midday surplus. The South and Calabria won 9.6 GWh in round two. As those sites open, they will compete for the same evening peaks. An island premium will be hardest to sustain where transmission expands first.",
+    "未来三年，已中标电池陆续投运，跨海电缆扩容也会分走午间富余电量。我预计两地的采购价格将维持在相近水平。南部及卡拉布里亚仅第二轮就拿下 9.6 GWh，这批项目投运后还会争夺同一段晚峰价差。海缆越早送电，岛上项目越难重现首轮溢价。"
   ],
   "investmentMeaning": [
-    "Assess the awarded MWh, delivery security and actual cost to meet the availability obligation. Price a merchant site separately from one already holding a MACSE contract.",
-    "核实中标电量、履约担保和满足可用率义务的成本；纯市场化站点与已取得MACSE合同的项目应分别估值。"
+    "Value the original contract at its own rate and credited MW. For new 2028 awards use the zonal result. Price MACSE separately for the dispatch rights the owner gives up.",
+    "旧容量合同按原价和计费功率估值。2028 年新授标按分区结果定价。评估 MACSE 时，单独扣算业主交出的调度权价值。"
   ],
   "whatWouldChange": [
-    "Material slippage in the contracted cohorts, changed zonal quotas, movement in gas costs or a binding new auction would alter the space for later projects.",
-    "若已签批次显著延期、分区配额调整、燃气成本变化或正式启动新一轮采购，后续项目机会将改变。"
+    "If the cable slips while solar keeps growing and bids per MWh procured fall in Sicily, I expect its premium to return.",
+    "若海缆延期、光伏继续扩张，且西西里每采购 1 MWh 收到的报价量下降，我会重新看好岛上的采购溢价。"
   ],
   "watch": [
     {
@@ -55,6 +55,38 @@ export default {
     }
   ],
   "facts": [
+    {
+      "id": "zonal-reversal",
+      "kind": "award",
+      "period": [
+        "2028 and 2029 delivery",
+        "2028 与 2029 年交付"
+      ],
+      "text": [
+        "Weighted MACSE premiums in Sicily versus the South and Calabria went from €15,846 versus €12,146 to €11,467 versus €11,575 per MWh-year.",
+        "MACSE 加权年费按每 MWh 计算，西西里从 15,846 降至 11,467 欧元，南部及卡拉布里亚从 12,146 降至 11,575 欧元。"
+      ],
+      "sourceIds": [
+        "macseFirst",
+        "macsePrices"
+      ]
+    },
+    {
+      "id": "capacity-2028",
+      "kind": "award",
+      "period": [
+        "22 December 2026",
+        "2026 年 12 月 22 日"
+      ],
+      "text": [
+        "The 2028 capacity auction selected 12 GW of battery nameplate power, equivalent to 4.5 GW of credited capacity. Prices for authorised new capacity vary by zone.",
+        "2028 年容量市场中标电池装机功率 12 GW，认可容量 4.5 GW。获许可新建项目按分区出清价计费。"
+      ],
+      "sourceIds": [
+        "capacity28",
+        "capacityZones"
+      ]
+    },
     {
       "id": "first",
       "kind": "award",
@@ -136,15 +168,16 @@ export default {
       "id": "L2",
       "status": "observed",
       "reading": [
-        "In the second MACSE round, 67 GWh qualified, 43 GWh was bid and 16 GWh was awarded. Qualification alone yields no contract revenue.",
-        "第二轮 MACSE 约 67 GWh 通过预审、43 GWh 实际报价、16 GWh 中标。取得合同收入要靠最终中标。"
+        "Only 16 GWh of the 43 GWh on offer won contracts. Competition erased Sicily’s premium over the South and Calabria in a single round.",
+        "约 43 GWh 报价争夺 16 GWh 合同。仅隔一轮，西西里相对南部及卡拉布里亚的溢价就消失了。"
       ],
       "metric": [
         "Qualified, offered and awarded GWh for the same delivery year and zone",
         "同年同区合格、实际报价和中标GWh"
       ],
       "sourceIds": [
-        "second"
+        "second",
+        "macsePrices"
       ]
     },
     {
@@ -199,16 +232,17 @@ export default {
       "id": "L6",
       "status": "observed",
       "reading": [
-        "MACSE pays the awarded service fee. Model the operator’s retained share after the market revenues due back to Terna.",
-        "MACSE 按中标价付服务费。测算业主收益时，要扣掉按规则返还给 Terna 的市场收入。"
+        "The 2028 capacity auction credited 4.5 GW of the 12 GW of selected batteries. Price the credited MW under the award and the MWh committed to MACSE separately.",
+        "2028 年容量拍卖中，12 GW 中标电池对应 4.5 GW 计费容量。容量费按合同认可的 MW 计算，MACSE 服务费按中标 MWh 单列。"
       ],
       "metric": [
         "Contract premium plus permitted retained margin less penalties",
         "合同年费加允许留存的利润，再扣违约费用"
       ],
       "sourceIds": [
-        "terms",
-        "second"
+        "capacity28",
+        "capacityZones",
+        "terms"
       ]
     },
     {
@@ -228,6 +262,58 @@ export default {
     }
   ],
   "sources": {
+    "macseFirst": {
+      "publisher": "Terna",
+      "title": "Rendiconto degli esiti – Asta MACSE 2028",
+      "url": "https://download.terna.it/terna/Rendiconto_EsitiMacse2028_8de010138e5b27e.pdf",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "Table 1, Premio medio ponderato per Area",
+      "access": "full-text",
+      "scope": [
+        "Weighted bid premiums by zone for 2028",
+        "2028 年各区中标加权均价"
+      ]
+    },
+    "macsePrices": {
+      "publisher": "Terna",
+      "title": "Rendiconto degli esiti – Asta MACSE 2029",
+      "url": "https://download.terna.it/terna/Rendiconto_EsitiMacse2029_definitivi_8df4bab78e49957.pdf#page=3",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "Table 1, Premio medio ponderato per Area",
+      "access": "full-text",
+      "scope": [
+        "Weighted bid premiums by zone for 2029",
+        "2029 年各区中标加权均价"
+      ]
+    },
+    "capacity28": {
+      "publisher": "Terna",
+      "title": "Terna assegna 44 GW nel Capacity Market 2028",
+      "url": "https://download.terna.it/terna/Terna_esiti_asta_2028_capacity_market_8df6056e12a6fec.pdf",
+      "publishedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
+      "locator": "Results, storage and CDP",
+      "access": "full-text",
+      "scope": [
+        "2028 accredited capacity and battery nameplate power",
+        "2028 年储能装机功率及认可容量"
+      ]
+    },
+    "capacityZones": {
+      "publisher": "Terna",
+      "title": "Esiti asta madre del mercato della capacità 2028",
+      "url": "https://download.terna.it/terna/Terna_capacity_market_esiti_asta_2028_8df60565531cb86.pdf#page=1",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "Table 2, CDP nuova autorizzata",
+      "access": "full-text",
+      "scope": [
+        "Zonal prices for new authorised capacity across technologies",
+        "不同技术合计的获许可新增容量分区价"
+      ]
+    },
     "first": {
       "publisher": "Terna",
       "title": "Terna completes first MACSE auction",

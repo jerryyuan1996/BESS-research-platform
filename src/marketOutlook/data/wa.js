@@ -1,34 +1,34 @@
 export default {
   "marketId": "wa",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
   ],
   "confidence": "fair",
   "stage": [
-    "Peak credits are in surplus and storage duration cuts into eligibility",
-    "峰值容量额度已有富余，放电时长限制新项目获配规模"
+    "Peak credits exceed the 2028/29 requirement by 6.2%",
+    "2028/29 年度已分配峰值额度高出需求 6.2%"
   ],
   "headline": [
-    "Western Australia has already allocated more peak capacity than it needs for 2028/29",
-    "西澳 2028/29 年度已分配的峰值容量额度超过当年需求"
+    "Western Australia’s eighth hour is worth more protecting capacity payments than chasing price spikes",
+    "西澳八小时电池的优势在于守住容量费，追逐尖峰电价排在其次"
   ],
   "summary": [
-    "The isolated southwest grid must meet its own evening peak. Rooftop solar cuts daytime grid demand. As batteries discharge during the tightest hours, the residual peak becomes flatter and longer. About 6,715 MW of peak credits were assigned for 2028/29 against a 6,323 MW system requirement.",
-    "西澳西南电网独立运行，晚峰要靠本地电源。屋顶光伏压低白天的电网负荷，日落后仍要持续供电。随着越来越多电池在最紧张的几小时放电，原本陡峭的高峰变得更平、更长。2028/29 年度已分配约 6,715 MW 峰值容量额度，高于 6,323 MW 的全系统要求。"
+    "Rooftop solar pushes demand on the isolated south-west grid into the evening. As more batteries discharge together the peak flattens and lasts longer. AEMO assigned 6,715 MW of peak credits against a 6,323 MW requirement for 2028/29. The fleet’s average spot spread fell from A$51/MWh in Q3 2025 to A$2 a year later.",
+    "西澳西南电网独立运行。屋顶光伏压低午间负荷，电池集中在日落后放电，晚峰逐渐变平、拉长。2028/29 年度已分配约 6,715 MW 峰值额度，需求为 6,323 MW。当地电池平均现货价差从 2025 年三季度的每 MWh 51 澳元降至一年后的 2 澳元。"
   ],
   "demandOutlook": [
-    "Demand growth and thermal retirements could open a gap from 2029/30, but more than 600 MW of prospective projects could defer it to 2031/32 if delivered on time. Batteries first awarded peak credits in the 2026 cycle must sustain accredited output for seven hours. A shorter-duration battery can meet brief spikes yet may earn capacity payments on only part of its nameplate power.",
-    "AEMO 预计，用电增长和常规机组退役可能使 2029/30 年度起出现容量缺口，另有超过 600 MW 项目在筹备中。若按期投运，缺口可能推迟到 2031/32 年度。2026 轮首次取得峰值额度的储能，须能按核定出力持续七小时。较短时长的电池即使能赶上一两个尖峰，也未必能按全部装机功率收取容量费。"
+    "I expect peak credits to dominate battery earnings through 2029. AEMO’s planning case shows a 166 MW shortfall for 2029/30 on existing and committed supply. Even part of the 600 MW-plus development pipeline could cover it. Projects meeting the seven-hour test after several years of degradation should hold their value best.",
+    "到 2029 年，容量费仍会是西澳电池的收入主力。按既有和已承诺供给，AEMO 预计 2029/30 年度缺 166 MW。筹备项目超过 600 MW，部分投运就能补足缺口。对适用七小时要求的项目，运行数年后仍能满功率达标的电站最能保值。"
   ],
   "investmentMeaning": [
-    "Value the credits actually assigned to the project and check what remains after performance deductions. Match peak, flexible and contracted services to their settlement rules.",
-    "按项目实际获得的额度及履约扣款估值，并分别核对峰值容量、灵活容量与合同服务的结算规则。"
+    "Compare seven and eight hours at the same connection. The extra cells earn their keep when they protect more credited MW or defer a costly augmentation.",
+    "在同一接网点比较七小时和八小时方案。用多保住的计费功率和推迟补容省下的成本，衡量多装一小时电芯值多少钱。"
   ],
   "whatWouldChange": [
-    "Earlier thermal exits or delays by credited facilities increase the need. New accredited capacity or lower peaks reduce it.",
-    "火电提前退出或已获额度项目延期会增加需求。新增容量通过认证或峰值需求走低会缩小缺口。"
+    "I would pay less for the eighth hour if cheaper augmentation can preserve the same credits. Delayed entrants and faster retirements would lift the value of existing awards.",
+    "若后期补容能以更低成本保住相同额度，我会下调第八小时的溢价。若新电站延期、旧机组加快退役，我会调高已获额度项目的价值。"
   ],
   "watch": [
     {
@@ -150,8 +150,8 @@ export default {
       "id": "L2",
       "status": "observed",
       "reading": [
-        "Peak credits allocated for 2028/29 exceed the requirement by 6.2%. Budget for competition even if a later year looks tighter.",
-        "2028/29 年度已分配的峰值容量额度比需求高 6.2%。即使后续年份转紧，近期项目仍要面对富余供给。"
+        "A 6.2% surplus for 2028/29 gives new projects little room to count on a shortage premium. How much of the pipeline opens will decide the next cycle.",
+        "2028/29 年度峰值额度富余 6.2%，新项目很难靠短缺溢价抬高回报。下一轮看筹备项目能兑现多少。"
       ],
       "metric": [
         "Assigned peak credits and enabled MW per frequency control product",
@@ -159,15 +159,15 @@ export default {
       ],
       "sourceIds": [
         "wcredits",
-        "qed"
+        "wesoo"
       ]
     },
     {
       "id": "L3",
       "status": "observed",
       "reading": [
-        "Storage duration limits accredited MW. Reserve commitments also use the power and stored energy available for trading.",
-        "储能时长限制可认证的兆瓦数。预留给备用服务的功率和电量也会压缩套利空间。"
+        "For the seven-hour cohort, extra usable energy protects credited output as cells age. A binding export limit caps that advantage.",
+        "对适用七小时要求的批次，额外可用电量能缓冲衰减，保住认可功率。若送出功率已经受限，多装电芯的价值随之下降。"
       ],
       "metric": [
         "Usable MWh divided by required hours, constrained by network access",

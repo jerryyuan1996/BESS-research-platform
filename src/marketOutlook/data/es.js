@@ -1,34 +1,34 @@
 export default {
   "marketId": "es",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
   ],
   "confidence": "fair",
   "stage": [
-    "Early battery build-out, with grants and mainland capacity rules",
-    "电池规模化早期，补助与半岛容量机制并行"
+    "Grants support 9.4 GWh across several technologies",
+    "多种技术合计 9.4 GWh 项目获得资助"
   ],
   "headline": [
-    "Spain’s storage grants add competing projects to the pipeline",
-    "西班牙资助计划扩大了储能项目储备，未来竞争取决于实际投运进度"
+    "Spain’s midday trading window will shrink. Solar sites that can add storage quickly have the advantage.",
+    "西班牙午间低价窗口将收窄，能快速配储的光伏电站占先机"
   ],
   "summary": [
-    "Solar was Spain’s largest source of electricity in May 2026. Solar peaks at midday, while demand continues after sunset. Batteries and pumped storage can shift generation into the evening. Exports to France are limited. The Bay of Biscay cable is planned to raise exchange capacity from 2.8 to 5 GW. A site in a generation area needs permission to charge during surplus hours.",
-    "2026 年 5 月，光伏已是西班牙发电量最大的电源。西班牙光伏集中在中午发电，日落后用电仍在，抽蓄和电池都能把白天的电量留到晚间。半岛向法国送电也有上限。在建的比斯开湾海缆计划把两国交换能力从 2.8 GW 提高到 5 GW。外送受限时，在产区就地充电更有用，但前提是项目获准在光伏富余时从电网取电。"
+    "Solar production peaks at midday while demand continues after sunset. Spain’s PINALM programme backs 130 projects targeting completion by the end of 2029. Peninsular capacity rules now also allow storage to compete for payments based on winning bids.",
+    "西班牙光伏出力集中在中午，日落后用电需求依然旺盛。PINALM 计划支持 130 个项目，目标是在 2029 年底前建成。半岛容量市场规则也已允许储能投标，中标项目按各自报价获得容量费。"
   ],
   "demandOutlook": [
-    "If all 130 grant-backed Spanish projects are built, they will add 9.4 GWh across batteries, pumped storage and thermal storage. More exports or competing storage can absorb cheap midday power and narrow evening spreads. Peninsular capacity payments depend on an auction award.",
-    "西班牙全国获补助的 130 个项目若全部建成，将新增 9.4 GWh 储能，涵盖电池、抽蓄和热储能。若新海缆或竞争项目先投入运行，中午的低价电就有更多去处，晚峰价差可能收窄。半岛容量市场另有采购渠道，项目须实际中标才有相应容量费。"
+    "I expect midday prices to rise as more storage absorbs cheap solar output. A co-located battery can start earlier and save construction costs if it can use the existing connection. In a short evening peak it also competes with demand response, which secured 2,068 MW for the first half of 2027 in a separate balancing auction.",
+    "我预计新增储能会逐步吸收午间富余光伏，抬高充电价格。能共用现有接入点的光储项目有机会提前投运、节省工程费。短时晚峰还面临需求响应的竞争，单独的平衡服务拍卖已为 2027 年上半年采购 2,068 MW 需求响应。"
   ],
   "investmentMeaning": [
-    "Use project-level grant documents, access permits and the hours of available energy to size revenues. Price mainland capacity service only when its firm MW, bid and delivery obligations are established.",
-    "以项目资助文件、双向接入许可及可用电量时长测算收入；半岛容量收入须以可认定的可靠MW、投标成交及交付义务为依据。"
+    "Value the grid works saved and the energy the battery can shift within the shared export limit. Add grants and awarded capacity payments to the individual site that earns them.",
+    "按省下的接网工程费和共用送出上限内实际能搬移的电量给项目定价。补助和容量费分别归到取得批文与中标合同的电站。"
   ],
   "whatWouldChange": [
-    "Published firm-capacity awards or persistent local spreads after grant-funded stations connect would make revenues clearer. Grant withdrawals, connection delays or a larger pumped-hydro response would change the case.",
-    "正式容量中标，或资助项目并网后当地仍有稳定价差，将增强收入可见性；补助退出、接网延误或抽蓄承担更多调峰则会改变判断。"
+    "If funded projects slip while solar additions keep extending low-price hours, I would raise my outlook for independent four-hour batteries.",
+    "若大批获补助项目延期，光伏新增装机却继续拉长低价时段，我会调高对独立四小时电站的盈利预期。"
   ],
   "watch": [
     {
@@ -150,8 +150,8 @@ export default {
       "id": "L2",
       "status": "proxy",
       "reading": [
-        "Grants cover different technologies and stages. Track which funded projects actually connect and bid for the same product.",
-        "获补助项目的技术和进度各异。判断竞争要看哪些项目真正接网，并开始报价同一种服务。"
+        "A grant-backed plant competes for the same cheap hours as soon as it starts charging. Watch when projects start drawing power and how many retain their grants.",
+        "获补助项目开始取电，才会真正分走低价时段。判断竞争强度要看有多少项目保住补助并实际开始充电。"
       ],
       "metric": [
         "Eligible, offered and awarded firm MW by tender",
@@ -229,8 +229,8 @@ export default {
       "id": "L7",
       "status": "observed",
       "reading": [
-        "Pumped hydro already shifts energy. Demand response can cover some short calls, so match the location and hours before comparing its price with a battery.",
-        "抽蓄已经在移峰，需求响应也能承担部分短时调用。比较它们和电池的价格前，先对齐区位与持续时长。"
+        "Demand response can cover calls of up to two hours in its own auction. Longer evening peaks leave more room for a four-hour battery to earn after that response ends.",
+        "独立需求响应采购每次调用最长两小时。晚峰如果持续更久，四小时电站就有机会在需求响应退出后继续放电赚钱。"
       ],
       "metric": [
         "Delivered MWh and cost per firm MW during the same stress hours",

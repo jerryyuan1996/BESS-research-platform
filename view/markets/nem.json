@@ -1,8 +1,8 @@
 {
   "marketId": "nem",
   "thesis": [
-    "The deepest storage build in the set on the thinnest secured revenue: no capacity market, a tender floor whose level is unpublished, and a merchant spread at a record low as the fleet neared 8,000 MW. At build cost the reference project only just clears the platform's yields, on modelled CIS floor-and-ceiling terms no award publishes, and falls short of the fund's target. Four hours, on a tender award or a toll.",
-    "储能建设规模居各市场之首，锁定收入却最薄：没有容量市场，招标保底水平不公开，且随着储能规模接近8,000MW，市场化价差跌至历史低点。按建设成本测算，参考项目仅勉强达到本平台收益率要求，且依赖于平台建模、任何中标合同均未公开的CIS上下限条款，达不到基金目标回报。四小时，依托招标中标合同或租赁。"
+    "I expect most new solar projects to add storage. Competition at sunset will reward dependable winter export and quick recharging. The four-hour build falls short of the fund hurdle on assumed CIS terms. I favour operating plants with signed support and a proven dispatch record.",
+    "我预计新光伏项目将普遍配储。晚峰竞争会抬高冬季能稳定送电、峰间能及时补电的站点价值。按现有 CIS 假设，四小时新建仍低于基金门槛。我更看好补差条款已签、调度记录扎实的在运电站。"
   ],
   "grades": {
     "assetReturn": {
@@ -355,12 +355,12 @@
         "policyStability"
       ],
       "label": [
-        "Draft registration-exemption report expected 18 December",
-        "注册豁免指南草案预计 12 月 18 日发布"
+        "AEMO publishes draft registration exemptions guide",
+        "AEMO 已公布注册豁免指南草案"
       ],
       "note": [
-        "AEMO’s timetable targets 18 December for the draft, 28 January for comments and 8 April for the final report. Eligibility and technical conditions remain under consultation. Read the battery-specific thresholds and exclusions in the draft and final guide, then confirm the site with its network.",
-        "AEMO 预计 12 月 18 日发布草案，1 月 28 日结束意见征集，4 月 8 日发布最终报告。资格及技术条件仍在征询。 核查草案和最终指南内专门适用于电池的门槛与例外，并向配网商确认站点适用性。"
+        "Compare final eligibility criteria with each site’s capacity and connection arrangement.",
+        "按最终资格条件、站点容量和接网方式核对适用范围。"
       ],
       "source": {
         "publisher": "AEMO",
@@ -369,7 +369,14 @@
       },
       "kind": "event",
       "direction": "either",
-      "effect": null
+      "effect": null,
+      "outcome": {
+        "on": "2026-12-18",
+        "text": [
+          "AEMO published its exemption draft. Submissions close on 28 January 2027 and AEMO expects the final report on 8 April.",
+          "AEMO 已发布注册豁免指南草案。意见征集于 2027 年 1 月 28 日截止，最终报告预计 4 月 8 日发布。"
+        ]
+      }
     },
     {
       "id": "nem-storage-tariffs-fy28",

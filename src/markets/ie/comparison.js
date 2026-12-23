@@ -97,8 +97,8 @@ const economics = {
 
   capNote: ['Reliability Option difference payments above the strike', '高于执行价时的可靠性期权差价支付'],
   servicesNote: [
-    'Assumed competitive services income, uncontracted and included in trading. The existing GB-calibrated decay is retained by the analyst; it is not continued DS3 tariffs beyond 30 September 2027. The successor start is unconfirmed.',
-    '假设的竞争性辅助服务收入，未签约并计入交易收入。分析师保留既有英国经验递减曲线；这不代表2027年9月30日之后继续享有DS3费率。后继机制启动日期未确认。',
+    'The trading case keeps its declining service income assumption. For the covered reserve products, the regulated tariff ends when the day-ahead auction starts or on 30 April 2029, whichever comes first.',
+    '交易情景沿用原服务收入递减假设。相关备用产品的过渡费率到日前系统服务拍卖启动时结束，最晚至 2029 年 4 月 30 日。',
   ],
 };
 

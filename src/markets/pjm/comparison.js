@@ -96,7 +96,7 @@ const BRA_2728 = Math.round(333.44 * DAYS * 0.58);                   // 70,589
 
    PRICE rises. The price collar agreed with the thirteen PJM governors and
    approved by FERC covers four auctions and ends after 2029/2030; the last
-   collared auction runs in December 2026, at a cap of $337.83/MW-day. After it, the cap reverts to a Net
+   collared auction cleared in December 2026 at the cap of $337.83/MW-day. After it, the cap reverts to a Net
    CONE-based figure PJM estimates at about $550/MW-day. The uncapped 2027/2028
    simulation cleared at $529.80 RTO-wide, so the collar is currently suppressing
    the price by roughly 60%, and the shortfall that caused it has not closed —
@@ -114,15 +114,15 @@ const BRA_2728 = Math.round(333.44 * DAYS * 0.58);                   // 70,589
    yet arrived. That shape is the PJM investment case stated as a number, and it
    is why markets/schema.js does not require a renewal curve to decline.
 
-   Everything below year 1 is an ANALYST SCENARIO. No auction has cleared for any
-   of it. Gate G28 closes when the December 2026 auction prints. */
+   The first renewal uses the 2029/30 published clearing price and class credit.
+   Auction outcomes from 2030/31 onward remain scenarios. */
 const RENEWAL = [
   // deliveryYear, $/MW-day, 4-hr ELCC
   /* 337.83, not 325: the collar's cap is re-derived each auction from the
      Reference Resource UCAP factor, which moved from 79% to 76%. PJM planning
      parameters for the 2029/2030 BRA, posted 31 August 2026 (FERC ER26-1556).
-     337.83 × 365 × 0.57 = $70,286. Still a scenario until the auction prints. */
-  ['2029/30', 337.83, 0.57],   // last collared auction — bids December 2026
+     PJM confirmed the clearing price on 22 December 2026. */
+  ['2029/30', 337.83, 0.57],   // last collared auction — results December 2026
   ['2030/31', 500, 0.42],   // existing analyst price; PJM non-binding indicative credit
   ['2031/32', 520, 0.34],
   ['2032/33', 470, 0.30],   // Reliability Backstop and the reformed cycle land supply — the
@@ -293,10 +293,10 @@ const economics = {
 
   auctionRenewalScenario: {
     basis: [
-      'One cleared delivery year is separated from uncontracted renewals. Future prices retain the analyst scenario, including the end of the collar; each duration uses its own published indicative credit. Later credits are non-binding, not secured payments.',
-      '将一个已出清交付年度与未签约续期分开。未来价格保留分析师情景，包括价格上下限机制到期；各时长采用自身已公布的参考计入比例。后续比例不具约束力，也不是已锁定付款。',
+      'The 2028/29 reference award covers one year. The 2029/30 renewal uses the published auction price and class ratings. Each plant must separately clear for that year. Prices after 2029/30 follow the analyst scenario.',
+      '参考授标覆盖 2028/29 一个交付年度。2029/30 年度续期采用公布的出清价和类别认定率，按各项目当年实际中标量计费。2030/31 起沿用价格情景。',
     ],
-    source: 'PJM BRA results and class ratings (secured year); RBP preliminary class table, p.1 (non-binding indicative credits after 2029/30); unchanged analyst price scenario. Approved 1 Nov 2026.',
+    source: 'PJM 2028/29 and 2029/30 BRA results and class ratings, including 22 December 2026 results. RBP indicative class table p. 1 for later years. Original price path approved 1 November 2026.',
     gate: 'G28',
     securedYear: {
       deliveryYear: '2028/29',
@@ -351,8 +351,8 @@ const economics = {
      A network-access haircut on top would deduct it twice. */
 
   capNote: [
-    'A Base Residual Auction procures ONE delivery year. 2028/29 cleared at the FERC cap for the third consecutive auction, 6,831 MW short of the reliability requirement; years 2-15 are re-auctioned and are analyst scenarios.',
-    '基准剩余容量拍卖仅采购一个实需年度。2028/29年度连续第三次以FERC上限出清，且低于可靠性需求6,831MW；第2–15年须重新拍卖，属分析师情景假设。',
+    'Each auction covers one year. The reliability gap rose from 6,831 MW in 2028/29 to 16,313 MW in 2029/30. Years 3–15 use the existing auction scenarios.',
+    '每次拍卖只覆盖一个交付年度。可靠容量缺口从 2028/29 年度的 6,831 MW 扩至 2029/30 年度的 16,313 MW。第 3 至 15 年沿用原拍卖情景。',
   ],
 };
 

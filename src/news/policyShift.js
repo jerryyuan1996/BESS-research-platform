@@ -81,6 +81,27 @@ export const WATCH_MODE = {
 };
 
 export const WATCH_SOURCES = {
+  "pjResult2930": {
+    "label": [
+      "PJM · 2029/30 auction report",
+      "PJM · 2029/30 年度拍卖报告"
+    ],
+    "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf"
+  },
+  "ieTiming": {
+    "label": [
+      "SEM Committee · SEM-26-080",
+      "SEM 委员会 · 备用服务过渡决定"
+    ],
+    "url": "https://www.semcommittee.com/files/semcommittee/2026-12/SEM-26-080%20-%20Future%20Arrangements%20for%20System%20Services%20-%20DASSA%20Go-Live%20and%20the%20New%20Gap.pdf"
+  },
+  "gbLive470": {
+    "label": [
+      "NESO · CMP470 implementation",
+      "NESO · CMP470 实施状态"
+    ],
+    "url": "https://www.neso.energy/industry-information/codes/cusc/modifications/cmp470-introducing-oversubscribed-technologies-commitment-fee"
+  },
   "it1": {
     "label": [
       "Terna · auction results",
@@ -545,30 +566,31 @@ export const POLICY_SHIFT = {
   "pjm-capacity-auction-2029-30": {
     "type": "award",
     "evidence": "strong",
-    "mode": "scheduled",
+    "mode": "result",
     "refs": [
+      "pjResult2930",
       "pjA",
       "pjC"
     ],
     "shift": [
-      "PJM opened bids on 9 December. Bids close on 15 December, with results scheduled after 16:00 US Eastern time on 22 December.",
-      "12 月 9 日开始接受投标，15 日截止，计划于美国东部时间 22 日 16:00 后公布结果。"
+      "PJM cleared 131,466 MW at $337.83 per UCAP MW-day. Including fixed resource commitments the gap reached 16,313 MW. Four-hour credit was 57%.",
+      "PJM 成交 131,466 MW，每认可 MW 日价 337.83 美元。计入固定资源承诺后仍缺 16,313 MW，四小时储能类别认定率为 57%。"
     ],
     "channel": [
-      "The clearing price and accredited capacity determine one delivery year’s gross capacity revenue. Grid location can affect the price.",
-      "出清价和获认证容量共同决定一个交付年度的容量毛收入，分区也可能影响价格。"
+      "The clearing price rose from $325 to $337.83 per accredited MW-day, while the four-hour class rating fell from 59% to 57%.",
+      "每认可 MW 日价从 325 美元升至 337.83 美元，四小时类别认定率从 59% 降至 57%。"
     ],
     "forStorage": [
-      "A qualifying battery can earn the zonal price on the MW it clears.",
-      "符合资格的电池可对中标的有效 MW 收取相应分区容量费。"
+      "The capacity shortfall favours plants able to deliver at constrained locations.",
+      "容量缺口扩大，能及时向受限地区交付的电站更有优势。"
     ],
     "against": [
-      "A weaker price or lower accreditation cuts receipts. One auction provides only one year of pricing.",
-      "较低的出清价或认证系数会压低收入，一届拍卖只给出一个交付年的价格。"
+      "At class ratings, daily capacity revenue per installed MW rose only 0.4% for a four-hour battery.",
+      "按类别系数折算，四小时电池每装机 MW 的日容量收入只增 0.4%。"
     ],
     "changeIt": [
-      "Read the zonal results and procurement shortfall, then apply the project’s accredited MW.",
-      "取得分区出清结果与采购缺口，再乘以项目获认证的容量。"
+      "Check the cleared accredited MW, delivery rights and penalty exposure of each site before valuing its award.",
+      "逐站核对实际中标的认可功率、送出权和履约罚款，再给合同定价。"
     ]
   },
   "pjm-elcc-2030-31-rating": {
@@ -719,13 +741,13 @@ export const POLICY_SHIFT = {
   "fi-grid-priority-bill": {
     "type": "grid",
     "evidence": "fair",
-    "mode": "proposed",
+    "mode": "result",
     "refs": [
       "fi"
     ],
     "shift": [
-      "The government submitted the grid priority bill to Parliament on 10 December 2026. The next questions are its final scope and the treatment of existing applications.",
-      "政府已于 2026 年 12 月 10 日将并网优先法案提交议会。下一步核实最终适用范围和存量申请的过渡安排。"
+      "The Finnish government submitted its connection priority bill on 10 December 2026. Parliament will decide which small and co-located storage sites qualify.",
+      "芬兰政府于 2026 年 12 月 10 日将并网优先法案提交议会。小型储能和共用接入点项目的最终适用范围取决于议会审议结果。"
     ],
     "channel": [
       "At congested nodes, a change in queue order could bring forward or delay first revenue.",
@@ -740,8 +762,8 @@ export const POLICY_SHIFT = {
       "审议中的法案尚不能给独立储能带来确定的优先权或工期改善。"
     ],
     "changeIt": [
-      "Check the bill as submitted, transitional provisions and the operator’s site-specific queue position.",
-      "核对提交议会的文本、过渡条款及电网对站点排位的书面确认。"
+      "Follow the parliamentary vote and ask the operator where the site ranks under any transition provisions.",
+      "跟踪议会表决和过渡安排，核对电网运营商确认的站点排位。"
     ]
   },
   "fi-fdi-act-in-force": {
@@ -778,12 +800,11 @@ export const POLICY_SHIFT = {
     "evidence": "strong",
     "mode": "scheduled",
     "refs": [
-      "ie",
-      "ie2"
+      "ieTiming"
     ],
     "shift": [
-      "The SEM Committee extends existing tariffs until the earlier of DASSA go-live and the long-stop. Products initially outside DASSA retain tariffs only to the long-stop.",
-      "按监管决定，现有费率持续至 DASSA 上线与最晚截止日两者中较早者。首批未纳入 DASSA 的产品按现行费率过渡至截止日。"
+      "The 10 December decision covers FFR, POR, SOR, TOR1, TOR2 and RR. Tariffs end at DASSA launch or the long stop, whichever comes first. DASSA must launch by 1 May 2029.",
+      "12 月 10 日决定适用于 FFR、POR、SOR、TOR1、TOR2 和 RR。过渡费率在日前拍卖启动或截止日两者较早时结束，拍卖最迟于 2029 年 5 月 1 日启动。"
     ],
     "channel": [
       "Legacy service income is time-limited. Reprice each service against auction volumes and qualification after transition.",
@@ -798,8 +819,8 @@ export const POLICY_SHIFT = {
       "每日成交价与中标量波动会影响偿债覆盖。"
     ],
     "changeIt": [
-      "Confirm product go-live, qualification tests and any binding backstop procurement.",
-      "核对各产品上线日期、资格测试和已生效的兜底采购安排。"
+      "Check the actual auction start, each reserve qualification and the contracted service term.",
+      "核对拍卖实际启动日、各项备用资格和服务合同期限。"
     ]
   },
   "gb-gate-2-battery-progression-limit": {
@@ -834,13 +855,14 @@ export const POLICY_SHIFT = {
   "gb-commitment-fee-implementation": {
     "type": "grid",
     "evidence": "strong",
-    "mode": "scheduled",
+    "mode": "result",
     "refs": [
+      "gbLive470",
       "gbF"
     ],
     "shift": [
-      "Ofgem approved the code change on 1 December. The implementation date is 15 December. Activation of securities is a later step, subject to the security freeze through 31 March 2027.",
-      "Ofgem 于 12 月 1 日批准规则修订，实施日为 12 月 15 日。担保启动为后续步骤，需考虑截至 2027 年 3 月 31 日的担保冻结期。"
+      "CMP470 took effect. A separate activation step determines which projects must post security.",
+      "CMP470 已实施。担保义务另按启动通知和各项目适用条件确定。"
     ],
     "channel": [
       "Developers of affected projects should budget for minimum cancellation exposure and security before the deposit is called.",
@@ -855,8 +877,8 @@ export const POLICY_SHIFT = {
       "受影响的早期站点可能在取得收入前占用资金。"
     ],
     "changeIt": [
-      "Verify the project’s designation, effective security notice, exemptions and actual amount.",
-      "核查项目适用性、正式担保通知、豁免及实际金额。"
+      "Check the activation notice, existing security and any site exemption. Gate 2 Phase 2 is a separate pause.",
+      "核对启动通知、已缴担保和项目豁免。Gate 2 第二阶段要约暂停另列。"
     ]
   },
   "gb-ldes-window-one-decisions": {
@@ -1061,13 +1083,13 @@ export const POLICY_SHIFT = {
   "nem-exemption-guide-draft": {
     "type": "rule",
     "evidence": "fair",
-    "mode": "indicative",
+    "mode": "result",
     "refs": [
       "auReg"
     ],
     "shift": [
-      "AEMO’s timetable targets 18 December for the draft, 28 January for comments and 8 April for the final report. Eligibility and technical conditions remain under consultation.",
-      "AEMO 预计 12 月 18 日发布草案，1 月 28 日结束意见征集，4 月 8 日发布最终报告。资格及技术条件仍在征询。"
+      "AEMO published its exemption draft. Submissions close on 28 January 2027 and AEMO expects the final report on 8 April.",
+      "AEMO 已发布注册豁免指南草案。意见征集于 2027 年 1 月 28 日截止，最终报告预计 4 月 8 日发布。"
     ],
     "channel": [
       "Potential administrative savings matter for small distribution-connected batteries. Keep the existing registration and connection pathway in the base timetable.",
@@ -1431,14 +1453,14 @@ export const POLICY_SHIFT = {
   "jp-tokyo-ltda-expected-capacity": {
     "type": "award",
     "evidence": "strong",
-    "mode": "scheduled",
+    "mode": "result",
     "refs": [
       "jpT",
       "jpR"
     ],
     "shift": [
-      "The 9–15 December window is for expected-capacity registration by participants whose earlier registration is in place. The bid window follows in January.",
-      "12 月 9 至 15 日是已完成前序登记的参与方申报预期容量的窗口，正式投标在次年 1 月。"
+      "The scheduled registration period ended on 15 December. Round four bids run from 19 to 26 January 2027.",
+      "预期容量登记期已于 12 月 15 日结束，第四轮投标期为 2027 年 1 月 19 至 26 日。"
     ],
     "channel": [
       "Check connection costs, permitted import power and contracted delivery in the Tokyo area.",
@@ -1453,8 +1475,8 @@ export const POLICY_SHIFT = {
       "错过申报或材料不一致可能影响 1 月投标，完成登记本身不产生中标权益。"
     ],
     "changeIt": [
-      "Obtain the Tokyo connection offer, charge/discharge limits and qualified capacity.",
-      "取得东京站点的接网要约、充放电限制和预期合格容量。"
+      "Check each site’s bid eligibility and charging limits.",
+      "核对各站投标资格和取电限制。"
     ]
   },
   "jp-kyushu-ltda-round-4-bids": {
@@ -1490,14 +1512,14 @@ export const POLICY_SHIFT = {
   "jp-kyushu-ltda-expected-capacity": {
     "type": "award",
     "evidence": "strong",
-    "mode": "scheduled",
+    "mode": "result",
     "refs": [
       "jpT",
       "jpR"
     ],
     "shift": [
-      "The 9–15 December window is for expected-capacity registration by participants whose earlier registration is in place. The bid window follows in January.",
-      "12 月 9 至 15 日是已完成前序登记的参与方申报预期容量的窗口，正式投标在次年 1 月。"
+      "Registration ended on 15 December. Fourth-round bids run from 19 to 26 January 2027.",
+      "预期容量登记于 12 月 15 日结束。第四轮投标期为 2027 年 1 月 19 至 26 日。"
     ],
     "channel": [
       "Test whether the site can charge in hours of renewable curtailment and discharge in higher-value hours.",
@@ -1512,8 +1534,8 @@ export const POLICY_SHIFT = {
       "错过申报或材料不一致可能影响 1 月投标，完成登记本身不产生中标权益。"
     ],
     "changeIt": [
-      "Verify local charging rights, hourly prices and the merchant-revenue sharing provisions.",
-      "核查当地充电权、分时电价及市场化收益分享条款。"
+      "Confirm access to charge on curtailed days before bidding.",
+      "报价前核实限发时段的取电权。"
     ]
   },
   "jp-hokkaido-ltda-round-4-bids": {
@@ -1549,14 +1571,14 @@ export const POLICY_SHIFT = {
   "jp-hokkaido-ltda-expected-capacity": {
     "type": "award",
     "evidence": "strong",
-    "mode": "scheduled",
+    "mode": "result",
     "refs": [
       "jpT",
       "jpR"
     ],
     "shift": [
-      "The 9–15 December window is for expected-capacity registration by participants whose earlier registration is in place. The bid window follows in January.",
-      "12 月 9 至 15 日是已完成前序登记的参与方申报预期容量的窗口，正式投标在次年 1 月。"
+      "Registration ended on 15 December. Fourth-round bids run from 19 to 26 January 2027.",
+      "预期容量登记于 12 月 15 日结束。第四轮投标期为 2027 年 1 月 19 至 26 日。"
     ],
     "channel": [
       "Test grid reinforcement, export limits and deliverable MW against the northern site’s delivery schedule.",
@@ -1571,8 +1593,8 @@ export const POLICY_SHIFT = {
       "错过申报或材料不一致可能影响 1 月投标，完成登记本身不产生中标权益。"
     ],
     "changeIt": [
-      "Obtain the local operator’s delivery date and export limit before setting the bid or purchase price.",
-      "确定投标价或收购价前，取得本地电网的接入日期和送出上限。"
+      "Test winter charging limits against the bid obligation.",
+      "用冬季限充记录检验投标承诺的交付能力。"
     ]
   },
   "caiso-storage-capacity-foldback": {

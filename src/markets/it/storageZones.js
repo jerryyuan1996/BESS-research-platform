@@ -110,11 +110,11 @@ export const MACSE_CAPTION = [
   `MACSE auction 1, awarded 30 September 2025 for 2028 delivery: ${MACSE_AUCTION.projects} projects, `
   + `${Math.round(MACSE_AUCTION.powerMW).toLocaleString('en-US')} MW / `
   + `${MACSE_AUCTION.energyMWh.toLocaleString('en-US')} MWh on 15-year contracts, averaging `
-  + `${MACSE_AUCTION.averageDurationHours} hours. Terna publishes the volume nationally and the `
-  + 'clearing price by zone, so no per-zone capacity is shown — the zone markers carry price, not size.',
+  + `${MACSE_AUCTION.averageDurationHours} hours. Markers show the first round’s weighted annual price per zone. `
+  + 'In the 2029 delivery round, the South and Calabria overtook Sicily.',
   `MACSE首轮拍卖于2025年9月30日中标、2028年交付：${MACSE_AUCTION.projects}个项目，`
   + `${Math.round(MACSE_AUCTION.powerMW).toLocaleString('en-US')} MW / `
   + `${MACSE_AUCTION.energyMWh.toLocaleString('en-US')} MWh，15年合同，平均时长`
-  + `${MACSE_AUCTION.averageDurationHours}小时。Terna按全国口径公布容量、按分区公布出清价格，`
-  + '因此不展示分区容量 — 分区标记承载价格而非规模。',
+  + `${MACSE_AUCTION.averageDurationHours}小时。地图标记展示首轮各区加权年费。`
+  + '在 2029 年交付的第二轮中，南部及卡拉布里亚的均价已超过西西里。',
 ];

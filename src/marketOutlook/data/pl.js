@@ -1,6 +1,6 @@
 export default {
   "marketId": "pl",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -11,24 +11,24 @@ export default {
     "补助推动建设，不同步次容量认证差异大"
   ],
   "headline": [
-    "In Poland, the auction and delivery year determine a battery’s capacity payments",
-    "波兰储能能拿多少容量费，要看拍卖类型和交付年度"
+    "Poland’s subsidised buildout will squeeze trading margins and reward projects with durable capacity payments",
+    "波兰补助项目集中投运将压缩套利空间，能保住容量费的电站更值钱"
   ],
   "summary": [
     "Solar can outproduce demand when conventional plants have little room to turn down. Of about 597 GWh of solar cuts ordered by Poland’s transmission operator in 2024, roughly 595 GWh balanced the system. Northern wind and southern load pose a separate problem, prompting a planned north–south transmission link.",
     "用电偏低、常规机组又难以继续降出力时，光伏增发会造成全网电量过剩。2024 年波兰输电运营商下令削减的约 597 GWh 光伏发电中，约 595 GWh 是为了平衡全网。另一处约束是北部风电与南部用电区相隔较远，PSE 因此规划了南北输电通道。两类问题对电池选址的要求不同。"
   ],
   "demandOutlook": [
-    "Absorbing national surplus requires access to low-price charging hours. Relieving wind congestion also requires a site on the appropriate side of the constraint. The subsidy list includes 172 large storage projects totalling 14.5 GWh. Delivery as planned by end-2028 would increase competition for trading hours. Battery capacity ratings were 95% for the 2028 additional auctions and 13.39% for the 2030 main auction.",
-    "吸收全网富余光伏，要看能否在低价时段充电。缓解风电外送拥堵，则要看是否位于受限线路合适的一侧。波兰公布的补助名单包括 172 个大型储能项目、合计 14.5 GWh。这批电池若按计划到 2028 年底建成，也会分走交易机会。若靠容量费支撑收益，2028 年追加拍卖和 2030 年主拍卖对电池的容量认定比例分别为 95% 和 13.39%。"
+    "The grant list covers 172 sites and 14.5 GWh targeting completion by end-2028. I expect them to compete for the same cheap solar hours. Batteries receive a 95% factor in the additional auctions for 2028 versus 13.39% in the main auction for 2030. The 2027 additional auctions cleared near zero in two quarters, so a high factor alone buys little protection.",
+    "资助名单覆盖 172 个项目、合计 14.5 GWh，计划在 2028 年底前建成。这批电池会争抢光伏出力最强的低价时段。2028 年追加拍卖的电池折减系数为 95%，2030 年主拍卖仅为 13.39%。但 2027 年追加拍卖已有两个季度价格接近零，高认定率也可能只换来很少的现金。"
   ],
   "investmentMeaning": [
-    "Underwrite each delivery cohort at its own accredited MW, contract term, performance penalties and grant treatment. Compare cash after these items with the site’s full construction and acquisition cost.",
-    "按交付批次核实认证MW、合同期限、履约罚则和补助处理，再以留存现金对照项目的完整建设及收购成本。"
+    "The reference build has no confirmed capacity contract. Four-hour gross spreads fell 51.5% in the week to 22 December and 9.1% over 28 days. I would pay for transferable grants and capacity revenue net of deductions.",
+    "参考新建项目尚无已确认的容量合同。四小时套利毛价差截至 12 月 22 日的一周环比下跌 51.5%，按 28 天对比则下跌 9.1%。我会按收购后能保留的补助和抵扣后的容量费定价。"
   ],
   "whatWouldChange": [
-    "Signed grants, grid energisation and actual settlement can confirm the build-out. New auction parameters, weak quarterly prices or delays in rival projects would change the outlook for later entrants.",
-    "资助协议、并网送电和真实结算可验证建设进度；新轮次参数、偏低的季度价格或同批对手延期会改变后续项目判断。"
+    "If grant recipients miss financing or grid deadlines and four-hour spreads recover for several months, I would raise the value of merchant entry.",
+    "若获资助项目普遍错过融资或并网节点，同时四小时价差连续数月回升，我会调高纯交易项目的估值。"
   ],
   "watch": [
     {
@@ -53,6 +53,21 @@ export default {
     }
   ],
   "facts": [
+    {
+      "id": "price-windows",
+      "kind": "observed",
+      "period": [
+        "To 22 December 2026",
+        "截至 2026 年 12 月 22 日"
+      ],
+      "text": [
+        "The median same-day four-hour buy then sell spread fell 51.5% week on week and 9.1% over consecutive 28-day periods.",
+        "同日连续四小时先充后放的最大毛价差中位数，按周环比下跌 51.5%，按相邻 28 天比较下跌 9.1%。"
+      ],
+      "sourceIds": [
+        "dayAhead"
+      ]
+    },
     {
       "id": "funding",
       "kind": "pipeline",
@@ -167,16 +182,17 @@ export default {
       "id": "L3",
       "status": "observed",
       "reading": [
-        "The 2030 main auction and 2028 supplementary auction credit different shares of battery MW. Reserve enough charge to meet the awarded obligation.",
-        "2030 年主拍卖与 2028 年追加拍卖采用不同容量折减率。拿到容量合同时，还要为履约预留电量。"
+        "A 95% factor in the 2028 additional auctions can still yield little cash if the quarter clears near zero. Compare credited MW and cleared price within the same auction.",
+        "即使 2028 年追加拍卖按 95% 折算，季度价格若接近零，容量收入仍很低。每笔收入都按同一批次的认可功率和成交单价核算。"
       ],
       "metric": [
         "Eligible net MW multiplied by the relevant factor, with duration checked",
         "适用净功率乘对应轮次折减率，再核实可持续时长"
       ],
       "sourceIds": [
+        "rule28",
         "rule30",
-        "rule28"
+        "quarter"
       ]
     },
     {
@@ -245,6 +261,19 @@ export default {
     }
   ],
   "sources": {
+    "dayAhead": {
+      "publisher": "PSE S.A. / ECB",
+      "title": "Polish day-ahead prices converted at ECB reference rates",
+      "url": "https://api.raporty.pse.pl/api/csdac-pln",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "csdac-pln, 28 October–22 December 2026",
+      "access": "full-text",
+      "scope": [
+        "Medians of best same-day four-hour buy and later sell block spreads, before costs and losses",
+        "比较相邻两期同日先充后放、各连续四小时最大毛价差的中位数"
+      ]
+    },
     "grant": {
       "publisher": "Ministry of Climate and Environment",
       "title": "Inwestujemy w wielkoskalowe magazyny energii",

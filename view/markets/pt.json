@@ -1,8 +1,8 @@
 {
   "marketId": "pt",
   "thesis": [
-    "Pay no premium for access while the reference fails the exit test. Verify both charging and export limits and the release of guarantees.",
-    "退出测算达标前不为接入权付溢价。核实充放电双向限制和担保释放条件。"
+    "Grid access will be expensive. I favour sites where sharing works brings revenue forward and leaves both sides of the daily trade intact. Lost charging hours are the first deduction from my bid.",
+    "接网权竞争会推高报价。优先看能靠共用工程提前收款、又能保住午间充电和晚峰放电的站点。错过低价充电的损失，是我最先从报价中扣掉的一笔钱。"
   ],
   "grades": {
     "assetReturn": {
@@ -349,8 +349,8 @@
       ],
       "action": {
         "text": [
-          "Check the award, metered losses, works allocation and guarantee release. Test the exit before committing to an access payment.",
-          "核实分配结果、实际损失、工程分摊及保函释放。承诺支付接网价款前先检验退出回报。"
+          "Check the lot restrictions before the extended application deadline of 5 January 2027. Price shared works, missed trades and guarantee costs before the separate auction. Confirm the awarded rights and exit return before committing.",
+          "申请期延至 2027 年 1 月 5 日。申请前核对各标包的限用时段，竞价前算清共用工程、损失的交易利润和保函成本。出资前核实获配权利及退出回报。"
         ],
         "due": "2027-01-22"
       },

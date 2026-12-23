@@ -48,8 +48,8 @@ const URL = {
 export const IT_CONGESTION = {
   marketId: 'it',
   summary: [
-    'The clearest published locational signal on the platform. Terna set the first MACSE auction requirement at zero for the North and Centre-North and put all 10 GWh in the south and the islands, so a northern battery has no award route at all. Sicily cleared 30% above Sud e Calabria for the same product — a directly observable price for one constraint.',
-    '本平台上最清晰的公开区位信号。Terna将首次MACSE拍卖在北部与中北部的需求设为零，将全部10GWh配置于南部与岛屿地区，因此北部储能完全没有中标路径。西西里同一产品的出清价高出南部及卡拉布里亚30% — 这是对单一约束可直接观测的定价。',
+    'MACSE awarded all 10 GWh in the South and islands for 2028. Sicily led that round, but the South and Calabria took the highest weighted price for 2029.',
+    '首轮 MACSE 为 2028 年采购的 10 GWh 全部落在南部和岛屿。首轮西西里均价最高，2029 年交付批次则由南部及卡拉布里亚领先。',
   ],
   gateNote: [
     'Terna publishes MACSE zonal requirements, clearing prices and the Development Plan; it does not publish 2025 curtailment volumes in GWh or the north–south transfer limit in MW. The zonal MACSE spread is used as a proxy for constraint value, not as a measurement of it — gate G14.',
@@ -66,10 +66,10 @@ export const IT_CONGESTION = {
       direction: 'export',
       intensity: 1.0,
       metrics: [
-        { label: ['MACSE clearing price', 'MACSE出清价格'],
-          value: ['€15,846/MWh/yr — highest of any zone, ~30% above Sud e Calabria',
-                  '每MWh每年€15,846 — 各区域最高，较南部及卡拉布里亚高约30%'],
-          period: ['first auction, September 2025', '首次拍卖，2025年9月'] },
+        { label: ['MACSE weighted annual premium','MACSE 加权年费'],
+          value: ['€15,846/MWh for 2028, €11,467/MWh for 2029',
+                  '每 MWh 年费从 2028 年交付的 15,846 欧元降至 2029 年交付的 11,467 欧元'],
+          period: ['September 2025 and November 2026 auctions', '2025 年 9 月与 2026 年 11 月两轮拍卖'] },
         { label: ['MSD up-regulation price', '辅助服务市场上调电价'],
           value: ['≈€320/MWh, against ≈€250 in Centre-South', '约€320/MWh，中南部约为€250'],
           period: ['Jan–May 2025', '2025年1–5月'] },
@@ -77,8 +77,8 @@ export const IT_CONGESTION = {
       capture: {
         mechanism: CAPTURE.LOCATIONAL_PROCUREMENT,
         text: [
-          'Uniquely on this platform, the constraint is priced in an auction the operator can WIN rather than one it must pay to enter. Sicily\'s 30% MACSE premium over the southern mainland is the TSO paying more for storage where the network needs it more — a locational signal that Germany and Great Britain both chose not to create.',
-          '在本平台中独一无二：该约束的定价体现在运营方可以中标的拍卖之中，而非其必须付费进入的拍卖。西西里MACSE价格较南部大陆高出30%，是电网运营商在其更需要储能之处支付更高价格 — 而德国与英国均选择不建立此类区位信号。',
+          'Sicily went from 30% above the South and Calabria for 2028 to 0.9% below for 2029. A site’s location determines which bids it can enter. Competition determines the price.',
+          '西西里均价从首轮高出南部及卡拉布里亚约 30%，变为第二轮低 0.9%。选址决定能参加哪些采购，同区竞争决定能拿到多少年费。',
         ],
       },
       relief: {
@@ -90,11 +90,11 @@ export const IT_CONGESTION = {
         status: RELIEF_STATUS.UNDER_CONSTRUCTION,
       },
       investor: [
-        'The Sicilian premium is real, published and dated. A MACSE award won in Sicily runs fifteen years from 2028; the Tyrrhenian Link East branch commissions in the same year. That is not a coincidence a developer should ignore — Terna is procuring storage to bridge a constraint it is simultaneously building out of existence, and the second auction in November 2026 doubles Sicily\'s floor to 1 GWh even so. Underwrite the award, not the premium: the contract is fifteen years and the scarcity behind it may not be.',
-        '西西里的溢价真实存在、已公开且有明确期限。在西西里中标的MACSE合同自2028年起为期十五年；第勒尼安互联东段亦于同年投运。这一巧合不应被开发商忽视 — Terna正在采购储能以弥合一项其同时正在通过工程消除的约束，而2026年11月的第二次拍卖仍将西西里的下限翻倍至1GWh。承销依据应为中标合同而非溢价：合同期为十五年，而其背后的稀缺性未必如此。',
+        'Existing contracts keep their awarded rates. New developers will compete with both contracted batteries and the extra export capacity of the Tyrrhenian Link.',
+        '首轮中标电站继续按原合同收款。后续项目要同时面对已中标电池的竞争和第勒尼安互联新增的外送能力。',
       ],
-      source: 'Terna MACSE auction results, September 2025; Terna Tyrrhenian Link',
-      sourceUrl: URL.tyrrhenian,
+      source: 'Terna MACSE auction results for delivery in 2028 and 2029',
+      sourceUrl: 'https://download.terna.it/terna/Rendiconto_EsitiMacse2029_definitivi_8df4bab78e49957.pdf#page=3',
     },
 
     {

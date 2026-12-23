@@ -22,8 +22,9 @@ function returns(i) {
 
 function evidence(row, check, primary) {
   const i = row.investment;
+  const checkedOn = check.checkedOn ?? evidenceDate;
   const details = h('details', {class:'judgement-evidence'},
-    h('summary', {}, pair('Project evidence, assumptions and sensitivities', '项目证据、参数与敏感性'), h('time',{datetime:evidenceDate},evidenceDate)),
+    h('summary', {}, pair('Project evidence, assumptions and sensitivities', '项目证据、参数与敏感性'), h('time',{datetime:checkedOn},checkedOn)),
     h('p',{}, L(check.evidence)),
     h('div',{class:'judgement-sources'}, check.links.map(([text,url])=>
       h('a',{href:url,target:'_blank',rel:'noopener noreferrer'},L(text),' ↗'))));

@@ -1,8 +1,8 @@
 {
   "marketId": "de",
   "thesis": [
-    "Europe's most liquid storage market. For the priced four-hour reference project, no capacity revenue is assumed. Merchant four hours is the best design, and a toll is how a fund secures it, giving up some return for certainty; at build cost the toll case falls short of the fund's target. The open risk is the storage grid-fee framework, still a draft.",
-    "欧洲流动性最好的储能市场。对已定价的四小时参考项目，不计入容量收入。纯市场化四小时是最佳设计；基金可通过租赁锁定收入，以部分回报换取确定性；按建设成本测算，租赁情形达不到基金目标回报。尚未落定的风险是仍为草案的储能电网费框架。"
+    "Germany’s early, fee-protected two-way connections will command a premium as batteries crowd the same hours. A five-year toll alone falls short for the four-hour build. Price early dispatch and confirmed network savings separately.",
+    "随着更多电池争抢同一时段，提前送电且享受网费过渡保护的双向并网权会获得溢价。五年租赁仍撑不起四小时新建项目。提前交易的收益和获确认的网费节省应分别估值。"
   ],
   "grades": {
     "assetReturn": {
@@ -238,8 +238,8 @@
         }
       ],
       "despite": [
-        "The storage grid-fee framework is still a draft, and merchant revenue has to carry the case alone.",
-        "储能电网费用框架仍为草案，而整个投资逻辑只能靠市场化收入支撑。"
+        "From 2029, grid-only batteries outside transition relief pay for contracted withdrawal capacity. Lower utilisation will raise network cost per MWh.",
+        "从 2029 年起，未获过渡保护的独立接网电池按约定取电容量付费。利用率越低，每度电分摊的网费越高。"
       ],
       "changesIf": [
         "de-capacity-round-open-to-storage"
@@ -281,8 +281,8 @@
         }
       ],
       "despite": [
-        "The storage grid-fee framework is still a draft, and merchant revenue has to carry the case alone.",
-        "储能电网费用框架仍为草案，而整个投资逻辑只能靠市场化收入支撑。"
+        "From 2029, grid-only batteries outside transition relief pay for contracted withdrawal capacity. Lower utilisation will raise network cost per MWh.",
+        "从 2029 年起，未获过渡保护的独立接网电池按约定取电容量付费。利用率越低，每度电分摊的网费越高。"
       ],
       "changesIf": [
         "de-capacity-round-open-to-storage"
@@ -319,8 +319,8 @@
         }
       ],
       "despite": [
-        "The storage grid-fee framework is still a draft, and merchant revenue has to carry the case alone.",
-        "储能电网费用框架仍为草案，而整个投资逻辑只能靠市场化收入支撑。"
+        "From 2029, grid-only batteries outside transition relief pay for contracted withdrawal capacity. Lower utilisation will raise network cost per MWh.",
+        "从 2029 年起，未获过渡保护的独立接网电池按约定取电容量付费。利用率越低，每度电分摊的网费越高。"
       ],
       "changesIf": [
         "de-capacity-round-open-to-storage"
@@ -430,8 +430,8 @@
       ],
       "action": {
         "text": [
-          "Shortlist ready-to-build projects with a signed toll or floor; check the storage grid-fee draft before pricing.",
-          "筛选已签租赁或保底合同、具备开工条件的项目；定价前核查储能电网费草案。"
+          "Screen construction-ready sites with a toll or floor. Check the final investment decision and statutory eligibility, then document transition protection with the grid operator by 31 March 2027.",
+          "筛选已签租约或保底协议的可开工项目。核实最终投资决定和法定条件，2027 年 3 月 31 日前向电网运营商提交过渡保护证明。"
         ],
         "due": null
       },

@@ -71,8 +71,8 @@ const SRC = {
 	),
 	bkz: s(['STW — construction-cost contribution (BKZ) for batteries, 2026', 'STW — 储能建设成本分摊费（BKZ），2026年'], 'https://stw-group.de/2026/08/28/baukostenzuschuss-batteriespeicher/'),
 	agnes: s(
-		['Modo Energy — German grid fees: the AgNes proposal for batteries', 'Modo Energy — 德国网费：AgNes储能方案'],
-		'https://modoenergy.com/research/germany-grid-fees-agnes-netzentgelte-bess-batteries-bnetza-update-capacity-fees-may-2026',
+		['Bundesnetzagentur — Final AgNes decision, sections 10 and 17.6', '德国联邦网络局 · AgNes 最终决定第 10 和 17.6 条'],
+		'https://bundesnetzagentur.de/DE/Beschlusskammern/1_GZ/GBK-GZ/2025/GBK-25-01-1x3_AgNes/Downloads/FL-AgNes_DE_DL_BF.pdf?__blob=publicationFile&v=6#page=29',
 	),
 	omsi: s(['OMSI — marketplace for storage project rights (asking prices)', 'OMSI — 储能项目权交易平台（挂牌价）'], 'https://omsi24.com/marktplatz/projektrechte'),
 	aurivolt: s(
@@ -269,8 +269,8 @@ export const CONNECTION_OUTLOOK = {
 			'输电网并网申请约为已发放承诺的四倍，且容量改按成熟度排名分周期分配。已持有的并网承诺是稀缺资产。',
 		],
 		trend: [
-			'The four transmission operators moved battery connections to a maturity-ranked procedure in 2026. Each application costs €50k, plus a €1,500/MW deposit that is credited against the later construction-cost contribution (BKZ). The regulator’s AgNes proposal would add a storage capacity fee of roughly €4–7k/MW a year from 2029.',
-			'2026年起，四家输电运营商将储能并网改为按成熟度排名的程序。每项申请5万欧元，另缴每MW 1,500欧元保证金，可抵扣后续的建设成本分摊费（BKZ）。监管机构的AgNes方案拟自2029年起对储能另收约每MW每年4–7千欧元的容量费。',
+			'The four transmission operators moved battery connections to a maturity-ranked procedure in 2026. Each application costs €50k, plus a €1,500/MW deposit that is credited against the later construction-cost contribution (BKZ). Under AgNes, grid-only storage outside transition protection will pay for contracted withdrawal capacity from 2029.',
+			'2026年起，四家输电运营商将储能并网改为按成熟度排名的程序。每项申请5万欧元，另缴每MW 1,500欧元保证金，可抵扣后续的建设成本分摊费（BKZ）。AgNes 已定案，未获过渡保护的独立接网电池从 2029 年起按约定取电容量计费。',
 		],
 		price: [
 			'No transaction statistics are public. Asking prices for connected rights on one marketplace are €124–223/kW, for 3.4 MW and 10 MW projects. One buyer of rights reports that less than a tenth of the battery connection capacity requested is granted. TransnetBW’s extra-high-voltage BKZ is €96.91/kW before its regional factor.',
@@ -278,8 +278,8 @@ export const CONNECTION_OUTLOOK = {
 		],
 		siteValue: null,
 		changeIf: [
-			'Commitments issued in line with requests in the next cycles would remove the scarcity. Final AgNes fees well above the proposal would cut what a battery can earn on any connection.',
-			'若后续周期发放的承诺与申请量相当，稀缺将消失；若AgNes最终费率远高于方案，储能在任何并网点的收益都会下降。',
+			'More firm grid offers would narrow the scarcity premium. A confirmed exemption would widen the value gap between otherwise comparable sites.',
+			'并网承诺增加会压低接网权溢价。对条件相近的站点，获确认的网费豁免会拉大估值差距。',
 		],
 		sources: [SRC.rgvPress, SRC.reifegrad, SRC.bkz, SRC.agnes, SRC.omsi, SRC.aurivolt],
 	},

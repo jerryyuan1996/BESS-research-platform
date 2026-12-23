@@ -1,8 +1,8 @@
 {
   "marketId": "pjm",
   "thesis": [
-    "The best-published capacity price on the platform, secured one year at a time, and the reference project falls short of the fund's target. Four hours is the best design as accreditation erodes. Wait for the 2029/30 auction in December 2026 before pricing anything.",
-    "本平台公开最充分的容量价格，但只能逐年锁定，参考项目达不到基金目标回报。随着认证系数下降，四小时仍是最佳设计。在2026年12月2029/30交付年拍卖之前，不对任何资产定价。"
+    "The 2029/30 reliability gap has more than doubled. Four-hour capacity revenue at class rates barely moved. Early delivery into constrained zones and a stronger nodal margin are the most valuable advantages. Value backstop contracts on their own award terms.",
+    "2029/30 年度容量缺口翻倍，四小时电池按类别认定率折算的容量收入几乎没涨。最有价值的是提前向受限区域送电的能力和更高的节点交易净收入。后备采购按单独授标条款估值。"
   ],
   "grades": {
     "assetReturn": {
@@ -397,8 +397,8 @@
       "kind": "event",
       "market": "pjm",
       "label": [
-        "2029/30 capacity auction results due 22 December",
-        "2029/30 容量拍卖定于 12 月 22 日公布结果"
+        "PJM clears 2029/30 capacity at $337.83 per UCAP MW-day",
+        "PJM 2029/30 年度每认可 MW 日价 337.83 美元"
       ],
       "expected": "2026-12-22",
       "watches": [
@@ -407,14 +407,21 @@
       "direction": "either",
       "source": {
         "publisher": "PJM",
-        "url": "https://insidelines.pjm.com/pjm-capacity-auction-for-2029-2030-delivery-year-opens/",
+        "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf",
         "access": "opened"
       },
       "effect": null,
       "note": [
-        "PJM opened bids on 9 December. Bids close on 15 December, with results scheduled after 16:00 US Eastern time on 22 December. Read the zonal results and procurement shortfall, then apply the project’s accredited MW.",
-        "12 月 9 日开始接受投标，15 日截止，计划于美国东部时间 22 日 16:00 后公布结果。 取得分区出清结果与采购缺口，再乘以项目获认证的容量。"
-      ]
+        "Use the site’s credited MW and cleared quantity. Test backstop eligibility separately.",
+        "按站点认可容量和实际中标量计费，后备采购资格单独核查。"
+      ],
+      "outcome": {
+        "on": "2026-12-22",
+        "text": [
+          "PJM cleared 131,466 MW at $337.83 per UCAP MW-day. Including fixed resource commitments the gap reached 16,313 MW. Four-hour credit was 57%.",
+          "PJM 成交 131,466 MW，每认可 MW 日价 337.83 美元。计入固定资源承诺后仍缺 16,313 MW，四小时储能类别认定率为 57%。"
+        ]
+      }
     },
     {
       "id": "pjm-elcc-2030-31-rating",

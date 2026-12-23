@@ -1,6 +1,6 @@
 export default {
   "marketId": "jp_tokyo",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -11,24 +11,24 @@ export default {
     "白天已有富余，新负荷分期接入"
   ],
   "headline": [
-    "Tokyo is already curtailing renewables on low-demand days as new large users connect",
-    "东京低负荷日已出现弃风弃光，大型用电项目仍在陆续接入"
+    "Tokyo’s new data centres will raise charging costs before they lift long-duration storage margins",
+    "东京数据中心扩张会先抬高充电成本，长时储能的利润增长要晚一步"
   ],
   "summary": [
     "Even Tokyo has surplus power on low-demand spring days. Wind and solar curtailment reached 2.27% in April–July 2026, against TEPCO’s revised full-year forecast of 0.90%. Surplus is concentrated in particular seasons and hours. At the same time, data centres are clustering in Inzai, Chiba, where TEPCO has built a substation and plans further expansion. Regional midday surplus can coexist with local connection delays.",
     "东京虽是大用电区，春季低负荷日仍会出现白天电量过剩。2026 年 4—7 月，全区风光限发率为 2.27%，东京电力据此更新的全年预测为 0.90%。这类富余主要集中在特定季节和时段。另一端，千叶县印西的数据中心集中接入，东京电力已新建变电站并计划继续扩建。因此，即便全区中午有富余电量，特定园区依然可能要等线路扩容才用得上电。"
   ],
   "demandOutlook": [
-    "Batteries can shift midday solar into the evening. New data centres only draw power when customers and substations are energised. They may raise midday charging costs as well as evening demand. Actual connection dates and Tokyo area prices determine the spread a project can earn.",
-    "储能可把中午的富余电量留给傍晚。数据中心陆续开工并不等于马上增加用电，要看客户和配套变电站何时真正通电。新负荷既可能推高晚峰需求，也可能抬高中午的充电成本。未来三年的项目收益，要结合实际送电进度和东京分时电价判断。"
+    "I expect steady data centre demand to absorb cheap daytime power in Inzai as new substations enter service. Maintaining six hours through year 20 matters more than chasing a brief spike. In the week to 23 December the median daily range rose 35.5%. The median spread for consecutive buy and sell blocks rose 6.8% at six hours but fell 17.3% at nine hours.",
+    "随着印西变电站扩建、数据中心分批接电，稳定的日间负荷会先吸收午间低价电。截至 12 月 23 日的一周，东京日内高低差中位数环比扩大 35.5%。按同日连续先充后放测算，六小时价差中位数仅增 6.8%，九小时反而收窄 17.3%。短时尖峰给长时电池带来的增收有限。"
   ],
   "investmentMeaning": [
-    "Check the two-way connection offer and observed local load ramp before paying a premium for a Tokyo site. Use one dispatch schedule for energy and balancing.",
-    "为东京站点支付溢价前，核实双向接网条件和当地新增负荷的实绩；用同一套充放电计划核算电能与调节收入。"
+    "The nine-hour design preserves a six-hour obligation through year 20 without augmentation. Value the low-cost hours available to recharge and the trading cash retained after the contractual refund.",
+    "九小时装机是为了让电站在不补容的情况下，到第 20 年仍能履行六小时义务。收购价取决于能用多少低价电补足电量，以及合同返还后还剩多少交易收入。"
   ],
   "whatWouldChange": [
-    "Faster customer energisation would lift peak requirements. Restored pumped hydro, stronger transfers or added storage can compress the same price windows.",
-    "客户提前受电会推高峰值需求。抽蓄恢复、外来电增多或新增电池都可能压缩对应的价差。"
+    "I would raise the long-duration outlook if six-hour margins rise for several months after new loads connect and midday charging remains cheap.",
+    "若新增负荷接电后，午间仍能低价充足电量，且六小时价差连续数月扩大，我会调高长时电站的收入预期。"
   ],
   "watch": [
     {
@@ -43,16 +43,31 @@ export default {
     },
     {
       "indicator": [
-        "Tokyo low-price charging and later discharge hours",
-        "东京低价可充时段及其后的放电时段"
+        "Midday charging prices and six- versus nine-hour spreads",
+        "午间充电成本、六小时和九小时先充后放价差"
       ],
       "why": [
-        "Price pairs must fit the connection, storage duration and balancing reservations.",
-        "可交易价差同时受接网功率、时长和调节预留限制。"
+        "Test whether sustained margins grow when new loads energise.",
+        "观察新负荷接入后，能持续数小时的价差是否扩大。"
       ]
     }
   ],
   "facts": [
+    {
+      "id": "duration-test",
+      "kind": "observed",
+      "period": [
+        "10–23 December 2026",
+        "2026 年 12 月 10 至 23 日"
+      ],
+      "text": [
+        "Weekly median daily range rose 35.5%. Gross spreads for same-day charging followed by discharge rose 15.5% for four hours and 6.8% for six, and fell 17.3% for nine.",
+        "日内极差周中位数环比扩大 35.5%。同日先充后放、各连续四小时和六小时的最大毛价差中位数分别扩大 15.5% 和 6.8%，九小时收窄 17.3%。"
+      ],
+      "sourceIds": [
+        "tokyoWindow"
+      ]
+    },
     {
       "id": "curtailment",
       "kind": "observed",
@@ -166,8 +181,8 @@ export default {
       "id": "L3",
       "status": "proxy",
       "reading": [
-        "Use half-hourly Tokyo prices and reserve enough charge for contracted response. The same MWh can be sold only once.",
-        "按东京半小时电价排充放电计划，并为已承诺的调节服务预留电量，避免把同一度电算两次收入。"
+        "In the week to 23 December the six-hour spread gained 6.8% while the nine-hour spread lost 17.3%. For the reference contract, six hours sets delivery and nine hours covers degradation.",
+        "截至 12 月 23 日当周，连续六小时先充后放价差上涨 6.8%，九小时下降 17.3%。参考合同要求交付六小时，九小时装机用来覆盖衰减。"
       ],
       "metric": [
         "Realised spread after losses, connection limits and reserve headroom",
@@ -175,7 +190,8 @@ export default {
       ],
       "sourceIds": [
         "jepx",
-        "eprx"
+        "jpterms",
+        "tokyoWindow"
       ]
     },
     {
@@ -246,6 +262,19 @@ export default {
     }
   ],
   "sources": {
+    "tokyoWindow": {
+      "publisher": "JEPX",
+      "title": "Tokyo area spot prices, 10–23 December 2026",
+      "url": "https://www.jepx.jp/en/electricpower/market-data/spot/",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "Tokyo, half-hourly, Japan time",
+      "access": "full-text",
+      "scope": [
+        "Weekly median of the best same-day spread from buying then selling in continuous equal-duration blocks, before costs and losses",
+        "同日等长连续先充后放的最大毛价差，按相邻两周的日值中位数比较"
+      ]
+    },
     "tokcurt": {
       "publisher": "TEPCO Power Grid",
       "title": "Revised FY2026 renewable output-control outlook for Tokyo",

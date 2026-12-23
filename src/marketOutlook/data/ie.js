@@ -1,44 +1,44 @@
 export default {
   "marketId": "ie",
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
   ],
   "confidence": "fair",
   "stage": [
-    "Capacity pressure with a new long-duration procurement route",
-    "保供压力仍在，长时储能采购框架已获批"
+    "The ten-year service contract puts a price on avoiding curtailment",
+    "十年服务合同将让减少弃风的能力直接产生收入"
   ],
   "headline": [
-    "Value Irish capacity, long-duration procurement and system services separately under the latest transition schedule.",
-    "爱尔兰容量、长时采购与系统服务分开估值，按最新过渡期复核收入。"
+    "Ireland’s first long-duration awards will favour batteries that can charge when wind farms have to cut output",
+    "爱尔兰首轮长时储能采购，最有胜算的是能在弃风时充电的站点"
   ],
   "summary": [
-    "The Republic’s northwest and midlands saw its highest wind dispatch-down in 2025. Local lines can limit exports in strong wind, while calm peaks require sustained supply. EirGrid expects the Republic to fall below its reliability standard in 2026–28. A battery that charges behind the constraint and discharges later can address both needs.",
-    "2025 年，爱尔兰共和国西北部和中部的风电减发比例最高。大风时，当地线路送不出全部风电。风弱而用电高时，系统又需要能持续供电的资源。EirGrid 预计，共和国在 2026—2028 年仍达不到供电可靠性标准。能在弃风地点充电、随后向负荷放电的站点，既可减少弃风，也可支撑高峰。"
+    "In the Republic of Ireland, the north-west and midlands bore the highest wind dispatch-down rates in 2025. CRU approved a first procurement of up to 500 MW. Bids compete on price and the curtailment each site can avoid. A four-hour battery needs as much access to charge from the transmission grid as it does to export.",
+    "2025 年，爱尔兰共和国西北部和中部风电减发比例最高。监管机构批准首轮采购最多 500 MW 长时储能。评标既看报价，也看同一站点能减少多少限发。四小时电站要想参与，充电和放电两个方向都得拿到足够的输电接入功率。"
   ],
   "demandOutlook": [
-    "The Republic approved procurement of up to 500 MW under ten-year service contracts. Sites must sustain equal import and export power for at least four hours in each direction. Location scoring considers avoided dispatch-down. Site value and bids determine the final volume. By 2029 the base case meets the reliability standard, while the tighter scenario still needs about 200 MW of reliable capacity.",
-    "共和国已批准首批最多 500 MW 的长时储能服务采购，服务期十年。项目须能在输电接点以相同功率连续充电和放电各至少四小时。竞标将评估每个站点实际能减少多少限发，最终签约量取决于站点贡献和报价。到 2029 年，基础情景预计已达保供标准，较紧张情景仍需约 200 MW 可靠容量。"
+    "I expect competition to concentrate at substations where wind often backs up. An operating battery with room to add cells can start earning sooner. The shift to day-ahead reserve auctions by May 2029 will put more income at risk each day and make a ten-year long-duration contract more valuable to lenders.",
+    "未来三年，竞争会集中在风电经常送不出去的变电站。已有接入、能直接增加电芯的电站有望更早收款。备用服务最迟在 2029 年 5 月转入日前竞价，收入波动会加大，十年期长时服务合同对融资的价值也会提高。"
   ],
   "investmentMeaning": [
-    "Value each route using its own eligibility, stress hours and settlement. For long-duration storage, verify two-way transmission rights, the floor, revenue sharing and restrictions on when the site may trade.",
-    "按各收入途径的资格、紧张时段及结算条款估值；长时项目重点核实双向接入、保底、超额收益分配和交易时段限制。"
+    "Compare the cost of adding duration with the net contract receipts it unlocks. Price capacity awards and reserve dispatch separately for the hours the battery can still offer.",
+    "把延长时长的成本与由此获得的合同净回款比较。再按剩余可调度时段，单列容量合同和备用服务收益。"
   ],
   "whatWouldChange": [
-    "Final tender documents, qualified bids and signed awards would clarify the payable volume. New generating capacity, interconnection or revised demand assumptions could change the separate adequacy result.",
-    "最终招标书、合格报价和签约结果将明确可付费规模。新增电源、互联容量或需求假设修订则可能改变独立的保供判断。"
+    "If grid upgrades remove curtailment before the service starts, I would cut the site premium. A high share of low-cost retrofit bids would lower the price I expect a new build to earn.",
+    "若输电扩容在服务开始前就解决当地弃风，我会下调站点溢价。若首轮出现大量低成本改造报价，我会调低新建项目的预期中标价。"
   ],
   "watch": [
     {
       "indicator": [
-        "LDES contract consultation and tender awards",
-        "长时储能合同征询及中标"
+        "Curtailment avoided per MW bid and bids from existing sites",
+        "每 MW 投标功率可减少的弃风电量及改造项目报价"
       ],
       "why": [
-        "Confirms when and how much revenue a connected four-hour project can contract.",
-        "决定已取得接入权的四小时项目何时能签约、能签多少。"
+        "This tests whether retrofits can outbid greenfield storage.",
+        "判断现有站点延长时长能否比新建项目报出更低价格。"
       ]
     },
     {
@@ -134,16 +134,16 @@ export default {
       "id": "L1",
       "status": "proxy",
       "reading": [
-        "Ireland needs firm capacity and a way to use wind and solar that the grid cannot absorb. These needs pay for different services.",
-        "爱尔兰既要保供，也要消纳因电网受限而用不掉的风光电。这两种需求对应不同的服务和收入。"
+        "Two sites can offer the same MW and avoid very different amounts of curtailment. The one that can charge behind the binding constraint has the stronger bid.",
+        "同样的功率，接在受限线路风电侧的电站能多吸收弃风，竞标时更占优势。"
       ],
       "metric": [
         "Expected shortage hours versus dispatch-down MWh by location",
         "预期短缺小时与分区弃电MWh分别衡量"
       ],
       "sourceIds": [
-        "adequacy",
-        "decision"
+        "decision",
+        "adequacy"
       ]
     },
     {
@@ -211,15 +211,16 @@ export default {
       "id": "L6",
       "status": "observed",
       "reading": [
-        "The approved service term is ten years. The floor, upside-sharing and delivery obligations determine how much lenders can rely on.",
-        "获批服务期为十年。保底、超额收益分成和交付义务决定多少现金流能支撑贷款。"
+        "Ten years of service payments can support financing as day-ahead competition replaces the affected reserve tariffs by May 2029.",
+        "相关备用过渡费率最晚在 2029 年 4 月底结束。进入逐日竞价后，十年期长时服务合同会成为更可靠的融资依据。"
       ],
       "metric": [
         "Signed floor and retained upside after settlement and penalties",
         "已签约保底及结算、罚则后的留存上行收益"
       ],
       "sourceIds": [
-        "decision"
+        "decision",
+        "dassaTiming"
       ]
     },
     {

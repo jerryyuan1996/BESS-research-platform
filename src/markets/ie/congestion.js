@@ -68,9 +68,9 @@ export const IE_CONGESTION = {
       relief: {
         project: ['FASS system services auctions and grid-forming strategy', 'FASS 系统服务拍卖及构网技术路线'],
         operator: 'EirGrid / SONI, SEM Committee',
-        scope: ['Replaces the DS3 fixed tariff with competitive auctions; go-live date not set after the May 2027 target was withdrawn in June 2026 (DS3 long-stop 30 September 2027); the products are what would let fewer synchronous units run',
-                '以竞争性拍卖取代DS3固定电价；2027年5月目标已于2026年6月撤回，上线日期未定（DS3最终截止2027年9月30日）；相关产品正是可减少同步机组开机数量的关键'],
-        expected: 2027,
+        scope: ['Under the 10 December decision, covered reserve tariffs end at DASSA launch or 30 April 2029, whichever comes first. DASSA must launch by 1 May 2029.',
+                '按 12 月 10 日决定，相关备用过渡费率到日前竞价启动时结束，最晚至 2029 年 4 月 30 日。日前拍卖最迟于 2029 年 5 月 1 日启动。'],
+        expected: 2029,
         status: RELIEF_STATUS.RULE_CHANGE,
       },
       investor: [

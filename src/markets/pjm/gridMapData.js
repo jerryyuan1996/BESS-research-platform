@@ -30,6 +30,7 @@ import { registerGridMap } from '../gridMapRegistry.js';
 import boundary from './us-boundary.json' with { type:'json' };
 
 const URL = {
+  bra29: 'https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf',
   rpm: 'https://www.pjm.com/markets-and-operations/rpm',
   queue: 'https://www.pjm.com/planning/service-requests/services-request-status',
   elcc: 'https://www.pjm.com/planning/resource-adequacy-planning/effective-load-carrying-capability',
@@ -51,8 +52,8 @@ const points = [
   point('novadc', ['Northern Virginia — Data Center Alley', '弗吉尼亚北部 — 数据中心走廊'], [-77.45, 39.02], 'load', ['Data-centre load centre', '数据中心负荷中心'], ['current','future'],
     ['The load growth that turned PJM from long to short. Data-centre interconnection is the reason the RPM forecast peak for the 2028/2029 delivery year sits about 2,000 MW above the 2027/2028 forecast.',
      '正是这里的负荷增长使PJM由容量富余转为短缺。数据中心并网是2028/2029实需年度RPM预测峰值较2027/2028年度高出约2,000MW的原因。'],
-    ['The highest TB4 spreads in the RTO sit here and in eastern Maryland — 16 of the top 20 nodes. Capacity revenue is identical everywhere in PJM; this is where the energy leg is won.',
-     '全RTO最高的TB4价差位于此处及马里兰东部 — 前20个节点中有16个。PJM各处容量收入完全相同；电能量收入的胜负在此决出。'],
+    ['This area and eastern Maryland account for 16 of the top 20 TB4 nodes. A common capacity price leaves nodal trading and deliverable MW to set the site premium.',
+     '这里和马里兰东部占据 TB4 价差前 20 个节点中的 16 个。容量出清单价相同，节点交易和可交付功率决定站点溢价。'],
     'PJM interconnection queue and load forecast', URL.queue,
     { companies:['Dominion Energy service territory','Dominion Energy供电区'],
       demandScale:['PJM serves 67 million people across 13 states and DC; this zone carries the fastest-growing block of it','PJM为13个州及华盛顿特区的6,700万人供电；本区承载其中增长最快的负荷'] }),
@@ -134,13 +135,13 @@ const routes = [
 
   { id:'rto-capacity', kind:'route', name:['One capacity price, the whole footprint','单一容量价格，覆盖全区域'],
     coords:[[-88.20, 41.60], [-83.50, 39.90], [-79.60, 39.30], [-76.70, 39.15], [-74.60, 40.10]],
-    periods:['current'], source:'PJM 2028/2029 Base Residual Auction report', sourceUrl:URL.rpm,
+    periods:['current'], source:'PJM 2029/2030 Base Residual Auction report', sourceUrl:URL.bra29,
     endpoints:['ComEd – Ohio Valley – APS – SWMAAC – EMAAC','ComEd — 俄亥俄河谷 — APS — SWMAAC — EMAAC'],
-    note:['The last three Base Residual Auctions cleared at a single price for the entire RTO — $325.00/MW-day for 2028/2029 and $333.44 for 2027/2028 — with no Locational Deliverability Area separating.',
-          '最近三届基准剩余容量拍卖均以单一价格覆盖整个RTO出清 — 2028/2029年度为每MW每日$325.00，2027/2028年度为$333.44 — 各区位可交付区之间无价差。'],
-    investor:['Draw the consequence for siting: capacity revenue is identical wherever the asset sits, so the entire locational decision is an energy decision. That is the opposite of Italy, where the TSO buys storage by zone.',
-              '由此得出选址结论：无论资产位于何处，容量收入完全相同，因此选址决策完全是电能量决策。这与意大利恰好相反 — 后者由输电运营商按区域采购储能。'],
-    operatingCapacity:['$325.00/MW-day RTO-wide for the 2028/2029 delivery year','2028/2029实需年度全RTO每MW每日$325.00'] },
+    note:['PJM cleared at one price across the RTO for 2028/29 and 2029/30, rising from $325 to $337.83 per accredited MW-day.',
+          '2028/29 和 2029/30 两轮均为全区统一出清，每认可 MW 日价从 325 升至 337.83 美元。'],
+    investor:['The same unit price produces different cash flows as credited MW, cleared obligations and performance vary. Grid access and nodal spreads will drive location premiums.',
+              '同一出清单价下，项目认可功率、中标量和履约表现决定容量实收。接网权和节点价差将拉开区位溢价。'],
+    operatingCapacity:['$337.83 per accredited MW-day across PJM in 2029/30','2029/30 年度全区每认可 MW 日价 337.83 美元'] },
 
   { id:'reg-footprint', kind:'route', name:['Regulation — one RTO-wide requirement','调频 — 全RTO单一系统需求'],
     coords:[[-87.65, 41.85], [-81.60, 39.80], [-77.45, 39.02]],
@@ -154,6 +155,7 @@ const routes = [
 ];
 
 const sourceCatalog = [
+  { id:'pjm-map-bra29', owner:'PJM Interconnection', title:'2029/30 Base Residual Auction results', url:URL.bra29, format:'PDF', cadence:'Per auction', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-12-23' },
   { id:'pjm-map-rpm', owner:'PJM Interconnection', title:'Reliability Pricing Model auction results', url:URL.rpm, format:'HTML + PDF', cadence:'Per auction', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-03' },
   { id:'pjm-map-queue', owner:'PJM Interconnection', title:'Interconnection service request status', url:URL.queue, format:'HTML + XLSX', cadence:'Per cycle', licence:'Publisher reuse terms', automation:'B', checkedAt:'2026-08-03' },
   { id:'pjm-map-elcc', owner:'PJM Interconnection', title:'Effective Load Carrying Capability class ratings', url:URL.elcc, format:'PDF', cadence:'Per delivery year', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-03' },
@@ -186,14 +188,14 @@ export const PJM_GRID_MAP = {
     current: {
       label: ['Current · 2026', '当前 · 2026'],
       kicker: ['Load moved, generation did not', '负荷迁移，电源未动'],
-      thesis: ['Thermal retirement in the Ohio Valley met data-centre load growth in northern Virginia. The 2027/2028 and 2028/2029 auctions were the first in PJM history where the entire RTO cleared short of its reliability requirement, both at the FERC-approved price cap.','俄亥俄河谷的火电退役遭遇弗吉尼亚北部数据中心负荷增长。2027/2028与2028/2029年度拍卖是PJM历史上首次整个RTO出清低于可靠性需求，且两次均以FERC批准的价格上限成交。'],
-      implication: ['A four-hour battery is paid $325.00/MW-day at a 59% accreditation — the best-published capacity payment on this platform, for exactly one delivery year.','四小时储能按59%核证系数获得每MW每日$325.00 — 这是本平台披露最完整的容量收入，而期限恰为一个实需年度。'],
+      thesis: ['Northern Virginia load growth and thermal retirements have tightened the market. The gap to the reliability target rose from 6,831 MW in 2028/29 to 16,313 MW in 2029/30.','弗吉尼亚北部负荷增长叠加火电退役，可靠容量缺口从 2028/29 年度的 6,831 MW 扩至 2029/30 年度的 16,313 MW。'],
+      implication: ['The price rose from $325 to $337.83 as four-hour class credit fell from 59% to 57%. That leaves just 0.4% more per installed MW at class rates.','两轮单价从 325 涨至 337.83 美元，四小时类别认定率从 59% 降至 57%。按类别系数折算，每装机 MW 的容量收入只增 0.4%。'],
     },
     future: {
       label: ['Planned · 2030', '规划 · 2030'],
       kicker: ['The queue arrives, and the collar does not', '排队产能到位，而价格上下限机制不再'],
       thesis: ['The price collar ends after the 2029/2030 auction and the cap reverts toward a Net CONE-based figure PJM estimates near $550/MW-day, while 67 GW of queued storage begins arriving against a fleet of roughly 400 MW today.','价格上下限机制在2029/2030年度拍卖后终止，上限将回归至PJM估算约每MW每日$550的净新增成本基准；与此同时，排队中的67GW储能将陆续到位，而当前在运规模约为400MW。'],
-      implication: ['The two move in opposite directions, which is why the renewal curve in comparison.js rises above its secured year before falling below it. Underwrite the shape, not an average.','二者方向相反，这正是comparison.js中续期曲线先升至已锁定年度之上、随后再降至其下的原因。承销依据应为该形态，而非平均值。'],
+      implication: ['Lower accreditation offsets a rising clearing price. More hours of discharge and an earlier grid date will deliver the largest advantage.','认定率下调会抵消出清价上涨。能多放几小时电、提前接入电网的项目优势最大。'],
     },
   },
   layers: {

@@ -45,10 +45,10 @@ const perKW = v => fmtC(v) + '/kW-mo';
 // ============================== OVERVIEW ==============================
 SEC_B.home = function (){
   return {
-  head: ['PJM — the best-published capacity payment on this platform, for one year',
-         'PJM — 本平台披露最完整的容量收入，期限仅一年'],
-  cap: ['What is known with certainty, what is assumed, and why the merchant line the operating fleet earns is not available to a new build.',
-        '哪些已确知、哪些属假设，以及在运机组所赚取的市场化收入为何对新建项目不可得。'],
+  head: ['PJM capacity prices rose faster than revenue per installed MW',
+         'PJM 容量价格涨幅高于每装机 MW 的收入涨幅'],
+  cap: ['Compare the two auction results, the accredited capacity a new project can deliver and its remaining trading opportunities.',
+        '对比两轮拍卖结果，核算新项目能交付的认可容量和剩余的节点交易空间。'],
   blocks: [
     { t: 'band-story', b: ['Core storyline', '核心叙事'], text: CURRENT_MARKET_OUTLOOK.summary, outlook: CURRENT_MARKET_OUTLOOK },
     { t:'warn', text:M.seedWarn },
@@ -76,9 +76,9 @@ SEC_B.home = function (){
           O.braDeliveryYear + '年度于' + O.braDate + '以每MW每日' + fmtC(O.braPrice) + '出清，同一实需年度的四小时储能ELCC等级为' + O.elcc4h + '%'],
          ['Verify the project’s accepted accredited MW and performance adjustments.','核对项目成交认定MW和履约调整。']],
         [{b:['It covers one delivery year','其仅覆盖一个实需年度']},
-         ['A BRA procures a single delivery year; the next one (' + O.nextBraDeliveryYear + ') runs in ' + O.nextBraDate,
-          '基准剩余容量拍卖仅采购单一实需年度；下一次（' + O.nextBraDeliveryYear + '年度）将于' + O.nextBraDate + '举行'],
-         ['Years 2–15 are re-auctioned. They are analyst scenarios, not revenue.','第2–15年须重新拍卖。它们属分析师情景假设，而非收入。']],
+         ['Each BRA covers one delivery year. The 2029/30 auction cleared at $337.83 per UCAP MW-day.',
+          '每轮拍卖只覆盖一个交付年度。2029/30 年度每认可 MW 日价为 337.83 美元。'],
+         ['Price the site’s own awarded MW each year. Model later auctions from 2030/31.', '按项目各年中标量计费，2030/31 年度起使用拍卖情景。']],
         [{b:['The price collar ends, and the cap roughly doubles','价格上下限机制终止后上限将约翻倍']},
          ['The collar covers ' + O.collarAuctions + ' auctions through ' + O.collarLastDeliveryYear + '; PJM\'s uncapped ' + O.prevBraDeliveryYear + ' simulation cleared at ' + fmtC(O.uncappedSimRto) + ' and the cap reverts toward ' + fmtC(O.netConeEstimate),
           '上下限机制覆盖至' + O.collarLastDeliveryYear + '年度共' + O.collarAuctions + '次拍卖；PJM对' + O.prevBraDeliveryYear + '年度的无上限模拟出清价为' + fmtC(O.uncappedSimRto) + '，上限将回升至约' + fmtC(O.netConeEstimate)],
@@ -114,8 +114,8 @@ SEC_B.story = function (){
     { t:'card', title:['What changes next, and when','下一步变化及其时点'], badges:['official','forecast'], blocks:[
       { t:'ladder', items:[
         { n:[O.nextBraDate + ' — the last collared auction', O.nextBraDate + ' — 上下限机制下的最后一次拍卖'],
-          d:['The ' + O.nextBraDeliveryYear + ' Base Residual Auction. After it the cap reverts to a Net CONE-based figure PJM estimates near ' + fmtC(O.netConeEstimate) + '/MW-day, against the ' + fmtC(O.braPrice) + ' cap today and ' + fmtC(O.nextBraCap) + ' for this auction.',
-             O.nextBraDeliveryYear + '年度基准剩余容量拍卖。此后价格上限将回归至PJM估算约每MW每日' + fmtC(O.netConeEstimate) + '的净新增成本基准，而当前上限为' + fmtC(O.braPrice) + '，本次拍卖上限为' + fmtC(O.nextBraCap) + '。'] },
+          d:['The 2029/30 auction cleared at the price cap, $337.83 per UCAP MW-day. The next test is the price rule for 2030/31.',
+             '2029/30 年度以每认可 MW 每日 337.83 美元的上限出清。下一步关注 2030/31 年度价格规则。'] },
         { n:[O.backstopMonth + ' 2026 — Reliability Backstop Procurement', '2026年' + O.backstopMonth + ' — 可靠性兜底采购'],
           d:["After the September suspension, PJM amended the proposal on 29 October and refiled on 9 November 2026. The proposed March 2027 bid window requires a recalculated target, net of qualifying bilateral supply, and regulatory approval. These filings are not awards.","9月中止后，PJM于2026年10月29日修订方案，并于11月9日重新提交。拟议2027年3月报价窗口须重算目标、扣除合资格双边供给，并取得监管批准；申报不等于中标。"] },
         { n:[O.regPhase2Date + ' — Regulation Phase 2', O.regPhase2Date + ' — 调频市场第二阶段'],
@@ -138,8 +138,8 @@ SEC_B.story = function (){
 // ============================== RPM CAPACITY & ELCC ==============================
 SEC_B.capacity = function (){
   return {
-  head: ['RPM Capacity & ELCC — two published numbers, and fourteen assumed years',
-         'RPM容量市场与ELCC核证 — 两个已公布数值，与十四个假设年度'],
+  head: ['RPM and ELCC — two cleared auctions and subsequent price scenarios',
+         'RPM 与 ELCC · 两轮已出清拍卖及后续价格情景'],
   cap: ['PJM publishes the auction price and the class credit. A project’s settled amount depends on the accredited capacity it commits and its performance.', 'PJM公布出清价和类别认定系数。项目实收取决于其承诺交付的认定容量及实际履约表现。'],
   blocks: [
     { t:'card', mt:false, title:['The 2028/29 auction and the four-hour reference case','2028/29年度拍卖与四小时参考项目'], badges:['official'], blocks:[
@@ -178,20 +178,20 @@ SEC_B.capacity = function (){
       { t:'src', src:SRC.elcc2728, use:['The prior delivery year\'s class ratings, for the trend','上一实需年度的等级评定，用于观察趋势'] },
     ] },
 
-    { t:'card', title:['The fourteen assumed years — price up, accreditation down','十四个假设年度 — 价格上行，核证系数下行'], badges:['calc','illus'], blocks:[
+    { t:'card', title:['The 2029/30 result and later price scenarios','2029/30 年度出清结果及其后价格情景'], badges:['calc','illus'], blocks:[
       { t:'line', cfg:{ dataset: M, xs:M.renewalYears, h:260, yfmt:v => String(v),
         series:[
-          { name:['Assumed clearing price, $/MW-day','假设出清价格，$/MW-日'], color:'var(--s14)', vals:M.renewalPrice },
-          { name:['Assumed 4-hr ELCC, %','假设四小时ELCC，%'], color:'var(--s13)', vals:M.renewalElcc },
+          { name:['Clearing price, $/MW-day','出清价格，$/MW-日'], color:'var(--s14)', vals:M.renewalPrice },
+          { name:['4-hr ELCC, %','四小时 ELCC，%'], color:'var(--s13)', vals:M.renewalElcc },
         ] } },
-      { t:'cap', text:['Every year on this chart is an ANALYST SCENARIO. No auction has cleared for any of them. The two lines are declared separately in src/markets/pjm/comparison.js so a reader can disagree with the price path and the accreditation path independently rather than with one blended number.',
-                       '本图中每一年均属分析师情景假设。其中没有任何一年已完成拍卖出清。两条曲线在src/markets/pjm/comparison.js中分别声明，以便读者可就价格路径与核证路径分别提出异议，而非面对单一混合数值。'] },
-      { t:'table', head:[['Delivery year','实需年度'],['Assumed price, $/MW-day','假设价格，$/MW-日'],['Assumed 4-hr ELCC','假设四小时ELCC'],['Payment, $/MW/yr','收入，$/MW/年'],['Status','状态']], num:[1,2,3],
+      { t:'cap', text:['The first point is the published 2029/30 auction and four-hour class rating. Subsequent points show the assumed price and credit paths.',
+                       '首个数据点为 2029/30 年度公布的出清价和四小时认定率，其后按原价格和认定率情景展示。'] },
+      { t:'table', head:[['Delivery year','实需年度'],['price, $/MW-day','价格，$/MW-日'],['4-hr ELCC','四小时ELCC'],['Payment, $/MW/yr','收入，$/MW/年'],['Status','状态']], num:[1,2,3],
         rows: [[{b:[O.braDeliveryYear, O.braDeliveryYear]}, fmtC(O.braPrice), O.elcc4h + '%', kMW(69989), {chip:'good', text:['Cleared','已出清']}]].concat(
           M.renewalYears.map((y, i) => [{b:[y, y]}, fmtC(M.renewalPrice[i]), M.renewalElcc[i] + '%',
             kMW(Math.round(M.renewalPrice[i] * 365 * M.renewalElcc[i] / 100)),
-            {chip:'warn', text:['Analyst scenario','分析师情景假设']}])) },
-      { t:'why', text:["The displayed future payment path is an analyst scenario. The October 2026 ELCC study already reduces four-hour class credit from 59% in 2028/29 to 57% in 2029/30. A future rise in capacity price may offset lower accreditation, but neither result is assured. Reprice the project with the applicable delivery-year rating and auction outcome.","本页未来付款路径属于分析师情景。2026年10月的ELCC研究已将四小时类别容量认定从2028/29年度的59%降至2029/30年度的57%。未来容量价格上涨可能抵消认定下降，但两者均不能预先保证。应按适用交付年度的认定系数与拍卖结果重算项目。"],
+            y==='2029/30' ? {chip:'good', text:['Cleared','已出清']} : {chip:'warn', text:['Analyst scenario','分析师情景假设']}])) },
+      { t:'why', text:['Between 2028/29 and 2029/30 the auction price rose from $325 to $337.83 while four-hour class credit fell from 59% to 57%. At class rates this adds just 0.4% per installed MW. From 2030/31 the curve uses indicative credits and assumed prices.','从 2028/29 到 2029/30 年度，单价从 325 涨至 337.83 美元，四小时认定率从 59% 降至 57%。按类别系数折算，每装机 MW 仅增收 0.4%。2030/31 年度起，曲线采用指示性系数与情景价格。'],
         sig:["Price and accreditation must be tested separately","分别检验价格与容量认定"] },
       { t:'src', src:SRC.collar, use:['The collar\'s scope and when it ends','上下限机制的适用范围及终止时点'] },
     ] },
@@ -469,11 +469,11 @@ SEC_B.data = function (){
     { t:'card', title:['Methodology — how this market is normalised','方法论 — 本市场的归一化方式'], badges:['calc'], blocks:[
       { t:'table', head:[['Decision','决策'],['What this dashboard does','本看板的处理'],['Why','原因']], rows:[
         [{b:['Capacity risk class','容量收入风险类别']},
-         ['`auction-renewal`, with one secured year and fourteen declared scenario years.','采用`auction-renewal`，含一个已锁定年度与十四个明示的情景年度。'],
+         ['One secured year, then a renewal based on the published 2029/30 auction and thirteen scenario years.','参考合同锁定一年。首次续期引用 2029/30 年度拍卖结果，随后十三年按情景估算。'],
          ['A Base Residual Auction procures one delivery year. Modelling it as a fifteen-year contract would assert revenue nobody has bid for.','基准剩余容量拍卖仅采购一个实需年度。若按十五年合同建模，等于主张一笔无人投标的收入。']],
         [{b:['The renewal path','续期路径']},
-         ['Each year declares its own assumed clearing price and ELCC separately, and the payment is their product.','每一年分别声明其假设的出清价格与ELCC，收入为二者之积。'],
-         ['They move in opposite directions — the collar lifts while accreditation erodes — so a single blended taper could express neither.','二者方向相反 — 上下限机制解除而核证系数下降 — 单一混合递减规则无法表达其中任何一方。']],
+         ['Use the published price and class rating for 2029/30, then model price and accreditation separately from 2030/31.','2029/30 年度采用已公布的出清价和类别认定率。自 2030/31 年度起，分别测算价格与认定率。'],
+         ['Rising prices and lower accreditation can offset each other. A site earns capacity revenue only on its cleared accredited MW.','价格上涨与认定率下调会相互抵消。电站按实际中标的认可功率收取容量费。']],
         [{b:['Merchant revenue','市场化收入']},
          ['Split in two: arbitrage in `merchGross` from the TB4 spread, Regulation in `services` from the requirement.','拆分为两项：`merchGross`中的套利收入来自TB4价差，`services`中的调频收入来自系统需求。'],
          ['They behave differently. Arbitrage scales with duration and is growing; Regulation is power-based and saturating.','二者性质不同。套利随时长扩展且在增长；调频为功率型且正在饱和。']],
@@ -530,7 +530,7 @@ SEC_B.data = function (){
    registered them. There is no build pathway for this market yet, so Entry is
    the ledger. */
 SEC_B.case = () => ({ head: ['Investment Case — who should enter, and by which route', '投资判断 — 谁应该进入，走哪条路径'], blocks: [
-  { t: 'p', text: ['Strong load growth and scarce deliverable rights, around a reference project that returns 2.4% on the model with capacity revenue secured one year at a time.', '负荷增长强劲、可交付并网权稀缺；但参考项目的模型回报仅为2.4%，容量收入每次只能锁定一年。'] },
+  { t: 'p', text: ['The capacity shortfall has grown. I would price a four-hour site on its cleared MW, delivery rights and local trading margin. Each auction buys one delivery year.','容量缺口扩大。我会按实际中标的认可容量、可交付权利和节点交易利润给四小时电站定价。每次拍卖只采购一个交付年度。'] },
   { t: 'investment-case', marketId: 'pjm' },
 ] });
 SEC_B.entry = () => ({ head: ['Entry — what it costs before the first dollar of revenue', '进入成本 — 第一笔收入之前要付出什么'], blocks: [

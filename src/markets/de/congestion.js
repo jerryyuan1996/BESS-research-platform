@@ -35,7 +35,7 @@ const URL = {
   bnetza: 'https://www.bundesnetzagentur.de/EN/Areas/Energy/Companies/GridDevelopment/start.html',
   suedlink: 'https://www.tennet.eu/de/projekte/suedlink',
   suedostlink: 'https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2025/20250725_SOL.html',
-  ultranet: 'https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2025/20251031_Ultranet.html',
+  ultranet: 'https://www.amprion.net/Presse/Presse-Detailseite_103172.html',
   biddingZone: 'https://www.entsoe.eu/news/2025/04/28/bidding-zone-study-released/',
 };
 
@@ -81,11 +81,11 @@ export const DE_CONGESTION = {
         status: RELIEF_STATUS.UNDER_CONSTRUCTION,
       },
       investor: [
-        'Four HVDC corridors carrying roughly 10 GW land between end-2026 and end-2028: Ultranet 2 GW, A-Nord about 2 GW, SuedOstLink 2 GW and SuedLink about 4 GW. All four are reported as running late, which is the only reason a German congestion thesis has a runway at all. Underwrite the named corridor your constraint depends on, not the programme — and note that a delay which extends the opportunity is the same delay that raises the consumer bill, so it is not a risk anyone is working to preserve.',
-        '四条合计约10GW的高压直流走廊将于2026年底至2028年底之间投运：Ultranet 2GW、A-Nord约2GW、SuedOstLink 2GW、SuedLink约4GW。四者均有延期报道，这也是德国拥塞投资逻辑尚有窗口期的唯一原因。承销依据应为约束所对应的具名走廊而非整体计划 — 并须注意，延长机会窗口的延期同时也在推高消费者账单，因此无人有动力维持这一风险。',
+        'Ultranet is in commissioning. Regular operation is expected in spring 2027 and A-Nord is targeting the end of 2027. Test how each line changes the hours a battery can charge and discharge at the site.',
+        'Ultranet 已进入调试，预计 2027 年春季常规运行。A-Nord 目标为 2027 年底投运。逐条线路分析扩容对本站可充放电时段的影响。',
       ],
-      source: 'Bundesnetzagentur congestion management reporting 2025; TenneT SuedLink',
-      sourceUrl: URL.suedlink,
+      source: 'Amprion and TransnetBW, Ultranet and A-Nord milestones, 4 December 2026',
+      sourceUrl: URL.ultranet,
     },
 
     {

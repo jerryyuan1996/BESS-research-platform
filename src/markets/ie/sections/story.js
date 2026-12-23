@@ -107,7 +107,7 @@ SEC_B.story = function (){
     { t:'g2', cards:[
       { title:['Near-term outlook — 2026 to 2029: two compressions, one support','近期展望 — 2026至2029：两项压缩，一项支撑'], badges:['official','forecast'], blocks:[
         { t:'phases', items:[
-          { yr:['2026–2027','2026–2027'], h:['FASS transition','FASS过渡'], p:['Administered DS3 tariffs give way to competitive procurement with a long-stop of ' + O.ds3LongStop + '. Legacy short-duration assets lose their primary revenue line.','行政化DS3费率让位于竞争性采购，最终截止日为' + O.ds3LongStop + '。既往短时资产失去其主要收入来源。'] },
+          { yr:['2026–2029','2026—2029 年'], h:['FASS transition','FASS 过渡'], p:['Covered reserve tariffs expire when DASSA starts or by ' + O.reserveTariffEnd + '. Short-duration plants will compete for daily awards.', '相关备用费率到日前拍卖启动时结束，最晚至 2029 年 4 月 30 日。短时电站将逐日竞标。'] },
           { yr:['2027–2028','2027–2028'], h:['Celtic Interconnector','Celtic互联'], p:[fmtN(O.celticMW) + ' MW of coupling to France reduces both dispatch-down and spread width. Adequacy improves; merchant scarcity narrows.','与法国' + fmtN(O.celticMW) + 'MW的耦合同时降低限发与价差宽度。充裕度改善，市场化稀缺收窄。'] },
           { yr:['2028–2029','2028–2029'], h:['Capacity carries the case','容量承载投资逻辑'], p:['With services repriced and spreads narrower, the de-rated capacity payment becomes the dominant and most bankable revenue line for a 4-hour asset.','在服务被重新定价、价差收窄的情况下，折减后容量付费成为4小时资产最主要且最可融资的收入来源。'] },
         ] },

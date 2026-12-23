@@ -1,8 +1,8 @@
 {
   "marketId": "ie",
   "thesis": [
-    "Capacity credit must match the project’s auction vintage. The reviewed six-hour case improves hold IRR over four hours but remains below the fund’s target, so the fund watches. Capacity and wholesale carry the case, with an assumed declining, uncontracted services contribution included in trading; DS3 tariff rights are not extended beyond the long-stop.",
-    "容量认定必须与项目的拍卖批次一致。已复核的六小时情景长持IRR高于四小时，但仍低于基金目标，因此基金保持观察。情景主要依靠容量与批发收入，同时在交易收入中计入一项假设递减、未锁定的辅助服务收入；DS3费率权利不延续至最终截止日之后。"
+    "Sites that can reduce wind curtailment at low incremental cost should lead the ten-year procurement. Extending an existing connection has an advantage over the six-hour build. The reserve tariff bridge ends by April 2029.",
+    "单位成本低、能实际减少弃风的站点将领跑十年期长时采购。利用既有接网权延长时长更有优势，六小时新建仍低于基金回报门槛。相关备用过渡费率最晚于 2029 年 4 月底结束。"
   ],
   "grades": {
     "assetReturn": {
@@ -354,10 +354,10 @@
       "kind": "event",
       "market": "ie",
       "label": [
-        "DS3 tariffs expire by 30 September 2027",
-        "DS3 受监管费率最迟于 2027 年 9 月 30 日结束"
+        "Transition tariffs for designated reserves end by 30 April 2029",
+        "爱尔兰相关备用过渡费率最迟于 2029 年 4 月 30 日结束"
       ],
-      "expected": "2027-09-30",
+      "expected": "2029-04-30",
       "watches": [
         "policyStability",
         "revenueCertainty"
@@ -365,13 +365,13 @@
       "direction": "either",
       "source": {
         "publisher": "SEM Committee",
-        "url": "https://www.semcommittee.com/news/future-arrangements-system-services-gap-decision-paper",
+        "url": "https://www.semcommittee.com/files/semcommittee/2026-12/SEM-26-080%20-%20Future%20Arrangements%20for%20System%20Services%20-%20DASSA%20Go-Live%20and%20the%20New%20Gap.pdf",
         "access": "opened"
       },
       "effect": null,
       "note": [
-        "The SEM Committee extends existing tariffs until the earlier of DASSA go-live and the long-stop. Products initially outside DASSA retain tariffs only to the long-stop. Confirm product go-live, qualification tests and any binding backstop procurement.",
-        "按监管决定，现有费率持续至 DASSA 上线与最晚截止日两者中较早者。首批未纳入 DASSA 的产品按现行费率过渡至截止日。 核对各产品上线日期、资格测试和已生效的兜底采购安排。"
+        "The 10 December decision covers FFR, POR, SOR, TOR1, TOR2 and RR. Tariffs end at DASSA launch or the long stop, whichever comes first. DASSA must launch by 1 May 2029.",
+        "12 月 10 日决定适用于 FFR、POR、SOR、TOR1、TOR2 和 RR。过渡费率在日前拍卖启动或截止日两者较早时结束，拍卖最迟于 2029 年 5 月 1 日启动。"
       ]
     }
   ],
@@ -391,8 +391,8 @@
       ],
       "action": {
         "text": [
-          "Compare a verified capacity award and the marginal energy-block cost at six and four hours before pricing. Retain the assumed declining services income as uncontracted trading exposure; do not treat it as secured DS3 tariffs.",
-          "定价前，对比六小时与四小时的已核验容量授标和新增能量段成本。保留假设递减的辅助服务收入，作为未锁定的交易敞口；不得视为有保障的DS3费率。"
+          "Compare four- and six-hour capacity awards and the cost of extra cells. For a long-duration bid, check two-way access when wind is constrained. Model reserve income after the tariff transition at competitive prices.",
+          "比较四小时和六小时容量合同与增配电芯的成本。参与长时采购前，核实弃风时段的双向接入权。过渡费率结束后，按竞价收入评估备用服务。"
         ],
         "due": null
       },

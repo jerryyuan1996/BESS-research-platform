@@ -1,34 +1,34 @@
 export default {
   "marketId": "jp_kyushu",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
   ],
   "confidence": "fair",
   "stage": [
-    "Documented daytime surplus with substantial connection applications",
-    "日间消纳矛盾已显现，接网申请规模较大"
+    "Grid batteries added 51.9 MW in October",
+    "10 月电网侧储能已接功率增加约 51.9 MW"
   ],
   "headline": [
-    "Kyushu needs storage for surplus power. Its battery connection queue is many times the operating fleet.",
-    "九州有富余电量可供移峰，申请并网的储能规模已远超实际接入容量"
+    "Kyushu’s first movers can still buy cheap spring solar. New batteries will narrow that window before the next subsea link opens.",
+    "九州新电池将抢先分走春季低价电，早接网的站点占优"
   ],
   "summary": [
-    "On sunny, low-demand days Kyushu can produce more solar than pumped storage and the Kanmon link to Honshu can absorb. Renewables were curtailed on 58 days in April–June 2026. New controls introduced in April allow more exports over the existing link, changing the surplus available to local batteries even under similar sunshine.",
-    "九州晴天中午光伏充足，春季低负荷时，抽蓄抽水和经关门联络线向本州送电都可能达到上限。2026 年 4—6 月，有 58 天实施风光限发。九州电网 4 月启用新的控制系统，让既有联络线在安全范围内多送出一部分电量。同样的日照条件下，留给当地电池吸收的富余电量也会随之变化。"
+    "Kyushu curtailed wind or solar on 58 days in the second quarter of 2026. Connected battery power rose from 299.6 MW in September to 351.4 MW in October. In a separate category, Kyushu logged 2,708 connection applications including consents, totalling 9.12 GW.",
+    "2026 年二季度，九州本岛有 58 天出现风光限发。电网侧电池已接功率从 9 月末的 299.6 MW 增至 10 月末的 351.4 MW。另有 2,708 件已受理的接网合同申请，合计 9.12 GW，包含已同意接入的申请。"
   ],
   "demandOutlook": [
-    "Shifting daytime power into the evening still has value in 2027–29. The new cross-strait line targets 2039. Near-term demand depends on extra exports, pumped storage and competing batteries. Match each site’s usable charging hours on curtailment days to evening sales opportunities. The network reports heavy battery applications. Only connected projects able to charge in those hours compete for that surplus.",
-    "2027—2029 年仍有把白天电量留到傍晚的需求，新建跨海联络线的目标投运时间远在 2039 年。眼前更重要的是既有线路多送了多少、抽蓄和新电池吸收了多少。判断单站机会，应把限发日拆成实际能充电的小时，再和当天傍晚可卖电的时段配对。电网已通报并网申请拥挤，只有真正接入并能在这些时段充电的新站，才会分走市场。"
+    "The new link to western Honshu targets 2039. Through 2029 I expect competition for midday energy to come first from batteries connecting to the existing grid. Sites able to charge across successive cheap half-hours and export at dusk should earn the most before those spreads narrow.",
+    "九州至本州西部的新联络线计划 2039 年投运。未来三年，最先分走午间富余电量的将是陆续并网的电池。能连续抓住多个低价半小时、傍晚又能足额送电的站点，最有机会在价差收窄前赚到这轮收益。"
   ],
   "investmentMeaning": [
-    "Separate the site’s charge and export rights. Model a dispatch window after rivals with credible construction and commissioning dates have entered.",
-    "分别核实站点的充电、放电接网权，并在有明确开工及投运节点的竞争项目进入后重算价差。"
+    "Match actual charging on curtailed days with the evening sale. Value the share left after refunds and the cost of maintaining six-hour delivery through year 20.",
+    "把限发日实际充入的电量与当天晚峰售电逐笔配对。扣除合同返还和维持第 20 年六小时履约的成本，再给收购定价。"
   ],
   "whatWouldChange": [
-    "Faster conversion of consented applications to dispatchable units, greater use of existing exports or a smaller afternoon surplus would reduce the remaining opportunity.",
-    "已获同意的项目更快变为可调度资源、现有联络线利用率提高或午后富余减少，都会缩小新增机会。"
+    "If additional solar output keeps cheap charging hours growing faster than connected battery MW, I would raise the value of later projects.",
+    "若光伏继续扩张，电池投运后能利用的连续低价时段反而越来越长，我会调高后续项目的估值。"
   ],
   "watch": [
     {
@@ -43,16 +43,32 @@ export default {
     },
     {
       "indicator": [
-        "Consecutive surplus half-hours at the site",
-        "站点连续可利用的富余半小时数"
+        "Usable low-price half-hours and subsequent evening exports",
+        "低价时段连续可充的半小时数及当日晚峰送电量"
       ],
       "why": [
-        "Curtailment day counts alone do not size a viable battery.",
-        "仅凭限发天数无法确定合适的电池规模。"
+        "Count how often a curtailed day turns into an evening sale.",
+        "把限发日与充放电记录配对，观察有多少天真正赚到了晚峰价差。"
       ]
     }
   ],
   "facts": [
+    {
+      "id": "october-connections",
+      "kind": "observed",
+      "period": [
+        "31 October 2026",
+        "2026 年 10 月 31 日"
+      ],
+      "text": [
+        "135 battery projects totalling 351.427 MW were connected. The separate connection-contract application count reached 2,708 including consents, representing 9.121 GW.",
+        "135 个电网侧储能项目已接网，合计 351.427 MW。已受理接网合同申请共 2,708 件，含已同意申请，合计 9.121 GW。"
+      ],
+      "sourceIds": [
+        "kyconn",
+        "kyIndex"
+      ]
+    },
     {
       "id": "curtailment-days",
       "kind": "observed",
@@ -149,17 +165,15 @@ export default {
       "id": "L2",
       "status": "proxy",
       "reading": [
-        "About 8.85 GW had applied for connection against about 0.30 GW connected. Track which rivals secure charging rights and start construction.",
-        "约 8.85 GW 已申请接网，实际接入约 0.30 GW。竞争有多快，要看哪些项目拿到充电权并开工。"
+        "The 9.12 GW application pool dwarfs the 351 MW connected in October. Actual starts at nearby substations will show how fast cheap charging disappears.",
+        "截至 10 月底，已受理申请 9.12 GW，实际接入约 351 MW。附近变电站有多少电池开始充电，才决定低价时段消失的速度。"
       ],
       "metric": [
         "Available eligible MW versus purchased MW per balancing product",
         "各调节品种合格可用容量与实际采购容量"
       ],
       "sourceIds": [
-        "kyconn",
-        "eprxdata",
-        "eprx"
+        "kyconn"
       ]
     },
     {
@@ -199,8 +213,8 @@ export default {
       "id": "L5",
       "status": "proxy",
       "reading": [
-        "Consent can precede construction by years. The proposed new export link comes after this investment window, so use the existing network for near-term returns.",
-        "并网同意可能比开工早数年。新外送联络线的计划时间晚于本轮投资窗口，近期收益仍按现有电网测算。"
+        "New batteries can enter years before the next interconnector. Projects already charging during curtailment have the head start.",
+        "新电池的投运会早于跨海联络线扩容。已经能在限发时段充电的项目，能最早把弃电变成收入。"
       ],
       "metric": [
         "Connection agreements, construction starts and energised MW by quarter",
@@ -246,6 +260,19 @@ export default {
     }
   ],
   "sources": {
+    "kyIndex": {
+      "publisher": "Kyushu Electric Power Transmission and Distribution",
+      "title": "再生可能エネルギーの接続状況 他",
+      "url": "https://www.kyuden.co.jp/td/renewable-energy/application.html",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "Supply and application status, October 2026 workbook",
+      "access": "full-text",
+      "scope": [
+        "Official index of monthly Kyushu connection statistics",
+        "九州电网逐月接网统计入口"
+      ]
+    },
     "kycurt": {
       "publisher": "OCCTO",
       "title": "Kyushu renewable curtailment review for April–June 2026",
@@ -259,19 +286,7 @@ export default {
         "九州本岛因全区供需平衡实施限发的天数"
       ]
     },
-    "kyconn": {
-      "publisher": "Kyushu Electric Power Transmission and Distribution",
-      "title": "Renewable and grid battery applications and connections through September 2026",
-      "url": "https://www.kyuden.co.jp/var/rev0/0964/4856/td_aB9wQH3K.xlsx",
-      "publishedOn": null,
-      "checkedOn": "2026-12-01",
-      "locator": "September workbook, first sheet. Column W, rows 123, 125, 127 and 129. Source values in 10,000 kW",
-      "access": "full-text",
-      "scope": [
-        "Standalone grid batteries, connected and connection-contract applications including consents",
-        "独立电网侧电池，已并网和已受理接网合同申请（含已同意）"
-      ]
-    },
+    "kyconn": {"publisher":"Kyushu Electric Power Transmission and Distribution","title":"Applications and connected generation and storage through October 2026","url":"https://www.kyuden.co.jp/var/rev0/0986/9899/td_JCipmt3z.xlsx","publishedOn":null,"checkedOn":"2026-12-23","locator":"First sheet, rows 123, 125, 127, 129. Columns W and X for September and October. Power in 10,000 kW.","access":"full-text","scope":["September and October connection agreements requested, including consents, and batteries already connected","9 月及 10 月接网申请含已同意项目、实际已接网项目和功率"]},
     "jpgrid": {
       "publisher": "OCCTO",
       "title": "106th Wide-Area Grid Development Committee, progress of transmission plans",
