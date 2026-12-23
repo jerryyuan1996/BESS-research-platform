@@ -5,6 +5,7 @@ import { ORBIT_ROWS } from './orbitRows.js';
 import { positions } from './orbitPositions.js';
 import { network } from './lineLight.js';
 import { orbitalFrame as frame, makePlanet } from './planet.js';
+import { outlinePlanet } from './orbitOutline.js';
 import { opening } from './orbitIntro.js';
 import { placePins, pinText } from './orbitLabels.js';
 import { cities } from './orbitCities.js';
@@ -96,10 +97,8 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 	const lang = app.lang;
 	const projection = h('div', { class: 'orbit-projection' });
 	projection.setAttribute('role', 'img');
-	projection.setAttribute(
-		'aria-label',
-		L(['Satellite composite of Earth at night. Lighting is illustrative.', '卫星夜光合成图，明暗变化为示意。']),
-	);
+	const nightLabel = L(['Satellite composite of Earth at night. Lighting is illustrative.', '卫星夜光合成图，明暗变化为示意。']);
+	projection.setAttribute('aria-label', nightLabel);
 	const overlay = h('canvas', { class: 'orbit-overlay', 'aria-hidden': 'true' });
 	const sparks = h('canvas', { class: 'orbit-overlay orbit-flow', 'aria-hidden': 'true' });
 	const layer = sparks.getContext('2d');
@@ -266,6 +265,7 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 	const life = new MutationObserver(() => {
 		if (hero.isConnected) return;
 		alive = false;
+		clearTimeout(loading);
 		events.abort();
 		resize.disconnect();
 		watch.disconnect();
@@ -276,22 +276,30 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 		planet?.destroy();
 	});
 	life.observe(hero.closest('.ix-app') || document.body, { childList: true });
+	// Slow image downloads must not leave the opening or the markets blank.
+	// A late photo takes over at the current orientation, even during a zoom.
+	function outline() {
+		if (!alive || planet) return;
+		planet = outlinePlanet(projection, invalidate);
+		projection.setAttribute('aria-label', L(['Globe with geographic grid', '经纬网地球仪']));
+		invalidate();
+	}
+	const loading = setTimeout(outline, 1500);
 	makePlanet(projection, invalidate)
 		.then((p) => {
 			if (!alive) {
 				p?.destroy();
 				return;
 			}
+			if (!p) return;
+			planet?.destroy();
 			planet = p;
-			if (focused) planet?.region(focused.id);
-			if (!planet) intro?.finish();
+			projection.setAttribute('aria-label', nightLabel);
+			if (focused) planet.region(focused.id);
 			invalidate();
 		})
-		.catch(() => {
-			projection.dataset.projection = 'missing';
-			intro?.finish();
-			foot.textContent = L(['Night imagery unavailable', '夜光底图暂时不可用']);
-		});
+		.catch(outline)
+		.finally(() => clearTimeout(loading));
 	function target(row) {
 		if (!row) return { ...world, lon: shortest(view.lon, world.lon) };
 		const { lon, lat, span } = positions[row.id];
@@ -301,8 +309,8 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 	}
 	// World rotation has its own clock. A market preview never steers the globe.
 	function canSpin() {
-		return planet && !stop && !focused && !flight && !drag && !intro?.active() &&
-			!targets.matches(':hover, :focus-within');
+		return planet && !stop && !focused && !flight && !drag &&
+			(intro?.waiting() || (!intro?.active() && !targets.matches(':hover, :focus-within')));
 	}
 	function tick(now) {
 		raf = 0;
@@ -318,7 +326,7 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 		const dt = Math.min(0.18, (now - last) / 1000);
 		last = now;
 		if (!stop) clock += dt;
-		const shot = intro?.frame(now, !!planet, w, hgt, area);
+		const shot = intro?.frame(now, !!planet, w, hgt, area, clock);
 		if (!shot && spinning) view.lon = ((view.lon + dt * 1.6 + 540) % 360) - 180;
 		if (!shot && flight) {
 			const { begin, end, start, duration } = flight;

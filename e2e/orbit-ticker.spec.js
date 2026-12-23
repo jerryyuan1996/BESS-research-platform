@@ -22,6 +22,64 @@ function anchor(page) {
   });
 }
 
+test.describe('touch atlas', () => {
+  test.use({ isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  test.beforeEach(async ({ viewport }) => {
+    test.skip(viewport.width > 600, 'Only run the phone cases in the mobile project');
+  });
+
+  test('a slow photo shows a turning globe before play and gives way to software rendering', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.addInitScript(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+        return type === 'webgl2' ? null : getContext.call(this, type, ...args);
+      };
+    });
+    let release;
+    const delayed = new Promise(resolve => { release = resolve; });
+    await page.route('**/orbit/night.jpg', async route => {
+      await delayed;
+      await route.continue();
+    });
+    await page.goto('/?lang=zh', { waitUntil: 'domcontentloaded' });
+    const outline = page.locator('[data-projection=outline] canvas');
+    try {
+      await expect(outline).toBeInViewport();
+      await expect(page.locator('.orbit-map')).toHaveCSS('opacity', '1');
+      await expect(page.locator('#play-silent')).toBeVisible();
+      // A drawn canvas matters more than CSS visibility on a blank screen.
+      await expect.poll(() => outline.evaluate(c =>
+        c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data[3])).toBe(255);
+      const before = await anchor(page);
+      await expect.poll(async () => (await anchor(page)).x).toBeLessThan(before.x - 1);
+    } finally {
+      release();
+    }
+    await expect(page.locator('[data-projection=canvas] canvas')).toBeInViewport();
+    await expect(outline).toHaveCount(0);
+    await page.locator('#skip-opening').tap();
+    await expect(page.locator('[data-orbit-pin=sa]')).toBeInViewport();
+    const start = await anchor(page);
+    await expect.poll(async () => (await anchor(page)).x).toBeLessThan(start.x - 1);
+    await page.locator('.orbit-pause').tap();
+    await expect(page.locator('.orbit-pause')).toHaveAttribute('data-paused', 'true');
+  });
+
+  test('failed imagery keeps a usable globe and respects reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.route('**/orbit/night.jpg', route => route.abort());
+    await page.goto('/');
+    await expect(page.locator('[data-projection=outline] canvas')).toBeInViewport();
+    await expect(page.locator('[data-orbit-pin=sa]')).toBeInViewport();
+    await expect(page.locator('.orbit-intro')).toBeHidden();
+    await expect(page.locator('.orbit-pause')).toHaveAttribute('data-paused', 'true');
+    await page.locator('.orbit-pause').tap();
+    const start = await anchor(page);
+    await expect.poll(async () => (await anchor(page)).x).toBeLessThan(start.x - 1);
+  });
+});
+
 test('market previews scroll independently until a market is selected by hand', async ({ page }) => {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'no-preference' });

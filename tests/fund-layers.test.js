@@ -85,7 +85,7 @@ test('isolated terms are rerun against the full model without changing approved 
   assert.deepEqual(holds('it'), ['8.64']);
   assert.deepEqual(holds('ca_on'), ['2.22','4.20']);
   assert.deepEqual(holds('cl'), ['10.68']);
-  assert.deepEqual(holds('de'), ['9.80']);
+  assert.deepEqual(holds('de'), ['9.52']);
   assert.equal(pct(byId('cl').investment.holdIRR), '5.87');
   assert.equal(JSON.stringify(rows.map(r => [r.id, r.call, r.investment])), before);
   assert.deepEqual(fundSensitivity({...byId('nl'),investor:'developer'}), []);

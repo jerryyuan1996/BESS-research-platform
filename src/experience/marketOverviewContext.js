@@ -2,6 +2,7 @@ import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { gridMapForMarket } from '../markets/gridMapRegistry.js';
 import { loadMarketResearch } from './marketResearchSource.js';
+import { networkServiceNote } from './networkServiceNote.js';
 
 // Reuse the published card itself; no second transcription of its figures or analysis.
 const RESEARCH_CARDS = { it: { section: 'story', cards: ['Six bidding zones, and what each one offers a battery'] } };
@@ -20,6 +21,7 @@ export async function mountMarketOverviewContext(host, id) {
 			const body = el.querySelector(':scope > .card');
 			if (!body) return;
 			body.classList.add('market-context-card');
+			body.append(networkServiceNote(id));
 			// The complete reading remains available while all six zones stay visible.
 			for (const why of body.querySelectorAll(':scope > .why')) {
 				const detail = h(
@@ -66,6 +68,7 @@ export async function mountMarketOverviewContext(host, id) {
 				{ class: 'market-context-implication' },
 				h('h4', {}, L(['What this means for storage', '对储能的意义'])),
 				h('p', {}, L(current.implication)),
+				networkServiceNote(id),
 			),
 		),
 	);

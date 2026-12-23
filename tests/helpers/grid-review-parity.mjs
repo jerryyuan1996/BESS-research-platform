@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 // Check the dated corrections, then put just those fields back on a copy
 // for the historical section digests. The original fixtures remain immutable.
 export function beforeNetworkReview(sections, id) {
+  if (id === 'gb' || id === 'ie') return beforeStabilityReview(sections, id);
   if (id !== 'ro' && id !== 'nem') return sections;
   const grid = sections.grid;
   const [first, ...others] = grid.blocks;
@@ -65,4 +66,34 @@ export function beforeNetworkReview(sections, id) {
     });
   }
   return { ...sections, grid: { ...grid, blocks: [{ ...first, blocks: [{...block, data:map}, ...rest] }, ...others] } };
+}
+
+function beforeStabilityReview(sections, id) {
+  // Preserve the historical digest, including all unrelated sources and map points.
+  const grid = { ...sections.grid, blocks: sections.grid.blocks.slice() };
+  if (id === 'ie') {
+    for (const index of [0, 1]) {
+      grid.blocks[index] = { ...grid.blocks[index], data: structuredClone(grid.blocks[index].data) };
+    }
+    for (const items of [grid.blocks[0].data.constraints, grid.blocks[1].data.zones]) {
+      const zone = items.find(item => item.id === 'ie-min-generation');
+      assert.deepEqual(zone.relief.project, ['FASS system services auctions and grid-forming strategy', 'FASS 系统服务拍卖及构网技术路线']);
+      zone.relief.project = ['FASS system services auctions and grid-forming procurement', 'FASS系统服务拍卖及构网型能力采购'];
+    }
+  } else {
+    for (const index of [0, 5]) grid.blocks[index] = structuredClone(grid.blocks[index]);
+    const map = grid.blocks[0].blocks[0].data;
+    const site = map.points.find(item => item.id === 'blackhillock');
+    const source = map.sourceCatalog.find(item => item.url === site.sourceUrl);
+    assert.deepEqual(site.operatingCapacity, ['200 MW first phase with grid-forming stability services', '一期 200 MW，提供构网型稳定服务']);
+    assert.equal(site.sourceUrl, 'https://www.zenobe.com/battery-project-development/blackhillock-bess/');
+    assert.equal(source.title, site.source);
+    site.operatingCapacity = ['300 MW / 600 MWh at full build; grid-forming stability services', '全面投运规模300MW / 600MWh；提供构网型稳定服务'];
+    source.title = source.owner = site.source = 'Zenobē network infrastructure';
+    source.url = site.sourceUrl = 'https://www.zenobe.com/network-infrastructure/';
+    const neso = grid.blocks[5].cards[0].blocks.find(item => item.t === 'src').src;
+    assert.match(neso.url, /news\/great-britains-first-grid-forming-battery/);
+    neso.url = neso.url.replace('/news/', '/');
+  }
+  return { ...sections, grid };
 }

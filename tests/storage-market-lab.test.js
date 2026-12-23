@@ -6,6 +6,8 @@ import { example, choices } from '../src/storage/cases.js';
 import { refs } from '../src/storage/sources.js';
 import { readings } from '../src/storage/evidence.js';
 import { sample } from '../src/storage/sample.js';
+import { deals, guide, localChecks } from '../src/storage/contractGuide.js';
+import { scenarios, settle, structures } from '../src/storage/settlement.js';
 
 const zh = (s) => s,
 	en = (_, s) => s;
@@ -82,6 +84,52 @@ import { markets } from '../src/markets/registry.js';
 import { mandates } from '../src/storage/localMandates.js';
 import { strategy } from '../src/storage/strategy.js';
 import { localDays } from '../src/storage/priceExercise.js';
+
+test('each market has a contract check and each mechanism names verified providers and risk', () => {
+	const ids = markets.map(({ manifest }) => manifest.id).sort();
+	const links = (keys) => keys.forEach((key) => assert.match(deals[key][1], /^https:\/\//));
+	for (const t of [en, zh]) {
+		const checks = localChecks(t);
+		assert.deepEqual(Object.keys(checks).sort(), ids);
+		for (const [mode, prompt, ...keys] of Object.values(checks)) {
+			assert.ok(structures.includes(mode));
+			assert.ok(prompt);
+			links(keys);
+		}
+		for (const mode of structures) {
+			const c = guide(t)[mode];
+			assert.ok(c.sources.length);
+			links(c.sources);
+			for (const field of ['name', 'how', 'bank', 'risk', 'outlook', 'deal']) {
+				assert.ok(c[field]);
+				assert.notEqual(guide(en)[mode][field], guide(zh)[mode][field]);
+			}
+		}
+	}
+});
+
+test('alternative contracts allocate a single trading result, including negative and partial settlements', () => {
+	for (const mode of structures) {
+		for (const row of [...scenarios, { ...scenarios[0], net: -25 }]) {
+			for (const pct of [0, 35, 80, 100]) {
+				const { owner, counterparty } = settle(mode, row, pct);
+				assert.ok(Math.abs(owner + counterparty - row.net) < 1e-8);
+				if (!pct) assert.equal(owner, row.net);
+			}
+		}
+	}
+	const owner = (mode, row, pct = 100) => settle(mode, row, pct).owner;
+	assert.equal(owner('toll', scenarios[0]), 50);
+	assert.equal(owner('toll', scenarios[1], 80), 45);
+	assert.equal(owner('merchant', { net: -25 }), -25);
+	assert.equal(owner('merchant', scenarios[0]), 54);
+	assert.equal(owner('floor', scenarios[1]), 40);
+	assert.equal(owner('floor', scenarios[0]), 54);
+	assert.equal(owner('index', scenarios[2]), -10);
+	assert.equal(owner('index', scenarios[2], 50), 10);
+	assert.equal(owner('dayAhead', scenarios[2]), 55);
+	assert.equal(owner('virtual', scenarios[2]), -5);
+});
 
 test('each market has a bilingual product, primary source and desk-specific exercise', () => {
 	const ids = markets.map(({ manifest }) => manifest.id);

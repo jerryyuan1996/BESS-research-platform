@@ -151,7 +151,7 @@ export function strategy(market, variant, t) {
 				[first, t('排程', 'Schedule')],
 			],
 			takeaway:
-				t('图中只执行已排定的送电计划。', 'The chart shows scheduled delivery only. ') +
+				t('模拟只执行已排定的送电计划。', 'Only scheduled delivery runs in this example. ') +
 				(spare
 					? t(
 							'若再调用 ' + spare + ' MW，上网功率将达到并网上限。',
@@ -235,7 +235,7 @@ export function strategy(market, variant, t) {
 			y: power,
 			labels: power.map((_, i) => slot(i)),
 			axis: [0, 5, 10, 15, 20],
-			tag: t('模拟时钟 · 每格一小时', 'Elapsed hours · simulated'),
+			tag: t('模拟时钟 · 每时段一小时', 'Elapsed hours · simulated'),
 		},
 		frame(i) {
 			const p = power[i],

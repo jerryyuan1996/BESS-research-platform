@@ -8,7 +8,7 @@ const URL = {
   beyond2030: 'https://www.neso.energy/document/315516/download',
   egl2: 'https://www.nationalgrid.com/media-centre/press-releases/summer-marine-surveys-egl2-subsea-cable-link',
   egl34: 'https://www.nationalgrid.com/the-great-grid-upgrade/eastern-green-link-3-and-4',
-  blackhillock: 'https://www.neso.energy/great-britains-first-grid-forming-battery-connects-scotland',
+  blackhillock: 'https://www.neso.energy/news/great-britains-first-grid-forming-battery-connects-scotland',
   dataCentres: 'https://assets.publishing.service.gov.uk/media/6a423ab97ac6fd9c6a94aac7/Energy_Trends_June_2026.pdf',
   strategicDemand: 'https://www.gov.uk/government/consultations/accelerating-electricity-network-connections-for-strategic-demand/accelerating-electricity-network-connections-for-strategic-demand-accessible-webpage',
   ons: 'https://www.data.gov.uk/dataset/8580e329-83c9-4646-bf93-d0411f00c53a/countries-december-2024-boundaries-uk-buc',
@@ -174,9 +174,9 @@ const points = [
 const pointDetails = {
   blackhillock: {
     owner:['Zenobē', 'Zenobē'],
-    operatingCapacity:['300 MW / 600 MWh at full build; grid-forming stability services', '全面投运规模300MW / 600MWh；提供构网型稳定服务'],
+    operatingCapacity:['200 MW first phase with grid-forming stability services', '一期 200 MW，提供构网型稳定服务'],
     status:['Operational', '已投运'],
-    source:'Zenobē network infrastructure', sourceUrl:'https://www.zenobe.com/network-infrastructure/',
+    source:'Zenobē · Blackhillock', sourceUrl:'https://www.zenobe.com/battery-project-development/blackhillock-bess/',
   },
   hinkley: {
     owner:['EDF Energy / NNB Generation Company', 'EDF Energy / NNB Generation Company'],

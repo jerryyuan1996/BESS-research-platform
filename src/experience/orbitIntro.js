@@ -104,7 +104,7 @@ export function opening(hero, world, reset, invalidate, signal) {
 		lines = cues.map(([s, a, b]) => [app.querySelector(s), a, b]).filter(([node]) => node);
 		enable(false);
 		paint(0);
-		map.style.opacity = initial ? '.48' : '0';
+		map.style.opacity = initial ? '1' : '0';
 		window.scrollTo({ top: 0, behavior: 'instant' });
 		invalidate();
 	}
@@ -122,7 +122,7 @@ export function opening(hero, world, reset, invalidate, signal) {
 		hero.classList.remove('is-waiting', 'is-arming');
 		invalidate();
 	}
-	function frame(now, ready, w, height, area) {
+	function frame(now, ready, w, height, area, clock) {
 		if (!playing) return null;
 		if (phase === 'ready' && ready) {
 			phase = 'running';
@@ -140,6 +140,9 @@ export function opening(hero, world, reset, invalidate, signal) {
 			map.style.opacity = String(0.055 + 0.945 * fade(elapsed, 0, 1.85));
 		}
 		const t = elapsed;
+		// Keep the opening screen alive without starting the soundtrack. The
+		// fade to black resets the camera for the scored sequence.
+		const drift = phase === 'poster' || phase === 'arming' ? clock * 1.6 : 0;
 		height = Math.min(height, window.innerHeight);
 		const turn = Math.max(0, 1 - (Math.min(t, 3.7) + 3.65 * integral(t)) / 5.525);
 		const x = glide(t, 2.45, 7.08),
@@ -148,7 +151,7 @@ export function opening(hero, world, reset, invalidate, signal) {
 		const width = mix(w, area.width, z),
 			h = mix(height, area.height, z);
 		return {
-			view: { ...world, lon: world.lon + 17.4 * turn, lat: world.lat + 2.8 * (1 - y) },
+			view: { ...world, lon: world.lon + 17.4 * turn + drift, lat: world.lat + 2.8 * (1 - y) },
 			area: {
 				width,
 				height: h,
@@ -233,5 +236,5 @@ export function opening(hero, world, reset, invalidate, signal) {
 	audio.drawButtons();
 	hud.hidden = true;
 	if (hero.classList.contains('is-opening')) prepare(true);
-	return { frame, finish, active: () => playing, running: () => phase === 'running' };
+	return { frame, finish, active: () => playing, running: () => phase === 'running', waiting: () => phase === 'poster' };
 }

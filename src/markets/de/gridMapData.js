@@ -93,8 +93,8 @@ const points = [
   point('rhine-coal', ['Rhenish lignite', '莱茵褐煤'], [6.60, 50.95], 'generation', ['Lignite', '褐煤发电'], ['past','current'],
     ['The western lignite cluster that anchored the 2010 system, now retiring.',
      '支撑2010年电力系统的西部褐煤集群，现正陆续退役。'],
-    ['Retirement changes fault level, inertia and local flows — which is what the Momentanreserve product now pays for.',
-     '退役将改变短路水平、惯量与本地潮流 — 这正是Momentanreserve产品目前所支付的内容。'],
+    ['Retirement changes local flows, fault levels and inertia. Momentanreserve pays for eligible inertia.',
+     '退役会改变当地潮流、短路水平与惯量。Momentanreserve 按符合条件的惯量付费。'],
     'Bundesnetzagentur', URL.bnetza,
     { operatingCapacity:['Lignite fleet retiring through the late 2020s','褐煤机组将于2020年代末陆续退役'] }),
 

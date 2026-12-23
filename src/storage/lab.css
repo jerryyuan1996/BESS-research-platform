@@ -94,7 +94,7 @@ body[data-tab='3'] article {
 body[data-tab='3'] #stage:not(.flat):before {
 	display: block;
 }
-body[data-tab='3'] #stage {
+body[data-tab='3'] #stage:not(.flat) {
 	min-height: 365px;
 	--evening: 0;
 }
@@ -150,10 +150,7 @@ body[data-tab='3'] #lower {
 .party,
 .subhead,
 .leg,
-.limitbox label,
-.twotop,
-.flatgrid,
-.unitpic {
+.limitbox label {
 	display: flex;
 	align-items: center;
 }
@@ -242,31 +239,23 @@ body[data-tab='3'] aside {
 	justify-content: space-between;
 	gap: 12px;
 }
+.plothead {
+	margin-top:18px;
+	border-top:1px solid var(--line);
+	padding-top:14px;
+	flex-wrap:wrap;
+}
 .plothead h2 {
 	font-size: var(--fs-lg);
 	line-height: 1.3;
 	font-weight: var(--fw-medium);
 }
-.plothead span,
 .chartread small {
 	font-size: var(--fs-xs);
 	color: var(--muted);
 	text-align: right;
 }
-.chartwrap {
-	margin-top: 9px;
-}
-#chart {
-	display: block;
-	width: 100%;
-	font: var(--fs-xs) var(--font-sans);
-	cursor: crosshair;
-	touch-action: pan-y;
-	overflow: visible;
-}
-#chart.locked {
-	cursor: default;
-}
+#reference-value,
 #point {
 	font: var(--fw-medium) var(--fs-sm) var(--mono);
 	letter-spacing: -0.02em;
@@ -598,40 +587,6 @@ body[data-tab='3'] .opgroup {
 	border-radius: 50%;
 	margin-right: 6px;
 }
-.flatlab {
-	text-align: center;
-}
-.flatgrid,
-.twotop {
-	justify-content: center;
-	gap: 25px;
-}
-.unitpic {
-	flex-direction: column;
-	gap: 10px;
-	min-width: 115px;
-	font-size: var(--fs-md);
-}
-.unitpic svg {
-	width: 75px;
-	height: 75px;
-	padding: 16px;
-	border-radius: var(--r-sm);
-	background: var(--raised);
-	color: var(--action);
-}
-.twotop {
-	font-size: var(--fs-xl);
-	font-weight: var(--fw-medium);
-	gap: 8px;
-}
-.flatgrid {
-	margin: 28px 0;
-}
-.twoway {
-	color: var(--action);
-	font-size: var(--fs-display-xs);
-}
 dialog.study {
 	width: min(730px, 94vw);
 }
@@ -729,16 +684,13 @@ dialog.study {
 	body[data-tab='3'] aside {
 		padding: 17px 22px;
 	}
-	.chartwrap {
-		margin-top: 6px;
-	}
 	.opthead {
 		margin-top: 9px;
 	}
 	body[data-tab='3'] .opgroup {
 		margin: 6px 0 0;
 	}
-	body[data-tab='3'] #stage {
+	body[data-tab='3'] #stage:not(.flat) {
 		min-height: 320px;
 	}
 	.outcome {
@@ -936,14 +888,6 @@ dialog.study {
 	}
 	.opgroup button {
 		font-size: var(--fs-md);
-	}
-	body[data-tab='3'] #stage.flat {
-		min-height: 275px;
-	}
-	.chartwrap {
-		max-width: 610px;
-		width: 100%;
-		margin: 8px auto;
 	}
 }
 @media (max-width: 720px) {
@@ -1168,15 +1112,6 @@ dialog.study {
 	#notes .take {
 		padding: 13px 15px;
 	}
-	.flatgrid {
-		gap: 8px;
-	}
-	.unitpic {
-		min-width: 85px;
-	}
-	#chart {
-		font-size: var(--fs-md);
-	}
 	.kicker b {
 		font-size: var(--fs-2xs);
 	}
@@ -1189,9 +1124,6 @@ dialog.study {
 	}
 	body[data-tab='3'] .bar nav {
 		height: 43px;
-	}
-	body[data-tab='3'] .heading .group svg {
-		display: none;
 	}
 }
 @media (max-width: 560px) {

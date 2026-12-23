@@ -66,7 +66,7 @@ const menuFor=lab=>lab.locator('.acq-review-select select');
 for(const [market,key,price,held] of [
   ['italy','south','No positive price','9.42%'],
   ['western-australia','fixed','343,318','13.32%'],
-  ['germany','toll-160000-5','24,457','9.79%']
+  ['germany','toll-160000-5','7,849','9.53%']
 ])test('switching an RTB case preserves the asking price in '+market,async({page})=>{
   const lab=await openLab(page,market);
   const original=await lab.locator('.acq-price').innerText();

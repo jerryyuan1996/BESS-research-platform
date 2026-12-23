@@ -251,7 +251,7 @@ const ranges = {
       'The Drax/Fidra precedent is a ten-year fixed annual fee from COD. Five years is the shortest tenor at which a toll still supports term debt; fifteen is the full comparison window.',
       'Drax/Fidra先例为自投运起十年期固定年费。五年是租赁结构仍可支撑定期贷款的最短期限；十五年为完整比较窗口。',
     ],
-    source: 'Drax/Fidra 2026 tolling precedent; grid-forming agreements run 2–10 years',
+    source: 'Drax/Fidra 2026 tolling precedent and model horizon',
   }),
 
   merchGross: band(economics.merchGross, 73145, null, {
