@@ -1363,7 +1363,7 @@ dialog.study {
 		height: 45px;
 	}
 }
-@media (max-width: 440px) {
+@media (max-width: 560px) {
 	#labmenu:not(.local-menu) section:nth-child(2) button,
 	#labmenu:not(.local-menu) section:nth-child(3) button {
 		height: 42px;

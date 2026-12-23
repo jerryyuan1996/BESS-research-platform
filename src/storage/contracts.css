@@ -184,7 +184,7 @@
 .loss-key:before {
 	max-width: 11px;
 	height: 11px;
-	border-radius: 2px;
+	border-radius: var(--r-xs);
 	background: var(--positive);
 	opacity: 0.72;
 }
@@ -338,7 +338,7 @@
 }
 .contract-input input::-webkit-slider-runnable-track {
 	height: 6px;
-	border-radius: 6px;
+	border-radius: var(--r-pill);
 	background: linear-gradient(to right, var(--action) var(--fill), var(--rail) var(--fill));
 }
 .math-block,
@@ -434,7 +434,7 @@
 	color: var(--action);
 	padding: 10px 16px;
 }
-@media (max-width: 1100px) {
+@media (max-width: 1050px) {
 	.contract-modes button,
 	.cash-base {
 		padding: 10px;
@@ -481,7 +481,7 @@
 		width: 100%;
 	}
 }
-@media (max-width: 650px) {
+@media (max-width: 720px) {
 	#contracts {
 		--space: 14px;
 		margin-top: 10px;
@@ -550,13 +550,13 @@
 		gap: 5px;
 	}
 }
-@media (max-width: 380px) {
+@media (max-width: 560px) {
 	.contract-modes button,
 	.cash-base {
 		flex-wrap: wrap;
 	}
 	#comparison :is(th, td) {
-		font-size: var(--fs-2xs);
+		font-size: clamp(var(--fs-2xs),3.1vw,var(--fs-xs));
 		padding-inline: 2px;
 	}
 	#nav button {
