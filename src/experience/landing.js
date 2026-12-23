@@ -75,6 +75,8 @@ function cover({ rows, on, total }) {
 	const previous = action('focus-step', ['Previous market', '上一个市场'], '‹');
 	const next = action('focus-step', ['Next market', '下一个市场'], '›');
 	const number = h('span', { class: 'focus-position' });
+	const interest = h('span', { class: 'focus-interest' });
+	const driver = h('p', { class: 'focus-driver' });
 	const status = h('span', { class: 'focus-call' });
 	const design = h('p', { class: 'fund-design' });
 	const destination = h('div', { class: 'fund-explain' });
@@ -92,7 +94,8 @@ function cover({ rows, on, total }) {
 		h(
 			'div',
 			{ class: 'fund-check-body' },
-			h('div', { class: 'fund-identity' }, h('div', {}, marketPicker, status), design),
+			h('div', { class: 'fund-identity' }, h('div', {}, marketPicker, interest), driver,
+				h('div', { class: 'focus-project' }, status, design)),
 			values,
 		),
 	);
@@ -110,7 +113,7 @@ function cover({ rows, on, total }) {
 	previous.onclick = () => step(-1);
 	next.onclick = () => step(1);
 	marketPicker.onclick = () => selected ? browse.click() : select(catalog[index]);
-	const metric = (title, n) => h('div', {}, h('span', {}, L(title)), h('b', {}, n));
+	const metric = (title, n) => h('div', {}, h('span', {}, L(title)), h('b', { class: n === L(['No valid IRR', '无有效 IRR']) ? 'no-irr' : '' }, n));
 	function preview(r) {
 		index = catalog.findIndex((x) => x.id === r.id);
 		detail.classList.toggle('has-transition', !!detail.dataset.preview && detail.dataset.preview !== r.id);
@@ -120,7 +123,10 @@ function cover({ rows, on, total }) {
 		marketPicker.title = view;
 		marketPicker.setAttribute('aria-label', L(r.name) + ' · ' + view);
 		marketPicker.replaceChildren(h('strong', {}, L(r.name)));
-		status.replaceChildren(h('span', {}, L(labels[r.call])));
+		interest.dataset.level = r.level;
+		interest.replaceChildren(h('span', {}, L(r.interest)));
+		driver.replaceChildren(h('span', {}, L(r.driver)));
+		status.replaceChildren(h('span', {}, L(['Project · ', '基准 · ']) + L(labels[r.call])));
 		design.replaceChildren(h('span', {}, L(r.label || ['Research only', '仅作研究'])));
 		destination.replaceChildren(
 			link(
@@ -135,9 +141,9 @@ function cover({ rows, on, total }) {
 						'div',
 						{ class: 'fund-key' },
 						metric(['All-equity IRR', '全股权长持 IRR'], percent(r.hold)),
-						metric(['Levered equity IRR', '杠杆后股权 IRR'], percent(r.levered)),
+						metric(['Levered equity IRR', '杠杆后股权 IRR'], Number.isFinite(r.levered) ? percent(r.levered) : L(['No valid IRR', '无有效 IRR'])),
 						metric(
-							['Fixed income · Y1', '首年固定收入占比'],
+							['Modelled fixed share · Y1', '模型假设的首年固定收入占比'],
 							Number.isFinite(r.secured) ? Math.round(r.secured * 100) + '%' : '—',
 						),
 					)

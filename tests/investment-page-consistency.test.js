@@ -34,7 +34,7 @@ test('foreign first-timers feature Finland without changing the research ranking
   const rows=opportunities('foreignFirstTimer');
   assert.equal(featuredOpportunity(rows,'foreignFirstTimer').id,'fi');
   assert.equal(new Set(rows.map(r=>r.rank)).size,rows.length);
-  assert.equal(featuredOpportunity(opportunities('infraFund'),'infraFund').id,'it');
+  assert.equal(featuredOpportunity(opportunities('infraFund'),'infraFund').id,'wa');
 });
 
 test('eight-hour MACSE has its own energy-scaled construction budget and keeps the two routes separate',()=>{

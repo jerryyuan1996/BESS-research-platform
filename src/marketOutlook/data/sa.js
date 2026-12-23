@@ -1,6 +1,6 @@
 export default {
   "marketId": "sa",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-22",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -11,8 +11,8 @@ export default {
     "四小时独立储能首批已签约，下一步看融资与交付"
   ],
   "headline": [
-    "Saudi Arabia has signed 8 GWh in its first round and is procuring a further 12 GWh separately",
-    "沙特首轮 8 GWh 已签约，另有 12 GWh 正单独采购"
+    "Saudi Arabia has signed its first round. Service fees, indexation and deductions determine equity returns.",
+    "沙特首批已签约，服务费、调价和扣款条款决定股东回报。"
   ],
   "summary": [
     "Summer cooling lifts Saudi demand, while solar peaks by day. Local networks must deliver power during peak hours. Five substations went into service before the Hajj peak in Makkah. SPPC buys storage at designated sites. It signed four 500 MW, four-hour batteries across Makkah, Hail and Qassim, totalling 8 GWh.",

@@ -6,6 +6,7 @@ import { L } from '../app/i18n.js';
 import { app } from '../app/state.js';
 import { marketLesson } from '../storage/entry.js';
 import { fundAction } from './fundReading.js';
+import { fundJudgement } from './fundJudgement.js';
 import { capitalPanel } from './fundCapital.js';
 import { markets } from '../markets/registry.js';
 import { CALLS, opportunities, caseFor, marketName, caseUrl, compareUrl, returnPct, snapshotDate } from './model.js';
@@ -246,6 +247,8 @@ export function createMarketRenderer(ui) {
 			]);
 			return;
 		}
+		const judgement = fundJudgement(row);
+		if (judgement) content.append(judgement);
 		if (publicHost) content.append(publicHost);
 		// One visible reader entrance. Original story links remain compatible;
 		// their complete material is also embedded in the unified reader below.

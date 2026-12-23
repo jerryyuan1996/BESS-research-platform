@@ -1,6 +1,6 @@
 export default {
   "marketId": "gb",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-22",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -11,8 +11,8 @@ export default {
     "存量电池已成规模，并网排队拥挤"
   ],
   "headline": [
-    "A battery’s grid connection determines which British power shortages it can serve",
-    "英国储能能否在缺电时送出电，取决于站点位置和并网权"
+    "The UK has paused Gate 2 Phase 2 offers. Distinguish existing rights from offers still to be issued.",
+    "英国暂停 Gate 2 第二阶段要约，区分已有并网权和仍待发出的要约。"
   ],
   "summary": [
     "Scottish wind serves demand farther south. In windy hours the B6 boundary can limit exports into England. On 24 November 2026, constraints across Great Britain kept about 6.9 GW out of the available margin. An importing area can be short even with ample national supply. Batteries north of a bottleneck can absorb wind, while those south can support load. Ofgem counted 7 GW operating in September and 83 GW in the prioritised connection queue, much of it still to be delivered.",
@@ -53,6 +53,21 @@ export default {
     }
   ],
   "facts": [
+    {
+      "id": "gate2",
+      "kind": "rule",
+      "text": [
+        "The UK requested a pause on preparing and issuing Gate 2 Phase 2 offers. Phase 1 offers remain unaffected, including dates after 2030.",
+        "英国要求暂停编制和发出 Gate 2 第二阶段要约。第一阶段要约不受影响，包括约定在 2030 年后接网的项目。"
+      ],
+      "period": [
+        "18 December 2026",
+        "2026 年 12 月 18 日"
+      ],
+      "sourceIds": [
+        "gate2"
+      ]
+    },
     {
       "id": "queue",
       "kind": "pipeline",
@@ -224,6 +239,19 @@ export default {
     }
   ],
   "sources": {
+    "gate2": {
+      "publisher": "UK Government",
+      "title": "Gate 2 Phase 2 reset",
+      "url": "https://www.gov.uk/government/publications/open-letter-on-connections-reform-gate-2-phase-2-reset",
+      "publishedOn": "2026-12-18",
+      "checkedOn": "2026-12-22",
+      "locator": "Details, paragraphs 1–2",
+      "access": "full-text",
+      "scope": [
+        "The UK requested a pause on preparing and issuing Gate 2 Phase 2 offers. Phase 1 offers remain unaffected, including dates after 2030.",
+        "英国要求暂停编制和发出 Gate 2 第二阶段要约。第一阶段要约不受影响，包括约定在 2030 年后接网的项目。"
+      ]
+    },
     "queue": {
       "publisher": "Ofgem",
       "title": "Ofgem moves to free up grid capacity by tackling excess battery projects",

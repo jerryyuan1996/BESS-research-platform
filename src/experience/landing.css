@@ -307,7 +307,7 @@ html[data-atlas] body {
 }
 .landing-hero {
 	--cn: 'Noto Sans SC', 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
-	--bar: clamp(193px, 22dvh, 244px);
+	--bar: clamp(228px, 25dvh, 266px);
 	font:
 		400 14px/1.55 'Segoe UI',
 		var(--cn);
@@ -762,7 +762,7 @@ html[data-atlas] body {
 }
 .fund-check-body {
 	display: grid;
-	grid-template-columns: 34% 1fr;
+	grid-template-columns: minmax(0, 41%) minmax(0, 1fr);
 	align-items: center;
 	gap: 2%;
 	margin-top: clamp(10px, 1.6dvh, 24px);
@@ -788,17 +788,35 @@ html[data-atlas] body {
 .landing-hero:not(.is-focused) .fund-name::after {
 	content: '↗';
 }
+.focus-interest {
+	font-size: clamp(12px, 1vw, 16px);
+	color: #c4dafa;
+	white-space: nowrap;
+}
+.focus-interest[data-level="priority"] { color: #94e2cf; }
+.focus-interest[data-level="event"] { color: #d5c6a7; }
+.landing-hero .focus-driver {
+	margin: 4px 0 7px;
+	font-size: clamp(13px, 1.07vw, 18px);
+	color: #d4dfeb;
+	line-height: 1.35;
+}
+.fund-identity .focus-project {
+	gap: 9px;
+	align-items: baseline;
+	font-size: clamp(12px, 0.92vw, 15px);
+	line-height: 1.4;
+}
 .focus-call {
-	font-size: var(--fs-xs);
-	padding-left: 14px;
-	border-left: 1px solid #ffffff42;
-	color: #a1acb9;
+	color: #c6cfd9;
 	white-space: nowrap;
 }
 .landing-hero .fund-design {
-	font-size: clamp(12px, 0.96vw, 16px);
-	line-height: 1.45;
-	margin: 9px 0 0;
+	font-size: inherit;
+	line-height: inherit;
+	border-left: 1px solid #ffffff42;
+	padding-left: 9px;
+	margin: 0;
 	color: var(--dim);
 }
 .fund-key {
@@ -815,6 +833,7 @@ html[data-atlas] body {
 	font-size: clamp(12px, 0.96vw, 16px);
 	color: #a1acb9;
 }
+.fund-key b.no-irr {font-size: clamp(14px, 1.35vw, 22px);}
 .fund-key b {
 	font-weight: var(--fw-light);
 	font-size: clamp(25px, 2.42vw, 48px);
@@ -824,7 +843,7 @@ html[data-atlas] body {
 /* Each replacement reveals the new market and its actual values in order.
    The controls, columns and dividers stay put during a change. */
 @media (prefers-reduced-motion: no-preference) {
-	.fund-check.has-transition :is(.fund-name strong, .focus-call span, .fund-design span, .focus-position span, .fund-key b, .orbit-unpriced) {
+	.fund-check.has-transition :is(.fund-name strong, .focus-interest span, .focus-driver span, .focus-call span, .fund-design span, .focus-position span, .fund-key b, .orbit-unpriced) {
 		display: block;
 		animation: orbit-focus-in 480ms cubic-bezier(.2, .72, .25, 1) backwards;
 	}
@@ -974,13 +993,18 @@ html[data-atlas] body {
 		margin-right: 3px;
 	}
 }
+@media (min-width: 901px) and (max-width: 1050px) {
+	.landing-hero { --bar: 254px; }
+	.fund-key > div { padding-left: 12px; }
+	.fund-name strong { font-size: var(--fs-md); }
+}
 @media (max-width: 900px) {
 	html[data-atlas] {
 		--gutter: 5vw;
 		--mast: 60px;
 	}
 	.landing-hero {
-		--bar: 252px;
+		--bar: 298px;
 		height: max(837px, 100svh);
 	}
 	.orbit-title {
@@ -1082,10 +1106,15 @@ html[data-atlas] body {
 		padding-right: 15px;
 	}
 	.fund-check-body {
-		grid-template-columns: 1fr;
-		gap: 16px;
-		margin: 9px 0 0;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 10px;
+		margin: 6px 0 0;
 	}
+	.fund-identity > div { gap: 9px; }
+	.fund-identity .focus-project { font-size: var(--fs-xs); }
+	.landing-hero .focus-driver { margin: 3px 0 5px; }
+	.fund-name { gap: 5px; min-width: 0; }
+	.fund-name strong { font-size: clamp(15px, 4.3vw, 19px); }
 	.fund-check-header {
 		font-size: var(--fs-xs);
 	}

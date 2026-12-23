@@ -221,29 +221,29 @@
         "持有已签署招标中标合同的在运资产，且买入价格须达到回报门槛"
       ],
       "reviewBy": "2027-03-31",
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
       "play": "nem-ltda-4h",
       "because": [
         {
           "dimension": "assetReturn",
           "text": [
-            "At build cost the reference project only just clears a fund's yields, a thin margin that rests on assumed CIS terms, and it falls short of the fund's target.",
-            "按建设成本测算，参考项目仅勉强达到基金收益率要求，利润空间很薄且依赖于假设的CIS条款，达不到基金目标回报。"
+            "A new build falls short on illustrative support terms. Price operating assets against the actual top-up and repayment provisions.",
+            "假设支持条款下，新建回报不足。取得在运站的实际补差和返还条款后再核收购价。"
           ]
         },
         {
           "dimension": "revenueCertainty",
           "text": [
-            "A tender award secures most of a project's revenue for fifteen years, for the projects that win one.",
-            "招标中标可为项目锁定十五年的大部分收入，但仅限于中标项目。"
+            "Price an operating site on its actual support contract, eligible revenue, top-ups, repayments and remaining term.",
+            "按在运站的实际支持合同、合格收入、补差、返还及剩余年限定价。"
           ]
         },
         {
           "dimension": "exitLiquidity",
           "text": [
-            "Operating assets and platforms change hands regularly.",
-            "在运资产与平台交易频繁。"
+            "Price a sale using the remaining support, repayment provisions and buyer eligibility. Confirm assignment consent before assuming resale proceeds.",
+            "出售估值取决于支持余期、返还条款和买方资格。先核实转让同意，再计入出售所得。"
           ]
         }
       ],
@@ -255,11 +255,11 @@
         "nem-successor-scheme-first-round"
       ],
       "author": "analyst",
-      "asOf": "2026-10-31",
+      "asOf": "2026-12-22",
       "lockedUntil": null,
       "scoreNote": [
-        "The call stays at Opportunistic on the analyst's ruling of 16 October, which holds it there until the research gate on the NEM seeds closes. The score rose on 17 October because capex was rebuilt on the supplier quotation (A$1.54m → A$1.25m/MW before the sponsor position), which raised the hold return; the merchant and award seeds the gate questions are unchanged.",
-        "依据分析师10月16日的裁定，在NEM种子参数的研究关卡关闭前维持“择机”判断。评分于10月17日上升，原因是资本开支按供应商报价重建（未计发起人采购优势前由A$154万降至A$125万/MW），持有期回报随之上升；研究关卡所质疑的市场化与中标收入种子未变。"
+        "A new build falls short on illustrative support terms. Price operating assets against the actual top-up and repayment provisions.",
+        "假设支持条款下，新建回报不足。取得在运站的实际补差和返还条款后再核收购价。"
       ]
     },
     "foreignFirstTimer": {

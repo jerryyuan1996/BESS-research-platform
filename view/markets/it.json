@@ -215,22 +215,22 @@
         "已持有早先容量授标合同且条款已核验的RTB资产"
       ],
       "reviewBy": "2027-03-31",
-      "call": "enter-now",
+      "call": "opportunistic",
       "route": "ready-to-build",
       "play": "it-cap-4h",
       "because": [
         {
           "dimension": "assetReturn",
           "text": [
-            "The legacy capacity design remains worth screening only against an asset’s verified awarded terms and entry price.",
-            "旧批次容量设计仅在资产的实际授标条款及进入价格核实后，才值得继续筛选。"
+            "Price only transferable legacy capacity awards with feasible delivery. Test unawarded builds and MACSE separately.",
+            "只为可转让、能按期交付的旧容量合同定价。普通新建按无授标复算，MACSE 单独比较。"
           ]
         },
         {
           "dimension": "revenueCertainty",
           "text": [
-            "A capacity-market contract secures a fifth of revenue for fifteen years.",
-            "容量市场合同可锁定五分之一的收入，期限十五年。"
+            "Confirm credited MW, delivery and transfer consent before valuing the legacy award. Run new sites without it.",
+            "核实计费容量、交付进度和转让同意。普通新建按无授标另算。"
           ]
         }
       ],
@@ -243,8 +243,12 @@
         "it-first-toll-price"
       ],
       "author": "analyst",
-      "asOf": "2026-11-01",
-      "lockedUntil": null
+      "asOf": "2026-12-22",
+      "lockedUntil": null,
+      "scoreNote": [
+        "Price only transferable legacy capacity awards with feasible delivery. Test unawarded builds and MACSE separately.",
+        "只为可转让、能按期交付的旧容量合同定价。普通新建按无授标复算，MACSE 单独比较。"
+      ]
     },
     "foreignFirstTimer": {
       "archetype": "foreignFirstTimer",
@@ -434,16 +438,16 @@
         "MACSE按每MWh年付费，以时移权利换取合同付款。将更长设计视为可投资之前，应核实中标功率及新增能量段成本。"
       ],
       "action": {
+        "due": null,
         "text": [
-          "Get an EPC price for a marginal MWh on a shared power block before the second auction; the MACSE design pays only well below the €220/kWh turnkey figure.",
-          "在第二轮拍卖前向EPC询价共享功率模块上的边际MWh；只有远低于每kWh 220欧元的交钥匙价格，MACSE设计才划算。"
-        ],
-        "due": "2026-11-24"
+          "Verify awarded energy, marginal capital cost and dispatch rights for this MACSE round.",
+          "核实对应批次的中标电量、边际造价与调度权。"
+        ]
       },
       "calls": {
         "infraFund": {
           "archetype": "infraFund",
-          "call": "opportunistic",
+          "call": "wait",
           "route": "ready-to-build",
           "where": null,
           "because": [
@@ -471,12 +475,16 @@
           ],
           "reviewBy": "2027-03-31",
           "author": "analyst",
-          "asOf": "2026-10-16",
-          "lockedUntil": null
+          "asOf": "2026-12-22",
+          "lockedUntil": null,
+          "scoreNote": [
+            "Contract duration alone cannot offset the reference energy cost. Verify the awarded block and its actual price.",
+            "合同期限不足以弥补参考造价。核实中标电量及对应项目造价。"
+          ]
         }
       },
       "author": "analyst",
-      "asOf": "2026-10-16",
+      "asOf": "2026-12-22",
       "lockedUntil": null
     }
   }

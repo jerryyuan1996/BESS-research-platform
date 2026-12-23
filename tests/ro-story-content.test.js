@@ -134,7 +134,7 @@ test('thirteen shots, six chapters, one marker each and a valid story', () => {
   assert.equal(story.opening.id, 'ro-00');
   assert.equal(story.playRef, row.play.id);
   assert.equal(isStale(composed, row), false);
-  assert.equal(story.reviewedAgainst.on, '2026-11-02');
+  assert.equal(story.reviewedAgainst.on, '2026-12-22');
   assert.equal(story.reviewedAgainst.hours, row.play.hours);
   assert.equal(story.reviewedAgainst.call, row.call);
   for (const shot of shots){

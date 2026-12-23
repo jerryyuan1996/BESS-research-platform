@@ -237,29 +237,29 @@
     },
     "infraFund": {
       "archetype": "infraFund",
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
       "where": null,
       "because": [
         {
-          "dimension": "debtAvailability",
+          "dimension": "assetReturn",
           "text": [
-            "Lenders finance storage here more readily than anywhere else in Europe.",
-            "这里的贷款人比欧洲其他任何地方都更愿意为储能融资。"
-          ]
-        },
-        {
-          "dimension": "exitLiquidity",
-          "text": [
-            "Operating assets and platforms change hands.",
-            "在运资产和平台有实际交易。"
+            "The assumed toll and capacity fees fall short. Check the connection phase and price operating sites on remaining contracted cash flows.",
+            "假设租赁与容量费合计仍不足。分清并网批次，按在运站合同余期和可取得的实际租金估值。"
           ]
         },
         {
           "dimension": "revenueCertainty",
           "text": [
-            "Little revenue is secured in the reference case, so only assets that carry a toll.",
-            "参考情景下锁定的收入很少，因此只做带租赁合同的资产。"
+            "Check the offer phase, energisation date and who retains capacity fees before pricing an operating toll.",
+            "先核并网要约批次、送电日期和容量费归属，再按在运站剩余租期定价。"
+          ]
+        },
+        {
+          "dimension": "exitLiquidity",
+          "text": [
+            "An operating buyer needs the remaining lease and transferable grid rights. A comparable project closing does not establish the resale price.",
+            "在运买方还要核实租约余期和并网权转让。可比项目完成融资不能确定本项目的退出价格。"
           ]
         }
       ],
@@ -272,12 +272,12 @@
       ],
       "reviewBy": "2027-03-31",
       "author": "analyst",
-      "asOf": "2026-10-31",
+      "asOf": "2026-12-22",
       "lockedUntil": null,
       "play": "gb-toll-4h",
       "scoreNote": [
-        "The score rose with the asset-return rank, which moved only because Japan fell below Great Britain on 2026-10-16. Nothing in Great Britain changed: the toll 4h play still loses value at a fund's yields, so the call stays Opportunistic.",
-        "评分随资产回报排名上升，而排名变动仅因日本于2026-10-16降至英国之下。英国本身并无变化：按基金收益率，租赁4小时方案仍然损失价值，因此结论维持“择机”。"
+        "The assumed toll and capacity fees fall short. Check the connection phase and price operating sites on remaining contracted cash flows.",
+        "假设租赁与容量费合计仍不足。分清并网批次，按在运站合同余期和可取得的实际租金估值。"
       ]
     },
     "foreignFirstTimer": {

@@ -16,10 +16,9 @@ export const story = {
   "reviewedAgainst": {
     "playRef": "caiso-cap-4h",
     "hours": 4,
-    "call": "opportunistic",
+    "call": "wait",
     "lens": "infraFund",
-    "on": "2026-11-02",
-    "commit": "474766e07ff78a20a57e0a999a3da05c0a62dbf3"
+    "on": "2026-12-22"
   },
   "tokens": [
     "call",

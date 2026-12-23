@@ -245,22 +245,22 @@
         "持有资源充裕度合同的在运资产，且买入价格须达到回报门槛"
       ],
       "reviewBy": "2027-03-31",
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
       "play": "caiso-cap-4h",
       "because": [
         {
           "dimension": "assetReturn",
           "text": [
-            "At build cost the reference project falls short of a fund's target.",
-            "按建设成本测算，参考项目达不到基金的目标回报。"
+            "Verify monthly deliverability and deductions. Reprice a contracted operating asset using its remaining term and the seller’s price.",
+            "按月核实可交付容量和扣款。对已签约在运站，以合同余期和卖方报价另算股权回报。"
           ]
         },
         {
           "dimension": "revenueCertainty",
           "text": [
-            "A resource adequacy contract secures most revenue for ten years, for a project that holds one.",
-            "资源充裕度合同可在十年内锁定大部分收入，但前提是项目已持有该合同。"
+            "Check monthly qualifying MW, local deliverability, availability penalties and trading rights before bidding for an operating asset.",
+            "收购在运站前，逐月核实认可容量、本地交付能力、扣款和交易权。"
           ]
         }
       ],
@@ -272,11 +272,11 @@
         "caiso-storage-capacity-foldback"
       ],
       "author": "analyst",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-22",
       "lockedUntil": null,
       "scoreNote": [
-        "The call stays at Opportunistic on the analyst's ruling of 16 October, which holds it there until the research gate on CAISO's seeds closes. The score reads one band higher since the asset-return grade moved to the investment model on 16 November 2026; CAISO's own inputs did not change.",
-        "根据分析师10月16日的裁定，在CAISO种子数据的研究关口关闭之前，结论维持“机会型”。自2026年11月16日资产回报评级改按投资模型计算后，评分高出一档；CAISO自身输入未变。"
+        "Verify monthly deliverability and deductions. Reprice a contracted operating asset using its remaining term and the seller’s price.",
+        "按月核实可交付容量和扣款。对已签约在运站，以合同余期和卖方报价另算股权回报。"
       ]
     },
     "foreignFirstTimer": {

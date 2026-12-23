@@ -21,12 +21,14 @@ test('Situational qualifier uses all-equity target, then a supported positive pr
   assert.equal(meetsTarget(example(.05),'levered'),true,'matrix toggle uses its own target');
   assert.equal(returnPosition(example(.05)),'below','debt cannot clear the all-equity qualifier');
 });
-test('fund Situational groups reflect the approved Polish grant Watch',()=>{
+test('fund reference calls and separately priced operating paths have independent evidence',()=>{
   const groups=key=>opportunities('infraFund').filter(r=>situationalQualifier(r)===key).map(r=>r.id).sort();
-  assert.deepEqual(groups('clears'),['fi','wa']);
-  assert.deepEqual(groups('price'),['caiso','gb','jp_hokkaido','jp_kyushu','jp_tokyo','nem','ro']);
+  assert.deepEqual(groups('clears'),['fi','it','wa']);
+  assert.deepEqual(groups('price'),[]);
+  assert.deepEqual(opportunities('infraFund').filter(r=>r.investment?.operatingPurchase && r.call==='wait').map(r=>r.id).sort(),
+    ['caiso','gb','jp_hokkaido','jp_kyushu','jp_tokyo','nem','ro']);
   /* ERCOT left the Situational group on 16 November 2026: the fund call is Pass. */
-  assert.deepEqual(groups('below'),['de','gr','nl']);
+  assert.deepEqual(groups('below'),[]);
   assert.equal(opportunities('infraFund').find(r=>r.id==='pl').call,'wait');
   const rows=opportunities('infraFund');
   assert.equal(rows.find(r=>r.id==='ercot').call,'avoid');
