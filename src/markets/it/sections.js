@@ -77,8 +77,8 @@ SEC_B.home = function (){
          ['A MACSE-contracted system cannot simultaneously hold a capacity market nomination','已签MACSE合同的系统不能同时持有容量市场申报'],
          ['Adding the two lines overstates Italy by about ' + fmtC(31490) + '/MW/yr. They are alternatives.','将两项收入相加会使意大利被高估约每MW每年' + fmtC(31490) + '。二者为替代关系。']],
         [{b:['Terna zoned the procurement, not just the price','Terna对采购而非仅对价格进行了分区']},
-         ['Requirement set at zero for the North and Centre-North; Sicily cleared 30% above Sud e Calabria for the same product',
-          '北部与中北部需求设为零；西西里同一产品出清价较南部及卡拉布里亚高30%'],
+         ['The North and Centre-North had no first-round requirement. Sicily’s 30% premium over the South and Calabria reversed in round two.',
+          '北部与中北部首轮没有采购需求。西西里首轮较南部及卡拉布里亚高约 30%，第二轮已经落后。'],
          ['Zone eligibility is a hard line. Confirm it before anything else in the model matters.','区域资格是硬性界线。在模型中其他任何事项之前，须先确认。']],
         [{b:['The cost side is the weak side','成本侧是薄弱环节']},
          ['Capex evidence spans a factor of ' + O.capexSpreadX + '; no toll price disclosed in three announced deals; no Italian fixed opex published at all',
@@ -113,9 +113,9 @@ SEC_B.story = function (){
     { t:'card', title:['Six bidding zones, and what each one offers a battery','六个报价区，及其对储能的意义'], badges:['official'], blocks:[
       { t:'table', head:[['Zone','区域'],['What it means for a project','对项目的意义']],
         rows: M.regions.map(r => [{b:r.n}, r.note]) },
-      { t:'why', text:['Zone eligibility is a hard line in Italy, not a gradient. A project in Nord and a project in Sicilia are not the same asset with different prices — they have different route sets. The northern developer has the capacity market or a bilateral toll and nothing else; the Sicilian developer has all four, and the one it is most likely to win cleared 30% above the southern mainland. Confirm which side of that line a site sits on before any other diligence, because it determines which of the four models on this platform even applies.',
-        '在意大利，区域资格是一条硬性界线而非渐变。位于北部与位于西西里的项目并非价格不同的同一类资产 — 它们的可选路径集合本就不同。北部开发商只有容量市场或双边租赁，别无他选；西西里开发商则拥有全部四条路径，且其最可能中标的一条出清价较南部大陆高出30%。在任何其他尽调之前，应先确认场址位于该界线哪一侧，因为这决定了本平台四个模型中哪一个才适用。'],
-        sig:['Different zones are different route sets, not different prices','不同区域意味着不同的路径集合，而非不同的价格'] },
+      { t:'why', text:['MACSE eligibility follows the zonal requirement. Sicily could enter both rounds, but in round two its weighted premium slipped below the South and Calabria.',
+        'MACSE 按分区需求确定可投标范围。西西里两轮都能参与，但第二轮的中标均价已低于南部及卡拉布里亚。'],
+        sig:['Zonal demand sets eligibility. Competition sets the price.','分区需求决定准入，竞争决定价格'] },
     ] },
   ] };
 };
@@ -141,7 +141,7 @@ SEC_B.capacity = function (){
       ] },
       { t:'table', head:[['Zone','区域'],['Clearing price','出清价格'],['Four-hour equivalent','四小时等值'],['Read','解读']], rows:[
         [{b:['Sicilia','西西里']}, '€' + fmtN(O.macseSici) + '/MWh/yr', kMW(Math.round(O.macseSici * 4 / 1000)) + '/MW/yr',
-         {chip:'good', text:['Highest of any zone — ~30% above the southern mainland','各区域最高 — 较南部大陆高约30%']}],
+         {chip:'good', text:['2028 delivery, highest weighted price in round one','2028 年交付，首轮加权均价最高']}],
         [{b:['Sardegna','撒丁岛']}, '€' + fmtN(O.macseSard) + '/MWh/yr', kMW(Math.round(O.macseSard * 4 / 1000)) + '/MW/yr',
          {chip:'good', text:['Second highest; island system with deep MSD','第二高；孤岛系统，辅助服务市场深度较大']}],
         [{b:['Sud e Calabria','南部与卡拉布里亚']}, '€' + fmtN(O.macseSud) + '/MWh/yr', kMW(Math.round(O.macseSud * 4 / 1000)) + '/MW/yr',
@@ -320,9 +320,9 @@ SEC_B.services = function (){
         { l:['National fleet, 2030 high case','全国装机，2030年高情景'], v:O.fleet2030GWhi + '<small> GW</small>',
           d:['from ' + O.fleet2025GW + ' GW today', '当前为' + O.fleet2025GW + 'GW'], b:['model'] },
       ] },
-      { t:'why', text:['The Sicilian MSD premium and the Sicilian MACSE premium point the same way, which is the useful part: the zone that clears highest in the TSO\'s procurement is also the zone where up-regulation prices highest in the daily market. That coherence is why this platform treats the zonal MACSE spread as a defensible proxy for constraint value on the grid tab. It is still a proxy — Terna does not publish curtailment volumes — but it is one that two independent price series agree on.',
-        '西西里的辅助服务溢价与MACSE溢价指向一致，这正是有价值之处：在电网运营商采购中出清价最高的区域，也是日常市场中上调服务价格最高的区域。这种一致性正是本平台在电网页将MACSE分区价差视为约束价值可靠代理指标的原因。它仍然只是代理指标 — Terna不公布限电量 — 但这是一个获得两组独立价格序列相互印证的代理指标。'],
-        sig:['Two independent price series, same zone on top','两组独立价格序列，指向同一最高区域'] },
+      { t:'why', text:['Sicily led the first MACSE round and had high up-regulation prices in early 2025. The second round changed the procurement ranking. I would value local balancing from actual dispatch and MACSE from the contract.',
+        '2025 年初西西里上调服务价格较高，首轮 MACSE 也拿到最高均价。第二轮采购排名已经反转。辅助服务按当地实际调用估值，MACSE 按合同估值。'],
+        sig:['Balancing and procurement prices can diverge','辅助服务价格和采购年费会分化'] },
     ] },
   ] };
 };

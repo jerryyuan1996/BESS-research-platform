@@ -114,8 +114,8 @@ export const CA_ON_GRID_MAP = {
       kicker: ['Locational prices and the first big batteries', '节点电价与首批大型储能'],
       thesis: ['A day-ahead market with locational prices since May 2025, two 250 MW four-hour plants operating, and LT2 window 1 awarded to three eight-hour batteries.',
                '自2025年5月起实行含节点电价的日前市场，两座250MW四小时电站在运，LT2窗口1授予三个八小时储能项目。'],
-      implication: ['Spreads widened by about half on the same months of 2024, and location now moves trading by about a tenth.',
-                    '与2024年同期相比价差扩大约一半，区位目前对交易收入的影响约为十分之一。'],
+      implication: ['Twenty-year contracts drew intense competition. I would pay for a location where a battery can defer a grid upgrade and still deliver through a long peak.',
+                    '二十年合同引来激烈竞争。我愿意为能替代当地扩网、又能在长时间高峰持续送电的站点付溢价。'],
     },
     future: {
       label: ['Contracted · 2030–32', '已签约 · 2030–32'],

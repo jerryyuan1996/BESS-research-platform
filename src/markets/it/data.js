@@ -176,7 +176,7 @@ const M = {
     { id: 'Sud e Calabria',  n: ['Sud e Calabria', '南部与卡拉布里亚'],
       note: ['First-round low of €12,146/MWh-year. The 2029 auction raised the area ceiling from 7 to 11.5 GWh', '首轮出清价最低，为12,146欧元/MWh年。2029年交付批次的该区上限由7 GWh升至11.5 GWh'] },
     { id: 'Sicilia',         n: ['Sicilia', '西西里'],
-      note: ['Highest MACSE clear at €15,846/MWh/yr — a 30% premium over the southern mainland', 'MACSE出清价最高，每MWh每年€15,846 — 较南部大陆溢价30%'] },
+      note: ['Sicily led MACSE for 2028 at €15,846/MWh-year. For 2029 its weighted price fell to €11,467 versus €11,575 in the South and Calabria.', '西西里在 2028 年交付的首轮 MACSE 中均价最高，每 MWh 年付 15,846 欧元。2029 年交付批次降至 11,467 欧元，低于南部及卡拉布里亚的 11,575 欧元。'] },
     { id: 'Sardegna',        n: ['Sardegna', '撒丁岛'],
       note: ['≈800 MW of the national 1.9 GW fleet; balancing is ≈20% of revenue', '约占全国1.9GW装机中的800MW；平衡服务约占收入20%'] },
   ],

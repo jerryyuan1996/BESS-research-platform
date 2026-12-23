@@ -218,8 +218,8 @@ export const comparison = {
   narrative: {
     archetype: ['50 MW · 4h · merchant', '50MW · 4小时 · 市场化'],
     thesis: [
-      'A solar spread: midday prices collapse and evenings hold, so a four-hour battery earned €111k/MW on 2025 day-ahead prices and 2026 is running 43% higher. Spain\'s own fleet is under 0.2 GW, so its build takes only 7% off by 2028. The capacity market is law with its first auction expected in Q1 2027 — the upside, not the case.',
-      '光伏价差市场：午间电价崩落而晚间坚挺，四小时储能按2025年日前电价每MW收入11.1万欧元，2026年至今高出43%。西班牙自身储能不足0.2GW，到2028年其建设仅使价值下降7%。容量市场已立法，首次拍卖预计于2027年一季度举行 — 属上行空间而非基本情景。',
+      'A perfect-foresight replay of 2025 day-ahead prices yields about €111k/MW for a four-hour battery. As funded projects absorb midday solar, I favour solar sites able to add storage on an existing connection. The standalone case relies on trading, with no grant or capacity fee.',
+      '按 2025 年日前价格做完全预见回放，四小时电池全年每 MW 可得约 11.1 万欧元。获补助项目投运后会争抢午间光伏，我更看好能用既有接入点快速配储的光伏电站。独立站参考测算只计交易收入，不计补助和容量费。',
     ],
     /* PINALM's grant-backed 2.2 GW against the 193 MW REE counted in April
        2026. The 7.6 GW in permitting would read about 40×. */

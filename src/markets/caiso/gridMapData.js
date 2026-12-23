@@ -27,7 +27,9 @@ import boundary from './ca-boundary.json' with { type:'json' };
 const URL = {
   nqc: 'https://www.caiso.com/notices/2026-net-qualifying-capacity-values-for-resource-adequacy-resources',
   sod: 'https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-power-procurement/resource-adequacy-homepage',
-  storage: 'https://www.caiso.com/documents/2024-special-report-on-battery-storage-may-29-2025.pdf',
+  storage: 'https://www.caiso.com/documents/2025-special-report-on-battery-storage-oct-28-2026.pdf',
+  rule: 'https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M610/K575/610575803.PDF',
+  statistics: 'https://www.caiso.com/documents/key-statistics-oct-2026.pdf',
   summer: 'https://www.caiso.com/documents/2026-summer-loads-and-resources-assessment.pdf',
   atlas: 'https://github.com/nvkelso/natural-earth-vector',
 };
@@ -61,12 +63,12 @@ const points = [
 
   /* ---- generation ------------------------------------------------------- */
   point('centralvalley', ['Central Valley — ZP26', '中央谷地 — ZP26'], [-119.40, 36.20], 'generation', ['Utility-scale solar', '公用事业级光伏'], ['current','future'],
-    ['Where much of the solar that creates the midday trough is sited. Prices here go toward and through zero for several hours a day, which is what a battery charges into.',
-     '造就午间低谷的大量光伏位于此。此处电价每日有数小时趋近并跌破零，正是储能充电的时段。'],
-    ['The trough is a policy artefact rather than a weather one, so it does not go away — the solar that creates it is not being removed. What compresses it is other batteries, and the queue is what limits how fast they arrive.',
-     '该低谷是政策的产物而非天气的产物，因此不会消失 — 造就它的光伏不会被移除。压缩它的是其他储能，而排队限制了它们到位的速度。'],
+    ['Central Valley solar output can depress midday prices. A battery can use those hours if its connection permits charging.',
+     '中央谷地光伏出力会压低午间电价。能否利用这些时段补电，取决于本站取电权。'],
+    ['As batteries crowd the same hours, the ability to refill before each local summer peak becomes more valuable.',
+     '电池争抢相同的低价时段后，能在连续几个夏日晚峰前补足电的站点更值钱。'],
     'CAISO Special Report on Battery Storage', URL.storage,
-    { operatingCapacity:['CAISO battery fleet 16.7 GW in the July 2026 reliability outlook','2026年7月可靠性展望显示CAISO储能机组为16.7GW'] }),
+    { operatingCapacity:['CAISO battery capacity on 31 October 2026 was 17,285 MW','截至 2026 年 10 月 31 日，CAISO 电池装机为 17,285 MW'] }),
 
   point('desertsouth', ['Desert Southwest — Riverside and Imperial', '西南沙漠区 — 里弗赛德与因皮里尔'], [-116.20, 33.60], 'generation', ['Solar and storage cluster', '光伏与储能集群'], ['current','future'],
     ['Where much of the CAISO storage fleet has been built, alongside the solar it charges from, and inside reach of the Los Angeles basin local capacity area.',
@@ -77,18 +79,18 @@ const points = [
     { operatingCapacity:['The densest storage cluster in the balancing authority','该平衡区内储能最密集的集群'] }),
 
   /* ---- the framework and the queue, as places --------------------------- */
-  point('nqc', ['Four-hour NQC test — state-wide', '四小时净合格容量测试 — 全州'], [-120.20, 35.40], 'node', ['Accreditation rule', '核证规则'], ['current','future'],
-    ['The CPUC determines net qualifying capacity from tested sustained output over four hours, and gives no additional credit for longer duration. This is the rule that makes four hours a ceiling in California rather than a floor.',
-     'CPUC依据四小时持续出力测试结果确定净合格容量，更长时长不予额外计入。正是该规则使四小时在加州构成上限而非下限。'],
-    ['Drawn as a point for a system-wide rule. D.26-07-008 changes storage qualifying capacity from the 2027 RA year and adds longer-duration slice-of-day treatment; the reference model’s four-hour ceiling must not be treated as permanent contract protection.',
-     '以点表示全系统规则。第D.26-07-008号决定自2027容量充裕度年度起调整储能合格容量，并增加长时储能的分时段处理；参考模型的四小时上限不得视作永久合同保障。'],
-    'CAISO 2026 NQC values', URL.nqc),
+  point('nqc', ['Capacity accreditation and hourly delivery', '容量认定与逐小时交付'], [-120.20, 35.40], 'node', ['Accreditation rule', '核证规则'], ['current','future'],
+    ['From the 2027 RA year, CPUC Decision D.26-07-008 lets buyers show storage capable of at least eight consecutive hours at full power across all 24 hourly slices within its limits.',
+     '从 2027 容量年度起，按 CPUC 第 D.26-07-008 号决定，能以满功率连续放电至少八小时的储能可按实际能力在全天 24 个时段申报。'],
+    ['The reference case holds the payment flat above four hours. Price extra duration on the hours the buyer pays for, with the required charging energy and local delivery constraints.',
+     '参考项目在四小时以上保持同一容量费。给更长时长定价时，逐小时核对买方付费范围、补电要求和当地送出条件。'],
+    'CPUC D.26-07-008, orders 9–10', URL.rule),
 
   point('queue', ['Interconnection queue — ~500 GW', '并网排队 — 约500GW'], [-120.90, 39.40], 'node', ['Access constraint', '准入约束'], ['future'],
-    ['Roughly 500 GW of generation and storage sits in the CAISO interconnection queue, with batteries about 46% of it, against an operating battery fleet of 16.7 GW.',
-     'CAISO并网排队中的发电与储能项目约500GW，其中储能约占46%，而在运储能机组为16.7GW。'],
-    ['Interconnection has overtaken technology cost as the binding constraint on deployment here. For a developer that is the obstacle; for an incumbent it is what protects the Resource Adequacy price.',
-     '在此处，并网已取代技术成本成为建设的约束性瓶颈。对开发方而言这是障碍；对在运方而言，它正是保护容量充裕度价格的因素。'],
+    ['The summer assessment put generation and storage applications at about 500 GW. Batteries made up about 46% of the queue.',
+     '按夏季评估口径，发电及储能排队规模约 500 GW，电池约占 46%。'],
+    ['For an operating site, the relevant competitors are projects that can deliver in the same local area by the same summer.',
+     '给在运站估值，重点看同一个夏季有多少新项目能向同一受限地区送电。'],
     'CAISO Summer Loads and Resources Assessment', URL.summer,
     { layer:'plan', planClass:'process', planClassLabel:['Process reform, ongoing','流程改革，持续进行'], planYear:null,
       planStatus:['Ongoing reform with no published completion date','持续进行中的改革，无公布的完成日期'],
@@ -100,11 +102,11 @@ const routes = [
     coords:[[-119.40, 36.20], [-118.90, 35.20], [-118.24, 34.05]],
     periods:['current','future'], source:'CAISO Special Report on Battery Storage', sourceUrl:URL.storage,
     endpoints:['Central Valley – Los Angeles basin','中央谷地 — 洛杉矶盆地'],
-    note:['Utility-scale solar in the Central Valley and the desert south serving coastal load, producing a midday trough deep enough that prices go negative for hours a day.',
-          '中央谷地与南部沙漠的公用事业级光伏为沿海负荷供电，形成足够深的午间低谷，使电价每日有数小时为负。'],
-    investor:['This is the merchant opportunity and it is durable, because it is created by policy rather than weather. It is also the smaller half of the revenue — the whole merchant band on this dashboard is narrower than the reported Resource Adequacy range.',
-              '这是市场化收入的机会所在，且具有持续性，因为它由政策而非天气造就。但它同时也是收入中较小的一半 — 本看板整个市场化收入区间都窄于已报告的容量充裕度区间。'],
-    operatingCapacity:['Battery fleet 16.7 GW in the July 2026 reliability outlook','2026年7月可靠性展望显示储能机组为16.7GW'] },
+    note:['Solar generation in the Central Valley and southern deserts supplies the coast. Low midday prices can help batteries recharge before the evening ramp.',
+          '中央谷地和南部沙漠的光伏向沿海负荷送电。午间低价时段为电池在晚峰前补电提供机会。'],
+    investor:['I favour plants that can replenish their charge and meet local delivery commitments throughout a heatwave.',
+              '我更看好能在热浪持续期间每天补足电、按约向本地负荷送电的项目。'],
+    operatingCapacity:['CAISO counted 17,285 MW of batteries by 31 October 2026','截至 2026 年 10 月 31 日，CAISO 电池装机为 17,285 MW'] },
 
   { id: 'north-south', kind:'route', name:['NP15 to SP15 — two price regions, one state','NP15至SP15 — 一州之内的两个价格区'],
     coords:[[-122.20, 37.70], [-120.50, 36.50], [-118.24, 34.05]],
@@ -120,7 +122,9 @@ const routes = [
 const sourceCatalog = [
   { id:'caiso-map-nqc', owner:'CAISO', title:'Net Qualifying Capacity values for Resource Adequacy Resources', url:URL.nqc, format:'XLSX', cadence:'Annual', licence:'Publisher reuse terms', automation:'B', checkedAt:'2026-08-04' },
   { id:'caiso-map-sod', owner:'CPUC', title:'Resource Adequacy and Slice of Day framework', url:URL.sod, format:'HTML + PDF', cadence:'Annual', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-04' },
-  { id:'caiso-map-storage', owner:'CAISO', title:'Special Report on Battery Storage', url:URL.storage, format:'PDF', cadence:'Annual', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-04' },
+  { id:'caiso-map-storage', owner:'CAISO', title:'2025 Special Report on Battery Storage', url:URL.storage, format:'PDF', cadence:'Annual', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-12-23' },
+  { id:'caiso-map-rule', owner:'CPUC', title:'Decision D.26-07-008, orders 9–10', url:URL.rule, format:'PDF', cadence:'Decision', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-12-23' },
+  { id:'caiso-map-stats', owner:'CAISO', title:'Key Statistics, October 2026', url:URL.statistics, format:'PDF', cadence:'Monthly', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-12-23' },
   { id:'caiso-map-summer', owner:'CAISO', title:'Summer Loads and Resources Assessment', url:URL.summer, format:'PDF', cadence:'Annual', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-04' },
   { id:'caiso-map-boundary', owner:'Natural Earth', title:'Admin-1 states and provinces, 50m', url:URL.atlas, format:'GeoJSON', cadence:'Periodic', licence:'Public domain (Natural Earth)', automation:'B', checkedAt:'2026-08-04' },
 ];
@@ -147,14 +151,14 @@ export const CAISO_GRID_MAP = {
     current: {
       label: ['Current · 2026', '当前 · 2026'],
       kicker: ['A capacity contract with a trading option', '一份附带交易期权的容量合约'],
-      thesis: ['The fleet reached 16.7 GW and Resource Adequacy became most of the revenue — $8.77/kW-month against merchant nearer $2.5–3. Slice of Day redefined RA obligations across 24 hourly slices, and the four-hour NQC test caps duration credit.','机组规模达到16.7GW，容量充裕度成为收入主体 — 每kW每月$8.77，而市场化收入约为$2.5–3。分时段机制将容量充裕度义务按24个小时时段重新定义，四小时净合格容量测试则为时长信用设定了上限。'],
-      implication: ['Check the buyer’s credit, the contract term and how much capacity the grid can deliver. Trading spreads play a smaller role.','先核实买方的信用、合同期限，以及电网能承认多少可交付容量。电价差对项目价值的影响较小。'],
+      thesis: ['By October 2026 CAISO had 17,285 MW of batteries. Annual net market revenue for the full-year sample fell from $53/kW in 2024 to $45/kW in 2025. Bilateral resource adequacy fees are separate.','截至 2026 年 10 月，CAISO 已有 17,285 MW 电池。全年在运样本的市场净收入从 2024 年每 kW 53 美元降至 2025 年的 45 美元。双边容量费另按合同结算。'],
+      implication: ['I would pay more for a site that can earn its local capacity fee on consecutive hot days. Check delivery, recharge and deductions month by month.','我愿意为能在连续高温日保住本地容量费的站点出更高价。逐月核对其实际交付、补电和扣款。'],
     },
     future: {
       label: ['Planned · 2030s', '规划 · 2030年代'],
       kicker: ['The constraint is the queue', '约束在于排队'],
       thesis: ['Roughly 500 GW sits in the interconnection queue with batteries about 46% of it. Interconnection has overtaken technology cost as the binding constraint on deployment, and the reform has no published completion date.','并网排队量约500GW，其中储能约占46%。并网已取代技术成本成为建设的约束性瓶颈，且相关改革没有公布的完成日期。'],
-      implication: ['For a developer the queue is the obstacle; for an incumbent it is what protects the RA price. A queue position with deliverability is the scarce asset in this market.','对开发方而言排队是障碍；对在运方而言，它正是保护容量充裕度价格的因素。具备可交付性的排队位置，是本市场的稀缺资产。'],
+      implication: ['I expect the local premium to fade where new grid capacity lets competing resources serve the same evening peaks.','当输电扩容让更多电源能覆盖同一晚峰时，我预计当地容量溢价将收窄。'],
     },
   },
   layers: {

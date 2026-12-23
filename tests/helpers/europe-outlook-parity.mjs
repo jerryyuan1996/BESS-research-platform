@@ -35,6 +35,108 @@ const ureResults = {
 
 const changedFields = {
   ie: [
+    // SEM-26-080 (10 December 2026). Assert the reserve transition across
+    // the five affected sections before comparing the original fingerprints.
+    {
+      at: ["home.blocks.1.cards.2.blocks.1.items.1.l","services.blocks.1.blocks.1.items.1.l"],
+      current: ["Reserve tariff deadline","备用过渡费率截止"],
+      previous: ["Regulated-arrangements long-stop","监管安排最终截止"],
+    },
+    {
+      at: ["home.blocks.1.cards.2.blocks.1.items.1.v","services.blocks.1.blocks.1.items.1.v"],
+      current: "30 Apr 2029",
+      previous: "30 Sep 2027",
+    },
+    {
+      at: ["home.blocks.1.cards.2.blocks.1.items.1.d","services.blocks.1.blocks.1.items.1.d"],
+      current: ["or earlier DASSA launch","若日前拍卖提前启动则同步结束"],
+      previous: ["or earlier DASSA go-live","或DASSA提前上线"],
+    },
+    {
+      at: ["home.blocks.1.cards.2.blocks.1.items.2.l"],
+      current: ["Latest DASSA launch","日前拍卖最迟启动日"],
+      previous: ["DASSA target go-live","DASSA目标上线"],
+    },
+    {
+      at: ["home.blocks.1.cards.2.blocks.1.items.2.v"],
+      current: "1 May 2029",
+      previous: "2027",
+    },
+    {
+      at: ["home.blocks.1.cards.2.blocks.1.items.2.d"],
+      current: ["Reserve services move to competitive bids","相关备用服务转向竞价"],
+      previous: ["competitive day-ahead auction replaces tariffs","竞争性日前拍卖取代固定费率"],
+    },
+    {
+      at: ["home.blocks.1.cards.2.blocks.1.items.2.b.0"],
+      current: "official",
+      previous: "consult",
+    },
+    {
+      at: ["story.blocks.12.cards.0.blocks.0.items.0.yr"],
+      current: ["2026–2029","2026—2029 年"],
+      previous: ["2026–2027","2026–2027"],
+    },
+    {
+      at: ["story.blocks.12.cards.0.blocks.0.items.0.h"],
+      current: ["FASS transition","FASS 过渡"],
+      previous: ["FASS transition","FASS过渡"],
+    },
+    {
+      at: ["story.blocks.12.cards.0.blocks.0.items.0.p"],
+      current: ["Covered reserve tariffs expire when DASSA starts or by 30 Apr 2029. Short-duration plants will compete for daily awards.","相关备用费率到日前拍卖启动时结束，最晚至 2029 年 4 月 30 日。短时电站将逐日竞标。"],
+      previous: ["Administered DS3 tariffs give way to competitive procurement with a long-stop of 30 Sep 2027. Legacy short-duration assets lose their primary revenue line.","行政化DS3费率让位于竞争性采购，最终截止日为30 Sep 2027。既往短时资产失去其主要收入来源。"],
+    },
+    {
+      at: ["services.blocks.0.blocks.3.src.file"],
+      current: "SEM Committee — DASSA Go-Live and the New Gap",
+      previous: "EirGrid — Future Arrangements for System Services (FASS) / DASSA design",
+    },
+    {
+      at: ["services.blocks.0.blocks.3.src.status","data.blocks.1.blocks.0.rows.3.1"],
+      current: ["Official · Decision","官方 · 决定"],
+      previous: ["Consultation — not final policy","征询阶段 — 非最终政策"],
+    },
+    {
+      at: ["services.blocks.0.blocks.3.src.provenance.publication"],
+      current: "final",
+      previous: "consultation",
+    },
+    {
+      at: ["services.blocks.0.blocks.3.src.date","data.blocks.1.blocks.0.rows.3.2"],
+      current: "10 Dec 2026",
+      previous: "2026",
+    },
+    {
+      at: ["services.blocks.0.blocks.3.src.cy","data.blocks.1.blocks.0.rows.3.3"],
+      current: "SEM-26-080. Day-ahead auction by 1 May 2029. Designated reserve tariffs end on launch or by 30 April 2029.",
+      previous: "DASSA go-live target 2027",
+    },
+    {
+      at: ["services.blocks.0.blocks.3.src.url"],
+      current: "https://www.semcommittee.com/files/semcommittee/2026-12/SEM-26-080%20-%20Future%20Arrangements%20for%20System%20Services%20-%20DASSA%20Go-Live%20and%20the%20New%20Gap.pdf",
+      previous: "https://www.eirgrid.ie/shaping-our-electricity-future/electricity-markets",
+    },
+    {
+      at: ["grid.blocks.0.data.constraints.0.relief.scope","grid.blocks.1.data.zones.0.relief.scope"],
+      current: ["Under the 10 December decision, covered reserve tariffs end at DASSA launch or 30 April 2029, whichever comes first. DASSA must launch by 1 May 2029.","按 12 月 10 日决定，相关备用过渡费率到日前竞价启动时结束，最晚至 2029 年 4 月 30 日。日前拍卖最迟于 2029 年 5 月 1 日启动。"],
+      previous: ["Replaces the DS3 fixed tariff with competitive auctions; go-live date not set after the May 2027 target was withdrawn in June 2026 (DS3 long-stop 30 September 2027); the products are what would let fewer synchronous units run","以竞争性拍卖取代DS3固定电价；2027年5月目标已于2026年6月撤回，上线日期未定（DS3最终截止2027年9月30日）；相关产品正是可减少同步机组开机数量的关键"],
+    },
+    {
+      at: ["grid.blocks.0.data.constraints.0.relief.expected","grid.blocks.1.data.zones.0.relief.expected"],
+      current: 2029,
+      previous: 2027,
+    },
+    {
+      at: ["data.blocks.1.blocks.0.rows.3.0.b"],
+      current: ["SEM Committee — DASSA Go-Live and the New Gap","SEM Committee — DASSA Go-Live and the New Gap"],
+      previous: ["EirGrid — Future Arrangements for System Services (FASS) / DASSA design","EirGrid — Future Arrangements for System Services (FASS) / DASSA design"],
+    },
+    {
+      at: ["data.blocks.3.blocks.1.text"],
+      current: ["Official values, refreshed July 2026: T-4 capacity clearing price €150/kW de-rated/yr for DY 2028/29 with 5,942 MW de-rated awarded (verify against the current auction notice) · data centres 23% of metered electricity and 7,663 GWh in 2025 · ROI wind dispatch-down 11.3% · constraint and curtailment cost €567.0M for 2024/25, forecast €700.0M · SNSP limit 75% with a 95% policy direction · Greenlink 500 MW operational 2025 and Celtic 700 MW expected 2028 · SDP-02 live 12 Nov 2025 · December 2026 decision on transitional reserve tariffs, latest end date 30 Apr 2029. De-rating factors, service tariffs and all series are illustrative seeds pending live ingestion. Northern Ireland is inside SEM and is covered here, not in the GB dashboard.","官方数值，2026年7月刷新：交付年2028/29的T-4容量出清价€150/kW折减/年，中标折减容量5,942MW（须以现行拍卖公告核验） · 2025年数据中心占计量用电23%、7,663GWh · 爱尔兰共和国风电限发11.3% · 2024/25约束与弃电成本€567.0M，预测€700.0M · 非同步渗透率上限75%，政策方向95% · Greenlink 500MW于2025年运行，Celtic 700MW预计2028年 · SDP-02于12 Nov 2025生效 · 2026 年 12 月决定的备用费率最晚截止日为 30 Apr 2029。折减系数、服务费率及全部序列均为示例种子，待实时抓取替换。北爱尔兰属于SEM，由本看板覆盖，不在英国看板范围内。"],
+      previous: ["Official values, refreshed July 2026: T-4 capacity clearing price €150/kW de-rated/yr for DY 2028/29 with 5,942 MW de-rated awarded (verify against the current auction notice) · data centres 23% of metered electricity and 7,663 GWh in 2025 · ROI wind dispatch-down 11.3% · constraint and curtailment cost €567.0M for 2024/25, forecast €700.0M · SNSP limit 75% with a 95% policy direction · Greenlink 500 MW operational 2025 and Celtic 700 MW expected 2028 · SDP-02 live 12 Nov 2025 · DS3 regulated-arrangements long-stop 30 Sep 2027. De-rating factors, service tariffs and all series are illustrative seeds pending live ingestion. Northern Ireland is inside SEM and is covered here, not in the GB dashboard.","官方数值，2026年7月刷新：交付年2028/29的T-4容量出清价€150/kW折减/年，中标折减容量5,942MW（须以现行拍卖公告核验） · 2025年数据中心占计量用电23%、7,663GWh · 爱尔兰共和国风电限发11.3% · 2024/25约束与弃电成本€567.0M，预测€700.0M · 非同步渗透率上限75%，政策方向95% · Greenlink 500MW于2025年运行，Celtic 700MW预计2028年 · SDP-02于12 Nov 2025生效 · DS3监管安排最终截止30 Sep 2027。折减系数、服务费率及全部序列均为示例种子，待实时抓取替换。北爱尔兰属于SEM，由本看板覆盖，不在英国看板范围内。"],
+    },
     {
       at: ["data.blocks.0.blocks.0.rows.4.2"],
       current: ["The approved national procurement ceiling or a draft project contract", "全国获准采购上限或项目合同草案"],

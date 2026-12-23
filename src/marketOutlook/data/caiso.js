@@ -1,20 +1,20 @@
 export default {
   marketId: 'caiso',
-  asOf: '2026-12-02',
+  asOf: '2026-12-23',
   horizon: ['2027–2029', '2027—2029年'],
   confidence: 'fair',
-  stage: ['Mature storage fleet, with local reliability contracts still in play', '储能规模已大，部分地区仍需采购可靠容量'],
-  headline: ["As batteries fill California’s regulation market, evening prices and capacity delivery points matter more", "加州调频已有大量电池参与，晚间电价和容量合同交付地点更值得核实"],
+  stage: ["Batteries dominate regulation and compete for the same evening hours","电池已占据大部分调频市场，晚峰交易也日趋拥挤"],
+  headline: ["California’s next storage premium will come from local capacity on consecutive summer evenings","加州储能的下一轮溢价，来自受限地区连续几个夏日晚峰的供电能力"],
   summary: [
-    "Spring solar can outstrip demand or export capability in California, while sunset creates an evening ramp. Battery competition is already substantial. Batteries provided nearly 85% of CAISO regulation in 2025. Year-round batteries’ average net market revenue fell from $53 to $45/kW-year. Separately contracted capacity payments are additional.",
-    "加州春季晴天光伏出力高、用电低，部分电量因线路拥堵或全网过剩而被削减。日落后电网又需要电池顶晚峰，但这个时段已有大量储能参与。2025 年，电池提供了 CAISO 平衡区近 85% 的调频。全年在运电池的平均净市场收入由上年的 53 降至 45 美元/千瓦·年，另签的容量费需单独计算。"
+    "CAISO counted 17,285 MW of batteries by October 2026. Batteries provided almost 85% of regulation in 2025, while annual net market income per kW for the full-year sample fell from $53 to $45. Power buyers pay separately for resource adequacy at eligible locations.",
+    "截至 2026 年 10 月底，CAISO 已有 17,285 MW 电池。2025 年，电池承担了近 85% 的调频服务，全年在运样本的每 kW 市场净收入却从 53 美元降至 45 美元。能在指定地区交付的资源，还可与买方签约收取容量费。"
   ],
   demandOutlook: [
-    "CAISO’s 2027 filings met aggregate system capacity requirements for all five summer months. Areas with constrained imports can still need local capacity. Preliminary 2027 filings showed a possible collective gap of zero to 1.47 GW in PG&E’s transmission area. Procurement from suitable existing resources can reduce it. A new battery needs local recharging access and sustained peak delivery to compete.",
-    "CAISO 的 2027 年申报中，五个夏月的全系统容量已合计达标，晚峰外来电受限的地区仍可能缺本地出力。2027 年北加州 PG&E 输电区的初步申报显示，集体容量缺口介于零和约 1.47 GW 之间。若买方用合适的现有资源补足，留给新项目的需求会减少。站点能否按当地要求回充并连续放电，决定其能否竞争这份容量合同。"
+    "I expect buyers to pay up where transmission limits evening imports. CAISO’s initial 2027 filings covered system and flexible requirements in aggregate. The advantage for a four-hour plant is its ability to recharge and deliver again the next day in a constrained area. Eight-hour competitors gain flexibility under the 2027 filing rules.",
+    "面向 2027 年的首批申报中，全系统容量和灵活容量总体达标。我预计买方会把更高报价留给晚峰外来电送不进来的地区。八小时电池在 2027 年申报规则下有更大的排布空间，四小时电站要保住合同价格，就得在当地连日高温时每天都能补足电、顶住晚峰。"
   ],
-  investmentMeaning: ['Check the resource’s location, qualifying MW, charging headroom and contract terms. Combine retained trading proceeds with the capacity payment after penalties, then compare with acquisition, connection and lifecycle costs.', '先核对资源位置、认可容量、充电余量和合同条款。将业主保留的交易收益与扣罚后的容量费相加，再与收购、并网及全生命周期成本比较。'],
-  whatWouldChange: ['Revised local filings that close the shortfall reduce near-term demand. Longer sequences of tight hours, transmission delays or contracted demand for longer duration could improve the case at a qualifying node.', '若修订申报填平当地缺口，短期需求会减弱；若连续紧张时段拉长、输电项目推迟或买方为更长时长签约，合格节点的机会会改善。'],
+  investmentMeaning: ["Price contracted local MW month by month, deduct shortfalls and add only the evening trades left to the owner after serving the contract.","按月计算本地合同认可的 MW，扣除交付不足的罚款，再计入履约后归业主的晚峰交易收入。"],
+  whatWouldChange: ["I would cut the location premium if revised summer filings and new transmission consistently cover the area. Repeated delivery penalties would lower my price for a four-hour site.","若补报资源和新输电线路能持续填平当地夏季需求，我会下调区位溢价。四小时站若连续出现履约扣款，我也会压低收购价。"],
   watch: [
     { indicator: ['Revised local capacity filings', '修订后的本地容量申报'], why: ['Existing resources can clear a local shortfall before a new plant is built.', '现有资源有可能在新项目建成前补足当地缺口。'] },
     { indicator: ['Available charge across consecutive evening hours', '连续晚峰的实际可用电量'], why: ['A full discharge rating is useful only while the asset has energy left.', '电池必须还有电，才能按额定功率继续放电。'] }
@@ -28,8 +28,8 @@ export default {
   ],
   logics: [
     { id: 'L1', status: 'observed', reading: ["System and flexible requirements can be met while constrained local areas still need capacity. The contract’s delivery point matters.", "系统和灵活容量总体达标时，个别受限地区仍可能缺容量。能否受益，要看合同约定的交付地点。"], metric: ['System, flexibility and local filings by month and transmission area', '分月、分输电区核对系统、灵活和本地容量申报'], sourceIds: ['local'] },
-    { id: 'L2', status: 'proxy', reading: ["Batteries supplied nearly 85% of regulation in 2025. Capacity contracting is a separate competition for accredited MW in the right location.", "2025 年电池承担了近 85% 的调频，单靠调频竞争激烈。要拿容量合同，还得有区位合适的认可兆瓦。"], metric: ['Qualified offers versus product requirement, plus local RA contracted MW', '各产品的合格报价与需求，以及本地RA签约MW'], sourceIds: ['monitor', 'local'] },
-    { id: 'L3', status: 'observed', reading: ["Some four-hour batteries could not sustain full output through successive tight hours. Longer storage can help where charging flexibility counts.", "部分四小时电池在连续紧张时段无法持续满发。对重视充电灵活性的组合，更长时长可能更有用。"], metric: ['Consecutive-hour available MWh and qualifying capacity at the site', '本站连续小时可用MWh与认可MW'], sourceIds: ['monitor', 'local', 'duration'] },
+    { id: 'L2', status: 'proxy', reading: ["Regulation is already dominated by batteries. A local capacity contract can protect more income than an extra share of a crowded service.","电池已经承担近 85% 的调频服务。对新买家，一份当地容量合同带来的收入保障更有价值。"], metric: ['Qualified offers versus product requirement, plus local RA contracted MW', '各产品的合格报价与需求，以及本地RA签约MW'], sourceIds: ["monitor","local"] },
+    { id: 'L3', status: 'observed', reading: ["A four-hour plant that refills reliably between hot evenings can defend its contract against longer batteries. Compare deliverable MW in the actual months the buyer needs.","连续高温时，四小时电站若能每天补足电，就有机会守住长时电池也在争夺的合同。关键看买方指定月份能交付多少 MW。"], metric: ['Consecutive-hour available MWh and qualifying capacity at the site', '本站连续小时可用MWh与认可MW'], sourceIds: ["monitor","local","duration"] },
     { id: 'L4', status: 'proxy', reading: ["Combine the site’s contracted capacity fee with its retained trading margin. Deduct performance charges, operating costs and augmentation.", "把本站已签容量费与业主留存的交易收益相加，再扣履约扣款、运维和补容成本。"], metric: ['Retained market and RA receipts after costs versus investment', '扣费后的市场及RA留存现金与实际投资额'], sourceIds: ['monitor'] },
     { id: 'L5', status: 'proxy', reading: ["Match commissioning to the capacity contract’s start date. Nearby generation and grid upgrades can change the local need before then.", "项目投产要赶上容量合同起供日。同区电源和输电项目若先到位，也会改变当地需求。"], metric: ['Commercial MW and local grid milestones before first contracted delivery', '首个合同交付期之前的商运MW和本地电网进度'], sourceIds: ['statistics', 'local'] },
     { id: 'L6', status: 'proxy', reading: ["Load-serving entities buy resource adequacy capacity. Accredited MW, offer obligations, term and deductions determine how much cash lenders can rely on.", "容量费由承担供电义务的买方支付。认定兆瓦、强制报价义务、合同期限和扣款共同决定可融资现金流。"], metric: ['Signed RA price, term, qualifying MW and performance deductions', '已签RA价格、期限、认可MW与履约扣减'], sourceIds: ['monitor', 'local'] },

@@ -1,44 +1,44 @@
 export default {
   "marketId": "jp_hokkaido",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
   ],
   "confidence": "fair",
   "stage": [
-    "Local charging rights determine access to surplus power",
-    "接网点的充电权限决定能否消纳富余电量"
+    "Faster grid entry comes with charging limits in 28 areas",
+    "28 个电网区域允许用限充条件换取提前接入"
   ],
   "headline": [
-    "Hokkaido batteries can have permission to discharge while facing limits on charging",
-    "北海道站点即使获准放电，也要单独核实充电限制"
+    "Hokkaido’s most valuable batteries will be the ones that can recharge between cold evenings",
+    "北海道最值钱的电站，能在连续两个冬季晚峰之间把电充回来"
   ],
   "summary": [
-    "Hokkaido peaks in winter and has surplus renewables in other hours. Wind and solar curtailment reached 2.79% in April–July 2026. Some substations can accept exports from a battery yet have less room for charging. In October 2026, 28 grid areas qualified for earlier connection subject to charging controls. An export approval alone does not establish whether a battery can fill during cheap or windy hours.",
-    "北海道冬季用电高，其他时段也会出现风光富余。2026 年 4—7 月，全区风光限发率达 2.79%。部分变电站有余量让电池放电，却没有同等余量让它从电网充电。2026 年 10 月，可在接受限充条件后争取提前接入的范围扩大到 28 个电网区域。一个站点即使获准送电，也要核对能否在低价或大风时段把电充满。"
+    "Hokkaido curtailed 64.9 GWh of wind and solar from April to July 2026. Some substations can accept battery exports before they can support full imports. In October the utility extended its conditional early-access scheme to 28 grid areas, including some awaiting upgrades.",
+    "2026 年 4 至 7 月，北海道风光限发 64.9 GWh。部分变电站允许电池放电，却没有同等的取电余量。10 月，电网公司把限充提前接入方案扩大至 28 个电网区域，其中部分还要等工程完工。"
   ],
   "demandOutlook": [
-    "The Honshu link is planned to rise from 900 to 1,200 MW in March 2028. Greater exports during surplus and imports during scarcity can compress both ends of the spread. Sites need charging access ahead of winter peaks or reserve calls.",
-    "北海道与本州的跨海联络线计划在 2028 年 3 月从 900 MW 扩至 1,200 MW。富余时可多外送，紧张时也可多进口，原有的充放电价差可能两头收窄。能消纳本地富余电、又能在冬季高峰或备用调用前充足电的站点，更有机会维持收入。"
+    "I expect the planned 300 MW expansion to Honshu to narrow spreads at both ends. More surplus can leave Hokkaido during cheap hours and imports can cap winter peaks. Sites with unrestricted recharge during the remaining cheap hours should gain a relative premium.",
+    "到 2028 年，本州联络线计划增加 300 MW 输送能力。富余时多外送，紧张时多进口，北海道低价和高价两端都会向中间靠拢。届时能在剩下的低价时段满功率充电的站点，估值优势会更明显。"
   ],
   "investmentMeaning": [
-    "Obtain the site’s import restrictions, timing of grid works and export rights in writing. Simulate dispatch across restricted hours before valuing a regional price spread.",
-    "书面确认限充安排、电网工程时点和放电权限，再将受限时段带入调度测算，判断区域价差中有多少可以取得。"
+    "Replay two winter peaks using the substation’s half-hourly import limits. Discount the price for extra reinforcement and for missed six-hour deliveries as cells age.",
+    "按变电站每半小时的取电上限，连续回放两个冬季晚峰。把增容工程费和衰减后无法足额交付六小时的损失从收购价中扣掉。"
   ],
   "whatWouldChange": [
-    "Earlier interconnector expansion, slower factory load ramp or tighter charge controls can reduce capture. Delayed transmission or firmer local charging rights can improve it.",
-    "对外通道提前增容、工业负荷爬坡偏慢或限充加严，均可能压低可得收益。输电延误或本地充电权限改善则可能提高收益。"
+    "If winter charging limits lift across nearby substations, I would reduce the premium for unrestricted access. A delayed link would extend the island’s trading opportunity.",
+    "若相邻变电站普遍解除冬季限充，我会下调自由取电权的溢价。若联络线延期，岛内套利窗口会延长。"
   ],
   "watch": [
     {
       "indicator": [
-        "Charging MW available by half-hour and substation",
-        "各变电站每半小时可用充电功率"
+        "Energy available between two winter evening peaks",
+        "连续两个冬季晚峰之间实际能补进的电量"
       ],
       "why": [
-        "The ability to charge during the cheap hours sets the energy available for sale.",
-        "能否在低价时段充电，决定高价时段有多少电可卖。"
+        "Replay the half-hourly charging limits to see if the site can deliver for six hours again.",
+        "按每半小时取电上限回放，判断第二晚还能否连续放电六小时。"
       ]
     },
     {
@@ -169,16 +169,16 @@ export default {
       "id": "L3",
       "status": "proxy",
       "reading": [
-        "Charging restrictions can leave the battery short of energy at the evening peak even when export rights are available.",
-        "即使获准向电网放电，低价时段限充也可能让电站到晚高峰时无电可卖。"
+        "A site can discharge fully on the first evening and still miss the next one if charging is capped overnight and at midday. The second peak reveals the value of import rights.",
+        "第一晚能满功率放电，夜里和次日午间若持续限充，第二晚就会缺电。第二个高峰最能体现取电权的价值。"
       ],
       "metric": [
         "Hokkaido half-hour prices filtered by permitted import and usable MWh",
         "按允许充电功率及可用电量筛选北海道半小时价格"
       ],
       "sourceIds": [
-        "jepx",
-        "hokcharge"
+        "hokcharge",
+        "jepx"
       ]
     },
     {
@@ -235,8 +235,8 @@ export default {
       "id": "L7",
       "status": "proxy",
       "reading": [
-        "More interconnection with Honshu can export surplus power and import electricity at peak. Compare the transfer capacity available during the same hours.",
-        "对本州联络线扩容后，既能外送富余电，也能在紧张时输入电。替代作用取决于同一时段可用的输电功率。"
+        "The 300 MW link expansion can lift midday prices through exports and reduce winter peaks through imports. Both effects cut the value of a simple daily cycle.",
+        "联络线扩容 300 MW 后，外送会抬升午间低价，进口会压低冬季尖峰，两头都会挤压日内套利空间。"
       ],
       "metric": [
         "Cost per local MWh from transfers, flexible industrial load or a charged battery",

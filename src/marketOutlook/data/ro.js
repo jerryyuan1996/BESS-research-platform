@@ -1,34 +1,34 @@
 export default {
   "marketId": "ro",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
   ],
   "confidence": "fair",
   "stage": [
-    "Fast grid connections, with commercial qualification still catching up",
-    "并网增长快，商业资格仍须逐站确认"
+    "Installed capacity averages close to two hours",
+    "已安装电池的平均时长接近两小时"
   ],
   "headline": [
-    "Romania’s battery fleet is growing. Can balancing revenue per project hold up?",
-    "罗马尼亚已有更多电池接网，单站平衡服务收入还能维持吗？"
+    "Romania’s two-hour battery boom will squeeze balancing margins first",
+    "罗马尼亚两小时电池密集投产，平衡服务利润将率先承压"
   ],
   "summary": [
-    "Wind-rich Dobrogea faces export limits. Solar lowers daytime prices, but dry, calm evenings can require costly imports. In summer 2026, constrained nuclear and hydro output pushed evening net imports briefly above 3 GW. Installed storage reached 1.16 GW and 2.31 GWh by October, increasing potential competition for balancing services.",
-    "东南部多布罗加风电集中，部分线路已限制新电源外送。白天光伏能压低电价，枯水、少风的傍晚却可能要高价进口。2026 年夏季，核电和水电同时受限，最紧张的晚峰净进口一度超过 3 GW。到 10 月初，全国已装储能约 1.16 GW、2.31 GWh，更多电池也将陆续参与平衡服务竞价。"
+    "On 1 October Transelectrica counted 1,162 MW and 2,312 MWh of storage. A further €150 million aid scheme targets at least 2,174 MWh of standalone batteries. The number that matters next is how much of that fleet qualifies to bid for the same reserve products.",
+    "截至 10 月 1 日，输电运营商统计已安装储能约 1,162 MW、2,312 MWh。获批的 1.5 亿欧元补助计划计划支持至少 2,174 MWh 独立电池。接下来决定价格的是有多少电站取得同一种备用资格，并开始同时报价。"
   ],
   "demandOutlook": [
-    "Batteries that can charge by day and reach load by evening can displace peak imports. A feasibility study puts the extra renewable export capability of one planned Dobrogea line at 273 MW or more. Stronger lines, recovering hydro and other batteries shorten those windows. Count evenings when both local supply and available imports are tight to judge recurring demand.",
-    "能在白天充电、晚间把电送到用电区的电池，可以减少高峰进口。电网公司的可研预计，多布罗加一条新线建成后至少可多送出 273 MW 可再生电力。外送增多、水电来水恢复，或更多电池投运，都会缩短这类机会。比单次尖峰更能说明需求的，是一年里有多少个傍晚同时遇到本地供电偏紧、邻国可供电量也有限。"
+    "I expect prices for short reserve calls to weaken as new batteries qualify. Evenings with weak wind and low hydro output will still reward sites that can charge on midday solar and deliver into import-dependent areas. That favours operators who can switch between reserve bids and energy trading.",
+    "未来三年，新电池陆续取得资格，短时备用报价会先下行。少风、枯水的傍晚仍需要进口电，能用午间光伏充电、再向缺电区送电的站点还有利润。能在备用和电能交易之间灵活切换的运营商会占优。"
   ],
   "investmentMeaning": [
-    "Price an acquisition using its licensed import/export MW, reserve qualification and metered settlements. Verify the grant agreement, eligible costs and payment timing before crediting a capital subsidy.",
-    "收购估值应以获许可双向功率、备用资格和实测结算为基础。将补贴计入前，应查验资助协议、合格支出及到账时点。"
+    "I would pay more for a transferable minimum payment than for an unsigned grant. Value the extra trading margin from actual settlements after imbalance charges and cycling costs.",
+    "相较尚未签约的补助，我更愿意为能转让的最低收入保障付费。交易增收按真实结算扣掉偏差费用和循环成本后估值。"
   ],
   "whatWouldChange": [
-    "If qualified supply grows faster than reserve purchases and the site’s net margin falls, its early scarcity value fades. Persistent evening dispatch after new batteries reach operation would support the opposite reading.",
-    "若合格供给增速超过备用采购、单站净收益下降，早期稀缺价值将减弱。若大批电池投运后晚峰仍持续产生有偿调度，则需上调对该机会的判断。"
+    "If awarded reserve hours and net receipts per MW hold up for two quarters after the next wave qualifies, I would raise the value of merchant projects.",
+    "若新一批电池取得资格后，单站备用中标小时和每 MW 净收入连续两个季度保持稳定，我会调高纯交易项目估值。"
   ],
   "watch": [
     {
@@ -43,16 +43,31 @@ export default {
     },
     {
       "indicator": [
-        "Evening spreads and accepted balancing bids after new connections",
-        "新增接网后的晚峰价差及平衡中标"
+        "Reserve awards and net receipts per MW after new entrants qualify",
+        "新站获得资格后，单站备用中标小时与每 MW 净收入"
       ],
       "why": [
-        "Shows whether wholesale and reserve value survive additional supply.",
-        "用于检验新增供给后现货和备用价值能否维持。"
+        "Two stable quarters would challenge the expectation of falling margins.",
+        "连续两个季度守住这两项指标，将削弱利润下行的判断。"
       ]
     }
   ],
   "facts": [
+    {
+      "id": "revenue-floor",
+      "kind": "observed",
+      "period": [
+        "4 February 2026",
+        "2026 年 2 月 4 日"
+      ],
+      "text": [
+        "GEN-I and R.Power agreed to share revenue and set a minimum payment for a 127 MW, 254 MWh battery under development.",
+        "GEN-I 和 R.Power 已为一个开发中的 127 MW、254 MWh 电池项目约定收入分成和最低收入保障。"
+      ],
+      "sourceIds": [
+        "floor"
+      ]
+    },
     {
       "id": "installed",
       "kind": "observed",
@@ -120,15 +135,16 @@ export default {
       "id": "L2",
       "status": "gap",
       "reading": [
-        "Installed batteries compete for a reserve product only when qualified, available and bidding in the same hours.",
-        "已安装的电池要取得相应备用资格，并在同一时段可用、报价，才会与本站竞争。"
+        "At nearly two hours of storage per installed MW, the fleet competes for similar short calls. Reserve qualification will bring that competition into prices.",
+        "按已安装的功率和电量折算，平均时长接近两小时。新电站拿到备用资格后，会集中竞争相近的短时调用机会。"
       ],
       "metric": [
         "Qualified and offered MW versus procured MW by reserve product",
         "按备用品种对比合格、报价与采购MW"
       ],
       "sourceIds": [
-        "stock"
+        "stock",
+        "connections"
       ]
     },
     {
@@ -181,15 +197,16 @@ export default {
       "id": "L6",
       "status": "proxy",
       "reading": [
-        "Grants support the initial investment. Model the payment timetable separately from operating income and the cash available for debt service.",
-        "补贴支持初始投资。把实际到账进度与运营收入分开测算，再看项目有多少现金可还债。"
+        "A grant lowers the cost of building. A minimum revenue guarantee protects the cash available to service debt when balancing prices fall.",
+        "补助降低建设成本。平衡价格下跌时，最低收入保障更能保护偿债现金流。"
       ],
       "metric": [
         "Signed subsidy, reimbursable spend, payment dates and cash retained",
         "已签补助、可报销支出、支付日期及留存现金"
       ],
       "sourceIds": [
-        "scheme"
+        "scheme",
+        "floor"
       ]
     },
     {
@@ -210,6 +227,19 @@ export default {
     }
   ],
   "sources": {
+    "floor": {
+      "publisher": "GEN-I and R.Power",
+      "title": "Long-term optimisation agreement for Scornicesti",
+      "url": "https://gen-i.si/media/ahug0fwj/2026_02_04-gen-i-and-r-power.pdf#page=1",
+      "publishedOn": "2026-02-04",
+      "checkedOn": "2026-12-23",
+      "locator": "Page 1, commercial operation, revenue sharing and minimum guarantee",
+      "access": "full-text",
+      "scope": [
+        "127 MW / 254 MWh project under development",
+        "127 MW、254 MWh 项目的收益分成与最低收入保障"
+      ]
+    },
     "stock": {
       "publisher": "Transelectrica",
       "title": "Quarterly report, January–September 2026",

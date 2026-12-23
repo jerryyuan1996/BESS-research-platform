@@ -1,8 +1,8 @@
 {
   "marketId": "fi",
   "thesis": [
-    "Europe's clearest fast-reserve market, and already oversupplied: connected storage exceeds the fast-reserve need, so reserves are priced at what the 2026 annual market paid across the fleet, about €15k/MW a year. No capacity contract exists; secured revenue is a floor negotiated project by project, at half of expected revenue for seven years. Two hours is the best design, and at build cost it clears the fund's target.",
-    "欧洲最典型的快速备用市场，且已供过于求：并网储能已超过快速备用需求，因此备用收入按2026年度市场在全部储能间分摊后的水平计价，约每MW每年1.5万欧元。不存在容量合同；锁定收入来自逐个项目协商的保底，水平为预期收入的一半、为期七年。两小时是最佳设计，按建设成本测算可达到基金目标回报。"
+    "Hourly FCR auctions will pressure single-product sites. I favour two-hour batteries that can also sell upward restoration reserves. A seven-year floor at half of expected receipts underpins the reference case. The 2026 annual market is a historical benchmark.",
+    "逐时采购将挤压单靠常规调频的电站。我更看好同时具备向上恢复备用资格的两小时电池。参考项目以七年保底覆盖一半预期收入，2026 年度市场均摊值留作历史参照。"
   ],
   "grades": {
     "assetReturn": {
@@ -369,8 +369,8 @@
       "kind": "event",
       "market": "fi",
       "label": [
-        "Government targets December for the grid-priority bill",
-        "政府计划 12 月提交并网优先顺序法案"
+        "Finland submits priority grid connection bill to Parliament",
+        "芬兰并网优先法案已提交议会"
       ],
       "expected": "2026-12",
       "watches": [
@@ -380,14 +380,21 @@
       "direction": "either",
       "source": {
         "publisher": "Finnish Government",
-        "url": "https://valtioneuvosto.fi/en/-/1410877/more-than-200-views-received-on-priority-procedure-for-electricity-network-connections-legislative-drafting-to-continue",
+        "url": "https://valtioneuvosto.fi/en/-/1410877/government-proposes-priority-procedure-for-electricity-network-connections",
         "access": "opened"
       },
       "effect": null,
       "note": [
-        "Following consultation, the ministry expected to submit the bill in December. A separate working group is due to report in spring 2027. Check the bill as submitted, transitional provisions and the operator’s site-specific queue position.",
-        "征求意见后，主管部门预计 12 月向议会提交法案，另一个工作组计划在 2027 年春季提出建议。 核对提交议会的文本、过渡条款及电网对站点排位的书面确认。"
-      ]
+        "Follow the parliamentary vote and ask the operator where the site ranks under any transition provisions.",
+        "跟踪议会表决和过渡安排，核对电网运营商确认的站点排位。"
+      ],
+      "outcome": {
+        "on": "2026-12-10",
+        "text": [
+          "The government submitted its bill to Parliament. Small batteries and qualifying projects sharing connections with renewables or EV chargers would be in the top priority group.",
+          "政府已向议会提交法案。小型储能以及与可再生能源或电动汽车充电设施共用接入点的合格储能项目拟列入最高优先组。"
+        ]
+      }
     }
   ],
   "plays": {

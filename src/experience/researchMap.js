@@ -418,7 +418,7 @@ const PJM = {
 	},
 	capacity: {
 		'The ELCC ladder': ['revenue-drivers:award', 'mechanism'],
-		'The fourteen assumed years': ['revenue-drivers:award', 'downside'],
+		'The 2029/30 result and later price scenarios': ['revenue-drivers:award', 'downside'],
 	},
 	energy: {
 		'The node decides': ['revenue-drivers:merchant', 'system'],

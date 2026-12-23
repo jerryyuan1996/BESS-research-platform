@@ -1,34 +1,34 @@
 export default {
   "marketId": "nl",
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
   ],
   "confidence": "fair",
   "stage": [
-    "Large batteries are signing leases on a constrained transmission grid",
-    "输电受限的地区已有大型电池签订租赁合同"
+    "A standard year leaves up to 1,314 hours outside the full-access guarantee",
+    "平年最多有 1,314 小时不在完整输电权保障范围内"
   ],
   "headline": [
-    "Who loses the rent when a Dutch grid restriction hits the most valuable hour?",
-    "荷兰电网在最有价值的时段限制充放电，业主还能收足租金吗？"
+    "A Dutch battery can have 85% grid access and still miss its best trades. I would pay for rent that survives those restrictions.",
+    "荷兰电池即使有 85% 的可用时间，也可能错过最赚钱的时段。限用时照付的租金更值钱"
   ],
   "summary": [
-    "At Meeden, the developer of a 200 MW, four-hour battery has agreed to give a counterparty access to its storage capacity for a fixed fee. The grid agreement guarantees full transport rights for at least 85% of the time. To estimate what the owner keeps, match the restricted intervals to the contract’s availability tests.",
-    "接入梅登变电站的一座 200 MW 四小时电站已签订协议，承租方支付固定费用以使用电池。该类接网协议保证每年至少 85% 的时间享有完整输电权。要估算业主实收租金，需把受限时段与合同的可用率考核逐一对照。"
+    "Battery power in Dutch installations above 1 MWh more than doubled from 350 MW in 2024 to 753 MW in 2025. The 2027 extra-high-voltage tariffs move in opposite directions. The charge per contracted kW rises 16% and the rate per weighted peak kW falls 28%.",
+    "荷兰单体容量超过 1 MWh 的电池，装机功率从 2024 年的 350 MW 增至 2025 年的 753 MW。2027 年超高压电网的两项费率方向相反，签约容量费率上涨 16%，加权峰值费率下调 28%。"
   ],
   "demandOutlook": [
-    "A congested substation can need charging on sunny afternoons and relief from demand later. Check the direction of each local request. Flexible loads, competing batteries and a network upgrade could meet those needs before a new site opens.",
-    "同一变电站在晴天午后可能需要吸收电量，晚间则可能需要减轻供电压力。逐次核对当地需要哪个方向的调节。投运前，灵活负荷、竞争电站或电网扩容都可能先满足这部分需求。"
+    "I expect the greatest discounts where the grid operator curtails access during the top 10% of gross-margin hours. A tenant who absorbs that loss and pays peak charges protects the owner twice. Those clauses will matter more as competing batteries crowd the same profitable hours.",
+    "我预计折价最大的站点，是电网限用时间与毛利最高的 10% 时段高度重合的站点。若租约规定限用时照付租金、峰值网费也由承租方承担，业主就能同时保住收入、控制成本。接入同一片电网的电池越多，这两条约定越值钱。"
   ],
   "investmentMeaning": [
-    "Compare a firm connection with a time-limited right at the same node. Accept a lower tariff only if the savings exceed lost rent and extra delivery costs. Under a full lease, assign the trading margin to the party that controls dispatch.",
-    "同一节点分别计算完整和受限输电权的成本。网费节约现值要超过少收租金与额外履约成本，受限方案才划算。整站出租时，按调度权和合同归属划分交易收益。"
+    "Compare seven and ten years of rent after deductions. In both cases price the network bill the owner inherits when the lease expires.",
+    "把七年和十年租约逐年扣款后的租金放在一起比较。两种方案都要扣除租约到期后重新由业主承担的网费。"
   ],
   "whatWouldChange": [
-    "An enforceable exemption for grid restrictions protects rent. Repeated restrictions during required hours, an uncapped deduction or a weak rent guarantee would lower the purchase ceiling.",
-    "若合同明确豁免电网限制造成的不可用时段，租金更有保障。若经常在履约时段被限、扣款无上限或租金担保不足，应下调最高买价。"
+    "If actual restrictions consistently avoid the highest-margin hours, I would narrow the discount on a time-limited connection and accept a shorter lease.",
+    "若实际限用持续避开毛利最高的时段，我会缩小对限时接网的折价，也愿意接受更短的租约。"
   ],
   "facts": [
     {
@@ -144,8 +144,8 @@ export default {
       "id": "L3",
       "status": "observed",
       "reading": [
-        "In a 365-day year, the 85% rule allows up to 1,314 hours without full rights. Model partial restrictions separately for imports and exports. The hours can cluster at price peaks.",
-        "平年按 85% 规则计算，最多有 1,314 小时可能无法行使完整输电权。限充和限放要分开测算，受限时段也可能集中在电价尖峰。"
+        "At 85% guaranteed access, up to 1,314 hours in a normal year lie outside the guarantee. Match those hours against the most profitable trades before valuing the connection.",
+        "若完整输电权保障比例为 85%，平年最多有 1,314 小时落在保障之外。把这些时段与最赚钱的交易逐一对照，就能看出接网权该打多少折。"
       ],
       "metric": [
         "Usable MW by direction during required hours",
@@ -192,15 +192,17 @@ export default {
       "id": "L6",
       "status": "gap",
       "reading": [
-        "Request the lessee’s fee schedule, credit support and availability deductions. Verify who can use each MW before adding any separate market income.",
-        "查验承租方的租金表、信用增级和可用率扣款条款。叠加其他市场收入前，核实每兆瓦由谁调度和收款。"
+        "A lease is worth more when the tenant pays peak charges and network restrictions are exempt from availability penalties. Compare that protection with the extra rent on offer.",
+        "承租方负担峰值网费、电网限用免扣可用率罚款的合同，能让业主多留下现金。可用这笔钱衡量为换取保护条款值得让出多少租金。"
       ],
       "metric": [
         "Net guaranteed rent and years left after acquisition",
         "收购后有保障的净租金与剩余合同年限"
       ],
       "sourceIds": [
-        "lease"
+        "lease",
+        "rights",
+        "fees"
       ]
     },
     {
@@ -222,12 +224,12 @@ export default {
   "watch": [
     {
       "indicator": [
-        "Constrained hours overlapping the most profitable 10% of intervals",
-        "限电时段与毛利最高的 10% 时段的重合率"
+        "Overlap between restrictions and the most profitable 10% of hours",
+        "限用时段与毛利最高的 10% 时段的重合率"
       ],
       "why": [
-        "Run the dispatch again to measure how much lost trading can be recovered later.",
-        "重新安排调度，测算有多少交易损失可由后续时段弥补。"
+        "The margin lost after rescheduling sets the value of rent protection.",
+        "重新排程后仍损失的毛利，决定限用时照付租金的条款值多少钱。"
       ]
     },
     {

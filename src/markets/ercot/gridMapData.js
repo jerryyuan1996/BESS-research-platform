@@ -33,6 +33,8 @@ const URL = {
   rtcb: 'https://www.ercot.com/news/release/12052025-ercot-goes-live',
   ancillary: 'https://www.ercot.com/gridmktinfo/dashboards/ancillaryservices',
   markets: 'https://www.ercot.com/mktinfo',
+  monitor: 'https://www.potomaceconomics.com/wp-content/uploads/2026/06/2025-State-of-the-Market-Report-for-ERCOT.pdf',
+  mora: 'https://www.ercot.com/files/docs/2026/11/06/MORA_February_2027.pdf#page=2',
   atlas: 'https://github.com/nvkelso/natural-earth-vector',
 };
 
@@ -65,12 +67,12 @@ const points = [
 
   /* ---- generation ------------------------------------------------------- */
   point('permian', ['Permian Basin — West zone', '二叠盆地 — 西部区'], [-102.20, 31.90], 'generation', ['Wind, solar and oilfield load', '风电、光伏与油田负荷'], ['past','current','future'],
-    ['Where ERCOT congestion concentrates: wind and solar output far from the load zones, against oilfield electrification demand growing on the same network. The most negative and most volatile prices in the market.',
-     'ERCOT拥塞集中之处：风光出力远离负荷区，同时同一电网上的油田电气化需求持续增长。该区拥有全市场最负、也最波动的价格。'],
-    ['The widest spreads in ERCOT and the deepest negative pricing, and a fleet-average index describes neither. Price the Congestion Revenue Right position alongside the asset — this is the only market on this platform where basis can be hedged as a financial position.',
-     'ERCOT最宽的价差与最深的负电价均在此，而机组平均指数无法反映其中任何一者。应将拥塞收入权头寸与资产一并定价 — 这是本平台唯一可将基差作为金融头寸对冲的市场。'],
-    'ERCOT nodal market information', URL.markets,
-    { operatingCapacity:['ERCOT battery fleet 14 GW entering 2026, from 5.3 GW in 2023; fleet average duration ≈1.6h','ERCOT储能机组2026年初为14GW，2023年为5.3GW；机组平均时长约1.6小时'] }),
+    ['Wind and solar compete for export capacity in West Texas while oilfield demand grows in the Permian Basin. In 2025 the West Zone had the highest average price in ERCOT.',
+     '西部风光电源争夺外送通道，二叠纪盆地油田用电也在增长。2025 年西区平均电价在 ERCOT 各区中最高。'],
+    ['A line constraint can leave cheap power on one side and an expensive load pocket on the other. Test whether the same node can recharge between the morning and evening peaks.',
+     '线路受限时，送出侧电价可能很低，负荷侧却要高价买电。判断两小时电站的价值，要看同一节点能否在早晚高峰之间低价补电。'],
+    'Potomac Economics — 2025 ERCOT State of the Market', URL.monitor,
+    { operatingCapacity:['ERCOT fleet average duration at year-end 2025 was 1.83 hours', '2025 年末 ERCOT 在运储能平均时长为 1.83 小时'] }),
 
   point('southtx', ['South Texas — Rio Grande Valley and the coast', '南德州 — 格兰德河谷与沿海'], [-98.20, 27.20], 'generation', ['Solar-heavy generation', '光伏为主的电源'], ['current','future'],
     ['Solar-heavy and export-constrained toward the Houston and North load centres. Several of the named tolled batteries — Ferdinand, Padua 2, Lower Rio — sit in this zone.',
@@ -104,11 +106,11 @@ const routes = [
     coords:[[-102.20, 31.90], [-99.90, 31.30], [-97.00, 32.90]],
     periods:['past','current','future'], source:'ERCOT nodal market information', sourceUrl:URL.markets,
     endpoints:['Permian Basin – Dallas–Fort Worth','二叠盆地 — 达拉斯-沃斯堡'],
-    note:['The path that sets west Texas basis: wind and solar in the Permian, load in the north, and a network that has never fully closed the gap.',
-          '决定西德州基差的路径：二叠盆地的风光电源、北部的负荷，以及从未完全弥合两者差距的电网。'],
-    investor:['No named corridor project relieves this and none is scheduled. ERCOT prices congestion at the node and auctions Congestion Revenue Rights so the basis can be hedged, rather than planning relief against a commissioning date.',
-              '没有任何具名走廊工程缓解该约束，也无相关计划。ERCOT在节点层面对拥塞定价，并通过拍卖拥塞收入权使基差可对冲，而非按投运日期规划缓解工程。'],
-    operatingCapacity:['Fleet 14 GW entering 2026, projected to about 40 GW by end-2030','机组2026年初为14GW，预计2030年底约达40GW'] },
+    note:['West Texas wind and solar exports share the network with growing Permian demand.',
+          '西部风光外送与二叠纪盆地新增用电共用输电网络。'],
+    investor:['Price the battery on its settlement node. Value a congestion revenue right separately for its covered path, volume and hours.',
+              '按电站结算节点估算交易收益。拥塞收入权另按覆盖路径、数量和时段定价。'],
+    operatingCapacity:['ERCOT fleet average duration at year-end 2025 was 1.83 hours','2025 年末 ERCOT 在运储能平均时长为 1.83 小时'] },
 
   { id: 'south-to-houston', kind:'route', name:['South Texas to Houston — the solar trough','南德州至休斯顿 — 光伏低谷'],
     coords:[[-98.20, 27.20], [-96.80, 28.60], [-95.37, 29.76]],
@@ -136,6 +138,8 @@ const sourceCatalog = [
   { id:'ercot-map-rtcb', owner:'ERCOT', title:'RTC+B go-live announcement', url:URL.rtcb, format:'HTML', cadence:'One-off market change', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-04' },
   { id:'ercot-map-ancillary', owner:'ERCOT', title:'Ancillary services dashboard', url:URL.ancillary, format:'HTML + CSV', cadence:'Continuous', licence:'Publisher reuse terms', automation:'B', checkedAt:'2026-08-04' },
   { id:'ercot-map-markets', owner:'ERCOT', title:'Nodal market information', url:URL.markets, format:'HTML + CSV', cadence:'Continuous', licence:'Publisher reuse terms', automation:'B', checkedAt:'2026-08-04' },
+  { id:'ercot-map-monitor', owner:'Potomac Economics', title:'2025 State of the Market Report for ERCOT', url:URL.monitor, format:'PDF', cadence:'Annual', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-12-23' },
+  { id:'ercot-map-winter', owner:'ERCOT', title:'Monthly Outlook for Resource Adequacy, February 2027', url:URL.mora, format:'PDF', cadence:'Monthly', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-12-23' },
   { id:'ercot-map-boundary', owner:'Natural Earth', title:'Admin-1 states and provinces, 50m', url:URL.atlas, format:'GeoJSON', cadence:'Periodic', licence:'Public domain (Natural Earth)', automation:'B', checkedAt:'2026-08-04' },
 ];
 
@@ -160,15 +164,15 @@ export const ERCOT_GRID_MAP = {
     },
     current: {
       label: ['Current · 2026', '当前 · 2026'],
-      kicker: ['The fleet arrived, and the margin left', '装机到位，margin离场'],
-      thesis: ['Connect-and-manage interconnection at about 4.2 years took the battery fleet from 5.3 GW in 2023 to 14 GW entering 2026. Ancillary revenue fell about 90% and its share of battery income went from 84% to 48%. RTC+B went live on 5 December 2025.','约4.2年的“接入并管理”式并网，使储能机组由2023年的5.3GW增至2026年初的14GW。辅助服务收入下跌约90%，其占储能收入比重由84%降至48%。RTC+B于2025年12月5日上线。'],
-      implication: ['Nothing in the design changed to cause this. The design worked, and the margin was the cost of it working.','市场设计中没有任何变化导致这一结果。设计奏效了，而margin的消失正是其奏效的代价。'],
+      kicker: ['The morning peak sets up the second trade', '早峰放电后，能否赶在晚峰前补电'],
+      thesis: ['ERCOT storage net revenue rose about 8% in 2025 while revenue per MW fell nearly 37%. The February 2027 outlook puts the highest alert probability at 7–8 am Central Standard Time, before solar ramps up.','2025 年储能全行业净市场收入增长约 8%，每 MW 收入却下降近 37%。2027 年 2 月展望中，警报概率最高的是中部标准时间早上 7 至 8 点，此时光伏尚未充分出力。'],
+      implication: ['A second cycle only earns its place if the extra energy margin covers wear and displaced reserve income. I favour sites that can recharge cheaply after the morning peak.','我更看好早峰过后能低价补电的站点。第二轮充放电多赚的价差要能覆盖额外衰减和放弃的备用收入。'],
     },
     future: {
       label: ['Planned · 2030', '规划 · 2030'],
       kicker: ['A load queue larger than the grid', '大于电网自身规模的负荷排队'],
-      thesis: ['The battery fleet is projected at about 40 GW by end-2030 against 14 GW today, and the large-load queue reached about 474 GW by August 2026 — about 90% data centres, and larger than ERCOT\'s entire generation fleet.','储能机组预计到2030年底约达40GW，而当前为14GW；同时截至2026年8月，大负荷排队量约达474GW — 其中约90%为数据中心，且规模大于ERCOT全部发电机组总量。'],
-      implication: ['Both queues are real and only one of them is committed. An ERCOT case rests on the load queue converting faster than the generation queue does, and no rule yet governs the speed of either.','两个排队都真实存在，但只有其中之一有实际承诺。ERCOT的投资逻辑取决于负荷排队的兑现速度快于电源排队，而目前尚无规则规范二者中任何一方的速度。'],
+      thesis: ['The large-load queue reached about 474 GW in August 2026. Actual metered demand and the timing of new battery connections will shape local spreads.','截至 2026 年 8 月，大负荷接入申请约 474 GW。实际用电增长与附近电池的投运先后，将共同决定节点价差。'],
+      implication: ['Where new load connects first, follow the morning peak. Where batteries arrive first, expect tighter margins on the second trade.','负荷先接电的区域，重点看早峰是否走高。电池先投产的区域，我预计第二轮交易的利润会先收窄。'],
     },
   },
   layers: {

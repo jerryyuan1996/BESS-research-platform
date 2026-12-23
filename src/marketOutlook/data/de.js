@@ -1,6 +1,6 @@
 export default {
   "marketId": "de",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -11,34 +11,34 @@ export default {
     "市场化建设加速，并网容量竞争加剧"
   ],
   "headline": [
-    "A German grid connection is worth what the site can earn once competing batteries arrive",
-    "给德国并网权定价，要看同批电站投运后还能赚多少"
+    "Germany’s most valuable grid rights will combine early energisation with protection from new network charges",
+    "德国最值钱的并网权，将同时锁定提前送电和网费过渡保护"
   ],
   "summary": [
-    "Northern wind serves industrial demand in southern and western Germany. Winter flows can fill the north–south lines, forcing operators to turn generation down at one end and up at the other. Germany has one wholesale price zone, so congestion creates no separate north–south spot spread. Grid operators issued 54.2 GW of battery connection offers in 2025. Commissioning determines competition.",
-    "德国的风电集中在北部，工业用电集中在南部和西部。冬季北方大风、南方负荷高时，南北线路容易满载，电网需要减少一端发电、增加另一端发电。德国使用统一批发电价区，这种拥堵不会直接产生可交易的南北现货价差。2025 年电网已发出 54.2 GW 电池并网要约，实际建成多少才决定竞争强度。"
+    "German operators issued 54.2 GW of battery connection offers in 2025. Projects share one wholesale price zone, so each new battery can chase the same midday and evening spread. The regulator adopted AgNes on 22 December. From 2029, grid-only batteries outside the exemption will pay on contracted withdrawal capacity.",
+    "德国电网运营商在 2025 年发出 54.2 GW 电池并网要约。全国共用一个批发价区，新增电池会争抢同一段午间到晚峰的价差。监管局已于 12 月 22 日作出 AgNes 决定。从 2029 年起，未获豁免的独立接网电池将按约定取电容量付费。"
   ],
   "demandOutlook": [
-    "SuedLink can carry more northern wind south once built, changing where redispatch is needed. Storage can still shift midday solar into evening demand. As batteries enter together, buying and selling in the same hours can narrow spreads. For a two-hour battery, check whether its connection allows full charging and export in those hours.",
-    "SuedLink 建成后可以把更多北方风电直接送往南方，改变哪些地方还需要电网付费调整发电。中午的光伏电量仍可以留到傍晚使用。若大批电池同期投运，它们会在相同的低价时段买电、相同的晚峰卖电，价差可能收窄。即使拿到并网要约，也要看是否允许在这些时段满功率充放电，才能判断两小时电池有多少可做的交易。"
+    "I expect midday spreads to compress as more batteries enter service together. A site that can charge at full power today can earn before that happens. From 2029 even a lightly used grid connection carries a cost for projects paying the capacity charge. That will widen the gap between protected sites and late entrants.",
+    "未来三年，同批电池投产会压缩午间充电、傍晚放电的利润。现在就能满功率充电的站点，会先赚到这段价差。到了 2029 年，适用新网费的项目即使很少充电，也要为约定取电容量付费。受保护项目与晚入场项目的利润差距会进一步扩大。"
   ],
   "investmentMeaning": [
-    "Stress-test the acquisition and connection price against competing commissioning dates and lower spreads. Value a capacity award only at the site’s accredited volume and contract terms.",
-    "以竞争项目投运和价差下降情景检验收购及接入价格，容量收入须按本项目认证容量和合同条款计入。"
+    "Value early trading months and avoided network charges separately. Tie any premium for protection to binding investment commitments and confirmation from the grid operator.",
+    "把提前投运多赚的交易收入与过渡保护节省的网费分开估值。按有约束力的投资承诺和电网运营商确认的适用期限给保护条款定价。"
   ],
   "whatWouldChange": [
-    "Firm connection agreements converting to operation more slowly, sustained multi-hour spreads or a site-specific contract with qualifying derated capacity would alter the economics.",
-    "若并网协议转为投运的速度放慢、多小时价差持续，或项目取得明确的折减容量合同，应重新评估收益。"
+    "If few connection offers turn into operating plants and four-hour margins hold, I would narrow the discount for later projects. A rejected exemption removes the fee advantage.",
+    "如果大量要约迟迟无法送电、四小时价差保持高位，我会缩小对晚投运项目的折价。电网运营商若否决豁免，网费溢价随之消失。"
   ],
   "watch": [
     {
       "indicator": [
-        "Connections energised versus offers",
-        "实际送电容量与并网要约"
+        "Energised MW, firm grid dates and fee exemptions confirmed by operators",
+        "实际送电容量、并网日期及电网确认的网费豁免"
       ],
       "why": [
-        "Shows when competing capacity can affect trading margins.",
-        "判断竞争容量何时开始影响交易收益。"
+        "These separate the early trading advantage from lasting cost savings.",
+        "分别衡量抢先交易的收益和长期节省的网费。"
       ]
     },
     {
@@ -53,6 +53,22 @@ export default {
     }
   ],
   "facts": [
+    {
+      "id": "network-charges",
+      "kind": "rule",
+      "period": [
+        "22–23 December 2026",
+        "2026 年 12 月 22 至 23 日"
+      ],
+      "text": [
+        "AgNes takes effect in 2029. Transition relief requires a final investment decision before formal notification and compliance with the statutory criteria. The regulator names 31 December 2026 as the cutoff. Evidence is due by 31 March 2027.",
+        "AgNes 自 2029 年起实施。过渡保护要求在正式通知前作出最终投资决定，并满足法定条件。监管局列出的关键日期为 2026 年 12 月 31 日，向电网运营商举证的期限为 2027 年 3 月 31 日。"
+      ],
+      "sourceIds": [
+        "agnes",
+        "agnesDecision"
+      ]
+    },
     {
       "id": "operating",
       "kind": "observed",
@@ -165,16 +181,17 @@ export default {
       "id": "L4",
       "status": "gap",
       "reading": [
-        "Test the connection premium under narrower spreads. Include the site’s grid contribution and replacement schedule in its entry cost.",
-        "先用价差收窄情景检验并网溢价，再把本站分摊的接网费和后续更换成本算进投资账。"
+        "AgNes ties charges for grid-only storage outside the exemption to contracted withdrawal capacity. Unused MW will therefore weigh on returns from 2029.",
+        "AgNes 按约定取电容量向未获豁免的独立接网储能计费。2029 年起，闲置的取电容量也会压低回报。"
       ],
       "metric": [
         "Net settlements versus acquisition, connection and lifecycle costs",
         "实收净额与收购、接入和全寿命成本"
       ],
       "sourceIds": [
-        "sim",
-        "awards"
+        "agnes",
+        "agnesDecision",
+        "sim"
       ]
     },
     {
@@ -225,6 +242,32 @@ export default {
     }
   ],
   "sources": {
+    "agnes": {
+      "publisher": "Bundesnetzagentur",
+      "title": "Allgemeine Netzentgeltsystematik Strom (AgNes)",
+      "url": "https://bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261223_Agnes.html",
+      "publishedOn": "2026-12-23",
+      "checkedOn": "2026-12-23",
+      "locator": "Stromspeicher, Vertrauensschutz and effective date",
+      "access": "full-text",
+      "scope": [
+        "Network charges for storage and investment decision cutoff",
+        "储能网费与最终投资决定节点"
+      ]
+    },
+    "agnesDecision": {
+      "publisher": "Bundesnetzagentur",
+      "title": "Festlegung AgNes",
+      "url": "https://bundesnetzagentur.de/DE/Beschlusskammern/1_GZ/GBK-GZ/2025/GBK-25-01-1x3_AgNes/Downloads/FL-AgNes_DE_DL_BF.pdf?__blob=publicationFile&v=6#page=29",
+      "publishedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
+      "locator": "Sections 10 and 17.6, pp. 29–30",
+      "access": "full-text",
+      "scope": [
+        "Contracted import capacity, exemption criteria and evidence deadline",
+        "约定取电容量、过渡保护条件与举证时限"
+      ]
+    },
     "grid": {
       "publisher": "Bundesnetzagentur / SMARD",
       "title": "Status of battery storage applications in 2025/2026",

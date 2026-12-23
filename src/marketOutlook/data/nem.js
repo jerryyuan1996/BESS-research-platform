@@ -1,6 +1,6 @@
 export default {
   "marketId": "nem",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -11,24 +11,24 @@ export default {
     "电池套利价差收窄，冬季保供更依赖项目按期交付"
   ],
   "headline": [
-    "Winter supply in NSW and Victoria could tighten in 2029 if replacement projects run late",
-    "替代电源若延期，新州和维州 2029 年冬季可能出现保供缺口"
+    "Batteries are becoming standard on new solar projects. Evening export rights will decide who profits.",
+    "澳洲新光伏项目正走向普遍配储，晚峰能送出多少电决定谁赚钱"
   ],
   "summary": [
-    "South Australian rooftop solar cuts daytime grid demand, then batteries discharge after sunset. Across the NEM, battery spreads fell from A$123/MWh in Q3 2025 to A$59/MWh in Q3 2026. The SA–NSW interconnector is commissioning. Even as cross-border capability grows, a distribution-connected South Australian sub-5 MW site’s evening sales depend on permitted distribution exports.",
-    "南澳屋顶光伏压低了白天从电网购电的需求，日落后电池集中放电。整个 NEM 的电池平均充放电价差，从 2025 年第三季度的 123 降至 2026 年同期的 59 澳元/兆瓦时。南澳与新州的联络线已进入分阶段调试。即使州际输电能力提高，南澳接入配网的小于 5 MW 电站在晚峰能卖多少电，仍取决于本地配网允许的送出功率。"
+    "Of the five solar projects with connection applications approved in the third quarter of 2026, four included storage. Across the NEM the battery fleet’s average charge–discharge spread fell from A$123/MWh in Q3 2025 to A$59 a year later. In South Australia, rooftop solar lowers midday demand while local grid limits constrain some smaller batteries at sunset.",
+    "2026 年第三季度，AEMO 批准接网申请的 5 个光伏项目中有 4 个配储。同期全市场电池平均充放电价差从上年三季度的每 MWh 123 澳元降至 59 澳元。南澳屋顶光伏压低午间用电需求，日落后部分小型电站的送出功率又受当地配网限制。"
   ],
   "demandOutlook": [
-    "NSW and Victoria face winter reliability risk. Snowy 2.0 now plans staged commissioning from March to September 2029. AEMO projects potential winter 2029 gaps if projects slip, while on-time government-backed supply and transmission keep reliability within standard. Sustained winter delivery matters more here than a single summer evening price.",
-    "新州和维州面对的是冬季保供。Snowy 2.0 抽蓄机组现计划在 2029 年 3 至 9 月分批调试。AEMO 预计，若替代电源和输电工程延期，两州在 2029 年冬季可能出现缺口。若政府支持的项目按期投运，仍可满足可靠性标准。对储能而言，能否在冬季连续供电，比某个夏日晚峰的价格更重要。"
+    "More solar developers will shift output into the evening, crowding the same hours. I expect projects with dependable winter delivery and room to recharge between peaks to earn more in New South Wales and Victoria. Snowy 2.0 is scheduled for staged commissioning from March to September 2029, spanning the first winter at risk if replacement supply slips.",
+    "光伏开发商会把更多午间电量留到日落后出售，晚峰竞争将更激烈。新州和维州最有价值的四小时电站将是冬天能稳定送电、两次高峰间还能补足电量的项目。Snowy 2.0 计划于 2029 年 3 至 9 月分批调试，恰好跨过替代电源延期情景下首个有缺口的冬季。"
   ],
   "investmentMeaning": [
-    "Price the winter service a buyer will contract. Use local dispatch, usable MWh and grid access to test how much of it the battery can actually supply.",
-    "先确定买方愿意采购的冬季保供服务，再用本地调度、可用电量和接网条件验证项目能交付多少。"
+    "Price the site’s own export window and signed support schedule. A four-hour test for the week to 21 December rose 9.6% in Victoria and fell 60.6% in NSW. A fleet average would hide that difference.",
+    "按站点送出时段和已签补差条款估值。截至 12 月 21 日的一周，按同日连续四小时先充后放测算，维州价差中位数环比上涨 9.6%，新州下跌 60.6%。全市场均值会掩盖这种分化。"
   ],
   "whatWouldChange": [
-    "Faster transmission or pumped-hydro commissioning, new batteries reaching full output, or slower load growth would reduce the remaining need. Further delays would extend it.",
-    "输电、抽蓄和其他电池提前投运，或负荷增长放缓，都会缩小剩余需求。持续延误则会延长窗口。"
+    "If Snowy 2.0 and new transmission are ready before winter 2029, I expect the winter delivery premium to shrink. Rising four-hour spreads across both states after new batteries enter would ease my concern about crowding.",
+    "若抽蓄和输电项目赶在 2029 年冬季前投运，保供溢价会收窄。如果新增电池投运后两州四小时价差仍持续扩大，我会调高对套利收入的预期。"
   ],
   "watch": [
     {
@@ -43,16 +43,61 @@ export default {
     },
     {
       "indicator": [
-        "Discharge and recharge windows at the connection point",
-        "接网点的放电和补电窗口"
+        "Solar approvals with storage, evening exports and four-hour spreads by state",
+        "光伏获批项目配储比例、晚峰送出功率和分州四小时价差"
       ],
       "why": [
-        "A long shortage can leave a short-duration asset empty before the peak ends.",
-        "紧张时段持续过长，电池可能在高峰结束前耗尽电量。"
+        "Compare the change in dispatch margins with actual start dates for new competitors.",
+        "将价差变化与同区光储项目实际送电日对照，判断竞争何时压缩利润。"
       ]
     }
   ],
   "facts": [
+    {
+      "id": "solar-hybrids",
+      "kind": "pipeline",
+      "period": [
+        "Q3 2026",
+        "2026 年第三季度"
+      ],
+      "text": [
+        "AEMO approved connection applications for four solar hybrids and one standalone solar project.",
+        "获批接网申请中有 4 个光储项目和 1 个独立光伏项目。"
+      ],
+      "sourceIds": [
+        "scorecard"
+      ]
+    },
+    {
+      "id": "exemption-draft",
+      "kind": "rule",
+      "period": [
+        "18 December 2026",
+        "2026 年 12 月 18 日"
+      ],
+      "text": [
+        "AEMO published its exemption draft. Submissions close on 28 January 2027 and AEMO expects the final report on 8 April.",
+        "AEMO 已发布注册豁免指南草案。意见征集于 2027 年 1 月 28 日截止，最终报告预计 4 月 8 日发布。"
+      ],
+      "sourceIds": [
+        "exemptions"
+      ]
+    },
+    {
+      "id": "four-hour-spreads",
+      "kind": "observed",
+      "period": [
+        "8–21 December 2026",
+        "2026 年 12 月 8 至 21 日"
+      ],
+      "text": [
+        "The weekly median of the best same-day four-hour charge then discharge spread rose from A$119.73 to A$131.20/MWh in Victoria and fell from A$120.18 to A$47.32/MWh in NSW.",
+        "同日连续四小时先充后放的最大毛价差周中位数，维州从每 MWh 119.73 升至 131.20 澳元，新州从 120.18 降至 47.32 澳元。"
+      ],
+      "sourceIds": [
+        "regionalDispatch"
+      ]
+    },
     {
       "id": "spread",
       "kind": "observed",
@@ -134,14 +179,15 @@ export default {
       "id": "L2",
       "status": "proxy",
       "reading": [
-        "Only batteries ready in the same region and hours compete for the same revenue. Separate operating projects from the connection queue.",
-        "同一区域、同一时段能出力的电站才会争夺同一笔收入。近期竞争先看已投运电站和在建项目。"
+        "Four of the five solar applications approved in Q3 included storage. As they switch on, more operators will bid for the same evening window.",
+        "三季度获批接网的 5 个光伏项目中，4 个配储。随着它们投运，更多电站会争抢同一段晚峰。"
       ],
       "metric": [
         "Qualified offers divided by required MW for each frequency service",
         "各调频品种合格报价容量与采购量之比"
       ],
       "sourceIds": [
+        "scorecard",
         "qed"
       ]
     },
@@ -225,6 +271,45 @@ export default {
     }
   ],
   "sources": {
+    "scorecard": {
+      "publisher": "AEMO",
+      "title": "NEM Connections Scorecard, Q3 2026",
+      "url": "https://www.aemo.com.au/-/media/files/electricity/nem/network_connections/connections-scorecard/2026/september-2026.pdf#page=1",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "Page 1, application approvals",
+      "access": "full-text",
+      "scope": [
+        "Solar applications approved in Q3 by project count",
+        "三季度获批接网的光伏项目个数"
+      ]
+    },
+    "exemptions": {
+      "publisher": "AEMO",
+      "title": "Guide to Registration Exemptions and Production Unit Classifications",
+      "url": "https://www.aemo.com.au/consultations/current-and-closed-consultations/guide-to-registration-exemptions-and-production-unit-classifications",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "Draft report and consultation timetable",
+      "access": "full-text",
+      "scope": [
+        "Draft publication and dates for submissions and final report",
+        "豁免草案和征询时间表"
+      ]
+    },
+    "regionalDispatch": {
+      "publisher": "AEMO",
+      "title": "NEMWEB DISPATCHIS regional reference prices",
+      "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "NSW1 and VIC1, 8–21 Dec 2026, AEST",
+      "access": "full-text",
+      "scope": [
+        "Weekly median of the daily best pair of consecutive four-hour blocks, charging before discharge within the day, gross of losses and costs",
+        "每日选取同日先充后放、各连续四小时的最大均价差，比较相邻两周中位数，按等量电量计算毛价差"
+      ]
+    },
     "qed": {
       "publisher": "AEMO",
       "title": "Quarterly Energy Dynamics Q3 2026, revised edition",

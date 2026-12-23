@@ -35,7 +35,7 @@ SEC_B.services = function (){
       { t:'wf', cfg:{ dataset: M, yfmt: v => fmtC(v) + 'k', h: 280, steps: M.fassBridge } },
       { t:'kpis', items:[
         { l:['Modelled transition haircut','模型过渡折减'], v:M.fassHaircutPct + '<small>%</small>', d:['illustrative — verify against DASSA parameters','示例 — 须以DASSA参数核验'], b:['illus'] },
-        { l:['Regulated-arrangements long-stop','监管安排最终截止'], v:O.ds3LongStop, d:['or earlier DASSA go-live','或DASSA提前上线'], b:['official'] },
+        { l:['Reserve tariff deadline','备用过渡费率截止'], v:O.reserveTariffEnd, d:['or earlier DASSA launch','若日前拍卖提前启动则同步结束'], b:['official'] },
         { l:['Disclosed decline since 2022','自2022年披露降幅'], v:'>' + O.ds3DeclinePct + '<small>%</small>', d:['before the auction transition','尚在拍卖过渡之前'], cls:'down', b:['dev'] },
       ] },
       { t:'why', text:['A legacy short-duration unit that earned around €55k/MW/yr from DS3 is modelled at roughly €30k after the transition — and that is before the competitive auction has actually cleared. The point is not the precise number, which is illustrative, but the direction and its consequence: a 1-hour Irish asset loses its primary revenue line and has almost no capacity revenue to fall back on at a ' + fmtPct(M.deratingCurve[1] * 100, 0) + ' de-rating factor. Short-duration Ireland is not an investable archetype at a 2028–2030 COD.',

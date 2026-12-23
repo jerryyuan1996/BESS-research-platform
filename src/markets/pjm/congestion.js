@@ -155,8 +155,8 @@ export const PJM_CONGESTION = {
         status: RELIEF_STATUS.UNDER_CONSTRUCTION,
       },
       investor: [
-        'Read this against Italy and the contrast is the whole locational argument. Terna buys storage by zone and Sicily cleared 30% above Sud e Calabria for the same product, so an Italian site decision is a capacity decision. PJM clears one price everywhere, so a PJM site decision is an energy decision and the capacity question reduces to whether the asset holds CIRs at all. Two markets, one constraint problem, opposite conclusions about where siting effort belongs.',
-        '将本条与意大利对照，其反差正是区位论证的全部。Terna按区域采购储能，西西里同一产品出清价高出南部及卡拉布里亚30%，因此意大利的选址决策是容量决策。PJM各处以单一价格出清，因此PJM的选址决策是电能量决策，而容量问题简化为该资产是否持有容量并网权。两个市场、同一约束问题，关于选址功夫该花在何处却得出相反结论。',
+        'PJM cleared one price across the region for 2029/30. I expect grid access, accredited MW and the spread a battery captures at its own node to drive the difference between sites.',
+        'PJM 在 2029/30 年度全区统一出清。接网时间、实际认可功率和本站能赚到的节点价差，将拉开项目之间的收益差距。',
       ],
       source: 'PJM 2028/2029 Base Residual Auction report; PJM ELCC class ratings',
       sourceUrl: URL.elcc,

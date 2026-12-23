@@ -1,6 +1,6 @@
 export default {
   "marketId": "gb",
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -11,24 +11,24 @@ export default {
     "存量电池已成规模，并网排队拥挤"
   ],
   "headline": [
-    "The UK has paused Gate 2 Phase 2 offers. Distinguish existing rights from offers still to be issued.",
-    "英国暂停 Gate 2 第二阶段要约，区分已有并网权和仍待发出的要约。"
+    "Britain’s pause on second-phase offers will widen the premium for operating batteries with proven dispatch",
+    "英国暂停第二阶段并网要约，有稳定获调记录的在运电站将更抢手"
   ],
   "summary": [
-    "Scottish wind serves demand farther south. In windy hours the B6 boundary can limit exports into England. On 24 November 2026, constraints across Great Britain kept about 6.9 GW out of the available margin. An importing area can be short even with ample national supply. Batteries north of a bottleneck can absorb wind, while those south can support load. Ofgem counted 7 GW operating in September and 83 GW in the prioritised connection queue, much of it still to be delivered.",
-    "苏格兰风电多，用电中心偏南。大风时，连接苏格兰与英格兰的 B6 输电通道容易满载。2026 年 11 月 24 日，英国全网多处线路受限，约 6.9 GW 发电容量无法计入当时的可用裕度。全国电量看似充足，受电地区仍可能缺电。这时，线路北侧的电池可以充电接住风电，南侧的电池则可以放电补足供应。Ofgem 在同年 9 月统计已有约 7 GW 电池在运，另有 83 GW 进入优先并网队列，后者仍要等项目真正建成。"
+    "Britain had about 7 GW of operating batteries in September and 83 GW in the priority queue. On 18 December, the government paused Gate 2 Phase 2 offers while Phase 1 continued. CMP470 took effect on 15 December, setting out how a commitment fee can be triggered for oversubscribed technologies.",
+    "截至 9 月，英国约有 7 GW 电池在运，另有 83 GW 进入优先并网队列。12 月 18 日，英国暂停 Gate 2 第二阶段要约，第一阶段继续推进。12 月 15 日已实施的 CMP470 则规定了技术类别超额排队时启动承诺费的条件。"
   ],
   "demandOutlook": [
-    "If wind arrives before new lines, paid dispatch can grow on either side. Reinforcement or competing batteries can shorten those windows. Value a site using dispatch hours and payments on its side of the bottleneck.",
-    "如果风电比输电扩建更早投产，两侧都可能增加有偿调度。反过来，新线路送电或同侧电池集中投运，窗口就会缩短。估算一个站点能赚多少，应先看瓶颈哪一侧需要它、一天中何时需要它，再看同侧电站实际获得的调度次数和收入。"
+    "Wind north of the B6 boundary will keep creating paid charging opportunities until transmission catches up. To the south, batteries can discharge into the shortfall. On 24 November, transmission constraints across Britain removed 6.9 GW from available margin. I expect buyers to pay most for sites that repeatedly win dispatch on the right side of a constraint.",
+    "在南北输电扩容赶上风电建设前，B6 通道北侧电站能通过充电吸收富余风电，南侧电站则能向缺电区放电。11 月 24 日，英国多处输电瓶颈令约 6.9 GW 发电容量无法计入可用裕度。我预计买方最愿意为能在瓶颈附近持续获调的站点支付溢价。"
   ],
   "investmentMeaning": [
-    "Value the signed import/export rights and the site’s accepted dispatch against its connection premium, charging costs and lifecycle spend. Separate contracted capacity from merchant dispatch.",
-    "按已签充放电权、实际获调记录和合同容量估值，再扣并网溢价、充电及全寿命成本；容量合同与市场调度应分别核算。"
+    "Use firm grid dates to rank development sites. Value operating plants on remaining toll receipts, capacity rights and paid calls that survive nearby grid upgrades.",
+    "按已确认的送电日给开发项目排序。在运站按剩余租金、容量费归属和附近线路扩容后仍能保留的调度收入定价。"
   ],
   "whatWouldChange": [
-    "Sustained local dispatch after reinforcements, or a binding locational procurement rule with meaningful awards, would strengthen the case. Competitors reaching operation before the site would weaken it.",
-    "扩容后当地仍持续获调，或按节点采购正式实施且有实际中标，将增强判断。若同区域竞争项目率先投运，项目吸引力会下降。"
+    "I would cut the operating premium if Phase 2 restarts with near-term dates or if new transmission reduces paid dispatch faster than wind capacity grows.",
+    "若第二阶段重启后大批项目拿到近期送电日，或线路扩容使获调小时快速下降，我会下调在运站溢价。"
   ],
   "watch": [
     {
@@ -53,6 +53,22 @@ export default {
     }
   ],
   "facts": [
+    {
+      "id": "commitment-fee",
+      "kind": "rule",
+      "period": [
+        "15 December 2026",
+        "2026 年 12 月 15 日"
+      ],
+      "text": [
+        "CMP470 took effect. A separate activation step determines which projects must post security.",
+        "CMP470 已实施。担保义务另按启动通知和各项目适用条件确定。"
+      ],
+      "sourceIds": [
+        "cmp470",
+        "cmpDecision"
+      ]
+    },
     {
       "id": "gate2",
       "kind": "rule",
@@ -195,16 +211,17 @@ export default {
       "id": "L5",
       "status": "proxy",
       "reading": [
-        "Priority in the connection queue still leaves construction and energisation ahead. Local transmission reinforcement could arrive first.",
-        "拿到优先并网顺序后还要施工、送电。同区输电扩建若先投运，原有瓶颈收益可能缩短。"
+        "Phase 1 offers continue while Phase 2 is on hold. A firm grid date gives an operating or near-ready battery more time to earn before competing sites arrive.",
+        "第一阶段继续发出要约，第二阶段暂停。送电日已锁定的项目能在竞争对手入市前多赚一段时间的收入。"
       ],
       "metric": [
         "Signed import/export dates versus local competitor and reinforcement dates",
         "已签充放电接入日、同区竞争项目和扩容日期"
       ],
       "sourceIds": [
+        "gate2",
         "queue",
-        "constraint"
+        "cmp470"
       ]
     },
     {
@@ -239,6 +256,32 @@ export default {
     }
   ],
   "sources": {
+    "cmp470": {
+      "publisher": "NESO",
+      "title": "CMP470 – Oversubscribed Technologies Commitment Fee",
+      "url": "https://www.neso.energy/industry-information/codes/cusc/modifications/cmp470-introducing-oversubscribed-technologies-commitment-fee",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "Modification status and implementation",
+      "access": "full-text",
+      "scope": [
+        "Implementation and scope of the fee mechanism",
+        "承诺费机制实施状态与适用范围"
+      ]
+    },
+    "cmpDecision": {
+      "publisher": "Ofgem",
+      "title": "Decision to approve CMP470",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-11/ofgem-decision-to-approve-cmp470.pdf",
+      "publishedOn": null,
+      "checkedOn": "2026-12-23",
+      "locator": "Decision, implementation date and activation",
+      "access": "full-text",
+      "scope": [
+        "Fee activation and transition arrangements",
+        "费用启动及过渡安排"
+      ]
+    },
     "gate2": {
       "publisher": "UK Government",
       "title": "Gate 2 Phase 2 reset",

@@ -22,6 +22,7 @@ import zoneSet from './it-zones.json' with { type:'json' };
 import { macseZoneMarkers, MACSE_CAPTION } from './storageZones.js';
 
 const URL = {
+  macse29: 'https://download.terna.it/terna/Rendiconto_EsitiMacse2029_definitivi_8df4bab78e49957.pdf#page=3',
   macse: 'https://www.terna.it/en/media/press-releases/detail/completed-first-macse-auction',
   plan: 'https://www.terna.it/en/electric-system/grid/national-electricity-transmission-grid-development-plan',
   tyrrhenian: 'https://www.terna.it/en/projects/public-engagement/tyrrhenian-link',
@@ -51,11 +52,11 @@ const points = [
     'Terna Tyrrhenian Link', URL.tyrrhenian),
 
   point('termini', ['Termini Imerese', '泰尔米尼伊梅雷塞'], [13.70, 37.99], 'node', ['HVDC landing', '高压直流登陆点'], ['current','future'],
-    ['Sicilian landing point of the Tyrrhenian Link, in the zone that cleared the highest MACSE price in the country.',
-     '第勒尼安互联在西西里的登陆点，位于全国MACSE出清价最高的区域。'],
-    ['A MACSE award here runs fifteen years from 2028; the link that relieves the constraint commissions the same year.',
-     '此处的MACSE中标合同自2028年起为期十五年；缓解该约束的联络线亦于同年投运。'],
-    'Terna MACSE / Tyrrhenian Link', URL.macse),
+    ['Sicily’s Tyrrhenian Link landing. Sicily led the first MACSE round for 2028 and slipped behind the South and Calabria for 2029.',
+     '第勒尼安互联在西西里的登陆点。西西里在 2028 年交付的首轮 MACSE 中均价最高，2029 年交付批次已低于南部及卡拉布里亚。'],
+    ['The first award protects fifteen years of receipts. New sites will face more competition as the link expands export capacity.',
+     '首轮合同锁定十五年服务费。联络线提高外送能力后，新项目将面对更强的竞争。'],
+    'Terna MACSE 2029', URL.macse29),
 
   point('terramala', ['Terra Mala / Quartu Sant\'Elena', '特拉马拉 / 夸尔图圣埃莱娜'], [9.25, 39.18], 'node', ['HVDC landing', '高压直流登陆点'], ['current','future'],
     ['Sardinian landing of the Tyrrhenian Link west branch; SA.CO.I.3 renews the Corsica–Tuscany route alongside it.',
@@ -178,6 +179,7 @@ const routes = [
 ];
 
 const sourceCatalog = [
+  { id:'it-map-macse29', owner:'Terna', title:'MACSE 2029 final zonal prices', url:URL.macse29, format:'PDF', cadence:'Per auction round', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-12-23' },
   { id:'it-map-macse', owner:'Terna', title:'MACSE first auction results', url:URL.macse, format:'HTML + PDF', cadence:'Per auction round', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-02' },
   { id:'it-map-plan', owner:'Terna', title:'Development Plan 2025–2034', url:URL.plan, format:'PDF', cadence:'Annual planning cycle', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-02' },
   { id:'it-map-tyrrhenian', owner:'Terna', title:'Tyrrhenian Link', url:URL.tyrrhenian, format:'HTML', cadence:'Project milestones', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-08-02' },
@@ -212,8 +214,8 @@ export const IT_GRID_MAP = {
     current: {
       label: ['Current · 2026', '当前 · 2026'],
       kicker: ['Generation south, demand north, storage bought by zone', '发电在南、需求在北、储能按区域采购'],
-      thesis: ['Renewables covered 41% of national demand in 2025 and are concentrated in the south and the islands, while industrial demand stays in the Po Valley. Terna answered with MACSE, buying 10 GWh of storage exclusively in the south and the islands.','2025年新能源满足全国需求的41%，且集中于南部与岛屿地区，而工业需求仍位于波河谷。Terna以MACSE作为应对，专门在南部与岛屿采购10GWh储能。'],
-      implication: ['Italy keeps zonal pricing and runs a zonal procurement on top of it. Sicily cleared 30% above Sud e Calabria for the same product — the clearest published locational signal on this platform.','意大利保留分区电价，并在其之上叠加分区采购。西西里同一产品出清价高出南部及卡拉布里亚30% — 这是本平台最清晰的公开区位信号。'],
+      thesis: ['Renewables met 41% of demand in 2025. Southern and island generation serves northern industry over constrained links. Terna contracted 10 GWh for 2028 and 16 GWh for 2029 through MACSE.','2025 年可再生能源满足全国 41% 的需求。南部与岛屿向北部工业区送电受限，Terna 通过 MACSE 为 2028 和 2029 年分别采购 10 GWh 和 16 GWh。'],
+      implication: ['Sicily’s weighted MACSE price went from 30% above the South and Calabria for 2028 to 0.9% below for 2029. Early delivery will matter more than the first auction’s geographic advantage.','西西里 MACSE 加权均价从 2028 年交付批次高出南部及卡拉布里亚约 30%，变为 2029 年交付批次低 0.9%。提前交付比首轮的区位优势更值钱。'],
     },
     future: {
       label: ['Planned · 2035', '规划 · 2035'],

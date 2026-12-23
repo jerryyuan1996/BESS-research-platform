@@ -1,34 +1,34 @@
 export default {
   "marketId": "gr",
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-23",
   "horizon": [
     "2027–2029",
     "2027—2029年"
   ],
   "confidence": "fair",
   "stage": [
-    "Storage stations are dispatching as developers compete for new grid offers",
-    "储能电站已参与调度，新建项目竞争接入资格"
+    "Battery dispatch is rising as the next wave competes for connections",
+    "电池调度量上升，新一批电站正在争抢接网资格"
   ],
   "headline": [
-    "In Greece, a battery with an award can still owe money at settlement",
-    "希腊获支持的电站，结算时也可能需要返还资金"
+    "Greece doubled the grant per MW. The grant per MWh stayed flat. The first annual settlement will separate the best acquisitions.",
+    "希腊四小时项目每 kWh 补助与两小时相同，首年清算单更能看出谁值得收购"
   ],
   "summary": [
-    "A Greek storage auction award can combine a construction grant with a two-way operating settlement. The operator compares the winning bid with a group benchmark and makes adjustments. A buyer needs the original licence date, outstanding refunds and the right to keep the remaining support.",
-    "希腊储能中标项目可同时获得建设补助并参与双向运营结算。结算方对照项目中标价与同组基准收入，再按规则调整。买方要核实最初的运营许可签发日、尚未清偿的退款以及能否承接剩余支持。"
+    "At the minimum duration, the second and third tenders each provided €50 per kWh. The operating scheme settles against a group revenue benchmark and can require repayments. PPC now operates a 50 MW two-hour battery and a 50 MW four-hour battery.",
+    "按最低时长折算，第二轮两小时和第三轮四小时项目的建设补助都是每 kWh 50 欧元。运营期按同组市场收入基准结算，项目可能收到补差，也可能需要返还。PPC 已有一座两小时和一座四小时电站投运，功率均为 50 MW。"
   ],
   "demandOutlook": [
-    "The new connection process covers up to 4,700 MW. If many of those projects open together, they could compete away part of the evening spread and reserve revenue. Test a new standalone plant on market cash alone unless it can document separate support.",
-    "新一轮可获接入条件的容量上限为 4,700 MW。若大批项目同期投运，晚间价差和备用收入都可能受挤压。新建独立储能若无单独的资助证明，应先按纯市场收入评估。"
+    "About 7.77 GW entered the priority list for up to 4.7 GW of connection offers. I expect new entrants to depress the most popular evening prices. A battery that consistently outperforms its settlement group and retains support after a sale should fetch a premium.",
+    "约 7.77 GW 的项目进入排序名单，运营方最多发出 4.7 GW 接网条件。我预计新站投产会先压低大家都在放电的晚峰价格。交易表现能持续跑赢同组基准、出售后又能保留支持资格的电站，将获得收购溢价。"
   ],
   "investmentMeaning": [
-    "For an operating purchase, reconcile actual receipts, repayments and remaining guarantees through closing. Price the same asset with and without transferable aid. A grant already collected by the seller adds no new cash for the buyer.",
-    "收购在运电站时，将实际收款、返还和剩余担保逐笔核到交割日。分别按能承接和不能承接运营支持计算买价。卖方已领的建设补助不会再次给买方带来现金。"
+    "Start the support clock on the licence date. Add the net annual adjustment once to actual market receipts and subtract any historic repayment still outstanding.",
+    "从运营许可签发日计算剩余支持年限。把年度补差或返还计入电站实际市场净收入，再扣除交割时尚未结清的往年欠款。"
   ],
   "whatWouldChange": [
-    "A signed transfer consent and reconciled annual settlement could support a higher price. Unresolved repayments, earlier rival commissioning or faster reserve-price erosion would reduce it.",
-    "正式转让同意书和已核对的年度结算单可能支持更高买价。若返还义务未清、竞争电站提前投运或备用价格更快下跌，应下调买价。"
+    "If repeated repayments absorb the trading advantage, I would withdraw the acquisition premium. Delays in new connections would improve the case for independent trading.",
+    "若连续几轮返还吃掉交易优势，我会取消收购溢价。若新增接网普遍延期，我会转而看好独立交易项目。"
   ],
   "facts": [
     {
@@ -146,8 +146,8 @@ export default {
       "id": "L3",
       "status": "observed",
       "reading": [
-        "At minimum duration, doubling the grant per kW left aid per kWh unchanged. The extra two hours must justify their cost through usable output or settlement value.",
-        "按最低时长折算，每千瓦补助翻倍后，每千瓦时补助仍相同。多出的两小时要靠可交付电量或结算价值收回增量成本。"
+        "At minimum duration the grant stays at €50/kWh. The extra two hours earn their keep through dispatch and net annual settlement.",
+        "按最低时长折算，两轮补助都为每 kWh 50 欧元。多装的两小时要靠额外调度和年度净结算收回成本。"
       ],
       "metric": [
         "Usable MWh at warranted power and award conditions",
@@ -194,8 +194,8 @@ export default {
       "id": "L6",
       "status": "gap",
       "reading": [
-        "Confirm the DAPEEP contract survives the sale and verify its remaining years. Model both payments and refunds, then switch to market cash at expiry.",
-        "核实出售后 DAPEEP 协议能否继续生效及剩余年限。逐期测算补差与返还，到期后只计有依据的市场收入。"
+        "The ten-year support clock starts at licensing. A buyer who takes over two years later is buying the remaining eight years, adjusted for any repayments.",
+        "十年支持期从发证日开始。若买家两年后接手，能购买的就是余下八年的净支持，还要扣除尚待返还的款项。"
       ],
       "metric": [
         "Verified transfer consent, net cash settled and years remaining",

@@ -96,14 +96,14 @@ export const SA_GRID_MAP = {
       kicker: ['Group 1: 2 GW / 8 GWh', '第一组：2GW/8GWh'],
       thesis: ['Four 500 MW sites on fifteen-year Storage Services Agreements, signed in August 2026 for SAR 4.35bn.',
                '四个500MW场址签订十五年储能服务协议，于2026年8月签署，投资43.5亿里亚尔。'],
-      implication: ['The structure is proven; the fee is unpublished.', '结构已验证；付费未公布。'],
+      implication: ['I would compare summer output guarantees, auxiliary cooling costs and caps on availability deductions before bidding for a stake.', '投资前我会比较高温出力质保、冷却用电成本和可用率扣款上限。'],
     },
     future: {
       label: ['Tendering · 2026–27', '招标中 · 2026–27'],
       kicker: ['Group 2: 3 GW / 12 GWh', '第二组：3GW/12GWh'],
       thesis: ['Group 2 specifies six 500 MW sites. SPPC published a qualified-applicants notice on 30 June 2026.',
                '第二批所列六个场址各500兆瓦。SPPC于2026年6月30日公布了合格申请人公告。'],
-      implication: ['An award, a signed fee and commercial operation are separate milestones to verify.', '授标、签署收费条款及投运是三个需分别核实的节点。'],
+      implication: ['Bidders who fix replacement costs early can offer a lower service fee and still protect margins through fifteen summers.', '能提前锁定换芯成本的联合体，更有底气降低服务费报价，保住十五个夏季的利润。'],
     },
   },
   layers: {

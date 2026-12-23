@@ -14,7 +14,7 @@ const URL = {
   omie: 'https://www.omie.es/es/file-download?parents=marginalpdbc&filename=marginalpdbc_20251231.1',
   guarantee: 'https://ficheiros-web.xunta.gal/cei/enerxia/guia-garantias-redes-enerxia-electrica-cas.pdf',
   ree: 'https://www.ree.es/en/press-release-type/transmission',
-  pinalm: 'https://www.miteco.gob.es/content/dam/miteco/es/prensa/20251230_NdP.%20El%20MITECO%20asigna%20818%20millones%20a%20126%20proyectos%20que%20reforzar%C3%A1n%20el%20almacenamiento%20energ%C3%A9tico%20a%20gran%20escala%20en%20todo%20el%20pa%C3%ADs.pdf',
+  pinalm: 'https://www.miteco.gob.es/es/prensa/ultimas-noticias/2026/noviembre/el-miteco-adjudica-56-millones-a-tres-nuevos-proyectos-de-almace.html',
   ne: 'https://github.com/topojson/world-atlas',
 };
 
@@ -26,34 +26,34 @@ const point = (id, name, coord, kind, subtype, periods, note, investor, source, 
 const points = [
   point('omie-price', ['Spanish day-ahead price — the trading reference', '西班牙日前电价 — 交易参照'], [-3.70, 40.42], 'node',
     ['Price reference', '价格参照'], ['past', 'current', 'future'],
-    ['One price for the peninsula, shared with Portugal in most hours. A 1 MW / 4 h battery earned €304.89/MW a day on it in 2025 — €111.3k a year — at a €65.2/MWh mean price.',
-     '半岛统一电价，多数时段与葡萄牙同价。2025年1MW/4小时储能每MW每日收入€304.89 — 每年11.13万欧元 — 均价€65.2/MWh。'],
-    ['The merchant seed is built on this price: €103k/MW a year at a 2028 start, the whole of the modelled revenue.',
-     '市场化收入种子值基于此价格：2028年投运时每MW每年10.3万欧元，即模型全部收入。'],
+    ['A perfect-foresight replay of 2025 Spanish day-ahead prices gives a four-hour battery about €111,300/MW for the year. The realised margin depends on execution and charging access.',
+     '按 2025 年西班牙日前价格做完全预见回放，四小时电池每 MW 全年可得约 11.13 万欧元。实际利润取决于成交价格和充电条件。'],
+    ['The 2028 reference case uses €103,000/MW of annual trading revenue. I expect midday charging to become more expensive as grant-funded sites enter service.',
+     '2028 年投运的参考项目按每 MW 每年 10.3 万欧元交易收入测算。我预计获资助项目陆续投运后，午间充电会变贵。'],
     'OMIE — day-ahead marginal prices', URL.omie),
 
   point('access-queue', ['Access and connection — the queue', '接入与并网 — 排队'], [-4.75, 38.90], 'node',
     ['Connection mechanism', '并网机制'], ['current', 'future'],
     ['Storage that exports applies like a generator and posts €40/kW, returned at operation; saturated nodes are allocated by tender. 7.6 GW of storage was in permitting at the end of 2025.',
      '可向电网送电的储能按发电设施申请并缴每kW €40担保，投运后退还；饱和节点通过招标分配。2025年底审批中的储能达7.6GW。'],
-    ['One price means siting costs nothing in the model; the connection decides whether there is a project. The marker is a reference, not a node.',
-     '单一价格意味着选址在模型中无成本；并网决定项目能否存在。该标记为参照而非具体节点。'],
+    ['A solar site with spare connection capacity can save grid costs and reach the market sooner. Check how much power can enter and leave the site in the most valuable hours.',
+     '有剩余接入容量的光伏电站能节省工程费，提前进入市场。先核对低价时能充多少电，晚峰能送出多少电。'],
     'Xunta de Galicia — guide to access and connection guarantees', URL.guarantee),
 
   point('pinalm', ['PINALM — the grant cohort', 'PINALM — 受资助机组'], [-2.50, 38.00], 'node',
     ['Grant programme', '补贴项目'], ['future'],
-    ['€818m to 126 projects for 2.2 GW / 9.4 GWh, to be built by the end of 2029; awarded by region with more for less-developed ones.',
-     '8.18亿欧元资助126个项目共2.2GW/9.4GWh，须于2029年底前建成；按地区分配，欠发达地区额度更高。'],
-    ['The largest dated piece of the fleet path. Located by region, not by site, so it is drawn as one reference.',
-     '机组路径中最大的有日期部分。按地区而非场址确定，因此绘为单一参照。'],
-    'MITECO — PINALM final award', URL.pinalm),
+    ['The 25 November 2026 update puts PINALM funding at €826 million across 130 projects. The portfolio targets 2.2 GW and 9.4 GWh across several technologies by the end of 2029.',
+     '按 2026 年 11 月 25 日更新，PINALM 向 130 个项目分配 8.26 亿欧元。多种技术合计计划在 2029 年底前建成 2.2 GW、9.4 GWh。'],
+    ['Track the commissioning of batteries that will buy during the same midday hours. Pumped hydro and thermal storage have different operating profiles.',
+     '判断午间买电竞争时，先看同一时段充电的电池何时投产。抽蓄和热储能要按各自的运行方式分别计算。'],
+    'MITECO — PINALM award update, 25 November 2026', URL.pinalm),
 ];
 
 const sourceCatalog = [
   { id: 'es-map-omie', owner: 'OMIE', title: 'Day-ahead marginal prices (marginalpdbc)', url: URL.omie, format: 'CSV', cadence: 'Daily', licence: 'Free use with the source cited', automation: 'A', checkedAt: '2026-10-29' },
   { id: 'es-map-guarantee', owner: 'Xunta de Galicia', title: 'Guide to grid access and connection guarantees', url: URL.guarantee, format: 'PDF', cadence: 'As revised', licence: 'Public official guidance', automation: 'C', checkedAt: '2026-10-29' },
   { id: 'es-map-ree', owner: 'Red Eléctrica', title: 'Transmission', url: URL.ree, format: 'HTML', cadence: 'As revised', licence: 'Publisher reuse terms', automation: 'C', checkedAt: '2026-10-29' },
-  { id: 'es-map-pinalm', owner: 'MITECO', title: 'PINALM final award', url: URL.pinalm, format: 'PDF', cadence: 'One-off', licence: 'May be used without citing (stated on the release)', automation: 'C', checkedAt: '2026-10-29' },
+  { id: 'es-map-pinalm', owner: 'MITECO', title: 'PINALM revised award totals, 25 November 2026', url: URL.pinalm, format: 'HTML', cadence: 'Award updates', licence: 'Publisher reuse terms', automation: 'C', checkedAt: '2026-12-23' },
   { id: 'es-map-boundary', owner: 'Natural Earth via world-atlas', title: 'Countries, 110m', url: URL.ne, format: 'TopoJSON', cadence: 'Periodic', licence: 'Public domain (Natural Earth)', automation: 'B', checkedAt: '2026-10-29' },
 ];
 
@@ -80,16 +80,16 @@ export const ES_GRID_MAP = {
     current: {
       label: ['Current · 2025–26', '当前 · 2025–26'],
       kicker: ['Solar troughs, a capacity market in law', '光伏低谷，容量市场立法'],
-      thesis: ['The four-hour value rose to €111.3k in 2025 and higher in 2026, batteries reached 193 MW, and the capacity market was created in September 2026.',
-               '四小时价值2025年升至11.13万欧元、2026年更高，电池达193MW，容量市场于2026年9月设立。'],
-      implication: ['A tiny fleet against a wide spread.', '小规模机组面对宽价差。'],
+      thesis: ['The 2025 day-ahead replay favoured four-hour batteries. Spain established a capacity market in September 2026. The reference project earns trading revenue only.',
+               '2025 年日前回放显示四小时电池有较大的套利空间。西班牙于 2026 年 9 月建立容量市场，参考项目仍只计交易收入。'],
+      implication: ['I favour solar sites that can add batteries before new neighbours start buying midday electricity.', '我更看好能赶在附近项目开始午间充电前完成配储的光伏电站。'],
     },
     future: {
       label: ['Building · 2027–30', '建设期 · 2027–30'],
       kicker: ['The grant fleet and the first auctions', '受资助机组与首批拍卖'],
-      thesis: ['PINALM\'s 2.2 GW built by 2029 and a fleet of about 7.5 GW by 2030 on the path; the first capacity auction expected in Q1 2027.',
-               '按路径，PINALM的2.2GW于2029年前建成，2030年机组约7.5GW；首次容量拍卖预计于2027年一季度举行。'],
-      implication: ['The fleet takes 7% of the value by 2028 and 13% by 2030.', '机组到2028年收回7%的价值，到2030年收回13%。'],
+      thesis: ['PINALM includes batteries, pumped hydro and thermal storage. The rate at which those 130 projects start charging will shape the price of surplus solar.',
+               'PINALM 的 130 个项目涵盖电池、抽蓄和热储能。它们开始消纳午间光伏的速度，将决定低价时段收窄得有多快。'],
+      implication: ['Value each capacity award on its accredited MW, bid and obligations. Test the trading case against tighter spreads.', '按每份中标合同的认可功率、报价与义务计算容量收入。纯交易项目要经得住价差收窄。'],
     },
   },
   layers: {

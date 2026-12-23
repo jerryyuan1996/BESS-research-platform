@@ -45,6 +45,7 @@ const URL = {
   cutP1: 'https://www.fingrid.fi/en/electricity-market-information/history-data-from-cut-p1/',
   grid: 'https://www.fingrid.fi/en/grid/development/power-transmission-grid-of-fingrid/',
   reserves: 'https://www.fingrid.fi/en/electricity-market/reserves/power-system-reserves/',
+  qualified: 'https://www.fingrid.fi/en/electricity-market-information/reserve-market-information/frequency-controlled-disturbance-reserve/',
   atlas: 'https://github.com/nvkelso/natural-earth-vector',
 };
 
@@ -60,8 +61,8 @@ const points = [
     ['Consumption centre', '消费中心'], ['past', 'current', 'future'],
     ['Finland\'s consumption is concentrated in the south while its wind is on the west coast and in the north. That mismatch is what Cut P1 measures and what the reinforcement programme is being built to close.',
      '芬兰的电力消费集中于南部，而风电位于西海岸与北部。这一错配正是断面P1所度量的对象，也是加强工程所要解决的问题。'],
-    ['This is where a battery would most want to sit and where it currently cannot: new grid storage connections in southern Finland are restricted until 2029. A contracted connection here is the scarce asset in this market.',
-     '这是储能最希望布局、但当前无法进入的区域：芬兰南部新增电网侧储能并网受限至2029年。此处已签约的并网容量是本市场的稀缺资产。'],
+    ['New connections in parts of southern Finland face restrictions through the grid reinforcement period. A binding energisation date is worth a premium at a constrained substation.',
+     '芬兰南部部分区域新增储能接入受限。在容量紧张的变电站，已经锁定送电日的项目更值钱。'],
     'Fingrid — southern Finland connection restrictions', URL.storageRestriction,
     { labelAnchor: 'start',
       companies: ['Fingrid main grid; Caruna and Helen Sähköverkko distribution',
@@ -74,8 +75,8 @@ const points = [
     ['Wind cluster', '风电集群'], ['current', 'future'],
     ['About 5,000 MW of wind has been built on the west coast, making wind the swing producer in the Finnish system and the source of the short-cycle volatility a battery trades.',
      '西海岸已建成约5,000MW风电，使风电成为芬兰系统的边际调节电源，也是储能所交易的短周期波动的来源。'],
-    ['Connection capacity remains available here and in the north while the south is closed. Because Finland is one price area, siting here costs nothing in modelled revenue — the whole locational question is whether you can connect, not what you earn.',
-     '在南部关闭并网的同时，此处与北部仍有并网容量可用。由于芬兰为单一报价区，在此选址不会造成模型收入损失 — 选址问题的全部在于能否并网，而非收益高低。'],
+    ['Finland has one price area. The local connection still determines how much a site can charge and how reliably it can deliver upward reserve.',
+     '芬兰采用统一报价区，当地接入条件仍会决定电站能充多少电、向上备用能否足额交付。'],
     'Fingrid — main grid development', URL.grid,
     { operatingCapacity: ['About 5,000 MW of wind built on the west coast', '西海岸已建成风电约5,000MW'] }),
 
@@ -101,10 +102,10 @@ const points = [
 
   point('reserve-market', ['National reserve markets', '全国备用市场'], [26.50, 61.60], 'node',
     ['Revenue mechanism', '收入机制'], ['current', 'future'],
-    ['FFR, FCR-N, FCR-D up and down, aFRR and mFRR are procured nationally, not by location. The fast products a battery wins total under 800 MW of obligation for 2026.',
-     'FFR、FCR-N、FCR-D上调与下调、aFRR及mFRR均按全国而非按区域采购。2026年储能可参与的快速品种需求合计不足800MW。'],
-    ['This is the revenue line and the risk in the same sentence. Against about 795 MW of fast-reserve obligation, connected storage passed 1,050 MW in February 2026 — an acute saturation warning, though the obligation is a sum across separately procured products and the fleet includes capacity not prequalified for all of them. It is why this dashboard withholds a reserve revenue level rather than publishing one.',
-     '收入与风险同在于此。面对约795MW的快速备用需求，已并网储能于2026年2月已超过1,050MW — 这构成强烈的饱和预警，但需求方为多个独立采购品种的合计，机组方亦包含未通过全部品种预审的容量。这正是本看板暂缓发布备用收入水平的原因。'],
+    ['Fingrid expects average FCR-N purchases to rise from 128 to 131 MW between 2027 and 2029. Upward mFRR rises from 385 to 440 MW over the same period.',
+     'Fingrid 预计 2027 至 2029 年，常规调频备用平均采购量从 128 增至 131 MW，向上手动恢复备用从 385 增至 440 MW。'],
+    ['About 1,007 MW already qualify for FCR-N across all technologies. I favour batteries able to switch into upward mFRR and preserve enough charge to sustain a call.',
+     '已有约 1,007 MW 各类资源拿到常规调频备用资格。我更看好能转做向上手动恢复备用、留足电量应对持续调用的电站。'],
     'Fingrid — power system reserves', URL.reserves),
 
   /* ---- plan -------------------------------------------------------------- */
@@ -136,7 +137,8 @@ const sourceCatalog = [
   { id: 'fi-map-restriction', owner: 'Fingrid', title: 'Restrictions on new energy storage facility connections in southern Finland', url: URL.storageRestriction, format: 'HTML', cadence: 'As revised', licence: 'Publisher reuse terms', automation: 'B', checkedAt: '2026-08-18' },
   { id: 'fi-map-cutp1', owner: 'Fingrid', title: 'North–South cut in Finland (Cut P1) — history data', url: URL.cutP1, format: 'HTML + open data', cadence: 'Weekly', licence: 'Fingrid open data terms — see gate FI-2', automation: 'B', checkedAt: '2026-08-18' },
   { id: 'fi-map-grid', owner: 'Fingrid', title: 'Fingrid electricity transmission network', url: URL.grid, format: 'HTML', cadence: 'Periodic', licence: 'Publisher reuse terms', automation: 'C', checkedAt: '2026-08-18' },
-  { id: 'fi-map-reserves', owner: 'Fingrid', title: 'Power system reserves', url: URL.reserves, format: 'HTML', cadence: 'Annual', licence: 'Publisher reuse terms', automation: 'B', checkedAt: '2026-08-18' },
+  { id: 'fi-map-reserves', owner: 'Fingrid', title: 'Power system reserves', url: URL.reserves, format: 'HTML', cadence: 'Annual', licence: 'Publisher reuse terms', automation: 'B', checkedAt: '2026-12-23' },
+  { id:'fi-map-qualified', owner:'Fingrid', title:'Prequalified capacity by reserve product', url:URL.qualified, format:'HTML', cadence:'Periodic', licence:'Publisher reuse terms', automation:'C', checkedAt:'2026-12-23' },
   { id: 'fi-map-boundary', owner: 'Natural Earth', title: 'Admin-0 countries, 110m, via world-atlas', url: URL.atlas, format: 'GeoJSON', cadence: 'Periodic', licence: 'Public domain (Natural Earth)', automation: 'B', checkedAt: '2026-08-18' },
 ];
 
@@ -164,8 +166,8 @@ export const FI_GRID_MAP = {
     current: {
       label: ['Current · 2026', '当前 · 2026'],
       kicker: ['One price, and a closed door in the south', '单一电价，南部大门关闭'],
-      thesis: ['Wind became the swing producer, the day-ahead market moved to 15-minute settlement in October 2025, and Fingrid restricted new storage connections in southern Finland until 2029 against more than 30 GW of requests.',
-               '风电成为边际调节电源，日前市场已于2025年10月转为15分钟结算，且Fingrid在超过30GW并网申请的情况下，将芬兰南部新增储能并网限制延至2029年。'],
+      thesis: ['New battery connections are restricted in parts of the south. From 2027 Fingrid will procure domestic frequency containment reserves hourly.',
+               '芬兰南部部分区域新增电池接入受限。2027 年起，Fingrid 在国内按小时采购调频遏制备用。'],
       implication: ['Hourly reserve awards determine what a battery can earn. The connection date determines when a site can start earning it.',
                     '备用市场每小时的成交量和价格决定一座电站能赚多少，并网日期决定它何时能开始赚钱。'],
     },
@@ -174,8 +176,8 @@ export const FI_GRID_MAP = {
       kicker: ['The reinforcement, and what it protects', '加强工程及其所维护的目标'],
       thesis: ['Hikiä–Toivila and the wider north–south programme add roughly 1,500 MW of transfer capacity, undertaken explicitly so Finland can remain a single price area.',
                'Hikiä–Toivila及更广泛的南北工程新增约1,500MW输电能力，其明确目的是使芬兰得以维持单一报价区。'],
-      implication: ['Two things change together when it completes: the south reopens to storage connections, and the scarcity protecting the incumbent fleet ends.',
-                    '工程完工时有两件事同时发生：南部重新开放储能并网，同时保护在运机组的稀缺性随之消失。'],
+      implication: ['Where reinforcement unlocks new connections, I expect the premium on existing access to narrow as more batteries bid for the same reserve hours.',
+                    '扩网后能接入更多电池的地区，争夺同一备用时段的报价会增加，我预计既有接网权的溢价会随之收窄。'],
     },
   },
   layers: {

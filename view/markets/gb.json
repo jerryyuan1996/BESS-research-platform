@@ -1,8 +1,8 @@
 {
   "marketId": "gb",
   "thesis": [
-    "Liquid, financeable and close to saturation. The reference project falls short of the fund's target, with little of its revenue secured; four hours wins de-rated capacity while two-hour assets still win connections. A fund buys operating assets that carry a toll, not new build.",
-    "流动性好、易于融资，但已接近饱和。参考项目达不到基金目标回报，且锁定的收入很少；四小时设计赢得折减后容量，两小时资产仍能拿到并网。基金应收购附带租赁合同的在运资产，而非新建。"
+    "The Gate 2 Phase 2 pause increases the advantage of operating assets. I prefer transferable four-hour tolls at sites that repeatedly win dispatch during network constraints. A new build still falls short at the assumed rent and capacity payment.",
+    "Gate 2 第二阶段暂停发出要约，扩大了在运资产的时间优势。我更看好租约可转让、在输电受限时持续获调的四小时电站。按现有租金和容量费假设，新建仍低于基金回报门槛。"
   ],
   "grades": {
     "assetReturn": {
@@ -363,19 +363,26 @@
       ],
       "effect": null,
       "label": [
-        "CMP470 takes effect on 15 December",
-        "CMP470 定于 12 月 15 日实施"
+        "CMP470 implemented",
+        "CMP470 已实施"
       ],
       "expected": "2026-12-15",
       "source": {
-        "publisher": "Ofgem",
-        "url": "https://www.ofgem.gov.uk/sites/default/files/2026-11/ofgem-decision-to-approve-cmp470.pdf",
+        "publisher": "NESO",
+        "url": "https://www.neso.energy/industry-information/codes/cusc/modifications/cmp470-introducing-oversubscribed-technologies-commitment-fee",
         "access": "opened"
       },
       "note": [
-        "Ofgem approved the code change on 1 December. The implementation date is 15 December. Activation of securities is a later step, subject to the security freeze through 31 March 2027. Verify the project’s designation, effective security notice, exemptions and actual amount.",
-        "Ofgem 于 12 月 1 日批准规则修订，实施日为 12 月 15 日。担保启动为后续步骤，需考虑截至 2027 年 3 月 31 日的担保冻结期。 核查项目适用性、正式担保通知、豁免及实际金额。"
-      ]
+        "Check the activation notice, existing security and any site exemption. Gate 2 Phase 2 is a separate pause.",
+        "核对启动通知、已缴担保和项目豁免。Gate 2 第二阶段要约暂停另列。"
+      ],
+      "outcome": {
+        "on": "2026-12-15",
+        "text": [
+          "CMP470 took effect. A separate activation step determines which projects must post security.",
+          "CMP470 已实施。担保义务另按启动通知和各项目适用条件确定。"
+        ]
+      }
     },
     {
       "id": "gb-gate-2-battery-progression-limit",
@@ -474,8 +481,8 @@
       ],
       "action": {
         "text": [
-          "Buy only operating assets that carry a toll; read the Gate 2 policy before any greenfield exposure.",
-          "只收购附带租赁合同的在运资产；涉足绿地项目前先看清Gate 2政策。"
+          "Prioritise operating assets with a transferable toll and a dispatch record. For new sites check the Gate 2 offer phase and binding energisation date while Phase 2 is paused.",
+          "优先收购租约可转让、有持续获调记录的在运站。Gate 2 第二阶段要约暂停期间，核清新建项目所属批次和已锁定的送电日。"
         ],
         "due": null
       },
