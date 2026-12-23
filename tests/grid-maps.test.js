@@ -7,6 +7,7 @@ import { readFile } from 'node:fs/promises';
    src/markets/gridMapRegistry.all.js. */
 import '../src/markets/gridMapRegistry.all.js';
 import { allGridMaps } from '../src/markets/gridMapRegistry.js';
+import { loadMarketOutlook } from '../src/marketOutlook/load.js';
 import {
   gridMapSources, validateGridMapCollection,
 } from './helpers/grid-map-validation.js';
@@ -24,6 +25,33 @@ test('every allocation dashboard has an investor-grade public-source grid map', 
     ],
   );
   assert.deepEqual(validateGridMapCollection(allGridMaps()), []);
+});
+
+test('map details and the investment outlook cite the same grants, fleet sample and capacity rules', async () => {
+  const get = id => allGridMaps().find(m => m.marketId === id);
+  const es = await loadMarketOutlook('es');
+  const grant = get('es').points.find(p => p.id === 'pinalm');
+  assert.equal(grant.sourceUrl, es.sources.aid.url);
+  const ca = await loadMarketOutlook('caiso');
+  const rule = get('caiso').points.find(p => p.id === 'nqc');
+  assert.equal(rule.sourceUrl, ca.sources.duration.url);
+  const tx = await loadMarketOutlook('ercot');
+  const west = get('ercot').points.find(p => p.id === 'permian');
+  assert.equal(west.sourceUrl, tx.sources.imm.url);
+  for (const i of [0, 1]) {
+    const cohort = es.facts.find(f => f.id === 'aid').text[i];
+    const fleet = ca.facts.find(f => f.id === 'fleet').text[i];
+    const duration = tx.logics.find(l => l.id === 'L3').reading[i];
+    for (const [a, b, pattern] of [
+      [cohort, grant.note[i], /130/],
+      [fleet, get('caiso').periods.current.thesis[i], /17,285/],
+      [duration, west.operatingCapacity[i], /1\.83/],
+      [ca.facts.find(f => f.id === 'long-duration').text[i], rule.note[i], /2027/],
+    ]) {
+      assert.match(a, pattern);
+      assert.match(b, pattern);
+    }
+  }
 });
 
 test('map source records are unique, public and future-refreshable', () => {
