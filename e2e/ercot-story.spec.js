@@ -67,6 +67,12 @@ test('ERCOT chapter links, Back, refresh and a language switch keep the readerâ€
   await page.goBack(); await expect(page).toHaveURL(/shot=ercot-05/);
   await expect(dialog.locator('#ix-shot-ercot-05')).toBeFocused();
   await expect(dialog.locator('#ix-shot-ercot-05')).toBeInViewport();
+  await expect.poll(() => dialog.locator('#ix-shot-ercot-05').evaluate(async title => {
+    await new Promise(requestAnimationFrame);
+    const panel = title.closest('.ix-story-body').getBoundingClientRect();
+    const heading = title.getBoundingClientRect();
+    return heading.top >= panel.top && heading.bottom <= panel.bottom;
+  })).toBe(true);
   await expect(page).toHaveURL(/shot=ercot-05/);
   await page.reload();
   await expect(page.locator('.ix-story-dialog #ix-shot-ercot-05')).toBeFocused();

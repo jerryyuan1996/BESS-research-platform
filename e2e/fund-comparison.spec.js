@@ -57,11 +57,16 @@ test('the full fixed revenue axis and the selected case survive a narrow screen'
 	await point.press('Enter');
 	for (const width of [320, 390, 1051, 1440]) {
 		await page.setViewportSize({width, height: 900});
-		await expect.poll(() => matrix.evaluate(svg => {
+		// ResizeObserver replaces the SVG. Resolve and measure it in the same browser task.
+		await expect.poll(() => page.evaluate(() => {
+			const charts = document.querySelectorAll('.ix-matrix-svg');
+			if (charts.length !== 1) return false;
+			const [svg] = charts;
 			const frame = svg.parentElement.getBoundingClientRect();
 			const plot = svg.getBoundingClientRect();
-			return plot.left >= frame.left - 1 && plot.right <= frame.right + 1 &&
-				[...svg.querySelectorAll('.ix-point-label')].every(label => {
+			const labels = svg.querySelectorAll('.ix-point-label');
+			return plot.width > 0 && plot.left >= frame.left - 1 && plot.right <= frame.right + 1 &&
+				labels.length > 0 && [...labels].every(label => {
 					const box = label.getBoundingClientRect();
 					return box.left >= plot.left - 1 && box.right <= plot.right + 1;
 				});
