@@ -30,6 +30,7 @@
     "policy:discover": "node scripts/policy/discover.mjs",
     "test:policy": "node --test tests/policy-*.test.mjs",
     "policy:verify": "node scripts/policy/verify.mjs",
+    "radar:scan": "node scripts/radar/scan.mjs",
     "etl:verify:gb": "node etl/verify-gb-official.mjs",
     "etl:verify:grid-maps": "node etl/verify-grid-map-sources.mjs",
     "etl:verify:public-sources": "node etl/verify-public-sources.mjs",

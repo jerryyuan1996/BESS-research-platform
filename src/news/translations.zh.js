@@ -1,6 +1,16 @@
 // Editorial Chinese translations. Keep the publisher's title, excerpt and URL intact.
 // A changed title or summary must be reviewed on its own merits.
 export const NEWS_ZH = {
+  "https://www.pv-magazine.com/2026/12/22/spanish-solar-capture-price-reaches-e121-11-mwh-in-november/": {
+    "title": [
+      "Spanish solar capture price reaches €121.11/MWh in November",
+      "西班牙 11 月光伏发电加权均价达 121.11 欧元/MWh"
+    ],
+    "summary": [
+      "Spain's solar fleet captured an average price of €121.11 ($129.44)/MWh in November 2026, equivalent to 72% of the wholesale market average. Scheduled solar generation fell from 3.70 TWh to 3.15 TWh between the base and final operating programs, while non-integrable renewable energy reached 134.4 GWh. The post Spanis…",
+      "2026 年 11 月，西班牙光伏发电加权均价为 121.11 欧元/MWh（129.44 美元/MWh），相当于批发市场均价的 72%。从初始到最终运行计划，光伏计划发电量由 3.70 TWh 降至 3.15 TWh，未能消纳的可再生能源电量达 134.4 GWh。"
+    ]
+  },
   "https://modoenergy.com/public-podcast?wchannelid=vtx0dp52da&wmediaid=2dqapfzrlc": {
     "title": [
       "Why Germany's Battery Storage Market Is Harder Than It Looks - Terralayr",

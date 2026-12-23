@@ -39,7 +39,7 @@ export function newsItems(snapshot) {
   }).sort((a,b) => b.t.localeCompare(a.t));
 }
 export function filterNews(items, params, market, now = Date.now()) {
-  if (params.get('type') === 'policy' || ['lifecycle','mechanism','deadline','freshness','strength','review'].some(key => params.get(key))) return [];
+  if ((params.get('type') && params.get('type') !== 'news') || ['topic','lifecycle','mechanism','deadline','freshness','strength','review'].some(key => params.get(key))) return [];
   return items.filter(item => {
     const marketId = market || params.get('market');
     if (marketId && !item.markets.includes(marketId)) return false;
@@ -51,12 +51,15 @@ export function filterNews(items, params, market, now = Date.now()) {
     return !days || Date.parse(item.t) >= now - days * 86400000;
   });
 }
-export function coverageRows(events, items, jurisdictionOf) {
+export function coverageRows(events, items, jurisdictionOf, notes = []) {
   const ids = new Set([...Object.keys(JURISDICTIONS), ...events.map(jurisdictionOf), ...items.flatMap(i => i.jurisdictions)]);
   return [...ids].filter(Boolean).map(id => {
     const policyCount = events.filter(event => jurisdictionOf(event) === id).length;
     const newsCount = items.filter(item => item.jurisdictions.includes(id)).length;
-    return {id,label:JURISDICTIONS[id] || [id,id],policyCount,newsCount,count:policyCount+newsCount};
+    const regional = notes.filter(item => item.jurisdictions.includes(id));
+    const pendingCount = regional.filter(item => item.kind === 'pending').length;
+    const observationCount = regional.length - pendingCount;
+    return {id,label:JURISDICTIONS[id] || [id,id],policyCount,newsCount,observationCount,pendingCount,count:policyCount+newsCount+regional.length};
   });
 }
 export async function loadNews() {

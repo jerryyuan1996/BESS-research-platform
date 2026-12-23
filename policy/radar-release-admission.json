@@ -1,0 +1,261 @@
+{
+  "approvalId": "analyst-radar-20261223",
+  "parent": "366275d243854a017d6b8ef54ac5fc94d58a5d06e10406d469622fac21091a8b",
+  "releaseSnapshotHash": "26c49fb8c76584bf8bb90da319ac5b3a84421479be3aeac2dc684226895c8319",
+  "proposalFileSHA256": "c6d1963617dce28336ceb2fb0970eb63908d52de452cd4c5758e1cd960d2951d",
+  "sourceUse": {
+    "newAutomatedAcquisition": false,
+    "extendsToNewDocumentsOrHashes": false,
+    "modelTransmission": false,
+    "maxQuoteChars": 0
+  },
+  "documents": [
+    {
+      "documentId": "de-agnes-notice-dec26",
+      "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261223_Agnes.html",
+      "originalByteHash": "f6412ab84f5830a41f9eb133c1230096bd5bfaba45e0777f9ffec8970fe4d966",
+      "proofMode": "page_text"
+    },
+    {
+      "documentId": "de-agnes-final-dec26",
+      "url": "https://bundesnetzagentur.de/DE/Beschlusskammern/1_GZ/GBK-GZ/2025/GBK-25-01-1x3_AgNes/Downloads/FL-AgNes_DE_DL_BF.pdf?__blob=publicationFile&v=6",
+      "originalByteHash": "5e65423d0d493a5f35a79fb4f32b57f22beec4becb149793eddd60ec6631be3f",
+      "proofMode": "selected_pdf_pages"
+    },
+    {
+      "documentId": "wa-aepc-19-dec26",
+      "url": "https://www.aemo.com.au/consultations/current-and-closed-consultations/aepc_2026_19",
+      "originalByteHash": null,
+      "proofMode": "manually_read_section"
+    },
+    {
+      "documentId": "gb-inquiry-dec26",
+      "url": "https://www.ofgem.gov.uk/transparency-document/electricity-grid-connection-delays-inquiry-terms-reference",
+      "originalByteHash": "2a8e510368571113570863a90645ff3ce20dbc41fc3214ab12f8369a37e8aa80",
+      "proofMode": "page_text"
+    },
+    {
+      "documentId": "nem-mvf-final-dec26",
+      "url": "https://www.aemo.com.au/consultations/current-and-closed-consultations/market-visibility-framework-consultation",
+      "originalByteHash": null,
+      "proofMode": "manually_read_section"
+    },
+    {
+      "documentId": "it-tide-462-dec26",
+      "url": "https://www.arera.it/atti-e-provvedimenti/dettaglio/26/462-26",
+      "originalByteHash": null,
+      "proofMode": "manually_read_section"
+    },
+    {
+      "documentId": "it-settlement-459-dec26",
+      "url": "https://www.arera.it/atti-e-provvedimenti/dettaglio/26/459-26",
+      "originalByteHash": null,
+      "proofMode": "manually_read_section"
+    },
+    {
+      "documentId": "gb-cmp470-decision-dec26",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-11/ofgem-decision-to-approve-cmp470.pdf",
+      "originalByteHash": "afaf9ea437bef4cc8245e8c29f43581da9b76cdb9325e4755f0c149307a0de65",
+      "proofMode": "selected_pdf_pages"
+    },
+    {
+      "documentId": "gb-cmp470-status-dec26",
+      "url": "https://www.neso.energy/industry-information/codes/cusc/modifications/cmp470-introducing-oversubscribed-technologies-commitment-fee",
+      "originalByteHash": null,
+      "proofMode": "manually_read_section"
+    },
+    {
+      "documentId": "wa-rcm-calendar-dec26",
+      "url": "https://www.aemo.com.au/energy-systems/electricity/wholesale-electricity-market-wem/wa-reserve-capacity-mechanism/reserve-capacity-timetable",
+      "originalByteHash": null,
+      "proofMode": "manually_read_section"
+    },
+    {
+      "documentId": "wa-rcm-2027-dec26",
+      "url": "https://www.aemo.com.au/-/media/files/electricity/wem/reserve_capacity_mechanism/timetable/2027/2027-reserve-capacity-cycle-timetable.pdf?rev=05387b1de19248b085d3cbef8f50ec04&sc_lang=en",
+      "originalByteHash": null,
+      "proofMode": "manually_read_section"
+    },
+    {
+      "documentId": "it-macse-confirmation-dec26",
+      "url": "https://www.terna.it/it/sistema-elettrico/pubblicazioni/news-operatori/dettaglio/pubblicazione-esiti-definitivi-asta-macse-anno-consegna-2029",
+      "originalByteHash": "95ec6f7a3d3b492ed24745544218710ef524f007509efc7388afd0a4dbfa5a42",
+      "proofMode": "page_text"
+    },
+    {
+      "documentId": "it-macse-awards-dec26",
+      "url": "https://download.terna.it/terna/Terna_second_Macse_auction_completed_8df4a51b02d63b2.pdf",
+      "originalByteHash": "974a33fe7a3534dc672b7b8be87f05451c941f1a2fe372b43b94992803e1d462",
+      "proofMode": "selected_pdf_pages"
+    }
+  ],
+  "bindings": [
+    {
+      "documentId": "de-agnes-notice-dec26",
+      "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261223_Agnes.html",
+      "sourceId": "src-de-agnes-notice-dec26",
+      "locator": "Betreiber von Stromspeichern, Stichtag für Investitionsentscheidungen",
+      "releaseSourceHash": "1e28ceb8d1c1ba70f33ed1820c1df580588b00204a2eccaa0520becff25d87a1"
+    },
+    {
+      "documentId": "de-agnes-final-dec26",
+      "url": "https://bundesnetzagentur.de/DE/Beschlusskammern/1_GZ/GBK-GZ/2025/GBK-25-01-1x3_AgNes/Downloads/FL-AgNes_DE_DL_BF.pdf?__blob=publicationFile&v=6",
+      "sourceId": "src-de-agnes-final-dec26",
+      "locator": "Beschluss p. 2, 2 Nr. 4, 10.1–10.2, 17.6, Begründung pp. 156–157",
+      "releaseSourceHash": "1b6efd79b2ad9ab376340e76e79fda1e5b7a72010ff7d6c4bec73dce0efdf8f0"
+    },
+    {
+      "documentId": "wa-aepc-19-dec26",
+      "url": "https://www.aemo.com.au/consultations/current-and-closed-consultations/aepc_2026_19",
+      "sourceId": "src-wa-aepc-19-dec26",
+      "locator": "The consultation process, Matter under consultation",
+      "releaseSourceHash": "1d2d7b0cf6fa6a656a786bafdef8f4dd3f07190444d0509c0b491a068d673b98"
+    },
+    {
+      "documentId": "gb-inquiry-dec26",
+      "url": "https://www.ofgem.gov.uk/transparency-document/electricity-grid-connection-delays-inquiry-terms-reference",
+      "sourceId": "src-gb-inquiry-dec26",
+      "locator": "Publication date, scope, phased approach and next steps",
+      "releaseSourceHash": "2a6d898fec1a64816c14c9da02881a7c89209bf8877f3db5e63e5d46a5c9543f"
+    },
+    {
+      "documentId": "nem-mvf-final-dec26",
+      "url": "https://www.aemo.com.au/consultations/current-and-closed-consultations/market-visibility-framework-consultation",
+      "sourceId": "src-nem-mvf-final-dec26",
+      "locator": "Final Report, recommendations and background",
+      "releaseSourceHash": "453cefb1cc9ed08957b491743ddc2df236d9d0dbe611a0b5975ebfe699158012"
+    },
+    {
+      "documentId": "it-tide-462-dec26",
+      "url": "https://www.arera.it/atti-e-provvedimenti/dettaglio/26/462-26",
+      "sourceId": "src-it-tide-462-dec26",
+      "locator": "Consultazione, data ultima per invio osservazioni, descrizione",
+      "releaseSourceHash": "59797901e1a5b35c03c6aa18330654aef49e2a80bca623c9d8f670ad8012c430"
+    },
+    {
+      "documentId": "it-settlement-459-dec26",
+      "url": "https://www.arera.it/atti-e-provvedimenti/dettaglio/26/459-26",
+      "sourceId": "src-it-settlement-459-dec26",
+      "locator": "Delibera, data pubblicazione, descrizione",
+      "releaseSourceHash": "b30c4b3280869b3b6f28da3e99513423c71cfa5fc7eddec55c5b83bdcfe9f241"
+    },
+    {
+      "documentId": "gb-cmp470-decision-dec26",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-11/ofgem-decision-to-approve-cmp470.pdf",
+      "sourceId": "src-gb-cmp470-decision-dec26",
+      "locator": "Decision and implementation dates, modification proposal and exemptions",
+      "releaseSourceHash": "23eadc3e97bb8543b0fc56aeb1ad71bd84abb1babca13ab51e22ea691b8bb927"
+    },
+    {
+      "documentId": "gb-cmp470-status-dec26",
+      "url": "https://www.neso.energy/industry-information/codes/cusc/modifications/cmp470-introducing-oversubscribed-technologies-commitment-fee",
+      "sourceId": "src-gb-cmp470-status-dec26",
+      "locator": "Modification status and last update",
+      "releaseSourceHash": "0dcd95c320b893b4242870c07d24cf012fc957da5f347c5e912b1b13c27fae6f"
+    },
+    {
+      "documentId": "wa-rcm-calendar-dec26",
+      "url": "https://www.aemo.com.au/energy-systems/electricity/wholesale-electricity-market-wem/wa-reserve-capacity-mechanism/reserve-capacity-timetable",
+      "sourceId": "src-wa-rcm-calendar-dec26",
+      "locator": "2027 Reserve Capacity Cycle timetable and amendment notice",
+      "releaseSourceHash": "97be870e95e24b97c991b7cfd5eba4a1ec7ab59a2e7c53121ecf5a086bf4d757"
+    },
+    {
+      "documentId": "wa-rcm-2027-dec26",
+      "url": "https://www.aemo.com.au/-/media/files/electricity/wem/reserve_capacity_mechanism/timetable/2027/2027-reserve-capacity-cycle-timetable.pdf?rev=05387b1de19248b085d3cbef8f50ec04&sc_lang=en",
+      "sourceId": "src-wa-rcm-2027-dec26",
+      "locator": "Page 1, ESM Rules 4.1.4, 4.1.5, 4.1.7, 4.1.8",
+      "releaseSourceHash": "3c2d958cd1b85f73c3e0eed1ce55cd9790c03c1c4c824ff36c9592e23bc2c832"
+    },
+    {
+      "documentId": "it-macse-confirmation-dec26",
+      "url": "https://www.terna.it/it/sistema-elettrico/pubblicazioni/news-operatori/dettaglio/pubblicazione-esiti-definitivi-asta-macse-anno-consegna-2029",
+      "sourceId": "src-it-macse-confirmation-dec26",
+      "locator": "Data di pubblicazione e conferma degli esiti",
+      "releaseSourceHash": "c25b633694a0ab38a15be6d75eb91d5c5f81f713042b52383022a8d7e512cc5b"
+    },
+    {
+      "documentId": "it-macse-awards-dec26",
+      "url": "https://download.terna.it/terna/Terna_second_Macse_auction_completed_8df4a51b02d63b2.pdf",
+      "sourceId": "src-it-macse-awards-dec26",
+      "locator": "Press release, total volume, weighted average and area breakdown",
+      "releaseSourceHash": "b4b98be996d20bc10bd8b5ba66e0b73494e4362e81f44b1f91104e52f3457449"
+    }
+  ],
+  "recordHashes": {
+    "instruments": {
+      "pol-de-grid-access-policy": "e9019198f4b2c9b74ce703b82d1795c67b848678553c02860b246e4c3c6c6836",
+      "pol-wa-dispatch-20261222": "895749ecef6e82345adcc946efeb28f49524ed1d7f222197e1b5508160a4922d",
+      "pol-gb-grid-inquiry-20261217": "3ad347e1dd4754121ee29e8e69831bd209e833af989ba5cd832548375a4a4b72",
+      "pol-nem-mvf-20261217": "96e927c582288b40207aaa42e0842b4ddb755e4807f77305845904a36bd3dbc8",
+      "pol-it-tide-20261203": "c42907cfa7b221a58f7ddb3dc7e34298f1f70b18f78ffd800092954b309897c6",
+      "pol-it-settlement-20261203": "af625f127018acab0e24e45a2aaa88fd861f1841f8e3af74d2747f334ecd7d26",
+      "pol-gb-cmp470-20261201": "15b142740ec4af4cf51eab153eceeb9aa64f8e97ffc6b4299dfb54a6626a5dfe",
+      "pol-wa-rcm-20261127": "d5a4970459f702ad12a83edcda1f89a7ab5c3141ba3f9ce0c57b8ca6d59d780e",
+      "pol-it-macse-20261126": "292935c6083566c2ba94367f97d00296df328953fe360d8326edd7d1d0a97391"
+    },
+    "events": {
+      "evt-de-agnes-20261223": "4b49d7f9aed0f0df4affa3e72e48b1a94aa4c9db4a9fb18049cee5a683d8db38",
+      "evt-wa-dispatch-20261222": "b08dcfb219ac194b59f2e16883043b4149fd27d2431de19fd6625d098b1f6287",
+      "evt-gb-grid-inquiry-20261217": "7e579760ba8062e9d696e6b8a7625f58906f972089b603633df0f09a7e6279b9",
+      "evt-nem-mvf-20261217": "2678980945c0edc560fc7158b5e9851e9802817cfaff36b8decca35efc59c381",
+      "evt-it-tide-20261203": "168e5224fa8215ba229e24c4518abc1a30404ea17059fbd50379589c34a4953d",
+      "evt-it-settlement-20261203": "66b60374edf766bf241c87112ba175998a47bd5313653e820cfa865cfa4988fb",
+      "evt-gb-cmp470-20261201": "e06e935055f7a1598dd5a1eec04f6dc6dc8227fc3a414993936da592ceac64c5",
+      "evt-wa-rcm-20261127": "ce5643c1c61421f0c3b142d6ab2f6b4a709b7b60ebc2febba7e5016a17c8cc76",
+      "evt-it-macse-20261126": "04e7fbc91fcde27f7c110723d2cfca568a6a020fb15f399098d675bcf9211a8d"
+    },
+    "claims": {
+      "cl-de-agnes-20261223-status": "860e33742a96ee3d1fccebe4dc9509fd46a60c48a54b6966a43f20dcde1faf7a",
+      "cl-de-agnes-20261223-scope": "1b6eab61f49060f7f9248cec492dd8a7b39f33c1a97eafa7078598a4ceed49ad",
+      "cl-de-agnes-20261223-adopted_at-2026-12-22": "2c1e398ff8e58e92e39c2c6f2a2767f6df67b5f6b4dbdbce97594e41293315dc",
+      "cl-de-agnes-20261223-deadline_at-2026-12-31": "c11a8d1ceb345932b5eb2c8b5f07aed1fb1c54eaa3e35a6f892b5b79515eb1fc",
+      "cl-de-agnes-20261223-deadline_at-2027-03-31": "7968e584e549bd0d2013aff5426eeeaf0ed99649692803d14dbf4d8452a37886",
+      "cl-de-agnes-20261223-orders": "d90cb21755b0b0e60bb4210731456ac01de52d0864fe4d8d8d1f95d092df3659",
+      "cl-wa-dispatch-20261222-status": "560ac2cdcdc1df0236aadf121ef58be14600382a1255518785dc2256c4e00835",
+      "cl-wa-dispatch-20261222-scope": "efd82d812ef777cb21e4eeb4ccec25a459e6f69df0434c3f93a1fedabd378fcb",
+      "cl-wa-dispatch-20261222-consultation_closes_at-2027-01-25": "0e08ebe02e7c005e7405a4ec82c7a9a13c7438a1b02173ee9e9972923d92e7d6",
+      "cl-gb-grid-inquiry-20261217-status": "9ca28269f59797a592ecf26b74e7df5d11dae4435c3b9810f7a5cbe58795737b",
+      "cl-gb-grid-inquiry-20261217-scope": "b726f101c735fc9f3888b64b41e66efe6bf5c5702c971bd9adb31b6d5d0da0d4",
+      "cl-nem-mvf-20261217-status": "47d7496ec9f6d932c98ad3e87503ddd29fb77ab184d6742a057ecf41dac3b4f1",
+      "cl-nem-mvf-20261217-scope": "e5683351a62f0bd53229603ec385a2b8fb5955fbfa82ff22b7be28dcd495d844",
+      "cl-it-tide-20261203-status": "86ad783369f8742de2653b638597c17ce961b9fa4cb618440e4ad86e02d84972",
+      "cl-it-tide-20261203-scope": "0604649ed4b93d5495f9de4572ccf14296b427747bb7ffafa80101f3b22cd01b",
+      "cl-it-tide-20261203-consultation_closes_at-2027-02-01": "4fafac1227eefa2907a84b9b057a037045c2eda5bbff0a21785d974a00ab59c3",
+      "cl-it-settlement-20261203-status": "7513de97e01378811750c8028fb79636be72150800e7928852767a753108b6a5",
+      "cl-it-settlement-20261203-scope": "928ed539847306a1ca208e2924cae51b4efe59d7b75cfccd76a7d27d952b5ec6",
+      "cl-it-settlement-20261203-adopted_at-2026-12-01": "e252f28933b790efb8708b80c27cac17b46d050d05af9bf275f193aac4ed682a",
+      "cl-gb-cmp470-20261201-status": "49409bdfb3de26fb6f44cc5a905da848086a1f6f7bc5ec54c6e6994a4e166a84",
+      "cl-gb-cmp470-20261201-scope": "d8820a34746b96fa9d3020304f44d57845d4d4f511ca5cf9efd081a34dc18f04",
+      "cl-gb-cmp470-20261201-effective_at-2026-12-15": "b9fbbf359b12bfd7d0f200d0331a8c285051d9a21bea6b2b0e1d4071543ea1e2",
+      "cl-wa-rcm-20261127-status": "11af8dae103d121531949c17718586464507b023fc94b24617998d428932f0f7",
+      "cl-wa-rcm-20261127-scope": "80123b847da8dc75fa75960328b367e42241e999052645a2ffc5a2f0b384f338",
+      "cl-wa-rcm-20261127-deadline_at-2027-03-02": "7bbca5b755521c092dd1d4283516af7632e47285344d077d675c25bda176c968",
+      "cl-it-macse-20261126-status": "4e5249224c4dfec03dd58d7681380de455ec43bd41400e3354c1b141e3172e20",
+      "cl-it-macse-20261126-scope": "cc1266ea95129fa9e7e65f90de4e1a3d64c9aaf27ebfd4ffa2909f063c6626e2",
+      "cl-it-macse-20261126-volume": "cb376ad9ed30abf06d9827bf861996d80ef8a890065781166a36a31ed807f139"
+    },
+    "links": {
+      "link-de-agnes-20261223": "eca4987b22f61eaa4dec01534aa471c8e8a3b0dfd6b83eb6ea40cfadf839bce0",
+      "link-wa-dispatch-20261222": "39747f557cc31e2d87471f7a2146dac6f62500b44099467ea5037f5e3c98e997",
+      "link-gb-grid-inquiry-20261217": "565aa47fe5679a609ec9d7fe08c80aa4a07fc8470b101b6cf3c9cbacb4e7e5e4",
+      "link-nem-mvf-20261217": "0d1e5e8d7599b792092e5755ad6210554512ad43cfdfc5cce24fadb7fea8ce3f",
+      "link-it-tide-20261203": "de0ca955efec03cccfd73e29332d957cfd5d8f3ad5beb67bf1e63634221bf24f",
+      "link-it-settlement-20261203": "0e045a8993b3753ceedfd26c8c70db09948fc5e3d59cd9b7c6c2748993355473",
+      "link-gb-cmp470-20261201": "7e36164a83db4e90e7e125c0b138845cc9aaff42e11e4cf4c226d43dfd046c0c",
+      "link-wa-rcm-20261127": "729f16c74f69ba07102c98862ddba1a73fa65b4216d9c1bd73f7bdc1fc210f8b",
+      "link-it-macse-20261126": "c9c4d351ea0c6db938391b8b7ce6b6dda05c9b95044fe6d10651b9bcbcc3a474"
+    },
+    "reviews": {
+      "review-de-agnes-20261223": "af9bd85954c8ebed16e2f95f3eaad641e4deb5a39566d9c6d245c505720fa429",
+      "review-wa-dispatch-20261222": "8ba101e95dff029a3957ad84b3249149fb04d6e66f2c326ce3e98daaeaf3a750",
+      "review-gb-grid-inquiry-20261217": "574fbe8103d99c37f01fbbdf654ac363891ce7e072fc347f104943ddfe6779a4",
+      "review-nem-mvf-20261217": "0478ae21241f15d910d275ae5ccc06d4a88a32400f487d6b8d68cfa135c5c1f9",
+      "review-it-tide-20261203": "682a738195dad7cf3527cc89ce51b181bc05924c2ecd0c3942f5b46e2ff1102d",
+      "review-it-settlement-20261203": "311d503c96ad8de5f5e867d4be7e80660bc42df5ab020272260cf40aa0388059",
+      "review-gb-cmp470-20261201": "ead503207966fc1d354fb0fb06dd5d5c2c911ed2ad3f5ea9a12568af1ffec8d9",
+      "review-wa-rcm-20261127": "2fec1c457590f107c52bec6096ec621779842345026d1b2606dd676dba494280",
+      "review-it-macse-20261126": "dcf39821a92b34adff24726f4929147b56bda7877da1bcde05bf916b46799587"
+    }
+  }
+}

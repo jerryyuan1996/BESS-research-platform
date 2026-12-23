@@ -46,6 +46,8 @@ test('Chinese search and preview use translations from a new RSS snapshot; Engli
 });
 test('source completion receipt distinguishes official collectors from web checks',async({page})=>{
   await page.goto('/policy?market=wa');await page.locator('.intelligence-sources>summary').click();
+  await expect(page.locator('[data-reviewed-source]')).toHaveCount(3);
+  await expect(page.locator('.intelligence-sources')).toContainText('2026-12-23');
   await expect(page.locator('[data-policy-source-check=wa]')).toHaveCount(2);
   await expect(page.locator('.intelligence-sources')).toContainText('直接采集成功');
   await expect(page.locator('.intelligence-sources')).toContainText('已通过网页阅读核对；直接采集受限');

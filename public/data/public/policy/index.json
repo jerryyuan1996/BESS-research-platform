@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
-  "head": "366275d243854a017d6b8ef54ac5fc94d58a5d06e10406d469622fac21091a8b",
+  "head": "26c49fb8c76584bf8bb90da319ac5b3a84421479be3aeac2dc684226895c8319",
   "versions": [
-    "366275d243854a017d6b8ef54ac5fc94d58a5d06e10406d469622fac21091a8b"
+    "366275d243854a017d6b8ef54ac5fc94d58a5d06e10406d469622fac21091a8b",
+    "26c49fb8c76584bf8bb90da319ac5b3a84421479be3aeac2dc684226895c8319"
   ],
-  "publishedAt": "2026-11-07T00:29:47.152Z",
+  "publishedAt": "2026-12-23T14:27:47.784Z",
   "pendingReviews": [],
   "verification": {
     "sources": {
@@ -194,6 +195,58 @@
       },
       "src-record-wa-cover2026": {
         "sourceHash": "47dddd538f56b325358f9ef1f18e89b821aeee4b9adc5e241c4d978403c2360f",
+        "maxQuoteChars": 0
+      },
+      "src-de-agnes-notice-dec26": {
+        "sourceHash": "1e28ceb8d1c1ba70f33ed1820c1df580588b00204a2eccaa0520becff25d87a1",
+        "maxQuoteChars": 0
+      },
+      "src-de-agnes-final-dec26": {
+        "sourceHash": "1b6efd79b2ad9ab376340e76e79fda1e5b7a72010ff7d6c4bec73dce0efdf8f0",
+        "maxQuoteChars": 0
+      },
+      "src-wa-aepc-19-dec26": {
+        "sourceHash": "1d2d7b0cf6fa6a656a786bafdef8f4dd3f07190444d0509c0b491a068d673b98",
+        "maxQuoteChars": 0
+      },
+      "src-gb-inquiry-dec26": {
+        "sourceHash": "2a6d898fec1a64816c14c9da02881a7c89209bf8877f3db5e63e5d46a5c9543f",
+        "maxQuoteChars": 0
+      },
+      "src-nem-mvf-final-dec26": {
+        "sourceHash": "453cefb1cc9ed08957b491743ddc2df236d9d0dbe611a0b5975ebfe699158012",
+        "maxQuoteChars": 0
+      },
+      "src-it-tide-462-dec26": {
+        "sourceHash": "59797901e1a5b35c03c6aa18330654aef49e2a80bca623c9d8f670ad8012c430",
+        "maxQuoteChars": 0
+      },
+      "src-it-settlement-459-dec26": {
+        "sourceHash": "b30c4b3280869b3b6f28da3e99513423c71cfa5fc7eddec55c5b83bdcfe9f241",
+        "maxQuoteChars": 0
+      },
+      "src-gb-cmp470-decision-dec26": {
+        "sourceHash": "23eadc3e97bb8543b0fc56aeb1ad71bd84abb1babca13ab51e22ea691b8bb927",
+        "maxQuoteChars": 0
+      },
+      "src-gb-cmp470-status-dec26": {
+        "sourceHash": "0dcd95c320b893b4242870c07d24cf012fc957da5f347c5e912b1b13c27fae6f",
+        "maxQuoteChars": 0
+      },
+      "src-wa-rcm-calendar-dec26": {
+        "sourceHash": "97be870e95e24b97c991b7cfd5eba4a1ec7ab59a2e7c53121ecf5a086bf4d757",
+        "maxQuoteChars": 0
+      },
+      "src-wa-rcm-2027-dec26": {
+        "sourceHash": "3c2d958cd1b85f73c3e0eed1ce55cd9790c03c1c4c824ff36c9592e23bc2c832",
+        "maxQuoteChars": 0
+      },
+      "src-it-macse-confirmation-dec26": {
+        "sourceHash": "c25b633694a0ab38a15be6d75eb91d5c5f81f713042b52383022a8d7e512cc5b",
+        "maxQuoteChars": 0
+      },
+      "src-it-macse-awards-dec26": {
+        "sourceHash": "b4b98be996d20bc10bd8b5ba66e0b73494e4362e81f44b1f91104e52f3457449",
         "maxQuoteChars": 0
       }
     },
@@ -647,6 +700,146 @@
         "claimHash": "b4dac3029cd52e60cac776ef7de64575081b39f42feaf2310f6f08a4cae37cc0",
         "supported": true,
         "translationEquivalent": true
+      },
+      "cl-de-agnes-20261223-status": {
+        "claimHash": "860e33742a96ee3d1fccebe4dc9509fd46a60c48a54b6966a43f20dcde1faf7a",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-de-agnes-20261223-scope": {
+        "claimHash": "1b6eab61f49060f7f9248cec492dd8a7b39f33c1a97eafa7078598a4ceed49ad",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-de-agnes-20261223-adopted_at-2026-12-22": {
+        "claimHash": "2c1e398ff8e58e92e39c2c6f2a2767f6df67b5f6b4dbdbce97594e41293315dc",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-de-agnes-20261223-deadline_at-2026-12-31": {
+        "claimHash": "c11a8d1ceb345932b5eb2c8b5f07aed1fb1c54eaa3e35a6f892b5b79515eb1fc",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-de-agnes-20261223-deadline_at-2027-03-31": {
+        "claimHash": "7968e584e549bd0d2013aff5426eeeaf0ed99649692803d14dbf4d8452a37886",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-de-agnes-20261223-orders": {
+        "claimHash": "d90cb21755b0b0e60bb4210731456ac01de52d0864fe4d8d8d1f95d092df3659",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-wa-dispatch-20261222-status": {
+        "claimHash": "560ac2cdcdc1df0236aadf121ef58be14600382a1255518785dc2256c4e00835",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-wa-dispatch-20261222-scope": {
+        "claimHash": "efd82d812ef777cb21e4eeb4ccec25a459e6f69df0434c3f93a1fedabd378fcb",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-wa-dispatch-20261222-consultation_closes_at-2027-01-25": {
+        "claimHash": "0e08ebe02e7c005e7405a4ec82c7a9a13c7438a1b02173ee9e9972923d92e7d6",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-gb-grid-inquiry-20261217-status": {
+        "claimHash": "9ca28269f59797a592ecf26b74e7df5d11dae4435c3b9810f7a5cbe58795737b",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-gb-grid-inquiry-20261217-scope": {
+        "claimHash": "b726f101c735fc9f3888b64b41e66efe6bf5c5702c971bd9adb31b6d5d0da0d4",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-nem-mvf-20261217-status": {
+        "claimHash": "47d7496ec9f6d932c98ad3e87503ddd29fb77ab184d6742a057ecf41dac3b4f1",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-nem-mvf-20261217-scope": {
+        "claimHash": "e5683351a62f0bd53229603ec385a2b8fb5955fbfa82ff22b7be28dcd495d844",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-it-tide-20261203-status": {
+        "claimHash": "86ad783369f8742de2653b638597c17ce961b9fa4cb618440e4ad86e02d84972",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-it-tide-20261203-scope": {
+        "claimHash": "0604649ed4b93d5495f9de4572ccf14296b427747bb7ffafa80101f3b22cd01b",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-it-tide-20261203-consultation_closes_at-2027-02-01": {
+        "claimHash": "4fafac1227eefa2907a84b9b057a037045c2eda5bbff0a21785d974a00ab59c3",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-it-settlement-20261203-status": {
+        "claimHash": "7513de97e01378811750c8028fb79636be72150800e7928852767a753108b6a5",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-it-settlement-20261203-scope": {
+        "claimHash": "928ed539847306a1ca208e2924cae51b4efe59d7b75cfccd76a7d27d952b5ec6",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-it-settlement-20261203-adopted_at-2026-12-01": {
+        "claimHash": "e252f28933b790efb8708b80c27cac17b46d050d05af9bf275f193aac4ed682a",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-gb-cmp470-20261201-status": {
+        "claimHash": "49409bdfb3de26fb6f44cc5a905da848086a1f6f7bc5ec54c6e6994a4e166a84",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-gb-cmp470-20261201-scope": {
+        "claimHash": "d8820a34746b96fa9d3020304f44d57845d4d4f511ca5cf9efd081a34dc18f04",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-gb-cmp470-20261201-effective_at-2026-12-15": {
+        "claimHash": "b9fbbf359b12bfd7d0f200d0331a8c285051d9a21bea6b2b0e1d4071543ea1e2",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-wa-rcm-20261127-status": {
+        "claimHash": "11af8dae103d121531949c17718586464507b023fc94b24617998d428932f0f7",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-wa-rcm-20261127-scope": {
+        "claimHash": "80123b847da8dc75fa75960328b367e42241e999052645a2ffc5a2f0b384f338",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-wa-rcm-20261127-deadline_at-2027-03-02": {
+        "claimHash": "7bbca5b755521c092dd1d4283516af7632e47285344d077d675c25bda176c968",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-it-macse-20261126-status": {
+        "claimHash": "4e5249224c4dfec03dd58d7681380de455ec43bd41400e3354c1b141e3172e20",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-it-macse-20261126-scope": {
+        "claimHash": "cc1266ea95129fa9e7e65f90de4e1a3d64c9aaf27ebfd4ffa2909f063c6626e2",
+        "supported": true,
+        "translationEquivalent": true
+      },
+      "cl-it-macse-20261126-volume": {
+        "claimHash": "cb376ad9ed30abf06d9827bf861996d80ef8a890065781166a36a31ed807f139",
+        "supported": true,
+        "translationEquivalent": true
       }
     },
     "stories": {
@@ -674,7 +867,7 @@
     "reviewDecisions": {},
     "records": {
       "instruments": {
-        "pol-de-grid-access-policy": "61070e9c6df3eeeb56a8789f753aa8d88e07a598e5add133680dd41e7f11642a",
+        "pol-de-grid-access-policy": "e9019198f4b2c9b74ce703b82d1795c67b848678553c02860b246e4c3c6c6836",
         "pol-gb-connection-capacity-policy": "4977a1e86ab2b9ecd9fcf4ba87021b62c7cae3fa8c8f7678dce6b22545eb6ecc",
         "pol-gb-e12-june": "80ad40f3c45562c022c6a3fada02c10037d8dc2cff7cb5e81ed469317fb8bf49",
         "pol-gb-e12-october": "b0e84e0f5e6c9b34284e6e8a6f82e56a07201e5b7fd405ae8fa4bb347921411b",
@@ -691,7 +884,15 @@
         "pol-wa-capacity-and-ess-policy-s4": "4a6ab58602d1fef569cedeb97e165279937a4735bcb5d6077fc8e1aee04a21f8",
         "pol-wa-capacity-and-ess-policy-s5": "3456408aa2af7f50b06ccea2fa2cb672f6bb831230d85dde782bbff941f29f70",
         "pol-wa-capacity-and-ess-policy-s6": "819a05f941d00beefd187fa3b8bf0eaad9467ef25c07d87ba38d81cab21c4b90",
-        "pol-wa-capacity-and-ess-policy-s7": "af88369f854b8145a0e278cf8524ef4319d75f55a76a7405b4f7d1708c89d220"
+        "pol-wa-capacity-and-ess-policy-s7": "af88369f854b8145a0e278cf8524ef4319d75f55a76a7405b4f7d1708c89d220",
+        "pol-wa-dispatch-20261222": "895749ecef6e82345adcc946efeb28f49524ed1d7f222197e1b5508160a4922d",
+        "pol-gb-grid-inquiry-20261217": "3ad347e1dd4754121ee29e8e69831bd209e833af989ba5cd832548375a4a4b72",
+        "pol-nem-mvf-20261217": "96e927c582288b40207aaa42e0842b4ddb755e4807f77305845904a36bd3dbc8",
+        "pol-it-tide-20261203": "c42907cfa7b221a58f7ddb3dc7e34298f1f70b18f78ffd800092954b309897c6",
+        "pol-it-settlement-20261203": "af625f127018acab0e24e45a2aaa88fd861f1841f8e3af74d2747f334ecd7d26",
+        "pol-gb-cmp470-20261201": "15b142740ec4af4cf51eab153eceeb9aa64f8e97ffc6b4299dfb54a6626a5dfe",
+        "pol-wa-rcm-20261127": "d5a4970459f702ad12a83edcda1f89a7ab5c3141ba3f9ce0c57b8ca6d59d780e",
+        "pol-it-macse-20261126": "292935c6083566c2ba94367f97d00296df328953fe360d8326edd7d1d0a97391"
       },
       "events": {
         "evt-de-consultation": "2f75351e9a6a4e733979df76cddfddba8f5b8f66db05c8129265845a5c713f3a",
@@ -713,7 +914,16 @@
         "evt-wa-s5-commencement": "b59fd8a5cfc1c6814bb5231b71722988a82579f4eba67e1f984ae6451a6e073c",
         "evt-wa-s6-adoption-observed": "125125a9b054e9f2dc3c177bdd7c9196b2fe772a2cc2b435cd0e5b6e8e987df0",
         "evt-wa-s6-later-notice": "c352cc6990cd124ab178c84e04d5d8db930e88dd7807ddd6295a647f171f7670",
-        "evt-wa-s7-adoption-observed": "1db9fc0df8d9734d60ac573376b6303bdc18d92829ef2df01018c9c2bf80bab4"
+        "evt-wa-s7-adoption-observed": "1db9fc0df8d9734d60ac573376b6303bdc18d92829ef2df01018c9c2bf80bab4",
+        "evt-de-agnes-20261223": "4b49d7f9aed0f0df4affa3e72e48b1a94aa4c9db4a9fb18049cee5a683d8db38",
+        "evt-wa-dispatch-20261222": "b08dcfb219ac194b59f2e16883043b4149fd27d2431de19fd6625d098b1f6287",
+        "evt-gb-grid-inquiry-20261217": "7e579760ba8062e9d696e6b8a7625f58906f972089b603633df0f09a7e6279b9",
+        "evt-nem-mvf-20261217": "2678980945c0edc560fc7158b5e9851e9802817cfaff36b8decca35efc59c381",
+        "evt-it-tide-20261203": "168e5224fa8215ba229e24c4518abc1a30404ea17059fbd50379589c34a4953d",
+        "evt-it-settlement-20261203": "66b60374edf766bf241c87112ba175998a47bd5313653e820cfa865cfa4988fb",
+        "evt-gb-cmp470-20261201": "e06e935055f7a1598dd5a1eec04f6dc6dc8227fc3a414993936da592ceac64c5",
+        "evt-wa-rcm-20261127": "ce5643c1c61421f0c3b142d6ab2f6b4a709b7b60ebc2febba7e5016a17c8cc76",
+        "evt-it-macse-20261126": "04e7fbc91fcde27f7c110723d2cfca568a6a020fb15f399098d675bcf9211a8d"
       },
       "impacts": {
         "imp-de-unquantified": "8e7a882ded641fe849fb75135ab8e6b7c466217c02c72dcdd6ead379507f1525",
@@ -754,7 +964,16 @@
         "link-wa-current-versus-future-schedules": "398128f5330d8108309fe68f8211e21447bb8ccf393d1ae57b44871df064e577",
         "link-wa-flexible-price-not-two-full-prices": "6d7c8305d50b00a40afc4edfd6cec5a6d067cced15f2f4a412e6181ade3200db",
         "link-wa-ess-accreditation-is-facility-specific": "7d33bb25d09085b62a8f5575679b6888415b93cf2c97b170d8800f0bee4007fe",
-        "link-wa-network-access-competing-positions": "bbc96bfbc37d74b2f894d279bf2ddb050874f720135e3692ab283a71fdebb175"
+        "link-wa-network-access-competing-positions": "bbc96bfbc37d74b2f894d279bf2ddb050874f720135e3692ab283a71fdebb175",
+        "link-de-agnes-20261223": "eca4987b22f61eaa4dec01534aa471c8e8a3b0dfd6b83eb6ea40cfadf839bce0",
+        "link-wa-dispatch-20261222": "39747f557cc31e2d87471f7a2146dac6f62500b44099467ea5037f5e3c98e997",
+        "link-gb-grid-inquiry-20261217": "565aa47fe5679a609ec9d7fe08c80aa4a07fc8470b101b6cf3c9cbacb4e7e5e4",
+        "link-nem-mvf-20261217": "0d1e5e8d7599b792092e5755ad6210554512ad43cfdfc5cce24fadb7fea8ce3f",
+        "link-it-tide-20261203": "de0ca955efec03cccfd73e29332d957cfd5d8f3ad5beb67bf1e63634221bf24f",
+        "link-it-settlement-20261203": "0e045a8993b3753ceedfd26c8c70db09948fc5e3d59cd9b7c6c2748993355473",
+        "link-gb-cmp470-20261201": "7e36164a83db4e90e7e125c0b138845cc9aaff42e11e4cf4c226d43dfd046c0c",
+        "link-wa-rcm-20261127": "729f16c74f69ba07102c98862ddba1a73fa65b4216d9c1bd73f7bdc1fc210f8b",
+        "link-it-macse-20261126": "c9c4d351ea0c6db938391b8b7ce6b6dda05c9b95044fe6d10651b9bcbcc3a474"
       },
       "reviews": {
         "review-de-bkz-judgment-scope": "87b9539d440bcabd14d437e7159c7667b036d79d3abfd6824ec497628a787744",
@@ -783,7 +1002,16 @@
         "review-wa-current-versus-future-schedules": "e496851ec5f37155184b2d7c9fb734fc87df559df08563d8292b8fbb8721383d",
         "review-wa-flexible-price-not-two-full-prices": "1354494ad8883869d1a7229b7fc6877f91032e402dbee69651a4d5434f46926e",
         "review-wa-ess-accreditation-is-facility-specific": "e2423d9219b110d858490b670a844175c57a14848a337442fbb21d6be781cbb9",
-        "review-wa-network-access-competing-positions": "9f9973808b119a8242d7bb23a9434a74ada2e351a087c4d203ba603ff1c2e0c2"
+        "review-wa-network-access-competing-positions": "9f9973808b119a8242d7bb23a9434a74ada2e351a087c4d203ba603ff1c2e0c2",
+        "review-de-agnes-20261223": "af9bd85954c8ebed16e2f95f3eaad641e4deb5a39566d9c6d245c505720fa429",
+        "review-wa-dispatch-20261222": "8ba101e95dff029a3957ad84b3249149fb04d6e66f2c326ce3e98daaeaf3a750",
+        "review-gb-grid-inquiry-20261217": "574fbe8103d99c37f01fbbdf654ac363891ce7e072fc347f104943ddfe6779a4",
+        "review-nem-mvf-20261217": "0478ae21241f15d910d275ae5ccc06d4a88a32400f487d6b8d68cfa135c5c1f9",
+        "review-it-tide-20261203": "682a738195dad7cf3527cc89ce51b181bc05924c2ecd0c3942f5b46e2ff1102d",
+        "review-it-settlement-20261203": "311d503c96ad8de5f5e867d4be7e80660bc42df5ab020272260cf40aa0388059",
+        "review-gb-cmp470-20261201": "ead503207966fc1d354fb0fb06dd5d5c2c911ed2ad3f5ea9a12568af1ffec8d9",
+        "review-wa-rcm-20261127": "2fec1c457590f107c52bec6096ec621779842345026d1b2606dd676dba494280",
+        "review-it-macse-20261126": "dcf39821a92b34adff24726f4929147b56bda7877da1bcde05bf916b46799587"
       }
     }
   }

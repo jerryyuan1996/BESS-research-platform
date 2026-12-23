@@ -2,7 +2,7 @@
 import {isCalendarDate,isContextPeriod,criticalValueInQuote} from './evidence-values.mjs';
 import {policySceneProblems} from './scene-contract.mjs';
 export const SCHEMA_VERSION = 1;
-export const STATES = Object.freeze(['draft','consultation','amended','adopted','effective','suspended','withdrawn','repealed','superseded']);
+export const STATES = Object.freeze(['draft','consultation','amended','adopted','effective','suspended','withdrawn','repealed','superseded','published']);
 export const TRANSITIONS = Object.freeze({
   draft:['consultation','amended','adopted','withdrawn'], consultation:['amended','adopted','withdrawn'],
   amended:['consultation','adopted','withdrawn'], adopted:['effective','amended','withdrawn','superseded'],
@@ -83,6 +83,8 @@ export function validatePolicySnapshot(s, {marketIds=[], evidenceBodies=null, qu
     if(r.kind==='observation'&&(r.from!==null||eventStates.has(r.instrument)||r.corrects!==null))errors.push(`${r.id}: an observation records only the first evidenced state, not a legal transition date`);
     if(r.kind==='notice'&&(r.from!==r.to||!eventStates.has(r.instrument)||r.corrects!==null))errors.push(`${r.id}: a notice must preserve an existing state`);
     if(!STATES.includes(r.to))errors.push(`${r.id}: invalid event state`);
+    if(r.to==='published' && (r.kind!=='observation' || !r.publishedAt || r.adoptedAt!=null || r.effectiveAt!=null))
+      errors.push(`${r.id}: a publication-only record must be a dated observation without legal effect`);
     if(r.kind==='transition' && !(r.from===null||TRANSITIONS[r.from]?.includes(r.to)))errors.push(`${r.id}: illegal lifecycle transition`);
     if(r.kind==='correction' && (!r.corrects||r.from!==r.to))errors.push(`${r.id}: correction must preserve state and name prior event`);
     if(r.corrects!==null){ref('events',r.corrects,r.id);if(r.corrects===r.id)errors.push(`${r.id}: self correction`);}

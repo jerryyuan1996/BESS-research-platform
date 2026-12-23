@@ -17,7 +17,7 @@ test('actual historical policy store passes only for the exact manually approved
   assert.equal(POLICY_AUTHORIZATION.enabled,false);
   assert.equal(POLICY_AUTHORIZATION.publicationEnabled,false);
   assert.deepEqual(await verifyPolicyStore({repo:fileURLToPath(new URL('..',import.meta.url)),...options,marketIds:marketIds(),manualPublication:MANUAL_POLICY_PUBLICATION}),
-    {versions:1,status:'verified',head:MANUAL_POLICY_PUBLICATION.approvedHeads[0],authorization:'exact_manual_snapshots'});
+    {versions:2,status:'verified',head:MANUAL_POLICY_PUBLICATION.approvedHeads[1],authorization:'exact_manual_snapshots'});
 });
 test('unapproved and orphan policy JSON cannot enter a release even without a public index',async()=>{
   const repo=await mkdtemp(path.join(os.tmpdir(),'policy-store-gate-'));try{
