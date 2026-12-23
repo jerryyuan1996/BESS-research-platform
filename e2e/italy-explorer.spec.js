@@ -29,7 +29,8 @@ test('Italy overview fronts all six zones, keeps map controls and a single readi
   await expect(context.locator('tbody tr')).toHaveCount(6);
   await context.locator('summary').click();
   await expect(context.locator('.why')).toBeVisible();
-  await expect(context.locator('.why')).toContainText('不同区域意味着不同的路径集合');
+  await expect(context.locator('.why')).toContainText('MACSE 按分区需求确定可投标范围');
+  await expect(context.locator('.why')).toContainText('西西里两轮都能参与，但第二轮的中标均价已低于南部及卡拉布里亚');
   await context.locator('summary').click();
   const map = overview.locator('.geo-grid-map');
   const initialChoice = await map.locator('select').inputValue();
