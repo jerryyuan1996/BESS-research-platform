@@ -18,7 +18,7 @@ test('Germany is a complete signed-off story under the shared contract', () => {
   assert.deepEqual(validateStory(story), { ok: true, complete: true, problems: [] });
   assert.deepEqual(shots.map(s => s.id), Array.from({ length: 13 }, (_, i) => 'de-' + String(i).padStart(2, '0')));
   assert.equal(isStale(story, row), false);
-  assert.equal(story.reviewedAgainst.on, '2026-10-31');
+  assert.equal(story.reviewedAgainst.on, '2026-12-22');
   assert.equal(story.playRef, row.play.id);
   assert.equal(story.opening.meaning, null);
   assert.equal(story.opening.marker.level, 'play');

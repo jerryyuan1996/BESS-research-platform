@@ -41,7 +41,7 @@ test('the two return bases bind their own live owners and never rank across them
  assert.equal(values.capacityDesignHold,returnPct(HOME_BRIEFING.plays['it/it-cap-4h'].econ.hold));
  assert.equal(values.mACSEDesignHold,returnPct(HOME_BRIEFING.plays['it/it-ltda-6h'].econ.hold));
  assert.equal(values.securedShare,Math.round(row.investment.secured*100)+'%');
- assert.equal(values.mACSECall,CALLS.opportunistic);
+ assert.equal(values.mACSECall,CALLS.wait);
  const changed=storyValues({...row,investment:{...row.investment,holdIRR:1.234,secured:.123}},{CALLS,returnPct});
  assert.ok(changed.cardFigures[0].includes(returnPct(1.234)));
  assert.equal(changed.capacityDesignHold,values.capacityDesignHold);
@@ -64,7 +64,7 @@ test('either fork or the selected lens changing requires editorial review',()=>{
  assert.equal(reviewedRowsMatch(story,row,rows,'infraFund'),true);
  assert.equal(reviewedRowsMatch(story,row,rows,'developer'),false);
  for(const index of [0,1]){
-  assert.equal(reviewedRowsMatch(story,row,rows.map((r,i)=>i===index?{...r,call:'wait'}:r),'infraFund'),false);
+  assert.equal(reviewedRowsMatch(story,row,rows.map((r,i)=>i===index?{...r,call:'enter-now'}:r),'infraFund'),false);
   assert.equal(reviewedRowsMatch(story,row,rows.map((r,i)=>i===index?{...r,play:{...r.play,hours:r.play.hours+1}}:r),'infraFund'),false);
  }
  assert.equal(reviewedRowsMatch(story,row,rows.slice(0,1),'infraFund'),false);
@@ -100,8 +100,8 @@ test('the unified reader dates the second MACSE award without altering the signe
   '2029年交付批次的施工和接网里程碑证明，以及边际MWh的EPC报价。',
  ]);
  assert.deepEqual(current['it-10'].copy,[
-  original['it-10'].copy[0].replace('Next for MACSE: ', 'The 1 November 2026 review recorded this pre-auction action: '),
-  original['it-10'].copy[1].replace('MACSE下一步：', '2026年11月1日的复核记录了当时的拍卖前行动：'),
+  original['it-10'].copy[0].replace('Next for MACSE: ', 'Check the awarded MACSE terms. '),
+  original['it-10'].copy[1].replace('MACSE下一步：', '复核本批次的 MACSE 中标条款。'),
  ]);
  const award=current['it-11'];
  assert.ok(award.copy[0].includes('Terna confirmed the 2029 MACSE awards on 26 November 2026. Check the contracted start date for the site and verify the separate capacity-auction date against its official notice.'));

@@ -14,14 +14,15 @@ test('Italy reads both independent plays in two languages and returns keyboard f
  await expect(dialog.locator('article.ix-shot')).toHaveCount(12);
  await expect(dialog.locator('.ix-marker')).toHaveCount(12);
  const cards=dialog.locator('.it-opening-choices [data-play]');await expect(cards).toHaveCount(2);
- await expect(cards.nth(0)).toContainText('Advance');await expect(cards.nth(1)).toContainText('Situational');
+ await expect(cards.nth(0)).toContainText('Situational');await expect(cards.nth(1)).toContainText('Watch');
  await expect(dialog).not.toContainText('undefined');
  await dialog.getByRole('button',{name:'Next →',exact:true}).focus();await page.keyboard.press('Enter');
  await expect(dialog.locator('#ix-shot-it-01')).toBeFocused();
  await dialog.screenshot({path:info.outputPath('italy-en.png')});
  await dialog.getByRole('button',{name:'Switch to Chinese'}).click();
  await expect(dialog.locator('#ix-shot-it-01')).toHaveText('为什么一个国家要分区定价？');
- await expect(dialog.locator('.it-opening-choices [data-play]').nth(1)).toContainText('择机投入');
+ await expect(dialog.locator('.it-opening-choices [data-play]').nth(0)).toContainText('择机投入');
+ await expect(dialog.locator('.it-opening-choices [data-play]').nth(1)).toContainText('保持观察');
  await dialog.screenshot({path:info.outputPath('italy-zh.png')});
  await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(trigger).toBeFocused();
  expect(errors).toEqual([]);

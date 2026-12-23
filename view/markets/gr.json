@@ -155,22 +155,22 @@
   "verdicts": {
     "infraFund": {
       "archetype": "infraFund",
-      "call": "opportunistic",
+      "call": "wait",
       "route": "ready-to-build",
       "where": null,
       "because": [
         {
           "dimension": "revenueCertainty",
           "text": [
-            "Screen operating acquisitions against remaining support and actual net settlement. The new-build comparison receives no grant or operating support.",
-            "择机收购在运资产，核对剩余支持和实际净结算。新建站对照方案不计建设补助或运营支持。"
+            "Reprice an operating winner using transferable support net of settlement adjustments, clawbacks and the asking price.",
+            "在运中标站按剩余支持期、结算调整和返还后净收入，结合卖方报价重算。"
           ]
         },
         {
           "dimension": "saturation",
           "text": [
-            "New capacity competes for spreads. The trading assumption falls as more projects enter.",
-            "新增装机挤压价差，交易收入假设随项目投运逐步下调。"
+            "New storage competes for the same spreads. Recheck merchant capture as additional capacity starts operating.",
+            "新增储能会争夺同一时段的价差，需按实际投运进度复核交易收入。"
           ]
         }
       ],
@@ -187,8 +187,8 @@
       "lockedUntil": null,
       "play": "gr-mer-4h",
       "scoreNote": [
-        "Seek operating assets with verifiable awards. Check group settlement, clawbacks and transfer consent before pricing an acquisition.",
-        "筛选中标文件可核验的在运资产。收购定价前核对组内结算、追回机制和转让同意。"
+        "An unsubsidised build falls short. For an awarded asset, value only transferable support and receipts net of clawbacks.",
+        "无补助新建回报不足。收购已中标项目时，只计可转让的剩余支持和扣除返还后的净回款。"
       ]
     },
     "strategic": {

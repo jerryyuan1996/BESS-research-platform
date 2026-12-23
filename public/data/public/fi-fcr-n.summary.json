@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-21T15:42:27.000Z",
+  "fetchedAt": "2026-12-22T14:17:54.976Z",
   "coverage": {
-    "from": "2025-12-21T16:00:00.000Z",
-    "to": "2026-12-21T22:00:00.000Z",
+    "from": "2025-12-22T15:00:00.000Z",
+    "to": "2026-12-22T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8767
+    "points": 8768
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-21",
-      "n": 8,
-      "mean": 4.92,
-      "min": 4.73,
-      "max": 5.11,
-      "spread": 4.92,
-      "charge": null,
-      "discharge": 4.92
-    },
-    {
       "d": "2025-12-22",
-      "n": 24,
-      "mean": 5.16,
+      "n": 9,
+      "mean": 5.18,
       "min": 4.96,
       "max": 5.25,
-      "spread": 5.16,
+      "spread": 5.18,
       "charge": null,
-      "discharge": 5.16
+      "discharge": 5.18
     },
     {
       "d": "2025-12-23",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-21",
-      "n": 23,
-      "mean": 8.44,
+      "n": 24,
+      "mean": 8.55,
       "min": 5.92,
-      "max": 10.66,
-      "spread": 8.44,
+      "max": 11,
+      "spread": 8.55,
       "charge": null,
-      "discharge": 8.44
+      "discharge": 8.55
+    },
+    {
+      "d": "2026-12-22",
+      "n": 23,
+      "mean": 10.59,
+      "min": 7.45,
+      "max": 18.4,
+      "spread": 10.59,
+      "charge": null,
+      "discharge": 10.59
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:3be0dca809085d9996317bc65c20ffa44fffe4364307976c085e502debc9958a",
-    "points": 8767
+    "contentChecksum": "sha256:5ef9dd7cb7047da2fd4e74750abe684a83c5a13db935653888c64b044ad1b1b4",
+    "points": 8768
   },
-  "summaryChecksum": "sha256:168211d88e2cfe17db40de0236ac5be66bdb302e8fd482c379d97df73f566fba"
+  "summaryChecksum": "sha256:576de8e833e294bd6bcfc73f5963c3f9526b89f0502de0a118dae9d7e83e34c6"
 }

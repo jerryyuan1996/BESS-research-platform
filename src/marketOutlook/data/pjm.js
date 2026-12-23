@@ -1,10 +1,10 @@
 export default {
   marketId: 'pjm',
-  asOf: '2026-12-02',
+  asOf: '2026-12-22',
   horizon: ['2027–2029', '2027—2029年'],
   confidence: 'fair',
   stage: ['Capacity is scarce, with projects slow to reach construction', '容量偏紧，项目从并网签约到开工仍慢'],
-  headline: ["PJM needs dependable peak capacity. The next purchase volume is still under review.", "PJM 仍缺高峰可靠容量，下一轮采购量尚待核定"],
+  headline: ["Verify accredited battery capacity and prices for each PJM delivery year. Assess the backstop separately.", "PJM 逐交付年核实储能可计费容量和成交价，后备采购另列。"],
   summary: [
     "Northern Virginia data centres draw power around the clock. Load has outpaced transmission, so supply elsewhere can be hard to import. Across PJM, the 2028/29 auction and separately committed resources finished 6,831 MW short of the reliability requirement. Generation and demand response can both fill that gap. PJM’s November backstop proposal recalculates the volume using updated load and qualifying bilateral commitments.",
     "北弗吉尼亚的数据中心昼夜用电，负荷增长快于当地输电扩建，外区有电也可能送不进来。整个 PJM 的可靠容量同样偏紧。2028/29 年度拍卖计入另行承诺的资源后，比可靠性目标少 6,831 MW。这是各类电源和需求响应都能竞争的全市场缺口。PJM 在 11 月的补充采购提案中明确，最终采购量还要随负荷预测和大用户自行签约的容量重算。"

@@ -13,6 +13,6 @@ test('CAISO is released at G-2 and its registry entry loads only on demand',()=>
 
 test('CAISO identity drift falls back to research rather than silently retelling another case',()=>{
  assert.equal(storyMatches(row,'infraFund'),true);
- for(const changed of [{...row,call:'wait'},{...row,play:{...row.play,id:'other'}},{...row,play:{...row.play,hours:row.play.hours+1}},{...row,id:'other'},{...row,play:null}])assert.equal(storyMatches(changed,'infraFund'),false);
+ for(const changed of [{...row,call:'opportunistic'},{...row,play:{...row.play,id:'other'}},{...row,play:{...row.play,hours:row.play.hours+1}},{...row,id:'other'},{...row,play:null}])assert.equal(storyMatches(changed,'infraFund'),false);
  assert.equal(storyMatches(row,'developer'),false);assert.equal(storyMatches(null,'infraFund'),false);
 });

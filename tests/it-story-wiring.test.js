@@ -16,7 +16,7 @@ test('the existing multi-opportunity pattern carries two independent calls and o
  const rows=storyRowsFor(row,'infraFund');
  assert.equal(rows[0],row);
  assert.deepEqual(rows.map(r=>r.play.id),['it-cap-4h','it-ltda-6h']);
- assert.deepEqual(rows.map(r=>r.call),['enter-now','opportunistic']);
+ assert.deepEqual(rows.map(r=>r.call),['opportunistic','wait']);
  assert.equal(rows[1].investment,undefined);
  assert.equal(reviewedRowsMatch(story,row,rows,'infraFund'),true);
  assert.equal(rows.some(r=>r.play.route==='toll'),false);

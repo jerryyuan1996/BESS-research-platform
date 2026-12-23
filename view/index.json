@@ -8,9 +8,9 @@
       "reviewBy": "2027-03-31"
     },
     "infraFund": {
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-22",
       "reviewBy": "2027-03-31",
       "play": "caiso-cap-4h"
     },
@@ -65,9 +65,9 @@
       "reviewBy": "2027-03-31"
     },
     "infraFund": {
-      "call": "opportunistic",
+      "call": "wait",
       "route": "ready-to-build",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-22",
       "reviewBy": "2027-03-31",
       "play": "de-toll-4h"
     },
@@ -147,9 +147,9 @@
       "reviewBy": "2027-03-31"
     },
     "infraFund": {
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
-      "asOf": "2026-10-31",
+      "asOf": "2026-12-22",
       "reviewBy": "2027-03-31",
       "play": "gb-toll-4h"
     },
@@ -175,7 +175,7 @@
       "play": "gr-mer-4h"
     },
     "infraFund": {
-      "call": "opportunistic",
+      "call": "wait",
       "route": "ready-to-build",
       "asOf": "2026-12-22",
       "reviewBy": "2027-01-22",
@@ -231,9 +231,9 @@
       "reviewBy": "2027-03-31"
     },
     "infraFund": {
-      "call": "enter-now",
+      "call": "opportunistic",
       "route": "ready-to-build",
-      "asOf": "2026-11-01",
+      "asOf": "2026-12-22",
       "reviewBy": "2027-03-31",
       "play": "it-cap-4h"
     },
@@ -258,9 +258,9 @@
       "reviewBy": "2027-03-31"
     },
     "infraFund": {
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
-      "asOf": "2026-10-16",
+      "asOf": "2026-12-22",
       "reviewBy": "2027-03-31",
       "play": "jp-hokkaido-ltda-6h"
     },
@@ -285,9 +285,9 @@
       "reviewBy": "2027-03-31"
     },
     "infraFund": {
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
-      "asOf": "2026-10-16",
+      "asOf": "2026-12-22",
       "reviewBy": "2027-03-31",
       "play": "jp-kyushu-ltda-6h"
     },
@@ -312,9 +312,9 @@
       "reviewBy": "2027-03-31"
     },
     "infraFund": {
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
-      "asOf": "2026-10-31",
+      "asOf": "2026-12-22",
       "reviewBy": "2027-03-31",
       "play": "jp-tokyo-ltda-6h"
     },
@@ -339,9 +339,9 @@
       "reviewBy": "2027-03-31"
     },
     "infraFund": {
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
-      "asOf": "2026-10-31",
+      "asOf": "2026-12-22",
       "reviewBy": "2027-03-31",
       "play": "nem-ltda-4h"
     },
@@ -367,7 +367,7 @@
       "play": "nl-toll-4h"
     },
     "infraFund": {
-      "call": "opportunistic",
+      "call": "wait",
       "route": "ready-to-build",
       "asOf": "2026-12-22",
       "reviewBy": "2027-01-22",
@@ -480,9 +480,9 @@
       "reviewBy": "2027-01-31"
     },
     "infraFund": {
-      "call": "opportunistic",
+      "call": "wait",
       "route": "operating",
-      "asOf": "2026-10-31",
+      "asOf": "2026-12-22",
       "reviewBy": "2027-01-31",
       "play": "ro-mer-2h"
     },

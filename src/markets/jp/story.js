@@ -1133,7 +1133,7 @@ export function composeStory(regionId){
   return {
     storySchemaVersion:1,contentVersion:'2026-11-05',marketId,playRef,
     systemBoundary:{tokyo:['Japan — Tokyo Area','日本 — 东京区域'],kyushu:['Japan — Kyushu Area','日本 — 九州区域'],hokkaido:['Japan — Hokkaido Area','日本 — 北海道区域']}[region],supportedLocales:['en','zh'],
-    reviewedAgainst:{playRef,hours:9,call:'opportunistic',lens:'infraFund',route:'ltda',stage:'operating',on:'2026-11-05',commit:'13dacf0e1e3874bd888452f694fc7c90240a97aa'},
+    reviewedAgainst:{playRef,hours:9,call:'wait',lens:'infraFund',route:'ltda',stage:'operating',on:'2026-12-22'},
     tokens:["areaName","areaSlug","call","playName","cardFigures","nextAction","awardTerm","regionalSentence","eastFrequency","westFrequency","h01Year","earthquakeDate","outageDate","earthquakeMonth","earthquakeYear","supplyCrunchDate","supplyCrunchYear","reformStep1","reformStep2","reformStep3","capacityMarketYear","ltdaYear","obligationHours","clawbackShare","nextRound","lithiumIonPool","bidCloseDate","designValue","purchaseCeiling","buildCostPerMW","playDuration","securedShare","securedYears","retainedShare","converterYear","studyCapDate","studyCap","fitDate","suspensionDate","firstCurtailmentDate","transferTripDate","blackoutDate","blackoutMonth","newKitahonYear","linkYear","chargingControlSystems","sourceCheckedDate","researchCheckDate","playEvidence","purchaseTarget","triggerDate"],
     text:JP_COPY,claims:JP_CLAIMS,sources:JP_STORY_SOURCES,
     opening:SHARED_SHOTS['jp-00'],

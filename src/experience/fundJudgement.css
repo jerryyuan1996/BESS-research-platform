@@ -1,0 +1,43 @@
+.fund-judgement {
+  color: var(--ix-ink);
+  border-block: 1px solid var(--ix-line);
+  margin: 18px 0 24px;
+  padding: 20px 0 12px;
+}
+.judgement-grid, .judgement-returns, .judgement-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 4%;
+}
+.fund-judgement h3, .fund-judgement dt, .fund-judgement small, .fund-judgement time, .judgement-note {
+  font-weight: var(--fw-normal);
+  font-size: var(--fs-xs);
+  color: var(--ix-muted);
+}
+.fund-judgement h3 { margin: 0 0 6px; }
+.fund-judgement .judgement-grid strong { font-size: var(--fs-lg); font-weight: var(--fw-medium); }
+.fund-judgement .judgement-grid p, .fund-judgement .judgement-evidence p {
+  line-height: 1.55;
+  font-size: var(--fs-sm);
+  margin: 5px 0 10px;
+}
+.fund-judgement .judgement-conclusion { margin: 8px 0 14px; font-size: var(--fs-sm); }
+.judgement-evidence { border-top: 1px solid var(--ix-line); padding-top: 10px; }
+.judgement-evidence summary { font-size: var(--fs-sm); cursor: pointer; }
+.judgement-evidence time { margin-left: 14px; white-space: nowrap; }
+.judgement-sources { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: var(--fs-xs); margin: 8px 0 16px; }
+.judgement-returns, .judgement-inputs { margin: 10px 0; }
+.judgement-returns dd, .judgement-inputs dd { margin: 0; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.judgement-returns dd { font-size: var(--fs-lg); }
+.judgement-tests, .judgement-scenario { padding: 12px 0; border-top: 1px solid var(--ix-line); }
+.judgement-tests h4 { font-size: var(--fs-md); margin: 0; }
+.judgement-scenario strong { font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+@media (max-width: 720px) {
+  .judgement-grid { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .judgement-grid > div { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; }
+  .judgement-grid p { grid-column: 1 / -1; }
+  .judgement-inputs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .judgement-returns dd small { display: block; }
+  .judgement-returns dd { font-size: var(--fs-sm); }
+  .judgement-evidence time { display: block; margin-left: 0; }
+}

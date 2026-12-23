@@ -26,9 +26,8 @@ export const story = {
   "reviewedAgainst": {
     "playRef": "ro-mer-2h",
     "hours": 2,
-    "call": "opportunistic",
-    "on": "2026-11-02",
-    "commit": "7e00c1a"
+    "call": "wait",
+    "on": "2026-12-22"
   },
   "tokens": [
     "call",

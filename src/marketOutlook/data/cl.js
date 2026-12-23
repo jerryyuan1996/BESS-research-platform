@@ -1,6 +1,6 @@
 export default {
   "marketId": "cl",
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -11,8 +11,8 @@ export default {
     "智利国家电网风光限发量大，电池放电量快速增长"
   ],
   "headline": [
-    "In Chile, a fifth hour adds little to the capacity credit. Test the evening price at the connection point.",
-    "智利电池从四小时加到五小时，容量认定增幅有限。先看接入点的晚间电价。"
+    "Check net energy and capacity receipts at the same node before comparing long-term offtake with a fifth hour.",
+    "先核对同一母线的交易和功率净收，再比较长期承购与增加第五小时。"
   ],
   "summary": [
     "On Chile’s national grid, wind and solar curtailment reached 5,283 GWh through November 2026. Batteries supplied 616 GWh in November alone, up from 216 GWh a year earlier. A surplus in the north only helps a battery that can charge in those intervals and discharge later through its own connection.",

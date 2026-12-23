@@ -15,16 +15,15 @@ export const story = {
   "reviewedAgainst": {
     "playRef": "it-cap-4h",
     "hours": 4,
-    "call": "enter-now",
+    "call": "opportunistic",
     "lens": "infraFund",
-    "on": "2026-11-01",
-    "commit": "7effd37"
+    "on": "2026-12-22"
   },
   "alternatives": [
     {
       "playRef": "it-ltda-6h",
       "hours": 6,
-      "call": "opportunistic",
+      "call": "wait",
       "lens": "infraFund"
     }
   ],

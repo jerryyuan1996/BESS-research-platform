@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-21T15:42:18.057Z",
+  "fetchedAt": "2026-12-22T14:17:44.998Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-21T14:44:28.000Z",
+    "to": "2026-12-22T14:07:16.000Z",
     "resolution": "event",
-    "points": 40
+    "points": 41
   },
   "units": {
     "record": "published article metadata"
@@ -30,11 +30,11 @@
   "staleAfterHours": 168,
   "derived": {
     "authority": "derived",
-    "items": 40,
+    "items": 41,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 8,
+      "policy": 9,
       "technology": 3,
       "capital": 3,
       "grid": 26
@@ -62,7 +62,7 @@
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 6
+        "items": 7
       }
     ]
   },
@@ -70,8 +70,8 @@
   "daily": [],
   "sourceSnapshot": {
     "file": "industry-news.json",
-    "contentChecksum": "sha256:0e9fc0098c89161bbad12f59519a3d47f9d5960171ba8f015387c4da46de689d",
-    "points": 40
+    "contentChecksum": "sha256:cc88c69eb0feb5f5f45691bbd14d3896b35886c8f21668951dac11950e898a60",
+    "points": 41
   },
-  "summaryChecksum": "sha256:f81961310f342f65e229189960102b7871c0af0947c50fc2500a606dda6396a2"
+  "summaryChecksum": "sha256:75a7f44c90fe220b59f372f05034e9d1b2e11fbf5e3346af1990911253b40c9e"
 }

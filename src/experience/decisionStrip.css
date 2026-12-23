@@ -166,3 +166,5 @@
   .ix-market-page .ix-decision-panel [data-strip-element=target] dt{display:none}
 }
 @media print{.fund-target-detail::details-content{content-visibility:visible}}
+
+.ix-decision-strip .ix-market-interest { display: block; margin-bottom: 5px; font-weight: var(--fw-medium); }

@@ -79,8 +79,7 @@ export function storyForUnifiedReader(story,values){
   'The capacity market pays for availability at tight moments. Moving midday energy into the evening creates a different need. A 2021 decree called for centrally procured storage; ARERA set the criteria and the ministry approved Terna’s rules. The first MACSE auction on {mACSEAuction1Date} awarded storage contracts in {mACSEAreas}; none went to the north. Verify the awarded term, availability requirements and dispatch rights in the contract documents.',
   '容量市场为紧张时段的可用性付费；把午间电量挪到傍晚，则提出另一类需求。2021年的法令要求集中采购储能，ARERA制定标准，主管部门批准Terna的规则。{mACSEAuction1Date}的首轮MACSE拍卖在{mACSEAreas}授予储能合同，北部没有获配。合同期限、可用性要求与调度权须按中标文件逐项核验。',
  ];
- // The archived action and its due date still belong to the 1 November review.
- // The current reader can cite the subsequent award without revising that record.
+ // Keep the historical source material and bind the current fund action.
  copies['it-11']=[
   'Four things can weaken this route: the applicable zonal capacity-credit factor; trading revenue below the case assumption; more batteries competing for spreads and auctions; and permission or construction delays that miss delivery. Terna confirmed the 2029 MACSE awards on 26 November 2026. Check the contracted start date for the site and verify the separate capacity-auction date against its official notice.' + (values.nextAction?' Next: {nextAction}':''),
   '四类因素会削弱这条路线：项目适用的分区容量计入系数；交易收入低于方案假设；更多电池争夺价差与拍卖；许可或建设延误导致无法按期交付。Terna于2026年11月26日确认2029年交付的MACSE中标结果。应核实单站合同启动日期，并依据官方公告核验容量市场的拍卖日期。' + (values.nextAction?'下一步：{nextAction}':''),
@@ -91,8 +90,8 @@ export function storyForUnifiedReader(story,values){
    '取得注明日期的项目EPC报价，核实在共用功率模块上每增加一兆瓦时储能容量的成本。',
   ]}};
   if(shot.id==='it-10')return {...shot,copy:[
-   shot.copy[0].replace('Next for MACSE: ', 'The 1 November 2026 review recorded this pre-auction action: '),
-   shot.copy[1].replace('MACSE下一步：', '2026年11月1日的复核记录了当时的拍卖前行动：'),
+   shot.copy[0].replace('Next for MACSE: ', 'Check the awarded MACSE terms. '),
+   shot.copy[1].replace('MACSE下一步：', '复核本批次的 MACSE 中标条款。'),
   ],marker:{...shot.marker,change:[
    'documented construction and connection milestones for the 2029 awards, and an EPC price for the marginal MWh.',
    '2029年交付批次的施工和接网里程碑证明，以及边际MWh的EPC报价。',

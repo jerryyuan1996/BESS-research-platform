@@ -1,6 +1,6 @@
 export default {
   "marketId": "ie",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-22",
   "horizon": [
     "2027–2029",
     "2027—2029年"
@@ -11,8 +11,8 @@ export default {
     "保供压力仍在，长时储能采购框架已获批"
   ],
   "headline": [
-    "Ireland has approved procurement for storage that can deliver for at least four hours",
-    "爱尔兰已批准采购至少可连续充放电四小时的储能服务"
+    "Value Irish capacity, long-duration procurement and system services separately under the latest transition schedule.",
+    "爱尔兰容量、长时采购与系统服务分开估值，按最新过渡期复核收入。"
   ],
   "summary": [
     "The Republic’s northwest and midlands saw its highest wind dispatch-down in 2025. Local lines can limit exports in strong wind, while calm peaks require sustained supply. EirGrid expects the Republic to fall below its reliability standard in 2026–28. A battery that charges behind the constraint and discharges later can address both needs.",
@@ -53,6 +53,21 @@ export default {
     }
   ],
   "facts": [
+    {
+      "id": "dassaTiming",
+      "kind": "rule",
+      "text": [
+        "DASSA must start by 1 May 2029. Transitional reserve tariffs end at launch or on 30 April 2029, whichever comes first.",
+        "日前系统服务拍卖须最迟于 2029 年 5 月 1 日启动。相关备用产品的过渡费率适用至实际启动日或 2029 年 4 月 30 日，以较早者为准。"
+      ],
+      "period": [
+        "10 December 2026",
+        "2026 年 12 月 10 日"
+      ],
+      "sourceIds": [
+        "dassaTiming"
+      ]
+    },
     {
       "id": "adequacy",
       "kind": "forecast",
@@ -225,6 +240,19 @@ export default {
     }
   ],
   "sources": {
+    "dassaTiming": {
+      "publisher": "SEM Committee",
+      "title": "DASSA Go-Live and the New Gap",
+      "url": "https://www.semcommittee.com/files/semcommittee/2026-12/SEM-26-080%20-%20Future%20Arrangements%20for%20System%20Services%20-%20DASSA%20Go-Live%20and%20the%20New%20Gap.pdf",
+      "publishedOn": "2026-12-10",
+      "checkedOn": "2026-12-22",
+      "locator": "Decisions 1 and 2",
+      "access": "full-text",
+      "scope": [
+        "DASSA must start by 1 May 2029. Transitional reserve tariffs end at launch or on 30 April 2029, whichever comes first.",
+        "日前系统服务拍卖须最迟于 2029 年 5 月 1 日启动。相关备用产品的过渡费率适用至实际启动日或 2029 年 4 月 30 日，以较早者为准。"
+      ]
+    },
     "adequacy": {
       "publisher": "EirGrid",
       "title": "All-Island Resource Adequacy Assessment 2026–2035 — Ireland results",

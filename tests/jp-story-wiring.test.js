@@ -36,7 +36,7 @@ test('one stale call, play, duration or rule cannot block either other area',()=
   for(const row of rows){
     const economics=row.market.comparison.economics;
     const changedRule={...row,market:{...row.market,comparison:{...row.market.comparison,economics:{...economics,ltda:{...economics.ltda,years:40}}}}};
-    for(const changed of [{...row,call:'wait'},{...row,play:{...row.play,id:'changed'}},{...row,play:{...row.play,hours:6}},changedRule])assert.equal(reviewed({row:changed}),null);
+    for(const changed of [{...row,call:'opportunistic'},{...row,play:{...row.play,id:'changed'}},{...row,play:{...row.play,hours:6}},changedRule])assert.equal(reviewed({row:changed}),null);
     for(const other of rows.filter(r=>r.id!==row.id))assert.ok(reviewed({row:other}));
   }
 });

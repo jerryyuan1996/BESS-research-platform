@@ -20,10 +20,10 @@ test('NEM is a complete, valid story of thirteen shots in the six chapters, agai
   assert.deepEqual(story.chapters.map(c => c.id), CHAPTERS);
   assert.deepEqual(shots.map(s => s.id), Array.from({ length: 13 }, (_, i) => `nem-${String(i).padStart(2, '0')}`));
   assert.deepEqual(story.chapters.map(c => c.shots.map(s => s.id)), [['nem-01'], ['nem-02', 'nem-03', 'nem-04'], ['nem-05', 'nem-06', 'nem-07'], ['nem-08', 'nem-09'], ['nem-10'], ['nem-11', 'nem-12']]);
-  assert.deepEqual(story.reviewedAgainst, { playRef: 'nem-ltda-4h', hours: 4, call: 'opportunistic', on: '2026-11-05' });
+  assert.deepEqual(story.reviewedAgainst, { playRef: 'nem-ltda-4h', hours: 4, call: 'wait', on: '2026-12-22' });
   assert.equal(storyMatches(story, row), true);
   assert.equal(isStale(story, row), false);
-  for (const changed of [{ ...row, call: 'wait' }, { ...row, play: { ...row.play, hours: 6 } }, { ...row, play: { ...row.play, id: 'nem-mer-6h' } }]) {
+  for (const changed of [{ ...row, call: 'opportunistic' }, { ...row, play: { ...row.play, hours: 6 } }, { ...row, play: { ...row.play, id: 'nem-mer-6h' } }]) {
     assert.equal(storyMatches(story, changed), false);
     assert.equal(isStale(story, changed), true);
   }
