@@ -7,7 +7,7 @@ test('market appeal leads the reference call, with deal terms and sensitivities 
   await expect(focus).toHaveAttribute('data-preview','de');
   await expect(focus.locator('.focus-interest')).toHaveText('Priority research');
   await expect(focus.locator('.focus-call')).toHaveText('Project · Watch');
-  await expect(focus.locator('.focus-driver')).toContainText('connections');
+  await expect(focus.locator('.focus-driver')).toHaveText('Early grid access with fee protection gains value');
   const top = selector => focus.locator(selector).evaluate(el => el.getBoundingClientRect().top);
   expect(await top('.focus-interest')).toBeLessThan(await top('.focus-call'));
   await page.goto('/?lang=zh&orbit=nl');
@@ -20,7 +20,9 @@ test('market appeal leads the reference call, with deal terms and sensitivities 
   await expect(panel.locator('[data-layer] h3')).toHaveText(['市场吸引力','基准新建项目','特殊交易机会']);
   await expect(panel.locator('[data-layer=deal]')).toContainText('网费');
   await panel.locator('.judgement-evidence summary').click();
-  await expect(panel.locator('.judgement-sources a')).toHaveCount(2);
+  const sources = panel.locator('.judgement-sources a');
+  await expect(sources).toHaveCount(4);
+  await expect(sources).toContainText(['2027 年网费', '已安装电池', '四小时长租公告', '限时输电权']);
   await expect(panel.locator('.judgement-scenario')).toHaveCount(2);
   await expect(panel.locator('.judgement-scenario').last()).toContainText('9.34%');
   await expect(panel.locator('.judgement-returns').first()).toContainText('0.83%');
