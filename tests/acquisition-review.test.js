@@ -22,13 +22,15 @@ const profile=(id,key)=>referenceInputs(byId(id),stage,scenario(id,key)).find(c=
 test('the independent ceiling survives a switch from sale to hold in Germany',()=>{
   const m=byId('de');
   const run=(toll,extra={})=>referenceInvestment(m,fund,{route:'toll',hours:4},
-    {baselineMonths:36,economicOverrides:{toll},...extra}).result;
-  assert.equal(run(151495).ceiling.status,'no-positive-price');
-  assert.ok(run(151496).ceiling.pricePerMW>0);
-  const low=run(153640), high=run(160000);
+    // At 36 months hold now binds for every positive price. At 30 months
+    // both routes can still bind without assuming any inertia contract.
+    {baselineMonths:30,economicOverrides:{toll},...extra}).result;
+  assert.equal(run(152099).ceiling.status,'no-positive-price');
+  assert.ok(run(152100).ceiling.pricePerMW>0);
+  const low=run(156000), high=run(160000);
   assert.equal(low.ceiling.route,'sale');
   assert.equal(high.ceiling.route,'hold');
-  close(high.ceiling.pricePerMW,24457.2,.01);
+  close(high.ceiling.pricePerMW,23853.435,.01);
   assert.ok(high.ceiling.pricePerMW>low.ceiling.pricePerMW);
   assert.notEqual(high.ceiling.audit[0].target,high.ceiling.audit[1].target);
   assert.ok(high.input.targetReturn==null);
@@ -59,7 +61,7 @@ test('review scenarios reconcile to the same model, keep assumptions separate an
     assert.equal(JSON.stringify(byId(id).comparison),orig);
   }
   assert.deepEqual(reviewCases(byId('gb')),[]);
-  close(price('de','toll-160000-5').pricePerMW,24457.2,.01);
+  close(price('de','toll-160000-5').pricePerMW,7849.108,.01);
   assert.equal(price('de','toll-140000-5').status,'no-positive-price');
 });
 

@@ -21,7 +21,8 @@ export function operatingReference(market,strategyId,years=15,options={}){
       opex=Math.max(0,secured+renewal+merchant-r.eb[i]-augmentation-retirement);
     }else{
       const fade=degradationFactor(e,y)/degradationFactor(e,15);
-      const unrestricted=merchantCase.na?0:merchantCase.mchY[14]*fade;
+      // A final-year network payment must never roll into the merchant tail.
+      const unrestricted=merchantCase.na?0:(merchantCase.mchY[14]-(merchantCase.gridSupport?.income[14]??0)*fx)*fade;
       secured=0;renewal=0;merchant=unrestricted;
       if(y<=primaryTerm){
         secured=(strategyId==='ltda'?e.ltda?.payment:strategyId==='toll'?e.toll:e.securedContracted??e.contracted??0)*fx;

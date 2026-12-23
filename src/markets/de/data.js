@@ -20,8 +20,8 @@ import {HISTORY_DATA} from './historyData.js';
       it. capexKWh 117.5 + capexKW 465 is not a guess: it is the exact
       decomposition of Modo's two published points, €700,000/MW at 2h and
       €935,000/MW at 4h, solved as a simultaneous pair. opexKW 17 is
-      comparison.js's €17,000/MW/yr; optFee 9 is its feePct; servicesKW 6.04 is
-      its €6,038 Momentanreserve seed; grantPct 0 is its `grantPct: 0`.
+      comparison.js's €17,000/MW/yr; optFee 9 is its feePct. There is no
+      incremental uncontracted inertia payment in either model.
 
    3. `durSpreadFactor[4] = 0.75` is derived, not assumed. comparison.js scales
       2h revenue to 4h by 1.50×. A four-hour asset discharges twice the energy,
@@ -91,11 +91,10 @@ const M = {
     fcrQualMW: 800, fcrProcMW: 570, fcrEuMW: 1700, fcrEuCountries: 9,
     gbFcr2022K: 150, gbFcr2023K: 50,
     // Momentanreserve — grid-forming inertia, procured jointly by all four TSOs.
-    inertiaOpen: '22 January 2026', inertiaFirstDelivery: '21 January 2028',
+    inertiaOpen: '22 January 2026', inertiaPriceWindowEnd: '21 January 2028',
     inertiaTenorLo: 2, inertiaTenorHi: 10,
     inertiaPremLo: 805, inertiaPremHi: 888.5, inertiaPremAvailPct: 90,
     inertiaBasicLo: 76, inertiaBasicHi: 109.5, inertiaBasicAvailPct: 30,
-    inertiaBottomUp: 6038, inertiaModoLo: 8000, inertiaModoHi: 20000,
 
     // ---- capex and connection cost ----
     capex2h: 700000, capex4h: 935000, capex2hKWh: 350, capex4hKWh: 234,
@@ -417,12 +416,12 @@ const M = {
             '已报告的BKZ费率从Mitnetz Strom的每MW约€110,000到慕尼黑SWM Infrastruktur的每MW约€165,000不等。相对4小时每MW €935k为12%，相对2小时每MW €700k为24%。无任何来源说明其是否已包含在造价之内。'],
       instead: ['The capex seed is carried as published and the BKZ is added at the TOP of the capex band, not to the seed. Adding a cost that may already be inside it would overstate German capex by up to 18%.',
                 '造价种子值按公布口径采用，BKZ加至造价区间的上限而非种子值。若重复计入已包含的成本，将使德国造价被高估最多18%。'] },
-    { item: ['Momentanreserve MWs-per-MW registration factor', 'Momentanreserve每MW可注册的MWs系数'],
-      status: ['Not published — the two available figures differ threefold', '未公布 — 现有两个数值相差约三倍'],
-      why: ['A bottom-up derivation from the published tender price gives €6,038/MW/yr: €805/MWs/yr at 90% availability is €3,019, doubled because a battery supplies positive and negative inertia simultaneously. Modo publishes €8–20k/MW/yr for the same product. The registration factor that would reconcile them is not published.',
-            '依据公开招标价格自下而上推算得每MW每年€6,038：90%可用率下每MWs每年€805对应€3,019，因电池可同时提供正负惯量而翻倍。Modo就同一产品公布每MW每年€8–20k。可调和两者的注册换算系数未予公布。'],
-      instead: ['The derivable end. The seed is €6,038/MW/yr and the band carries the upside to €20,000 — see comparison.js.',
-                '采用可推导的一端。种子值为每MW每年€6,038，区间上限延伸至€20,000 — 详见comparison.js。'] },
+    { item: ['Momentanreserve contract and dispatch evidence', '瞬时惯量合同与调度证据'],
+      status: ['Project evidence pending', '缺少项目依据'],
+      why: ['A published price per MW·s needs a certified quantity and achieved availability for each contracted direction.',
+            '每个签约方向都需核定惯量并验证可用率，才能按每 MW·s 的公开价格结算。'],
+      instead: ['Exclude the premium until owner receipts cover the upgrade, operating costs, deductions and displaced trading over the full investment period.',
+                '将业主实收与改造、运维、考核扣款和被挤占的交易净收益按期比较，项目整体回报提高才纳入。'] },
     { item: ['Whether and how BESS is compensated under Redispatch 2.0', '储能在Redispatch 2.0机制下是否及如何获得补偿'],
       status: ['Could not be verified from public sources', '无法通过公开来源核实'],
       why: ['Optimiser stacks list redispatch as one of the five daily gate closures, which implies participation. Redispatch compensation reaches the curtailed generator; the basis on which storage is paid for relieving a constraint is not published.',
@@ -473,7 +472,7 @@ const M = {
     /* The published StromVKG price cap, per MW of DE-RATED capacity, on 15-year
        contracts. It buys nothing at four hours because `deratingCurve` is zero
        below ten — which is the point. Move hours to 10 and the line appears. */
-    capPrice: 244, capYrs: 15, servicesKW: 6.04, grantPct: 0,
+    capPrice: 244, capYrs: 15, servicesKW: 0, grantPct: 0,
     life: 20, disc: 8, debtPct: 60, rate: 5.5, tenor: 15,
   },
 
@@ -525,7 +524,7 @@ const M = {
     ['Battery capacity qualified for FCR', 800, 'MW', 'official', 'DE_SEED_V1', 'regelleistung.net'],
     ['FCR volume procured', 570, 'MW', 'official', 'DE_SEED_V1', 'regelleistung.net'],
     ['Momentanreserve premium price at 100% availability', 888.5, 'EUR/MWs/yr', 'official', 'DE_SEED_V1', 'German TSO joint tender'],
-    ['Momentanreserve revenue, bottom-up derivation', 6038, 'EUR/MW/yr', 'calculated', 'DE_SEED_V1', 'dashboard — see Data & Methodology'],
+    ['Incremental inertia in the reference case', 0, 'EUR/MW/yr', 'calculated', 'DE_SEED_V1', 'No project award or dispatch evidence'],
     ['4h installed capital cost', 935000, 'EUR/MW', 'third party', 'DE_SEED_V1', 'Modo Energy Q2 2026'],
     ['2h installed capital cost', 700000, 'EUR/MW', 'third party', 'DE_SEED_V1', 'Modo Energy Q2 2026'],
     ['Baukostenzuschuss, reported low', 110000, 'EUR/MW', 'public', 'DE_SEED_V1', 'Mitnetz Strom tariff'],

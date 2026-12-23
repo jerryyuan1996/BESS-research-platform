@@ -7,7 +7,7 @@ import { selection, updateLocation, saveLanguage, desks } from './navigation.js'
 import { sample } from './sample.js';
 import { viewer } from './viewer.js';
 import { makeLab } from './lab.js';
-import { priceColor } from './surface.js';
+import './contracts.css';
 const $ = (id) => document.getElementById(id);
 const motionPref = matchMedia('(prefers-reduced-motion:reduce)');
 applyTheme();
@@ -42,8 +42,6 @@ const paths = {
 	plant: 'M3 18V8h15v10z M21 11v4 M6 11v4m4-4v4m4-4v4',
 	chart: 'M3 4v16h18 M6 15l4-5 4 3 6-9',
 	globe: 'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0 M2 12h20 M12 2c-6 5-6 15 0 20 6-5 6-15 0-20',
-	cube: 'M12 2 3 7v10l9 5 9-5V7L12 2Zm0 20V12l9-5m-9 5L3 7',
-	plane: 'M3 5h18v14H3z M3 10h18 M9 10v9',
 	spark: 'm13 2-9 12h7l-1 8 10-12h-8l1-8Z',
 	right: 'M4 12h16m-6-6 6 6-6 6',
 	left: 'M20 12H4m6-6-6 6 6 6',
@@ -91,7 +89,6 @@ const active = () => sample.countries[S.country];
 const prices = () => sample.week[S.day];
 const daysNegative = sample.week.filter((d) => d.slice(11, 15).some((r) => r[0] < 0)).length;
 let engine,
-	availability = true,
 	timer = null;
 const dialog = document.querySelector('dialog');
 const tabs = ['plant', 'chart', 'globe', 'swap'];
@@ -114,7 +111,7 @@ function shell() {
 	document.title = names()[S.tab] + ' · GLOBAL BESS';
 	document.body.dataset.tab = S.tab;
 	lab.clear();
-	for (const id of ['money', 'labmenu']) $(id).hidden = S.tab !== 3;
+	for (const id of ['money', 'labmenu', 'contracts', 'contract-link']) $(id).hidden = S.tab !== 3;
 	$('nav').setAttribute('aria-label', txt('切换演示', 'Samples'));
 	$('nav').innerHTML = [3, 0, 1, 2].map((i) => btn('tab', ic(tabs[i], 19) + names()[i], i, i === S.tab)).join('');
 	$('ideas').innerHTML = ic('list', 17) + txt('研究依据', 'Research');
@@ -139,14 +136,11 @@ function shell() {
 		'aria-label',
 		(titles()[S.tab] || names()[S.tab]) + (S.three ? txt('。拖动或用方向键旋转。', ' Drag or use arrows to rotate.') : ''),
 	);
-	$('switch').innerHTML =
-		btn('mode', ic('cube', 16) + txt('3D 立体', '3D view'), 1, S.three) +
-		btn('mode', ic('plane', 16) + txt('2D 对照', '2D view'), 0, !S.three);
-	$('switch').firstElementChild.disabled = !availability;
-	$('fallback').hidden = availability;
+	$('contract-link').textContent = txt('合同与结算 ↓', 'Compare contracts ↓');
+	$('fallback').hidden = S.three;
 	$('fallback').textContent = txt(
-		'已切换为交互平面图。使用支持 WebGL 2 的浏览器可查看立体图。',
-		'Using the interactive 2D view. A browser with WebGL 2 can display the 3D view.',
+		'当前浏览器无法显示 3D 场景。仍可切换情景并查看数值。',
+		'3D is unavailable in this browser. Scenario controls and values remain available.',
 	);
 	$('flat').hidden = S.three;
 	$('webgl').hidden = !S.three;
@@ -165,7 +159,7 @@ function paint() {
 		: '';
 	const hint = S.three ? `<span class="drag">${ic('rotate', 16)}${txt('拖动旋转', 'Drag to rotate')}</span>` : '';
 	$('hud').innerHTML = buttons + hint;
-	if (S.three) $('flat').replaceChildren();
+	$('flat').replaceChildren();
 	[drawPlant, drawPrice, drawAtlas][S.tab]();
 	engine?.request();
 }
@@ -212,13 +206,7 @@ function drawPlant() {
  <section class="live"><div><h3>${txt('当前电量', 'Stored energy')}</h3><strong id="charge"></strong></div>
  <div class="cells" id="cells"></div>
  <div class="hint" id="reading"></div></section>`;
-	if (!S.three) {
-		$('flat').innerHTML =
-			`<div class="formula"><div class="tiny">${txt('电站参数 · 功率与时长', 'Battery · Power and duration')}</div>
-  <div class="math"><b>${sample.powe} MW</b> × <b>${sample.dur} h</b> = <b>${sample.ener} MWh</b></div></div>
-  <div class="linear">${[txt('风电与光伏', 'Wind & solar'), txt('储能电站', 'Battery'), txt('电网', 'Grid')].map((k, i) => `<div><span>${ic(['sun', 'plant', 'globe'][i], 29)}</span>${k}<strong id="val${i}"></strong></div>`).join('<b>→</b>')}</div>
-  <div class="flatnote">${txt('电量上限取决于电池，四小时能送多少还要看并网许可。', 'Battery capacity limits stored energy. Grid rights limit how much can be sold in four hours.')}</div>`;
-	}
+	if (!S.three) $('flat').textContent = txt('满电可用电量', 'Full usable energy') + ' · ' + sample.powe + ' MW × ' + sample.dur + ' h = ' + sample.ener + ' MWh';
 	updatePlant();
 }
 function updatePlant() {
@@ -239,14 +227,6 @@ function updatePlant() {
 	$('schedule').value = S.time * 60;
 	$('schedule').style.setProperty('--time', ((S.time - 10) / 11) * 100 + '%');
 	$('schedule').setAttribute('aria-valuetext', clock(S.time) + ' ' + phase());
-	if (!S.three) {
-		const flow = document.querySelectorAll('.linear>b');
-		flow[0].classList.toggle('on', inbound);
-		flow[1].classList.toggle('on', outbound);
-		$('val0').textContent = (inbound ? val : 0) + ' MW';
-		$('val1').textContent = Math.round(S.soc * 100) + '%';
-		$('val2').textContent = (outbound ? val : 0) + ' MW';
-	}
 	engine?.request();
 }
 function stop() {
@@ -274,21 +254,6 @@ function play() {
 		if (S.time === 21) stop();
 	}, 350);
 }
-function line() {
-	const day = prices(),
-		point = (i) => day[i][0],
-		hi = Math.max(...day.map((a) => a[0]), 0),
-		lo = Math.min(...day.map((a) => a[0]), 0);
-	const x = (h) => 6 + (h * 288) / 23,
-		y = (p) => 10 + ((hi - p) * 68) / (hi - lo),
-		m = x(S.hour);
-	return `<svg class="single" viewBox="0 0 300 87" aria-hidden="true">
- <rect x="${x(10.5)}" y="0" width="${x(14.5) - x(10.5)}" height="86" fill="var(--caution)"/>
- <path d="M4 ${y(0)}H297" stroke="var(--divider)" stroke-dasharray="3 3" />
- <polyline points="${day.map(([p], i) => [x(i), y(p)].join(',')).join(' ')}" stroke="var(--link)" stroke-linejoin="round" stroke-width="2.2" fill="none"/>
- <path d="M${m} 3V85" stroke="var(--secondary)" stroke-dasharray="2 3"/><circle cx="${m}" cy="${y(point(S.hour))}" r="4.3" fill="var(--gold-ui)" stroke="var(--sheet)" stroke-width="1.5"/>
- </svg>`;
-}
 function drawPrice() {
 	const [p, flags] = prices()[S.hour],
 		min = Math.min(...prices().map((i) => i[0])),
@@ -305,17 +270,12 @@ function drawPrice() {
 		`<div class="sidehead">${ic('pulse', 18)}11/${20 + S.day} &nbsp; ${clock(S.hour)} – ${clock(S.hour + 1)} <span>AEST</span></div>
  <div class="big price">${f(p)} <small>AUD/MWh</small></div>
  <div class="quality">${flags ? txt(`本小时有 ${flags} 条发布时未确认的记录`, `${flags} intervals were not firm at issue`) : txt('小时均价 · 12 个五分钟时段', 'Hourly mean · 12 five-minute intervals')}</div>
- <div class="trace">${line()}<input id="hour" aria-label="${txt('查看小时', 'Selected hour')}" aria-valuetext="${clock(S.hour)}" type="range" min="0" max="23" value="${S.hour}">
+ <div class="trace"><input id="hour" aria-label="${txt('查看小时', 'Selected hour')}" aria-valuetext="${clock(S.hour)}" type="range" min="0" max="23" value="${S.hour}">
  <div class="hint"><span>00:00</span><span>${txt('午间', 'Midday')} 11–15</span><span>23:00</span></div></div>
  <div class="extremes">${btn('low', txt('当日最低', 'Day low') + '<b>' + f(min) + '</b>')}${btn('high', txt('当日最高', 'Day high') + '<b>' + f(max) + '</b>')}</div>
  <div class="observation"><h3>${txt('固定时间充电也会遇到高价', 'A fixed charging window can include high prices')}</h3>
- <p>${txt('阴影区间为 11:00–15:00。对比 24 日和 25 日的同一小时，看看固定时段充电会遇到什么。', 'The shaded band covers 11:00–15:00. Compare the same hour on 24 and 25 November to test a fixed charging window.')}</p></div>`;
-	if (!S.three) {
-		$('flat').innerHTML = `<div class="heat"><h3>SA1 &nbsp; · &nbsp; 2026.11 &nbsp; / &nbsp; AUD/MWh</h3>
-  <div class="heatgrid"><span></span>${Array.from({ length: 24 }, (_, i) => '<small>' + (i % 4 ? '' : z(i)) + '</small>').join('')}
-  ${sample.week.map((day, d) => `<span>11/${d + 20}</span>` + day.map(([p], h) => btn('cell', '', d * 24 + h, d === S.day && h === S.hour, 'cell', '11/' + (d + 20) + ' ' + clock(h) + ' · ' + f(p) + ' AUD/MWh').replace('class="cell"', 'class="cell" style="background:#' + priceColor(p).getHexString() + '"')).join('')).join('')}</div>
-  <div class="heatlegend"><span>−155</span><i></i>+460</div></div>`;
-	}
+ <p>${txt('对比 24 日和 25 日的同一小时，看看固定时段充电会遇到什么。', 'Compare the same hour on 24 and 25 November to test a fixed charging window.')}</p></div>`;
+	if (!S.three) $('flat').textContent = txt('南澳 SA1 每小时均价 · 选择日期和小时', 'SA1 hourly average · Select a date and hour');
 }
 function stack(series) {
 	return series
@@ -361,11 +321,7 @@ function drawAtlas() {
 			.map((row) => btn('desk', esc(L(row.name)) + ic('right', 13), row.id))
 			.join('')}</div>`,
 	);
-	if (!S.three) {
-		$('flat').innerHTML =
-			`<div class="countrytable"><div><span>${txt('国家', 'Country')}</span><span>${txt('发电量', 'Gen.')} · TWh</span><span>${txt('用电量', 'Use')} · TWh</span><span>${txt('统计期', 'Period')}</span></div>
-  ${sample.countries.map((x, i) => btn('country', `<span>${L(x.name)}</span><span>${x.generation ? number(x.generation.total) : '—'}</span><span>${number(x.demand.total)}</span><span>${x.period}</span>`, i, i === S.country)).join('')}</div>`;
-	}
+	if (!S.three) $('flat').textContent = txt('从下方选择国家，比较发电和用电结构。', 'Select a country below to compare generation and final use.');
 }
 
 function more() {
@@ -416,8 +372,8 @@ function more() {
 			) +
 			p(
 				txt(
-					'横向读小时，纵深读日期，曲线高度和颜色表示小时均价。色带下缘是绘图底面，虚线与零刻度用于辨别正负。',
-					'Read time across, dates in depth and price by height and colour. The ribbons extend to the plot floor. Use the zero label and the dashed line on the daily trace for the sign.',
+					'横向读小时，纵深读日期，曲线高度和颜色表示小时均价。色带下缘是绘图底面，以零刻度辨别正负。',
+					'Read time across, dates in depth and price by height and colour. The ribbons extend to the plot floor. Use the zero label to distinguish positive and negative prices.',
 				),
 			) +
 			p(sample.source.attribution) +
@@ -479,12 +435,6 @@ function change(action, value) {
 			S.tab = i;
 			shell();
 			return;
-		case 'mode':
-			if (availability || !i) {
-				S.three = !!i;
-				shell();
-			}
-			return;
 		case 'limit':
 			S.limit = i;
 			break;
@@ -501,10 +451,6 @@ function change(action, value) {
 			return;
 		case 'day':
 			S.day = i;
-			break;
-		case 'cell':
-			S.day = Math.floor(i / 24);
-			S.hour = i % 24;
 			break;
 		case 'spot':
 			[S.day, S.hour] = value;
@@ -564,12 +510,8 @@ function drawPriceReadout() {
 	side.querySelector('.quality').textContent = flags
 		? txt(`本小时有 ${flags} 条发布时未确认的记录`, `${flags} intervals were not firm at issue`)
 		: txt('小时均价 · 12 个五分钟时段', 'Hourly mean · 12 five-minute intervals');
-	side.querySelector('.single').outerHTML = line();
 	$('hour').setAttribute('aria-valuetext', clock(S.hour));
-	if (!S.three)
-		document
-			.querySelectorAll('.cell')
-			.forEach((c) => c.setAttribute('aria-pressed', Number(c.dataset.val) === S.day * 24 + S.hour));
+
 }
 dialog.addEventListener('close', () => engine?.request());
 $('lang').onclick = () => {
@@ -601,7 +543,7 @@ dialog.onclick = (e) => {
 		dialog.close();
 };
 function fallback() {
-	availability = false;
+	$('pins').replaceChildren();
 	S.three = false;
 	engine = null;
 	shell();

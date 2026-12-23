@@ -3,6 +3,7 @@ import { L } from '../app/i18n.js';
 import { sectionTitle, link } from './chrome.js';
 import { tradingExercise } from './marketStrategy.js';
 import { loadMarketResearch } from './marketResearchSource.js';
+import { networkServiceNote } from './networkServiceNote.js';
 import './researchContext.css';
 import './marketRevenueResearch.css';
 
@@ -52,6 +53,7 @@ async function mountChapter(body, row, section) {
 	const lead = h('div', { class: 'ix-research-lead' });
 	group.lead(lead);
 	lead.querySelector('.sect > h2')?.remove();
+	if (section === 'services' || section === 'fcess') lead.append(networkServiceNote(row.id, true));
 	const cards = h('div', { class: 'market-revenue-cards' });
 	body.replaceChildren(
 		decision,

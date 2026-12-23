@@ -1,3 +1,4 @@
+import { contractDesk } from './contracts.js';
 import { example, choices, groups, productNames, places } from './cases.js';
 import { refs } from './sources.js';
 import { embedded, selection, updateLocation, desks, lessonsFor, strategyId } from './navigation.js';
@@ -15,11 +16,11 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 	let id = selection.product,
 		i = null,
 		rate = null,
-		current = null,
-		plot = null;
+		current = null;
 	const defaults = [...choices, 1];
 	const opts = defaults.slice();
 	const L = (text) => t(text[1], text[0]);
+	const contracts = contractDesk($('contracts'), t, esc, L);
 	const replay = priceExercise($('history'), t);
 	const context = () => selection.market && id === lessonsFor(selection.market)[0] && mandates[selection.market.id];
 	const source = () => {
@@ -185,62 +186,6 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 			)
 			.join('');
 	}
-	function plotter(p) {
-		const width = 506,
-			height = 172,
-			x0 = 46,
-			x1 = 483,
-			y0 = 14,
-			y1 = 140;
-		const vals = [...p.y, ...(p.second || [])];
-		const min = p.lo ?? Math.min(0, ...vals),
-			max = p.hi ?? Math.max(...vals, 0.001);
-		const n = p.y.length,
-			dx = (x1 - x0) / (n - (p.step ? 0 : 1));
-		const X = (j) => x0 + (j + (p.step ? 0.5 : 0)) * dx,
-			Y = (v) => y1 - ((y1 - y0) * (v - min)) / (max - min);
-		const makePath = (values, steps) =>
-			values
-				.map((v, j) => {
-					const x = x0 + j * dx,
-						y = Y(v);
-					return steps
-						? `${j ? 'V' : 'M' + x + ' '}${y.toFixed(2)}H${(x + dx).toFixed(2)}`
-						: `${j ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`;
-				})
-				.join(' ');
-		const d = makePath(p.y, p.step);
-		const marks = Array.from(new Set([max, ...(min < 0 && max > 0 ? [0] : [(min + max) / 2]), min]));
-		const tag = (x, y, what, align = 'middle', c = 'var(--secondary)') =>
-			`<text x="${x}" y="${y}" fill="${c}" text-anchor="${align}">${esc(what)}</text>`;
-		const yBase = Y(Math.max(0, min));
-		const fillPath = d + 'L' + x1 + ' ' + yBase + 'H' + x0 + 'Z';
-		const svg = `<svg id="chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(p.name + ' · ' + p.unit)}" class="${p.fixed ? 'locked' : ''}">
-   <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="var(--link)" stop-opacity=".24"/><stop offset="1" stop-color="var(--link)" stop-opacity=".035"/></linearGradient></defs>
-   ${marks.map((v) => `<path d="M${x0},${Y(v)}H${x1}" stroke="${v === 0 ? 'var(--divider)' : 'var(--rule)'}" stroke-width="1"/>${tag(x0 - 8, Y(v) + 4, mnum(Math.abs(v) > 10 ? Math.round(v) : v), 'end')}`).join('')}
-   ${(p.axis || [0, n - 1]).map((j) => tag(X(j), 162, p.labels[j], j === n - 1 ? 'end' : j === 0 ? 'start' : 'middle')).join('')}
-   ${(p.mark || []).map((j, h) => `<rect x="${X(j) - Math.max(5, dx / 2)}" y="7" width="${Math.max(10, dx)}" height="134" fill="${h ? 'var(--gold-ui)' : 'var(--link)'}" opacity=".19"/>`).join('')}
-   <path fill="url(#wash)" d="${fillPath}"/>
-   ${p.line ? `<line x1="${x0}" x2="${x1}" y1="${Y(p.line)}" y2="${Y(p.line)}" stroke="var(--negative)" stroke-dasharray="4 3"/>` : ''}
-   <path d="${d}" fill="none" stroke="var(--link)" stroke-linecap="round" stroke-linejoin="round" stroke-width="${n > 180 ? 1.86 : 3}"/>
-   ${p.second ? `<path d="${makePath(p.second, p.step)}" fill="none" stroke="var(--gold-ui)" stroke-width="2.3" stroke-dasharray="6 4" stroke-linejoin="round"/>` : ''}
-   ${(p.mark || []).map((j, h) => `<circle cx="${X(j)}" cy="${Y(p.y[j])}" r="4.4" fill="${h ? 'var(--gold-ui)' : 'var(--link)'}" stroke="var(--sheet)" stroke-width="1.4"/>`).join('')}
-   <g id="vline"><line y1="7" y2="140" stroke="var(--headline)" stroke-width="1" stroke-dasharray="4 3"/><circle id="vpoint" r="5.8" fill="var(--link)" stroke="var(--sheet)" stroke-width="2.5"/></g>
-  </svg>`;
-		const set = (j) => {
-			$('vline').setAttribute('transform', 'translate(' + X(j) + ' 0)');
-			$('vpoint').setAttribute('cy', Y(p.y[j]));
-			$('point').textContent = p.labels[j] + ' · ' + mnum(p.y[j]) + ' ' + p.unit;
-		};
-		return {
-			svg,
-			set,
-			at: (client) => {
-				const r = $('chart').getBoundingClientRect();
-				return clamp(Math.round((((client - r.left) * width) / r.width - X(0)) / dx), 0, n - 1);
-			},
-		};
-	}
 	function update() {
 		const c = current,
 			frame = c.frame(i);
@@ -256,14 +201,10 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 		document
 			.querySelectorAll('[data-action="point"]')
 			.forEach((btn) => btn.setAttribute('aria-pressed', +btn.dataset.val === i));
-		if (!S.three) {
-			const f = frame.reverse ? ['grid', 'bess'] : ['bess', 'grid'];
-			$('flat').innerHTML = `<div class="flatlab">
-     <div class="twotop">${frame.route === -1 ? ic('pause', 24) : ic(frame.q ? 'pulse' : 'spark', 26)}${frame.power}</div>
-     <div class="flatgrid">${f.map((b) => `<div class="unitpic">${ic(b === 'bess' ? 'plant' : 'globe', 39)}<span>${b === 'bess' ? t('储能电站', 'Battery') : frame.end}</span></div>`).join(`<div class="twoway">${frame.route === -1 ? '· · ·' : frame.q ? '∿' : ic('right', 35)}</div>`)}</div>
-     <p>${frame.read}</p></div>`;
-		}
-		plot.set(i);
+		if (!S.three) $('flat').textContent = frame.at + ' · ' + frame.power;
+		const p = c.plot;
+		$('point').textContent = p.labels[i] + ' · ' + mnum(p.y[i]) + ' ' + p.unit;
+		if (p.second) $('reference-value').textContent = mnum(p.second[i]) + ' ' + p.unit;
 		request();
 	}
 	function drawPower() {
@@ -397,6 +338,7 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 		const c = (current = variants[opts[id]]);
 		i = i == null || c.plot.fixed ? c.start : clamp(i, 0, c.plot.y.length - 1);
 		replay.render(desk?.id, S.zh);
+		contracts(desk, S.zh);
 		$('crumb').innerHTML = desk
 			? `<b>${esc(id === lessonsFor(desk)[0] ? L(context().product) : productNames(t)[id])}</b><i></i>${esc(c.where)}<em>${c.basis}</em>`
 			: `<b>${String(id + 1).padStart(2, '0')} / ${products.length}</b><i></i>${c.where}<em>${c.basis}</em>`;
@@ -408,7 +350,7 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 				' ' +
 				(S.three
 					? t('设备示意，可用方向键旋转', 'Illustration. Rotate with the arrow keys.')
-					: t('功率示意图', 'Power diagram')),
+					: t('运行读数', 'Operating data')),
 		);
 		$('hud').innerHTML =
 			`<div class="tools">${iconBtn('plus', 'add', t('放大', 'Zoom in'))}${iconBtn('minus', 'sub', t('缩小', 'Zoom out'))}${iconBtn('reset', 'reset', t('复位视角', 'Reset view'))}</div>
@@ -416,28 +358,13 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
    <span class="drag">${ic('rotate', 16)}${t('电站示意 · 拖动旋转', 'Illustration · Drag to rotate')}</span>
    ${btn('anim', ic(S.motion ? 'pause' : 'play', 14) + t(S.motion ? '暂停动效' : '开启动效', S.motion ? 'Pause motion' : 'Animate'), '', null, 'motion')}`;
 		if (S.three) $('flat').replaceChildren();
-		plot = plotter(c.plot);
 		$('side').innerHTML =
 			`<div class="outcome" role="status" aria-atomic="true"><div><span>${c.metric}</span><strong class="${c.bad ? 'neg' : ''}">${c.value} <small>${c.unit}</small></strong></div>
     <div class="calc">${c.formula}</div></div>
 	${compareOptions(variants)}
-    <div class="plothead"><h2>${c.plot.name}</h2><span>${c.plot.tag}</span></div>
-    <div class="chartwrap">${plot.svg}</div>
-    <div class="chartread"><strong id="point"></strong><small>${c.plot.fixed ? t('切换上方情景', 'Choose a scenario above') : t('点击曲线定位', 'Select on chart')}</small></div>
+    <div class="plothead"><h2>${c.plot.name}</h2><strong id="point"></strong></div>
+    <div class="chartread"><small>${c.plot.tag}</small>${c.plot.second ? '<strong id="reference-value"></strong>' : ''}</div>
 	<p class="insight">${c.takeaway}</p>`;
-		if (!c.plot.fixed) {
-			$('chart').addEventListener('pointerdown', (e) => {
-				halt();
-				i = plot.at(e.clientX);
-				update();
-			});
-			$('chart').addEventListener('pointermove', (e) => {
-				if (e.buttons === 1) {
-					i = plot.at(e.clientX);
-					update();
-				}
-			});
-		}
 		let intro = $('pain');
 		if (!intro) {
 			intro = document.createElement('p');
@@ -518,7 +445,7 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request, 
 		dialog.classList.add('study');
 		$('topic').textContent = t('研究与市场证据', 'Research and market evidence');
 		$('notes').innerHTML =
-			`<p class="date">${t('资料截至 2026 年 12 月 12 日 · 图表价格为历史样本', 'Reviewed 12 Dec 2026 · historical prices in examples')}</p>
+			`<p class="date">${t('资料截至 2026 年 12 月 12 日 · 回放价格为历史样本', 'Reviewed 12 Dec 2026 · historical prices in examples')}</p>
     <div class="take"><h3>${t('先看谁承担成本，再看谁能收款', 'Follow both the cost and the payment')}</h3><p>${t('日前和实时说明交易发生的时间。调频是一类辅助服务。容量机制、客户账单和调度权合同分别在为可靠性、减少支出和风险转移定价。系统节省、买方好处、业主的实收金额可能完全不同。', 'Day-ahead and real-time describe timing. Frequency response is an ancillary service. Capacity rules price reliability, bills reward lower demand, and contracts transfer risk. System savings, buyer benefits and owner receipts can differ.')}</p></div>
     <h3>${t('市场对照 · 选择一行进入演示', 'Compare products · select a row')}</h3>
     <div class="matrix">${[t('澳洲现货 · 五分钟', 'AU spot · 5 min'), t('东京日前 · 半小时', 'JP day ahead · 30 min'), t('德国日内 · 15 分钟', 'DE intraday · 15 min'), t('芬兰 FCR-N · 双向', 'FI FCR-N · symmetric'), t('英国 DCL · 故障响应', 'GB DCL · post-fault'), t('芬兰 aFRR / mFRR', 'FI aFRR / mFRR'), t('英国 · 电压', 'GB voltage'), t('英国 · 配电拥堵', 'GB local flexibility'), t('中国 · 顶峰', 'CN peak capacity'), t('美国 · 需量', 'US demand'), t('德国 · 调度权', 'DE tolling')].map((n, j) => btn('product', '<span>' + n + '</span><b>' + ['AUD/MWh', 'JPY/kWh', 'EUR/MWh', 'EUR/MW/h', 'GBP/MW/h', 'EUR/MW/h + EUR/MWh', 'MVAr · ' + t('依合同', 'contract'), t('待命或调用', 'Availability / use'), t('容量价折算', 'Tariff factor'), 'USD/kW', 'EUR/kW/y'][j] + '</b>' + ic('right', 15), j)).join('')}</div>

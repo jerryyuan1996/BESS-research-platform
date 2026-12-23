@@ -197,6 +197,14 @@ function renderer(canvas, images) {
 		gl.uniform1i(uniform(['night', 'clouds', 'ground', 'tile'][index]), index);
 		return tex;
 	});
+	// Drivers can report an allocation failure without throwing. Fall back
+	// to software instead of treating uninitialised black textures as ready.
+	if (gl.getError() !== gl.NO_ERROR) {
+		textures.forEach((t) => gl.deleteTexture(t));
+		gl.deleteBuffer(buffer);
+		gl.deleteProgram(program);
+		return null;
+	}
 	return {
 		tile([west, north, east, south], img) {
 			gl.activeTexture(gl.TEXTURE3);
@@ -337,17 +345,27 @@ function software(canvas, night, ground, clouds) {
 	};
 }
 
-async function photo(src) {
+async function photo(src, compact = false) {
 	const image = new Image();
 	image.src = src;
 	await image.decode();
+	// A phone never displays the entire 4096px texture. Keep only a smaller
+	// source for GPU upload, context loss recovery and software pixel reads.
+	if (compact && image.naturalWidth > 1800) {
+		const canvas = document.createElement('canvas');
+		canvas.width = 1800;
+		canvas.height = Math.round((canvas.width * image.naturalHeight) / image.naturalWidth);
+		canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+		return canvas;
+	}
 	return image;
 }
 export async function makePlanet(host, repaint) {
+	const compact = host.clientWidth < 540 || navigator.connection?.saveData || navigator.deviceMemory <= 2;
 	const [night, ground, clouds] = await Promise.all([
-		photo('/orbit/night.jpg'),
-		photo('/orbit/terrain.webp').catch(() => null),
-		photo('/orbit/clouds.jpg').catch(() => new ImageData(1, 1)),
+		photo('/orbit/night.jpg', compact),
+		photo('/orbit/terrain.webp', compact).catch(() => null),
+		photo('/orbit/clouds.jpg', compact).catch(() => new ImageData(1, 1)),
 	]);
 	if (!host.isConnected) return;
 	let canvas, engine, active, loaded;

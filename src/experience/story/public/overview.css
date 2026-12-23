@@ -77,6 +77,7 @@
 .market-context-thesis,.market-context-implication p { font-size:var(--fs-sm); line-height:1.85; margin:0; text-wrap:pretty; }
 .market-context-implication { margin-top:20px; padding-top:16px; border-top:1px solid var(--ix-line); }
 .market-context-implication h4 { font-size:var(--fs-xs); font-weight:var(--fw-medium); color:var(--ix-green); margin:0 0 8px; }
+.market-context-card .network-service-note, .market-revenue-body .network-service-note { margin:12px 0 0; font-size:var(--fs-sm); line-height:1.85; overflow-wrap:anywhere; }
 .market-context-card .tbl-wrap { margin:0; overflow:visible; }
 .market-context-card table { table-layout:fixed; width:100%; min-width:0; border-collapse:collapse; font-size:var(--fs-xs); }
 .market-context-card th,.market-context-card td { padding:10px 0; font-size:inherit; line-height:1.7; vertical-align:top; white-space:normal; overflow-wrap:anywhere; border-color:var(--ix-line); }

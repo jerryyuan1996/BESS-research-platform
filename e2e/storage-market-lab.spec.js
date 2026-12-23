@@ -1,5 +1,30 @@
 import { test, expect } from '@playwright/test';
 
+test('contract simulations isolate index basis, partial coverage and floor payments', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/storage.html?market=gb&lang=zh');
+	await expect(page.locator('[data-action="mode"], #chart, .flatlab')).toHaveCount(0);
+	await page.locator('#contract-link').click();
+	await expect(page.locator('[data-contract]')).toHaveCount(6);
+	await expect(page.locator('[data-contract="floor"]')).toHaveAttribute('aria-pressed', 'true');
+	await page.locator('[data-preset="1"]').click();
+	await expect(page.locator('#owner-receipt')).toHaveText('40');
+	await page.locator('[data-contract="index"]').click();
+	await page.locator('[data-preset="2"]').click();
+	await expect(page.locator('#owner-receipt')).toHaveText('−10');
+	await expect(page.locator('#partner-result')).toHaveText('+40');
+	await expect(page.locator('#contract-info')).toContainText('基差');
+	await page.locator('#lang').click();
+	await expect(page.locator('#owner-receipt')).toHaveText('−10');
+	await expect(page.locator('#contract-info')).toContainText('Bankability');
+	await page.locator('[data-field="coverage"]').press('Home');
+	await expect(page.locator('#owner-receipt')).toHaveText('30');
+	await page.locator('#desk').selectOption('nem');
+	await expect(page.locator('[data-contract="virtual"]')).toHaveAttribute('aria-pressed', 'true');
+	await expect(page.locator('.contract-local')).toContainText('Western Downs');
+	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+});
+
 test('study a payment from home without fetching 3D on the investment page', async ({ page }) => {
 	const loads = [];
 	page.on('request', (r) => loads.push(r.url()));

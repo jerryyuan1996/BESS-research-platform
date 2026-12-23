@@ -120,15 +120,9 @@ const economics = {
   merchGross: Math.round(LEVELISED_2H * DURATION_SCALAR),   // €183,750 → 184,000
   feePct: 9,
 
-  /* Momentanreserve, the grid-forming inertia product all four TSOs began
-     procuring in January 2026. Seeded at the BOTTOM-UP figure rather than the
-     published range, because the two disagree and the conservative one is
-     derivable: at the €805/MWs/yr premium price and 90% availability a battery
-     earns €3,019/MW/yr, doubled to €6,038 because it supplies positive and
-     negative inertia simultaneously. Modo puts the same product at €8–20k. The
-     factor that would reconcile them — MWs registered per MW of rating — is not
-     published, so the band carries the upside and the seed does not. */
-  services: 6038,
+  // Balancing is already in the trading benchmark. Inertia needs a separate
+  // award, verified directional headroom and a positive net project return.
+  services: 0,
 
   grantPct: 0,
   degr: 2,
@@ -227,15 +221,6 @@ const ranges = {
       '德国未公布任何售电路径服务费率。该区间取本平台跨市场种子区间8–10%，并按既定离散幅度扩展。',
     ],
     source: 'Platform cross-market seeds; no German disclosure',
-  }),
-
-  services: band(economics.services, null, 20000, {
-    basis: [
-      'Momentanreserve, procured jointly by 50Hertz, Amprion, TenneT and TransnetBW from 22 January 2026 on fixed-price contracts of 2–10 years. The seed is derived bottom-up from the published tender price: €805/MWs/yr premium at 90% availability gives €3,019/MW/yr, doubled to €6,038 because a battery supplies positive and negative inertia at once. The ceiling is Modo\'s published €8–20k/MW/yr for the same product. The two disagree by roughly three times and the reconciling factor — MWs registered per MW of rating — is not published, so the seed takes the derivable end.',
-      'Momentanreserve由50Hertz、Amprion、TenneT与TransnetBW四家电网运营商自2026年1月22日起联合采购，采用2–10年固定价格合同。种子值依据公开招标价格自下而上推算：90%可用率下溢价档为每MWs每年€805，对应每MW每年€3,019，因电池可同时提供正负惯量而翻倍至€6,038。上限为Modo就同一产品公布的每MW每年€8–20k。两者相差约三倍，而用于调和的换算系数 — 每MW额定容量可注册的MWs — 并未公开，故种子值采用可推导的一端。',
-    ],
-    source: 'German TSO Momentanreserve tender, January 2026; Modo Energy Q2 2026',
-    gate: 'G21',
   }),
 
   /* Derived from a sensitivity table, not quoted from a deal. */

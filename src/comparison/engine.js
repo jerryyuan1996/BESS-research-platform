@@ -27,6 +27,7 @@ import { activeFxRate } from './fx.js';
 import { decorateDecisionResult } from './decisionResult.js';
 import { investmentFlows } from '../economics/cashFlowCalendar.js';
 import { cisRevenue } from '../economics/revenueSupport.js';
+import { gridSupportSchedule } from '../economics/gridSupport.js';
 
 /* ---------------------------------------------------------------------------
    WHY AN IRR IS ABSENT.
@@ -82,7 +83,7 @@ function irrDiagnosis(irr, flows, netCapital){
  * revenue model differs between them. Returns the legacy single-outflow shape
  * unless the market declares a stack, an RTB premium or a construction period.
  */
-function capitalOf(market, e, fx){
+function capitalOf(market, e, fx, support){
   const hours = market.comparison.archetype?.durationHours;
   const raw = buildCapex(e.capexStack, hours);
 
@@ -108,8 +109,10 @@ function capitalOf(market, e, fx){
   const entry = rtbEntry(e, buildPerMW);
   const gridContribution = e.gridContributionPerMW || 0;
   const taxTariff = buildPerMW * (e.taxTariffPct || 0) / 100;
-  const addedCapital = gridContribution + taxTariff;
+  // Incremental installed cost is outside the existing grant and RTB basis.
+  const addedCapital = gridContribution + taxTariff + (support?.capexPerMW ?? 0);
   if (stack){
+    if (support) stack.parts.gridSupport = support.capexPerMW;
     stack.parts.gridContribution = gridContribution;
     stack.parts.taxTariff = taxTariff;
     stack.total += addedCapital;
@@ -287,9 +290,18 @@ export function runCase(market, strategyId, exitYear, options = {}){
   if (!strat) return { na: ['Unknown strategy', '未知策略'] };
   if (!supports(market, strategyId)) return { na: strat.na };
 
-  const raw = cmp.economics.riskClass === 'auction-renewal'
-    ? runAuctionRenewalCase(market, strategyId, exitYear, options)
-    : runLegacyCase(market, strategyId, exitYear, options);
+  const model = cmp.economics.riskClass === 'auction-renewal' ? runAuctionRenewalCase : runLegacyCase;
+  const raw = model(market, strategyId, exitYear, options);
+  if (cmp.economics.gridSupport && Number.isFinite(raw.irrHold)){
+    const support = gridSupportSchedule(market, strategyId, LIFE);
+    if (support){
+      const revised = model(market, strategyId, exitYear, options, support);
+      if (Number.isFinite(revised.irrHold) && revised.irrHold > raw.irrHold + 1e-9){
+        revised.gridSupport = { ...support, baseIrrHold: raw.irrHold, uplift: revised.irrHold - raw.irrHold };
+        return decorateDecisionResult(market, strategyId, revised);
+      }
+    }
+  }
   return decorateDecisionResult(market, strategyId, raw);
 }
 
@@ -297,7 +309,7 @@ export function runCase(market, strategyId, exitYear, options = {}){
    for contractYears then steps down by postFactor, and a degrading merchant line.
    Every pre-Japan market uses this path and its outputs are pinned by
    tests/baseline.test.js against the legacy prototype. */
-function runLegacyCase(market, strategyId, exitYear, options){
+function runLegacyCase(market, strategyId, exitYear, options, support){
   const e = market.comparison.economics;
   const fx = activeFxRate(market.manifest.currency, options.fxRates);
   if (fx == null) return { na: ['No FX rate for ' + market.manifest.currency, '缺少' + market.manifest.currency + '汇率'] };
@@ -314,7 +326,7 @@ function runLegacyCase(market, strategyId, exitYear, options){
   let marketFrom = 1;             // first year the asset earns market revenue
   let merch = e.merchGross * (1 - (e.feePct || 0) / 100) * fx * access;
   let svc = (e.services || 0) * fx * access;
-  const cap0 = capitalOf(market, e, fx);
+  const cap0 = capitalOf(market, e, fx, support);
   let grant = cap0.grant;
   const capexG = cap0.capexG, opex = e.opexPerMW * fx;
 
@@ -404,7 +416,10 @@ function runLegacyCase(market, strategyId, exitYear, options){
     const ownerDispatch = y >= marketFrom;
     c += atRiskPower(e, y, ownerDispatch) * fx * yearFactor(options, 'capacity', y);
     secY.push(secured);aucY.push(c-secured);
-    const sv = (serviceCostPerMW(e, y) + unleasedGridCost(e, ownerDispatch)) * fx;
+    // Net rights are settled after the main offtake. An availability payment
+    // remains performance-dependent and earns no secured-capacity credit.
+    if (support) mm += support.income[y - 1] * fx;
+    const sv = (serviceCostPerMW(e, y) + unleasedGridCost(e, ownerDispatch) + (support?.expense[y - 1] ?? 0)) * fx;
     capY.push(c); mchY.push(mm); svcY.push(sv); eb.push(c + mm - opex - sv - lifecycleCost(e, capexG, fx, y));
   }
 
@@ -467,12 +482,12 @@ function runLegacyCase(market, strategyId, exitYear, options){
    value (renewal years are discounted at the auction/market yield, not the
    contracted yield). Collapsing them into `contracted` would have overstated both.
    --------------------------------------------------------------------------- */
-function runAuctionRenewalCase(market, strategyId, exitYear, options){
+function runAuctionRenewalCase(market, strategyId, exitYear, options, support){
   const e = market.comparison.economics;
   const fx = activeFxRate(market.manifest.currency, options.fxRates);
   if (fx == null) return { na: ['No FX rate for ' + market.manifest.currency, '缺少' + market.manifest.currency + '汇率'] };
 
-  const capital = capitalOf(market, e, fx);
+  const capital = capitalOf(market, e, fx, support);
   const capexG = capital.capexG;
   const opex = e.opexPerMW * fx;
   const grant = capital.grant;
@@ -519,8 +534,9 @@ function runAuctionRenewalCase(market, strategyId, exitYear, options){
       ? ((curve[y - securedYears - 1] ?? 0) * fx * yearFactor(options, 'auction', y,
         yearFactor(options, 'merchant', y))) * capF : 0;
     const d = degradationFactor(e, y);
-    const m = (merch * servicesFactor(e.merchantCurve, y) + svc * servicesFactor(e.servicesCurve, y)) * d * yearFactor(options, 'merchant', y);
-    const sv = serviceCostPerMW(e, y) * fx;
+    const m = (merch * servicesFactor(e.merchantCurve, y) + svc * servicesFactor(e.servicesCurve, y)) * d * yearFactor(options, 'merchant', y)
+      + (support?.income[y - 1] ?? 0) * fx;
+    const sv = (serviceCostPerMW(e, y) + (support?.expense[y - 1] ?? 0)) * fx;
     secY.push(s); aucY.push(a); mchY.push(m); svcY.push(sv);
     eb.push(s + a + m - opex - sv - lifecycleCost(e, capexG, fx, y));
   }

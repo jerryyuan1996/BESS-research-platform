@@ -902,6 +902,7 @@ html[data-atlas] body {
 .orbit-listen {
 	position: absolute;
 	left: 50%;
+	top: 77vh;
 	top: 77dvh;
 	transform: translate(-50%, -30%);
 	display: grid;
@@ -933,6 +934,7 @@ html[data-atlas] body {
 }
 #skip-opening {
 	position: absolute;
+	top: 3.7vh;
 	top: 3.7dvh;
 	right: var(--gutter);
 	font-size: var(--fs-xs);
@@ -1005,7 +1007,11 @@ html[data-atlas] body {
 	}
 	.landing-hero {
 		--bar: 298px;
-		height: max(837px, 100svh);
+		/* The atlas is absolutely positioned. Older in-app browsers that
+		   ignore svh still need a nonzero containing block. */
+		height: 100vh;
+		height: 100svh;
+		min-height: 837px;
 	}
 	.orbit-title {
 		top: calc(var(--mast) + 13px);
@@ -1141,12 +1147,7 @@ html[data-atlas] body {
 		bottom: 5px;
 		left: 0;
 	}
-	.landing-hero.is-immersive {
-		height: 100svh;
-		min-height: 0;
-	}
-	.landing-hero:is(.is-waiting, .is-arming) {
-		height: 100svh;
+	.landing-hero:is(.is-immersive, .is-waiting, .is-arming) {
 		min-height: 0;
 	}
 	.is-immersive .orbit-tools {

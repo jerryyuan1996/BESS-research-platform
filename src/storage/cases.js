@@ -210,7 +210,7 @@ export function example(id, k, t) {
 				),
 				jp
 					? t(
-							'来源为 JEPX 东京区日前价格。图中按日元/kWh 显示，算账时乘 1,000。',
+							'来源为 JEPX 东京区日前价格。读数按日元/kWh 显示，算账时乘 1,000。',
 							'JEPX Tokyo spot data. Display in JPY/kWh and multiply by 1,000 for JPY/MWh.',
 						)
 					: t(
@@ -246,7 +246,7 @@ export function example(id, k, t) {
 				'MW',
 				t('已覆盖的交付功率', 'Covered delivery'),
 				a(9, (i) => time(1020 + i * 15)),
-				{ second: wo, step: true, line: 12, tag: t('虚线为风电预测', 'Dashed · wind forecast'), axis: [0, 2, 4, 6, 8] },
+				{ second: wo, step: true, line: 12, tag: t('风电预测', 'wind forecast'), axis: [0, 2, 4, 6, 8] },
 			),
 			frame: (i) =>
 				snap(i === 4 ? q : 0, time(1020 + i * 15), {
@@ -321,7 +321,7 @@ export function example(id, k, t) {
 				second: a(49, (i) => (i < 4 ? 0 : -100 * dev)),
 				lo: -10,
 				hi: 10,
-				tag: t('虚线为目标功率', 'Dashed · target'),
+				tag: t('目标功率', 'target'),
 				axis: [0, 12, 24, 36, 48],
 			}),
 			frame: (i) =>
@@ -389,7 +389,7 @@ export function example(id, k, t) {
 			plot: basis(y, 'MW', t('10 MW 全响应要求下的演示', 'Illustrative 10 MW full response'), timed(51, 's', 0.1), {
 				second: a(51, (i) => (i < 10 ? 0 : 10)),
 				mark: [10, 14],
-				tag: t('事件在第 1 秒', 'Event at 1 s'),
+				tag: t('目标功率 · 第 1 秒触发', 'Target · event at 1 s'),
 				axis: [0, 10, 20, 30, 40, 50],
 			}),
 			frame: (i) =>
@@ -464,7 +464,7 @@ export function example(id, k, t) {
 			plot: basis(y, 'MW', t('模拟出力与调度指令', 'Simulated output vs request'), timed(61, 'min', 0.5), {
 				second: a(61, (i) => (call && i >= 2 && i < 32 ? 10 : 0)),
 				hi: 10,
-				tag: t('虚线为指令', 'Dashed · request'),
+				tag: t('指令', 'request'),
 				axis: [0, 10, 30, 50, 60],
 			}),
 			frame: (i) =>
@@ -612,7 +612,7 @@ export function example(id, k, t) {
 				{
 					line: 10,
 					second: before,
-					tag: t('虚线为原负荷', 'Dashed · original load'),
+					tag: t('原负荷', 'original load'),
 					lo: 6,
 					hi: 12,
 					step: true,
@@ -704,7 +704,7 @@ export function example(id, k, t) {
 					second: a(9, (i) => (i >= 1 && i <= 6 ? 100 : 0)),
 					step: true,
 					hi: 120,
-					tag: t('虚线为 6 小时需求', 'Dashed · 6 h requirement'),
+					tag: t(' 6 小时需求', '6 h requirement'),
 					axis: [0, 2, 4, 6, 8],
 				},
 			),
@@ -784,7 +784,7 @@ export function example(id, k, t) {
 					step: true,
 					lo: 500,
 					hi: 1050,
-					tag: t('虚线为原负荷', 'Dashed · original load'),
+					tag: t('原负荷', 'original load'),
 					axis: [0, 4, 8, 12],
 				},
 			),
@@ -868,7 +868,7 @@ export function example(id, k, t) {
 				second: a(21, () => toll),
 				axis: [0, 5, 10, 15, 20],
 				fixed: true,
-				tag: t('虚线为业主固定费', 'Dashed · owner fee'),
+				tag: t('业主固定费', 'owner fee'),
 				lo: -50,
 				hi: 65,
 			},
@@ -888,8 +888,8 @@ export function example(id, k, t) {
 		bad: res < 0,
 		formula: t(`交易净值 ${net} − 固定费 ${toll} = ${res}`, `Market value ${net} − toll ${toll} = ${res}`),
 		takeaway: t(
-			'横轴为付费前市场净值。三种情景下，合规业主都收 50 €/kW/年。交易商承担下行，也保留超额收益。',
-			'The x-axis is value before toll. The compliant owner receives €50/kW/year in every case. The trader retains upside and bears downside.',
+			'三种情景下，合规业主都收 50 €/kW/年。交易商承担下行，也保留超额收益。',
+			'The compliant owner receives €50/kW/year in every case. The trader retains upside and bears downside.',
 		),
 		account: { net, toll },
 		caption: t('固定费现金路径', 'Fixed fee flow'),
