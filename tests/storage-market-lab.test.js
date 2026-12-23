@@ -6,8 +6,9 @@ import { example, choices } from '../src/storage/cases.js';
 import { refs } from '../src/storage/sources.js';
 import { readings } from '../src/storage/evidence.js';
 import { sample } from '../src/storage/sample.js';
-import { deals, guide, localChecks } from '../src/storage/contractGuide.js';
-import { scenarios, settle, structures } from '../src/storage/settlement.js';
+import { guide, localChecks } from '../src/storage/contractGuide.js';
+import { disclosures, casesFor } from '../src/storage/disclosures.js';
+import { scenarios, settle, structures, payoff, readInputs, shareInputs } from '../src/storage/settlement.js';
 
 const zh = (s) => s,
 	en = (_, s) => s;
@@ -42,8 +43,8 @@ test('the teaching samples stay separate from returns and retain the observed pr
 	}
 	assert.deepEqual([num(row(0, 1)), num(row(0, 3))], [130.97, -168.88]);
 });
-test('both languages expose the same eleven products, data and research references', () => {
-	assert.equal(new Set(products).size, 11);
+test('both languages expose the same ten trading cases, data and research references', () => {
+	assert.equal(new Set(products).size, 10);
 	for (let id = 0; id < products.length; id++) {
 		for (let k = 0; k < row(id).options.length; k++) {
 			const a = row(id, k),
@@ -61,7 +62,7 @@ test('both languages expose the same eleven products, data and research referenc
 		}
 	}
 });
-test('availability, activation, congestion, reactive headroom and tolls retain distinct settlement bases', () => {
+test('availability, activation, congestion and reactive headroom retain distinct settlement bases', () => {
 	const options = (id) => row(id).options.map((_, k) => num(row(id, k)));
 	assert.deepEqual(options(2), [0, 120, 240]);
 	assert.deepEqual(options(3), [261, 261, 261]);
@@ -75,8 +76,12 @@ test('availability, activation, congestion, reactive headroom and tolls retain d
 	assert.deepEqual(options(8).slice(0, 3), [33.3, 66.7, 100]);
 	assert.equal(row(8, 3).value, '—');
 	assert.deepEqual(options(9), [4000, 2000, 0]);
-	assert.deepEqual(options(10), [-20, 10, 40]);
-	assert.equal(row(10, 0).account.toll, row(10, 2).account.toll);
+	// The former German fee lesson now belongs to Financial products.
+	for (const net of [30, 60, 90]) {
+		const result = settle('toll', { net }, 100);
+		assert.equal(result.owner, 50);
+		assert.equal(result.counterparty, net - 50);
+	}
 	assert.ok(readFileSync(new URL('../public/licenses/three.txt', import.meta.url), 'utf8').includes('MIT License'));
 });
 
@@ -85,26 +90,75 @@ import { mandates } from '../src/storage/localMandates.js';
 import { strategy } from '../src/storage/strategy.js';
 import { localDays } from '../src/storage/priceExercise.js';
 
-test('each market has a contract check and each mechanism names verified providers and risk', () => {
+test('a signed deal only enables its own local product, with distinct evidence and terms', () => {
 	const ids = markets.map(({ manifest }) => manifest.id).sort();
-	const links = (keys) => keys.forEach((key) => assert.match(deals[key][1], /^https:\/\//));
-	for (const t of [en, zh]) {
-		const checks = localChecks(t);
-		assert.deepEqual(Object.keys(checks).sort(), ids);
-		for (const [mode, prompt, ...keys] of Object.values(checks)) {
-			assert.ok(structures.includes(mode));
-			assert.ok(prompt);
-			links(keys);
-		}
-		for (const mode of structures) {
-			const c = guide(t)[mode];
-			assert.ok(c.sources.length);
-			links(c.sources);
-			for (const field of ['name', 'how', 'bank', 'risk', 'outlook', 'deal']) {
-				assert.ok(c[field]);
-				assert.notEqual(guide(en)[mode][field], guide(zh)[mode][field]);
+	assert.deepEqual(Object.keys(localChecks(en)).sort(), ids);
+	assert.equal(new Set(disclosures.map((d) => d.market + '/' + d.mode)).size, disclosures.length);
+	assert.deepEqual(new Set(disclosures.map((d) => d.mode)), new Set(structures));
+	for (const item of disclosures) {
+		assert.ok(ids.includes(item.market));
+		assert.match(item.url, /^https:\/\//);
+		assert.ok(item.parties && item.year);
+		assert.ok(item.fact.every(Boolean));
+		assert.notEqual(...item.fact);
+	}
+	for (const id of ids) {
+		assert.ok(localChecks(zh)[id]);
+		assert.notEqual(localChecks(zh)[id], localChecks(en)[id]);
+		for (const { mode, market } of casesFor(id)) {
+			assert.equal(market, id);
+			for (const field of ['name', 'how', 'bank', 'risk', 'outlook']) {
+				assert.ok(guide(en, id)[mode][field]);
+				assert.notEqual(guide(en, id)[mode][field], guide(zh, id)[mode][field]);
 			}
 		}
+	}
+	const modes = (id) =>
+		casesFor(id)
+			.map((c) => c.mode)
+			.sort();
+	assert.deepEqual(modes('gb'), ['floor', 'index', 'toll']);
+	assert.deepEqual(modes('de'), ['dayAhead', 'toll', 'virtual']);
+	assert.deepEqual(modes('fi'), ['floor']);
+	assert.deepEqual(modes('nem'), ['virtual']);
+	assert.deepEqual(modes('wa'), []);
+	assert.deepEqual(modes('jp_tokyo'), []);
+	assert.match(casesFor('jp_kyushu')[0].parties, /Ashiya/);
+	assert.match(casesFor('jp_hokkaido')[0].parties, /Ishikari/);
+	assert.notEqual(guide(en, 'de').dayAhead.floating, guide(en, 'es').dayAhead.floating);
+});
+
+test('each plotted segment matches the owner settlement, including the floor kink and swap basis', () => {
+	for (const mode of structures) {
+		for (const coverage of [0, 35, 100]) {
+			for (const row of scenarios) {
+				const { points, field, pivot, x, owner } = payoff(mode, row, coverage);
+				assert.equal(x, row[field]);
+				assert.equal(owner, settle(mode, row, coverage).owner);
+				assert.equal(points[1].owner, points[1].site);
+				for (let v = -30; v <= 120; v += 5) {
+					const [a, b] = v < pivot ? points : points.slice(1);
+					const interpolated = a.owner + ((v - a.x) / (b.x - a.x)) * (b.owner - a.owner);
+					const actual = settle(mode, { ...row, [field]: v }, coverage).owner;
+					assert.ok(Math.abs(interpolated - actual) < 1e-8);
+				}
+			}
+		}
+	}
+	assert.deepEqual(
+		payoff('index', scenarios[2], 100).points.map((p) => p.site),
+		[30, 30, 30],
+	);
+	assert.equal(payoff('floor', scenarios[0], 100).pivot, 40);
+});
+
+test('shared finance controls accept only in-range quantities on the slider steps', () => {
+	for (const values of scenarios) {
+		const sample = { coverage: 75, values };
+		assert.deepEqual(readInputs(shareInputs(sample)), sample);
+	}
+	for (const invalid of [null, '', '1,2', '110,20,30,40,50', '100,25,-40,60,45', '20,25,30,41,50', '35,50,<,0,50']) {
+		assert.equal(readInputs(invalid), null);
 	}
 });
 

@@ -36,36 +36,42 @@
 						<circle cx="29" cy="10" r="2" fill="#ffcd87" stroke="none" /></svg
 					><span id="back">GLOBAL BESS</span></a
 				>
-				<nav id="nav"></nav>
+				<nav id="nav">
+					<button id="trading-link" aria-controls="trading"></button>
+					<button id="contract-link" aria-controls="contracts"></button>
+				</nav>
 				<div class="utility"><span id="appearance"></span><button id="lang"></button><button id="ideas"></button></div>
 			</div>
 		</header>
 		<main class="wrap">
-			<div id="labmenu" hidden></div>
-			<div class="heading">
-				<div>
-					<div class="kicker" id="crumb"></div>
-					<h1 id="title"></h1>
+			<section id="trading" aria-labelledby="trading-link" hidden>
+				<div id="labmenu"></div>
+				<div class="heading">
+					<div>
+						<div class="kicker" id="crumb"></div>
+						<h1 id="title"></h1>
+					</div>
+					<div id="market-picker"></div>
 				</div>
-				<a id="contract-link" href="#contracts" hidden></a>
-			</div>
-			<div id="fallback" hidden role="status"></div>
-			<article>
-				<div class="left">
-					<section id="stage" tabindex="0" aria-label="Interactive diagram">
-						<canvas id="webgl" aria-hidden="true"></canvas>
-						<div id="flat" hidden></div>
-						<div id="pins"></div>
-						<div id="hud"></div>
-					</section>
-					<div id="lower"></div>
-				</div>
-				<aside id="side"></aside>
-			</article>
-			<section id="contracts" aria-labelledby="contract-title" tabindex="-1" hidden></section>
-			<div id="history" hidden></div>
-			<div id="money" hidden></div>
-			<footer><button id="method"></button><button id="next"></button></footer>
+				<div id="fallback" hidden role="status"></div>
+				<article>
+					<div class="left">
+						<section id="stage" tabindex="0" aria-label="Interactive diagram">
+							<canvas id="webgl" aria-hidden="true"></canvas>
+							<div id="flat" hidden></div>
+							<div id="pins"></div>
+							<div id="hud"></div>
+						</section>
+						<div id="lower"></div>
+					</div>
+					<aside id="side"></aside>
+				</article>
+
+				<div id="history" hidden></div>
+				<div id="money"></div>
+				<footer><button id="method"></button><button id="next"></button></footer>
+			</section>
+			<section id="contracts" aria-labelledby="contract-title" hidden></section>
 		</main>
 		<dialog aria-labelledby="topic">
 			<div class="dialoghead">

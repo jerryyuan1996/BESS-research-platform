@@ -9,33 +9,39 @@ const examples = {
 	fi: ['fi-fcr', 'fi-frr'],
 	nem: ['au-spot'],
 	jp_tokyo: ['jp-day-ahead'],
-	de: ['de-intraday', 'de-tolling'],
+	de: ['de-intraday'],
 	gb: ['gb-dcl', 'gb-voltage', 'gb-local'],
 };
 export const strategyId = products.length;
 export const lessonsFor = (market) => examples[market.id]?.map((p) => products.indexOf(p)) || [strategyId];
 export const desks = ORBIT_ROWS;
-const market = desks.find((r) => r.id === params.get('market')) || null;
+const legacyToll = params.get('product') === 'de-tolling';
+const market = desks.find((r) => r.id === params.get('market')) || (legacyToll ? desks.find((r) => r.id === 'de') : null);
 const requested = products.indexOf(params.get('product'));
 const options = market ? lessonsFor(market) : [];
 export const selection = {
 	market,
 	product: market && !options.includes(requested) ? options[0] : Math.max(0, requested),
-	scenario: params.get('scenario') ? Number(params.get('scenario')) : null,
-	tab: tabs.includes(params.get('tab')) ? tabs.indexOf(params.get('tab')) : 3,
+	scenario: !legacyToll && params.get('scenario') ? Number(params.get('scenario')) : null,
+	tab: legacyToll || location.hash === '#contracts' || params.get('tab') === tabs[1] ? tabs[1] : tabs[0],
+	inputs: legacyToll ? null : params.get('inputs'),
+	contract: legacyToll ? 'toll' : params.get('contract'),
 	zh: (['en', 'zh'].includes(params.get('lang')) ? params.get('lang') : sessionLanguage()) === 'zh',
 };
 
 if (!embedded && ['zh', 'en'].includes(params.get('lang'))) rememberLanguage(params.get('lang'));
-export function updateLocation(tab, zh, product, scenario) {
+export function updateLocation({ zh, market = selection.market, product, scenario, contract, inputs }) {
 	const lang = zh ? 'zh' : 'en';
 	const url = new URL('/storage.html', location.origin);
 	const local = selection.market;
-	if (tab !== 3) url.searchParams.set('tab', tabs[tab]);
-	else if (products[product]) url.searchParams.set('product', products[product]);
+	if (selection.tab === 'contracts') {
+		url.searchParams.set('tab', 'contracts');
+		if (contract) url.searchParams.set('contract', contract);
+		if (inputs) url.searchParams.set('inputs', inputs);
+	} else if (products[product]) url.searchParams.set('product', products[product]);
 	url.searchParams.set('lang', lang);
-	if (local) url.searchParams.set('market', local.id);
-	if (tab === 3 && scenario != null) url.searchParams.set('scenario', scenario);
+	if (market) url.searchParams.set('market', market.id);
+	if (scenario != null) url.searchParams.set('scenario', scenario);
 	const home = document.getElementById('home');
 	const back = document.getElementById('back');
 	if (embedded) {
@@ -50,13 +56,7 @@ export function updateLocation(tab, zh, product, scenario) {
 	back.textContent = local ? (zh ? '返回市场' : 'Market brief') : zh ? '返回平台' : 'GLOBAL BESS';
 	home.setAttribute(
 		'aria-label',
-		local
-			? zh
-				? '返回市场投资分析'
-				: 'Back to market brief'
-			: zh
-				? '返回全球储能投资地图'
-				: 'Back to the market atlas',
+		local ? (zh ? '返回市场投资分析' : 'Back to market brief') : zh ? '返回全球储能投资地图' : 'Back to the market atlas',
 	);
 	if (location.href !== url.href) history.replaceState(null, '', url);
 }

@@ -1,10 +1,7 @@
 import * as T from 'three';
-import { sample } from './sample.js';
 import { station } from './station.js';
-import { surface } from './surface.js';
-import { atlas } from './atlas.js';
 export const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
-export function viewer(S, change, dialog, cancel) {
+export function viewer(S, dialog, cancel) {
 	const canvas = document.querySelector('#webgl'),
 		holder = canvas.parentElement,
 		labels = document.querySelector('#pins');
@@ -57,7 +54,7 @@ export function viewer(S, change, dialog, cancel) {
 	}
 	function frame(t) {
 		raf = 0;
-		if (!current || !shown || document.hidden || dialog.open) return;
+		if (!current || !shown || document.hidden || dialog.open || holder.closest('[hidden]')) return;
 		const dt = Math.min((t - last) * 0.001, 0.09);
 		if (!dirty && dt < 1 / 34) {
 			raf = requestAnimationFrame(frame);
@@ -93,28 +90,14 @@ export function viewer(S, change, dialog, cancel) {
 		clear();
 		canvas.hidden = !S.three;
 		if (!S.three) return;
-		if (S.tab === 2) renderer.clear();
-		if (S.tab === 2 && !sample.map) {
-			holder.setAttribute('aria-busy', 'true');
-			import('./map.js')
-				.then((map) => {
-					sample.map = map;
-					if (S.three && S.tab === 2) open();
-				})
-				.catch(() => {
-					if (S.three && S.tab === 2) cancel();
-				})
-				.finally(() => holder.removeAttribute('aria-busy'));
-			return;
-		}
-		renderer.shadowMap.enabled = S.tab === 0 || S.tab === 3;
+		renderer.shadowMap.enabled = true;
 		renderer.shadowMap.needsUpdate = true;
 		const scene = new T.Scene(),
 			camera = new T.OrthographicCamera(-8, 8, 5, -5, 0.1, 120);
 		current = {
 			scene,
 			camera,
-			...[station, surface, atlas, station][S.tab]({ scene, camera, S, change, pin, place, xy, holder, request, renderer }),
+			...station({ scene, camera, S, pin, place, holder }),
 		};
 		size();
 	}
@@ -184,10 +167,7 @@ export function viewer(S, change, dialog, cancel) {
 			current?.reset();
 			request();
 		},
-		focus: () => {
-			current?.focus?.();
-			request();
-		},
+		size,
 		zoom: (delta) => {
 			current?.zoom?.(delta);
 			request();

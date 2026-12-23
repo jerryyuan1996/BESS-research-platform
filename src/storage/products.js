@@ -10,6 +10,5 @@ export const products = [
 	'gb-local',
 	'cn-capacity',
 	'us-demand',
-	'de-tolling',
 ];
-export const tabs = ['station', 'prices', 'atlas', 'markets'];
+export const tabs = ['markets', 'contracts'];
