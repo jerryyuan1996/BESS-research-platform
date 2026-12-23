@@ -186,7 +186,7 @@ export function loadMarkers({ required = false } = {}){
       'or place local-data/markers.json for local runs.\n' +
       'This is deliberately a failure and not a skip: a guard that scans for\n' +
       'nothing passes against everything, which is how the previous version of\n' +
-      'this check sat inert through every CI run. See docs/data-policy.md.');
+      'this check sat inert through every CI run. Run npm run decision:source -- docs/data-policy.md for the original record.');
   }
   return found;
 }

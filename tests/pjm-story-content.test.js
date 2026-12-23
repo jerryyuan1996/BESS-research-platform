@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {story,FIELD_BINDINGS} from '../src/markets/pjm/story.js';
 import {storyValues,nextPublishedAuction,storyMatches,WATCHED_TRIGGERS} from '../src/markets/pjm/storyBindings.js';
 import {PJM_STORY_EVIDENCE as E} from './helpers/pjm-story-evidence.js';
@@ -10,7 +9,7 @@ import {HOME_BRIEFING as B} from '../src/briefing/homeData.js';
 const row=opportunities('infraFund').find(r=>r.id==='pjm');
 const values=storyValues(row,{CALLS,returnPct});
 const shots=[story.opening,...story.chapters.flatMap(c=>c.shots)];
-const md=readFileSync(new URL('../docs/immersive-experience-plan/pjm-storyboard.md',import.meta.url),'utf8');
+import approved from './fixtures/approved-copy/pjm.json' with { type: 'json' };
 const normal=s=>s.replace(/\d{4}年\d{1,2}月\d{1,2}日|\d{1,2} (?:September|October) \d{4}/g,'<value>')
   .replace(/‹bound: [^›]+›|\{[A-Za-z][A-Za-z0-9]*\}|\d+(?:-\d+)?/g,'<value>').trim();
 
@@ -25,9 +24,7 @@ test('PJM has all thirteen complete bilingual shots and the unchanged reviewed t
 
 test('PJM questions, copy, meanings and markers preserve the table text with only approved reconciliation',()=>{
   for(const shot of shots){
-    const start=md.indexOf(`### ${shot.id} — `),rest=md.slice(start+10),next=rest.search(/^## |^### pjm-/m);
-    const block=md.slice(start,next<0?undefined:start+10+next);
-    const fields=Object.fromEntries(block.split('\n').filter(l=>l.startsWith('| ')).map(l=>l.trim().slice(2,-2).split(' | ')).filter(c=>c.length===3).map(([key,en,zh])=>[key,[en,zh]]));
+    const fields=approved.pages[shot.id];
     for(const [field,title] of [['question','Question'],['copy','Copy'],['meaning','Meaning']]){
       if(shot[field]===null)continue;
       if(shot.id==='pjm-12'&&field==='meaning'){assert.deepEqual(shot[field],['{nextAction}','{nextAction}']);continue;}

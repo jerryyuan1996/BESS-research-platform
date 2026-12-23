@@ -43,7 +43,7 @@ import { waterfall } from '../charts/index.js';
 import { fmtN, fmt1, fmtPct, fmtIRR, fmtIRRor, fmtX, fmtUSDk } from '../utils/formatting.js';
 import { runCase } from '../comparison/engine.js';
 import { createCaseRecord, entryPriceAtHurdle } from '../comparison/caseRecord.js';
-import { PROJECT_EVIDENCE_GATES, projectEvidenceStatus } from '../comparison/projectEvidence.js';
+import { PROJECT_EVIDENCE_GATES, openProjectGates } from '../comparison/projectEvidence.js';
 import { supportedStrategies, baseStrategy, strategyById } from '../comparison/strategies.js';
 import { sizeProjectDebt, riskClassFor } from '../economics/projectDebt.js';
 import { withOverrides, conventionsWith, movedFields } from '../comparison/scenario.js';
@@ -497,15 +497,17 @@ function renderOutputs(parent, market, seedMarket, strategyId, exitYear, convent
     } catch {saveStatus.textContent=L(['The case could not be saved. Please try again.','未能保存，请重试。']);}
   }},L(['Save investment case','保存投资情景'])),saveStatus);
   const evidence=homeState.labProjectEvidence[market.manifest.id] ||= {};
-  const unresolved=projectEvidenceStatus(evidence).filter(g=>g.status==='unresolved').length;
+  const unresolved=openProjectGates(evidence).length;
   const gates=h('details',{},h('summary',{},L([`Project evidence · ${unresolved} unresolved`,`项目证据 · ${unresolved}项未解决`])),
     h('p',{class:'cap'},L(['Document references are saved only in your downloaded case. A reference records your review; it is not independent verification. Missing evidence stays unresolved and changes no market score.',
       '资料索引只保存在你下载的情景中。提供索引记录的是你的复核，不代表独立验证。缺少证据的事项保持未解决，不改变市场评分。'])));
   for(const gate of PROJECT_EVIDENCE_GATES){
-    const item=evidence[gate.id] ||= {status:'unresolved',sourceRef:''};
+    if(!Object.hasOwn(evidence,gate.id) || !evidence[gate.id] || typeof evidence[gate.id]!=='object')
+      evidence[gate.id]={status:'unresolved',sourceRef:''};
+    const item=evidence[gate.id];
     const update=()=>{
       item.status=status.value;item.sourceRef=reference.value;
-      const missing=projectEvidenceStatus(evidence).filter(g=>g.status==='unresolved').length;
+      const missing=openProjectGates(evidence).length;
       gates.querySelector('summary').textContent=L([`Project evidence · ${missing} unresolved`,`项目证据 · ${missing}项未解决`]);
     };
     const status=h('select',{'aria-label':L(gate.label),onchange:update},

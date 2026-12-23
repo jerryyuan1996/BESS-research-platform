@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { localAssets, visitMarket } from './helpers/market-reader.js';
 import { mkdir } from 'node:fs/promises';
 import { markets } from '../src/markets/registry.js';
 import { readResearch } from '../scripts/research/coverage.mjs';
@@ -14,17 +15,14 @@ const labels = [['Support & adequacy','支持机制与充裕度'],['Wholesale & 
 const normalize = text => text.replace(/\s+/g,'');
 for (const owner of new Set(markets.map(m=>m.manifest.dashboardId||m.manifest.id)))
   await import(`../src/markets/${owner}/gridMapData.js`);
-test.beforeEach(async({page,baseURL}) => { await page.route(/^https:\/\//, r =>
-  new URL(r.request().url()).origin === new URL(baseURL).origin ? r.continue() : r.abort()); });
+test.beforeEach(async({page,baseURL}) => { await localAssets(page,baseURL,{allowSite:true}); });
 
 for (const market of markets) test(`${market.manifest.id}: own narrative, decision-first chapters and concise readers`, async({page}, info) => {
   test.setTimeout(180000);
   const {id, slug, dashboardId, region} = market.manifest, owner = dashboardId || id;
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   for (const lang of ['en','zh']) {
-    await page.goto('/');
-    await page.evaluate(lang => sessionStorage.setItem('hub_lang',lang),lang);
-    await page.goto('/markets/'+slug);
+    await visitMarket(page, slug, lang);
     const simulator = page.locator('.ix-market-controls .storage-open');
     const simulatorUrl = '/storage.html?lang=' + lang + '&market=' + id;
     await expect(simulator).toBeInViewport();

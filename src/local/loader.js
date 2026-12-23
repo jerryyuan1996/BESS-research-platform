@@ -38,7 +38,7 @@ export function loadLocal(key){
     warned = true;
     console.info(
       '[local] loadLocal(%o) found nothing. Place local-data/%s.json to load it in ' +
-      'development. Production always returns null. See docs/data-policy.md.', key, key);
+      'development. Production always returns null. Run npm run decision:source -- docs/data-policy.md for the original record.', key, key);
   }
   return value;
 }

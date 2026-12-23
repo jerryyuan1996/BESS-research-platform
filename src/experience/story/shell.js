@@ -595,6 +595,11 @@ export function openStory(ctx) {
 		if (!samePage || !route.story) return close({ fromHistory: true });
 		const id = resolvePlace(story, route.story);
 		goTo(id, true, { record: 'replace', instant: true });
+		// A pending smooth scroll can deliver one last delta after history navigation.
+		const panel = body, top = panel.scrollTop;
+		requestAnimationFrame(() => {
+			if (dialog.open && body === panel && current === id && panel.scrollTop !== top) panel.scrollTop = top;
+		});
 	});
 	return dialog;
 }

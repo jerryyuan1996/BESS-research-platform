@@ -14,14 +14,10 @@ const row = opportunities('infraFund').find(r => r.id === 'ercot');
 const ui = { CALLS, returnPct, marginText };
 const values = storyValues(row, ui);
 const shots = [story.opening, ...story.chapters.flatMap(c => c.shots)];
-const md = readFileSync(new URL('../docs/immersive-experience-plan/ercot-storyboard.md', import.meta.url), 'utf8');
-const evidence = readFileSync(new URL('../docs/immersive-experience-plan/ercot-build-evidence.md', import.meta.url), 'utf8');
+import approved from './fixtures/approved-copy/ercot.json' with { type: 'json' };
+const evidence = approved.amendments;
 const normal = s => s.replace(/‹bound: [^›]+›|\{[A-Za-z][A-Za-z0-9]*\}/g, '<v>').replace(/[“”"]/g, '"').trim();
-const block = id => {
-  const start = md.indexOf(`### ${id} — `), rest = md.slice(start + 10), next = rest.search(/^## |^### ercot-|^### Shared/m);
-  const text = md.slice(start, next < 0 ? undefined : start + 10 + next);
-  return Object.fromEntries(text.split('\n').filter(l => l.startsWith('| ')).map(l => l.trim().slice(2, -2).split(' | ')).filter(c => c.length === 3).map(([k, en, zh]) => [k, [en, zh]]));
-};
+const block = id => approved.pages[id];
 const list = pair => pair[0].split(' · ').map((en, i) => [en, pair[1].split(' · ')[i]]);
 const strings = node => node == null ? [] : typeof node === 'string' ? [node] : Array.isArray(node) ? node.flatMap(strings) : typeof node === 'object' ? Object.values(node).flatMap(strings) : [];
 
@@ -72,7 +68,7 @@ test('page text is the signed script, except where the build-evidence record gov
   assert.equal(nodes[3].style, 'closed', 'the credit is a closed branch, not a dashed future');
   const asScript = t => t.replace('{oldOfferCap}', '‹bound: old offer cap›').replace('{offerCap}', '‹bound: offer cap›');
   for (const n of nodes) for (const field of ['constraint', 'choice', 'remains', 'effect'])
-    for (const side of n[field]) assert.ok(md.includes(asScript(side)), `${n.id}.${field}: ${side}`);
+    assert.deepEqual(n[field].map(asScript), approved.history['ercot-02'][nodes.indexOf(n)][field], n.id + '.' + field);
 });
 
 test('the governed wordings are the build-evidence record verbatim', () => {

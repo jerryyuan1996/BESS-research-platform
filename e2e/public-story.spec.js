@@ -1,22 +1,25 @@
 import {test,expect} from '@playwright/test';
-import {PUBLIC_CATALOG,PUBLIC_VERSION} from '../src/experience/story/public/catalog.js';
+import {PUBLIC_CATALOG,PUBLIC_MARKET_IDS,PUBLIC_VERSION} from '../src/experience/story/public/catalog.js';
 import {SYSTEMS} from '../src/experience/story/public/marketLogicContent.js';
 import {loadPublicContent} from '../src/experience/story/public/content.js';
-import {expectCompleteHistory} from './helpers/research-history.js';
+import {expectCompleteHistory,historySlugs} from './helpers/research-history.js';
 import {expectInvestorLayout,expectCountryOverview} from './helpers/investor-rollout.js';
-const slugs={wa:'western-australia',nem:'nem',gb:'great-britain',de:'germany',it:'italy',ie:'ireland',ro:'romania',pl:'poland',jp_tokyo:'japan-tokyo',jp_kyushu:'japan-kyushu',jp_hokkaido:'japan-hokkaido',pjm:'pjm',ercot:'ercot',caiso:'caiso',fi:'finland'};
+import {localAssets,switchMarket,visitMarket} from './helpers/market-reader.js';
 const investors=['infraFund'];
-test.beforeEach(async({page})=>{await page.route(/^https:\/\//,r=>r.abort());});
+test.beforeEach(async({page,baseURL})=>{await localAssets(page,baseURL);});
 
-function coverage(){for(const [id,slug] of Object.entries(slugs))test(id+' · fund research in both languages',async({page},info)=>{
+function coverage(){for(const id of PUBLIC_MARKET_IDS)test(id+' · fund research in both languages',async({page},info)=>{
+  const slug=historySlugs[id];
   test.setTimeout(180000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/');
+  await page.addInitScript(investor=>localStorage.setItem('hub_lens',investor),investors[0]);
+  await visitMarket(page,slug,'en');
+  const documentStart=await page.evaluate(()=>performance.timeOrigin);
   for(const locale of ['en','zh']){
     let expectedOverview,expectedMechanism;
     for(const investor of investors){
-      await page.evaluate(({investor,locale})=>{localStorage.setItem('hub_lens',investor);sessionStorage.setItem('hub_lang',locale);},{investor,locale});
-      await page.goto('/markets/'+slug);
+      if(locale==='zh')await page.locator('.ix-header .ix-language').click();
+      await expect(page.locator('html')).toHaveAttribute('lang',locale==='en'?'en':'zh-CN');
       await expectInvestorLayout(page,id,locale);
       const overview=page.locator('#overview[data-public-market]'),trigger=page.locator('.public-story-trigger');
       await expect(trigger).toBeVisible();await expect(overview).toHaveAttribute('data-version',PUBLIC_VERSION);
@@ -58,6 +61,7 @@ function coverage(){for(const [id,slug] of Object.entries(slugs))test(id+' · fu
       await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(trigger).toBeFocused();
     }
   }
+  expect(await page.evaluate(()=>performance.timeOrigin)).toBe(documentStart);
   expect(errors).toEqual([]);
 });}
 test.describe('desktop and phone matrix',coverage);
@@ -102,12 +106,21 @@ test('content and scene failures expose readable fallback and working retry',asy
 });
 
 test('a failed modal module retries from the intact public summary',async({page})=>{
-  let fail=true;await page.route(/\/assets\/public-pack-.*\.js/,r=>fail?r.abort():r.continue());
+  const pack=/\/assets\/public-pack-.*\.js/;
   await page.goto('/markets/nem');
   const narrative=page.locator('.public-core-storyline');await expect(narrative).toHaveAttribute('aria-busy','false');
+  await page.route(pack,r=>r.abort());
   const summary=await narrative.textContent();await page.locator('.public-story-trigger').click();
   await expect(page.locator('.public-story-trigger')).toHaveAttribute('data-load-failed','true');await expect(narrative).toHaveText(summary);
-  fail=false;await page.locator('.public-story-trigger').click();await expect(page.locator('.public-chapter')).toHaveAttribute('data-chapter','history');
+  await page.unroute(pack);
+  // Recovery changes history and then reloads the document.
+  await Promise.all([
+    page.waitForEvent('load',{timeout:15000}),
+    page.locator('.public-story-trigger').click(),
+  ]);
+  expect(await page.evaluate(()=>performance.getEntriesByType('navigation')[0].type)).toBe('reload');
+  await expect(page).toHaveURL(url=>url.pathname==='/markets/nem' && url.searchParams.get('chapter')==='history');
+  await expect(page.locator('.public-chapter')).toHaveAttribute('data-chapter','history');
 });
 
 test('Japan region switching keeps the edition and chapter while changing local evidence',async({page})=>{
@@ -171,32 +184,31 @@ test.describe('touch panning',()=>{
 // own browser context instead of keeping both sets of maps and dialogs alive.
 for (const locale of ['en','zh']) test(`all registered markets expose clean reader copy and same-market research links (${locale})`,async({page})=>{
   test.setTimeout(240000);
-  const allSlugs={...slugs,ca_on:'ontario',sa:'saudi-arabia',es:'spain',nl:'netherlands',gr:'greece',pt:'portugal',cl:'chile'};
+  const [firstSlug]=Object.values(historySlugs);
   const internal=/G-[12]|sign.off|签核|公共(?:逻辑|解读|迁移|重组)待确认|(?:public|relocation|interpretation) review pending|current review draft|no new Jerry/i;
-    await page.addInitScript(language=>sessionStorage.setItem('hub_lang',language),locale);
-    let firstMarket=true;
-    for(const [id,slug] of Object.entries(allSlugs)){
-      const href='/markets/'+slug;
-      // Apply the stored language on first load, then follow the app's internal routes.
-      if(firstMarket){await page.goto(href);firstMarket=false;}
-      else await page.evaluate(href=>{const link=document.createElement('a');link.href=href;document.body.append(link);link.click();link.remove();},href);
-      const overview=page.locator('#overview');
-      await expect(overview).toHaveAttribute('data-public-market',id);
-      await expect(page.locator('.public-story-trigger')).toBeVisible();
-      expect(await overview.innerText(),id+'/'+locale+' overview').not.toMatch(internal);
-      await page.locator('.public-story-trigger').click();
-      const dialog=page.locator('.public-story-dialog');
-      await expect(dialog).toHaveAttribute('data-market',id);
-      await expect(dialog).toHaveAttribute('lang',locale);
-      await expect(dialog.locator('.public-chapter')).toHaveAttribute('data-chapter','history');
-      for(const chapter of ['history','research']){
-        await dialog.locator('.public-story-nav button[data-chapter='+chapter+']').click();
-        await expect(dialog.locator('.public-chapter')).toHaveAttribute('data-chapter',chapter);
-        expect(await dialog.innerText(),id+'/'+locale+'/'+chapter).not.toMatch(internal);
-        await expect(dialog.locator('a[href*="github.com/jerryyuan1996/BESS-research-platform"]')).toHaveCount(0);
-        await expect(dialog.locator('a[href="/markets/'+slug+'#sources"]').first()).toBeAttached();
-      }
-      await page.keyboard.press('Escape');
-      await expect(page.locator('.public-story-trigger')).toBeFocused();
+  await visitMarket(page,firstSlug,locale);
+  const documentStart=await page.evaluate(()=>performance.timeOrigin);
+  for(const [id,slug] of Object.entries(historySlugs)){
+    if(slug!==firstSlug)await switchMarket(page,slug);
+    const overview=page.locator('#overview');
+    await expect(overview).toHaveAttribute('data-public-market',id);
+    await expect(overview.locator('.public-core-storyline')).toHaveAttribute('aria-busy','false');
+    await expect(page.locator('.public-story-trigger')).toBeVisible();
+    expect(await overview.innerText(),id+'/'+locale+' overview').not.toMatch(internal);
+    await page.locator('.public-story-trigger').click();
+    const dialog=page.locator('.public-story-dialog');
+    await expect(dialog).toHaveAttribute('data-market',id);
+    await expect(dialog).toHaveAttribute('lang',locale);
+    await expect(dialog.locator('.public-chapter')).toHaveAttribute('data-chapter','history');
+    for(const chapter of ['research','history']){
+      await dialog.locator('.public-story-nav button[data-chapter='+chapter+']').click();
+      await expect(dialog.locator('.public-chapter')).toHaveAttribute('data-chapter',chapter);
+      expect(await dialog.innerText(),id+'/'+locale+'/'+chapter).not.toMatch(internal);
+      await expect(dialog.locator('a[href*="github.com/jerryyuan1996/BESS-research-platform"]')).toHaveCount(0);
+      await expect(dialog.locator('a[href="/markets/'+slug+'#sources"]').first()).toBeAttached();
     }
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.public-story-trigger')).toBeFocused();
+  }
+  expect(await page.evaluate(()=>performance.timeOrigin)).toBe(documentStart);
 });

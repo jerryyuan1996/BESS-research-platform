@@ -9,7 +9,7 @@ import {HOME_BRIEFING} from '../src/briefing/homeData.js';
 import {IT_AUCTION_RESULTS} from '../src/markets/it/data/auctionResults.js';
 import italyOutlook from '../src/marketOutlook/data/it.js';
 const row=opportunities('infraFund').find(r=>r.id==='it'),values=storyValues(row,{CALLS,returnPct});
-const md=readFileSync(new URL('../docs/immersive-experience-plan/italy-storyboard.md',import.meta.url),'utf8').replaceAll('\r','');
+import approved from './fixtures/approved-copy/it.json' with { type: 'json' };
 const shots=[story.opening,...story.chapters.flatMap(c=>c.shots)];
 const normal=s=>s.replaceAll('**','').replace(/‹bound: [^›]+›|\{[A-Za-z][A-Za-z0-9]*\}/g,'<value>').trim();
 
@@ -22,9 +22,7 @@ test('twelve approved Italy shots are complete under the unchanged contract',()=
 });
 test('both languages, markers, labels, controls and captions match the storyboard cells',()=>{
  for(const shot of shots){
-  const start=md.indexOf('### '+shot.id+' — '),end=md.indexOf('\n### ',start+1);
-  const block=md.slice(start,end<0?md.indexOf('### Shared page vocabulary',start):end);
-  const page=Object.fromEntries(block.slice(block.indexOf('| Page text |')).split('\n').filter(l=>l.startsWith('| ')&&!l.startsWith('| ---')).map(l=>l.slice(2,-2).split(' | ')).filter(c=>c.length===3).map(([k,en,zh])=>[k,[en,zh]]));
+  const page=approved.pages[shot.id];
   for(const [key,label] of [['question','Question'],['copy','Copy'],['meaning','Meaning']])if(shot[key])assert.deepEqual(shot[key].map(normal),page[label].map(normal),shot.id+' '+key);
   const split=p=>p[0].split(' · ').map((en,i)=>[en,p[1].split(' · ')[i]]).map(p=>p.map(normal));
   assert.deepEqual(shot.controls.map(p=>p.map(normal)),split(page.Controls));

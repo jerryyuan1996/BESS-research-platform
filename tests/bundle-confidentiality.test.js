@@ -231,7 +231,7 @@ test('no confidential marker appears in the built bundle', async (t) => {
     'Confidential content reached the build artefact.\n' +
     'Gating a render is not enough — a bundler ships string literals from code it\n' +
     'never calls. Move the text itself into local-data/, as portfolio.js was.\n' +
-    'See docs/data-policy.md.');
+    'Run npm run decision:source -- docs/data-policy.md for the original record.');
 });
 
 test('the confidential local-data directory is never copied into the artefact', async (t) => {
@@ -246,8 +246,9 @@ test('the local-data payloads are git-ignored', async () => {
   // The pattern that keeps confidential payloads out of the repository entirely.
   assert.match(gitignore, /^local-data\/\*$/m,
     '.gitignore must exclude local-data/* or the confidential layer will be committed');
-  assert.match(gitignore, /^!local-data\/README\.md$/m,
-    'local-data/README.md is the one file that should be tracked');
+  assert.doesNotMatch(gitignore, /^!\/?local-data\//m);
+  assert.equal(git(['ls-files', '-z', '--', 'local-data']).length, 0,
+    'A forced addition must not bypass the private directory boundary');
 });
 
 /* ===========================================================================
@@ -371,7 +372,7 @@ test('no confidential marker appears in any tracked file', (t) => {
     'collaborator grant reads it straight out of git. Move the text into\n' +
     'local-data/, which is ignored, and remove it from the index.\n' +
     'If it has already been pushed, removing it at HEAD is not enough — the\n' +
-    'object stays reachable by SHA. See docs/data-policy.md.');
+    'object stays reachable by SHA. Run npm run decision:source -- docs/data-policy.md for the original record.');
 });
 
 test('the marker set matches its committed fingerprint', (t) => {
@@ -467,7 +468,7 @@ test('no marker is readable in tracked source', (t) => {
   if (skipWithoutMarkers(t, loaded)) return;
 
   for (const rel of ['tests/bundle-confidentiality.test.js', 'scripts/lib/markers.mjs',
-                     'scripts/scan-staged.mjs', 'docs/data-policy.md']){
+                     'scripts/scan-staged.mjs', 'AGENTS.md', 'scripts/ci/metadata.mjs']){
     const text = readFileSync(path.join(REPO, rel), 'utf8');
     assert.deepEqual(scanText(text, loaded.markers), [],
       `${rel} contains a confidential marker.\n` +

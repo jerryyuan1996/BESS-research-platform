@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* A deterministic packet from tracked public records. Never invokes an assistant. */
-import { readFile, mkdir } from 'node:fs/promises';
+import { readFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { buildBriefing } from '../../src/briefing/model.js';
 import { markets as registry } from '../../src/markets/registry.js';
@@ -111,6 +111,19 @@ export async function savePacket(packet,root=ROOT){
   if(existing===undefined){
     await mkdir(path.dirname(where.packet),{recursive:true});
     await atomicWrite(where.packet,body);
+  }
+  const log = await safeFile(root, 'docs/strategy-reviews/README.md');
+  try { await readFile(log); }
+  catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    await mkdir(path.dirname(log), {recursive:true});
+    if ((await readdir(path.dirname(log))).some(name => name.startsWith('review-')))
+      throw new Error('Missing decision log for existing reviews');
+    await atomicWrite(log, [
+      '| Review | Date | Markets | Data snapshot | Status | Decisions | Release |',
+      '| --- | --- | --- | --- | --- | --- | --- |',
+      '<!-- reviews:start -->', '<!-- reviews:end -->', ''
+    ].join('\n'));
   }
   // Never overwrite an assistant's existing report or the owner's decisions.
   await mkdir(where.dir,{recursive:true});

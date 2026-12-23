@@ -1,0 +1,350 @@
+{
+  "pages": {
+    "nem-00": {
+      "Question": [
+        "What is the call here, and why should I read on?",
+        "这里的投资判断是什么？为什么值得读下去？"
+      ],
+      "Copy": [
+        "The existing play card: ‹bound: call›, ‹bound: play›, the figures the card already shows, ‹bound: next action›. Beneath it: \"Why: the NEM pays batteries only for energy, and batteries are closing the spread they earn. The secured revenue on offer is an award, and only the price paid for an awarded asset makes the case.\"",
+        "沿用现有投资方案卡：‹bound: call›、‹bound: play›、卡片已显示的各项数据、‹bound: next action›。卡片下方一行：“原因在于：NEM只为电能量付费，而电池正在收窄自己赖以获利的价差。可供锁定的收入只有中标合同，而成败取决于收购中标资产时支付的价格。”"
+      ],
+      "Marker": [
+        "The play's own marker, already on the card",
+        "沿用方案卡上该方案自身的证据标记"
+      ],
+      "Controls": [
+        "Start the story · Go to the investment case",
+        "开始阅读 · 前往投资方案"
+      ]
+    },
+    "nem-01": {
+      "Question": [
+        "Which market is this, and how is it different from WA's?",
+        "这是哪个市场？它与西澳市场有何不同？"
+      ],
+      "Copy": [
+        "The NEM is one of the world's longest interconnected power systems, running down the east coast from Queensland to South Australia and across to Tasmania. Each of its regions has its own spot price, set every five minutes, and the regions trade through links of limited size. Western Australia's grid, on the other side of the continent, is not connected to it.",
+        "NEM是世界上最长的互联电力系统之一，沿东海岸从昆士兰一路延伸至南澳大利亚，并跨海连接塔斯马尼亚。每个价区都有自己的现货价格，每五分钟出清一次；各价区之间通过容量有限的联络线互相交易。位于大陆另一侧的西澳电网与之并不相连。"
+      ],
+      "Meaning": [
+        "A NEM battery earns its region's price; the links decide how often neighbouring regions share one.",
+        "NEM的电池按所在价区的价格获利；联络线决定相邻价区多常共享同一价格。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a rule change that replaced regional prices with a single price or with prices at each connection point.",
+        "证据充分。会改变判断的证据：规则修改，以全网统一价格或逐个并网点定价取代分价区定价。"
+      ],
+      "Controls": [
+        "One grid · A price for each region · WA beside it",
+        "一张电网 · 各价区各有价格 · 西澳在旁"
+      ],
+      "Labels": [
+        "National Electricity Market (approximate) · Queensland · New South Wales and the ACT · Victoria · South Australia · Tasmania · Interconnector (schematic) · SWIS, Western Australia · No link",
+        "全国电力市场（近似） · 昆士兰 · 新南威尔士及首都领地 · 维多利亚 · 南澳大利亚 · 塔斯马尼亚 · 联络线（示意） · 西澳西南互联系统 · 无联络"
+      ],
+      "Caption": [
+        "Approximate. Coast: Natural Earth. Regions: AEMO.",
+        "近似范围。海岸线：Natural Earth。价区：AEMO。"
+      ]
+    },
+    "nem-02": {
+      "Question": [
+        "Why is a NEM battery not paid for capacity, when a WA battery is?",
+        "为什么NEM的电池拿不到容量收入，而西澳的电池可以？"
+      ],
+      "Copy": [
+        "Because the NEM chose to pay only for energy. When it opened in December 1998, generators were paid for the electricity they sent out and nothing for standing ready. Western Australia chose the opposite in 2006. In December 2025 a review of the NEM's market settings recommended keeping the energy-only spot market at its core.",
+        "因为NEM选择只为电能量付费。1998年12月开市时，发电方只按送出的电量获得收入，随时待命不付费。西澳则在2006年作出了相反的选择。2025年12月，一项针对NEM市场机制的评估建议继续以单一电能量现货市场为核心。"
+      ],
+      "Meaning": [
+        "No payment for standing ready means a battery here has no secured revenue unless it signs a contract for it.",
+        "不为待命付费，意味着这里的电池除非签订合同，否则没有任何锁定收入。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: Energy Ministers adopting a payment for capacity in the reforms they are due to consider in December 2026.",
+        "证据充分。会改变判断的证据：能源部长们在预计于2026年12月审议的改革方案中采纳容量付费。"
+      ],
+      "Controls": [
+        "Select a node · Constraint · Choice · What remains · Effect today · WA in 2006",
+        "选择节点 · 约束 · 选择 · 遗留 · 今日影响 · 2006年的西澳"
+      ]
+    },
+    "nem-03": {
+      "Question": [
+        "What were batteries first used for here, and what changed?",
+        "电池在这里最初用来做什么？后来发生了什么变化？"
+      ],
+      "Copy": [
+        "First, for fast response. After South Australia's black system in 2016, keeping frequency steady became a paid priority, and from 2021 five-minute settlement rewarded resources that respond within minutes. As the fleet grew, batteries took over most of those services and earned less from them: in the September quarter of 2026 they supplied ‹bound: battery service volume share› of the volume but earned only ‹bound: service revenue share› of their revenue there. The rest came from shifting energy.",
+        "起初是做快速响应。2016年南澳大利亚全州停电之后，维持频率稳定成为需要付费的优先事项；2021年起，五分钟结算又奖励能在几分钟内响应的资源。随着电池规模扩大，电池承担了这些服务的大部分，从中获得的收入却越来越少：2026年第三季度，电池提供了‹bound: battery service volume share›的服务量，但这部分收入只占其总收入的‹bound: service revenue share›。其余收入来自电能量转移。"
+      ],
+      "Meaning": [
+        "Fast services filled first; a battery's revenue now rests on moving energy across the day.",
+        "快速调频服务最先饱和；如今电池的收入依赖于在一天之内转移电能量。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a primary record of how the first batteries earned their revenue after 2016.",
+        "证据尚可。会改变判断的证据：关于2016年后第一批电池收入来源的一手记录。"
+      ],
+      "Controls": [
+        "Seconds · Hours · Who supplies the fast services now",
+        "秒级 · 小时级 · 如今谁在提供快速调频服务"
+      ],
+      "Labels": [
+        "Frequency (Example) · Example: 100 MW battery · Fast services · Energy shifting · Observed (AEMO)",
+        "频率（示例） · 示例：100MW电池 · 快速调频服务 · 电能量转移 · 实测（AEMO）"
+      ],
+      "Caption": [
+        "Shares: AEMO, Quarterly Energy Dynamics, September quarter of 2026.",
+        "占比：AEMO《Quarterly Energy Dynamics》，2026年第三季度。"
+      ]
+    },
+    "nem-04": {
+      "Question": [
+        "If the market pays only for energy, how does any battery here get secured revenue?",
+        "既然市场只为电能量付费，这里的电池如何获得锁定收入？"
+      ],
+      "Copy": [
+        "By winning a government tender. Under the Capacity Investment Scheme, each bidder names a yearly revenue floor, a ceiling and a payment cap. If the battery's revenue falls below the floor, the Commonwealth pays ‹bound: floor support share› of the gap; above the ceiling, the battery pays back ‹bound: ceiling sharing share› of the excess. Support starts only once the battery is fully operating and lasts up to ‹bound: support term max› years. The floors are not published.",
+        "靠赢得政府招标。在容量投资计划下，每个投标方自行报出年度收入下限、上限和支付上限。电池收入低于下限时，联邦政府补足差额的‹bound: floor support share›；高于上限时，电池须返还超出部分的‹bound: ceiling sharing share›。托底只在电池全面投运后才开始，最长‹bound: support term max›年。各项目的下限均不公开。"
+      ],
+      "Meaning": [
+        "An award turns most of a battery's revenue into a contract for its term, at a level only its holder knows.",
+        "中标合同在合同期内把电池的大部分收入变成合同收入，而其水平只有持有人知道。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a change to the agreement's terms in the remaining tenders, or a successor with different contracts.",
+        "证据充分。会改变判断的证据：剩余招标轮次中协议条款发生变化，或后继机制采用不同的合同。"
+      ],
+      "Controls": [
+        "Each tender round · What an award is",
+        "各轮招标 · 中标合同是什么"
+      ],
+      "Labels": [
+        "Pilot · Dispatchable round · Being assessed · Floor (not published) · Ceiling (not published) · Payment cap (not published) · Support starts at full operation",
+        "试点 · 可调度容量招标 · 评审中 · 下限（未公开） · 上限（未公开） · 支付上限（未公开） · 全面投运后开始托底"
+      ],
+      "Caption": [
+        "Terms: AusEnergy Services Limited, CIS Tender 10 Tender Guidelines, Table 5. Rounds: DCCEEW.",
+        "条款：AusEnergy Services Limited《CIS Tender 10 Tender Guidelines》表5。各轮结果：澳大利亚气候变化、能源、环境和水资源部（DCCEEW）。"
+      ]
+    },
+    "nem-05": {
+      "Question": [
+        "What do batteries do to a NEM day?",
+        "电池给NEM的一天带来了什么变化？"
+      ],
+      "Copy": [
+        "They buy at midday and sell in the evening, and in doing so they pull the two prices together. In the September quarter of 2026 batteries charged ‹bound: daytime charge latest› a day on average and discharged ‹bound: evening discharge latest› in the evening peak, against ‹bound: daytime charge year before› and ‹bound: evening discharge year before› a year earlier. Evening prices fell well below the year before.",
+        "电池在中午买入、傍晚卖出，这样做的同时也把两个时段的价格拉近了。2026年第三季度，电池平均每天在白天充电‹bound: daytime charge latest›，在傍晚高峰放电‹bound: evening discharge latest›；一年前分别为‹bound: daytime charge year before›和‹bound: evening discharge year before›。傍晚电价明显低于一年前。"
+      ],
+      "Meaning": [
+        "Every battery added shifts more energy, and narrows the gap it is paid for.",
+        "每增加一台电池，转移的电量更多，赖以获利的价差也更窄。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: AEMO's next quarterly reports showing evening prices pulling away from midday again as the fleet grows.",
+        "证据充分。会改变判断的证据：AEMO后续季度报告显示，随着电池规模扩大，傍晚电价再次与中午拉开差距。"
+      ],
+      "Controls": [
+        "Midday · Evening · A year earlier",
+        "中午 · 傍晚 · 一年前"
+      ],
+      "Labels": [
+        "NEM average spot price by time of day · September quarter of 2026 · September quarter of 2025 · Batteries charging · Batteries discharging · $/MWh · Observed (AEMO)",
+        "NEM分时段平均现货价格 · 2026年第三季度 · 2025年第三季度 · 电池充电 · 电池放电 · 澳元/MWh · 实测（AEMO）"
+      ],
+      "Caption": [
+        "AEMO, Quarterly Energy Dynamics, September quarter of 2026, Figure 15. Market time.",
+        "AEMO《Quarterly Energy Dynamics》2026年第三季度，图15。市场时间。"
+      ]
+    },
+    "nem-06": {
+      "Question": [
+        "If the evening still pays more than midday, why is merchant revenue not enough?",
+        "既然傍晚电价仍高于中午，为什么市场化收入还不够？"
+      ],
+      "Copy": [
+        "Because batteries are closing the gap they are paid for. Over two years their average output rose from ‹bound: discharge two years before› to ‹bound: discharge latest›, while the spread between the prices they charge and discharge at fell from ‹bound: spread two years before› to ‹bound: spread latest›. Batteries now set the NEM price in ‹bound: battery price-setting share› of dispatch intervals. WA's batteries have seen the same squeeze; there, capacity pays most of a battery's revenue. In the NEM, nothing does except an award.",
+        "因为电池正在收窄自己赖以获利的价差。两年间，电池的平均出力从‹bound: discharge two years before›增至‹bound: discharge latest›，而电池充放电价格之间的价差从‹bound: spread two years before›降至‹bound: spread latest›。如今，电池在‹bound: battery price-setting share›的调度时段中决定NEM的电价。西澳的电池也经历了同样的挤压，但在那里，容量收入占电池收入的大部分；在NEM，除了中标合同，没有任何东西能起到这个作用。"
+      ],
+      "Meaning": [
+        "The merchant spread is shrinking because of batteries themselves, so it is not a base to underwrite; the award is.",
+        "市场化价差的收窄正是电池自身造成的，因此它不能作为承销的基础；能作为基础的是中标合同。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a run of quarters in which the spread widens again while battery output keeps rising.",
+        "证据充分。会改变判断的证据：连续几个季度中，电池出力持续上升而价差重新扩大。"
+      ],
+      "Controls": [
+        "Spread · Battery output · WA beside it",
+        "价差 · 电池出力 · 西澳对照"
+      ],
+      "Labels": [
+        "NEM-wide battery price spread, $/MWh · Average battery discharge, MW · WEM (WA), same measures · Observed (AEMO) · Capacity pays most of a WA battery's revenue · In the NEM, only an award secures revenue",
+        "NEM全网电池价差（澳元/MWh） · 电池平均放电（MW） · 西澳电力批发市场（同口径） · 实测（AEMO） · 在西澳，容量收入占电池收入的大部分 · 在NEM，只有中标合同能锁定收入"
+      ],
+      "Caption": [
+        "AEMO, Quarterly Energy Dynamics, September quarter of 2026, Figures 56 and 107 (workbook). The spread is the difference between the prices at which batteries charge and discharge.",
+        "AEMO《Quarterly Energy Dynamics》2026年第三季度，图56与图107（数据表）。价差指电池充电与放电价格之间的差额。"
+      ]
+    },
+    "nem-07": {
+      "Question": [
+        "Does it matter where in the NEM the battery is?",
+        "电池位于NEM的哪个位置重要吗？"
+      ],
+      "Copy": [
+        "Yes, for the merchant part. Spreads fell in every region over the past year, but not by the same amount: in the September quarter of 2026, New South Wales had the narrowest at ‹bound: spread NSW latest›. And at its own connection point a battery's energy is settled through a loss factor that AEMO fixes for each financial year, so two batteries in one region can earn different amounts for the same output.",
+        "对市场化收入而言，重要。过去一年各价区的价差都在收窄，但幅度不同：2026年第三季度，新南威尔士的价差最窄，为‹bound: spread NSW latest›。在电池自身的并网点上，其电量还要乘以AEMO每个财年确定一次的网损系数结算，因此同一价区的两台电池，相同出力也可能收入不同。"
+      ],
+      "Meaning": [
+        "The award secures the core; region and connection point decide the merchant remainder.",
+        "中标合同锁定核心收入；价区与并网点决定其余的市场化收入。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the loss factor and curtailment record at the asset's own connection point.",
+        "证据尚可。会改变判断的证据：资产所在并网点自身的网损系数与弃电记录。"
+      ],
+      "Controls": [
+        "By region · At the connection point",
+        "按价区 · 在并网点"
+      ],
+      "Labels": [
+        "Spread by region, latest quarter · A year earlier · Example: connection point · Loss factor, set each financial year · Curtailment · Observed (AEMO)",
+        "各价区价差（最新季度） · 一年前 · 示例：并网点 · 网损系数（每财年确定） · 弃电 · 实测（AEMO）"
+      ],
+      "Caption": [
+        "Spreads: AEMO, Quarterly Energy Dynamics, September quarter of 2026. Loss factors: AEMO.",
+        "价差：AEMO《Quarterly Energy Dynamics》2026年第三季度。网损系数：AEMO。"
+      ]
+    },
+    "nem-08": {
+      "Question": [
+        "Why ‹bound: play duration› hours?",
+        "为什么是‹bound: play duration›小时？"
+      ],
+      "Copy": [
+        "Because that is the size the tenders buy. The Capacity Investment Scheme counts storage in ‹bound: play duration›-hour equivalents, and the platform prices an award at that duration: ‹bound: best duration› hours is its best award design. On the merchant market alone, a longer battery does better, ‹bound: merchant best duration› hours on the design test, but no merchant design clears the platform's yields. Design test: ‹bound: build line›",
+        "因为这是招标采购的规格。容量投资计划按‹bound: play duration›小时当量计算储能，本平台也按这一时长为中标合同定价：中标路径的最优设计为‹bound: best duration›小时。若只依靠市场化收入，时长更长的电池表现更好，设计测试中最优为‹bound: merchant best duration›小时，但没有任何纯市场化设计能达到本平台的收益率要求。设计测试：‹bound: build line›"
+      ],
+      "Meaning": [
+        "The award sets the duration; without one, no duration makes the case.",
+        "时长由中标合同决定；没有中标合同，任何时长都撑不起投资逻辑。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: an award route priced at other durations, or a merchant design that clears the platform's yields.",
+        "证据尚可。会改变判断的证据：为其他时长的中标路径定价，或出现能达到平台收益率要求的纯市场化设计。"
+      ],
+      "Controls": [
+        "One option for each duration in ‹bound: design durations› · Show the design test · Merchant only",
+        "按‹bound: design durations›逐一设置时长选项 · 显示设计测试 · 仅市场化"
+      ],
+      "Labels": [
+        "Award · Merchant · Toll · Priced · Not priced · More energy · More capital · Design test: ‹bound: build line›",
+        "中标合同 · 市场化 · 租赁 · 已定价 · 未定价 · 更多电量 · 更多资本 · 设计测试：‹bound: build line›"
+      ]
+    },
+    "nem-09": {
+      "Question": [
+        "What does an award change about the battery's revenue?",
+        "中标合同让电池收入发生了什么变化？"
+      ],
+      "Copy": [
+        "It cuts off the bad years and shares the good ones. In a year when market revenue falls below the floor, the Commonwealth tops up ‹bound: floor support share› of the gap, so the owner's revenue barely moves with the market. Above the ceiling, the owner pays back ‹bound: ceiling sharing share› of the excess. At recent merchant levels the floor is what matters, which is why most of this play's first-year modelled revenue, ‹bound: secured share›, counts as secured for ‹bound: secured tenor› years. The platform has to estimate the floor, because no award publishes one.",
+        "它去掉了坏年景，并分享好年景。市场收入低于下限的年份，联邦政府补足差额的‹bound: floor support share›，因此所有者的收入几乎不随市场波动。高于上限时，所有者须返还超出部分的‹bound: ceiling sharing share›。按近期的市场化收入水平，起作用的是下限；这也是本方案首年模型收入中有‹bound: secured share›在‹bound: secured tenor›年内计为锁定收入的原因。由于没有任何中标合同公开下限，本平台只能自行估算。"
+      ],
+      "Meaning": [
+        "An award's value is its floor, and only the holder knows it: that is why this play buys an executed award, not a forecast.",
+        "中标合同的价值在于其下限，而下限只有持有人知道：因此本方案购买的是已签署的中标合同，而不是一份预测。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: an award's floor disclosed in a sale, or a published floor in the successor scheme.",
+        "证据尚可。会改变判断的证据：交易中披露某份中标合同的下限，或后继机制公开下限水平。"
+      ],
+      "Controls": [
+        "No award · With an award · Low market year · High market year",
+        "无中标合同 · 有中标合同 · 市场低迷年 · 市场景气年"
+      ],
+      "Labels": [
+        "Market revenue · Owner receives · Floor (not published) · Ceiling (not published) · Payment cap · Top-up · Paid back · Example · Where recent merchant revenue sits",
+        "市场收入 · 所有者实收 · 下限（未公开） · 上限（未公开） · 支付上限 · 补足 · 返还 · 示例 · 近期市场化收入所在区间"
+      ]
+    },
+    "nem-10": {
+      "Question": [
+        "Who pays this battery, and for how long?",
+        "谁为这台电池付费？付多久？"
+      ],
+      "Copy": [
+        "The award comes first. Once the battery is fully operating, the Commonwealth settles each year against the floor and ceiling in its agreement. In this play that covers ‹bound: secured share› of first-year modelled revenue, counted as secured for ‹bound: secured tenor› years; after that the battery earns only what the market pays. The market pays through AEMO, at the regional price adjusted for the connection point's loss factor, plus a small and shrinking amount for fast services. A toll, where a buyer pays a fixed fee for the battery's output, is the other contract route; no Australian toll price has been published.",
+        "中标合同优先。电池全面投运后，联邦政府每年按协议中的下限和上限进行结算。在本方案中，这部分覆盖首年模型收入的‹bound: secured share›，在‹bound: secured tenor›年内计为锁定收入；此后电池只能获得市场支付的收入。市场收入经由AEMO结算，按所在价区电价并乘以并网点网损系数计算，另有一小部分且正在缩小的快速调频服务收入。租赁是另一条合同路径，由买方为电池的出力支付固定费用；但澳大利亚尚无任何租赁价格公开。"
+      ],
+      "Meaning": [
+        "The secured part of this play lasts for the award's term; everything after it is merchant.",
+        "本方案的锁定收入只覆盖中标合同期；此后的一切都是市场化收入。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the settlement clauses of an executed agreement, and the floor of the asset being bought.",
+        "证据尚可。会改变判断的证据：已签署协议的结算条款，以及拟收购资产的下限。"
+      ],
+      "Controls": [
+        "Award · Energy · Fast services · Toll",
+        "中标合同 · 电能量 · 快速调频服务 · 租赁"
+      ],
+      "Labels": [
+        "Paid · Obligation · Evidence · After the term: merchant only",
+        "计价 · 义务 · 证据 · 合同期后：仅市场化收入"
+      ]
+    },
+    "nem-11": {
+      "Question": [
+        "Why buy an operating battery with an award, rather than build one?",
+        "为什么收购持有中标合同的在运电池，而不是新建？"
+      ],
+      "Copy": [
+        "Because at build cost the numbers do not reach the fund's target. A new ‹bound: play duration›-hour project with an award returns ‹bound: hold return›, against the fund's target of ‹bound: target return›. An operating asset that already holds a signed agreement meets the fund's operating target of ‹bound: operating target› only if bought for no more than ‹bound: operating price ceiling›, against ‹bound: build capex› to build new. Few such assets exist yet: on ‹bound: register date›, ‹bound: awarded batteries operating› of the ‹bound: awarded battery agreements› battery agreements on the Government's register were operating.",
+        "因为按建设成本测算，数字达不到基金的目标。一个持有中标合同、新建的‹bound: play duration›小时项目，回报为‹bound: hold return›，而基金的目标为‹bound: target return›。已签署协议的在运资产，只有在买入价不高于‹bound: operating price ceiling›时，才能达到基金‹bound: operating target›的在运资产目标回报；相比之下，新建成本为‹bound: build capex›。这样的资产目前还很少：截至‹bound: register date›，政府登记册上的‹bound: awarded battery agreements›份电池协议中，有‹bound: awarded batteries operating›份已投运。"
+      ],
+      "Meaning": [
+        "The price paid sets the return; the pool of assets to buy is still forming.",
+        "买入价格决定回报；可供收购的资产池仍在形成之中。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the first sales of operating batteries holding awards, at prices set against their build cost.",
+        "证据尚可。会改变判断的证据：首批持有中标合同的在运电池的交易，以及其相对于建设成本的成交价格。"
+      ],
+      "Controls": [
+        "Build new · Buy operating · How many are operating",
+        "新建 · 收购在运资产 · 已投运多少"
+      ],
+      "Labels": [
+        "The return shown is for building it new · Most the fund can pay for an operating asset · Awarded, under construction",
+        "所示回报为新建项目情景 · 基金收购在运资产的最高价格 · 已中标，建设中"
+      ]
+    },
+    "nem-12": {
+      "Question": [
+        "What would make this play less attractive, and what should I watch?",
+        "什么会削弱这个方案？应该关注什么？"
+      ],
+      "Copy": [
+        "More batteries, a lower real floor than the platform assumes, and paying too much. Every round of awards adds batteries that compete for the same evening, and the last dispatchable round's results are due around December 2026. An asset's own floor may be below the platform's estimate, and the term ends with merchant revenue only. The scheme's proposed successor would offer standardised contracts instead of floors; Energy Ministers are due to consider its draft law in December 2026, and the first round is the event this call watches: ‹bound: next trigger›. Next: ‹bound: next action›",
+        "更多的电池、低于平台假设的实际下限，以及买贵了。每一轮中标都会增加争夺同一个傍晚的电池，最后一轮可调度容量招标的结果预计在2026年12月前后公布。资产自身的下限可能低于平台的估算，而合同期满后只剩市场化收入。该计划拟议中的后继机制将以标准化合同取代收入下限；能源部长们预计于2026年12月审议其法律草案，而后继机制的首轮采购正是本判断所关注的事件：‹bound: next trigger›。下一步：‹bound: next action›"
+      ],
+      "Meaning": [
+        "Watch the successor's first round and the floor of the asset on offer; then the price.",
+        "要盯住的是后继机制的首轮采购和待售资产的下限，其次是价格。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: Energy Ministers' decision on the successor in December 2026, and the last dispatchable round's results.",
+        "证据尚可。会改变判断的证据：能源部长们2026年12月对后继机制的决定，以及最后一轮可调度容量招标的结果。"
+      ],
+      "Controls": [
+        "More batteries · The real floor · After the term · Price paid · Delay",
+        "电池增多 · 实际下限 · 合同期后 · 买入价格 · 投运延误"
+      ]
+    }
+  }
+}

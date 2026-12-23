@@ -122,6 +122,10 @@ function findingRows(f){
 export function renderPullRequestBody({ material, runAt }){
   const L = [];
 
+  L.push('**What changes on the site** — Proposed updates to the assumptions used in market comparisons.');
+  L.push('**Cost or risk** — Returns and market rankings may change if accepted.');
+  L.push('**Decision needed** — Accept, amend or reject each change after checking the source and model impact.');
+  L.push('');
   L.push('## Proposed assumption changes');
   L.push('');
   L.push('Automation detected material drift between public sources and the approved');
@@ -214,8 +218,7 @@ export function renderPullRequestBody({ material, runAt }){
   L.push('- [ ] The downstream impact is acceptable and does not misorder the league table');
   L.push('- [ ] If you accept a `merchGross` change, **re-anchor** in `src/governance/anchors.js`');
   L.push('      so the pipeline stops proposing the change you just made');
-  L.push('- [ ] If the legacy baseline diverges (see below), regenerate it in the same commit');
-  L.push('      with `npm run test:baseline`');
+  L.push('- [ ] Check any reported difference against the approved migration record.');
   L.push('');
   L.push('If you reject this, close the pull request. The pipeline will raise it again on the');
   L.push('next run while the drift persists — either adjust the assumption, re-anchor, or');

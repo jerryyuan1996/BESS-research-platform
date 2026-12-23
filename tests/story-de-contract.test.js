@@ -27,15 +27,9 @@ test('Germany is a complete signed-off story under the shared contract', () => {
 });
 
 const normal = t => t.replace(/‹bound: [^›]+›|\{[a-zA-Z][a-zA-Z0-9]*\}/g, '<bound>');
-const doc = readFileSync(new URL('../docs/immersive-experience-plan/germany-storyboard.md', import.meta.url), 'utf8');
-const headings = [...doc.matchAll(/^### (de-\d{2}) — .+$/gm)];
-const draft = Object.fromEntries(headings.map((m, i) => {
-  const section = doc.slice(m.index, headings[i + 1]?.index ?? doc.indexOf('### Shared page vocabulary'));
-  const table = section.match(/^\| Page text \|[\s\S]*?(?=\n\r?\n)/m)[0];
-  const rows = Object.fromEntries(table.split(/\r?\n/).slice(2).map(l => { const r = l.split('|').slice(1, -1).map(x => x.trim()); return [r[0], r.slice(1)]; }));
-  return [m[1], rows];
-}));
-test('English and Chinese page text agree with the signed-off Markdown', () => {
+import approved from './fixtures/approved-copy/de.json' with { type: 'json' };
+const draft = approved.pages;
+test('English and Chinese page text agree with the signed-off cells', () => {
   for (const shot of shots) {
     const d = draft[shot.id];
     assert.deepEqual(shot.question.map(normal), d.Question.map(normal), shot.id + ' question');

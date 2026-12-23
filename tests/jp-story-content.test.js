@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {composeStory,SHARED_SHOTS,JP_TIMELINE,REGIONAL_SENTENCES} from '../src/markets/jp/story.js';
 import {storyValues,storyMatches,reviewed,chartRows,storyWithAvailableValues,datePair} from '../src/markets/jp/storyBindings.js';
 import {validateStory,tokensIn,fillTokens} from '../src/experience/story/contract.js';
@@ -16,16 +15,8 @@ const stories=regions.map(composeStory);
 const shots=story=>[story.opening,...story.chapters.flatMap(c=>c.shots)];
 const rows=opportunities('infraFund').filter(r=>r.id.startsWith('jp_'));
 const ui={CALLS,returnPct,marginText,playTitle};
-const signed=await readFile(new URL('../docs/immersive-experience-plan/japan-storyboard.md',import.meta.url),'utf8');
-const tables={};let active;
-for(const line of signed.split(/\r?\n/)){
-  const match=/^#{3,4} (jp-(?:[a-z]+-)?\d\d) —/.exec(line);
-  if(match){active=match[1];tables[active]={};continue;}
-  if(/^#{1,4} /.test(line))active=null;
-  if(active&&/^\| (Question|Copy|Meaning|Marker|Controls|Labels|Caption) \|/.test(line)){
-    const [key,en,zh]=line.split('|').slice(1,-1).map(s=>s.trim());tables[active][key]=[en,zh];
-  }
-}
+import approved from './fixtures/approved-copy/jp.json' with { type: 'json' };
+const tables = approved.pages;
 const plainSigned=s=>s.replace(/‹bound: [^›]+›/g,'@').replaceAll('**','').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1');
 const plainBuilt=s=>s.replace(/\{[a-zA-Z][a-zA-Z0-9]*\}/g,'@');
 

@@ -1,0 +1,512 @@
+{
+  "pages": {
+    "jp-00": {
+      "Question": [
+        "What is the call in ‹bound: area name›, and why is it a purchase rather than a build?",
+        "‹bound: area name›的投资判断是什么？为什么是收购，而不是新建？"
+      ],
+      "Copy": [
+        "**‹bound: call›** · ‹bound: play name› · ‹bound: card figures› · ‹bound: next action›. Japan's long-term auction award secures nearly all of a battery's revenue for ‹bound: award term› years. But a battery bid may price only a regulated return, and the holder hands back most of what it earns elsewhere. A fund earns its yield only by buying an operating award holder below what it cost to build. ‹bound: regional sentence›",
+        "**‹bound: call›** · ‹bound: play name› · ‹bound: card figures› · ‹bound: next action›。日本长期脱碳电源拍卖的中标合同，可在‹bound: award term›年内锁定电池几乎全部收入。但电池报价只能计入受监管的回报，中标者在其他市场所得的大部分也须上缴。基金只有以低于建设成本的价格收购已投运的中标资产，才能达到其收益率。‹bound: regional sentence›"
+      ],
+      "Marker": [
+        "The play's own marker",
+        "沿用方案自身的证据标记"
+      ],
+      "Controls": [
+        "Start the story · [Go to the investment case](/markets/‹bound: area slug›#bankable)",
+        "开始阅读 · [查看投资方案](/markets/‹bound: area slug›#bankable)"
+      ]
+    },
+    "jp-01": {
+      "Question": [
+        "What kind of system is this?",
+        "这是一个怎样的电力系统？"
+      ],
+      "Copy": [
+        "Japan's grid grew as regional utilities, each building for its own area. The east runs at ‹bound: east frequency› hertz and the west at ‹bound: west frequency›, so power crosses between the halves only through converter stations. For decades, regulated tariffs let these utilities recover what they spent, so a large plant could count on being paid back.",
+        "日本电网由各区域电力公司分别建成，各自为本区域建设。东部频率为‹bound: east frequency›赫兹，西部为‹bound: west frequency›赫兹，两半之间的电力只能经由变频站交换。数十年来，受监管的电价让这些公司得以回收投资，大型电源可以确定地收回成本。"
+      ],
+      "Meaning": [
+        "Each area is its own market for a battery, but the award that pays it is national. That award exists because regulated recovery ended, as the next chapter shows.",
+        "对电池而言，每个区域都是独立的市场，但为它付费的中标合同是全国性的。下一章将说明，这一合同之所以存在，正是因为受监管的成本回收已经结束。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: OCCTO's current rating of the converter stations, reopened at its source.",
+        "证据尚可。会改变判断的证据：在原始出处重新核实的OCCTO变频站现行额定容量。"
+      ],
+      "Controls": [
+        "Two frequencies · Regulated recovery",
+        "两种频率 · 受监管的成本回收"
+      ],
+      "Labels": [
+        "East (‹bound: east frequency› Hz) · West (‹bound: west frequency› Hz) · Converter stations · Links between areas · Regulated tariff · Costs recovered",
+        "东部（‹bound: east frequency›赫兹） · 西部（‹bound: west frequency›赫兹） · 变频站 · 区域间联络线 · 受监管电价 · 成本得以回收"
+      ],
+      "Caption": [
+        "Schematic. Area outlines follow prefecture groups; the frequency boundary is approximate.",
+        "示意图。区域轮廓按都道府县组合绘制，频率分界为近似位置。"
+      ]
+    },
+    "jp-02": {
+      "Question": [
+        "What happened when the east ran short?",
+        "东部电力短缺时发生了什么？"
+      ],
+      "Copy": [
+        "After the earthquake and tsunami of ‹bound: H-JP-02 date›, the east lost a large share of its supply at once. From ‹bound: H-JP-02 outage date›, Tokyo's utility cut power to its districts in rotation. Help from the west could arrive only through the converter stations.",
+        "‹bound: H-JP-02 date›地震和海啸之后，东部的供电能力一下子损失了很大一部分。自‹bound: H-JP-02 outage date›起，东京的电力公司在各区轮流停电。来自西部的支援只能经由变频站送达。"
+      ],
+      "Meaning": [
+        "The shortage made adequacy a national problem and set off the reform that created today's auctions. The award a battery holds descends from it.",
+        "这次短缺使供电充足性成为全国性问题，并开启了催生今天各类拍卖机制的改革。电池所持有的中标合同正源于此。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: OCCTO's or METI's record of the supply lost and the transfers through the converters in ‹bound: H-JP-02 month›.",
+        "证据尚可。会改变判断的证据：OCCTO或经产省关于‹bound: H-JP-02 month›供电损失及经变频站输送电量的记录。"
+      ],
+      "Controls": [
+        "Before · ‹bound: H-JP-02 month›",
+        "此前 · ‹bound: H-JP-02 month›"
+      ],
+      "Labels": [
+        "Rotating outages · Converter stations · Eastern supply lost",
+        "轮流停电 · 变频站 · 东部供电损失"
+      ]
+    },
+    "jp-03": {
+      "Question": [
+        "How did Japan change its power system?",
+        "日本如何改革其电力系统？"
+      ],
+      "Copy": [
+        "Japan reformed its system in three steps. In ‹bound: reform step 1› a national body, OCCTO, began coordinating the areas. In ‹bound: reform step 2› every customer could choose a retailer. In ‹bound: reform step 3› the grid companies were separated from generation and retail.",
+        "日本分三步改革电力系统。‹bound: reform step 1›，全国性机构OCCTO开始协调各区域；‹bound: reform step 2›，所有用户都可以自由选择售电公司；‹bound: reform step 3›，电网公司与发电和售电业务分离。"
+      ],
+      "Meaning": [
+        "Competition replaced guaranteed cost recovery. New plant now needed another way to be paid back.",
+        "竞争取代了有保障的成本回收，新建电源需要另一种方式收回投资。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a METI record dating the reform steps differently.",
+        "证据充分。会改变判断的证据：经产省对改革步骤给出不同日期的记录。"
+      ],
+      "Controls": [
+        "National coordinator · Open retail · Separate grids · Select a node",
+        "全国协调机构 · 零售全面放开 · 电网独立 · 选择节点"
+      ],
+      "Labels": [
+        "OCCTO · Retailers · Grid companies · Generation",
+        "OCCTO · 售电公司 · 电网公司 · 发电"
+      ]
+    },
+    "jp-04": {
+      "Question": [
+        "Why does Japan pay batteries through a long-term auction?",
+        "日本为什么通过长期拍卖为电池付费？"
+      ],
+      "Copy": [
+        "Once prices were set in short-term markets, OCCTO explains, investors could no longer count on recovering the cost of large new plant. Japan first added a capacity market from ‹bound: capacity market year›, which pays one year at a time. From ‹bound: LTDA year› it added a long-term auction that pays new low-carbon capacity, batteries included, for many years. The supply crunch in the east in ‹bound: H-JP-05 date› kept adequacy on the agenda.",
+        "OCCTO指出，价格改由短期市场决定后，投资者无法再确定能收回大型新建电源的成本。日本先于‹bound: capacity market year›年起引入容量市场，按年度付费；又于‹bound: LTDA year›年起增设长期拍卖，为包括电池在内的新建低碳容量提供多年期付费。‹bound: H-JP-05 date›东部电力供需紧张，使供电充足性继续留在议程上。"
+      ],
+      "Meaning": [
+        "The award exists to make large investment predictable. That is why it pays nearly all of a battery's revenue, and why it limits what the battery may keep.",
+        "这一中标合同的目的，是让大额投资变得可预期。这正是它几乎覆盖电池全部收入、同时又限制电池可留存收益的原因。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a METI policy record giving a different purpose for the auction.",
+        "证据充分。会改变判断的证据：经产省政策文件对该拍卖给出不同的目的。"
+      ],
+      "Controls": [
+        "Short-term prices · Capacity market · Long-term auction",
+        "短期价格 · 容量市场 · 长期拍卖"
+      ],
+      "Labels": [
+        "One year at a time · Many years · New low-carbon capacity",
+        "按年度 · 多年期 · 新建低碳容量"
+      ]
+    },
+    "jp-05": {
+      "Question": [
+        "What does a battery promise when it wins the award?",
+        "电池中标后要承担哪些义务？"
+      ],
+      "Copy": [
+        "A winning battery is paid a fixed amount per kW each year for ‹bound: award term› years in principle. In return it must be able to discharge for ‹bound: obligation hours› hours without stopping, and its declared capacity is deemed to allow for every operating risk, fade included. It hands back about ‹bound: clawback share› of its profit from other markets, and its bid may not exceed its area's ceiling.",
+        "中标电池按每千瓦每年获得固定付费，原则上为期‹bound: award term›年。作为交换，它必须能够连续放电‹bound: obligation hours›小时，且其申报容量被视为已考虑全部运行风险，包括容量衰减。它须上缴在其他市场所获利润的约‹bound: clawback share›，报价也不得超过所在区域的上限。"
+      ],
+      "Meaning": [
+        "The award fixes revenue and caps the upside. What the holder still controls is cost and performance against the floor.",
+        "中标合同锁定了收入，也封住了上行空间。持有人仍能掌控的，是成本，以及能否守住最低时长要求。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: a change to the terms of awards already made; each new round resets the terms of new awards only.",
+        "证据充分。会改变判断的证据：对已授予合同条款的修改；每一轮新拍卖只重设新中标合同的条款。"
+      ],
+      "Controls": [
+        "Term · Floor · Clawback · Ceiling",
+        "合同期限 · 最低时长 · 收益上缴 · 报价上限"
+      ],
+      "Labels": [
+        "Paid per kW per year · Continuous discharge · Fade allowed for · Returned · Kept · Area ceiling",
+        "按千瓦每年付费 · 连续放电 · 已计入衰减 · 上缴 · 留存 · 区域上限"
+      ]
+    },
+    "jp-06": {
+      "Question": [
+        "How hard will it be to win a new award?",
+        "新的中标合同有多难拿到？"
+      ],
+      "Copy": [
+        "In ‹bound: next round›, lithium-ion batteries compete for a pool of ‹bound: lithium-ion pool›, and no award is made beyond it. Projects on cells from makers certified under Japan's economic-security law clear first; others win only what is left. Bids close on ‹bound: bid close date›, and winning prices are not published one by one.",
+        "在‹bound: next round›中，锂离子电池争夺‹bound: lithium-ion pool›的名额，超出部分一律不予中标。使用经日本经济安全保障法认定的厂商所产电芯的项目优先中标，其余项目只能分享剩下的名额。投标于‹bound: bid close date›截止，各项目的中标价格不单独公布。"
+      ],
+      "Meaning": [
+        "New awards will be few and contested, so an operating award holder is a scarce asset. This round's results are the event the call watches.",
+        "新中标名额少、竞争激烈，因此已投运的中标资产是稀缺资产。本轮结果正是本判断所关注的事件。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: the round's results, showing how much certified capacity bid and where the pool cleared.",
+        "证据充分。会改变判断的证据：本轮结果所显示的认定电芯投标规模，以及名额在哪个价位出清。"
+      ],
+      "Controls": [
+        "Certified first · Bid order only",
+        "认定优先 · 仅按报价排序"
+      ],
+      "Labels": [
+        "Lithium-ion pool · Certified maker's cells · Other cells · Bids close",
+        "锂离子名额 · 认定厂商电芯 · 其他电芯 · 投标截止"
+      ]
+    },
+    "jp-08": {
+      "Question": [
+        "If the award secures the revenue, why not build?",
+        "既然中标合同能锁定收入，为什么不新建？"
+      ],
+      "Copy": [
+        "METI limits the return a battery bid may price, so the award pays back a regulated return and little more. Building the play's design at today's cost loses value at a fund's yields: ‹bound: design value› per MW. The same award, bought from an operating holder, clears the fund's target at up to ‹bound: purchase ceiling› per MW, against a build cost of ‹bound: build cost per MW›.",
+        "经产省限制了电池报价可计入的回报，因此中标合同只能带来受监管的回报，几乎没有更多。按当前成本新建本方案的设计，按基金收益率计算会损失价值：每兆瓦‹bound: design value›。同样的中标合同，若从已投运的持有人手中收购，收购价不高于每兆瓦‹bound: purchase ceiling›时即可达到基金的目标收益；相比之下，建设成本为每兆瓦‹bound: build cost per MW›。"
+      ],
+      "Meaning": [
+        "What a fund pays for an award holder is the investment decision. Below the ceiling the call holds; above it, it does not.",
+        "基金为中标资产支付的价格，就是投资决策本身。低于上限，判断成立；高于上限，判断不成立。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: an observed sale price for an operating Japanese award holder, or published award prices.",
+        "证据尚可。会改变判断的证据：已投运日本中标资产的实际成交价格，或公开的中标价格。"
+      ],
+      "Controls": [
+        "This area · Compare areas",
+        "本区域 · 比较三个区域"
+      ],
+      "Labels": [
+        "Build cost per MW · Purchase price that clears the target · Cautious · Reference · Favourable · Discount the call needs · Value of a new build, at the platform's yields (USD per MW)",
+        "每兆瓦建设成本 · 达到目标收益的收购价 · 审慎 · 基准 · 乐观 · 本判断所需的折价 · 新建项目按本平台收益率计算的价值（美元/兆瓦）"
+      ],
+      "Caption": [
+        "Model values; bases labelled. No award price is shown because none is published.",
+        "模型数值，口径均已标注。由于中标价格未公开，图中不显示中标价格。"
+      ]
+    },
+    "jp-09": {
+      "Question": [
+        "Why does the battery need more hours than the award asks for?",
+        "为什么电池需要比中标要求更长的时长？"
+      ],
+      "Copy": [
+        "The award asks for ‹bound: obligation hours› hours of continuous discharge in every year of its term, and the declared capacity must already allow for fade. A battery built at exactly ‹bound: obligation hours› hours falls short as soon as it starts to fade. The platform's design starts at ‹bound: play duration› hours so that it still holds the floor in year ‹bound: award term›, without adding cells later.",
+        "中标合同要求在合同期内每年都能连续放电‹bound: obligation hours›小时，且申报容量必须已考虑衰减。恰好按‹bound: obligation hours›小时建设的电池，一开始衰减就达不到要求。本平台的设计从‹bound: play duration›小时起步，在不追加电芯的情况下，到第‹bound: award term›年仍能守住最低时长。"
+      ],
+      "Meaning": [
+        "The extra hours are the cost of holding the floor. A buyer checks the holder's real fade and declared capacity, not the label on the asset.",
+        "多出的时长，是守住最低时长要求的代价。买方要核查的是持有人实际的衰减情况和申报容量，而不是资产标签上的数字。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the holder's warranted fade curve and the capacity it declared to OCCTO.",
+        "证据尚可。会改变判断的证据：持有人的质保衰减曲线，以及其向OCCTO申报的容量。"
+      ],
+      "Controls": [
+        "Built at the floor · The play's design",
+        "按最低时长建设 · 本方案设计"
+      ],
+      "Labels": [
+        "Floor · Fade (Example) · Final year · Added hours",
+        "最低时长 · 衰减（示例） · 最后一年 · 追加时长"
+      ]
+    },
+    "jp-11": {
+      "Question": [
+        "Who pays the award, and what can reduce it?",
+        "中标合同由谁付钱？什么会减少这笔收入？"
+      ],
+      "Copy": [
+        "OCCTO pays the award each month, an annual amount set per contracted kW. The holder must meet its performance requirements, with penalties for shortfalls, and must hand back about ‹bound: clawback share› of its profit from other markets. The Electricity and Gas Market Surveillance Commission checks those returns. The cost reaches electricity users through the capacity market.",
+        "OCCTO按月支付中标合同款项，年度金额按合同容量每千瓦计算。持有人必须满足履约要求，未达标将被处罚，并须上缴在其他市场所获利润的约‹bound: clawback share›。电力燃气交易监视等委员会负责核查上缴情况。这笔成本通过容量市场最终由电力用户承担。"
+      ],
+      "Meaning": [
+        "The payer is a national institution, and the conditions are performance and the clawback. Lenders can rely on that.",
+        "付款方是全国性机构，附带条件是履约和收益上缴，贷款方可以依赖这一点。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: OCCTO's capacity-contribution rules, showing who funds the award.",
+        "证据尚可。会改变判断的证据：OCCTO关于容量市场分摊费用（容量拠出金）的规则，表明由谁为中标合同出资。"
+      ],
+      "Controls": [
+        "Payment · Penalties · Clawback · Who funds it",
+        "付款 · 处罚 · 收益上缴 · 资金来源"
+      ],
+      "Labels": [
+        "Monthly payment · Per contracted kW · Penalty · Returned profit · Surveillance",
+        "按月付款 · 按合同千瓦计 · 处罚 · 上缴利润 · 监视"
+      ]
+    },
+    "jp-12": {
+      "Question": [
+        "After the award and the clawback, what decides the return?",
+        "扣除中标合同收入和收益上缴之后，回报由什么决定？"
+      ],
+      "Copy": [
+        "On the platform's model, the award covers ‹bound: secured share› of first-year revenue across the ‹bound: secured years›-year window, and the holder keeps ‹bound: retained share› of its trading profit. The rest of the return comes from what was paid for the asset and what it costs to run.",
+        "按本平台模型，在‹bound: secured years›年的测算期内，中标合同覆盖首年收入的‹bound: secured share›，持有人保留交易利润的‹bound: retained share›。其余回报取决于资产的收购价格和运营成本。"
+      ],
+      "Meaning": [
+        "Revenue is nearly fixed, so cost, performance and entry price decide the return. The regional differences matter, but they work through a small share.",
+        "收入几乎是固定的，因此回报取决于成本、履约和收购价格。区域差异固然重要，但只通过很小的份额起作用。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: an operating holder's audited award payments and clawback statements.",
+        "证据尚可。会改变判断的证据：已投运持有人经审计的中标合同收款和上缴记录。"
+      ],
+      "Controls": [
+        "This area · Compare areas",
+        "本区域 · 比较三个区域"
+      ],
+      "Labels": [
+        "Award · Trading, returned · Trading, kept · Entry price · Running cost",
+        "中标合同收入 · 交易利润（上缴） · 交易利润（留存） · 收购价格 · 运营成本"
+      ]
+    },
+    "jp-tokyo-07": {
+      "Question": [
+        "What makes Tokyo different?",
+        "东京有什么不同？"
+      ],
+      "Copy": [
+        "Tokyo is Japan's largest demand area, on the eastern frequency, joined to the west through converters that are being expanded by ‹bound: converter year›. The supply crunches of ‹bound: H-JP-02 year› and ‹bound: H-JP-05 year› both hit this area. Getting a new battery connected is the bottleneck: since ‹bound: study cap date›, one applicant may have only ‹bound: study cap› connection studies open at a time.",
+        "东京是日本最大的负荷区，位于东部频率区，经由变频站与西部相连，变频站正在扩容，预计于‹bound: converter year›完成。‹bound: H-JP-02 year›年和‹bound: H-JP-05 year›年的两次供电紧张都冲击了这一区域。新电池并网是瓶颈：自‹bound: study cap date›起，每个申请人同时只能进行‹bound: study cap›项并网研究。"
+      ],
+      "Meaning": [
+        "An operating Tokyo battery already holds a connection that new entrants queue for. Its edge after the clawback is where it sits, not a larger award.",
+        "已投运的东京电池已经拥有新进入者仍在排队等待的并网条件。扣除上缴后，它的优势在于所处的位置，而不是更高的中标价格。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a Tokyo area-price capture backtest, and OCCTO's current converter rating reopened at its source.",
+        "证据尚可。会改变判断的证据：东京区域价格兑现的回测，以及在原始出处重新核实的OCCTO变频站现行额定容量。"
+      ],
+      "Controls": [
+        "Today · After the converter expansion · Connection queue",
+        "当前 · 变频站扩容后 · 并网排队"
+      ],
+      "Labels": [
+        "Tokyo area · Converters to the west · Planned (dashed) · Connection studies per applicant",
+        "东京区域 · 通往西部的变频站 · 规划中（虚线） · 每个申请人的并网研究数"
+      ]
+    },
+    "jp-kyushu-07": {
+      "Question": [
+        "What makes Kyushu different?",
+        "九州有什么不同？"
+      ],
+      "Copy": [
+        "Solar spread fast across Kyushu after the feed-in tariff began in ‹bound: FIT date›. By ‹bound: suspension date› the utility had paused its replies to new connection applications on the mainland, and on ‹bound: first curtailment date› it curtailed renewable output there for the first time. Surplus leaves for Honshu through one interconnection; a transfer-trip system in service since ‹bound: transfer-trip date› lets more of it out.",
+        "‹bound: FIT date›固定电价制度实施后，光伏在九州迅速普及。到‹bound: suspension date›，电力公司已暂停答复本土新的并网申请；‹bound: first curtailment date›，九州本土首次对新能源实施出力控制。富余电力只能经由一条联络线送往本州；自‹bound: transfer-trip date›起投运的转送遮断系统，让更多电力得以送出。"
+      ],
+      "Meaning": [
+        "Curtailment shows the system has power to spare at noon. It is not free energy for a battery, and every gain in export shrinks it.",
+        "弃电说明系统在中午有富余电力。但这并不是电池的免费能量，外送能力每提高一分，弃电就减少一分。"
+      ],
+      "Marker": [
+        "Strong evidence. What would change it: OCCTO's record of curtailment after the transfer-trip system, compared with the years before it.",
+        "证据充分。会改变判断的证据：转送遮断系统投运后OCCTO的弃电记录，与此前年份的对比。"
+      ],
+      "Controls": [
+        "Feed-in tariff · Applications paused · First curtailment · Since the transfer-trip system",
+        "固定电价制度 · 暂停受理答复 · 首次弃电 · 转送遮断系统投运后"
+      ],
+      "Labels": [
+        "Solar surplus · Curtailed · Interconnection to Honshu · Transfer-trip system",
+        "光伏富余 · 被弃电 · 通往本州的联络线 · 转送遮断系统"
+      ]
+    },
+    "jp-hokkaido-07": {
+      "Question": [
+        "What makes Hokkaido different?",
+        "北海道有什么不同？"
+      ],
+      "Copy": [
+        "Hokkaido is a small system with strong wind, joined to Honshu by direct-current links under the strait. On ‹bound: blackout date› an earthquake set off a blackout of the whole area, a first for Japan. A new link followed in ‹bound: New Kitahon year›, and more capacity is being added by ‹bound: link year›. A battery that wants to connect early must accept a device that limits its charging, on ‹bound: charging-control systems› listed parts of the network.",
+        "北海道是一个风资源丰富的小型电力系统，通过海峡下的直流联络线与本州相连。‹bound: blackout date›，一场地震引发全区域大停电，在日本尚属首次。此后于‹bound: New Kitahon year›年新增一条联络线，‹bound: link year›前还将继续扩容。希望提前并网的电池，在‹bound: charging-control systems›个指定电网系统中必须接受限制其充电的装置。"
+      ],
+      "Meaning": [
+        "Room to charge and to export is the scarce input here. A holder whose connection limits charging may struggle to hold the award's floor.",
+        "在这里，充电和外送的空间是稀缺资源。并网条件限制充电的持有人，可能难以守住中标合同的最低时长。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: HEPCO Network's charging-control terms, and the commissioning of the link expansion.",
+        "证据尚可。会改变判断的证据：北海道电力网络的充电控制条款，以及联络线扩容的投运情况。"
+      ],
+      "Controls": [
+        "‹bound: blackout month› · After the new link · Charging-control connections",
+        "‹bound: blackout month› · 新联络线投运后 · 充电控制并网"
+      ],
+      "Labels": [
+        "Links to Honshu · Planned (dashed) · Charging-control connection (schematic) · Whole-area blackout",
+        "通往本州的联络线 · 规划中（虚线） · 充电控制并网（示意） · 全区域停电"
+      ]
+    },
+    "jp-tokyo-10": {
+      "Question": [
+        "What does a Tokyo battery do inside the award?",
+        "东京电池在中标合同之内做什么？"
+      ],
+      "Copy": [
+        "Inside the award, a Tokyo battery still trades. It charges when the area price is low, discharges into the evening peak, and can offer balancing services. It keeps only a small share of that margin. Tokyo's network company publishes its connection deposit and payment terms for batteries, so a buyer can check what the holder has paid and still owes.",
+        "在中标合同之内，东京电池仍可交易：在区域电价低时充电，在晚高峰放电，并可提供调节服务。但它只能留下这部分利润中很小的一份。东京的电网公司公开了电池并网的保证金和付款条款，买方可以核查持有人已付和尚欠的款项。"
+      ],
+      "Meaning": [
+        "Better price capture moves the return only a little after the clawback. Connection terms already settled are part of what a buyer pays for.",
+        "扣除上缴后，更好的价格兑现对回报的影响很小。已经落定的并网条件，是买方所付价格的一部分。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: a Tokyo area-price capture backtest and the holder's connection contract.",
+        "证据尚可。会改变判断的证据：东京区域价格兑现的回测，以及持有人的并网合同。"
+      ],
+      "Controls": [
+        "Weekday (Example) · Holiday (Example)",
+        "工作日（示例） · 节假日（示例）"
+      ],
+      "Labels": [
+        "Charge · Discharge · Balancing · Returned · Kept · Connection terms settled",
+        "充电 · 放电 · 调节服务 · 上缴 · 留存 · 并网条款已落定"
+      ]
+    },
+    "jp-kyushu-10": {
+      "Question": [
+        "What does a Kyushu battery do inside the award?",
+        "九州电池在中标合同之内做什么？"
+      ],
+      "Copy": [
+        "A Kyushu battery can charge while solar is being curtailed, if its connection lets it draw power then, and sell when the evening price returns. The award takes back most of that margin, so cheap charging adds little to the holder's return. What matters more is that the battery can always charge enough to hold the floor.",
+        "九州电池可以在光伏被弃电时充电，前提是其并网条件允许在这些时段取电，然后在晚间电价回升时售电。中标合同会收回这部分利润的大半，因此廉价充电对持有人回报的提升有限。更重要的是，电池始终能充入足够的电量以守住最低时长。"
+      ],
+      "Meaning": [
+        "Charging access in surplus hours protects performance under the award. It is not a source of large extra profit.",
+        "在富余时段的充电权利，保障的是中标合同下的履约，而不是大额额外利润的来源。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: Kyushu's daily curtailment record matched to charging windows, and the holder's charging terms.",
+        "证据尚可。会改变判断的证据：与充电时段匹配的九州每日弃电记录，以及持有人的充电条款。"
+      ],
+      "Controls": [
+        "Charging allowed · Charging restricted",
+        "允许充电 · 充电受限"
+      ],
+      "Labels": [
+        "Curtailed solar · Charging · Evening discharge · Returned · Kept · Output-control days by month (observed)",
+        "被弃电的光伏 · 充电 · 晚间放电 · 上缴 · 留存 · 按月出力控制天数（实测）"
+      ]
+    },
+    "jp-hokkaido-10": {
+      "Question": [
+        "What does a Hokkaido battery do inside the award?",
+        "北海道电池在中标合同之内做什么？"
+      ],
+      "Copy": [
+        "A Hokkaido battery connected early may have its charging limited by the network until reinforcement is built. OCCTO treats such limits, like fade, as risks the declared capacity must already allow for, so a holder that declared too much faces penalties every year. The link to Honshu is being expanded, which eases export over time.",
+        "提前并网的北海道电池，在电网加固完成之前，其充电可能受到电网限制。OCCTO将这类限制与衰减一样，视为申报容量必须事先考虑的风险，因此申报过高的持有人每年都会面临处罚。通往本州的联络线正在扩容，外送压力会随时间缓解。"
+      ],
+      "Meaning": [
+        "Before buying a Hokkaido holder, check its charging limits against the hours the award requires. This is the highest connection risk of the three areas.",
+        "收购北海道的中标资产之前，先核对其充电限制与中标合同要求的时长。这是三个区域中并网风险最高的。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: HEPCO Network's charging-control conditions and the holder's declared capacity.",
+        "证据尚可。会改变判断的证据：北海道电力网络的充电控制条件，以及持有人的申报容量。"
+      ],
+      "Controls": [
+        "Firm connection · Charging-control connection",
+        "常规并网 · 充电控制并网"
+      ],
+      "Labels": [
+        "Firm charging hours · Hours the network may restrict (Example) · Floor · Link expansion (dashed)",
+        "可确定的充电时段 · 电网可能限制的时段（示例） · 最低时长 · 联络线扩容（虚线）"
+      ]
+    },
+    "jp-tokyo-13": {
+      "Question": [
+        "What could weaken the Tokyo call, and where do I check it?",
+        "什么会削弱东京的判断？在哪里核查？"
+      ],
+      "Copy": [
+        "A seller asking more than the purchase ceiling. ‹bound: next round› results that let new builds clear at a fund's yields. Fade faster than the holder declared. More converter and interconnector capacity narrowing Tokyo's price premium. Connection terms still owed that the price did not allow for.",
+        "卖方要价高于收购上限；‹bound: next round›结果显示新建项目可按基金收益率出清；衰减快于持有人的申报；变频站和联络线扩容收窄东京的价格溢价；收购价格未考虑到的尚欠并网款项。"
+      ],
+      "Meaning": [
+        "Each item is checked on the market page: price in the Bankable case, trading in Revenue, connection in Execution, and the rest in Downside.",
+        "每一项都可在市场页面核查：价格见“可融资方案”，交易见“收益拆解”，并网见“执行步骤”，其余见“下行风险”。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the ‹bound: next round› results and an observed sale of a Tokyo award holder.",
+        "证据尚可。会改变判断的证据：‹bound: next round›结果，以及东京中标资产的实际成交。"
+      ],
+      "Controls": [
+        "[Bankable case](/markets/japan-tokyo#bankable) · [Revenue](/markets/japan-tokyo#revenue) · [Execution](/markets/japan-tokyo#execution) · [Downside](/markets/japan-tokyo#downside)",
+        "[可融资方案](/markets/japan-tokyo#bankable) · [收益拆解](/markets/japan-tokyo#revenue) · [执行步骤](/markets/japan-tokyo#execution) · [下行风险](/markets/japan-tokyo#downside)"
+      ]
+    },
+    "jp-kyushu-13": {
+      "Question": [
+        "What could weaken the Kyushu call, and where do I check it?",
+        "什么会削弱九州的判断？在哪里核查？"
+      ],
+      "Copy": [
+        "A seller asking more than the purchase ceiling. ‹bound: next round› results that let new builds clear at a fund's yields. Fade faster than the holder declared. More export capacity and more batteries chasing the same noon hours, so curtailment shrinks. Charging terms that do not allow the battery to draw power when surplus occurs.",
+        "卖方要价高于收购上限；‹bound: next round›结果显示新建项目可按基金收益率出清；衰减快于持有人的申报；外送能力提高、争抢同一午间时段的电池增多，弃电随之减少；充电条款不允许电池在富余时段取电。"
+      ],
+      "Meaning": [
+        "Each item is checked on the market page: price in the Bankable case, trading in Revenue, connection in Execution, and the rest in Downside.",
+        "每一项都可在市场页面核查：价格见“可融资方案”，交易见“收益拆解”，并网见“执行步骤”，其余见“下行风险”。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: the ‹bound: next round› results and an observed sale of a Kyushu award holder.",
+        "证据尚可。会改变判断的证据：‹bound: next round›结果，以及九州中标资产的实际成交。"
+      ],
+      "Controls": [
+        "[Bankable case](/markets/japan-kyushu#bankable) · [Revenue](/markets/japan-kyushu#revenue) · [Execution](/markets/japan-kyushu#execution) · [Downside](/markets/japan-kyushu#downside)",
+        "[可融资方案](/markets/japan-kyushu#bankable) · [收益拆解](/markets/japan-kyushu#revenue) · [执行步骤](/markets/japan-kyushu#execution) · [下行风险](/markets/japan-kyushu#downside)"
+      ]
+    },
+    "jp-hokkaido-13": {
+      "Question": [
+        "What could weaken the Hokkaido call, and where do I check it?",
+        "什么会削弱北海道的判断？在哪里核查？"
+      ],
+      "Copy": [
+        "A seller asking more than the purchase ceiling. ‹bound: next round› results that let new builds clear at a fund's yields. Fade faster than the holder declared. Charging limits that outlast commissioning and cut into the hours the award requires. A delay to the reinforcement, or a second project competing for the same headroom.",
+        "卖方要价高于收购上限；‹bound: next round›结果显示新建项目可按基金收益率出清；衰减快于持有人的申报；充电限制在投运后仍然存在，并侵蚀中标合同要求的时长；电网加固推迟，或另一个项目争夺同一份裕度。"
+      ],
+      "Meaning": [
+        "Each item is checked on the market page: price in the Bankable case, trading in Revenue, connection in Execution, and the rest in Downside.",
+        "每一项都可在市场页面核查：价格见“可融资方案”，交易见“收益拆解”，并网见“执行步骤”，其余见“下行风险”。"
+      ],
+      "Marker": [
+        "Fair evidence. What would change it: HEPCO Network's charging-control conditions and an observed sale of a Hokkaido award holder.",
+        "证据尚可。会改变判断的证据：北海道电力网络的充电控制条件，以及北海道中标资产的实际成交。"
+      ],
+      "Controls": [
+        "[Bankable case](/markets/japan-hokkaido#bankable) · [Revenue](/markets/japan-hokkaido#revenue) · [Execution](/markets/japan-hokkaido#execution) · [Downside](/markets/japan-hokkaido#downside)",
+        "[可融资方案](/markets/japan-hokkaido#bankable) · [收益拆解](/markets/japan-hokkaido#revenue) · [执行步骤](/markets/japan-hokkaido#execution) · [下行风险](/markets/japan-hokkaido#downside)"
+      ]
+    }
+  }
+}

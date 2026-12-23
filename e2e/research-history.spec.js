@@ -2,8 +2,9 @@ import {test,expect} from '@playwright/test';
 import {historySlugs,historyInvestors,expectCompleteHistory} from './helpers/research-history.js';
 import {PUBLIC_VERSION} from '../src/experience/story/public/catalog.js';
 import {expectInvestorLayout,expectCountryOverview} from './helpers/investor-rollout.js';
+import {localAssets,visitMarket,waitForOverview} from './helpers/market-reader.js';
 const historyOnly=['ca_on','sa','es','nl','gr','pt','cl'];
-test.beforeEach(async({page})=>{await page.route(/^https:\/\//,route=>route.abort());});
+test.beforeEach(async({page,baseURL})=>{await localAssets(page,baseURL);});
 function coverage(){for(const id of historyOnly)test(id+' · existing history for every investor and language',async({page})=>{
   test.setTimeout(180000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/');
@@ -45,10 +46,12 @@ test.describe('landscape iPad full history',()=>{
   test.use({viewport:{width:1024,height:768},hasTouch:true});
   for(const [id,slug]of Object.entries(historySlugs))test(id+' · full landscape history in both languages',async({page})=>{
     test.setTimeout(120000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    await page.goto('/');
+    await visitMarket(page,slug,'en');
     for(const locale of ['en','zh']){
-      await page.evaluate(locale=>sessionStorage.setItem('hub_lang',locale),locale);
-      await page.goto('/markets/'+slug);const trigger=page.locator('.public-story-trigger');await expect(trigger).toBeVisible();await trigger.tap();
+      if(locale==='zh')await page.locator('.ix-header .ix-language').click();
+      await expect(page.locator('html')).toHaveAttribute('lang',locale==='en'?'en':'zh-CN');
+      await waitForOverview(page);
+      const trigger=page.locator('.public-story-trigger');await expect(trigger).toBeVisible();await trigger.tap();
       await expectCompleteHistory(page,id,locale);
       const body=page.locator('.public-story-body');
       expect(await body.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);

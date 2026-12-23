@@ -10,13 +10,8 @@ import {playTitle} from '../src/governance/playTitle.js';
 const row=opportunities('infraFund').find(r=>r.id==='gb');
 const shots=[story.opening,...story.chapters.flatMap(c=>c.shots)];
 const bound=storyBindings(row,{CALLS});
-const doc=readFileSync(new URL('../docs/immersive-experience-plan/great-britain-storyboard.md',import.meta.url),'utf8');
-const headings=[...doc.matchAll(/^### (gb-\d{2}) — (.+)$/gm)];
-const tables=Object.fromEntries(headings.map((m,i)=>{
-  const section=doc.slice(m.index,headings[i+1]?.index??doc.indexOf('## 9.'));
-  const table=section.match(/^\| Page text \|[\s\S]*?(?=\n\r?\n)/m)[0];
-  return [m[1],Object.fromEntries(table.split(/\r?\n/).slice(2).map(l=>{const c=l.split('|').slice(1,-1).map(s=>s.trim());return [c[0],c.slice(1)];}))];
-}));
+import approved from './fixtures/approved-copy/gb.json' with { type: 'json' };
+const tables = approved.pages;
 const clean=s=>s.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\*\*/g,'');
 const normal=s=>clean(s).replace(/‹bound: [^›]+›/g,'<bound>').replace(/Gate 2|T-4|3B|\{[a-zA-Z][a-zA-Z0-9]*\}/g,'<bound>');
 const labels=(id,p)=>p.map(s=>s.split(' · ').filter(x=>id==='gb-11'?!x.includes('reference secured share'):id==='gb-05'?!x.includes('H-GB-03 date'):true).join(' · '));

@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { story, FIELD_BINDINGS } from '../src/markets/nem/story.js';
 import { storyValues, storyMatches, storyWithAvailableValues, withoutMissing } from '../src/markets/nem/storyBindings.js';
 import { validateStory, fillPair, tokensIn, isStale, CHAPTERS } from '../src/experience/story/contract.js';
@@ -11,13 +10,9 @@ import { NEM_STORY_VALUES as E } from '../src/markets/nem/data/storyEvidenceValu
 const row = opportunities('infraFund').find(r => r.id === 'nem');
 const values = storyValues(row, { CALLS, returnPct });
 const shots = [story.opening, ...story.chapters.flatMap(c => c.shots)];
-const md = readFileSync(new URL('../docs/immersive-experience-plan/nem-storyboard.md', import.meta.url), 'utf8');
+import approved from './fixtures/approved-copy/nem.json' with { type: 'json' };
 const normal = s => s.replace(/‹bound: [^›]+›|\{[A-Za-z][A-Za-z0-9]*\}/g, '<v>').trim();
-const block = id => {
-  const start = md.indexOf(`### ${id} — `), rest = md.slice(start + 10), next = rest.search(/^## |^### nem-/m);
-  const text = md.slice(start, next < 0 ? undefined : start + 10 + next);
-  return Object.fromEntries(text.split('\n').filter(l => l.startsWith('| ')).map(l => l.trim().slice(2, -2).split(' | ')).filter(c => c.length === 3).map(([k, en, zh]) => [k, [en, zh]]));
-};
+const block = id => approved.pages[id];
 const list = pair => pair[0].split(' · ').map((en, i) => [en, pair[1].split(' · ')[i]]);
 
 test('NEM is a complete, valid story of thirteen shots in the six chapters, against the reviewed tuple', () => {

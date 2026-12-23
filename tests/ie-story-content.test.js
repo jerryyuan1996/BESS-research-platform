@@ -8,7 +8,6 @@
    and one preposition before a day-precision date in ie-02.                 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { story, SERVICES_LABEL } from '../src/markets/ie/story.js';
 import { storyValues, storyWithAvailableValues, storyMatches, datePair, crmContext, historyNodes } from '../src/markets/ie/storyBindings.js';
 import { validateStory, isStale, tokensIn, fillPair, CHAPTERS } from '../src/experience/story/contract.js';
@@ -20,20 +19,8 @@ const row = opportunities('infraFund').find((r) => r.id === 'ie');
 const values = storyValues(row, { CALLS, returnPct });
 const shots = [story.opening, ...story.chapters.flatMap((c) => c.shots)];
 
-const md = readFileSync(new URL('../docs/immersive-experience-plan/ireland-storyboard.md', import.meta.url), 'utf8').replaceAll('\r', '');
-
-/** The storyboard block for a shot, and its Page text rows. */
-function pageOf(id) {
-  const start = md.indexOf(`### ${id} — `);
-  const end = md.indexOf('\n### ', start + 1);
-  const block = md.slice(start, end < 0 ? md.indexOf('## 9. Copy', start) : end);
-  const rows = block.slice(block.indexOf('| Page text |')).split('\n')
-    .filter((l) => l.startsWith('| ') && !l.startsWith('| ---'));
-  return Object.fromEntries(rows.slice(1).map((l) => {
-    const cells = l.slice(2, -2).split(' | ');
-    return [cells[0], [cells[1], cells[2]]];
-  }));
-}
+import approved from './fixtures/approved-copy/ie.json' with { type: 'json' };
+const pageOf = id => approved.pages[id];
 
 /** Both sides to one shape: bound values, tokenised identifiers, one quote. */
 const normal = (s) => String(s)

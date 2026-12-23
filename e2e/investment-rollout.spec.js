@@ -1,8 +1,9 @@
 import {test,expect} from '@playwright/test';
+import {localAssets} from './helpers/market-reader.js';
 import {mkdir} from 'node:fs/promises';
 const screenshots='.tmp/all-market-investor-rollout/screenshots';
-test.beforeEach(async({page})=>{
-  await page.route(/^https:\/\//,r=>r.abort());
+test.beforeEach(async({page,baseURL})=>{
+  await localAssets(page,baseURL);
   await page.addInitScript(()=>{localStorage.setItem('hub_lang','en');localStorage.setItem('hub_lens','infraFund');});
 });
 

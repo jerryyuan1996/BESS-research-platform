@@ -22,6 +22,8 @@ import { pathToFileURL } from 'node:url';
 const DAY = 86_400_000;
 /* A private repository on the free plan gets this many a month. */
 export const FREE_MINUTES = 2000;
+export const INCIDENT_RESERVE = 400;
+export const RECURRING_LIMIT = FREE_MINUTES - INCIDENT_RESERVE;
 
 /** Whole billed minutes for one job, rounded up as GitHub bills them. */
 export function billedMinutes(job){
@@ -55,6 +57,9 @@ export function renderMinutes({ d7, d30, byWorkflow }){
     '',
     `**${n(d7)}** in the last 7 days, **${n(d30)}** in the last 30 (${Math.round(100 * d30 / FREE_MINUTES)}% of the ${n(FREE_MINUTES)} a private repository gets free each month).`
       + (split ? ` Last 30 days by workflow: ${split}.` : ''),
+    ...(d30 > RECURRING_LIMIT ? [
+      `Above the ${n(RECURRING_LIMIT)} minute recurring budget. Pause optional jobs to protect the ${n(INCIDENT_RESERVE)} minute incident reserve. Keep all release checks.`
+    ] : []),
     '',
     'Job time, each job rounded up to the minute as GitHub bills it. Billable minutes read zero while the repository is public.',
     '',

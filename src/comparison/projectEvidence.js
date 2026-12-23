@@ -12,11 +12,21 @@ export const PROJECT_EVIDENCE_GATES = [
   ['supplier',['Quote validity, delivered cost and publication rights','报价有效期、交付成本与发布权利']],
 ].map(([id,label])=>({id,label}));
 
+const own = (row, key) => row && Object.hasOwn(row, key) ? row[key] : undefined;
+
 export function projectEvidenceStatus(evidence = {}){
   return PROJECT_EVIDENCE_GATES.map(gate=>{
-    const input=evidence[gate.id] || {};
-    const sourceRef=typeof input.sourceRef==='string'?input.sourceRef.trim():'';
-    const status=sourceRef && ['provided','not-applicable'].includes(input.status)?input.status:'unresolved';
+    const input=own(evidence,gate.id);
+    const ref=own(input,'sourceRef');
+    const value=own(input,'status');
+    const sourceRef=typeof ref==='string'?ref.trim():'';
+    const status=sourceRef && ['provided','not-applicable'].includes(value)?value:'unresolved';
     return {...gate,status,sourceRef};
   });
+}
+
+export function openProjectGates(evidence){
+  return projectEvidenceStatus(evidence)
+    .filter(gate=>gate.status==='unresolved')
+    .map(({id,label})=>({id,label:[...label]}));
 }

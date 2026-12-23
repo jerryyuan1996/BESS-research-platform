@@ -5,9 +5,13 @@ import { defineConfig } from '@playwright/test';
    compete for the same cores. E2E_WORKERS exists so the comparison can be
    repeated on a runner, where the answer may differ, without editing this file. */
 const WORKERS = Number(process.env.E2E_WORKERS) || 2;
+// Keep failure screenshots and action traces. Opt into DOM, network bodies
+// and continuous frames for focused debugging of a specific interaction.
+const detailed = process.env.E2E_TRACE_FULL === '1';
+const trace = { mode:'retain-on-failure', screenshots:detailed, snapshots:detailed };
 export default defineConfig({
   testDir:'./e2e',timeout:60000,expect:{timeout:15000},workers:WORKERS,retries:process.env.CI?1:0,
-  use:{baseURL:process.env.PLATFORM_TEST_BASE_URL || 'http://127.0.0.1:4175',channel:'chromium',screenshot:'only-on-failure',trace:'retain-on-failure'},
+  use:{baseURL:process.env.PLATFORM_TEST_BASE_URL || 'http://127.0.0.1:4175',channel:'chromium',screenshot:'only-on-failure',trace},
   projects:[
     {name:'desktop',use:{viewport:{width:1440,height:1000}}},
     {name:'mobile',use:{viewport:{width:390,height:844}}},

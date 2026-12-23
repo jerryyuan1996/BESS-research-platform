@@ -1,10 +1,8 @@
 # ---------------------------------------------------------------------------
 # Confidential / local data.
-# Nothing under local-data/ is ever committed except its README.
-# See docs/data-policy.md — anything that reaches the production bundle is public.
+# No tracked exceptions in the private directory.
 # ---------------------------------------------------------------------------
 local-data/*
-!local-data/README.md
 
 .env
 .env.*

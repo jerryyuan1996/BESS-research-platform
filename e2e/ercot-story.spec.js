@@ -58,9 +58,22 @@ test('ERCOT chapter links, Back, refresh and a language switch keep the readerâ€
   await dialog.locator('nav.ix-story-nav button[data-chapter=tensions]').click();
   await expect(dialog.locator('#ix-shot-ercot-05')).toBeFocused();
   await expect(page).toHaveURL(/shot=ercot-05/);
+  // Chapter clicks update the address before smooth scrolling reaches the heading.
+  await expect(dialog.locator('#ix-shot-ercot-05')).toBeInViewport();
   await dialog.locator('nav.ix-story-nav button[data-chapter=payment]').click();
   await expect(page).toHaveURL(/shot=ercot-10/);
+  await expect(dialog.locator('#ix-shot-ercot-10')).toBeFocused();
+  await expect(dialog.locator('#ix-shot-ercot-10')).toBeInViewport();
   await page.goBack(); await expect(page).toHaveURL(/shot=ercot-05/);
+  await expect(dialog.locator('#ix-shot-ercot-05')).toBeFocused();
+  await expect(dialog.locator('#ix-shot-ercot-05')).toBeInViewport();
+  await expect.poll(() => dialog.locator('#ix-shot-ercot-05').evaluate(async title => {
+    await new Promise(requestAnimationFrame);
+    const panel = title.closest('.ix-story-body').getBoundingClientRect();
+    const heading = title.getBoundingClientRect();
+    return heading.top >= panel.top && heading.bottom <= panel.bottom;
+  })).toBe(true);
+  await expect(page).toHaveURL(/shot=ercot-05/);
   await page.reload();
   await expect(page.locator('.ix-story-dialog #ix-shot-ercot-05')).toBeFocused();
   await page.locator('.ix-story-dialog').getByRole('button', { name: 'Switch to Chinese' }).click();

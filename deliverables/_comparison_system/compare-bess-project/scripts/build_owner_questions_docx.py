@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from comparison_contract import HEADERS, validate_data
+
 from docx import Document
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -245,7 +247,7 @@ def add_question_table(doc: Document, questions: list[dict[str, str]]) -> None:
     set_table_geometry(table, widths)
     set_table_borders(table)
 
-    headers = ("No.", "Investment theme", "Strategic question")
+    headers = HEADERS
     header_row = table.rows[0]
     set_repeat_table_header(header_row)
     prevent_row_split(header_row)
@@ -285,48 +287,6 @@ def add_question_table(doc: Document, questions: list[dict[str, str]]) -> None:
             set_cell_width(cell, width)
             set_cell_margins(cell)
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-
-
-def validate_data(data: dict[str, Any]) -> None:
-    required = ("project_title", "document_title", "review_date", "source_materials", "purpose", "discussion_note", "questions")
-    missing = [key for key in required if not data.get(key)]
-    if missing:
-        raise ValueError(f"Missing required fields: {', '.join(missing)}")
-
-    legacy = {"response_protocol", "priority_definitions", "sections"}.intersection(data)
-    if legacy:
-        raise ValueError(f"First-round format does not allow legacy fields: {', '.join(sorted(legacy))}")
-
-    questions = data["questions"]
-    if not isinstance(questions, list) or not 6 <= len(questions) <= 10:
-        raise ValueError("First-round question list must contain 6 to 10 questions")
-
-    seen: set[str] = set()
-    forbidden_phrases = (
-        "please provide", "provide the", "please confirm", "confirm the", "please verify",
-        "verify the", "substantiate", "attach", "what evidence", "which documents",
-        "evidence requested", "data room", "vdr",
-    )
-    for question in questions:
-        if "evidence" in question or "priority" in question:
-            raise ValueError(f"First-round question {question.get('id', '?')} must not request evidence or use priority")
-        for key in ("id", "theme", "question"):
-            if not question.get(key):
-                raise ValueError(f"Question is missing {key}: {question}")
-        if question["id"] in seen:
-            raise ValueError(f"Duplicate question id: {question['id']}")
-        seen.add(question["id"])
-        lowered = question["question"].lower()
-        hit = next((phrase for phrase in forbidden_phrases if phrase in lowered), None)
-        if hit:
-            raise ValueError(f"Question {question['id']} uses deferred-diligence language: {hit}")
-
-    first_theme = questions[0]["theme"].lower()
-    second_theme = questions[1]["theme"].lower()
-    if "market" not in first_theme:
-        raise ValueError("The first question must address the market thesis")
-    if not any(term in second_theme for term in ("region", "area", "location", "zone")):
-        raise ValueError("The second question must address the regional or area thesis")
 
 
 def build_document(data: dict[str, Any], output_path: Path) -> None:

@@ -1,9 +1,10 @@
 import {test,expect} from '@playwright/test';
+import {localAssets} from './helpers/market-reader.js';
 import {mkdir} from 'node:fs/promises';
 import {PUBLIC_VERSION} from '../src/experience/story/public/catalog.js';
 const dir='.tmp/italy-logic-pilot';
-test.beforeEach(async({page})=>{
- await page.route(/^https:\/\//,r=>r.abort());
+test.beforeEach(async({page,baseURL})=>{
+ await localAssets(page,baseURL);
  await page.addInitScript(()=>{sessionStorage.setItem('hub_lang','zh');localStorage.removeItem('hub_lens');});
  await mkdir(dir,{recursive:true});
 });

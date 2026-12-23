@@ -7,7 +7,8 @@ import {loadPublicContent,CHAPTERS,publicPlace,readPublicPlace,publicEvidenceSta
 import {parseRoute,STORY_PARAMS} from '../src/app/router.js';
 import {placeSearch} from '../src/experience/story/place.js';
 import {composeStory,SHARED_SHOTS,JP_CLAIMS} from '../src/markets/jp/story.js';
-import {SCRIPT_APPROVAL_RECORDS} from '../src/experience/story/public/approvalRecords.js';
+import {APPROVAL_RECORD_COMMIT,SCRIPT_APPROVAL_RECORDS} from '../src/experience/story/public/approvalRecords.js';
+import approvals from './fixtures/approval-events.json' with { type: 'json' };
 
 test('the authorised fifteen share public scope; research-only additions stay outside it',()=>{
   assert.deepEqual(PUBLIC_MARKET_IDS,PUBLIC_STORY_IDS);
@@ -90,24 +91,29 @@ test('source-check dates compare dates only; they prove neither changed content 
 });
 
 test('all fifteen G-1 dates cite original sign-off records; supplements, G-2 and evidence dates remain separate',async()=>{
-  const human=on=>new Date(on+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  assert.equal(approvals.snapshot, APPROVAL_RECORD_COMMIT);
+  const checked=new Set();
+  function check({path,line},kind,on) {
+    const key=path+'#L'+line;
+    const record=approvals.records[key];
+    assert.equal(record?.kind,kind,key);
+    assert.equal(record.date,on,key);
+    checked.add(key);
+  }
   for(const id of PUBLIC_MARKET_IDS){
     const c=PUBLIC_CATALOG[id],records=SCRIPT_APPROVAL_RECORDS[id],d=await loadPublicContent(id);
-    const lines=(await readFile(new URL('../'+records.g1Record.path,import.meta.url),'utf8')).split('\n');
-    assert.match(lines[records.g1Record.line-1],/G-1/,id);
-    assert.ok(lines[records.g1Record.line-1].includes(human(c.g1ApprovedOn)),id+' original G-1 date');
+    check(records.g1Record, 'G-1', c.g1ApprovedOn);
     assert.equal(records.originalG2.configured,Boolean(STORIES[id]?.released),id+' original entry state');
     assert.equal(c.evidenceCheckedOn,d.latestCheckedOn,id+' lightweight source-check date');
     assert.equal(d.checkedAfterG1,Boolean(d.latestCheckedOn&&d.latestCheckedOn>c.g1ApprovedOn));
     for(const event of records.supplements){
-      const text=(await readFile(new URL('../'+event.record.path,import.meta.url),'utf8')).split('\n')[event.record.line-1];
-      assert.ok(text.includes(human(event.on)),id+' supplement date');assert.match(text,/signed off|approved/i);
+      check(event.record, 'supplement', event.on);
     }
     if(records.originalG2.on){
-      const event=records.originalG2,text=(await readFile(new URL('../'+event.record.path,import.meta.url),'utf8')).split('\n').slice(event.record.line-1,event.record.line+2).join('\n');
-      assert.ok(text.includes(human(event.on)),id+' independent G-2 date');assert.match(text,/G-2/);
+      check(records.originalG2.record, 'G-2', records.originalG2.on);
     }
   }
+  assert.deepEqual([...checked].sort(), Object.keys(approvals.records).sort());
   const ercot=await loadPublicContent('ercot');assert.equal(ercot.summary.g1ApprovedOn,'2026-11-01');assert.equal(ercot.latestCheckedOn,'2026-11-02');assert.equal(ercot.checkedAfterG1,true);
   const pjm=await loadPublicContent('pjm');assert.equal(pjm.summary.g1ApprovedOn,'2026-11-01');assert.equal(pjm.legacyScope.on,'2026-10-31');assert.equal(pjm.legacyVersion,'2026-11-03');assert.equal(pjm.approvalRecords.originalG2.on,'2026-11-04');
 });
