@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-23T13:59:48.340Z",
+  "fetchedAt": "2026-12-24T14:02:48.618Z",
   "coverage": {
-    "from": "2025-12-23T14:00:00.000Z",
-    "to": "2026-12-23T22:00:00.000Z",
+    "from": "2025-12-24T15:00:00.000Z",
+    "to": "2026-12-24T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8769
+    "points": 8768
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-23",
-      "n": 10,
-      "mean": 4.98,
-      "min": 4.88,
-      "max": 5.07,
-      "spread": 4.98,
-      "charge": null,
-      "discharge": 4.98
-    },
-    {
       "d": "2025-12-24",
-      "n": 24,
-      "mean": 4.85,
-      "min": 4.5,
+      "n": 9,
+      "mean": 4.92,
+      "min": 4.63,
       "max": 5.29,
-      "spread": 4.85,
+      "spread": 4.92,
       "charge": null,
-      "discharge": 4.85
+      "discharge": 4.92
     },
     {
       "d": "2025-12-25",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-23",
-      "n": 23,
-      "mean": 5.14,
+      "n": 24,
+      "mean": 5.29,
       "min": 4.33,
-      "max": 6.2,
-      "spread": 5.14,
+      "max": 8.92,
+      "spread": 5.29,
       "charge": null,
-      "discharge": 5.14
+      "discharge": 5.29
+    },
+    {
+      "d": "2026-12-24",
+      "n": 23,
+      "mean": 5.03,
+      "min": 4.47,
+      "max": 6.94,
+      "spread": 5.03,
+      "charge": null,
+      "discharge": 5.03
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:d2f2ba2825c3a7d3eb1971b54db3f89896442f7696fc969f054c8bc3ae4b7076",
-    "points": 8769
+    "contentChecksum": "sha256:5e18ecedcb3da04201a621a50b11ee0194dc3b3dd9cf25e1abc5486079af4a96",
+    "points": 8768
   },
-  "summaryChecksum": "sha256:da2544ccc8348107cd914b6efd3fcdc8396c867504eb9d06d282994d53694890"
+  "summaryChecksum": "sha256:a69e54fadd339fe7d76227450425862ef783fa444b02fe5887c9389d9623e856"
 }

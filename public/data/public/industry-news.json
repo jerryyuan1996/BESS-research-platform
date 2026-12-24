@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-23T13:59:37.089Z",
+  "fetchedAt": "2026-12-24T14:02:35.935Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-23T13:38:05.000Z",
+    "to": "2026-12-24T10:30:00.000Z",
     "resolution": "event",
-    "points": 44
+    "points": 45
   },
   "units": {
     "record": "published article metadata"
@@ -237,66 +237,6 @@
         "summary": [
           "Battery storage offtake in Germany is changing fast. As BESS revenues fall and tolling prices drop, the hedge a developer signs now decides how much risk they really carry and how much debt they can raise. Ed Porter is joined by Martin Daronnat, Head of Flexibility & Structured Origination at ENGIE. He's back on Tra…",
           "德国储能交易收入和容量租赁价格下行。开发商签订的合同将影响其承担的市场风险，以及银行愿意提供的贷款额度。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-17T10:05:39.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/a-shock-absorber-xl-batteries-makes-the-case-for-its-long-duration-organic-flow-batteries-in-data-centre-applications/",
-      "source": "Energy-Storage.news",
-      "title": "‘A shock absorber’: XL Batteries makes the case for its long-duration organic flow batteries in data centre applications",
-      "url": "https://www.energy-storage.news/a-shock-absorber-xl-batteries-makes-the-case-for-its-long-duration-organic-flow-batteries-in-data-centre-applications/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Energy-Storage.news speaks with Roger Lin of XL Batteries at RE+ 2026.",
-      "zh": {
-        "title": [
-          "‘A shock absorber’: XL Batteries makes the case for its long-duration organic flow batteries in data centre applications",
-          "`冲击吸收器 ' :XL电池在数据中心应用中说明其长期有机流动电池的理由"
-        ],
-        "summary": [
-          "Energy-Storage.news speaks with Roger Lin of XL Batteries at RE+ 2026.",
-          "与XL电池的罗杰·林在RE+2026讲话。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-17T12:42:29.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/developer-arevon-raises-us566-million-for-in-construction-california-bess-project/",
-      "source": "Energy-Storage.news",
-      "title": "Developer Arevon raises US$566 million for in-construction California BESS project",
-      "url": "https://www.energy-storage.news/developer-arevon-raises-us566-million-for-in-construction-california-bess-project/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Renewables, energy storage and hybrid project developer Arevon has closed financing worth US$566 million for a 1GWh California battery storage project.",
-      "zh": {
-        "title": [
-          "Developer Arevon raises US$566 million for in-construction California BESS project",
-          "开发商Arevon为建设中的加利福尼亚BESS项目筹集5.66亿美元"
-        ],
-        "summary": [
-          "Renewables, energy storage and hybrid project developer Arevon has closed financing worth US$566 million for a 1GWh California battery storage project.",
-          "可再生能源、能源储存和混合项目开发商Arevon为加利福尼亚州1GWh电池储存项目关闭了价值5.66亿美元的融资。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-17T13:04:25.000Z",
-      "id": "Energy-Storage.news:https://www.energy-storage.news/us-energy-storage-sector-has-another-record-breaking-quarter-10-annual-growth-forecast-through-2031/",
-      "source": "Energy-Storage.news",
-      "title": "US energy storage sector has another record-breaking quarter, 10% annual growth forecast through 2031",
-      "url": "https://www.energy-storage.news/us-energy-storage-sector-has-another-record-breaking-quarter-10-annual-growth-forecast-through-2031/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "The US energy storage market deployed the most gigawatts in a quarter so far in Q3 2026 and Q4 looks set to break more records.",
-      "zh": {
-        "title": [
-          "US energy storage sector has another record-breaking quarter, 10% annual growth forecast through 2031",
-          "美国能源储存部门有另一个破纪录的季度,预测到2031年的年增长率为10%"
-        ],
-        "summary": [
-          "The US energy storage market deployed the most gigawatts in a quarter so far in Q3 2026 and Q4 looks set to break more records.",
-          "美国能源储存市场在Q3 2026和Q4中部署了目前四分之一中最大的千兆瓦,似乎打破了更多的记录。"
         ]
       }
     },
@@ -644,139 +584,19 @@
       "t": "2026-12-22T17:51:27.000Z",
       "id": "Utility Dive:https://www.utilitydive.com/news/transmission-spending-to-blame-for-20-of-retail-electricity-price-rise-lb/886599/",
       "source": "Utility Dive",
-      "title": "Transmission spending to blame for 20% of retail electricity price rise: LBL",
+      "title": "Transmission spending to blame for 20% of retail electricity price rise: LBNL",
       "url": "https://www.utilitydive.com/news/transmission-spending-to-blame-for-20-of-retail-electricity-price-rise-lb/886599/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Equipment costs rising faster than inflation and a shift to utility-initiated projects that receive less regulatory scrutiny are driving the increase, the report said.",
+      "summary": "Equipment costs rising faster than inflation and a shift to utility-initiated projects that receive less regulatory scrutiny are driving the increase, according to researchers at the Lawrence Berkeley National Laboratory.",
       "zh": {
         "title": [
-          "Transmission spending to blame for 20% of retail electricity price rise: LBL",
-          "电力零售价上涨20%的输电支出:"
+          "Transmission spending to blame for 20% of retail electricity price rise: LBNL",
+          "电力零售价上涨20%的输电支出:黎巴嫩"
         ],
         "summary": [
-          "Equipment costs rising faster than inflation and a shift to utility-initiated projects that receive less regulatory scrutiny are driving the increase, the report said.",
-          "报告指出,设备成本的上涨快于通货膨胀,转而采用不受监管监督的公用事业项目,正在推动增长。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-23T05:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/23/upstream-potential/",
-      "source": "pv magazine",
-      "title": "Upstream potential",
-      "url": "https://www.pv-magazine.com/2026/12/23/upstream-potential/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "The right materials and their application can make or break a battery’s performance, particularly around safety standards and lifetime efficiency. Looking at data centers and their specific energy storage needs, pv magazine’s Blathnaid O’Dea talked to Nicolas Champagne, global market manager for batteries and data c…",
-      "zh": {
-        "title": [
-          "Upstream potential",
-          "上游潜力"
-        ],
-        "summary": [
-          "The right materials and their application can make or break a battery’s performance, particularly around safety standards and lifetime efficiency. Looking at data centers and their specific energy storage needs, pv magazine’s Blathnaid O’Dea talked to Nicolas Champagne, global market manager for batteries and data c…",
-          "正确的材料及其应用可以制造或破坏电池的性能,特别是在安全标准和寿命效率方面。 看看数据中心及其具体的能源储存需求,pv杂志的Blathnaid O'Dea与全球电池和数据市场经理Nicolas Champagles谈了话。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-23T07:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/23/silfab-solar-seeks-buyer-under-creditor-protection/",
-      "source": "pv magazine",
-      "title": "Silfab Solar seeks buyer under creditor protection",
-      "url": "https://www.pv-magazine.com/2026/12/23/silfab-solar-seeks-buyer-under-creditor-protection/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Silfab Solar and some of its US subsidiaries have entered court-supervised restructuring proceedings in Canada and the United States to find a buyer while keeping their factories running. The post Silfab Solar seeks buyer under creditor protection appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Silfab Solar seeks buyer under creditor protection",
-          "Silfab Solar在债权人保护下寻求买方"
-        ],
-        "summary": [
-          "Silfab Solar and some of its US subsidiaries have entered court-supervised restructuring proceedings in Canada and the United States to find a buyer while keeping their factories running. The post Silfab Solar seeks buyer under creditor protection appeared first on pv magazine Global .",
-          "Silfab Solar及其一些美国子公司在加拿大和美国进入法院监督下的重组程序,以便在保持工厂运转的同时找到买方。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-23T08:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/23/shell-sells-us-solar-developer-stake-to-investment-funds/",
-      "source": "pv magazine",
-      "title": "Shell sells US solar developer stake to investment funds",
-      "url": "https://www.pv-magazine.com/2026/12/23/shell-sells-us-solar-developer-stake-to-investment-funds/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Shell has agreed to exit a US solar and storage developer it first backed in 2018, selling its stake to funds managed by US investment firm Apollo for $1.46 billion. The post Shell sells US solar developer stake to investment funds appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Shell sells US solar developer stake to investment funds",
-          "壳牌公司把美国太阳能开发商的股份卖给投资基金"
-        ],
-        "summary": [
-          "Shell has agreed to exit a US solar and storage developer it first backed in 2018, selling its stake to funds managed by US investment firm Apollo for $1.46 billion. The post Shell sells US solar developer stake to investment funds appeared first on pv magazine Global .",
-          "壳牌公司同意退出2018年首次支持的美国太阳能和存储开发商,将其股份出售给美国投资公司阿波罗管理的资金14.6亿美元。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-23T08:48:02.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/23/italy-awards-5-gw-of-solar-and-wind-capacity-in-ferx-auction/",
-      "source": "pv magazine",
-      "title": "Italy awards 5 GW of solar and wind capacity in FerX auction",
-      "url": "https://www.pv-magazine.com/2026/12/23/italy-awards-5-gw-of-solar-and-wind-capacity-in-ferx-auction/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "Italy has awarded 3.65 GW of solar capacity and 1.42 GW of wind power in the first competitive procedures under its final FerX scheme, with weighted average award prices of €61.39 ($65.54)/MWh for standard solar PV and €71.418/MWh for projects qualifying under the Net Zero Industry Act (NZIA). The post Italy awards…",
-      "zh": {
-        "title": [
-          "Italy awards 5 GW of solar and wind capacity in FerX auction",
-          "意大利在FerX拍卖中授予5千兆瓦太阳能和风能"
-        ],
-        "summary": [
-          "Italy has awarded 3.65 GW of solar capacity and 1.42 GW of wind power in the first competitive procedures under its final FerX scheme, with weighted average award prices of €61.39 ($65.54)/MWh for standard solar PV and €71.418/MWh for projects qualifying under the Net Zero Industry Act (NZIA). The post Italy awards…",
-          "意大利根据其最后的FerX计划,在第一个竞争程序中授予了3.65千兆瓦太阳能容量和1.42千兆瓦风力,加权平均授标价格为61.39欧元(标准太阳能光电池为65.54美元)和71.418兆瓦h,用于符合《零净工业法》要求的项目。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-23T09:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/23/australia-revives-aud-24-7-million-solar-recycling-pilot/",
-      "source": "pv magazine",
-      "title": "Australia revives AUD 24.7 million solar recycling pilot",
-      "url": "https://www.pv-magazine.com/2026/12/23/australia-revives-aud-24-7-million-solar-recycling-pilot/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "Australia's federal government will relaunch its national solar panel recycling pilot in 2027, offering AUD 24.7 million ($16.05 million) in competitive grants to support collection and recycling of nearly 250,000 end-of-life PV modules. The post Australia revives AUD 24.7 million solar recycling pilot appeared firs…",
-      "zh": {
-        "title": [
-          "Australia revives AUD 24.7 million solar recycling pilot",
-          "澳大利亚振兴2 470万AUD太阳能回收试点"
-        ],
-        "summary": [
-          "Australia's federal government will relaunch its national solar panel recycling pilot in 2027, offering AUD 24.7 million ($16.05 million) in competitive grants to support collection and recycling of nearly 250,000 end-of-life PV modules. The post Australia revives AUD 24.7 million solar recycling pilot appeared firs…",
-          "2027年,澳大利亚政府将重新发起全国太阳能电池板回收试验,提供2 470万澳元(1 605万美元)的竞争性赠款,以支持近250 000个报废光电池组件的收集和回收。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-23T09:45:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/23/capturing-silver-from-end-of-life-solar-cells-with-tin-bismuth-alloys/",
-      "source": "pv magazine",
-      "title": "Capturing silver from end-of-life solar cells with tin–bismuth alloys",
-      "url": "https://www.pv-magazine.com/2026/12/23/capturing-silver-from-end-of-life-solar-cells-with-tin-bismuth-alloys/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Researchers developed an acid-leaching-free method to extract silver from discarded crystalline silicon solar cells using molten tin–bismuth alloys. Under optimized conditions, the process removed 95.49% of the silver from the solar cell powder. The post Capturing silver from end-of-life solar cells with tin–bismuth…",
-      "zh": {
-        "title": [
-          "Capturing silver from end-of-life solar cells with tin–bismuth alloys",
-          "利用锡-苯合金从报废太阳能电池中获取银"
-        ],
-        "summary": [
-          "Researchers developed an acid-leaching-free method to extract silver from discarded crystalline silicon solar cells using molten tin–bismuth alloys. Under optimized conditions, the process removed 95.49% of the silver from the solar cell powder. The post Capturing silver from end-of-life solar cells with tin–bismuth…",
-          "研究者开发了一种无酸浸漏法,用熔化锡-比斯摩特合金从废弃晶状硅太阳能电池中提取银。 在优化条件下,这一过程将95.49%的银从太阳电池粉末中去除。"
+          "Equipment costs rising faster than inflation and a shift to utility-initiated projects that receive less regulatory scrutiny are driving the increase, according to researchers at the Lawrence Berkeley National Laboratory.",
+          "据Lawrence Berkeley国家实验室的研究人员说,设备成本的上涨快于通货膨胀,转而采用受到监管审查较少的公用事业项目,正在推动这一增长。"
         ]
       }
     },
@@ -797,46 +617,6 @@
         "summary": [
           "Hithium recently announced a BESS designed for long-duration energy storage (LDES) applications, but how does it work and how does it compare to other solutions out there?",
           "氢氟烷烃最近宣布了一个用于长期能源储存(LDES)应用的BESS,但是它是如何运作的,它与其他解决方案相比如何?"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-23T10:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/23/hail-damages-up-to-70-of-panels-at-305-mw-argentine-solar-park/",
-      "source": "pv magazine",
-      "title": "Hail damages up to 70% of panels at 305 MW Argentine solar park",
-      "url": "https://www.pv-magazine.com/2026/12/23/hail-damages-up-to-70-of-panels-at-305-mw-argentine-solar-park/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "YPF Luz says daily generation at its 305 MW El Quemado solar park in Mendoza, Argentina, fell 72% after a Dec. 7 hailstorm, with full operating capacity expected to be restored in the first quarter of 2027. The post Hail damages up to 70% of panels at 305 MW Argentine solar park appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Hail damages up to 70% of panels at 305 MW Argentine solar park",
-          "305兆瓦阿根廷太阳公园70%的电池板受损"
-        ],
-        "summary": [
-          "YPF Luz says daily generation at its 305 MW El Quemado solar park in Mendoza, Argentina, fell 72% after a Dec. 7 hailstorm, with full operating capacity expected to be restored in the first quarter of 2027. The post Hail damages up to 70% of panels at 305 MW Argentine solar park appeared first on pv magazine Global .",
-          "YPF Luz说,阿根廷门多萨305兆瓦El Quemado太阳公园的每日发电量在12月7日冰雹暴后下降了72%,预计2027年第一季度将恢复全部运行能力。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-23T12:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/23/seg-solar-plans-automated-hjt-module-factory-in-texas/",
-      "source": "pv magazine",
-      "title": "SEG Solar plans automated HJT module factory in Texas",
-      "url": "https://www.pv-magazine.com/2026/12/23/seg-solar-plans-automated-hjt-module-factory-in-texas/",
-      "category": "capital",
-      "categoryLabel": "Capital & M&A",
-      "summary": "SEG Solar plans to invest $350 million in a new 700,000-square-foot module factory in Greater Houston, Texas, as it expands its US manufacturing capacity to a planned 14.6 GW. The post SEG Solar plans automated HJT module factory in Texas appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "SEG Solar plans automated HJT module factory in Texas",
-          "SEG Solar计划在得克萨斯州自动化HJT模块工厂"
-        ],
-        "summary": [
-          "SEG Solar plans to invest $350 million in a new 700,000-square-foot module factory in Greater Houston, Texas, as it expands its US manufacturing capacity to a planned 14.6 GW. The post SEG Solar plans automated HJT module factory in Texas appeared first on pv magazine Global .",
-          "SEG Solar计划投资3.5亿美元在得克萨斯州大休斯顿新建一个70万平方英尺的模块工厂,因为它将其美国制造能力扩大到计划中的14.6千兆瓦。"
         ]
       }
     },
@@ -884,32 +664,272 @@
       "t": "2026-12-23T13:38:05.000Z",
       "id": "Energy-Storage.news:https://www.energy-storage.news/year-in-review-organic-flow-battery-tech-startup-cmblu-on-why-the-market-needs-more-than-lithium-ion/",
       "source": "Energy-Storage.news",
-      "title": "Year in Review: Organic flow battery tech startup CMBLU on why the market needs more than lithium-ion",
+      "title": "Year in Review: Flow battery tech startup CMBLU on why the market needs more than lithium-ion",
       "url": "https://www.energy-storage.news/year-in-review-organic-flow-battery-tech-startup-cmblu-on-why-the-market-needs-more-than-lithium-ion/",
       "category": "technology",
       "categoryLabel": "Technology",
       "summary": "Year in Review series perspectives, from long-duration energy storage (LDES) to data centres, from Giovanni Damato, President of CMBLU Energy",
       "zh": {
-        "title": [
-          "Year in Review: Organic flow battery tech startup CMBLU on why the market needs more than lithium-ion",
-          "年度回顾:有机流动电池技术启动,关于为什么市场需要超过锂离子"
-        ],
         "summary": [
           "Year in Review series perspectives, from long-duration energy storage (LDES) to data centres, from Giovanni Damato, President of CMBLU Energy",
           "从长期能源储存到数据中心的 \" 年度回顾 \" 系列观点,从墨西哥石油和木材理事会能源委员会主席乔瓦尼·达马托到"
+        ],
+        "title": [
+          "Year in Review: Flow battery tech startup CMBLU on why the market needs more than lithium-ion",
+          "年度回顾:流程电池技术启动 CMBLU 说明为什么市场需要超过锂离子"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-23T14:58:51.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/year-in-review-ipp-contourglobal-on-solar-after-sunset-and-why-europe-needs-a-better-tolling-and-ppa-culture/",
+      "source": "Energy-Storage.news",
+      "title": "Year in Review: IPP ContourGlobal on ‘solar after sunset’ and why Europe needs a better tolling and PPA culture",
+      "url": "https://www.energy-storage.news/year-in-review-ipp-contourglobal-on-solar-after-sunset-and-why-europe-needs-a-better-tolling-and-ppa-culture/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Antonio Cammisecra, president and CEO of developer ContourGlobal, takes part in our annual Q&A series.",
+      "zh": {
+        "title": [
+          "Year in Review: IPP ContourGlobal on ‘solar after sunset’ and why Europe needs a better tolling and PPA culture",
+          "年度回顾:IPP Contour Global关于“日落后太阳”和为什么欧洲需要更好的代价和PPA文化"
+        ],
+        "summary": [
+          "Antonio Cammisecra, president and CEO of developer ContourGlobal, takes part in our annual Q&A series.",
+          "Antonio Cammizecra, 开发商Contour Global总裁兼首席执行官, 参加我们每年的ZA系列。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-23T15:05:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/23/germany-finalizes-grid-tariff-reform-keeps-battery-storage-deadline/",
+      "source": "pv magazine",
+      "title": "Germany finalizes grid tariff reform, keeps battery storage deadline",
+      "url": "https://www.pv-magazine.com/2026/12/23/germany-finalizes-grid-tariff-reform-keeps-battery-storage-deadline/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "Germany's Federal Network Agency (Bundesnetzagentur) has finalized new electricity network charging rules for 2029, retaining a Dec. 31, 2026, deadline for battery storage projects to reach a final investment decision to qualify for transitional protection. The post Germany finalizes grid tariff reform, keeps batter…",
+      "zh": {
+        "title": [
+          "Germany finalizes grid tariff reform, keeps battery storage deadline",
+          "德国完成了电网关税改革,保留电池储存的最后期限"
+        ],
+        "summary": [
+          "Germany's Federal Network Agency (Bundesnetzagentur) has finalized new electricity network charging rules for 2029, retaining a Dec. 31, 2026, deadline for battery storage projects to reach a final investment decision to qualify for transitional protection. The post Germany finalizes grid tariff reform, keeps batter…",
+          "德国联邦电网局(Bundesnetzagentur)已最后确定了2029年新的电网收费规则,保留了电池储存项目的最后期限,即2026年12月31日,以便最终作出投资决定,有资格获得过渡保护。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-23T16:01:45.000Z",
+      "id": "Utility Dive:https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/",
+      "source": "Utility Dive",
+      "title": "PPL, Camus Energy partner on flexible interconnection for data centers",
+      "url": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "It&rsquo;s a key &ldquo;speed to power&rdquo; lever for data centers, Camus cofounder and CEO Astrid Atkinson told Utility Dive.",
+      "zh": {
+        "title": [
+          "PPL, Camus Energy partner on flexible interconnection for data centers",
+          "PPL、Camus能源公司关于数据中心灵活互连的伙伴"
+        ],
+        "summary": [
+          "It&rsquo;s a key &ldquo;speed to power&rdquo; lever for data centers, Camus cofounder and CEO Astrid Atkinson told Utility Dive.",
+          "Camus公司创始人和CEO Astrid Atkinson告诉了Upitity Dive,"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-24T06:07:40.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/hithium-and-rept-battero-sign-bess-deals-in-thailand-and-japan/",
+      "source": "Energy-Storage.news",
+      "title": "Hithium and Rept Battero sign BESS deals in Thailand and Japan",
+      "url": "https://www.energy-storage.news/hithium-and-rept-battero-sign-bess-deals-in-thailand-and-japan/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Major Chinese energy storage players Hithium and Rept Battero have announced deals that advance their position in markets across Asia.",
+      "zh": {
+        "title": [
+          "Hithium and Rept Battero sign BESS deals in Thailand and Japan",
+          "泰国和日本的Hithium和Rept Battero签署BESS交易"
+        ],
+        "summary": [
+          "Major Chinese energy storage players Hithium and Rept Battero have announced deals that advance their position in markets across Asia.",
+          "中国主要能源存储商Hithium和Rept Battero宣布了 提升在亚洲市场的地位的交易。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-24T07:09:39.000Z",
+      "id": "Energy-Storage.news:https://www.energy-storage.news/year-in-review-twaice-on-the-bess-industrys-shifting-approach-to-battery-analytics/",
+      "source": "Energy-Storage.news",
+      "title": "Year in Review: TWAICE on the BESS industry’s shifting approach to battery analytics",
+      "url": "https://www.energy-storage.news/year-in-review-twaice-on-the-bess-industrys-shifting-approach-to-battery-analytics/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Stephan Rohr, Founder and Co-CEO of TWAICE, discusses how the industry's approach to battery analytics is changing, as part of our annual Year in Review series.",
+      "zh": {
+        "title": [
+          "Year in Review: TWAICE on the BESS industry’s shifting approach to battery analytics",
+          "年度回顾:关于BESS工业转向电池分析方法的TWACICE"
+        ],
+        "summary": [
+          "Stephan Rohr, Founder and Co-CEO of TWAICE, discusses how the industry's approach to battery analytics is changing, as part of our annual Year in Review series.",
+          "TWAICE的创始人和共同执行人Stephan Rohr讨论了该行业对电池分析方法的变化,作为我们年度审查系列的一部分。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-24T08:16:34.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/livguard-launches-wall-mounted-lithium-inverter-battery/",
+      "source": "pv magazine",
+      "title": "Livguard launches all-in-one wall-mounted energy storage system for homes",
+      "url": "https://www.pv-magazine.com/2026/12/24/livguard-launches-wall-mounted-lithium-inverter-battery/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Livguard's latest addition to the Lithium X Series combines a 1100VA pure sine wave inverter with a 100 Ah lithium battery. It features app-based monitoring and comes with a five-year warranty on backup performance. The post Livguard launches all-in-one wall-mounted energy storage system for homes appeared first on…",
+      "zh": {
+        "title": [
+          "Livguard launches all-in-one wall-mounted energy storage system for homes",
+          "Livguard 发射全在一面墙壁的家用能源储存系统"
+        ],
+        "summary": [
+          "Livguard's latest addition to the Lithium X Series combines a 1100VA pure sine wave inverter with a 100 Ah lithium battery. It features app-based monitoring and comes with a five-year warranty on backup performance. The post Livguard launches all-in-one wall-mounted energy storage system for homes appeared first on…",
+          "Livguard 最新加入的“ 锂X 系列 ” , 将 1100VA 纯正弦波和 100 Ah 锂电池组合在一起。 它有基于应用程序的监测功能, 并配有5年的备份性能保证。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-24T08:19:12.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/sunwize-reshores-rugged-small-format-solar-modules-for-off-grid-industrial-applications/",
+      "source": "pv magazine",
+      "title": "SunWize reshores rugged small-format solar modules for off-grid industrial applications",
+      "url": "https://www.pv-magazine.com/2026/12/24/sunwize-reshores-rugged-small-format-solar-modules-for-off-grid-industrial-applications/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "SunWize Power & Battery is bringing small-format and specialty solar module manufacturing back to the United States as tariff shifts across Asia and customer demand for remote monitoring reshape its business. The company plans to start a 2 MW to 4 MW domestic line, targeting initial product off the equipment by the…",
+      "zh": {
+        "title": [
+          "SunWize reshores rugged small-format solar modules for off-grid industrial applications",
+          "用于离网工业应用的小型太阳能模块"
+        ],
+        "summary": [
+          "SunWize Power & Battery is bringing small-format and specialty solar module manufacturing back to the United States as tariff shifts across Asia and customer demand for remote monitoring reshape its business. The company plans to start a 2 MW to 4 MW domestic line, targeting initial product off the equipment by the…",
+          "SunWize Power & Bashery正在将小型和特种太阳能模块的制造带回美国,因为亚洲的关税转移和客户对远程监测的需求改变了其业务。 该公司计划启动2兆瓦到4兆瓦的国内线路,将设备上的初始产品作为..."
+        ]
+      }
+    },
+    {
+      "t": "2026-12-24T08:25:23.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/china-retrofits-coal-plant-with-480-mwh-of-molten-salt-storage/",
+      "source": "pv magazine",
+      "title": "China retrofits coal plant with 480 MWh of molten salt storage",
+      "url": "https://www.pv-magazine.com/2026/12/24/china-retrofits-coal-plant-with-480-mwh-of-molten-salt-storage/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "The system enables a coal-fired unit to stop exporting electricity while maintaining heat supplies and remaining connected to the grid. The post China retrofits coal plant with 480 MWh of molten salt storage appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "China retrofits coal plant with 480 MWh of molten salt storage",
+          "中国改造煤厂,480兆瓦盐熔化储存"
+        ],
+        "summary": [
+          "The system enables a coal-fired unit to stop exporting electricity while maintaining heat supplies and remaining connected to the grid. The post China retrofits coal plant with 480 MWh of molten salt storage appeared first on pv magazine Global .",
+          "该系统使燃煤单位能够停止出口电力,同时维持供热并保持与电网的连接。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-24T08:28:53.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/3d-printed-lithium-ion-battery-anodes-made-from-waste-solar-cells-household-plastics/",
+      "source": "pv magazine",
+      "title": "3D-printed lithium-ion battery anodes made from waste solar cells, household plastics",
+      "url": "https://www.pv-magazine.com/2026/12/24/3d-printed-lithium-ion-battery-anodes-made-from-waste-solar-cells-household-plastics/",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "summary": "Canadian researchers have developed a circular manufacturing process combining recycled silicon with waste-derived carbon nanotubes. The resulting electrodes achieved a specific capacity of up to 1,044 mAh/g and retained 73% of their capacity after 120 cycles. The post 3D-printed lithium-ion battery anodes made from…",
+      "zh": {
+        "title": [
+          "3D-printed lithium-ion battery anodes made from waste solar cells, household plastics",
+          "由废弃太阳能电池、家用塑料制成的3D打印锂离子电池阳极"
+        ],
+        "summary": [
+          "Canadian researchers have developed a circular manufacturing process combining recycled silicon with waste-derived carbon nanotubes. The resulting electrodes achieved a specific capacity of up to 1,044 mAh/g and retained 73% of their capacity after 120 cycles. The post 3D-printed lithium-ion battery anodes made from…",
+          "加拿大研究人员开发了一个循环制造工艺,将回收硅与废物产生的碳纳米管相结合,由此产生的电极在120个周期后达到1 044 mAh/g的特定容量,并保留了其73%的容量。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-24T08:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/uk-government-approves-381-mw-solar-plant-with-storage-in-lincolnshire/",
+      "source": "pv magazine",
+      "title": "UK government approves 381 MW solar plant with storage in Lincolnshire",
+      "url": "https://www.pv-magazine.com/2026/12/24/uk-government-approves-381-mw-solar-plant-with-storage-in-lincolnshire/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "Recurrent Energy and Windel Energy secure development consent order for large co-located site. Approval brings total pipeline solar capacity of Nationally Significant Infrastructure Projects in Lincolnshire to more than 3.6 GW. The post UK government approves 381 MW solar plant with storage in Lincolnshire appeared…",
+      "zh": {
+        "title": [
+          "UK government approves 381 MW solar plant with storage in Lincolnshire",
+          "英国政府批准381兆瓦的太阳能厂,在林肯郡储存"
+        ],
+        "summary": [
+          "Recurrent Energy and Windel Energy secure development consent order for large co-located site. Approval brings total pipeline solar capacity of Nationally Significant Infrastructure Projects in Lincolnshire to more than 3.6 GW. The post UK government approves 381 MW solar plant with storage in Lincolnshire appeared…",
+          "核准后,林肯郡国家重要基础设施项目的总输油管太阳能能力超过3.6千兆瓦。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-24T08:34:14.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/we-came-up-with-the-recipe-for-the-perfect-solar-panel-in-ireland/",
+      "source": "pv magazine",
+      "title": "‘We came up with the recipe for the perfect solar panel in Ireland’",
+      "url": "https://www.pv-magazine.com/2026/12/24/we-came-up-with-the-recipe-for-the-perfect-solar-panel-in-ireland/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Irish solar installer Activ8 Solar Energies has developed its own bifacial n-type TOPCon solar panel series, with power outputs of 450 W to 470 W and efficiencies of up to 23.5%. The company has secured production slots in China for the next two years. The post ‘We came up with the recipe for the perfect solar panel…",
+      "zh": {
+        "title": [
+          "‘We came up with the recipe for the perfect solar panel in Ireland’",
+          "\"我们想出了爱尔兰完美太阳能电池板的配方 \""
+        ],
+        "summary": [
+          "Irish solar installer Activ8 Solar Energies has developed its own bifacial n-type TOPCon solar panel series, with power outputs of 450 W to 470 W and efficiencies of up to 23.5%. The company has secured production slots in China for the next two years. The post ‘We came up with the recipe for the perfect solar panel…",
+          "爱尔兰太阳能装置Activator Activa8 Solar Energies开发了它自己的双纤维N型TOPCon太阳能电池板系列,其发电量为450瓦至470瓦,效率高达23.5%。 该公司已经确保了未来两年在中国的生产位置。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-24T10:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/avalon-revives-130-mw-green-hydrogen-project-in-spain/",
+      "source": "pv magazine",
+      "title": "Avalon revives 130 MW green hydrogen project in Spain",
+      "url": "https://www.pv-magazine.com/2026/12/24/avalon-revives-130-mw-green-hydrogen-project-in-spain/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Avalon has revised plans for its Jaulón project in Cádiz, Spain, retaining 130 MW of electrolyzer capacity while increasing nominal solar capacity to 167.7 MW and adding a 916.76 MWh battery energy storage system (BESS). The post Avalon revives 130 MW green hydrogen project in Spain appeared first on pv magazine Glo…",
+      "zh": {
+        "title": [
+          "Avalon revives 130 MW green hydrogen project in Spain",
+          "阿瓦隆恢复西班牙130兆瓦的绿色氢气项目"
+        ],
+        "summary": [
+          "Avalon has revised plans for its Jaulón project in Cádiz, Spain, retaining 130 MW of electrolyzer capacity while increasing nominal solar capacity to 167.7 MW and adding a 916.76 MWh battery energy storage system (BESS). The post Avalon revives 130 MW green hydrogen project in Spain appeared first on pv magazine Glo…",
+          "Avalon修订了其在西班牙卡迪兹的Jaulón项目的计划,保留了130兆瓦电解器容量,同时将名义太阳能容量提高到167.7兆瓦,并增加了916.76兆瓦电池能源储存系统。"
         ]
       }
     }
   ],
   "derived": {
     "authority": "derived",
-    "items": 44,
+    "items": 45,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 9,
-      "technology": 3,
-      "capital": 5,
+      "policy": 10,
+      "technology": 4,
+      "capital": 4,
       "grid": 27
     },
     "sourceStatus": [
@@ -929,7 +949,7 @@
         "source": "Utility Dive",
         "homepage": "https://www.utilitydive.com/",
         "status": "ok",
-        "items": 4
+        "items": 5
       },
       {
         "source": "pv magazine",
@@ -944,6 +964,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:eb73a96ae826de05b680f49bccf129b29526629191b99c6933d92fa68caf086e",
-  "envelopeChecksum": "sha256:76114e15f43c5084ba30b4fb4b7d68d5985b9220fc6d6fe7a69b5914fbf83b06"
+  "contentChecksum": "sha256:9b9147dee3efecce5a78af09a3d2f71c70f383545814dce5df23e895cf964a4c",
+  "envelopeChecksum": "sha256:98ac1206c27f12dd4745396e8bfb8642c74d122fddbddb8703f78801002ceda0"
 }

@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-23T13:59:37.089Z",
+  "fetchedAt": "2026-12-24T14:02:35.935Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-23T13:38:05.000Z",
+    "to": "2026-12-24T10:30:00.000Z",
     "resolution": "event",
-    "points": 44
+    "points": 45
   },
   "units": {
     "record": "published article metadata"
@@ -30,13 +30,13 @@
   "staleAfterHours": 168,
   "derived": {
     "authority": "derived",
-    "items": 44,
+    "items": 45,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 9,
-      "technology": 3,
-      "capital": 5,
+      "policy": 10,
+      "technology": 4,
+      "capital": 4,
       "grid": 27
     },
     "sourceStatus": [
@@ -56,7 +56,7 @@
         "source": "Utility Dive",
         "homepage": "https://www.utilitydive.com/",
         "status": "ok",
-        "items": 4
+        "items": 5
       },
       {
         "source": "pv magazine",
@@ -70,8 +70,8 @@
   "daily": [],
   "sourceSnapshot": {
     "file": "industry-news.json",
-    "contentChecksum": "sha256:eb73a96ae826de05b680f49bccf129b29526629191b99c6933d92fa68caf086e",
-    "points": 44
+    "contentChecksum": "sha256:9b9147dee3efecce5a78af09a3d2f71c70f383545814dce5df23e895cf964a4c",
+    "points": 45
   },
-  "summaryChecksum": "sha256:8cd5eff1d143ff830b04ceaa13c777f7f752201fcceed26c14490cb57bbc64e4"
+  "summaryChecksum": "sha256:23216de5650cb350728e32f4e47290e3707e705221298d932489084757580500"
 }
