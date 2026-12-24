@@ -7,7 +7,8 @@ export const signed = (v) => (v > 0 ? '+' : '') + format(v);
 // crossover so the two shaded areas never overlap, even at partial coverage.
 export function drawPayoff(el, model, axis, t) {
 	const { mode, values, coverage } = model;
-	const { x, owner, points, pivot } = payoff(mode, values, coverage);
+	const { x, owner, points, pivot } = payoff(mode, values, coverage, model.hedge);
+	const baseline = values.net + (mode === 'guarantee' ? model.hedge.capacity : 0);
 	const width = Math.max(260, Math.round(el.clientWidth));
 	const height = width < 500 ? 226 : 280;
 	const left = 38,
@@ -51,8 +52,8 @@ export function drawPayoff(el, model, axis, t) {
 				`<circle class="kink" cx="${X(pivot)}" cy="${Y(points[1].owner)}" r="3.5"/>`
 			: '';
 	const alt = t(
-		`横轴为${axis}，纵轴为业主所得。当前 ${format(x)} 点对应 ${label} 点，自营为 ${format(values.net)} 点。`,
-		`Horizontal axis shows ${axis}. Owner receipts at ${format(x)} are ${label} points versus ${format(values.net)} unhedged.`,
+		`横轴为${axis}，纵轴为业主所得。当前 ${format(x)} 点对应 ${label} 点，自营为 ${format(baseline)} 点。`,
+		`Horizontal axis shows ${axis}. Owner receipts at ${format(x)} are ${label} points versus ${format(baseline)} unhedged.`,
 	);
 	el.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${alt}">
 		${grid}${fills}
@@ -60,7 +61,7 @@ export function drawPayoff(el, model, axis, t) {
 		<polyline class="position" points="${line('owner')}"/>
 		${pivotMark}
 		${tick(X(x), top, X(x), bottom, 'cursor')}
-		<circle class="site-dot" cx="${X(x)}" cy="${Y(values.net)}" r="4"/>
+		<circle class="site-dot" cx="${X(x)}" cy="${Y(baseline)}" r="4"/>
 		<circle class="owner-dot" cx="${X(x)}" cy="${Y(owner)}" r="5.5"/>
 		<g transform="translate(${cx},${cy})"><rect x="${-labelWidth / 2}" y="-11" rx="4" width="${labelWidth}" height="22"/>
 		<text class="value" text-anchor="middle" y="4.5">${label}</text></g></svg>`;

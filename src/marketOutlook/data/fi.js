@@ -22,6 +22,10 @@ export default {
     "From 2027 to 2029 Fingrid expects average FCR-N procurement to rise by 3 MW, versus 55 MW for upward manual restoration reserve. I expect the extra value to go to batteries that can hold energy for a sustained call and move into trading when reserve bids clear too low.",
     "Fingrid 预计 2027 至 2029 年，FCR-N 平均采购量仅从 128 增至 131 MW，向上手动恢复备用则从 385 增至 440 MW。能留足电量应对持续调用、又能在备用价格偏低时转做电能交易的电站，会拿到更多新增收入。"
   ],
+  "ownerCase": [
+    "Wind forecast errors can create demand for upward reserves, but newly connected industrial loads can also make charging dearer. I would test the floor against fixed costs and reduce the reserve upside if new bids and imports absorb procurement growth even as metered demand rises.",
+    "风电预测偏差会带来向上备用需求，工业负荷接入也可能推高充电成本。我会先看保底收入能否覆盖固定开支。即使用电量上升，若新增报价和进口已满足采购增量，我也会下调备用收益预期。"
+  ],
   "investmentMeaning": [
     "Use the seven-year floor to cover fixed obligations. For the upside, compare hourly reserve awards with what the same energy would have earned in the spot market.",
     "以七年保底覆盖固定支出。逐小时比较备用中标收入和同一份电量在现货市场的收益，决定何时切换品种。"
@@ -132,6 +136,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Each reserve product serves a different need.","不同备用产品满足不同需求。"],
       "status": "proxy",
       "reading": [
         "Finland buys several reserve products with different requirements. The business case depends on which product needs the site’s speed and duration.",
@@ -148,6 +153,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["FCR-N qualification exceeds procurement.","FCR-N 合格规模超过采购需求。"],
       "status": "observed",
       "reading": [
         "About 1,007 MW qualified for FCR-N against average forecast procurement of 128 MW in 2027. A qualified battery still competes for each paid hour.",
@@ -164,6 +170,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["Keep energy available for reserve calls.","为备用调用保留可用电量。"],
       "status": "proxy",
       "reading": [
         "Different reserves require different response speeds and spare energy. Schedule trading and reserve bids against the same state of charge.",
@@ -180,6 +187,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Value awarded hours after fees and wear.","按扣费和损耗后的中标时数计价。"],
       "status": "gap",
       "reading": [
         "Value the site on awarded hours and activation cash after energy losses, trading fees and battery replacement.",
@@ -196,6 +204,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Proposed priority could favour shared sites.","拟议优先规则有利于共用接网。"],
       "status": "proxy",
       "reading": [
         "The proposed priority rules favour smaller and shared-connection batteries. At constrained substations those projects could reach the hourly market first.",
@@ -212,6 +221,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Hourly procurement increases income variability.","逐时采购加大收入波动。"],
       "status": "observed",
       "reading": [
         "Fingrid will use hourly domestic FCR procurement in 2027. The owner’s income will vary with the hours won unless a separate contract provides a floor.",
@@ -228,6 +238,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Hydro can offer the same reserve.","水电可提供同类备用。"],
       "status": "proxy",
       "reading": [
         "Hydro and other qualified resources already offer FCR-N. Cross-border purchases can also meet part of Finland’s reserve requirement.",

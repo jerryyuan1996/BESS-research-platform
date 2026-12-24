@@ -133,7 +133,7 @@ test('Germany receives the shared investor layout and its own overview',async({p
   await expect(page.locator('#investment-options')).not.toContainText('既定下行');
   await expect(page.locator('#bankable .ic-bankable-kpis')).not.toContainText('投资者目标回报');
   await page.locator('.public-story-trigger').click();
-  await expect(page.locator('.public-story-nav button')).toHaveCount(6);
+  await expect(page.locator('.public-story-nav button')).toHaveCount(5);
   await page.locator('.public-story-nav [data-chapter=overview]').click();
   await expect(page.locator('.power-overview')).toHaveAttribute('data-country','de');
   await expect(page.locator('.public-story-nav [data-chapter=judgement]')).toHaveCount(0);

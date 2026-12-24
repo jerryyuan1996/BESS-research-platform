@@ -22,6 +22,10 @@ export default {
     "I expect competition to concentrate at substations where wind often backs up. An operating battery with room to add cells can start earning sooner. The shift to day-ahead reserve auctions by May 2029 will put more income at risk each day and make a ten-year long-duration contract more valuable to lenders.",
     "未来三年，竞争会集中在风电经常送不出去的变电站。已有接入、能直接增加电芯的电站有望更早收款。备用服务最迟在 2029 年 5 月转入日前竞价，收入波动会加大，十年期长时服务合同对融资的价值也会提高。"
   ],
+  "ownerCase": [
+    "An all-island service award can reward a site that absorbs excess wind. As service procurement shifts, I would test whether delivered evening energy and the new auction price still pay for extra duration. Earlier grid reinforcement or cheaper retrofit bids would lower my bid for a new build.",
+    "爱尔兰全岛市场的服务合同可能让消纳过剩风电的站点受益。采购方式改变后，我会用晚间实际交付电量和新拍卖价格复核延长时长的成本。若电网提前扩容，或改造项目以更低价格竞标，我会下调新建项目的出价。"
+  ],
   "investmentMeaning": [
     "Compare the cost of adding duration with the net contract receipts it unlocks. Price capacity awards and reserve dispatch separately for the hours the battery can still offer.",
     "把延长时长的成本与由此获得的合同净回款比较。再按剩余可调度时段，单列容量合同和备用服务收益。"
@@ -132,6 +136,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Location determines wind curtailment avoided.","选址决定可减少多少弃风。"],
       "status": "proxy",
       "reading": [
         "Two sites can offer the same MW and avoid very different amounts of curtailment. The one that can charge behind the binding constraint has the stronger bid.",
@@ -148,6 +153,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["The procurement has a firm size cap.","采购规模设有上限。"],
       "status": "gap",
       "reading": [
         "The approved procurement is capped at 500 MW. Actual competition will depend on which qualifying projects bid for the available contracts.",
@@ -163,6 +169,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["The service requires two-way grid access.","服务要求双向接网。"],
       "status": "observed",
       "reading": [
         "The long-duration service requires at least four hours and a two-way transmission connection. Trading must fit the hours allowed by the contract.",
@@ -178,6 +185,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Check who retains upside above the floor.","核实保底以上收益的分配。"],
       "status": "gap",
       "reading": [
         "Start with the proposed floor and the owner’s share of trading cash. Deduct connection and augmentation costs before pricing the site.",
@@ -193,6 +201,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Approval precedes awards and construction.","获批后还需中标和施工。"],
       "status": "proxy",
       "reading": [
         "Regulatory approval opens the procurement. A project still needs a connection offer, a contract and an achievable operating date.",
@@ -209,6 +218,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Long contracts can bridge tariff changes.","长约能缓冲费率转换。"],
       "status": "observed",
       "reading": [
         "Ten years of service payments can support financing as day-ahead competition replaces the affected reserve tariffs by May 2029.",
@@ -225,6 +235,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Imports and generation also serve peaks.","进口和新增电源也能保供。"],
       "status": "proxy",
       "reading": [
         "New generation and imports can cover peak demand. Flexible loads and grid upgrades also compete with batteries where renewables are constrained.",

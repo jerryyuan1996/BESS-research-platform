@@ -22,6 +22,10 @@ export default {
     "I expect midday prices to rise as more storage absorbs cheap solar output. A co-located battery can start earlier and save construction costs if it can use the existing connection. In a short evening peak it also competes with demand response, which secured 2,068 MW for the first half of 2027 in a separate balancing auction.",
     "我预计新增储能会逐步吸收午间富余光伏，抬高充电价格。能共用现有接入点的光储项目有机会提前投运、节省工程费。短时晚峰还面临需求响应的竞争，单独的平衡服务拍卖已为 2027 年上半年采购 2,068 MW 需求响应。"
   ],
+  "ownerCase": [
+    "Existing solar connections can bring storage online sooner, provided the site can charge at midday and export in the evening. I would discount the extra cells if reservoir levels recover and newly financed batteries start discharging into hours three and four before this site opens.",
+    "光伏电站沿用现有接网设施，有机会更早投运储能，前提是中午能充电、傍晚能送电。若水库蓄水回升，已融资的电池又赶在本站投运前进入晚高峰第三、第四小时，我会下调新增电芯的价值。"
+  ],
   "investmentMeaning": [
     "Value the grid works saved and the energy the battery can shift within the shared export limit. Add grants and awarded capacity payments to the individual site that earns them.",
     "按省下的接网工程费和共用送出上限内实际能搬移的电量给项目定价。补助和容量费分别归到取得批文与中标合同的电站。"
@@ -132,6 +136,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Storage already shifts solar output.","储能已在转移光伏电量。"],
       "status": "proxy",
       "reading": [
         "Spain already shifts renewable energy with storage. The investable need is the surplus left at the node after existing pumped hydro operates.",
@@ -148,6 +153,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Funded batteries chase the same cheap hours.","受资助电池争抢低价时段。"],
       "status": "proxy",
       "reading": [
         "A grant-backed plant competes for the same cheap hours as soon as it starts charging. Watch when projects start drawing power and how many retain their grants.",
@@ -164,6 +170,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["Reserve power for delivery obligations.","为交付义务预留功率。"],
       "status": "proxy",
       "reading": [
         "Capacity commitments use the same power and energy as trading. Co-located batteries must also secure usable charging rights.",
@@ -180,6 +187,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Charging costs determine retained margin.","充电成本决定可留存利润。"],
       "status": "gap",
       "reading": [
         "Work from the site’s charging price, losses, grid costs and replacements. Add only the grant the project can retain under its terms.",
@@ -196,6 +204,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Track actual starts after grant awards.","跟踪获补助后的实际投运。"],
       "status": "observed",
       "reading": [
         "Two beneficiaries withdrew and three reserve projects moved up. Use each project’s delivery schedule within the 2029 completion deadline.",
@@ -211,6 +220,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Contracted availability earns the bid price.","按中标报价支付可用容量费。"],
       "status": "observed",
       "reading": [
         "The mainland mechanism pays for awarded availability at the bid price. Underwrite the accredited MW, delivery obligations and compatibility with grants.",
@@ -227,6 +237,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Flexible demand competes for short calls.","灵活负荷可替代短时调用。"],
       "status": "observed",
       "reading": [
         "Demand response can cover calls of up to two hours in its own auction. Longer evening peaks leave more room for a four-hour battery to earn after that response ends.",

@@ -53,7 +53,7 @@ for(const slug of ['italy','finland','romania','great-britain']){
       await expect(risk).not.toContainText(/\d|[%％]|IRR|DSCR|probab|概率/i);
       await expect(risk.locator('details,table,svg,input')).toHaveCount(0);
       await expect(page.locator('#decision,#revenue,.ix-cumulative-equity,[data-risk-chart]')).toHaveCount(0);
-      await expect(page.locator('.ix-construction-cash')).not.toHaveAttribute('open','');
+      await expect(page.locator('.ix-construction-cash, .ix-later-cash')).toHaveCount(0);
       await expect(page.locator('#execution .ix-steps>li')).toHaveCount(6);
       await expect(page.locator('#execution .ix-execution-layout')).toBeVisible();
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
@@ -131,11 +131,9 @@ test('traceable calls cover every comparison case and matrix targets follow the 
   await expect(page.locator('[data-market-row=fi] .ix-call-qualifier')).toHaveText(' · clears target');
   await expect(page.locator('.ix-legend')).not.toContainText('capex');
   await expect(page.locator('.ix-point[data-market=ca_on] .ix-point-label')).not.toHaveText('CA_ON');
-  for(const basis of ['All-equity','Levered']){
-    await page.getByRole('button',{name:basis,exact:true}).click();
-    const dots=await page.locator('.ix-point').evaluateAll(nodes=>nodes.map(n=>({met:n.dataset.meetsTarget,fill:getComputedStyle(n.querySelector('circle')).fill,r:n.querySelector('circle').getAttribute('r')})));
-    expect(new Set(dots.map(d=>d.r)).size).toBe(1);
-    expect(dots.filter(d=>d.met==='false').every(d=>d.fill==='rgb(255, 254, 250)')).toBe(true);
+  {
+    const ratios=await page.locator('.ix-point').evaluateAll(nodes=>nodes.map(n=>n.querySelector('.ix-point-dot').r.baseVal.value**2/Number(n.dataset.peakUsdM)));
+    expect(Math.max(...ratios)).toBeCloseTo(Math.min(...ratios),4);
     const point=page.locator('.ix-point[data-market=jp_tokyo]');
     await point.focus();await page.keyboard.press('Enter');
     await expect(point).toHaveAttribute('aria-pressed','true');

@@ -9,20 +9,18 @@ const titles = {
 	overview: ['Grid geography and system foundations', '电网地理与系统基础'],
 	system: ['Engineering, constraints and detailed evidence', '工程路径、约束与详细依据'],
 	mechanism: ['Contract terms, payment charts and detailed evidence', '合同条款、付费图解与详细依据'],
-	investment: ['Reference investment case and downside', '参考投资方案与下行情景'],
+	research: ['Reference investment case and downside', '参考投资方案与下行情景'],
 };
 
 export function integrateChapter(node, chapter, ctx) {
-	if (chapter === 'investment') node.append(ctx.currentCase());
 	if (chapter === 'research') {
 		node.append(h('h4', {}, L(['Full market research in context', '完整市场研究背景'])), ctx.researchSummary());
-		return;
 	}
 	if (!titles[chapter] || !ctx.hasMaterials) return;
 	const host = h('div', { class: 'unified-material-body' }),
 		panel = h(
 			'details',
-			{ class: 'unified-material', ...(chapter === 'investment' ? { open: '' } : {}) },
+			{ class: 'unified-material' },
 			h('summary', {}, L(titles[chapter])),
 			host,
 		);
@@ -57,7 +55,6 @@ export function integrateChapter(node, chapter, ctx) {
 					h('summary', {}, title),
 					shot,
 				);
-				if (chapter === 'investment' && shot.dataset.originalChapter === 'opening') detail.open = true;
 				return detail;
 			});
 			// Retain pack-level classes for the market's original chart styles.
@@ -67,8 +64,8 @@ export function integrateChapter(node, chapter, ctx) {
 					'p',
 					{ class: 'unified-case-scope' },
 					L([
-						'Reference case · infrastructure-fund perspective. Original assumptions apply. See Decision for the selected project.',
-						'基础设施基金视角的参考案例沿用原始假设。当前方案请看“投资判断”。',
+						'Reference case · infrastructure-fund perspective. Original assumptions apply. The market page shows your selected project.',
+						'基础设施基金视角的参考案例沿用原始假设。当前方案请见市场主页。',
 					]),
 				),
 				...details,
@@ -99,12 +96,4 @@ export function integrateChapter(node, chapter, ctx) {
 		panel.open = true;
 		await fill();
 	};
-}
-
-export function renderChapter(data, id) {
-	return h(
-		'article',
-		{ class: 'public-chapter unified-investment', 'data-chapter': id },
-		h('h3', { tabindex: -1 }, L(['Do the contract and grid rights support the return?', '合同和并网条件能否支撑预期回报？'])),
-	);
 }

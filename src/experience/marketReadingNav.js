@@ -47,6 +47,7 @@ export function mountMarketReadingNav(root, chapters) {
 	const jump = (target) => {
 		close();
 		if (target.tagName === 'DETAILS') target.open = true;
+		if (target.matches('.market-revenue-chapter')) target=target.querySelector('.market-revenue-body');
 		const fold = target.querySelector?.(':scope > [data-reading-fold]');
 		if (fold) fold.open = true;
 		const selected = target.querySelector('.ic-play-option[aria-pressed="true"]');
@@ -145,7 +146,10 @@ export function mountMarketReadingNav(root, chapters) {
 		const offset = compact ? Math.max(112, toggle.offsetHeight + 32) : 100;
 		let active = targets[0];
 		for (const item of targets) {
-			if (item.node.getBoundingClientRect().top <= offset) active = item;
+			const node = item.node;
+			if(node.matches('.market-revenue-chapter')){
+				if(node.open && node.querySelector('.market-revenue-body').getBoundingClientRect().top <= offset+24) active=item;
+			} else if (node.getBoundingClientRect().top <= offset) active = item;
 		}
 		// Reaching the end of a short final section still identifies that section.
 		if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) active = targets.at(-1);
@@ -166,7 +170,19 @@ export function mountMarketReadingNav(root, chapters) {
 	function schedule() {
 		if (!destroyed && frame === null) frame = requestAnimationFrame(update);
 	}
+	function restoreRevenue() {
+		if (!root.isConnected) return;
+		const hash = window.location.hash;
+		const selected=hash && [...root.querySelectorAll('.market-revenue-chapter')].find(node=>'#'+node.id===hash);
+		if(selected) jump(selected);
+		else if (hash==='#revenue-drivers'||!hash) {
+			root.querySelectorAll('.market-revenue-chapter[open]').forEach(node=>{node.open=false});
+			if(hash) root.querySelector(hash)?.scrollIntoView({block:'start'});
+		}
+	}
+	window.addEventListener('hashchange',restoreRevenue);
 	function destroy() {
+		window.removeEventListener('hashchange',restoreRevenue);
 		destroyed = true;
 		if (frame !== null) cancelAnimationFrame(frame);
 		window.removeEventListener('scroll', schedule);

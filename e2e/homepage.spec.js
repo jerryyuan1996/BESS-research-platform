@@ -58,8 +58,10 @@ test('the atlas loads on demand and the seven questions remain available in mark
   const kyushu = await loadMarketOutlook('jp_kyushu');
   await expect(page.locator('.outlook-meta time')).toHaveAttribute('datetime', kyushu.asOf);
   await expect(page.locator('.outlook-summary')).toHaveText(kyushu.summary[0]);
-  await expect(page.locator('.outlook-demand p')).toHaveText(kyushu.demandOutlook[0]);
-  await expect(page.locator('#overview .outlook-finding dd')).toHaveText(kyushu.logics.map(logic=>logic.reading[0]));
+  await expect(page.locator('.outlook-demand p:first-of-type')).toHaveText(kyushu.demandOutlook[0]);
+  await expect(page.locator('#overview .outlook-finding strong')).toHaveText(kyushu.logics.map(logic=>logic.takeaway[0]));
+  await expect(page.locator('.outlook-owner')).toHaveText(kyushu.ownerCase[0]);
+  await expect(page.locator('.outlook-watch summary')).toHaveText(kyushu.watch.map(w=>w.indicator[0]));
   await page.getByRole('link', { name: 'Jump to the seven conclusions ↓' }).click();
   const findingsTitle = page.locator('#investment-conclusions > h3');
   await expect(findingsTitle).toBeInViewport();

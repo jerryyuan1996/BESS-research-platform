@@ -14,9 +14,8 @@ export function publicChapters(id, historyOnly = false) {
 		CHAPTERS[1],
 		['system', ['How storage creates value', '储能如何创造价值']],
 		['mechanism', ['How revenue becomes cash', '收入如何兑现']],
-		CHAPTERS[5],
 		CHAPTERS[6],
 	];
 }
 // Old storage links remain readable after the duplicated equipment chapter retires.
-export const resolvePublicChapter = (market, chapter) => (chapter === 'storage' ? 'system' : chapter);
+export const resolvePublicChapter = (market, chapter) => (chapter === 'storage' ? 'system' : chapter === 'investment' ? 'research' : chapter);

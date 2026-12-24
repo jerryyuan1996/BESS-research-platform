@@ -1,7 +1,6 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { deliveryTimeline, T_ZERO } from './delivery.js';
-import { monthlyCashChart } from './monthlyCashUI.js';
 import { deliveryRoadmap, deliverySteps, timetableComparison } from './deliveryRoadmap.js';
 import { strategyById } from '../comparison/strategies.js';
 const time=months=>'T+'+Number(months.toFixed(1))+L(['m','月']);
@@ -33,11 +32,6 @@ export function executionTimelines(comparison,row,investor,{small=null}={}){
     const timelines=new Map(paths.map(p=>[p.id,deliveryTimeline(p.reference,investor,row.id,{route:'hold'})]));
     const t=timelines.get(path.id);
     const select=id=>{selected=id;selectedPlans.set(key,selected);draw(true);};
-    const laterFrom=Math.floor(Math.max(t.codMonths+12,t.qualifiedMonths))+1;
-    const later=t.laterCash.length?h('details',{class:'ix-details ix-later-cash','data-plan':path.id},
-      h('summary',{},L(['Later operating and exit cash flows','后续经营及退出现金流'])),
-      h('p',{class:'ix-caption'},L(['Same selected plan and all-equity hold basis. The cumulative line retains the original closing cash balance.','沿用当前方案及全股权长持口径；累计线延续从交割开始的现金余额。'])),
-      monthlyCashChart(t,{from:laterFrom,plan:path.id})):null;
     const firstCash=Math.max(t.codMonths+12,t.qualifiedMonths);
     const basis=L([path.reference.input.annual.length+'-year all-equity hold',path.reference.input.annual.length+'年全股权长持']);
     /* One plan: its key dates. Several: one timetable whose lanes choose the plan. */
@@ -56,10 +50,8 @@ export function executionTimelines(comparison,row,investor,{small=null}={}){
       ...overview,
       deliveryRoadmap(t,path.id),
       h('div',{class:'ix-execution-layout','data-plan':path.id},
-        deliverySteps(t),
-        h('aside',{class:'ix-execution-cash'},h('details',{class:'ix-details ix-construction-cash'},
-          h('summary',{},L(['Monthly construction and operating cash detail','建设及运营期逐月现金明细'])),monthlyCashChart(t,{plan:path.id})))),
-      ...[later].filter(Boolean),h('p',{class:'ix-caption'},L(t.targetBasis)));
+        deliverySteps(t)),
+      h('p',{class:'ix-caption'},L(t.targetBasis)));
     if(focus)wrapper.querySelector('.ix-timetable-plan[data-plan="'+selected+'"]')?.focus({preventScroll:true});
   }
   draw();return wrapper;

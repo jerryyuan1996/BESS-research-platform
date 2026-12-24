@@ -22,6 +22,10 @@ export default {
     "About 7.77 GW entered the priority list for up to 4.7 GW of connection offers. I expect new entrants to depress the most popular evening prices. A battery that consistently outperforms its settlement group and retains support after a sale should fetch a premium.",
     "约 7.77 GW 的项目进入排序名单，运营方最多发出 4.7 GW 接网条件。我预计新站投产会先压低大家都在放电的晚峰价格。交易表现能持续跑赢同组基准、出售后又能保留支持资格的电站，将获得收购溢价。"
   ],
+  "ownerCase": [
+    "Cheap solar charging helps if the site can sell through the evening ramp. I would check the third and fourth hours as imports and nearby batteries increase, then reconcile the award’s annual adjustment once. Repeated repayments that absorb the extra trading margin would erase the acquisition premium.",
+    "低价光伏电量要到晚高峰卖得出去才有价值。随着进口和周边电池增加，我会核对第三、第四小时的实际收入，再按中标批次计入一次年度结算调整。若连续退款抵消了新增交易利润，收购溢价也就消失了。"
+  ],
   "investmentMeaning": [
     "Start the support clock on the licence date. Add the net annual adjustment once to actual market receipts and subtract any historic repayment still outstanding.",
     "从运营许可签发日计算剩余支持年限。把年度补差或返还计入电站实际市场净收入，再扣除交割时尚未结清的往年欠款。"
@@ -112,6 +116,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Batteries are already shifting energy.","电池已在移峰。"],
       "status": "proxy",
       "reading": [
         "The system already shifts electricity through batteries. Check how often local midday surplus coincides with charging access and an evening opportunity on the same day.",
@@ -128,6 +133,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Ranked projects exceed the grid limit.","入围规模超过接网限额。"],
       "status": "observed",
       "reading": [
         "Ranked MW equal 1.65 times the connection ceiling. Track offers, financing and first dispatch separately before counting a competitor.",
@@ -144,6 +150,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["The grant per unit of energy stays flat.","单位电量补助不变。"],
       "status": "observed",
       "reading": [
         "At minimum duration the grant stays at €50/kWh. The extra two hours earn their keep through dispatch and net annual settlement.",
@@ -160,6 +167,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Reconcile the annual adjustment once.","年度结算调整只计一次。"],
       "status": "gap",
       "reading": [
         "Start with the plant’s own net market cash. Include the signed settlement once, deduct outstanding refunds and reserve for battery replacement. A group average cannot substitute for the plant’s bank statements.",
@@ -176,6 +184,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Other sites can connect during construction.","施工期间对手可能率先并网。"],
       "status": "proxy",
       "reading": [
         "Large volumes could reach the grid while a new battery is being built. Compare a delayed opening with the dates rivals can first bid for reserves.",
@@ -192,6 +201,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Support starts when the licence is issued.","支持期从取得许可起算。"],
       "status": "gap",
       "reading": [
         "The ten-year support clock starts at licensing. A buyer who takes over two years later is buying the remaining eight years, adjusted for any repayments.",
@@ -208,6 +218,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Pumped storage also absorbs midday power.","抽蓄也能吸收午间电量。"],
       "status": "proxy",
       "reading": [
         "Pumped storage could also absorb midday output. Compare the planned 680 MW of generation at Amfilochia against the battery’s delivery date, location and discharge hours.",

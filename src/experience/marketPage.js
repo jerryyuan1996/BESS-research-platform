@@ -1,11 +1,10 @@
 import { loadInvestmentSummary } from '../opportunities/summaryData.js';
 import { HOME_BRIEFING } from '../briefing/homeData.js';
-import { currentThesis, marginText } from './decision.js';
+import { marginText } from './decision.js';
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { app } from '../app/state.js';
 import { marketLesson } from '../storage/entry.js';
-import { fundAction } from './fundReading.js';
 import { fundJudgement } from './fundJudgement.js';
 import { capitalPanel } from './fundCapital.js';
 import { markets } from '../markets/registry.js';
@@ -19,7 +18,7 @@ import { storyFor, publicReadingFor } from './story/registry.js';
 import { researchPlaced } from './researchPlaced.js';
 import { mountMarketReadingNav } from './marketReadingNav.js';
 import './story/public/overview.css';
-import { bankableInvestmentCase, investmentCaseIdentity, investmentDecisionMetrics } from './investmentCase.js';
+import { bankableInvestmentCase } from './investmentCase.js';
 import './investmentCase.css';
 import './caseReview.css';
 import './riskCharts.css';
@@ -322,26 +321,6 @@ export function createMarketRenderer(ui) {
 						openResearch,
 						researchUrl: `${caseUrl(row)}#sources`,
 						hasMaterials: Boolean(storyFor(mf.id)),
-						currentCase: () =>
-							h(
-								'section',
-								{ class: 'unified-current-case' },
-								eyebrow(['YOUR SELECTED INVESTMENT CASE', '您选定的投资方案']),
-								tag(row),
-								investmentCaseIdentity(row),
-								row.investment && row.econ.priced !== false
-									? investmentDecisionMetrics(row, marginText(row))
-									: h(
-											'p',
-											{},
-											L([
-												'Return remains unpriced until the commercial terms are verified.',
-												'商业条款核验前，回报保持未定价。',
-											]),
-										),
-								h('p', {}, L(currentThesis(row))),
-								h('p', {}, L(fundAction(row))),
-							),
 						researchSummary: () => {
 							const host = h('div', { class: 'unified-research-summary' });
 							import('./researchSummary.js').then((module) => {
@@ -441,7 +420,7 @@ export function createMarketRenderer(ui) {
 					opportunityHost.replaceChildren(revenue);
 					opportunityHost.setAttribute('aria-busy', 'false');
 					if (location.hash === '#revenue-drivers') revenue.scrollIntoView({ block: 'start' });
-					if (initialRevenue) revenue.querySelector('[open]')?.scrollIntoView();
+
 					const screen = module.specialOpportunityScreen(row, investor);
 					// Only a priced like-for-like advantage earns a second route and timetable.
 					const small = screen.small?.valid ? module.smallRoutePanel(row, investor, screen) : null;

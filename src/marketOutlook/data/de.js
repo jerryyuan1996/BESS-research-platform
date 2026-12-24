@@ -22,6 +22,10 @@ export default {
     "I expect midday spreads to compress as more batteries enter service together. A site that can charge at full power today can earn before that happens. From 2029 even a lightly used grid connection carries a cost for projects paying the capacity charge. That will widen the gap between protected sites and late entrants.",
     "未来三年，同批电池投产会压缩午间充电、傍晚放电的利润。现在就能满功率充电的站点，会先赚到这段价差。到了 2029 年，适用新网费的项目即使很少充电，也要为约定取电容量付费。受保护项目与晚入场项目的利润差距会进一步扩大。"
   ],
+  "ownerCase": [
+    "A firm import right lets the battery charge into solar surpluses. Its value falls if network charges consume the evening margin or new sites erode intraday prices. I would value any tariff protection only once the operator confirms eligibility, then retest the spread as competing MW connect.",
+    "确定的取电权让电池能在光伏富余时充电。若网费吃掉晚间利润，或新电站挤压日内价差，这项权利就会贬值。我会等电网运营商确认适用资格后再计入费率优惠，并在同区新项目送电后重算价差。"
+  ],
   "investmentMeaning": [
     "Value early trading months and avoided network charges separately. Tie any premium for protection to binding investment commitments and confirmation from the grid operator.",
     "把提前投运多赚的交易收入与过渡保护节省的网费分开估值。按有约束力的投资承诺和电网运营商确认的适用期限给保护条款定价。"
@@ -133,6 +137,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Wind and solar create shifting opportunities.","风光波动创造移峰机会。"],
       "status": "proxy",
       "reading": [
         "Variable wind and solar output creates opportunities to shift power between hours. The value depends on the spreads left at the site.",
@@ -149,6 +154,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Long-duration bids exceed procurement.","长时容量竞标超过需求。"],
       "status": "observed",
       "reading": [
         "Offers in the long-duration capacity auction exceeded procurement. Frequency services and energy trading each face a different pool of competitors.",
@@ -164,6 +170,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["New batteries can erode intraday margins.","新增电池挤压日内利润。"],
       "status": "proxy",
       "reading": [
         "In a replay of 2025 trading, adding 20 GW of two-hour batteries cut the average daily maximum 15-minute spread from €130 to €53/MWh. Achievable revenue also depends on charging and dispatch.",
@@ -179,6 +186,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Import capacity can determine the grid bill.","取电容量可能决定网费。"],
       "status": "gap",
       "reading": [
         "AgNes ties charges for grid-only storage outside the exemption to contracted withdrawal capacity. Unused MW will therefore weigh on returns from 2029.",
@@ -196,6 +204,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Multiple offers can describe one project.","多份要约可能对应同一项目。"],
       "status": "proxy",
       "reading": [
         "Connection offers can include several applications for the same project. Signed agreements, construction and energisation give a better picture of when rivals arrive.",
@@ -211,6 +220,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Awards pay on accredited MW.","按中标认可功率计费。"],
       "status": "proxy",
       "reading": [
         "Long-duration capacity contracts pay on accredited MW. Revenue depends on the site’s qualification, awarded terms and performance obligations.",
@@ -226,6 +236,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Pumped hydro also shifts energy.","抽蓄也能移峰。"],
       "status": "proxy",
       "reading": [
         "Pumped hydro can shift energy and conventional plants can supply firm capacity. Compare alternatives at the same duration and availability.",

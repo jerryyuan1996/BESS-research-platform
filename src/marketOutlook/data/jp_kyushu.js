@@ -22,6 +22,10 @@ export default {
     "The new link to western Honshu targets 2039. Through 2029 I expect competition for midday energy to come first from batteries connecting to the existing grid. Sites able to charge across successive cheap half-hours and export at dusk should earn the most before those spreads narrow.",
     "九州至本州西部的新联络线计划 2039 年投运。未来三年，最先分走午间富余电量的将是陆续并网的电池。能连续抓住多个低价半小时、傍晚又能足额送电的站点，最有机会在价差收窄前赚到这轮收益。"
   ],
+  "ownerCase": [
+    "Spring solar can supply cheap energy until more batteries compete for the same hours. I would compare connected MW with usable low-price intervals and the evening exports that follow. If cheap hours expand faster, a later start deserves a smaller discount.",
+    "春季光伏能提供低价电量，更多电池也会争抢同一时段。我会对比已接网功率、可利用的低价时段和随后晚间的送电量。若低价时段增加得更快，我会缩小对较晚投运项目的折价。"
+  ],
   "investmentMeaning": [
     "Match actual charging on curtailed days with the evening sale. Value the share left after refunds and the cost of maintaining six-hour delivery through year 20.",
     "把限发日实际充入的电量与当天晚峰售电逐笔配对。扣除合同返还和维持第 20 年六小时履约的成本，再给收购定价。"
@@ -148,6 +152,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Daytime curtailment creates cheap energy.","日间限发带来低价电量。"],
       "status": "observed",
       "reading": [
         "Frequent daytime curtailment creates energy to shift. The evening sales window determines how much is worth storing.",
@@ -163,6 +168,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Applications far exceed connected MW.","申请量远超已接网规模。"],
       "status": "proxy",
       "reading": [
         "The 9.12 GW application pool dwarfs the 351 MW connected in October. Actual starts at nearby substations will show how fast cheap charging disappears.",
@@ -178,6 +184,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["The site must be able to charge during surplus.","富余时段站点必须能充电。"],
       "status": "proxy",
       "reading": [
         "A regional surplus pays only when the site can charge. Apply the site limit to half-hourly Kyushu prices and reserve commitments.",
@@ -195,6 +202,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Actual exports matter more than queue size.","实际送电比排队规模更重要。"],
       "status": "gap",
       "reading": [
         "The connection queue says little about site value. Price grid works, degradation and fees against the trading revenue the owner retains.",
@@ -211,6 +219,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Batteries can arrive before the next link.","电池可能早于新联络线投运。"],
       "status": "proxy",
       "reading": [
         "New batteries can enter years before the next interconnector. Projects already charging during curtailment have the head start.",
@@ -227,6 +236,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Refunds reduce retained trading cash.","收益返还减少交易净收入。"],
       "status": "observed",
       "reading": [
         "An awarded long-term decarbonisation contract requires the return of roughly 90% of eligible net earnings from other markets.",
@@ -244,6 +254,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Exports and pumping absorb some surplus.","外送和抽蓄也消纳富余电量。"],
       "status": "proxy",
       "reading": [
         "Pumped hydro and exports already absorb part of Kyushu’s surplus. Check how much room each has in the same curtailed hours.",

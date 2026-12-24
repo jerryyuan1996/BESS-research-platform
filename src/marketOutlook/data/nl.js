@@ -22,6 +22,10 @@ export default {
     "I expect the greatest discounts where the grid operator curtails access during the top 10% of gross-margin hours. A tenant who absorbs that loss and pays peak charges protects the owner twice. Those clauses will matter more as competing batteries crowd the same profitable hours.",
     "我预计折价最大的站点，是电网限用时间与毛利最高的 10% 时段高度重合的站点。若租约规定限用时照付租金、峰值网费也由承租方承担，业主就能同时保住收入、控制成本。接入同一片电网的电池越多，这两条约定越值钱。"
   ],
+  "ownerCase": [
+    "A smaller or time-limited connection can save more in network charges than it costs in lost trades. I would replay the blocked hours against the best charging windows and the rent deductions. If restrictions keep missing the most profitable hours, I would accept a smaller discount on the site.",
+    "缩小接网容量或接受限时接网，节省的网费可能超过损失的交易利润。我会把受限时段和最有价值的充电窗口逐一对照，再核对租金扣减。若受限时段持续避开高收益时段，我会缩小估值折价。"
+  ],
   "investmentMeaning": [
     "Compare seven and ten years of rent after deductions. In both cases price the network bill the owner inherits when the lease expires.",
     "把七年和十年租约逐年扣款后的租金放在一起比较。两种方案都要扣除租约到期后重新由业主承担的网费。"
@@ -111,6 +115,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["The direction of a grid call matters.","调用方向决定站点价值。"],
       "status": "proxy",
       "reading": [
         "Check when and in which direction the grid operator calls for flexibility at the station. Regional congestion alone cannot show whether a battery can help.",
@@ -126,6 +131,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Large battery capacity is growing quickly.","大型电池规模快速增长。"],
       "status": "proxy",
       "reading": [
         "Installed large-battery MW more than doubled in 2025. Count competing sites only where they can answer the same local call.",
@@ -142,6 +148,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["Restricted hours can erase the best trades.","受限时段可能覆盖最优交易。"],
       "status": "observed",
       "reading": [
         "At 85% guaranteed access, up to 1,314 hours in a normal year lie outside the guarantee. Match those hours against the most profitable trades before valuing the connection.",
@@ -158,6 +165,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Replay the network bill at the site voltage.","按接入电压重算网费。"],
       "status": "gap",
       "reading": [
         "Rebuild the bill at the correct voltage and replay dispatch with grid limits. If the lessee bears lost trading gains, deduct only contractual rent penalties from the owner’s cash.",
@@ -174,6 +182,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Compare grid works with rival start dates.","比较扩网和对手投产时间。"],
       "status": "proxy",
       "reading": [
         "Compare the planned Meeden opening with the grid works serving each candidate site. If new connections arrive first, retest local demand for flexibility.",
@@ -190,6 +199,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Allocate peak costs and penalties in the lease.","在租约中明确峰值费用和扣罚。"],
       "status": "gap",
       "reading": [
         "A lease is worth more when the tenant pays peak charges and network restrictions are exempt from availability penalties. Compare that protection with the extra rent on offer.",
@@ -207,6 +217,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Flexible demand can avoid a grid upgrade.","灵活负荷也能减少扩网需求。"],
       "status": "proxy",
       "reading": [
         "Compare storage with flexible demand or a substation upgrade for the same location, direction and delivery hours. A cheaper alternative must be ready when the constraint binds.",

@@ -34,7 +34,7 @@ test('one matrix switches views with correct country scopes, units, filtering an
  await expect(atlas.locator('[data-atlas-country=it] .atlas-storage')).toContainText('暂无核验值');
  await expect(atlas.locator('[data-battery-id=us-energy]')).toContainText('73.9');
  await page.locator('[data-region=apac]').click();await expect(atlas.locator('[data-atlas-country]')).toHaveCount(2);
- await page.locator('[data-matrix-view=irr]').click();await expect(atlas).toHaveCount(0);await expect(page.locator('.ix-matrix-svg')).toBeVisible();await expect(page.locator('.ix-basis-switch')).toBeVisible();
+ await page.locator('[data-matrix-view=irr]').click();await expect(atlas).toHaveCount(0);await expect(page.locator('.ix-matrix-svg')).toBeVisible();await expect(page.locator('.ix-basis-switch')).toHaveCount(0);
  await page.locator('[data-matrix-view=overview]').click();await expect(atlas).toHaveAttribute('data-unit','gwh');
  await page.reload();await expect(atlas.locator('[data-atlas-country]')).toHaveCount(2);
  await page.locator('input[type=search]').fill('xyz');await expect(page.locator('.ix-empty')).toBeVisible();
@@ -45,7 +45,7 @@ test('Italy logic follows physical constraints, revenue rights, reduced motion a
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto(`/markets/italy?view=story&chapter=storage&shot=public-zh-${PUBLIC_VERSION.replace('.','-')}-storage`);
  const dialog=page.locator('.public-story-dialog'),logic=dialog.locator('.market-logic');
- await expect(logic).toHaveAttribute('data-chapter','system');await expect(dialog.locator('.public-story-nav button')).toHaveCount(6);
+ await expect(logic).toHaveAttribute('data-chapter','system');await expect(dialog.locator('.public-story-nav button')).toHaveCount(5);
  await expect(dialog.locator('.public-story-nav [data-chapter=storage]')).toHaveCount(0);
  await logic.locator('[data-logic-step="1"]').click();await expect(logic.locator('.il-illustration')).toHaveAttribute('data-flow','charging');
  await logic.locator('[data-logic-step="2"]').click();await expect(logic.locator('.il-illustration')).toHaveAttribute('data-flow','discharging');

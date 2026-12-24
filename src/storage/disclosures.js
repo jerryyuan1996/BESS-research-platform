@@ -200,6 +200,16 @@ export const disclosures = [
 			'福冈县芦屋蓄电所为 50 MW / 201 MWh。东京燃气以固定费用换取二十年运营权。',
 		],
 	},
+	{
+		market: 'pl',
+		mode: 'guarantee',
+		parties: 'Jodłowa · OX2 × BKW × Capalo AI',
+		year: 2026,
+		url: 'https://www.ox2.com/newsroom/press-releases-news/2026/ox2-signs-offtake-and-optimisation-agreements-with-swiss-utility-bkw-and-capalo-ai-for-410-mwh-battery-energy-storage-in-poland/',
+		fact: [
+			'OX2 owns the 100 MW / 410 MWh battery. BKW provides a seven-year minimum revenue guarantee from commissioning, planned for 2028. Capalo AI optimises and trades the asset. The strike, reference, capacity treatment and fees are undisclosed.',
+			'OX2 持有这座 100 MW / 410 MWh 电站。BKW 自投运起提供七年收入保底，预计 2028 年投运。Capalo AI 负责优化与交易。保底金额、结算基准、容量费归属和费用均未披露。',
+		],
+	},
 ];
-
 export const casesFor = (market) => disclosures.filter((item) => item.market === market);

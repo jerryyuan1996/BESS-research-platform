@@ -22,6 +22,10 @@ export default {
     "I expect steady data centre demand to absorb cheap daytime power in Inzai as new substations enter service. Maintaining six hours through year 20 matters more than chasing a brief spike. In the week to 23 December the median daily range rose 35.5%. The median spread for consecutive buy and sell blocks rose 6.8% at six hours but fell 17.3% at nine hours.",
     "随着印西变电站扩建、数据中心分批接电，稳定的日间负荷会先吸收午间低价电。截至 12 月 23 日的一周，东京日内高低差中位数环比扩大 35.5%。按同日连续先充后放测算，六小时价差中位数仅增 6.8%，九小时反而收窄 17.3%。短时尖峰给长时电池带来的增收有限。"
   ],
+  "ownerCase": [
+    "New demand may push up midday prices as well as the evening peak. I would compare metered load with six- and nine-hour margins after contractual refunds. A higher bid needs sustained evening gains while recharge hours remain cheap.",
+    "新增用电会推高晚高峰价格，也可能先抬升午间电价。我会对照实测负荷，比较扣除合同返还后的六小时和九小时利润。只有晚间收益持续增长、补电仍然便宜，我才会提高出价。"
+  ],
   "investmentMeaning": [
     "The nine-hour design preserves a six-hour obligation through year 20 without augmentation. Value the low-cost hours available to recharge and the trading cash retained after the contractual refund.",
     "九小时装机是为了让电站在不补容的情况下，到第 20 年仍能履行六小时义务。收购价取决于能用多少低价电补足电量，以及合同返还后还剩多少交易收入。"
@@ -147,6 +151,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Low-demand days already see curtailment.","低负荷日已出现限发。"],
       "status": "proxy",
       "reading": [
         "Tokyo already curtails renewables on some low-demand days. The value of storing that power depends on evening use near the site.",
@@ -163,6 +168,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Local awards face national price caps.","本地中标受全国限价约束。"],
       "status": "proxy",
       "reading": [
         "Tokyo reserve revenues depend on local awards under national price caps. Compare bids and procurement for the particular service.",
@@ -179,6 +185,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["Six- and nine-hour spreads can diverge.","六小时和九小时价差可能分化。"],
       "status": "proxy",
       "reading": [
         "In the week to 23 December the six-hour spread gained 6.8% while the nine-hour spread lost 17.3%. For the reference contract, six hours sets delivery and nine hours covers degradation.",
@@ -196,6 +203,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Allow for grid costs and augmentation.","计入接网和增容成本。"],
       "status": "gap",
       "reading": [
         "Work back from achievable trading and auction income to a site price after grid contributions, operating costs and augmentation.",
@@ -212,6 +220,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Large users connect in stages.","大用户分阶段接入。"],
       "status": "proxy",
       "reading": [
         "Large users are connecting in stages. The Tokyo–Chubu network works target November 2031, so nearer-term value depends on existing transfer limits.",
@@ -229,6 +238,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Auction refunds reduce retained upside.","拍卖返还减少留存收益。"],
       "status": "observed",
       "reading": [
         "In the long-term decarbonisation auction, roughly 90% of eligible net earnings from other markets is returned. Price the share the owner keeps.",
@@ -246,6 +256,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Hydro and imports can change the evening gap.","水电和进口改变晚间缺口。"],
       "status": "proxy",
       "reading": [
         "Pumped hydro, nuclear output, flexible demand and imports can change the size of the evening gap. Compare their availability at the site’s peak.",

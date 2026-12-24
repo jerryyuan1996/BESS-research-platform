@@ -28,12 +28,12 @@ function coverage(){for(const id of historyOnly)test(id+' · existing history fo
   await expect(page.locator('#investment-options[data-investor=infraFund]')).toBeVisible();
     await expect(page.locator('#overview [data-date-kind=g1]')).toHaveCount(0);
     await trigger.click();await expectCompleteHistory(page,id,locale);
-    const dialog=page.locator('.public-story-dialog');await expect(dialog.locator('.public-story-nav button')).toHaveCount(6);
+    const dialog=page.locator('.public-story-dialog');await expect(dialog.locator('.public-story-nav button')).toHaveCount(5);
     if(investor==='infraFund')await expectCountryOverview(page,id,locale,{restricted:true});
     await dialog.locator('[data-chapter=research]').click();await expect(dialog.locator('.public-history-provenance')).toBeVisible();
     await expect(dialog.locator('.public-chapter[data-chapter=research]')).toContainText(locale==='en'?'Market development history from the existing research.':'既有研究中的市场发展历程。');
     await expect(dialog.locator('.public-chapter-footer')).toContainText(locale==='en'?'Existing research history':'既有研究历程');
-    expect(await dialog.locator('.public-story-nav button').evaluateAll(buttons=>buttons.map(button=>button.dataset.chapter))).toEqual(['history','overview','system','mechanism','investment','research']);
+    expect(await dialog.locator('.public-story-nav button').evaluateAll(buttons=>buttons.map(button=>button.dataset.chapter))).toEqual(['history','overview','system','mechanism','research']);
     await expect(dialog.locator('.public-scene-host,.public-power-scene')).toHaveCount(0);
     await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(trigger).toBeFocused();
   }

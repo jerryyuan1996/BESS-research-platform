@@ -20,33 +20,29 @@ test('duration distinguishes the selected design from the dated delivery rule', 
 	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 
-test('target and gap follow the active financing basis, including return to the shortlist', async ({page}) => {
-	await page.goto('/returns');
-	const detail = page.locator('.ix-matrix-detail');
-	const spread = detail.locator('.screen-spread');
-	const hold = await spread.innerText();
-	const first = page.locator('[data-market-row=wa]');
-	await expect(first).toHaveClass(/is-selected/);
-	const funded = first.locator('.screen-gap').nth(1);
-	await page.getByRole('button', { name: 'Levered', exact: true }).click();
-	await expect(spread).not.toHaveText(hold);
-	await expect(spread).toContainText(await funded.innerText());
-	await expect(first.locator('.fund-action')).toBeHidden();
-	await first.locator('.screen-row-toggle').press('Enter');
-	await expect(first.locator('.fund-action')).toBeVisible();
-	await page.getByRole('combobox', { name: 'Sort markets' }).selectOption('gap');
-	await expect(first.locator('.fund-action')).toBeVisible();
-	await first.locator('.screen-row-toggle').click();
-	await expect(first.locator('.fund-action')).toBeHidden();
-	const lease = page.locator('[data-unpriced-market=nl]');
-	await expect(lease).toContainText('No valid levered equity IRR');
-	await lease.click();
-	await expect(page.locator('[data-market-row=nl]')).toHaveClass(/is-selected/);
-	await expect(spread).toHaveText('Not assessed');
+test('one all-equity chart sizes circles by peak capital and keeps unavailable cases off-axis', async ({page}) => {
+	await page.goto('/returns?basis=levered&axis=hours&gap=1&stake=20&market=wa');
+	const matrix=page.locator('.ix-matrix-svg');
+	await expect(matrix).toHaveAttribute('data-axis','fixed');
+	await expect(matrix).toHaveAttribute('data-y-axis','irr');
+	await expect(matrix).toContainText('Fixed share of first-year revenue');
+	await expect(matrix).toContainText('All-equity IRR (%)');
+	await expect(page.locator('.entry-axes, .entry-range, .entry-presets, .ix-basis-switch')).toHaveCount(0);
+	await expect(matrix.locator('.ix-point')).toHaveCount(21);
+	await expect(matrix.locator('[data-market=sa]')).toHaveCount(0);
+	await expect(page.locator('.bubble-readout')).toContainText('$428.96m');
+	const dots=await matrix.locator('.ix-point').evaluateAll(nodes=>nodes.map(n=>{
+		const circle=n.querySelector('.ix-point-dot');
+		return {x:circle.cx.baseVal.value,area:circle.r.baseVal.value**2,peak:Number(n.dataset.peakUsdM),id:n.dataset.market};
+	}));
+	for(const dot of dots)expect(dot.area/dots[0].area).toBeCloseTo(dot.peak/dots[0].peak,4);
+	const at=id=>dots.find(d=>d.id===id).x;
+	expect((at('wa')-at('pl'))/(at('gb')-at('pl'))).toBeCloseTo(.7932,3);
 	await page.locator('[data-unpriced-market=sa]').click();
-	await expect(spread).toHaveText('Not assessed');
+	await expect(page.locator('.bubble-readout h3')).toContainText('Saudi Arabia');
 	await expect(page.locator('[data-market-row=sa] .ix-revenue-bar')).toHaveCount(0);
 	await expect(page.locator('[data-market-row=sa]')).toHaveClass(/is-selected/);
+	await expect(matrix.locator('[aria-pressed=true]')).toHaveCount(0);
 });
 
 test('the full fixed revenue axis and the selected case survive a narrow screen', async ({page}) => {
@@ -66,7 +62,7 @@ test('the full fixed revenue axis and the selected case survive a narrow screen'
 			const plot = svg.getBoundingClientRect();
 			const labels = svg.querySelectorAll('.ix-point-label');
 			return plot.width > 0 && plot.left >= frame.left - 1 && plot.right <= frame.right + 1 &&
-				labels.length > 0 && [...labels].every(label => {
+				labels.length === 21 && [...labels].every(label => {
 					const box = label.getBoundingClientRect();
 					return box.left >= plot.left - 1 && box.right <= plot.right + 1;
 				});
@@ -76,61 +72,19 @@ test('the full fixed revenue axis and the selected case survive a narrow screen'
 	}
 });
 
-test('fund stake moves the cheque, keeps IRR and shows capital per MW alongside project size', async ({page}) => {
-	await page.goto('/returns?market=wa');
-	const selected = page.locator('.entry-ledger');
-	await expect(selected).toHaveAttribute('data-inspect','wa');
-	const exposure = async () => Number((await selected.locator('.entry-bill strong').innerText()).replace(/[^\d.]/g, ''));
-	const whole = await exposure();
-	const irr = page.locator('.ix-selected-metrics .ix-metric strong').first();
-	const baseline = await irr.innerText();
-	const point = page.locator('.ix-point[data-market=wa]');
-	await expect(point).toHaveAttribute('data-fit','false');
-	const x = () => point.locator('.ix-point-dot').getAttribute('cx').then(Number);
-	const start = await x();
-	await page.locator('.entry-presets [data-share="50"]').click();
-	await expect(point).toHaveAttribute('data-fit','true');
-	expect(Math.abs(await exposure() * 2 - whole)).toBeLessThan(.02);
-	await expect(irr).toHaveText(baseline);
-	expect(await x()).toBeLessThan(start);
-	await page.locator('.entry-only').click();
-	expect(await page.locator('[data-market-row]').count()).toBe(await page.locator('.ix-point[data-fit=true]').count());
-	await expect(page.locator('[data-market-row=wa]')).toBeVisible();
-	await page.locator('.entry-gap').click();
-	await expect(page.locator('.ix-matrix-svg')).toHaveAttribute('data-y-axis','gap');
-	const gapText = await page.locator('.screen-spread').innerText();
-	await expect(page.locator('.ix-matrix-guide')).toContainText(gapText.split(' vs ')[0]);
-	await page.locator('.entry-axes [data-axis=hours]').click();
-	await expect(page.locator('.ix-matrix-svg')).toHaveAttribute('data-axis','hours');
-	await page.getByRole('button',{name:'Per MW',exact:true}).click();
-	await expect(page.locator('.entry-drivers')).toContainText('USD m/MW');
-	await page.reload();
-	await expect(page.locator('#entry-stake')).toHaveValue('50');
-	await expect(page.locator('.entry-gap')).toHaveAttribute('aria-pressed', 'true');
-	await expect(selected).toHaveAttribute('data-inspect','wa');
-	await expect(page.locator('.entry-only')).toHaveAttribute('aria-pressed','true');
-	await expect(page.locator('.entry-drivers')).toContainText('USD m/MW');
-	await page.locator('.entry-actions button').click();
-	await expect(page.locator('.duration-evidence')).toContainText('seven hours');
-});
-
-test('each chart filter, market row, duration and country opens a local trading scenario', async ({page}) => {
+test('each selected market, market row, duration and country opens a local trading scenario', async ({page}) => {
 	await page.goto('/returns');
 	const all = page.locator('[data-market-row]');
 	await expect(all).toHaveCount(22);
 	expect(await all.evaluateAll(rows => rows.every(el =>
 		el.querySelector('a[href^="/storage.html"]')?.getAttribute('href') === '/storage.html?lang=en&market=' + el.dataset.marketRow
 	))).toBe(true);
-	await page.locator('.entry-ledger select').selectOption('jp_tokyo');
-	await expect(page.locator('.entry-actions a')).toHaveAttribute('href','/storage.html?lang=en&market=jp_tokyo');
-	await page.locator('.entry-axes [data-axis=fixed]').click();
-	await expect(page.locator('.ix-matrix-svg')).toHaveAttribute('data-axis','fixed');
-	await page.locator('.entry-range input').first().fill('400');
-	await page.locator('.entry-range button[type=submit]').click();
-	expect(await page.locator('.entry-range input').last().evaluate(el => el.validity.valid)).toBe(false);
-	await page.locator('.entry-range button[type=button]').click();
+	const tokyo=page.locator('.ix-point[data-market=jp_tokyo]');
+	await tokyo.press('Enter');
+	const trade=page.locator('.bubble-readout a[href^="/storage.html"]');
+	await expect(trade).toHaveAttribute('href','/storage.html?lang=en&market=jp_tokyo');
 	await page.locator('.ix-language').click();
-	await expect(page.locator('.entry-actions a')).toHaveAttribute('href','/storage.html?lang=zh&market=jp_tokyo');
+	await expect(trade).toHaveAttribute('href','/storage.html?lang=zh&market=jp_tokyo');
 	await page.locator('[data-matrix-view=duration]').click();
 	await expect(page.locator('.duration-detail a[href^="/storage.html"]')).toHaveAttribute('href','/storage.html?lang=zh&market=jp_tokyo');
 	await page.locator('[data-matrix-view=overview]').click();

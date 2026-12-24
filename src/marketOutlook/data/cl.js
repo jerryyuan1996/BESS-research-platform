@@ -22,6 +22,10 @@ export default {
     "I expect the first hours after sunset to face the most competition. The best five-hour sites will be the buses where prices stay high after neighbouring four-hour batteries empty. The planned 3,000 MW north–central line will give surplus generation another buyer once it enters service and could raise charging costs in the north.",
     "我预计竞争会先挤压日落后头几个小时的利润。邻近四小时电池放完电后，价格还能维持高位的母线，才最适合做五小时。规划中的 3,000 MW 北部至中部输电线路投运后，富余电量有了新去处，北部充电成本将面临上行压力。"
   ],
+  "ownerCase": [
+    "Solar can lower the cost of charging, but late sales depend on the local grid. I would compare the fifth hour’s realised margin and extra capacity income with cell wear and cost at each bus. If the new line narrows that margin, I would stay with four hours unless a buyer pays for the extension.",
+    "光伏可以降低充电成本，晚间后段能否售电取决于当地电网。我会逐个母线比较第五小时的实际利润、额外容量收入与电芯成本及损耗。如果新线路压缩了价差，除非买方愿意为延时付费，我会保留四小时配置。"
+  ],
   "investmentMeaning": [
     "At each bus, compare the fifth hour’s net energy margin and incremental capacity receipts with cell cost and degradation. Under a long-term agreement, count only the revenues the owner retains.",
     "逐母线计算第五小时卖电净收益与增量功率费，和新增电芯及衰减成本对照。有长期承购协议的项目，先划清哪部分电量和功率收入归业主。"
@@ -125,6 +129,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Curtailment creates shifting potential.","弃电带来移峰需求。"],
       "status": "proxy",
       "reading": [
         "National curtailment points to a need for shifting energy. Match each curtailment interval to spare import capacity at the proposed bus.",
@@ -141,6 +146,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Battery output is growing rapidly.","电池出力增长迅速。"],
       "status": "observed",
       "reading": [
         "Battery output rose 185% year on year in November. Nodes with a long evening peak offer more room for a second wave of sellers.",
@@ -157,6 +163,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["The fifth hour adds little capacity credit.","第五小时新增认证有限。"],
       "status": "observed",
       "reading": [
         "Adding 50 MWh to a 50 MW four-hour battery earns just 1 MW of extra initial credit. Late-evening sales must carry most of the cost of the extra hour.",
@@ -173,6 +180,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Price both trades at the same bus.","按同一母线核算买卖。"],
       "status": "gap",
       "reading": [
         "Use the same bus for purchases and sales. Deduct charging outlays, losses, grid charges and degradation before valuing an extra hour.",
@@ -189,6 +197,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Compare first dispatch with the new line.","比较首次调度和新线路投运。"],
       "status": "proxy",
       "reading": [
         "Compare the battery’s first dispatch with the opening of the north–central line. If the line opens first, rerun spreads with less trapped power.",
@@ -204,6 +213,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Confirm the final capacity settlement.","确认最终容量结算。"],
       "status": "gap",
       "reading": [
         "Obtain the operator’s final capacity settlement and any supply contract. Check deductions and the seller’s retained share before sizing debt.",
@@ -220,6 +230,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Transmission can move the surplus directly.","输电可直接转移富余电力。"],
       "status": "proxy",
       "reading": [
         "An export line can move surplus electricity to users immediately. Check which evening hours still require local storage after transfers increase.",

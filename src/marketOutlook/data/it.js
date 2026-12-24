@@ -24,6 +24,10 @@ export default {
     "I expect competition to keep zonal fees close as awarded batteries and new subsea links absorb the same midday surplus. The South and Calabria won 9.6 GWh in round two. As those sites open, they will compete for the same evening peaks. An island premium will be hardest to sustain where transmission expands first.",
     "未来三年，已中标电池陆续投运，跨海电缆扩容也会分走午间富余电量。我预计两地的采购价格将维持在相近水平。南部及卡拉布里亚仅第二轮就拿下 9.6 GWh，这批项目投运后还会争夺同一段晚峰价差。海缆越早送电，岛上项目越难重现首轮溢价。"
   ],
+  "ownerCase": [
+    "An awarded MACSE tranche can anchor receipts, but the owner gives up dispatch rights. I would price the award at its own terms and trade only the remaining capacity. If more projects energise in the same zone while competing bids rise per MWh procured, I would cut the value of the uncontracted tranche.",
+    "已中标的 MACSE 容量能带来稳定收入，业主也会让渡相应调度权。我会按实际条款估算合同收入，只把剩余容量用于交易。若同区投运规模增加、每采购一兆瓦时对应的竞标量也上升，我会下调未签约部分的价值。"
+  ],
   "investmentMeaning": [
     "Value the original contract at its own rate and credited MW. For new 2028 awards use the zonal result. Price MACSE separately for the dispatch rights the owner gives up.",
     "旧容量合同按原价和计费功率估值。2028 年新授标按分区结果定价。评估 MACSE 时，单独扣算业主交出的调度权价值。"
@@ -151,6 +155,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Terna needs storage in specific zones.","Terna 按区采购储能。"],
       "status": "observed",
       "reading": [
         "Terna buys storage by zone to shift renewable generation and save gas-fired output. Location determines which procurement a site can serve.",
@@ -166,6 +171,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Bids far exceeded the awarded energy.","投标电量远超中标量。"],
       "status": "observed",
       "reading": [
         "Only 16 GWh of the 43 GWh on offer won contracts. Competition erased Sicily’s premium over the South and Calabria in a single round.",
@@ -182,6 +188,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["Reserve the MWh promised to the buyer.","优先保留合同承诺的电量。"],
       "status": "observed",
       "reading": [
         "The contract reserves usable capacity for delivery. Energy and balancing trades must fit around that commitment and the battery’s charge limits.",
@@ -197,6 +204,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Deductions reduce the awarded fee.","履约扣款会减少合同收入。"],
       "status": "gap",
       "reading": [
         "The awarded annual fee is a starting point. Deduct charging costs, development rights, construction, augmentation and performance deductions.",
@@ -214,6 +222,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["An award still needs timely connection.","中标后仍需按时接网。"],
       "status": "proxy",
       "reading": [
         "An award fixes the planned service year. Meeting it depends on completing grid works, construction and acceptance tests in time.",
@@ -230,6 +239,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Separate capacity MW from MACSE MWh.","区分容量功率和 MACSE 电量。"],
       "status": "observed",
       "reading": [
         "The 2028 capacity auction credited 4.5 GW of the 12 GW of selected batteries. Price the credited MW under the award and the MWh committed to MACSE separately.",
@@ -247,6 +257,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Storage must compete with gas savings.","储能成本要与节省的燃气成本比较。"],
       "status": "observed",
       "reading": [
         "The procurement compares storage costs with gas-generation savings. Grid constraints determine whether another local resource can make the same saving.",

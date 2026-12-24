@@ -1,3 +1,4 @@
+import { REVENUE_SUMMARIES } from '../src/experience/revenueSummaries.js';
 import { test, expect } from '@playwright/test';
 import { localAssets, visitMarket } from './helpers/market-reader.js';
 import { mkdir } from 'node:fs/promises';
@@ -50,7 +51,11 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
     await expect(narrative.locator('.outlook-headline')).toHaveText(text(record.headline));
     await expect(narrative.locator('.outlook-summary')).toHaveText(text(record.summary));
     const conclusions = overview.locator('[data-conclusions-market="' + id + '"]');
-    await expect(conclusions.locator('.outlook-finding dd')).toHaveText(record.logics.map(logic => text(logic.reading)));
+    await expect(conclusions.locator('.outlook-finding strong')).toHaveText(record.logics.map(logic => text(logic.takeaway)));
+    await expect(narrative.locator('.outlook-owner')).toHaveText(text(record.ownerCase));
+    await conclusions.locator('[data-outlook-logic=L6]').click();
+    await expect(conclusions.locator('.finding-evidence > p')).toHaveText(text(record.logics[5].reading));
+    await expect(conclusions.locator('.finding-sources a').first()).toHaveAttribute('href',/^https?:/);
     await expect(overview.locator('.public-history,.public-logic,.public-condition')).toHaveCount(0);
     const nav = page.locator('.market-reading-nav');
     await expect(nav).toBeVisible();
@@ -85,7 +90,9 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
       await expect(chapters).toHaveCount(4);
       for (const [i, [section]] of sections.entries()) {
         const chapter = chapters.nth(i);
-        await expect(chapter.locator(':scope > summary')).toHaveText(String(i + 1).padStart(2, '0') + text(labels[i]));
+        await expect(chapter.locator('.revenue-number')).toHaveText(String(i + 1).padStart(2, '0'));
+        await expect(chapter.locator(':scope > summary > strong')).toHaveText(text(labels[i]));
+        await expect(chapter.locator('.revenue-takeaway')).toHaveText(text(REVENUE_SUMMARIES[id][['capacity','energy','services','duration'][i]]));
         await chapter.locator(':scope > summary').click();
         const body = chapter.locator('.market-revenue-body');
         await expect(body).toHaveAttribute('aria-busy','false');
@@ -101,19 +108,19 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
         if (expected.length) expect(expected.some(why=>actual.includes(normalize(text(why.text))))).toBeTruthy();
         else if (owner !== 'wa') expect(walk(own.blocks).filter(b=>b.t==='p').some(p=>actual.includes(normalize(text(p.text))))).toBeTruthy();
         expect(await body.locator('[data-research-card]').evaluateAll(nodes => nodes.map(n => n.dataset.researchCard))).toEqual(units.map(u => u.key));
-        expect(await body.evaluate(el => el.firstElementChild.classList.contains('market-revenue-decision'))).toBe(true);
+        expect(await body.evaluate(el => el.querySelector(':scope > :not(.revenue-return)').classList.contains('market-revenue-decision'))).toBe(true);
         for (const card of await body.locator('[data-research-card]').all()) await expect(card.locator('.card').first()).not.toBeEmpty();
         await expect(body.locator('.meta-illus,.badge.verify,.badge.etl')).toHaveCount(0);
         if (section === 'duration') await expect(body.locator('select.inp')).toHaveCount(0);
         await expect(body).not.toContainText(lang === 'zh' ? '评分卡' : 'Scorecard');
         await expect(body).not.toContainText(lang === 'zh' ? '增容准备度' : 'Augmentation readiness');
-        await chapter.evaluate(el=>el.scrollIntoView({block:'start'}));
+        await body.evaluate(el=>el.scrollIntoView({block:'start'}));
         await expect(nav.locator('[aria-current="location"]')).toHaveAttribute('href','#revenue-'+section);
         if (lang === 'zh' && id === 'ro') {
           await mkdir('.tmp/ro-narrative-demo', {recursive:true});
           await decision.screenshot({path:`.tmp/ro-narrative-demo/${section}-${info.project.name}.png`});
           if (section === 'services') await body.locator('[data-research-card]').first().screenshot({path:`.tmp/ro-narrative-demo/services-card-${info.project.name}.png`});
-          if (section === 'duration') await chapter.screenshot({path:`.tmp/ro-narrative-demo/duration-chapter-${info.project.name}.png`});
+          if (section === 'duration') await body.screenshot({path:`.tmp/ro-narrative-demo/duration-chapter-${info.project.name}.png`});
           if (section === 'capacity') {
             await mkdir('.tmp/market-rollout',{recursive:true});
             await page.screenshot({path:`.tmp/market-rollout/navigation-${info.project.name}.png`});

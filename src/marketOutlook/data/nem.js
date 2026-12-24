@@ -22,6 +22,10 @@ export default {
     "More solar developers will shift output into the evening, crowding the same hours. I expect projects with dependable winter delivery and room to recharge between peaks to earn more in New South Wales and Victoria. Snowy 2.0 is scheduled for staged commissioning from March to September 2029, spanning the first winter at risk if replacement supply slips.",
     "光伏开发商会把更多午间电量留到日落后出售，晚峰竞争将更激烈。新州和维州最有价值的四小时电站将是冬天能稳定送电、两次高峰间还能补足电量的项目。Snowy 2.0 计划于 2029 年 3 至 9 月分批调试，恰好跨过替代电源延期情景下首个有缺口的冬季。"
   ],
+  "ownerCase": [
+    "Solar sites can share a connection, yet evening congestion can prevent the battery from selling. I would compare actual exports and four-hour spreads in each state as new projects connect. Earlier transmission or pumped storage delivery would reduce the winter premium.",
+    "光储可以共用接网设施，傍晚拥堵却可能让电池无法售电。我会在新项目接网后逐州比较实际送电量与四小时价差。若输电扩容或抽水蓄能提前投运，我会下调冬季交付溢价。"
+  ],
   "investmentMeaning": [
     "Price the site’s own export window and signed support schedule. A four-hour test for the week to 21 December rose 9.6% in Victoria and fell 60.6% in NSW. A fleet average would hide that difference.",
     "按站点送出时段和已签补差条款估值。截至 12 月 21 日的一周，按同日连续四小时先充后放测算，维州价差中位数环比上涨 9.6%，新州下跌 60.6%。全市场均值会掩盖这种分化。"
@@ -162,6 +166,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Winter cover depends on replacement supply.","冬季缺口取决于替代电源。"],
       "status": "proxy",
       "reading": [
         "NSW and Victoria could need winter cover in 2029 if replacement supply is late. The length of a low-wind, low-solar period matters as much as peak MW.",
@@ -177,6 +182,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["New solar projects increasingly include storage.","新光伏项目普遍配储。"],
       "status": "proxy",
       "reading": [
         "Four of the five solar applications approved in Q3 included storage. As they switch on, more operators will bid for the same evening window.",
@@ -193,6 +199,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["Trading and FCAS share a dispatch schedule.","交易与 FCAS 共用调度计划。"],
       "status": "proxy",
       "reading": [
         "Test trading and frequency services on one dispatch schedule. Connection limits and opportunities to recharge cap what the site can sell.",
@@ -209,6 +216,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Deduct losses and cycling costs.","扣除损耗与循环成本。"],
       "status": "gap",
       "reading": [
         "Price the site on achievable spreads after losses and cycling costs. Include grid works and augmentation before setting the purchase price.",
@@ -225,6 +233,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Snowy 2.0 timing affects winter value.","Snowy 2.0 进度影响冬季价值。"],
       "status": "observed",
       "reading": [
         "Snowy 2.0’s full commissioning moved from December 2028 to September 2029. That changes the timing of competing supply in winter.",
@@ -240,6 +249,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Only signed cover secures winter cash.","冬季保供收入要看已签合同。"],
       "status": "gap",
       "reading": [
         "A winter shortage becomes contracted income only when a buyer pays for deliverable cover. Match the payment to the site’s obligation.",
@@ -255,6 +265,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Interconnectors and hydro can close the gap.","互联线路和水电能弥补缺口。"],
       "status": "proxy",
       "reading": [
         "Pumped hydro, interconnectors and demand response can cover part of a winter shortfall. Compare what reaches the region for the full event.",

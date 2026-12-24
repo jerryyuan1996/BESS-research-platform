@@ -71,7 +71,7 @@ test('Investment Lab saves the displayed scenario, pricing hurdle and project ev
 test('the global matrix and investment brief load without browser errors',async({page},testInfo)=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/returns');
-  await expect(page.getByRole('heading',{name:'Which projects fit the fund?',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Fixed revenue and returns',exact:true})).toBeVisible();
   await expect(page.locator('.ix-results tbody tr')).toHaveCount(22);
   const plotted=await page.locator('.ix-matrix-svg [role="button"]').count();
   const unpriced=await page.locator('.ix-unpriced-market').count();

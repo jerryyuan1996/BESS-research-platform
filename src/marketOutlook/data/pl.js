@@ -22,6 +22,10 @@ export default {
     "The grant list covers 172 sites and 14.5 GWh targeting completion by end-2028. I expect them to compete for the same cheap solar hours. Batteries receive a 95% factor in the additional auctions for 2028 versus 13.39% in the main auction for 2030. The 2027 additional auctions cleared near zero in two quarters, so a high factor alone buys little protection.",
     "资助名单覆盖 172 个项目、合计 14.5 GWh，计划在 2028 年底前建成。这批电池会争抢光伏出力最强的低价时段。2028 年追加拍卖的电池折减系数为 95%，2030 年主拍卖仅为 13.39%。但 2027 年追加拍卖已有两个季度价格接近零，高认定率也可能只换来很少的现金。"
   ],
+  "ownerCase": [
+    "Coal closures and midday solar surpluses can widen the evening spread, yet subsidised batteries may fill reserve tenders well before the last coal unit retires. If qualified offers rise faster than purchases and awards weaken, I would lower the trading case and pay only for a transferable floor and capacity income the owner can retain under both contracts.",
+    "煤电退出叠加午间光伏富余，可能拉大晚高峰价差。但获补助的电池投运后，备用市场可能先趋于饱和。若合格报价量比采购量增长更快、中标条件转弱，我会下调交易收入预期，只为可转让的保底合同和两份合同下业主能实际保留的容量收入付费。"
+  ],
   "investmentMeaning": [
     "The reference build has no confirmed capacity contract. Four-hour gross spreads fell 51.5% in the week to 22 December and 9.1% over 28 days. I would pay for transferable grants and capacity revenue net of deductions.",
     "参考新建项目尚无已确认的容量合同。四小时套利毛价差截至 12 月 22 日的一周环比下跌 51.5%，按 28 天对比则下跌 9.1%。我会按收购后能保留的补助和抵扣后的容量费定价。"
@@ -148,6 +152,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Reliability needs change by season.","可靠性需求随季节变化。"],
       "status": "proxy",
       "reading": [
         "Quarterly capacity purchases show a seasonal need for reliable power. Intraday trading also depends on curtailment and hourly prices.",
@@ -163,6 +168,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Grant recipients enter at different dates.","获补助项目分批投入竞争。"],
       "status": "proxy",
       "reading": [
         "Storage projects on grant lists enter competition at different times. Capacity auctions also include other technologies.",
@@ -180,6 +186,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["High accreditation can still earn little.","认定率高也可能收入很低。"],
       "status": "observed",
       "reading": [
         "A 95% factor in the 2028 additional auctions can still yield little cash if the quarter clears near zero. Compare credited MW and cleared price within the same auction.",
@@ -197,6 +204,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Price only credited MW net of deductions.","按认可功率和扣减后收入估值。"],
       "status": "gap",
       "reading": [
         "Apply the clearing price to accredited MW. Then deduct charging, connection, augmentation and possible penalties to price the project.",
@@ -213,6 +221,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Watch funded sites approaching connection.","关注获资助项目并网进度。"],
       "status": "proxy",
       "reading": [
         "The grant timetable targets completion by 2028. Financing, connection and acceptance determine which competitors will be operating then.",
@@ -228,6 +237,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Reconcile aid with capacity obligations.","核对补助抵扣和容量义务。"],
       "status": "proxy",
       "reading": [
         "The capacity contract sets payments and obligations. Check how investment aid changes the amount the project can retain.",
@@ -245,6 +255,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Demand response competes for the same awards.","需求响应也能争取容量合同。"],
       "status": "proxy",
       "reading": [
         "Demand response and other generators can qualify for capacity payments. Compare accredited MW and cost for the same peak obligation.",

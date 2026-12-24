@@ -2,19 +2,18 @@ import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { CALLS, REGIONS, marketName, caseUrl, share, returnPct, finite } from './model.js';
 import { link, eyebrow, sectionTitle, metric } from './chrome.js';
-import { opportunityMatrix, revenueBar, MATRIX_BASIS } from './charts.js';
+import { opportunityMatrix, revenueBar } from './charts.js';
 import { countryAttrs, projectFacts, operatingPrice } from './projectFacts.js';
 import { basisNote, decisionReasons, contractEvidence, marginText, margin } from './decision.js';
 import { fundAction } from './fundReading.js';
 import { decisionStrip, hurdleSummary } from './decisionStrip.js';
 import { passLast, meetsTarget, debtEffect, DEBT_LABEL } from './traceability.js';
 import {
-	readScenario, saveScenario, scenarioControls, horizontalAxis, tradeLink, fundingReadout, fundingNotes,
-	fundingPair, hours as duration, fits, cheque, usd,
+	readScenario, saveScenario, fixedAxis, tradeLink, fundingNotes,
+	fundingPair, hours as duration, cheque, usd,
 } from './entryScreen.js';
 import './fundComparison.css';
 
-const targetOf = (row, basis) => basis === 'hold' ? row.econ.test?.target : row.econ.test?.leveredTarget;
 const exactRate = value => finite(value) ? (value * 100).toFixed(2) + '%' : '—';
 const hoursText = row => finite(duration(row)) ? duration(row) + L([' h', ' 小时']) : '—';
 const gapLabel = (row, basis) => {
@@ -140,7 +139,7 @@ function durationView(rows, selected, selectMarket, routeName) {
 }
 
 // Resize the plot to the actual column and keep the keyboard selection across redraws.
-function fitMatrix(rows, state, choose) {
+function fitMatrix(rows, state, choose, preview) {
 	const frame = h('div', { class: 'ix-chart-frame ix-fit-matrix' });
 	if (!rows.some(row => finite(row.econ[state.basis]))) {
 		frame.append(h('p', { class: 'ix-caption' }, L([
@@ -151,13 +150,12 @@ function fitMatrix(rows, state, choose) {
 	}
 	let width;
 	const draw = (space, force) => {
-		const next = Math.min(1000, Math.max(304, Math.round(space)));
+		const next = Math.max(290,Math.round(space));
 		if (!force && width === next) return;
 		width = next;
 		const active = frame.contains(document.activeElement) && document.activeElement.dataset.market;
 		frame.replaceChildren(opportunityMatrix(rows, state.selected, choose, {
-			basis: state.basis, width, axis: horizontalAxis(rows, state),
-			gap: state.showGap ? r => margin(r, state.basis) : null,
+			width,axis:fixedAxis,equity:r=>cheque(r,state),preview,
 		}));
 		if (active) frame.querySelector('[data-market="' + active + '"]')?.focus({ preventScroll: true });
 	};
@@ -200,7 +198,6 @@ export function createComparisonRenderer(ui) {
 			selected: rows.find(row => row.id === params.get('market'))?.id || rows[0].id,
 			view: ['overview', 'duration'].includes(params.get('matrix')) ? params.get('matrix') : 'irr',
 			unit: params.get('unit') === 'gwh' ? 'gwh' : 'gw',
-			basis: Object.hasOwn(MATRIX_BASIS, params.get('basis')) ? params.get('basis') : 'hold',
 			expanded: new Set(),
 			compare: new Set(
 				(params.get('compare') || '')
@@ -223,8 +220,8 @@ export function createComparisonRenderer(ui) {
 				h('div', {},
 					h('h1', {}, L(['Compare storage markets', '比较储能市场'])),
 					h('p', { class: 'ix-lead' }, L([
-						'Size the equity stake, check the return and verify how long the battery must discharge.',
-						'先算持股需要多少资金，再看回报能否达标，最后核实电站要持续放电多久。',
+						'Compare fixed revenue, all-equity returns and peak fund equity at a 100% stake.',
+						'按 100% 持股比较首年固定收入占比、全股权回报与基金峰值出资。',
 					]))),
 				totals,
 				spot,
@@ -233,11 +230,11 @@ export function createComparisonRenderer(ui) {
 		const saveFilters = () => {
 			const p = new URLSearchParams();
 			saveScenario(p, state);
+			if (['zh','en'].includes(params.get('lang'))) p.set('lang',params.get('lang'));
 			if (state.region !== 'all') p.set('region', state.region);
 			if (state.call) p.set('call', state.call);
 			if (state.query) p.set('q', state.query);
 			if (state.sort !== 'priority') p.set('sort', state.sort);
-			if (state.basis !== 'hold') p.set('basis', state.basis);
 			if (state.view !== 'irr') p.set('matrix', state.view);
 			if (state.selected && state.selected !== rows[0].id) p.set('market', state.selected);
 			if (state.unit !== 'gw') p.set('unit', state.unit);
@@ -298,7 +295,6 @@ export function createComparisonRenderer(ui) {
 				.map(v => h('option', { value: v }, v, L([' h', ' 小时']))));
 		lengths.value = state.length;
 		filters.append(regions, lengths, callFilter, h('div', { class: 'ix-search' }, search));
-		mast.append(filters);
 		const matrixPanel = h('section', { class: 'ix-panel ix-matrix-panel' });
 		let atlasModule = null,
 			matrixDraw = 0;
@@ -398,7 +394,7 @@ export function createComparisonRenderer(ui) {
 				delete spot.dataset.selected;
 			}
 			totals.replaceChildren(screenTotals(filtered, state.basis));
-			matrixPanel.replaceChildren(
+			const views =
 				h(
 					'div',
 					{ class: 'ix-segments ix-matrix-view-switch', role: 'group', 'aria-label': L(['Matrix view', '矩阵视图']) },
@@ -418,7 +414,8 @@ export function createComparisonRenderer(ui) {
 							L(label),
 						),
 					),
-				),
+				);
+			matrixPanel.replaceChildren(
 				h(
 					'div',
 					{ class: 'ix-panel-heading' },
@@ -430,59 +427,13 @@ export function createComparisonRenderer(ui) {
 							{},
 							L(
 								state.view === 'irr'
-									? state.axis === 'cash' ? ['Which projects fit the fund?', '哪些项目符合基金出资和回报要求？']
-										: state.axis === 'hours' ? ['Which durations meet the target?', '哪些放电时长的项目能达标？']
-										: ['Fixed revenue and returns', '固定收入占比与投资回报']
+									? ['Fixed revenue and returns','固定收入占比与投资回报']
 									: state.view === 'duration'
 										? ['How long must the battery deliver?', '电站需要持续放电多久？']
 										: ['Who uses the power, and how much storage is online?', '谁在用电，已有多少储能投运？'],
 							),
 						),
 					),
-					state.view === 'irr'
-						? h(
-								'div',
-								{ class: 'ix-matrix-controls' },
-								h('div', { class: 'ix-segments entry-axes', role: 'group', 'aria-label': L(['Compare IRR against', '回报比较维度']) },
-									[
-										['cash', ['Equity cheque', '单笔出资']],
-										['hours', ['Duration', '时长']],
-										['fixed', ['Fixed revenue', '固定收入']],
-									].map(([key, title]) => h('button', {
-										type: 'button', 'data-axis': key, 'aria-pressed': String(key === state.axis),
-										onclick: () => {
-											state.axis = key;
-											saveFilters();
-											draw();
-											matrixPanel.querySelector('.entry-axes [aria-pressed=true]')?.focus({ preventScroll: true });
-										},
-									}, L(title)))),
-								h(
-									'div',
-									{ class: 'ix-segments ix-basis-switch', role: 'group', 'aria-label': L(['Return basis', '回报口径']) },
-									[
-										['hold', ['All-equity', '全股权']],
-										['levered', ['Levered', '杠杆后']],
-									].map(([id, label]) =>
-										h(
-											'button',
-											{
-												type: 'button',
-												'aria-pressed': String(state.basis === id),
-												onclick: () => {
-													if (state.basis === id) return;
-													state.basis = id;
-													saveFilters();
-													draw();
-													matrixPanel.querySelector('.ix-basis-switch [aria-pressed=true]')?.focus();
-												},
-											},
-											L(label),
-										),
-									),
-								),
-							)
-						: null,
 				),
 			);
 			if (!filtered.length)
@@ -542,105 +493,41 @@ export function createComparisonRenderer(ui) {
 				};
 				load();
 			} else {
-				const inspector = h('aside', { class: 'entry-inspector', 'aria-live': 'polite' });
-				const selectedPanel = h('aside', { class: 'ix-matrix-detail', 'aria-live': 'polite' });
-				const pick = row => {
-					const point = matrixPanel.querySelector('.ix-point[data-market="' + row.id + '"]');
-					if (point) point.dispatchEvent(new Event('click'));
-					else {
-						matrixPanel.querySelector('.ix-matrix-svg')?.dispatchEvent(new Event('ix:deselect'));
-						selectRow(row);
-					}
+				const selectedPanel=h('aside',{class:'ix-matrix-detail bubble-detail','aria-live':'polite'});
+				const info=h('div',{class:'bubble-readout'});
+				const evidence=h('details',{class:'ix-details ix-selected-evidence'});
+				const preview=row=>{
+					row ??= filtered.find(r=>r.id===state.selected) || selected;
+					const years=row.investment?.securedYears;
+					info.replaceChildren(
+						h('h3',{},name(row)),
+						metric(['Year 1 fixed','首年固定占比'],fixedAxis.read(row)),
+						metric(['All-equity IRR','全股权 IRR'],exactRate(row.econ.hold)),
+						metric(['Peak fund equity','基金峰值出资'],usd(cheque(row,state))),
+						metric(['Fixed term','固定期限'],!finite(years)?'—':years?years+L([' years',' 年']):L(['None','无'])),
+						link(caseUrl(row),['Open market ↗','查看市场 ↗'],'ix-text-link'),tradeLink(row));
 				};
-				const read = row => {
-					const keepFocus = inspector.contains(document.activeElement);
-					inspector.replaceChildren(fundingReadout(row, state, filtered, pick, () => {
-						goToView('duration');
-						matrixPanel.querySelector('[data-duration-market][aria-pressed=true]')?.scrollIntoView({ block: 'center' });
-					}));
-					if (row.id === 'wa') {
-						const evidence = h('div', { class: 'duration-evidence' });
-						inspector.append(evidence);
-						loadEntryEvidence(evidence, row);
-					}
-					if (keepFocus) inspector.querySelector('select')?.focus({ preventScroll: true });
+				const selectRow=row=>{
+					if(state.selected!==row.id)selectMarket(row);
+					preview(row);
+					evidence.open=false;
+					evidence.replaceChildren(h('summary',{},L(['Contract evidence and assumptions','合同依据与测算假设'])),
+						h('p',{},L(routeName(row))),h('p',{},L(fundAction(row))),
+						fundingNotes(row),hurdleSummary(row),basisNote(row),decisionReasons(row),contractEvidence(row),projectFacts(row.investment));
+					Object.entries(countryAttrs(row.id)).forEach(([k,v])=>selectedPanel.setAttribute(k,v));
 				};
-				const selectRow = (row) => {
-					read(row);
-					if (state.selected !== row.id) selectMarket(row);
-					selectedPanel.replaceChildren(
-						h(
-							'div',
-							{ class: 'ix-selected-summary' },
-							h(
-								'div',
-								{ class: 'ix-selected-identity' },
-								h('div', { class: 'ix-selected-title' }, h('h3', {}, name(row)), tag(row)),
-								h('p', {}, L(routeName(row))),
-								h('p', { class: 'screen-action' }, L(fundAction(row))),
-							),
-							h(
-								'div',
-								{ class: 'ix-selected-metrics' },
-								metric(state.basis === 'hold' ? HOLD_LABEL : LEVERED_LABEL, exactRate(row.econ[state.basis])),
-								metric(['Fund target', '基金目标'], exactRate(targetOf(row, state.basis))),
-								metric(['Fixed share', '固定收入占比'], share(row.econ.secured)),
-								h('p', { class: 'screen-spread' }, L(marginText(row, state.basis))),
-							),
-							h('div', { class: 'screen-links' },
-								link(caseUrl(row), ['Open market case ↗', '查看市场方案 ↗'], 'ix-button'),
-								link('/?orbit=' + row.id, ['View regional grid ↗', '查看区域电网 ↗'], 'ix-text-link')),
-						),
-						h(
-							'details',
-							{ class: 'ix-details ix-selected-evidence' },
-							h('summary', {}, L(['Hurdle breakdown and project assumptions', '目标构成与项目参数'])),
-							fundingNotes(row),
-							hurdleSummary(row),
-							basisNote(row),
-							decisionReasons(row),
-							contractEvidence(row),
-							projectFacts(row.investment),
-						),
-					);
-					Object.entries(countryAttrs(row.id)).forEach(([k, v]) => selectedPanel.setAttribute(k, v));
-				};
+				selectedPanel.append(info,evidence);
 				selectRow(selected);
-				const chart = fitMatrix(filtered, state, selectRow);
-				const controls = scenarioControls(state, final => {
-					if (final) {
-						const active = matrixPanel.contains(document.activeElement) ? document.activeElement : null;
-						const index = [...matrixPanel.querySelectorAll('.entry-controls :is(input, button)')].indexOf(active);
-						saveFilters();
-						draw();
-						matrixPanel.querySelectorAll('.entry-controls :is(input, button)')[index]?.focus({ preventScroll: true });
-						return;
-					}
-					chart.refresh();
-					controls.show(filtered, pick);
-					read(filtered.find(r => r.id === state.selected));
-				});
-				controls.show(filtered, pick);
-				const vertical = h('button', { type: 'button', class: 'entry-gap',
-					'aria-pressed': String(state.showGap),
-					onclick: () => {
-						state.showGap = !state.showGap;
-						vertical.setAttribute('aria-pressed', String(state.showGap));
-						saveFilters();
-						chart.refresh();
-					},
-				}, L(['Gap to target', '回报减目标']));
-				const key = h('div', { class: 'ix-legend ix-matrix-key' },
-					h('span', { class: 'entry-fit' }, L(['Meets target · in range', '回报达标 · 出资匹配'])),
-					h('span', { class: 'entry-off' }, L(['Meets target · outside range', '回报达标 · 出资不匹配'])),
-					h('span', { class: 'entry-low' }, L(['Below target', '回报未达标'])),
-					state.axis === 'cash' ? h('span', { class: 'entry-window-key' }, L(['Equity range', '出资区间'])) : null, vertical);
-				matrixPanel.append(controls.root,
-					h('div', { class: 'entry-deck' },
-						h('div', { class: 'ix-matrix-body' }, key, chart.frame, selectedPanel),
-						inspector));
-				const axis = horizontalAxis(filtered, state);
-				const unpriced = filtered.filter(row => !finite(row.econ[state.basis]) || !finite(axis.value(row)));
+				const chart=fitMatrix(filtered,state,selectRow,preview);
+				const peakScale=Math.max(400,...filtered.filter(r=>finite(r.econ.hold)&&finite(fixedAxis.value(r))).map(r=>cheque(r,state)).filter(finite));
+				const key=h('div',{class:'bubble-key ix-legend'},L(['Peak fund equity · USD m','基金峰值出资 · 百万美元']),
+					[50,200,400].map(v=>h('span',{},h('i',{style:'--scale:'+Math.sqrt(v/peakScale)}),v)));
+				matrixPanel.append(h('div',{class:'ix-matrix-body'},key,chart.frame,selectedPanel));
+				const pick=row=>{
+					matrixPanel.querySelector('.ix-matrix-svg')?.dispatchEvent(new Event('ix:deselect'));
+					selectRow(row);
+				};
+				const unpriced=filtered.filter(r=>!finite(r.econ.hold)||!finite(fixedAxis.value(r))||!finite(cheque(r,state))||cheque(r,state)<=0);
 				if (unpriced.length)
 					matrixPanel.append(
 						h(
@@ -657,9 +544,7 @@ export function createComparisonRenderer(ui) {
 										onclick: () => pick(row),
 									},
 									name(row),
-									state.basis === 'levered' && debtEffect(row.investment) === 'noIRR'
-										? ' · ' + L(DEBT_LABEL.noIRR) + ' (N/M)'
-										: L([' · Return not yet available (N/M)', ' · 暂无法测算回报（N/M）']),
+									!finite(row.econ.hold)?L([' · Awaiting payment terms (N/M)',' · 付款条款待核（N/M）']):L([' · Incomplete funding data (N/M)',' · 资金数据待核（N/M）']),
 								),
 							),
 						),
@@ -669,13 +554,14 @@ export function createComparisonRenderer(ui) {
 						'p',
 						{ class: 'ix-caption' },
 						L([
-							'Compare ready-to-build projects on a nominal, after-tax basis. Each project has its own fund hurdle. Where the fund seeks operating assets, a separate target sets the maximum price.',
-							'以可开工项目的税后名义回报作比较。每个方案有自己的基金目标。拟收购在运资产时，按在运目标单独计算最高买价。',
+							'Fixed share uses modelled first-year gross receipts. Check contract status and term before relying on it. Select a label or tap overlapping bubbles again to cycle markets.',
+							'固定占比按模型首年总收入计算，需核实合同状态和期限。可点选市场标签，重复点击重叠气泡可切换市场。',
 						]),
 					),
 				);
 			}
-			if (filtered.length > 1 && state.view !== 'overview') {
+			matrixPanel.append(views);
+			if(filtered.length>1&&state.view==='duration'){
 				const pair = fundingPair(filtered, state, saveFilters);
 				if (pair) matrixPanel.append(pair);
 			}
@@ -701,15 +587,7 @@ export function createComparisonRenderer(ui) {
 				].map(([id, label]) => h('option', { value: id }, L(label))),
 			);
 			sort.value = state.sort;
-			const ledger = state.onlyFit ? filtered.filter(r => fits(r, state)) : filtered;
-			const matchButton = h('button', {
-				type: 'button', class: 'entry-only', 'aria-pressed': String(state.onlyFit), onclick: () => {
-					state.onlyFit = !state.onlyFit;
-					saveFilters();
-					draw();
-					results.querySelector('.entry-only')?.focus({ preventScroll: true });
-				},
-			}, L(['Meets IRR & equity tests', '回报和出资均匹配']));
+			const ledger=filtered;
 			results.replaceChildren(
 				h(
 					'div',
@@ -723,7 +601,7 @@ export function createComparisonRenderer(ui) {
 						['Compare up to three markets. Each gap is IRR less the target for that financing structure, in percentage points.',
 							'可勾选最多三个市场并排比较。差额为该融资方式下的回报率减去对应目标，单位为百分点。'],
 					),
-					h('div', { class: 'entry-sorting' }, matchButton, sort),
+					h('div',{class:'entry-sorting'},sort),
 				),
 			);
 			const headers = [
@@ -810,10 +688,6 @@ export function createComparisonRenderer(ui) {
 				),
 			);
 			results.hidden = !filtered.length;
-			if (!ledger.length) results.append(h('p', { role: 'status' }, L([
-				'No project meets both tests. Adjust the stake or turn off the filter.',
-				'暂无同时匹配的项目，请调整持股比例或取消该筛选。',
-			])));
 			results.append(
 				h(
 					'div',
@@ -829,6 +703,7 @@ export function createComparisonRenderer(ui) {
 		}
 		content.append(
 			matrixPanel,
+			filters,
 			results,
 			next,
 			tray,

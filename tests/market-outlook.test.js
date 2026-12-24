@@ -1,3 +1,4 @@
+import { REVENUE_SUMMARIES } from '../src/experience/revenueSummaries.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { markets } from '../src/markets/registry.js';
@@ -31,6 +32,10 @@ test('every allocation market has one dated seven-logic research record', async 
     headlines.add(record.headline[0]);
     assert.deepEqual(record.logics.map(logic => logic.id), LOGIC_IDS, `${id}: every logic exactly once, in order`);
     assert.ok(record.facts.length >= 3, `${id}: dated evidence needed`);
+    bilingual(record.ownerCase, id+'.ownerCase');
+    const previews = REVENUE_SUMMARIES[id];
+    assert.equal(Object.keys(previews).length,4);
+    for (const [key,value] of Object.entries(previews)) bilingual(value,id+'.'+key);
     assert.ok(record.watch.length >= 2, `${id}: observable change conditions needed`);
     for (const watch of record.watch) {
       bilingual(watch.indicator, `${id}.watch.indicator`);
@@ -61,6 +66,7 @@ test('every allocation market has one dated seven-logic research record', async 
       references(fact, `${id}/${fact.id}`, true);
     }
     for (const logic of record.logics) {
+      bilingual(logic.takeaway, id+'.'+logic.id+'.takeaway');
       assert.ok(['observed', 'proxy', 'gap'].includes(logic.status), `${id}/${logic.id}: evidence status`);
       bilingual(logic.reading, `${id}/${logic.id}.reading`);
       bilingual(logic.metric, `${id}/${logic.id}.metric`);
