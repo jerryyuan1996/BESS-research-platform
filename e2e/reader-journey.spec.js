@@ -9,7 +9,10 @@ test('market guide keeps the reader’s payment terms, timeline and source list 
   const nav = dialog.locator('.public-story-nav');
   const chapter = name => nav.locator(`[data-chapter="${name}"]`).click();
 
-  await expect(nav.locator('button')).toHaveCount(6);
+  const chapters = nav.locator('button');
+  await expect(chapters).toHaveCount(5);
+  expect(await chapters.evaluateAll(items => items.map(item => item.dataset.chapter)))
+    .toEqual(['history', 'overview', 'system', 'mechanism', 'research']);
   expect(await nav.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
   await dialog.getByLabel('Jump to a market event').selectOption('1');
   await expect(dialog.locator('[data-history-node] h4').nth(1)).toBeFocused();
@@ -44,4 +47,29 @@ test('market guide keeps the reader’s payment terms, timeline and source list 
   await chapter('mechanism');
   await expect(diagram).toHaveAttribute('data-route','cis');
   await expect(diagram.locator('.il-condition')).toHaveAttribute('aria-pressed','true');
+});
+
+test('closing a guide before the market narrative loads keeps the entrance visible', async ({page}) => {
+  await page.route(/^https:\/\//, route => route.abort());
+  let release;
+  const ready = new Promise(resolve => { release = resolve; });
+  await page.route(/\/assets\/outlook-nem-[^/]+\.js$/, async route => {
+    await ready;
+    await route.continue();
+  });
+  await page.goto('/markets/nem?view=story&chapter=mechanism&shot=public-zh-2026-11-14-1-mechanism');
+  // Browsers without native scroll anchoring must return to the same entrance too.
+  await page.addStyleTag({content: 'html,body{overflow-anchor:none}'});
+  const trigger = page.locator('.public-story-trigger');
+  try {
+    await expect(page.locator('.public-chapter[data-chapter=mechanism]')).toBeVisible();
+    await expect(page.locator('.public-core-storyline')).toHaveAttribute('aria-busy','true');
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+  } finally {
+    release();
+  }
+  await expect(page.locator('.public-core-storyline')).toHaveAttribute('aria-busy','false');
+  await expect(trigger).toBeInViewport();
+  await expect(trigger).toBeFocused();
 });
