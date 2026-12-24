@@ -276,3 +276,15 @@ test('three-party cash is conserved across floor references, capacity treatment,
 	}
 	for(const raw of ['v2,actual,inside,40,10','v1,actual,inside,0,10','v1,indexed,additive,50,-5','v1,actual,inside,35,4','v1,indexed,inside,45,35'])assert.equal(readHedge(raw),null);
 });
+
+test('an indexed floor can leave the owner short after a missed spike or trading loss', () => {
+	const receipts = (basis, net, index, additive=false, active=true) =>
+		settle('guarantee', { net, index }, 100, { basis, additive, floor:30, capacity:7.5, active }).owner;
+	for (const additive of [false,true]) {
+		assert.equal(receipts('actual',20,20,additive),receipts('indexed',20,20,additive));
+		assert.equal(receipts('indexed',20,36,additive),27.5);
+		assert.equal(receipts('actual',-10,36,additive),additive ? 37.5 : 30);
+		assert.equal(receipts('indexed',-10,36,additive),-2.5);
+		assert.equal(receipts('actual',-10,36,additive,false),-2.5);
+	}
+});
