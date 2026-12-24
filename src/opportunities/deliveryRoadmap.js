@@ -305,7 +305,9 @@ export function deliverySteps(t) {
 				'li',
 				{ class: 'ix-step', 'data-phase': s.index },
 				h(
-					'div',
+					'details', {},
+				h(
+					'summary',
 					{ class: 'ix-step-head' },
 					h('span', { class: 'ix-step-num', 'aria-hidden': 'true' }, String(s.index + 1)),
 					h('span', { class: 'ix-step-phase' }, L(s.phase || s.title)),
@@ -329,6 +331,7 @@ export function deliverySteps(t) {
 							),
 						)
 					: null,
+				),
 			),
 		),
 	);

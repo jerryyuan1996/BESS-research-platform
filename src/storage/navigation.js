@@ -24,13 +24,15 @@ export const selection = {
 	product: market && !options.includes(requested) ? options[0] : Math.max(0, requested),
 	scenario: !legacyToll && params.get('scenario') ? Number(params.get('scenario')) : null,
 	tab: legacyToll || location.hash === '#contracts' || params.get('tab') === tabs[1] ? tabs[1] : tabs[0],
+	hedge: params.get('hedge'),
+	example: ['25','36','before','after'].includes(params.get('example')) ? params.get('example') : '25',
 	inputs: legacyToll ? null : params.get('inputs'),
 	contract: legacyToll ? 'toll' : params.get('contract'),
 	zh: (['en', 'zh'].includes(params.get('lang')) ? params.get('lang') : sessionLanguage()) === 'zh',
 };
 
 if (!embedded && ['zh', 'en'].includes(params.get('lang'))) rememberLanguage(params.get('lang'));
-export function updateLocation({ zh, market = selection.market, product, scenario, contract, inputs }) {
+export function updateLocation({ zh, market = selection.market, product, scenario, contract, inputs, hedge, example }) {
 	const lang = zh ? 'zh' : 'en';
 	const url = new URL('/storage.html', location.origin);
 	const local = selection.market;
@@ -38,6 +40,8 @@ export function updateLocation({ zh, market = selection.market, product, scenari
 		url.searchParams.set('tab', 'contracts');
 		if (contract) url.searchParams.set('contract', contract);
 		if (inputs) url.searchParams.set('inputs', inputs);
+		if (contract==='guarantee' && hedge) url.searchParams.set('hedge', hedge);
+		if (contract==='guarantee' && example && example!=='25') url.searchParams.set('example', example);
 	} else if (products[product]) url.searchParams.set('product', products[product]);
 	url.searchParams.set('lang', lang);
 	if (market) url.searchParams.set('market', market.id);

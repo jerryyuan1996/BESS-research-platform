@@ -30,8 +30,8 @@ test('battery comparisons preserve missing units, observations and separate geog
  assert.deepEqual(installedBatteries('ca','gw').map(r=>r.id),['ca']);
 });
 test('Italy collapses the redundant equipment chapter and resolves old storage links locally',()=>{
- assert.equal(publicChapters('it').length,6);assert.equal(resolvePublicChapter('it','storage'),'system');
- for(const id of marketIds().filter(id=>id!=='it')){assert.equal(publicChapters(id).length,6);assert.equal(resolvePublicChapter(id,'storage'),'system');}
+ assert.equal(publicChapters('it').length,5);assert.equal(resolvePublicChapter('it','storage'),'system');
+ for(const id of marketIds().filter(id=>id!=='it')){assert.equal(publicChapters(id).length,5);assert.equal(resolvePublicChapter(id,'storage'),'system');}
  assert.equal(deliveryState(2,true),'constrained');assert.equal(deliveryState(2,false),'discharging');
  assert.equal(deliveryState(1,true),'charging');
  for(const route of Object.values(REVENUE_ROUTES))for(const key of route.sources)assert.ok(italy.sources[key]?.url);

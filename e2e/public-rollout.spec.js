@@ -12,7 +12,7 @@ for(const [id,slug] of Object.entries(historySlugs))for(const lang of ['en','zh'
   const before=await page.locator('#investment-options').innerText();await expect(page.locator('.ix-full-research')).toHaveCount(0);
   await waitForOverview(page);
   await page.locator('.public-story-trigger').click();const dialog=page.locator('.public-story-dialog'),i=lang==='zh'?1:0;
-  await expect(dialog.locator('.public-story-nav button')).toHaveCount(6);
+  await expect(dialog.locator('.public-story-nav button')).toHaveCount(5);
   await dialog.locator('.public-story-nav [data-chapter=system]').click();const logic=dialog.locator('.market-logic');
   const system=id==='it'?{steps:SYSTEM_STEPS}:SYSTEMS[id];
   for(let n=0;n<3;n++){

@@ -22,6 +22,10 @@ export default {
     "I expect competition for scarce access to push bids up faster than trading profits. The same 500 equivalent hours of qualifying restrictions can cost very little off-peak or wipe out a profitable cycle when they block cheap charging. Existing grid works and a clear route to energisation give bidders room to pay more.",
     "我预计接网权报价会上涨得比交易利润更快。符合规则的充放电限制共用每年 500 个等效小时。若限制落在平淡时段，损失很小。若恰好挡住低价充电，当天晚峰的利润也会消失。能复用工程、提前送电的项目才有空间加价。"
   ],
+  "ownerCase": [
+    "Shared works can bring first revenue forward, but a second Iberian battery can leave the owner exposed to the same evening prices twice. I would pay more only if the awarded import and export rights cut connection costs or local price separation survives through the hours the site can trade.",
+    "共用工程能让收入提早兑现，但在伊比利亚再买一座电站也可能重复承担西班牙的晚间电价风险。我只会为能降低接网成本的双向权利，或在本站实际可交易时段持续出现的本地价差支付溢价。"
+  ],
   "investmentMeaning": [
     "Use the site’s granted active MW to size four hours of usable energy. Replay both directions at Portuguese prices and cap the access bid at the value left after grid works, guarantees and lost trades.",
     "用权证上的最大注入有功功率 MW 确定四小时所需电量。按葡萄牙本区电价回放双向受限时段，扣掉工程费、保函和错失交易的损失，再定接入权报价上限。"
@@ -142,6 +146,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Price both trades in Portugal.","在葡萄牙价区核算买卖两端。"],
       "status": "proxy",
       "reading": [
         "Trace the midday purchase and evening sale in the Portuguese zone. In hours of market separation the Spanish price can misstate both sides of a cycle.",
@@ -158,6 +163,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Site ceilings exceed the combined cap.","各站上限之和超过总限额。"],
       "status": "proxy",
       "reading": [
         "The nine standalone ceilings add to 1,800 MVA against an overall 750 MVA cap. Competition is for a share of that smaller total. The revised application deadline is 5 January 2027.",
@@ -174,6 +180,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["Both directions share one allowance.","两个方向共用受限额度。"],
       "status": "observed",
       "reading": [
         "Eligible curtailed energy in both directions shares one 500-hour annual allowance. Missing a cheap charge also removes the later sale it would have enabled.",
@@ -190,6 +197,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Separate guarantees from award costs.","保证金与中标价款分开。"],
       "status": "proxy",
       "reading": [
         "Separate the €500,000 provisional guarantee per application from the award payment. Deduct the cost of tying up collateral and stress forfeiture separately, alongside losses and battery replacement.",
@@ -205,6 +213,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["New grid works can delay first cash.","新接网工程可推迟首笔收入。"],
       "status": "proxy",
       "reading": [
         "For new grid elements the operator estimates 30 months from the connection agreement to prepare its facilities. Check additional permits at Abrantes and shared works at Tavira before committing to a first sale.",
@@ -220,6 +229,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Debt cover needs an identified payer.","债务保障需要明确付款方。"],
       "status": "gap",
       "reading": [
         "Require a named buyer, term and deductions for any fixed income. Before the production licence, check approvals for a share pledge or sale that could change control. Keep proposed capacity payments outside debt cover.",
@@ -236,6 +246,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Imports and pumping compete for evening sales.","进口与抽蓄竞争晚峰收入。"],
       "status": "proxy",
       "reading": [
         "Compare a four-hour plant with a longer one, pumping and imports for the same delivery hours. Buy extra cells only if the later sales pay for them after degradation.",

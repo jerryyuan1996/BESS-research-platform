@@ -22,6 +22,10 @@ export default {
     "I expect the planned 300 MW expansion to Honshu to narrow spreads at both ends. More surplus can leave Hokkaido during cheap hours and imports can cap winter peaks. Sites with unrestricted recharge during the remaining cheap hours should gain a relative premium.",
     "到 2028 年，本州联络线计划增加 300 MW 输送能力。富余时多外送，紧张时多进口，北海道低价和高价两端都会向中间靠拢。届时能在剩下的低价时段满功率充电的站点，估值优势会更明显。"
   ],
+  "ownerCase": [
+    "A winter award is exposed to what the substation allows between calls. I would replay half-hourly import limits with ageing cells and charge for missed delivery. If nearby substations relax winter restrictions, I would pay less for unrestricted access.",
+    "冬季合同能否履约取决于两次调用之间变电站允许取多少电。我会按半小时取电限制和电芯老化情况回放调度，计入未交付的代价。如果周边变电站放宽冬季限制，我会下调不限时接网的溢价。"
+  ],
   "investmentMeaning": [
     "Replay two winter peaks using the substation’s half-hourly import limits. Discount the price for extra reinforcement and for missed six-hour deliveries as cells age.",
     "按变电站每半小时的取电上限，连续回放两个冬季晚峰。把增容工程费和衰减后无法足额交付六小时的损失从收购价中扣掉。"
@@ -133,6 +137,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Local lines can restrict renewable output.","本地线路可能限制新能源出力。"],
       "status": "observed",
       "reading": [
         "The Iwamatsu 66 kV line caused local curtailment every day in September. A battery helps only if its connection can charge on the constrained side.",
@@ -150,6 +155,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Early access areas signal grid options.","提前接网区域提供选址线索。"],
       "status": "proxy",
       "reading": [
         "The 28 early-connection areas identify grid access options. Competition comes from stations that actually connect and qualify for the same service.",
@@ -167,6 +173,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["A second evening depends on recharging.","第二个晚高峰取决于补电能力。"],
       "status": "proxy",
       "reading": [
         "A site can discharge fully on the first evening and still miss the next one if charging is capped overnight and at midday. The second peak reveals the value of import rights.",
@@ -183,6 +190,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Price the cost of blocked charging hours.","计入错失补电时段的损失。"],
       "status": "gap",
       "reading": [
         "Test revenue after missed charging hours, connection costs and battery replacement. Use financing terms to calculate the shareholder return separately.",
@@ -200,6 +208,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Some sites still need new grid works.","部分站点仍需新建接网工程。"],
       "status": "proxy",
       "reading": [
         "Some early-connection areas still depend on new grid works. Their energisation dates determine how long an early entrant can trade ahead of rivals.",
@@ -216,6 +225,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Refund rules limit trading upside.","返还规则限制交易上行收益。"],
       "status": "observed",
       "reading": [
         "Long-term auction awards limit retained merchant earnings through the return of roughly 90% of eligible net revenue from other markets.",
@@ -233,6 +243,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["The new link can reduce winter peaks.","互联线扩容可缓解冬季高峰。"],
       "status": "proxy",
       "reading": [
         "The 300 MW link expansion can lift midday prices through exports and reduce winter peaks through imports. Both effects cut the value of a simple daily cycle.",

@@ -112,14 +112,19 @@
 /* The steps */
 .ix-execution-layout { display: block; }
 .ix-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.ix-step { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 18px 20px 20px; border: 1px solid var(--ix-line); border-top: 4px solid var(--bar); border-radius: var(--r-md); background: var(--ix-panel); }
-.ix-step-head { display: flex; align-items: center; gap: 10px; }
+.ix-step { align-self:start; min-width: 0; padding: 0; border: 1px solid var(--ix-line); border-top: 4px solid var(--bar); border-radius: var(--r-md); background: var(--ix-panel); }
+.ix-step details[open] { padding: 0 14px 16px; }
+.ix-step details[open] summary { padding-inline:0; margin-bottom:8px; border-bottom:1px solid var(--ix-line); }
+.ix-step-head::after { content:"+"; color: var(--ix-green); }
+.ix-step details[open] .ix-step-head::after { content:"−"; }
+.ix-step-head::-webkit-details-marker { display:none; }
+.ix-step-head { padding: 13px 14px; cursor:pointer; list-style:none; display: flex; align-items: center; gap: 10px; }
 .ix-step-num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--bar); background: var(--sheet); color: var(--headline); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
 .ix-step-phase { flex: 1; min-width: 0; font-size: var(--fs-micro); letter-spacing: .6px; text-transform: uppercase; color: var(--ix-muted); }
 .ix-step-time { flex: none; padding: 2px 10px; border-radius: var(--r-pill); background: var(--inset); color: var(--ix-green); font-size: var(--fs-xs); font-weight: var(--fw-medium); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ix-step h4 { margin: 4px 0 0; font-size: var(--fs-md); line-height: 1.45; color: var(--ix-ink); }
-.ix-step > p { margin: 0; font-size: var(--fs-xs); line-height: 1.7; color: var(--ix-body); }
-.ix-step > p.ix-step-owner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; color: var(--ix-muted); }
+.ix-step details > p { margin: 8px 0; font-size: var(--fs-xs); line-height: 1.7; color: var(--ix-body); }
+.ix-step details > p.ix-step-owner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; color: var(--ix-muted); }
 .ix-step-owner span { font-size: var(--fs-micro); letter-spacing: .6px; text-transform: uppercase; }
 .ix-step-cash { list-style: none; margin: auto 0 0; padding: 12px 0 0; border-top: 1px dashed var(--ix-line); display: flex; flex-direction: column; gap: 10px; }
 .ix-step-cash li { display: grid; gap: 2px; padding-left: 10px; border-left: 3px solid var(--cash-out); }

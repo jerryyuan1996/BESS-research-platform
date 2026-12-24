@@ -21,7 +21,7 @@ dialog.public-story-dialog {
 .public-full-history>select { width:100%; max-width:100%; margin-top:16px; text-overflow:ellipsis; }
 .public-story-tools button { font-size:var(--fs-xs)!important; padding:8px 13px; min-height:44px; }
 .public-story-nav {
-  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); flex:none;
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); flex:none;
   background:var(--ix-panel); border-bottom:1px solid var(--ix-line);
 }
 .public-story-nav button {
@@ -77,7 +77,7 @@ dialog.public-story-dialog {
   .public-story-tools { gap:5px; max-width:100%; flex-wrap:wrap; }
   .public-story-tools select { width:min(28vw,130px); padding:4px; font-size:var(--fs-xs); }
   .public-story-tools button { padding:6px; }
-  .public-story-nav { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .public-story-nav button { font-size:clamp(11px,2.8vw,14px); overflow-wrap:anywhere; }
   .public-story-nav button { min-height:42px; border-top:1px solid var(--ix-line); padding:5px 2px; }
   .public-story-body { padding:18px 14px; scrollbar-gutter:auto; }
   .public-chapter h3 { font-size:var(--fs-2xl); margin-bottom:12px; }
@@ -90,7 +90,7 @@ dialog.public-story-dialog {
   .public-story-tools button { font-size:var(--fs-2xs)!important; }
 }
 @media(max-height:500px) and (orientation:landscape) {
-  .public-story-nav { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .public-story-nav { grid-template-columns:repeat(5,minmax(0,1fr)); }
   .public-story-nav button span, .public-story-meta { display:none; }
   .public-story-head { padding:5px 12px; }
   .public-story-head h2 { font-size:var(--fs-lg); }

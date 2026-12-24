@@ -22,6 +22,10 @@ export default {
     "Three first-group projects target commercial operation in the third quarter of 2028. I expect the larger second procurement to sharpen price competition. Developers that can limit cooling demand, avoid heat-related derating and negotiate firm augmentation prices will have room to bid more aggressively.",
     "首批三个项目以 2028 年三季度商运为目标。我预计第二批采购规模扩大后，联合体会进一步压低报价。能减少冷却用电、控制高温降额、提前锁定补容价格的开发商，最有底气报出低价。"
   ],
+  "ownerCase": [
+    "Cooling and lost output can absorb part of an indexed fee. I would check hot-weather delivery tests, replacement duties and the signed deductions before valuing the stake. If the buyer covers cooling and accepts derating, financing cost and the start date carry more weight.",
+    "制冷耗电和出力下降可能抵消部分指数化服务费。我会先核对高温交付测试、更换责任和已签合同的扣款条款，再评估股权价值。若买方承担制冷成本并接受降额，融资成本和投运日就更重要。"
+  ],
   "investmentMeaning": [
     "Stress-test the hottest month. Subtract cooling energy, availability deductions and replacements from indexed service fees before pricing a consortium stake.",
     "用全年最热的月份检验合同。先按调价公式计算服务费，再扣除冷却用电、可用率罚款和换芯成本，倒推联合体份额价值。"
@@ -136,6 +140,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["The buyer chooses the sites and service.","买方指定站点与服务。"],
       "status": "proxy",
       "reading": [
         "The Saudi buyer specifies sites to absorb renewable output and support reliability. A project’s opportunity is tied to the service procured there.",
@@ -152,6 +157,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Scale can cut procurement costs.","规模采购可能降低成本。"],
       "status": "proxy",
       "reading": [
         "With six sites in the second group, bidders can spread procurement costs across more plants. The advantage goes to teams that also control operating costs in extreme heat.",
@@ -168,6 +174,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["Four-hour output must survive the heat.","高温下仍要满足四小时交付。"],
       "status": "observed",
       "reading": [
         "The buyer specifies four-hour storage. Charging rights, dispatch control and use outside contracted hours depend on the service agreement.",
@@ -185,6 +192,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Deduct availability and replacement costs.","扣除可用率扣款和更换成本。"],
       "status": "gap",
       "reading": [
         "Start with the contracted service payment and deduct availability charges, construction and lifecycle replacement costs.",
@@ -201,6 +209,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Financing determines the start date.","融资进度决定投产时间。"],
       "status": "proxy",
       "reading": [
         "Three disclosed first-round projects target 2028 operation subject to financing. The second procurement follows its own timetable.",
@@ -217,6 +226,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Match warranty and service obligations.","质保必须覆盖服务义务。"],
       "status": "gap",
       "reading": [
         "Across fifteen summers, availability deductions can compound the cost of degraded cells. A warranty aligned with the service contract protects the owner’s margin.",
@@ -233,6 +243,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Existing utility batteries can serve demand.","在运公用事业电池也能满足需求。"],
       "status": "gap",
       "reading": [
         "Existing utility storage can serve part of the same need. Compare gas peakers, flexible load and grid works at the tendered site.",

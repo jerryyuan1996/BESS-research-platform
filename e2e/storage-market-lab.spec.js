@@ -195,3 +195,31 @@ test('legacy tolling links open the German financial lesson without rendering a 
 	await expect(page.locator('#desk')).toHaveValue('de');
 	await expect(page.locator('#labmenu [data-action="product"]')).toHaveCount(1);
 });
+
+test('Jodłowa switches separate capacity from the floor and persist in a shared link',async({page})=>{
+	await page.goto('/storage.html?tab=contracts&market=pl&contract=guarantee&lang=en');
+	const result=page.locator('#hedge-result');
+	await expect(page.locator('#guarantee-case')).toContainText('Jodłowa');
+	await expect(result).toContainText('30.000');
+	await page.locator('[data-choice=additive]').click();
+	await expect(result).toContainText('37.505');
+	await page.locator('[data-choice=indexed]').click();
+	await expect(result).toContainText('32.505');
+	await page.reload();
+	await expect(result).toContainText('32.505');
+	await page.locator('[data-choice=inside]').click();
+	await expect(result).toContainText('27.505');
+	await page.locator('#hedge-example').selectOption('36');
+	await expect(result).toContainText('27.505');
+	await page.locator('[data-choice=actual]').click();
+	await page.locator('#hedge-example').selectOption('before');
+	await expect(result).toContainText('30.000');
+	await page.locator('#hedge-example').selectOption('after');
+	await expect(result).toContainText('27.505');
+	await page.locator('#lang').click();
+	await expect(result).toContainText('已到期');
+	expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+	await page.locator('#contract-market').selectOption('gb');
+	await expect(page.locator('[data-contract=guarantee]')).toHaveCount(0);
+	await expect(page.locator('#guarantee-case')).toBeHidden();
+});

@@ -22,6 +22,10 @@ export default {
     "I expect peak credits to dominate battery earnings through 2029. AEMO’s planning case shows a 166 MW shortfall for 2029/30 on existing and committed supply. Even part of the 600 MW-plus development pipeline could cover it. Projects meeting the seven-hour test after several years of degradation should hold their value best.",
     "到 2029 年，容量费仍会是西澳电池的收入主力。按既有和已承诺供给，AEMO 预计 2029/30 年度缺 166 MW。筹备项目超过 600 MW，部分投运就能补足缺口。对适用七小时要求的项目，运行数年后仍能满功率达标的电站最能保值。"
   ],
+  "ownerCase": [
+    "Extra cells can protect accredited capacity as the battery ages. I would compare seven and eight hours against the applicable delivery test each year. If cheaper augmentation preserves the same credits, I would pay less for installing the eighth hour today.",
+    "多装电芯有助于电池老化后维持认可容量。我会按每年适用的交付考核对比七小时和八小时方案。若后期增容能以更低成本保住相同的容量认证，我会降低今天为第八小时支付的溢价。"
+  ],
   "investmentMeaning": [
     "Compare seven and eight hours at the same connection. The extra cells earn their keep when they protect more credited MW or defer a costly augmentation.",
     "在同一接网点比较七小时和八小时方案。用多保住的计费功率和推迟补容省下的成本，衡量多装一小时电芯值多少钱。"
@@ -132,6 +136,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Peak demand drives the next shortfall.","下次缺口集中在需求高峰。"],
       "status": "proxy",
       "reading": [
         "The next shortfall in the forecast is at peak demand. A battery earns capacity credits for the power it can sustain in those hours.",
@@ -148,6 +153,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Surplus capacity limits scarcity pricing.","容量富余限制稀缺溢价。"],
       "status": "observed",
       "reading": [
         "A 6.2% surplus for 2028/29 gives new projects little room to count on a shortage premium. How much of the pipeline opens will decide the next cycle.",
@@ -164,6 +170,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["Extra energy protects credits as cells age.","额外电量缓冲衰减对认证的影响。"],
       "status": "observed",
       "reading": [
         "For the seven-hour cohort, extra usable energy protects credited output as cells age. A binding export limit caps that advantage.",
@@ -180,6 +187,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Value only the credits the project holds.","只为项目已持有的认证付费。"],
       "status": "gap",
       "reading": [
         "Value the credits the project actually holds. Add retained trading income and deduct penalties, connection costs and future augmentation.",
@@ -196,6 +204,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Awards can precede operation.","中标时间可能早于投产。"],
       "status": "proxy",
       "reading": [
         "An award can precede operation. The delivery dates of batteries and the retirement dates of existing plants determine when peak supply tightens.",
@@ -212,6 +221,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Check the top-up for each delivery year.","逐交付年核实补差收入。"],
       "status": "observed",
       "reading": [
         "The flexible-capacity top-up is zero for 2028/29. Underwrite the peak credit and add a top-up only in a year when it is payable.",
@@ -227,6 +237,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Peakers and flexible loads also cover peaks.","调峰机组和灵活负荷也能保供。"],
       "status": "proxy",
       "reading": [
         "Gas peakers and flexible loads can cover the same peak. Compare their cost and how long each can deliver through the peak.",

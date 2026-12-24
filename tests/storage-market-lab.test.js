@@ -8,7 +8,7 @@ import { readings } from '../src/storage/evidence.js';
 import { sample } from '../src/storage/sample.js';
 import { guide, localChecks } from '../src/storage/contractGuide.js';
 import { disclosures, casesFor } from '../src/storage/disclosures.js';
-import { scenarios, settle, structures, payoff, readInputs, shareInputs } from '../src/storage/settlement.js';
+import { scenarios, settle, structures, payoff, readHedge, shareHedge, readInputs, shareInputs } from '../src/storage/settlement.js';
 
 const zh = (s) => s,
 	en = (_, s) => s;
@@ -249,4 +249,42 @@ test('price exercises reject mismatched zones, unsupported units, partial dates 
 	assert.deepEqual(localDays(sample, 'jp_hokkaido'), []);
 	assert.deepEqual(localDays({ ...sample, series: sample.series.slice(1) }, id), []);
 	assert.deepEqual(localDays({ ...sample, units: { price: 'USD/MWh' } }, id), []);
+});
+
+test('three-party cash is conserved across floor references, capacity treatment, coverage and expiry', () => {
+	const values={net:20,index:25};
+	for(const [basis,additive,expected] of [['actual',false,30],['actual',true,37.5],['indexed',false,27.5],['indexed',true,32.5]]){
+		const terms={basis,additive,floor:30,capacity:7.5};
+		const full=settle('guarantee',values,100,terms);
+		assert.equal(full.owner,expected);
+		assert.equal(full.owner+full.counterparty,27.5);
+		assert.equal(settle('guarantee',values,50,terms).owner,27.5+full.change/2);
+		assert.equal(settle('guarantee',values,0,terms).owner,27.5);
+		assert.equal(settle('guarantee',values,100,{...terms,active:false}).owner,27.5);
+		assert.equal(settle('guarantee',{net:40,index:36},100,terms).owner,47.5);
+		assert.equal(settle('guarantee',values,100,{...terms,capacity:0}).owner,basis==='indexed'?25:30);
+		const line=payoff('guarantee',values,80,terms);
+		assert.equal(line.field,basis==='indexed'?'index':'net');
+		assert.equal(line.pivot,additive?30:22.5);
+		for (const point of line.points) {
+			const sample={...values,[line.field]:point.x};
+			assert.equal(point.owner,settle('guarantee',sample,80,terms).owner);
+			assert.equal(point.site,sample.net+terms.capacity);
+		}
+		const shared={...terms,capacity:10};
+		assert.deepEqual(readHedge(shareHedge(shared)),shared);
+	}
+	for(const raw of ['v2,actual,inside,40,10','v1,actual,inside,0,10','v1,indexed,additive,50,-5','v1,actual,inside,35,4','v1,indexed,inside,45,35'])assert.equal(readHedge(raw),null);
+});
+
+test('an indexed floor can leave the owner short after a missed spike or trading loss', () => {
+	const receipts = (basis, net, index, additive=false, active=true) =>
+		settle('guarantee', { net, index }, 100, { basis, additive, floor:30, capacity:7.5, active }).owner;
+	for (const additive of [false,true]) {
+		assert.equal(receipts('actual',20,20,additive),receipts('indexed',20,20,additive));
+		assert.equal(receipts('indexed',20,36,additive),27.5);
+		assert.equal(receipts('actual',-10,36,additive),additive ? 37.5 : 30);
+		assert.equal(receipts('indexed',-10,36,additive),-2.5);
+		assert.equal(receipts('actual',-10,36,additive,false),-2.5);
+	}
 });

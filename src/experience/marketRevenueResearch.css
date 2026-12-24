@@ -1,9 +1,25 @@
-.market-revenue-chapter {
-	scroll-margin-top: 24px;
+.market-revenue-research {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.market-revenue-research > :not(details) {grid-column:1/-1;min-width:0;}
+.market-revenue-chapter {grid-column:1/-1;min-width:0;}
+.market-revenue-chapter > summary {padding:clamp(15px,2vw,24px);cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:8px;background:var(--ix-panel);border:1px solid var(--ix-line);border-radius:var(--r-md);scroll-margin-top:105px;min-width:0;}
+.market-revenue-chapter > summary:hover {border-color:var(--ix-green);}
+.market-revenue-chapter[open] > summary {border-color:var(--ix-gold);box-shadow:inset 3px 0 var(--ix-gold);}
+.market-revenue-chapter summary strong {color:var(--ix-ink);font-size:clamp(18px,1.6vw,24px);line-height:1.35;}
+.revenue-number {color:var(--positive);font:var(--fs-xs) ui-monospace,monospace;display:flex;justify-content:space-between;}
+.revenue-number::after{content:"↘";font-size:1.2rem;}
+.revenue-symbol {width:100px;color:var(--ix-green);line-height:0;}
+.revenue-takeaway {font-size:var(--fs-sm);line-height:1.65;color:var(--ix-body);}
+.revenue-open,.revenue-close {margin-top:auto;color:var(--ix-gold);font-size:var(--fs-xs);padding-top:6px;}
+.market-revenue-chapter[open] .revenue-open,.market-revenue-chapter:not([open]) .revenue-close {display:none;}
+.revenue-return {margin-bottom:16px;cursor:pointer;}
+.market-revenue-body {scroll-margin-top:88px;min-width:0;}
+/* Native disclosure semantics and exclusive open state. Older browsers retain stacked disclosures. */
+@supports selector(details::details-content) {
+  .market-revenue-chapter {display:contents;}
+  .market-revenue-chapter::details-content {grid-column:1/-1;order:1;min-width:0;}
+  .market-revenue-chapter:not([open])::details-content {display:none;}
 }
-.market-revenue-chapter > summary {
-	padding: 6px 0;
-}
+@media(max-width:560px){.market-revenue-research{grid-template-columns:minmax(0,1fr);}}
 .market-revenue-chapter > summary::-webkit-details-marker {
 	display: none;
 }

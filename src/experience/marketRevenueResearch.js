@@ -4,6 +4,7 @@ import { sectionTitle, link } from './chrome.js';
 import { tradingExercise } from './marketStrategy.js';
 import { loadMarketResearch } from './marketResearchSource.js';
 import { networkServiceNote } from './networkServiceNote.js';
+import { REVENUE_SUMMARIES } from './revenueSummaries.js';
 import './researchContext.css';
 import './marketRevenueResearch.css';
 
@@ -56,7 +57,14 @@ async function mountChapter(body, row, section) {
 	if (section === 'services' || section === 'fcess') lead.append(networkServiceNote(row.id, true));
 	const cards = h('div', { class: 'market-revenue-cards' });
 	body.replaceChildren(
-		decision,
+		h('button', {type:'button',class:'ix-button ix-outline revenue-return',onclick:()=>{
+			const chapter = body.closest('details');
+			chapter.open=false;
+			history.pushState(history.state,'','#revenue-drivers');
+			const control=chapter.querySelector('summary');
+			control.focus({preventScroll:true});
+			control.scrollIntoView({block:'center'});
+		}},L(['↑ Back to summaries','↑ 返回四项概览'])),decision,
 		lead,
 		cards,
 		link('#sources', ['Sources & evidence ↗', '来源与证据 ↗'], 'ix-text-link'),
@@ -112,7 +120,7 @@ export function revenueResearchSection(row, initialSection = null) {
 		row.market.tabs.find(
 			([id]) => id === key || (key === 'capacity' && id === 'rcm') || (key === 'services' && id === 'fcess'),
 		)?.[0],
-		title,
+		title, key,
 	]).filter(([id]) => id);
 	const section = h(
 		'section',
@@ -127,12 +135,19 @@ export function revenueResearchSection(row, initialSection = null) {
 		),
 		tradingExercise(row.market),
 	);
-	chapters.forEach(([id, title], i) => {
+	const paths = ['M4 28H22V7H82V28H104', 'M4 13L24 25H46L74 5L92 15L104 10', 'M4 18H23L29 6L38 28L46 13L56 18H68L73 7L84 27L91 18H104', 'M5 28V8H51V28M57 28V8H103V28'];
+	chapters.forEach(([id, title, key], i) => {
 		const body = h('div', { class: 'market-revenue-body ix-research-context-body' });
 		const disclosure = h(
 			'details',
-			{ class: 'ix-mechanism market-revenue-chapter', id: 'revenue-' + id, 'data-revenue-section': id },
-			h('summary', {}, h('span', { class: 'ix-step-number' }, String(i + 1).padStart(2, '0')), h('strong', {}, L(title))),
+			{ class: 'market-revenue-chapter', name: 'market-revenue-' + row.id, id: 'revenue-' + id, 'data-revenue-section': id },
+			h('summary', {},
+				h('span', {class:'revenue-number'}, String(i + 1).padStart(2,'0')),
+				h('strong', {}, L(title)),
+				h('span', {class:'revenue-symbol','aria-hidden':'true',html:'<svg viewBox="0 0 108 34" fill="none" stroke="currentColor" stroke-width="2"><path d="'+paths[i]+'"/></svg>'}),
+				h('span', {class:'revenue-takeaway'},L(REVENUE_SUMMARIES[row.id][key])),
+				h('span',{class:'revenue-open'},L(['Read detail ↓','查看详情 ↓'])),
+				h('span',{class:'revenue-close'},L(['Close detail ↑','收起详情 ↑']))),
 			body,
 		);
 		let requested = false;
@@ -152,10 +167,20 @@ export function revenueResearchSection(row, initialSection = null) {
 				body.setAttribute('aria-busy', 'false');
 			}
 		};
-		disclosure.addEventListener('toggle', () => {
-			if (disclosure.open && !requested) load();
+		const summary = disclosure.querySelector('summary');
+		summary.addEventListener('click', (event) => {
+			if (event.defaultPrevented) return;
+			const hash = disclosure.open ? '#revenue-drivers' : '#' + disclosure.id;
+			if (location.hash !== hash) history.pushState(history.state, '', hash);
 		});
-		if (id === initialSection) disclosure.open = true;
+		disclosure.addEventListener('toggle', () => {
+			if (!disclosure.open) return;
+			if (!requested) load();
+			if (disclosure.isConnected && location.hash === '#' + disclosure.id) {
+				body.scrollIntoView({block:'start',behavior:'instant'});
+			}
+		});
+		if (id === initialSection || key === initialSection) disclosure.open = true;
 		section.append(disclosure);
 	});
 	return section;

@@ -20,6 +20,13 @@ export function open(ctx) {
 	if (!summary) return null;
 	const chapters = publicChapters(ctx.id, summary.historyOnly);
 	const initial = readPublicPlace(ctx.place);
+	// Old public Decision bookmarks now point to the selected case on the market page.
+	if (initial.chapter === 'investment') {
+		recordPlace(null, 'replace');
+		window.history.replaceState(history.state, '', '#investment-options');
+		document.getElementById('investment-options')?.scrollIntoView({ block: 'start' });
+		return;
+	}
 	initial.chapter = resolvePublicChapter(ctx.id, initial.chapter);
 	let chapter = chapters.some(([id]) => id === initial.chapter) ? initial.chapter : 'history',
 		data = null,
@@ -202,7 +209,6 @@ export function open(ctx) {
 			overview: ['Power mix', '电力结构'],
 			system: ['Grid needs', '电网需求'],
 			mechanism: ['Payments', '收入机制'],
-			investment: ['Decision', '投资判断'],
 			research: ['Research', '研究来源'],
 		};
 		nav = h(
@@ -239,8 +245,6 @@ export function open(ctx) {
 				data || loadPublicContent(ctx.id),
 				chapter === 'overview'
 					? import('./marketOverview.js')
-					: chapter === 'investment'
-						? import('./integration.js')
 						: ['system', 'mechanism'].includes(chapter)
 							? loadLogicChapter(ctx.id)
 							: import('./chapter.js'),
@@ -252,7 +256,7 @@ export function open(ctx) {
 			]);
 			if (closed || run !== version) return;
 			data = content;
-			const invest = (anchor = 'investment-overview') => {
+			const invest = (anchor = 'investment-options') => {
 				close({ restore: false });
 				const target = document.getElementById(anchor);
 				target?.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -271,15 +275,10 @@ export function open(ctx) {
 				},
 			);
 			renderer.bindChapterControls?.(node, chapter);
-			if (chapter === 'system' && data.currentOutlook) {
-				const { renderMarketOutlook } = await import('../../../marketOutlook/render.js');
-				if (closed || run !== version) return;
-				node.append(renderMarketOutlook(data.currentOutlook, { compact: true }));
-			}
+
 			const restoreMaterial = integration.integrateChapter(node, chapter, {
 				alive: () => alive() && run === version,
 				hasMaterials: ctx.hasMaterials,
-				currentCase: ctx.currentCase,
 				researchSummary: ctx.researchSummary,
 				researchUrl: ctx.researchUrl,
 				materials: () => ctx.loadMaterials({ onInvest: invest, onChapter: show }),
@@ -395,6 +394,13 @@ export function open(ctx) {
 			setLang(locale);
 			requestRender();
 			build();
+		}
+		if (place.chapter === 'investment') {
+			close({ fromHistory: true, restore: false });
+			recordPlace(null, 'replace');
+			window.history.replaceState(history.state, '', '#investment-options');
+			document.getElementById('investment-options')?.scrollIntoView({ block: 'start' });
+			return;
 		}
 		show(place.chapter, { history: false });
 	});

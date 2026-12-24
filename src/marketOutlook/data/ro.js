@@ -22,6 +22,10 @@ export default {
     "I expect prices for short reserve calls to weaken as new batteries qualify. Evenings with weak wind and low hydro output will still reward sites that can charge on midday solar and deliver into import-dependent areas. That favours operators who can switch between reserve bids and energy trading.",
     "未来三年，新电池陆续取得资格，短时备用报价会先下行。少风、枯水的傍晚仍需要进口电，能用午间光伏充电、再向缺电区送电的站点还有利润。能在备用和电能交易之间灵活切换的运营商会占优。"
   ],
+  "ownerCase": [
+    "Low hydro output and retiring plants can lift evening prices, but imported power and newly qualified batteries can close the gap quickly. I would give more weight to trading income only if awards and net receipts per MW hold for two quarters after the next wave qualifies.",
+    "水电偏弱和火电退役会推高晚间电价，进口电力和新取得资格的电池也能很快填补缺口。下一批电池取得资格后，若中标时数和每兆瓦净收入能维持两个季度，我才会提高交易收入在估值中的权重。"
+  ],
   "investmentMeaning": [
     "I would pay more for a transferable minimum payment than for an unsigned grant. Value the extra trading margin from actual settlements after imbalance charges and cycling costs.",
     "相较尚未签约的补助，我更愿意为能转让的最低收入保障付费。交易增收按真实结算扣掉偏差费用和循环成本后估值。"
@@ -117,6 +121,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Wind and solar increase the need for balancing.","风光增加平衡需求。"],
       "status": "proxy",
       "reading": [
         "More wind and solar can increase balancing demand. Hydro and imports determine how much of the ramp is left for batteries.",
@@ -133,6 +138,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Two-hour sites compete for short calls.","两小时电站争抢短时调用。"],
       "status": "gap",
       "reading": [
         "At nearly two hours of storage per installed MW, the fleet competes for similar short calls. Reserve qualification will bring that competition into prices.",
@@ -149,6 +155,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["Check both import and export limits.","同时核查取电与送电上限。"],
       "status": "proxy",
       "reading": [
         "Portfolio MW and MWh hide site differences. Duration, two-way connection limits and reserve commitments set the usable trading window.",
@@ -164,6 +171,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Imbalance charges can erase trading gains.","偏差费用可能抵消交易收益。"],
       "status": "gap",
       "reading": [
         "Deduct charging, imbalance charges, fees and degradation from settlement revenue before deciding what to pay for the project.",
@@ -180,6 +188,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["Testing precedes market qualification.","并网测试早于交易资格。"],
       "status": "observed",
       "reading": [
         "Connection statistics include batteries still in testing. Commercial authorisation and first market participation set the competitive start date.",
@@ -195,6 +204,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["A grant cuts cost while a floor protects income.","补助降低成本，保底保护收入。"],
       "status": "proxy",
       "reading": [
         "A grant lowers the cost of building. A minimum revenue guarantee protects the cash available to service debt when balancing prices fall.",
@@ -211,6 +221,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Hydro, gas and imports can fill the gap.","水电、燃气和进口可补缺口。"],
       "status": "proxy",
       "reading": [
         "Hydro, gas and imports can cover the same tight hours. Compare the MW each can sustain at the relevant location.",

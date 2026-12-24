@@ -94,6 +94,14 @@ export function localChecks(t) {
 
 export function guide(t, market) {
 	return {
+		guarantee: {
+			name: t('三方保底优化','Third-party guaranteed optimisation'),
+			label: 'Third-party guarantee',
+			how: t('业主分别聘请优化商和保底方。按实际收入或独立指数计算缺口，保底方只补差，业主保留上行收益。','The owner hires an optimiser and a separate guarantor. In this example the guarantor pays only a shortfall against realised trading or an independent market index. The owner keeps the upside.'),
+			risk: t('按实际收入结算时，保底方承担符合条件的缺口。指数保底下，即使电站收入不足，指数超过保底线时也没有补差，业主承担基差风险。','An actual floor covers eligible trading shortfalls. An indexed floor can pay nothing when the benchmark beats the strike but the site falls short. The owner retains that basis risk.'),
+			bank: t('核对可用率扣款、拥堵、视同收入和优化商追索权。确认更换优化商后保底仍然有效，并逐年核对偿债覆盖。','Check availability deductions, congestion, deemed revenue and recourse. Test whether replacing the optimiser leaves the guarantee intact and how debt is covered after expiry.'),
+			outlook: t('先核对容量费是否抵减保底。案例与点数演示均未假设未披露的保费、分成或追偿款。','Confirm whether capacity reduces the shortfall. Both illustrations omit undisclosed premiums, sharing and recoveries.'),
+		},
 		merchant: {
 			name: t('委托优化', 'Optimisation'),
 			label: 'Optimisation',

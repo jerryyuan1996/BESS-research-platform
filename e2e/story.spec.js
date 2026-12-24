@@ -228,7 +228,7 @@ test('a market without a story ignores a story link', async ({ page }) => {
   await expect(page.locator('.ix-research-dialog')).toHaveCount(0);
   await page.locator('.public-story-trigger').click();
   await expect(page.locator('.public-story-dialog')).toBeVisible();
-  await expect(page.locator('.public-story-nav button')).toHaveCount(6);
+  await expect(page.locator('.public-story-nav button')).toHaveCount(5);
 });
 
 test('the story hands the reader to the investment case', async ({ page }) => {

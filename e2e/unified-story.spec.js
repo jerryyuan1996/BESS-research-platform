@@ -10,7 +10,7 @@ for(const [id,slug] of Object.entries(historySlugs))test(id+(id==='pl'?' keeps c
  const hasStory=!['es','sa','ca_on','nl','gr','pt','cl'].includes(id),seen=[];
  if(id==='pl'){
   for(const lang of ['zh','en']){
-   for(const chapter of ['history','overview','system','mechanism','investment']){
+   for(const chapter of ['history','overview','system','mechanism','research']){
     await dialog.locator(`.public-story-nav [data-chapter=${chapter}]`).click();
     const material=dialog.locator('.unified-material');await expect(material).toBeVisible();
     if(!await material.evaluate(n=>n.open))await material.locator(':scope > summary').click();
@@ -25,16 +25,16 @@ for(const [id,slug] of Object.entries(historySlugs))test(id+(id==='pl'?' keeps c
     await expect(material.locator('[data-shot="pl-00"],.ix-story-play')).toHaveCount(0);
     expect(await dialog.locator('.public-story-body').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
    }
-   await expect(dialog.locator('.unified-current-case')).toContainText(lang==='zh'?'保持观察':'Watch');
+   await expect(dialog.locator('.unified-current-case, .public-story-nav [data-chapter=investment]')).toHaveCount(0);
    await dialog.locator('.unified-material').screenshot({path:info.outputPath('pl-review-'+lang+'.png')});
-   await dialog.getByRole('button',{name:lang==='zh'?'阅读当前完整研究':'Read current research',exact:true}).click();
+   await dialog.locator('.public-research-button').click();
    await expect(dialog.locator('.ix-research-summary')).toHaveAttribute('aria-busy','false');
    await expect(dialog.locator('.ix-research-summary')).not.toBeEmpty();
    if(lang==='zh')await dialog.getByRole('button',{name:'切换到英文',exact:true}).click();
   }
  }else if(hasStory){
   const owner=id.startsWith('jp_')?'jp':id,module=await import('../src/markets/'+owner+'/story.js');const story=module.story||module.composeStory(id);
-  for(const chapter of ['history','overview','system','mechanism','investment']){
+  for(const chapter of ['history','overview','system','mechanism','research']){
    await dialog.locator(`.public-story-nav [data-chapter=${chapter}]`).click();
    const material=dialog.locator('.unified-material');await expect(material).toBeVisible();
    if(!await material.evaluate(n=>n.open))await material.locator(':scope > summary').click();
@@ -50,11 +50,12 @@ for(const [id,slug] of Object.entries(historySlugs))test(id+(id==='pl'?' keeps c
     if(await detail.locator('.ix-shot-visual').count())await expect(detail.locator('.ix-shot-visual')).toBeVisible();
     expect(await dialog.locator('.public-story-body').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
    }
-   if(id==='it'&&chapter==='investment')await page.screenshot({path:info.outputPath('unified-italy-investment.png')});
+   if(id==='it'&&chapter==='research')await page.screenshot({path:info.outputPath('unified-italy-research.png')});
   }
   expect(new Set(seen).size).toBe([story.opening,...story.chapters.flatMap(c=>c.shots)].length);
  }else{
-  await dialog.locator('.public-story-nav [data-chapter=investment]').click();await expect(dialog.locator('.unified-current-case')).toBeVisible();
+  await dialog.locator('.public-story-nav [data-chapter=system]').click();
+  await expect(dialog.locator('.unified-current-case, .outlook-headline, .public-story-nav [data-chapter=investment]')).toHaveCount(0);
  }
  await dialog.locator('.public-research-button').click();await expect(dialog.locator('.ix-research-summary')).toHaveAttribute('aria-busy','false');
  await expect(dialog.locator('.ix-research-summary')).not.toBeEmpty();await expect(page.locator('.ix-research-dialog')).toHaveCount(0);
@@ -63,8 +64,9 @@ for(const [id,slug] of Object.entries(historySlugs))test(id+(id==='pl'?' keeps c
 
 test('integrated references stay scoped when the reader selects another investor',async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('hub_lens','developer'));await page.goto('/markets/nem');await page.locator('.public-story-trigger').click();
- await page.locator('.public-story-nav [data-chapter=investment]').click();
- await expect(page.locator('.unified-current-case')).toBeVisible();await expect(page.locator('.unified-material-body')).toHaveAttribute('aria-busy','false');
+ await page.locator('.public-story-nav [data-chapter=research]').click();
+ await page.locator('.unified-material > summary').click();
+ await expect(page.locator('.unified-material-body')).toHaveAttribute('aria-busy','false');
  await expect(page.locator('.unified-case-scope')).toContainText('infrastructure-fund perspective');await expect(page.locator('[data-integrated-shot=nem-00]')).toBeVisible();
  const detail=page.locator('.unified-detail').last();const shot=await detail.getAttribute('data-integrated-shot');
  if(!await detail.evaluate(n=>n.open))await detail.locator(':scope > summary').click();

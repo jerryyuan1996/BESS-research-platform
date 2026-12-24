@@ -545,3 +545,31 @@
 	.entry-ledger { position: static; }
 	.entry-band { fill: #e4f0e2; }
 }
+
+
+/* All-equity comparison. Area, including the key, is proportional to peak funding. */
+.fund-comparison .ix-matrix-body {min-width:0;width:100%;container-type:inline-size;}
+.fund-comparison .bubble-key {display:flex;flex-wrap:wrap;align-items:center;justify-content:end;gap:6px 14px;color:var(--ix-muted);font-size:var(--fs-xs);margin:8px 0;}
+.fund-comparison .bubble-key span {display:inline-flex;align-items:center;gap:6px;}
+.fund-comparison .bubble-key span::before {display:none;}
+.bubble-key i {--diameter:48px;display:block;width:calc(var(--diameter)*var(--scale));aspect-ratio:1;border-radius:50%;border:1px solid var(--positive);background:color-mix(in srgb,var(--positive) 31%,transparent);}
+.fund-comparison .ix-fit-matrix .ix-matrix-svg .ix-point .ix-point-dot {fill:var(--positive);fill-opacity:.34;stroke:var(--positive);stroke-width:1;filter:none;}
+.fund-comparison .ix-fit-matrix .ix-matrix-svg .ix-point:is(.selected,:focus-visible,:hover) .ix-point-dot {fill:var(--ix-gold);stroke:var(--ix-gold);fill-opacity:.8;}
+.fund-comparison .ix-fit-matrix .ix-point-label {pointer-events:all;cursor:pointer;}
+.fund-comparison .ix-fit-matrix .ix-label-leader {pointer-events:none;}
+.fund-comparison .ix-fit-matrix .ix-matrix-svg {max-width:none;height:auto;overflow:visible;}
+.fund-comparison .bubble-detail {display:block;border-top:1px solid var(--ix-line);padding:14px 0;background:none;}
+.fund-comparison .bubble-readout {display:flex;gap:12px 26px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-bottom:12px;}
+.bubble-readout>* {min-width:0;}
+.fund-comparison .bubble-readout h3 {font-size:var(--fs-xl);color:var(--ix-gold);margin:0;}
+.fund-comparison .bubble-readout .ix-text-link {font-size:var(--fs-sm);}
+.fund-comparison .bubble-detail .ix-selected-evidence {margin:0;}
+.fund-comparison .ix-matrix-view-switch {margin:18px 0;}
+.fund-comparison>.ix-filter-bar {margin-top:26px;}
+@container(max-width:554px){
+ .bubble-key i {--diameter:28px;}
+ .fund-comparison .bubble-key {justify-content:start;}
+ .fund-comparison .bubble-readout {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+ .fund-comparison .bubble-readout h3 {grid-column:1/-1;}
+ .fund-comparison .ix-fit-matrix .ix-matrix-svg .ix-point-label {font-size:var(--fs-xs);}
+}

@@ -22,6 +22,10 @@ export default {
     "Wind north of the B6 boundary will keep creating paid charging opportunities until transmission catches up. To the south, batteries can discharge into the shortfall. On 24 November, transmission constraints across Britain removed 6.9 GW from available margin. I expect buyers to pay most for sites that repeatedly win dispatch on the right side of a constraint.",
     "在南北输电扩容赶上风电建设前，B6 通道北侧电站能通过充电吸收富余风电，南侧电站则能向缺电区放电。11 月 24 日，英国多处输电瓶颈令约 6.9 GW 发电容量无法计入可用裕度。我预计买方最愿意为能在瓶颈附近持续获调的站点支付溢价。"
   ],
+  "ownerCase": [
+    "An operating battery can earn while rival sites wait for a connection. At a constrained boundary, that advantage depends on how often the operator accepts the site’s bids and what the owner keeps under its toll. I would pay less for the head start if nearby upgrades cut paid calls or competing sites secure early connection dates.",
+    "竞争对手还在等接网时，在运电站已经可以赚钱。站点处在输电瓶颈附近，能赚多少取决于调度机构采纳报价的频率，以及包租合同把多少收益留给业主。如果附近扩网后有偿调用减少，或同区项目提前拿到送电日，我会下调这笔先发溢价。"
+  ],
   "investmentMeaning": [
     "Use firm grid dates to rank development sites. Value operating plants on remaining toll receipts, capacity rights and paid calls that survive nearby grid upgrades.",
     "按已确认的送电日给开发项目排序。在运站按剩余租金、容量费归属和附近线路扩容后仍能保留的调度收入定价。"
@@ -148,6 +152,7 @@ export default {
   "logics": [
     {
       "id": "L1",
+      "takeaway": ["Location determines which constraint the site can relieve.","瓶颈两侧所需的充放电方向不同。"],
       "status": "observed",
       "reading": [
         "Transmission constraints can leave generation on the wrong side of a bottleneck. A battery is most useful where it can charge or discharge on the side that needs it.",
@@ -163,6 +168,7 @@ export default {
     },
     {
       "id": "L2",
+      "takeaway": ["Compare offers and awards by product and hour.","按品种和时段比较报价与中标量。"],
       "status": "proxy",
       "reading": [
         "Reserve competition varies by product and hour. Compare bids and awards for the product the battery can actually provide.",
@@ -178,6 +184,7 @@ export default {
     },
     {
       "id": "L3",
+      "takeaway": ["Charging and reserve share one connection.","充电与备用共用接网容量。"],
       "status": "proxy",
       "reading": [
         "Charging and upward reserve can compete for the same connection and stored energy. Check both against the dispatch record.",
@@ -194,6 +201,7 @@ export default {
     },
     {
       "id": "L4",
+      "takeaway": ["Deduct charging, fees and replacement costs first.","先扣购电、交易和更换成本。"],
       "status": "gap",
       "reading": [
         "For a given connection, deduct charging bills, trading fees and replacement costs from income before pricing the grid premium.",
@@ -209,6 +217,7 @@ export default {
     },
     {
       "id": "L5",
+      "takeaway": ["A firm grid date can bring earnings forward.","锁定送电日可提前获得收入。"],
       "status": "proxy",
       "reading": [
         "Phase 1 offers continue while Phase 2 is on hold. A firm grid date gives an operating or near-ready battery more time to earn before competing sites arrive.",
@@ -226,6 +235,7 @@ export default {
     },
     {
       "id": "L6",
+      "takeaway": ["Signed terms set the income lenders can count.","可融资收入取决于已签条款。"],
       "status": "proxy",
       "reading": [
         "Location-specific procurement is still under consultation. Today’s bankable income comes from the toll, floor or revenue share the site has signed.",
@@ -241,6 +251,7 @@ export default {
     },
     {
       "id": "L7",
+      "takeaway": ["Grid upgrades can remove the local premium.","扩网可能消除区位溢价。"],
       "status": "proxy",
       "reading": [
         "Transmission upgrades and redispatch can relieve the same constraint. A battery’s advantage depends on cost and how quickly it can connect.",
