@@ -15,6 +15,39 @@ import './public.css';
 import { publicChapters, resolvePublicChapter } from './chapters.js';
 import { compactSourceDrawers } from '../../../components/sourcePopup.js';
 
+// A saved guide can open and close while the map, outlook or local context
+// above its entrance is still loading. Recheck the entrance once they settle,
+// unless the reader has already moved on.
+function restoreEntrance(trigger) {
+	if (!trigger) return;
+	trigger.focus({ preventScroll: true });
+	const keepVisible = () => {
+		const bounds = trigger.getBoundingClientRect();
+		if (bounds.top < 88 || bounds.bottom > window.innerHeight)
+			trigger.scrollIntoView({ block: 'center', behavior: 'instant' });
+	};
+	keepVisible();
+	const overview = trigger.closest('#overview');
+	const pending = () => overview?.querySelector(
+		':is(.public-core-storyline, .market-overview-map, .market-overview-context)[aria-busy="true"]',
+	);
+	if (!pending()) return;
+	const events = new AbortController();
+	const observer = new MutationObserver(() => {
+		if (pending()) return;
+		stop();
+		if (document.activeElement === trigger) keepVisible();
+	});
+	function stop() {
+		observer.disconnect();
+		events.abort();
+	}
+	observer.observe(overview, { attributes: true, subtree: true, attributeFilter: ['aria-busy'] });
+	trigger.addEventListener('blur', stop, { signal: events.signal });
+	for (const type of ['keydown', 'wheel', 'pointerdown', 'touchstart'])
+		window.addEventListener(type, stop, { capture: true, passive: true, signal: events.signal });
+}
+
 export function open(ctx) {
 	const summary = PUBLIC_READING_CATALOG[ctx.id];
 	if (!summary) return null;
@@ -86,13 +119,7 @@ export function open(ctx) {
 			// Finish restoring before measuring the translated entrance; a smooth
 			// root scroll can otherwise move it away after the visibility correction.
 			window.scrollTo({ left: previousScroll[0], top: previousScroll[1], behavior: 'instant' });
-			const trigger = ctx.trigger?.isConnected ? ctx.trigger : document.querySelector('.public-story-trigger');
-			trigger?.focus({ preventScroll: true });
-			const bounds = trigger?.getBoundingClientRect();
-			// A translated core narrative can move the entrance beyond the saved
-			// pixel position. Keep the reader at the same visible reading entrance.
-			if (bounds && (bounds.top < 88 || bounds.bottom > window.innerHeight))
-				trigger.scrollIntoView({ block: 'center', behavior: 'instant' });
+			restoreEntrance(ctx.trigger?.isConnected ? ctx.trigger : document.querySelector('.public-story-trigger'));
 		}
 	}
 	const research = () => show('research');
