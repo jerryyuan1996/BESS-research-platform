@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
     "attribution": "Source: Australian Energy Market Operator, regional reference prices from NEMWEB DISPATCHIS."
   },
-  "fetchedAt": "2026-12-24T14:02:35.935Z",
+  "fetchedAt": "2026-12-25T13:59:34.491Z",
   "coverage": {
     "from": "2025-12-21T14:00:00.000Z",
-    "to": "2026-12-22T13:55:00.000Z",
+    "to": "2026-12-23T13:55:00.000Z",
     "resolution": "PT5M",
-    "points": 105387
+    "points": 105675
   },
   "units": {
     "price": "AUD/MWh"
@@ -39,24 +39,24 @@
     "median": 85.1,
     "stdev": 197.97,
     "p5": -6.34,
-    "p95": 122.51,
-    "negativeHoursPct": 0.07641750610500611,
-    "spreadMean": 85,
+    "p95": 122.52,
+    "negativeHoursPct": 0.07666552197802198,
+    "spreadMean": 85.08,
     "spreadMedian": 58.83,
     "spreadP25": 34.31,
     "spreadP75": 102.76,
     "spreadDays": 364,
-    "chargeMean": 39.16,
-    "dischargeMean": 124.17,
+    "chargeMean": 39.18,
+    "dischargeMean": 124.26,
     "durationHours": 4
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 77417,
-    "marginPerCycle": 312.37,
+    "revenuePerMW": 77488,
+    "marginPerCycle": 312.66,
     "inputs": {
-      "chargeMean": 39.16320763450089,
-      "dischargeMean": 124.16718491643765,
+      "chargeMean": 39.18254284913002,
+      "dischargeMean": 124.2622253147893,
       "durationHours": 4,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
@@ -70,16 +70,6 @@
     ]
   },
   "daily": [
-    {
-      "d": "2025-12-23",
-      "n": 288,
-      "mean": 20.51,
-      "min": -58.91,
-      "max": 105.2,
-      "spread": 66.35,
-      "charge": -16.87,
-      "discharge": 49.48
-    },
     {
       "d": "2025-12-24",
       "n": 288,
@@ -3709,12 +3699,22 @@
       "spread": 215.27,
       "charge": -6.04,
       "discharge": 209.23
+    },
+    {
+      "d": "2026-12-23",
+      "n": 288,
+      "mean": 22.34,
+      "min": -42.75,
+      "max": 123.63,
+      "spread": 93.91,
+      "charge": -9.83,
+      "discharge": 84.07
     }
   ],
   "sourceSnapshot": {
     "file": "nem-tas1-prices.json",
-    "contentChecksum": "sha256:990c0c83730430411e88ec60a3904b31ff2f1969cf151302d7bd6543926fe4bf",
-    "points": 105387
+    "contentChecksum": "sha256:f9452f8b5880e1713338ebb7a3f3389f8b2918285828bc74e3acbedad61780df",
+    "points": 105675
   },
   "dispatch": {
     "region": "TAS1",
@@ -3723,6 +3723,6 @@
     "underReviewAtIssue": 5344
   },
   "storageTariffs": {},
-  "contentChecksum": "sha256:18a0a4ef190541d7e018a7ed66dc75c05d936a6827e01983320cd8409206fd64",
-  "summaryChecksum": "sha256:d0d984e76f7d21808dd22b7d28552212d28faa983d3c73c5c65b8b1d90370489"
+  "contentChecksum": "sha256:f5f6fc199dcd8d39e504e46579e5d51a5232755bbaf6b5df856a9639f1c18830",
+  "summaryChecksum": "sha256:d99f9c1a9fc481cd1246941e1e17eec09bad9ba6ecb1557cb6353ecdca92f79e"
 }

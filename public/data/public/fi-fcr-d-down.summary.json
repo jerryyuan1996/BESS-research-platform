@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-24T14:02:54.951Z",
+  "fetchedAt": "2026-12-25T13:59:52.697Z",
   "coverage": {
-    "from": "2025-12-24T15:00:00.000Z",
-    "to": "2026-12-24T22:00:00.000Z",
+    "from": "2025-12-25T14:00:00.000Z",
+    "to": "2026-12-25T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8768
+    "points": 8769
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-24",
-      "n": 9,
-      "mean": 2.17,
-      "min": 2,
-      "max": 2.71,
-      "spread": 2.17,
-      "charge": null,
-      "discharge": 2.17
-    },
-    {
       "d": "2025-12-25",
-      "n": 24,
-      "mean": 2.33,
+      "n": 10,
+      "mean": 2.1,
       "min": 2,
-      "max": 3,
-      "spread": 2.33,
+      "max": 2.4,
+      "spread": 2.1,
       "charge": null,
-      "discharge": 2.33
+      "discharge": 2.1
     },
     {
       "d": "2025-12-26",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-24",
-      "n": 23,
-      "mean": 2.26,
-      "min": 1.66,
+      "n": 24,
+      "mean": 2.23,
+      "min": 1.6,
       "max": 3.97,
-      "spread": 2.26,
+      "spread": 2.23,
       "charge": null,
-      "discharge": 2.26
+      "discharge": 2.23
+    },
+    {
+      "d": "2026-12-25",
+      "n": 23,
+      "mean": 1.61,
+      "min": 1,
+      "max": 2,
+      "spread": 1.61,
+      "charge": null,
+      "discharge": 1.61
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-down.json",
-    "contentChecksum": "sha256:22194260346434d2369e502a442fd32028186746eb18f619514b672e639a91c7",
-    "points": 8768
+    "contentChecksum": "sha256:e016eff22a5439320e30ea9e1ebb65d5f216f477c19445213aa62b8e57256651",
+    "points": 8769
   },
-  "summaryChecksum": "sha256:348734630e1130be496e49c78c0111b0fa8ae01fc2f170b1e6a02834bf004119"
+  "summaryChecksum": "sha256:a24964e117a40fef9217e15f5b701b85ef0fa6291d8ca124932cf1b2f77f70d0"
 }

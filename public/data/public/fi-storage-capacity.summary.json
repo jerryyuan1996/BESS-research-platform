@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-24T14:03:14.575Z",
+  "fetchedAt": "2026-12-25T14:00:07.817Z",
   "coverage": {
     "from": "2026-03-11T12:00:00.000Z",
-    "to": "2026-12-24T12:00:00.000Z",
+    "to": "2026-12-25T12:00:00.000Z",
     "resolution": "PT60M",
-    "points": 6895
+    "points": 6919
   },
   "units": {
     "power": "MW"
@@ -2914,6 +2914,16 @@
     },
     {
       "d": "2026-12-24",
+      "n": 24,
+      "mean": 2350.71,
+      "min": 2350.71,
+      "max": 2350.71,
+      "spread": null,
+      "charge": null,
+      "discharge": null
+    },
+    {
+      "d": "2026-12-25",
       "n": 15,
       "mean": 2350.71,
       "min": 2350.71,
@@ -2925,8 +2935,8 @@
   ],
   "sourceSnapshot": {
     "file": "fi-storage-capacity.json",
-    "contentChecksum": "sha256:64fe2b497434633ad28da2f24fcede22b347e68dbc98ed8aef5ce3cc06d67dc2",
-    "points": 6895
+    "contentChecksum": "sha256:137edd9d9385ea8d8341418c4bd751222195b690bbbc45e037ee52730972166e",
+    "points": 6919
   },
-  "summaryChecksum": "sha256:4cd33253a1bd6acd68336bd91eec32fdad739f911e6a7222f3078b683fe941f7"
+  "summaryChecksum": "sha256:7f2e781d8503c712dbba9d189f6b4400476e4c4e373a3ac08979336390bff15e"
 }

@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-24T14:02:51.576Z",
+  "fetchedAt": "2026-12-25T13:59:50.009Z",
   "coverage": {
-    "from": "2025-12-24T15:00:00.000Z",
-    "to": "2026-12-24T22:00:00.000Z",
+    "from": "2025-12-25T14:00:00.000Z",
+    "to": "2026-12-25T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8768
+    "points": 8769
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-24",
-      "n": 9,
-      "mean": 1.95,
-      "min": 1.5,
-      "max": 2.39,
-      "spread": 1.95,
-      "charge": null,
-      "discharge": 1.95
-    },
-    {
       "d": "2025-12-25",
-      "n": 24,
-      "mean": 1.67,
-      "min": 1,
+      "n": 10,
+      "mean": 1.97,
+      "min": 1.54,
       "max": 2.27,
-      "spread": 1.67,
+      "spread": 1.97,
       "charge": null,
-      "discharge": 1.67
+      "discharge": 1.97
     },
     {
       "d": "2025-12-26",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-24",
-      "n": 23,
-      "mean": 2.49,
+      "n": 24,
+      "mean": 2.58,
       "min": 1.71,
       "max": 4.62,
-      "spread": 2.49,
+      "spread": 2.58,
       "charge": null,
-      "discharge": 2.49
+      "discharge": 2.58
+    },
+    {
+      "d": "2026-12-25",
+      "n": 23,
+      "mean": 1.66,
+      "min": 1.36,
+      "max": 2.27,
+      "spread": 1.66,
+      "charge": null,
+      "discharge": 1.66
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-up.json",
-    "contentChecksum": "sha256:3e13578461043b0eb5b1df7ac1a7ae043704efd74a769ac416cafae283f301bc",
-    "points": 8768
+    "contentChecksum": "sha256:cdaf9dcc62cff638893297428fd8173db3efab57b22c3075a720e3e7f623e89d",
+    "points": 8769
   },
-  "summaryChecksum": "sha256:73374a3c60fe6b35f49a11e97636279bed8ad9d696df18fc60746210a606ea2e"
+  "summaryChecksum": "sha256:46ab9b556efb8b381b252c2f4ef0babf7bcabc62d7bd84222d1b5a6a21b1f846"
 }

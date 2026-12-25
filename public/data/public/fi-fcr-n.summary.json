@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-24T14:02:48.618Z",
+  "fetchedAt": "2026-12-25T13:59:47.120Z",
   "coverage": {
-    "from": "2025-12-24T15:00:00.000Z",
-    "to": "2026-12-24T22:00:00.000Z",
+    "from": "2025-12-25T14:00:00.000Z",
+    "to": "2026-12-25T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8768
+    "points": 8769
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-24",
-      "n": 9,
-      "mean": 4.92,
-      "min": 4.63,
-      "max": 5.29,
-      "spread": 4.92,
-      "charge": null,
-      "discharge": 4.92
-    },
-    {
       "d": "2025-12-25",
-      "n": 24,
-      "mean": 4.77,
+      "n": 10,
+      "mean": 4.65,
       "min": 4.5,
-      "max": 5.2,
-      "spread": 4.77,
+      "max": 4.97,
+      "spread": 4.65,
       "charge": null,
-      "discharge": 4.77
+      "discharge": 4.65
     },
     {
       "d": "2025-12-26",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-24",
-      "n": 23,
-      "mean": 5.03,
-      "min": 4.47,
+      "n": 24,
+      "mean": 4.98,
+      "min": 4,
       "max": 6.94,
-      "spread": 5.03,
+      "spread": 4.98,
       "charge": null,
-      "discharge": 5.03
+      "discharge": 4.98
+    },
+    {
+      "d": "2026-12-25",
+      "n": 23,
+      "mean": 3.47,
+      "min": 2,
+      "max": 4,
+      "spread": 3.47,
+      "charge": null,
+      "discharge": 3.47
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:5e18ecedcb3da04201a621a50b11ee0194dc3b3dd9cf25e1abc5486079af4a96",
-    "points": 8768
+    "contentChecksum": "sha256:e0fafdf2eb652736fd0b9a4f25157686f85ca6d69873fc16666c97d673f88e31",
+    "points": 8769
   },
-  "summaryChecksum": "sha256:a69e54fadd339fe7d76227450425862ef783fa444b02fe5887c9389d9623e856"
+  "summaryChecksum": "sha256:3fa733751ebb642750ebe604f4fe5a62f2546ad04baed5e475b9a0ead12ee2d5"
 }
