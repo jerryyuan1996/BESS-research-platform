@@ -14,10 +14,10 @@
     "licenceUrl": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
     "attribution": "Source: Australian Energy Market Operator, regional reference prices from NEMWEB DISPATCHIS."
   },
-  "fetchedAt": "2026-12-26T13:23:15.650Z",
+  "fetchedAt": "2026-12-27T13:33:33.650Z",
   "coverage": {
-    "from": "2025-12-22T14:00:00.000Z",
-    "to": "2026-12-24T13:55:00.000Z",
+    "from": "2025-12-23T14:00:00.000Z",
+    "to": "2026-12-25T13:55:00.000Z",
     "resolution": "PT5M",
     "points": 105675
   },
@@ -35,12 +35,12 @@
     "points": 104832,
     "coverageDays": 364,
     "pointsPerHour": 12,
-    "mean": 69.82,
-    "median": 71.86,
-    "stdev": 87.34,
+    "mean": 69.81,
+    "median": 71.83,
+    "stdev": 87.35,
     "p5": -5,
     "p95": 140.93,
-    "negativeHoursPct": 0.09434142246642246,
+    "negativeHoursPct": 0.09457989926739926,
     "spreadMean": 99.06,
     "spreadMedian": 90.49,
     "spreadP25": 70.83,
@@ -52,11 +52,11 @@
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 94684,
-    "marginPerCycle": 382.04,
+    "revenuePerMW": 94687,
+    "marginPerCycle": 382.06,
     "inputs": {
-      "chargeMean": 20.09820798992675,
-      "dischargeMean": 119.15619503720244,
+      "chargeMean": 20.097020782394697,
+      "dischargeMean": 119.15802843921709,
       "durationHours": 4,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
@@ -70,16 +70,6 @@
     ]
   },
   "daily": [
-    {
-      "d": "2025-12-25",
-      "n": 288,
-      "mean": 38.04,
-      "min": -12.12,
-      "max": 80.39,
-      "spread": 84.47,
-      "charge": -8.09,
-      "discharge": 76.38
-    },
     {
       "d": "2025-12-26",
       "n": 288,
@@ -3709,11 +3699,21 @@
       "spread": 88.44,
       "charge": 18.48,
       "discharge": 106.92
+    },
+    {
+      "d": "2026-12-25",
+      "n": 288,
+      "mean": 33.49,
+      "min": -14,
+      "max": 85.21,
+      "spread": 85.57,
+      "charge": -8.52,
+      "discharge": 77.05
     }
   ],
   "sourceSnapshot": {
     "file": "nem-qld1-prices.json",
-    "contentChecksum": "sha256:7ad4096a61c1103d4f890234304e64b7ef6cb0da5a86f7127bed204843a28173",
+    "contentChecksum": "sha256:9da8598fa30d684181673f1e06d3f2eb16d73c47c50319710c079f2286baca8d",
     "points": 105675
   },
   "dispatch": {
@@ -3726,9 +3726,9 @@
     "energex": {
       "status": "observed-prices",
       "days": 364,
-      "from": "2025-12-25",
-      "to": "2026-12-24",
-      "merchantPerMWYear": 93126.64165267006,
+      "from": "2025-12-26",
+      "to": "2026-12-25",
+      "merchantPerMWYear": 93129.91134734129,
       "variableNetworkPerMWYear": -10.084674834356818,
       "fixedPerMWYear": 6021.445555555555,
       "demandPerMWYearAtUnity": 0,
@@ -3740,6 +3740,6 @@
       "durationHours": 4
     }
   },
-  "contentChecksum": "sha256:cd928f61517e2d71ee44ea2411f9f63971063df8dbcd485bbb18bfc75da63a0c",
-  "summaryChecksum": "sha256:ca4b3468654626cb3c73b8b9d64da13f38a46841153d4835fc0d52f046750c66"
+  "contentChecksum": "sha256:7c7bca02fae28db822073695ac1c87fefeefeabc95560ca595420029124936a3",
+  "summaryChecksum": "sha256:71a1b387d0784f7a34c4cbecd6f2db3c21ba8bf02ebb51277028c0cf9e7c42a7"
 }
