@@ -1,9 +1,11 @@
 .risk-matrix { min-width: 0; }
-.risk-panel { --risk-surface: var(--ix-panel); color: var(--ix-ink); }
+.risk-active .ix-matrix-panel { background: var(--page); border: 0; padding-inline: 0; }
+.risk-panel { --risk-surface: var(--page); color: var(--ix-ink); }
+.risk-full .risk-panel { --risk-surface: var(--sheet); }
 .risk-tools, .risk-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
 .risk-tools { justify-content: space-between; }
 .risk-tools strong { font-size: var(--fs-sm); font-weight: var(--fw-medium); }
-.risk-legend { gap: 5px; }
+.risk-legend { gap: 6px 18px; }
 .risk-panel [data-risk] {
 	background: var(--tone);
 	color: var(--type);
@@ -11,41 +13,69 @@
 	font-weight: var(--fw-medium);
 	font-variant-numeric: tabular-nums;
 	border: 0;
-	border-radius: var(--r-sm);
+	border-radius: var(--r-xs);
 	text-align: center;
 }
-.risk-panel [data-risk="1"] { --tone: #bde7d9; --type: #105345; }
-.risk-panel [data-risk="2"] { --tone: #dcf2e9; --type: #316658; }
-.risk-panel [data-risk="3"] { --tone: #fbefca; --type: #705014; }
-.risk-panel [data-risk="4"] { --tone: #fbd8bd; --type: #843f1f; }
-.risk-panel [data-risk="5"] { --tone: #f4b7b5; --type: #85272a; }
-.risk-panel [data-risk="na"] { --tone: color-mix(in srgb, var(--secondary) 13%, var(--risk-surface)); --type: var(--secondary); }
-.risk-legend [data-risk], .risk-tools b[data-risk] { padding: 4px 10px; }
+.risk-panel [data-risk="1"] { --tone: var(--affirm); --type: var(--positive); }
+.risk-panel [data-risk="2"] { --tone: #e1eff7; --type: var(--link); }
+.risk-panel [data-risk="3"] { --tone: var(--caution); --type: var(--gold-ui); }
+.risk-panel [data-risk="4"] { --tone: #f8deca; --type: #843f1f; }
+.risk-panel [data-risk="5"] { --tone: #f5c8ce; --type: #85272a; }
+.risk-panel [data-risk="na"] { --tone: var(--inset); --type: var(--secondary); }
+@media screen {
+	[data-theme="dark"] .risk-panel [data-risk="2"] { --tone: #142a3c; --type: #9ac8dd; }
+	[data-theme="dark"] .risk-panel [data-risk="3"] { --tone: #302b21; --type: #e7c288; }
+	[data-theme="dark"] .risk-panel [data-risk="4"] { --tone: #422a22; --type: #f2ae82; }
+	[data-theme="dark"] .risk-panel [data-risk="5"] { --tone: #542632; --type: #ffb0ad; }
+	[data-theme="dark"] .risk-panel [data-risk="na"] { --tone: #101b27; --type: #8497a9; }
+}
+.risk-legend [data-risk] {
+	display: inline-flex; align-items: center; gap: 6px;
+	background: transparent; color: var(--type); font-weight: var(--fw-normal);
+}
+.risk-legend [data-risk]::before {
+	content: ''; width: 10px; height: 10px; border-radius: var(--r-xs);
+	background: color-mix(in srgb, var(--type) 60%, var(--tone));
+}
+.risk-tools b[data-risk] { padding: 4px 10px; }
 .risk-panel .risk-hint { margin: 10px 0; color: var(--secondary); font-size: var(--fs-xs); line-height: 1.6; }
 .risk-panel .risk-expand, .risk-detail .risk-tools button {
 	color: var(--link); background: transparent; border: 1px solid var(--rule);
 	font-size: var(--fs-sm); padding: 5px 12px; min-height: 36px; border-radius: var(--r-xs);
 }
 .risk-panel .risk-expand:hover, .risk-detail .risk-tools button:hover { border-color: currentColor; }
-.risk-scroll { position: relative; overflow: auto; max-height: min(63dvh, 690px); border-block: 1px solid var(--rule); }
+.risk-scroll {
+	position: relative; overflow: auto; max-height: min(63dvh, 690px); border-block: 1px solid var(--rule);
+	scrollbar-color: var(--divider) var(--risk-surface); scrollbar-width: thin;
+	scroll-padding: 60px 4px 4px 150px;
+}
 .risk-scroll table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; min-width: 1180px; }
 :lang(en) .risk-scroll table { min-width: 1370px; }
-.risk-scroll :is(th,td) { padding: 2px; text-align: center; line-height: 1.3; }
+.risk-scroll :is(th,td) { padding: 1.5px; text-align: center; line-height: 1.3; border: 0; }
 .risk-scroll th { background: var(--risk-surface); }
 .risk-scroll th:first-child { position: sticky; left: 0; width: 148px; text-align: left; padding-left: 6px; z-index: 1; }
-.risk-scroll thead th { position: sticky; top: 0; z-index: 2; }
+.risk-scroll thead th { position: sticky; top: 0; z-index: 2; box-shadow: inset 0 -1px var(--rule); }
 .risk-scroll thead th:first-child { z-index: 3; }
 .risk-scroll thead button {
 	font-size: var(--fs-xs); font-weight: var(--fw-medium); padding: 6px 1px; width: 100%; min-height: 48px;
-	background: none; border: none; color: var(--ix-body); text-align: inherit; text-wrap: balance;
+	background: none; border: none; color: var(--secondary); text-align: inherit; text-wrap: balance;
 }
 .risk-scroll thead button:is([aria-pressed="true"],:hover) { color: var(--ix-gold); }
 .risk-scroll th[aria-sort="descending"] button::after { content: ' ↓'; }
-.risk-scroll tbody th a { display: block; font-size: var(--fs-sm); color: var(--ix-ink); font-weight: var(--fw-medium); padding: 7px 0; }
+.risk-scroll tbody th a {
+	display: block; font-size: var(--fs-sm); color: var(--ix-body); font-weight: var(--fw-medium);
+	padding: 6px 5px 6px 0; white-space: normal; overflow-wrap: anywhere; text-wrap: balance;
+}
+.risk-scroll td { position: relative; }
 .risk-scroll tbody tr:is(.is-current,:hover,:focus-within) a { color: var(--ix-gold); }
 .risk-scroll tbody tr.is-current th { box-shadow: inset 2px 0 var(--ix-gold); }
-.risk-scroll td button { display: block; min-height: 37px; width: 100%; padding: 4px 1px; }
-.risk-scroll :is(button,a):focus-visible, .risk-scroll td button:hover { outline: 2px solid currentColor; outline-offset: -3px; }
+.risk-scroll td button { display: block; min-height: 37px; width: 100%; padding: 4px 1px; white-space: normal; }
+.risk-scroll thead button { white-space: normal; overflow-wrap: anywhere; }
+.risk-scroll :is(button,a):focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.risk-scroll td button:hover { box-shadow: inset 0 0 0 1px var(--type); }
+.risk-scroll tbody tr:is(:hover,:focus-within) button, .risk-scroll td.is-sorted button {
+	background: color-mix(in srgb, var(--type) 7%, var(--tone));
+}
 .risk-scroll tbody th a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .risk-matrix dialog {
 	margin: auto; border: 1px solid var(--rule); background: var(--ix-panel); color: var(--ix-ink);
@@ -64,8 +94,9 @@
 .risk-detail p + p { margin-top: 6px; }
 .risk-detail a { display: inline-block; margin-top: 10px; color: var(--link); font-size: var(--fs-sm); }
 @media (max-width: 900px) {
-	.risk-legend { order: 1; width: 100%; }
-	.risk-legend [data-risk] { padding: 4px 7px; }
+	.risk-legend { order: 1; width: 100%; gap: 6px 12px; }
+	.risk-legend [data-risk] { gap: 4px; }
+	.risk-scroll { scroll-padding-inline-start: 112px; }
 	.risk-scroll th:first-child { width: 110px; }
 	.risk-scroll tbody th a { font-size: var(--fs-xs); }
 	.risk-scroll td button { min-height: 42px; }

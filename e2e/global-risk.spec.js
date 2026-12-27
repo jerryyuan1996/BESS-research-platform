@@ -12,7 +12,25 @@ test('risk heatmap supports sorting, evidence, keyboard dismissal and filtered d
 	await expect(page.locator('[data-risk-market=nl]')).toHaveCount(1);
 	await expect(rows.first().locator('td button')).toHaveCount(14);
 	await expect(page.locator('[data-risk-market=se] [data-risk=na]')).toHaveCount(14);
+	const palette = () => page.locator('.risk-scroll tbody').evaluate(table => {
+		function luminance(rgb) {
+			const [r,g,b] = rgb.match(/\d+/g).slice(0,3).map(Number).map(n => {
+				const v = n / 255;
+				return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+			});
+			return .2126*r + .7152*g + .0722*b;
+		}
+		return [1,2,3,4,5,'na'].map(value => {
+			const styles = getComputedStyle(table.querySelector('[data-risk="' + value + '"]'));
+			const bg = luminance(styles.backgroundColor), ink = luminance(styles.color);
+			return {bg, contrast: (Math.max(bg, ink) + .05) / (Math.min(bg, ink) + .05)};
+		});
+	});
+	expect((await palette()).every(s => s.bg < .1 && s.contrast >= 4.5)).toBe(true);
 	await page.screenshot({ path: info.outputPath('risks.png') });
+	await page.locator('.appearance-switch').click();
+	expect((await palette()).every(s => s.bg > .5 && s.contrast >= 4.5)).toBe(true);
+	await page.locator('.appearance-switch').click();
 	const column = page.locator('th[data-sort=gridScarcity] button');
 	const order = () => rows.evaluateAll(trs => trs.map(tr => tr.dataset.riskMarket));
 	const original = await order();
@@ -24,6 +42,9 @@ test('risk heatmap supports sorting, evidence, keyboard dismissal and filtered d
 	expect(await order()).toEqual(original);
 	await page.locator('.risk-expand').click();
 	await expect(page.locator('.risk-full')).toBeVisible();
+	expect(await page.locator('.risk-scroll th button, .risk-scroll tbody th a').evaluateAll(labels =>
+		labels.every(label => label.scrollWidth <= label.clientWidth + 1))).toBe(true);
+	await page.screenshot({ path: info.outputPath('expanded.png') });
 	await page.locator('[data-risk-market=nl] [data-dimension=gridScarcity]').click();
 	await expect(page.locator('.risk-detail')).toContainText('荷兰');
 	await expect(page.locator('.risk-detail')).toContainText('4/5');

@@ -130,6 +130,11 @@ export function renderRiskMatrix(rows, { on, selected, sort, onSort }) {
 	function order() {
 		const ordered = key ? [...entries].sort((a, b) => (b.row.cells[key].risk ?? 0) - (a.row.cells[key].risk ?? 0)) : entries;
 		body.replaceChildren(...ordered.map(item => item.tr));
+		const index = columns.findIndex(column => column.id === key);
+		for (const { tr } of entries) {
+			tr.querySelector('.is-sorted')?.classList.remove('is-sorted');
+			if (index > 0) tr.cells[index].classList.add('is-sorted');
+		}
 		for (const th of header.children) {
 			const active = th.dataset.sort === key;
 			th.setAttribute('aria-sort', active ? (key ? 'descending' : 'other') : 'none');
