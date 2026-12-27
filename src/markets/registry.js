@@ -1,15 +1,15 @@
 /* ---------------------------------------------------------------------------
    THE MARKET REGISTRY — the canonical list of available markets.
 
-   This file is the ONLY place the application learns that a market exists.
-   Everything downstream derives from it:
+   publicMarkets covers navigation and research routes. The narrower markets
+   list defines the allocation universe and supplies the following:
 
      market cards · market navigation · market routes · comparison columns ·
      market selectors · the global comparison engine · market counts ·
      supported strategy lists
 
-   Adding a market is: create its directory, import it here, add it to the array.
-   Nothing else in the app needs to change. See docs/adding-a-market.md.
+   A research profile can appear in research.js before it has a model.
+   Promote it by removing that entry when registering its investment module.
 
    Order matters — it is the display order everywhere, and it is the tie-break
    order for best/worst highlighting in the league table.
@@ -18,6 +18,7 @@
    to write one, add a capability flag or a manifest field instead.
    --------------------------------------------------------------------------- */
 import { decisionProfileForMarket } from './decisionProfiles.js';
+import { researchMarkets } from './research.js';
 import wa from './wa/index.js';
 import gb from './gb/index.js';
 import ie from './ie/index.js';
@@ -81,7 +82,13 @@ export const markets = registeredMarkets.map(market => applySponsorAssumptions({
 // ---- derived lookups -------------------------------------------------------
 
 const byIdMap = new Map(markets.map(m => [m.manifest.id, m]));
-const bySlugMap = new Map(markets.map(m => [m.manifest.slug, m]));
+// Routing and navigation include research even before a project can be priced.
+// Allocation, investment decisions and their historical denominators stay separate.
+export const publicMarkets = [
+  ...markets,
+  ...researchMarkets.map(({load, ...manifest}) => ({manifest, loadProfile: load})),
+];
+const bySlugMap = new Map(publicMarkets.map(m => [m.manifest.slug, m]));
 
 export const byId = (id) => byIdMap.get(id) || null;
 export const bySlug = (slug) => bySlugMap.get(slug) || null;

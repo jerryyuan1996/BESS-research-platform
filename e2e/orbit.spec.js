@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { researchMarkets } from '../src/markets/research.js';
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion:'reduce' });
@@ -14,8 +15,10 @@ test('satellite atlas connects all 22 cases to attributed grids, even after rapi
   const listing=page.locator('[data-orbit-market]');
   await expect(map.locator('[data-projection] canvas')).toBeVisible();
   await menu.click();
-  await expect(listing).toHaveCount(22);
-  const ids=await listing.evaluateAll(buttons=>buttons.map(b=>b.dataset.orbitMarket));
+  await expect(listing).toHaveCount(26);
+  const listed=await listing.evaluateAll(buttons=>buttons.map(b=>b.dataset.orbitMarket));
+  const ids=listed.filter(id=>!researchMarkets.some(r=>r.id===id));
+  expect(new Set(ids).size).toBe(22);
   expect(ids).toEqual(expect.arrayContaining(['nl', 'gr', 'pt', 'cl']));
   for (const id of ids) {
     const item=page.locator('[data-orbit-market="'+id+'"]');
@@ -87,6 +90,44 @@ test('satellite atlas connects all 22 cases to attributed grids, even after rapi
   await expect(page.locator('.orbit-map')).toHaveAttribute('data-orbit','world');
   await expect(page.locator('.orbit-cities')).toBeHidden();
   expect(new URL(page.url()).searchParams.has('orbit')).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test('research markets are searchable in both languages and have city labels without project or grid data', async ({page}) => {
+  const errors=[];
+  page.on('pageerror', e=>errors.push(e.message));
+  const cities={se:'Stockholm',dk:'Copenhagen',fr:'Paris',nz:'Wellington'};
+  await page.goto('/?lang=en&orbit=nl');
+  await expect(page.locator('.orbit-grid-key')).toBeVisible();
+  for (const {id,name,slug,currency} of researchMarkets) {
+    await page.locator('.orbit-browse').click();
+    const search=page.locator('.orbit-directory input');
+    await search.fill(name[1]);
+    await expect(page.locator('[data-orbit-market]')).toHaveCount(1);
+    await search.fill(name[0]);
+    await page.locator('[data-orbit-market="'+id+'"]').click();
+    await expect(page.locator('.orbit-map')).toHaveAttribute('data-orbit',id);
+    await expect(page.locator('.orbit-title h1')).toHaveText(name[0]);
+    await expect(page.locator('.orbit-city span:visible').first()).toHaveText(cities[id]);
+    await expect(page.locator('.orbit-city span:visible').nth(2)).toBeVisible();
+    await expect(page.locator('.orbit-grid-key, .fund-key, .orbit-lab[href]')).toHaveCount(0);
+    await expect(page.locator('.orbit-flow')).toBeHidden();
+    await expect(page.locator('.orbit-unpriced')).toContainText('No project valuation');
+    await expect(page.locator('.fund-design')).toHaveText(currency);
+    await expect(page.locator('.fund-explain a')).toHaveAttribute('href','/markets/'+slug);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width+1);
+  }
+  await page.goto('/?lang=zh&orbit=nz');
+  await expect(page.locator('.orbit-title h1')).toHaveText('新西兰');
+  await expect(page.locator('[data-orbit-city="Wellington"] span')).toHaveText('惠灵顿');
+  await page.locator('.fund-explain a').click();
+  await expect(page).toHaveURL(/\/markets\/new-zealand/);
+  await page.goBack();
+  await expect(page.locator('.orbit-map')).toHaveAttribute('data-orbit','nz');
+  await page.locator('.orbit-browse').click();
+  await page.locator('[data-orbit-market=nl]').click();
+  await expect(page.locator('.orbit-grid-key')).toBeVisible();
+  await expect(page.locator('.orbit-lab')).toHaveAttribute('href','/storage.html?lang=zh&market=nl');
   expect(errors).toEqual([]);
 });
 

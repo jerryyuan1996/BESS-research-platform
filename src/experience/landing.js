@@ -1,6 +1,7 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { app } from '../app/state.js';
+import { researchMarkets } from '../markets/research.js';
 import { siteHeader, siteFooter, link } from './chrome.js';
 import { FUND_SCREEN } from './fundScreen.js';
 import './landing.css';
@@ -16,11 +17,20 @@ const labels = {
 	'not-accessible': ['Not accessible', '暂不开放'],
 };
 const path = (r) => '/markets/' + r.slug + (r.play ? '?play=' + encodeURIComponent(r.play) : '');
+const researchRows = researchMarkets.map(({ id, slug, name, currency, region, coordinates: [lon, lat], span, focus }) => ({
+	id, slug, name, currency, region,
+	position: { lon, lat, span },
+	researchOnly: true,
+	level: 'research',
+	interest: ['Research only', '市场研究'],
+	driver: focus,
+}));
+const total = FUND_SCREEN.total + researchRows.length;
 
 const action = (cls, label, text = L(label)) =>
 	h('button', { type: 'button', class: cls, 'aria-label': L(label), title: L(label) }, text);
 let visited = false;
-function cover({ rows, on, total }) {
+function cover({ rows, on, priced }) {
 	const initial = new URLSearchParams(location.search).get('orbit');
 	// Only offer the entrance on a direct home load. Internal links and Back
 	// must always reveal the working atlas immediately.
@@ -46,8 +56,8 @@ function cover({ rows, on, total }) {
 			'p',
 			{ class: 'orbit-deck' },
 			L([
-				'Storage returns, revenue quality and downside risk across ' + total + ' markets.',
-				'比较 ' + total + ' 个市场的储能投资回报、收入结构与下行风险。',
+				'Explore battery storage in ' + total + ' markets and compare modelled returns in ' + priced + '.',
+				'研究 ' + total + ' 个市场的储能机会，比较其中 ' + priced + ' 个市场的项目回报测算。',
 			]),
 		),
 		h('div', { class: 'orbit-actions' }, browse, link('/returns', ['Compare returns  ↗', '回报对比  ↗'], 'orbit-compare')),
@@ -126,8 +136,16 @@ function cover({ rows, on, total }) {
 		interest.dataset.level = r.level;
 		interest.replaceChildren(h('span', {}, L(r.interest)));
 		driver.replaceChildren(h('span', {}, L(r.driver)));
-		status.replaceChildren(h('span', {}, L(['Project · ', '基准 · ']) + L(labels[r.call])));
-		design.replaceChildren(h('span', {}, L(r.label || ['Research only', '仅作研究'])));
+		lab.hidden = !!r.researchOnly;
+		if (r.researchOnly) {
+			lab.removeAttribute('href');
+			status.replaceChildren(h('span', {}, L(['Local currency', '当地货币'])));
+			design.replaceChildren(h('span', {}, r.currency));
+		} else {
+			lab.href = '/storage.html?lang=' + app.lang + (selected ? '&market=' + encodeURIComponent(r.id) : '');
+			status.replaceChildren(h('span', {}, L(['Project · ', '基准 · ']) + L(labels[r.call])));
+			design.replaceChildren(h('span', {}, L(r.label || ['Research only', '仅作研究'])));
+		}
 		destination.replaceChildren(
 			link(
 				path(r),
@@ -147,7 +165,9 @@ function cover({ rows, on, total }) {
 							Number.isFinite(r.secured) ? Math.round(r.secured * 100) + '%' : '—',
 						),
 					)
-				: h('p', { class: 'orbit-unpriced' }, L(['Insufficient inputs to price this case', '资料不足，暂不测算回报'])),
+				: h('p', { class: 'orbit-unpriced' }, L(r.researchOnly
+					? ['Revenue, grid access and risk research. No project valuation or rating.', '研究收益机制、并网与风险，暂无项目估值或投资评级。']
+					: ['Insufficient inputs to price this case', '资料不足，暂不测算回报'])),
 		);
 	}
 	function select(row, zoom = true) {
@@ -156,7 +176,6 @@ function cover({ rows, on, total }) {
 		selected = zoom ? r : null;
 		heading.textContent = zoom ? L(r.name) : L(overview);
 		hero.classList.toggle('is-focused', zoom);
-		lab.href = '/storage.html?lang=' + app.lang + (zoom ? '&market=' + encodeURIComponent(r.id) : '');
 		lab.textContent = zoom
 			? L(['Trading simulator ↗', '模拟交易策略 ↗'])
 			: L(['Battery dispatch in 3D ↗', '储能交易 3D 演示 ↗']);
@@ -173,7 +192,7 @@ function cover({ rows, on, total }) {
 	import('./orbit.js')
 		.then(({ mountOrbit, ORBIT_ROWS }) => {
 			if (!hero.isConnected) return;
-			catalog = [...rows, ...ORBIT_ROWS.filter((r) => !rows.some((x) => x.id === r.id))];
+			catalog = [...rows, ...ORBIT_ROWS.filter((r) => !rows.some((x) => x.id === r.id)), ...researchRows];
 			globe = mountOrbit({ stage, map, browse, foot, select, labels, rows: catalog, hero,
 				preview: (row) => { if (!selected) preview(row); },
 			});
@@ -192,7 +211,7 @@ function cover({ rows, on, total }) {
 }
 
 function researchMenu() {
-	const { counts, priced, above, total } = FUND_SCREEN;
+	const { counts, priced, above } = FUND_SCREEN;
 	const metric = (number, title) => h('li', {}, h('b', {}, number), L(title));
 	const title = L(['Research & sources', '研究与来源']);
 	const dialog = h(

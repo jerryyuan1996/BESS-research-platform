@@ -11,13 +11,22 @@ export const JURISDICTIONS = {
   JP:['Japan','日本'], US:['United States','美国'], CA:['Canada','加拿大'],
   SA:['Saudi Arabia','沙特阿拉伯'], EU:['European Union','欧盟'], NZ:['New Zealand','新西兰'],
   KZ:['Kazakhstan','哈萨克斯坦'], NL:['Netherlands','荷兰'], SE:['Sweden','瑞典'],
+  DK:['Denmark','丹麦'], FR:['France','法国'],
   CD:['DR Congo','刚果（金）'], MX:['Mexico','墨西哥'], CN:['China','中国'],
   HR:['Croatia','克罗地亚'], TR:['Türkiye','土耳其'],
 };
-export const MARKET_JURISDICTION = {de:'DE',gb:'GB',it:'IT',ie:'IE',fi:'FI',pl:'PL',ro:'RO',es:'ES',nem:'AU-NEM',wa:'AU-WA',jp_tokyo:'JP',jp_kyushu:'JP',jp_hokkaido:'JP',pjm:'US',ercot:'US',caiso:'US',ca_on:'CA',sa:'SA',nl:'NL',gr:'GR',pt:'PT',cl:'CL'};
+// Research pages can display national headlines without tagging them for the investment brief.
+const RESEARCH_JURISDICTIONS = {se:'SE',dk:'DK',fr:'FR',nz:'NZ'};
+export const MARKET_JURISDICTION = {de:'DE',gb:'GB',it:'IT',ie:'IE',fi:'FI',pl:'PL',ro:'RO',es:'ES',nem:'AU-NEM',wa:'AU-WA',jp_tokyo:'JP',jp_kyushu:'JP',jp_hokkaido:'JP',pjm:'US',ercot:'US',caiso:'US',ca_on:'CA',sa:'SA',nl:'NL',gr:'GR',pt:'PT',cl:'CL',...RESEARCH_JURISDICTIONS};
 export const NEWS_CATEGORIES = {capital:['Capital & M&A','资本与并购'],policy:['Policy & trade','政策与贸易'],grid:['Grid & markets','电网与市场'],technology:['Technology','储能技术']};
-const COUNTRY_TERMS = {US:/\b(?:United States|USA|American)\b|\bU\.S\.(?=\W|$)/i,CA:/\bCanad(?:a|ian)\b/i,EU:/\b(?:European Union|EU)\b/i,NZ:/\bNew Zealand\b/i};
-const ADDITIONAL_COUNTRY_TERMS = {KZ:/\bKazakh(?:stan)?\b/i,NL:/\b(?:Netherlands|Dutch)\b/i,SE:/\b(?:Sweden|Swedish)\b/i,CD:/\b(?:DRC|DR Congo|Democratic Republic of (?:the )?Congo)\b/i,MX:/\bMexic(?:o|an)\b/i,CN:/\b(?:China|Chinese|Hong Kong)\b/i,HR:/\bCroatia(?:n)?\b/i,TR:/\b(?:Türkiye|Turkey|Turkish)\b/i,US:/\b(?:Louisiana|Indiana|Utah)\b/i};
+const COUNTRY_TERMS = {
+  US:/\b(?:United States|USA|American)\b|\bU\.S\.(?=\W|$)/i,CA:/\bCanad(?:a|ian)\b/i,EU:/\b(?:European Union|EU)\b/i,
+  NZ:/\b(?:New Zealand|Aotearoa)\b|新西兰/i,
+  SE:/\b(?:Sweden|Swedish|Sverige)\b|瑞典/i,
+  DK:/\b(?:Denmark|Danish|Danmark)\b|丹麦/i,
+  FR:/\b(?:France|French)\b|法国/i,
+};
+const ADDITIONAL_COUNTRY_TERMS = {KZ:/\bKazakh(?:stan)?\b/i,NL:/\b(?:Netherlands|Dutch)\b/i,CD:/\b(?:DRC|DR Congo|Democratic Republic of (?:the )?Congo)\b/i,MX:/\bMexic(?:o|an)\b/i,CN:/\b(?:China|Chinese|Hong Kong)\b/i,HR:/\bCroatia(?:n)?\b/i,TR:/\b(?:Türkiye|Turkey|Turkish)\b/i,US:/\b(?:Louisiana|Indiana|Utah)\b/i};
 export function newsJurisdictions(item, markets = tagHeadline(item)) {
   const found = new Set(markets.map(id => MARKET_JURISDICTION[id]).filter(Boolean));
   for (const [id, pattern] of Object.entries(COUNTRY_TERMS)) if (pattern.test(`${item.title} ${item.summary || ''}`)) found.add(id);
@@ -40,9 +49,10 @@ export function newsItems(snapshot) {
 }
 export function filterNews(items, params, market, now = Date.now()) {
   if ((params.get('type') && params.get('type') !== 'news') || ['topic','lifecycle','mechanism','deadline','freshness','strength','review'].some(key => params.get(key))) return [];
+  const marketId = market || params.get('market');
+  const researchRegion = RESEARCH_JURISDICTIONS[marketId];
   return items.filter(item => {
-    const marketId = market || params.get('market');
-    if (marketId && !item.markets.includes(marketId)) return false;
+    if (researchRegion ? !item.jurisdictions.includes(researchRegion) : marketId && !item.markets.includes(marketId)) return false;
     const jurisdiction = params.get('jurisdiction');
     if (jurisdiction === 'unmapped' ? item.jurisdictions.length : jurisdiction && !item.jurisdictions.includes(jurisdiction)) return false;
     if (params.get('category') && item.category !== params.get('category')) return false;

@@ -146,7 +146,7 @@
 	.screen-totals strong { font-size: var(--fs-2xl); }
 	.fund-comparison .ix-filter-bar .ix-segments { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); }
 	.fund-comparison .ix-filter-bar .ix-segments button { padding: 4px 2px; min-width: 0; font-size: var(--fs-2xs); }
-	.fund-comparison .ix-matrix-view-switch { display: grid!important; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; }
+	.fund-comparison .ix-matrix-view-switch { display: grid!important; grid-template-columns: repeat(4,minmax(0,1fr)); width: 100%; }
 	.fund-comparison .ix-matrix-view-switch button { padding: 5px 2px; font-size: var(--fs-2xs); }
 	.fund-comparison .ix-panel-heading { flex-wrap: wrap; gap: 10px; }
 	.fund-comparison .ix-panel-heading h2 { font-size: var(--fs-2xl); }
@@ -564,8 +564,23 @@
 .fund-comparison .bubble-readout h3 {font-size:var(--fs-xl);color:var(--ix-gold);margin:0;}
 .fund-comparison .bubble-readout .ix-text-link {font-size:var(--fs-sm);}
 .fund-comparison .bubble-detail .ix-selected-evidence {margin:0;}
-.fund-comparison .ix-matrix-view-switch {margin:18px 0;}
-.fund-comparison>.ix-filter-bar {margin-top:26px;}
+.fund-comparison .ix-matrix-view-switch {margin:0 0 18px;}
+.fund-comparison>.ix-filter-bar {margin-top:6px;}
+.fund-comparison .research-links { display:flex; align-items:center; flex-wrap:wrap; gap:2px 18px; color:var(--secondary); font-size:var(--fs-sm); margin:0 0 12px; }
+.fund-comparison .research-links a { color:var(--link); padding:5px 0; }
+.fund-comparison .research-links a:hover { text-decoration:underline; }
+.fund-comparison .research-match { padding:24px; background:var(--inset); border-left:2px solid var(--gold-ui); }
+.fund-comparison .research-match h3 { margin:8px 0; }
+@media (max-width:560px) {
+	.fund-comparison .ix-matrix-view-switch { gap:4px; }
+	.fund-comparison .ix-matrix-view-switch button { font-size:var(--fs-xs); padding:9px 0; white-space:normal; overflow-wrap:anywhere; }
+	.fund-comparison .research-links { gap:0 12px; }
+	.fund-comparison .research-links span { width:100%; }
+	:lang(en) .fund-comparison .ix-matrix-view-switch { grid-template-columns:repeat(2,minmax(0,1fr)); }
+	.fund-comparison.risk-active .fund-region-view { display:none; }
+	.fund-comparison.risk-active .fund-mast .ix-page-intro { display:flex; align-items:center; }
+	.fund-comparison.risk-active .screen-totals { white-space:nowrap; }
+}
 @container(max-width:554px){
  .bubble-key i {--diameter:28px;}
  .fund-comparison .bubble-key {justify-content:start;}

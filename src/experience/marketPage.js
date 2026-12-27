@@ -7,7 +7,7 @@ import { app } from '../app/state.js';
 import { marketLesson } from '../storage/entry.js';
 import { fundJudgement } from './fundJudgement.js';
 import { capitalPanel } from './fundCapital.js';
-import { markets } from '../markets/registry.js';
+import { marketSwitcher } from './marketSwitcher.js';
 import { CALLS, opportunities, caseFor, marketName, caseUrl, compareUrl, returnPct, snapshotDate } from './model.js';
 import { link, eyebrow, sectionTitle, metric } from './chrome.js';
 import { marketRisks } from './marketRisks.js';
@@ -118,24 +118,7 @@ export function createMarketRenderer(ui) {
 				h('span', {}, heading),
 			),
 		);
-		const select = h(
-			'select',
-			{
-				'aria-label': L(['Switch market', '切换市场']),
-				onchange: (e) => {
-					const anchor = link(`/markets/${e.target.value}`, '');
-					anchor.click();
-				},
-			},
-			markets.map(({ manifest }) =>
-				h(
-					'option',
-					{ value: manifest.slug },
-					manifest.id === mf.id ? L(['Switch · ', '切换 · ']) + L(manifest.shortName) : L(manifest.name),
-				),
-			),
-		);
-		select.value = mf.slug;
+		const select = marketSwitcher(mf);
 		content.append(
 			h(
 				'section',

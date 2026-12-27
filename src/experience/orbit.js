@@ -8,7 +8,7 @@ import { orbitalFrame as frame, makePlanet } from './planet.js';
 import { outlinePlanet } from './orbitOutline.js';
 import { opening } from './orbitIntro.js';
 import { placePins, pinText } from './orbitLabels.js';
-import { cities } from './orbitCities.js';
+import { cities, researchCities } from './orbitCities.js';
 import { marketTicker } from './orbitTicker.js';
 export { ORBIT_ROWS };
 
@@ -23,7 +23,7 @@ const shortest = (a, b) => a + ((((b - a) % 360) + 540) % 360) - 180;
 const button = (cls, label, attrs = {}) => h('button', { class: cls, type: 'button', ...attrs }, L(label));
 const source = (url, name) => h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, name, ' ↗');
 
-function marketDirectory(hero, browse, select, labels) {
+function marketDirectory(hero, browse, select, labels, catalog) {
 	const close = button('orbit-close', '×', { 'aria-label': L(['Close', '关闭']), onclick: () => dialog.close() });
 	const search = h('input', {
 		type: 'search',
@@ -39,19 +39,21 @@ function marketDirectory(hero, browse, select, labels) {
 		list,
 	);
 	const regions = [
-		[['Europe', '欧洲'], 'it fi de pl gb ie es ro nl gr pt'],
+		[['Europe', '欧洲'], 'it fi de pl gb ie es ro nl gr pt', 'europe'],
 		[['North America', '北美洲'], 'caiso ercot pjm ca_on'],
 		[['South America', '南美洲'], 'cl'],
-		[['Asia Pacific & Middle East', '亚太及中东'], 'wa nem jp_tokyo jp_kyushu jp_hokkaido sa'],
+		[['Asia Pacific & Middle East', '亚太及中东'], 'wa nem jp_tokyo jp_kyushu jp_hokkaido sa', 'apac'],
 	];
 	const render = () => {
 		const query = search.value.trim().toLowerCase();
 		list.replaceChildren();
-		for (const [region, ids] of regions) {
+		for (const [region, ids, code] of regions) {
 			const rows = ids
 				.split(' ')
-				.map((id) => ORBIT_ROWS.find((r) => r.id === id))
-				.filter((r) => r && [...region, ...r.name, r.id, r.slug, ...r.interest, ...labels[r.call]].join(' ').toLowerCase().includes(query));
+				.map((id) => catalog.find((r) => r.id === id))
+				.concat(catalog.filter((r) => r.researchOnly && r.region === code))
+				.filter((r) => r && [...region, ...r.name, r.id, r.slug, ...r.interest, ...(labels[r.call] || []), r.currency]
+					.join(' ').toLowerCase().includes(query));
 			if (!rows.length) continue;
 			list.append(h('h3', {}, L(region)));
 			for (const row of rows) {
@@ -67,7 +69,7 @@ function marketDirectory(hero, browse, select, labels) {
 							},
 						},
 						h('span', {}, L(row.name)),
-						h('small', {}, L(row.interest), ' · ', L(labels[row.call]), '  ↗'),
+						h('small', {}, L(row.interest), ' · ', row.researchOnly ? row.currency : L(labels[row.call]), '  ↗'),
 					),
 				);
 			}
@@ -93,7 +95,7 @@ function marketDirectory(hero, browse, select, labels) {
 }
 
 export function mountOrbit({ stage, map, browse, foot, select, preview, labels, rows, hero }) {
-	marketDirectory(hero, browse, select, labels);
+	marketDirectory(hero, browse, select, labels, rows);
 	const lang = app.lang;
 	const projection = h('div', { class: 'orbit-projection' });
 	projection.setAttribute('role', 'img');
@@ -191,7 +193,7 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 		},
 		{ signal: events.signal },
 	);
-	const pins = ORBIT_ROWS.map((row) => {
+	const pins = rows.map((row) => {
 		const name = L(row.name);
 		const pin = button('orbit-pin', '', {
 			'data-orbit-pin': row.id,
@@ -201,7 +203,7 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 		});
 		const label = h('span', {}, pinText(row));
 		pin.append(label);
-		return { id: row.id, pin, label, p: positions[row.id] };
+		return { id: row.id, pin, label, p: row.position || positions[row.id] };
 	});
 	const targets = h(
 		'div',
@@ -285,6 +287,11 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 		invalidate();
 	}
 	const loading = setTimeout(outline, 1500);
+	function loadRegion(row) {
+		// Research in Europe shares the existing night-light tile. New Zealand
+		// falls outside all regional crops and uses the global composite.
+		if (row && (!row.researchOnly || row.region === 'europe')) planet?.region(row.id);
+	}
 	makePlanet(projection, invalidate)
 		.then((p) => {
 			if (!alive) {
@@ -295,14 +302,14 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 			planet?.destroy();
 			planet = p;
 			projection.setAttribute('aria-label', nightLabel);
-			if (focused) planet.region(focused.id);
+			loadRegion(focused);
 			invalidate();
 		})
 		.catch(outline)
 		.finally(() => clearTimeout(loading));
 	function target(row) {
 		if (!row) return { ...world, lon: shortest(view.lon, world.lon) };
-		const { lon, lat, span } = positions[row.id];
+		const { lon, lat, span } = row.position || positions[row.id];
 		const radius = frame(world, w, hgt, area).radius;
 		const extent = Math.min(area.width * 0.97, area.height * (area.width < 560 ? 0.75 : 0.85));
 		return { lon: shortest(view.lon, lon), lat, zoom: extent / (((span * Math.PI) / 180) * radius) };
@@ -425,7 +432,7 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 		mark.setAttribute('aria-label', mark.textContent);
 		mark.setAttribute('aria-pressed', String(row ? showCities : marks));
 		cityLayer.hidden = true;
-		cityPins = (cities[row?.id] || []).map(([lon, lat, en, zh]) => {
+		cityPins = (cities[row?.id] || researchCities[row?.id] || []).map(([lon, lat, en, zh]) => {
 			const label = h('span', {}, L([en, zh]));
 			const line = h('i', { 'aria-hidden': 'true' });
 			const pin = h('div', { class: 'orbit-city', 'data-orbit-city': en }, line, label);
@@ -457,7 +464,12 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 		}
 		invalidate();
 		if (!row) return;
-		planet?.region(row.id);
+		loadRegion(row);
+		if (row.researchOnly) {
+			sparks.hidden = overlay.hidden = true;
+			foot.textContent = L(['City landmarks only. Grid lines are not mapped.', '地图仅标注主要城市，暂未绘制输电线路。']);
+			return;
+		}
 		foot.textContent = L(['Loading the regional grid…', '正在加载区域电网…']);
 		// Optional geographic context loads once, after the first selection.
 		coastRequest ??= fetch('/orbit/coast.json')

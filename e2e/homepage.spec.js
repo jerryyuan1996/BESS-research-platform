@@ -21,8 +21,8 @@ for (const lang of ['en', 'zh']) {
     await expect(page.locator('.orbit-intro')).toBeHidden();
     await expect(page.locator('.orbit-title h1')).toHaveText(lang==='en'?'Global power markets':'全球电力市场');
     const pins = page.locator('[data-orbit-pin] span');
-    await expect(pins).toHaveCount(22);
-    await expect(page.locator('[data-preview-market]')).toHaveCount(22);
+    await expect(pins).toHaveCount(26);
+    await expect(page.locator('[data-preview-market]')).toHaveCount(26);
     expect((await pins.allTextContents()).every(name=>name.trim().length>0)).toBe(true);
     await expect(page.locator('.orbit-pin span:visible').first()).toBeVisible();
     await expect(page.locator('.fund-key b')).toHaveCount(3);

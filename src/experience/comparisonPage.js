@@ -1,6 +1,7 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
-import { CALLS, REGIONS, marketName, caseUrl, share, returnPct, finite } from './model.js';
+import { CALLS, REGIONS, marketName, caseUrl, share, returnPct, finite, snapshotDate } from './model.js';
+import { researchMarkets } from '../markets/research.js';
 import { link, eyebrow, sectionTitle, metric } from './chrome.js';
 import { opportunityMatrix, revenueBar } from './charts.js';
 import { countryAttrs, projectFacts, operatingPrice } from './projectFacts.js';
@@ -196,7 +197,9 @@ export function createComparisonRenderer(ui) {
 			query: params.get('q') || '',
 			sort: params.get('sort') || 'priority',
 			selected: rows.find(row => row.id === params.get('market'))?.id || rows[0].id,
-			view: ['overview', 'duration'].includes(params.get('matrix')) ? params.get('matrix') : 'irr',
+			view: ['overview', 'duration', 'risk'].includes(params.get('matrix')) ? params.get('matrix') : 'irr',
+			riskSort: params.get('riskSort') || '',
+			research: researchMarkets.find(m => m.id === params.get('market'))?.id,
 			unit: params.get('unit') === 'gwh' ? 'gwh' : 'gw',
 			expanded: new Set(),
 			compare: new Set(
@@ -210,6 +213,7 @@ export function createComparisonRenderer(ui) {
 		const content = main();
 		content.classList.add('fund-comparison');
 		const totals = h('div', { 'aria-live': 'polite', 'aria-atomic': 'true' });
+		const lead = h('p', { class: 'ix-lead' });
 		const spot = h('div', { class: 'fund-region-view' });
 		const mast = h('div', { class: 'fund-mast' }, metaBar('02', ['GLOBAL OPPORTUNITIES', '全球机会']));
 		content.append(mast);
@@ -219,10 +223,7 @@ export function createComparisonRenderer(ui) {
 				{ class: 'ix-page-intro' },
 				h('div', {},
 					h('h1', {}, L(['Compare storage markets', '比较储能市场'])),
-					h('p', { class: 'ix-lead' }, L([
-						'Compare fixed revenue, all-equity returns and peak fund equity at a 100% stake.',
-						'按 100% 持股比较首年固定收入占比、全股权回报与基金峰值出资。',
-					]))),
+					lead),
 				totals,
 				spot,
 			),
@@ -236,7 +237,9 @@ export function createComparisonRenderer(ui) {
 			if (state.query) p.set('q', state.query);
 			if (state.sort !== 'priority') p.set('sort', state.sort);
 			if (state.view !== 'irr') p.set('matrix', state.view);
-			if (state.selected && state.selected !== rows[0].id) p.set('market', state.selected);
+			if (state.view === 'risk' && state.riskSort) p.set('riskSort', state.riskSort);
+			if (state.view === 'risk' && state.research) p.set('market', state.research);
+			else if (state.selected && state.selected !== rows[0].id) p.set('market', state.selected);
 			if (state.unit !== 'gw') p.set('unit', state.unit);
 			if (state.compare.size) p.set('compare', [...state.compare].join(','));
 			const path = `/returns${p.size ? '?' + p : ''}${window.location.hash}`;
@@ -296,7 +299,7 @@ export function createComparisonRenderer(ui) {
 		lengths.value = state.length;
 		filters.append(regions, lengths, callFilter, h('div', { class: 'ix-search' }, search));
 		const matrixPanel = h('section', { class: 'ix-panel ix-matrix-panel' });
-		let atlasModule = null,
+		let atlasModule = null, riskRows,
 			matrixDraw = 0;
 		const results = h('section', { id: 'market-list', class: 'ix-section ix-results' });
 		const next = h('div', {});
@@ -386,20 +389,35 @@ export function createComparisonRenderer(ui) {
 			matrixPanel.classList.toggle('entry-active', state.view === 'irr');
 			const run = ++matrixDraw;
 			const filtered = visibleRows();
+			const research = researchMarkets.filter(m => !state.length && !state.call &&
+				(state.region === 'all' || state.region === m.region) &&
+				[...m.name, m.id, m.slug].join(' ').toLowerCase().includes(state.query.toLowerCase().trim()));
+			if (!research.some(m => m.id === state.research)) state.research = null;
+			const isRisk = state.view === 'risk';
+			content.classList.toggle('risk-active', isRisk);
+			lead.textContent = L(isRisk
+				? ['Compare access, revenue, policy and financing risks across markets.', '对比各市场的并网、收入、政策与融资风险。']
+				: ['Compare fixed revenue, all-equity returns and peak fund equity at a 100% stake.',
+					'按 100% 持股比较首年固定收入占比、全股权回报与基金峰值出资。']);
 			const selected = filtered.find(r => r.id === state.selected) || filtered[0];
-			if (selected) selectMarket(selected);
+			if (selected && !(isRisk && state.research)) selectMarket(selected);
 			else {
 				next.replaceChildren();
 				spot.replaceChildren();
 				delete spot.dataset.selected;
+				if (isRisk && state.research) {
+					const market = research.find(m => m.id === state.research);
+					spot.append(link('/markets/' + market.slug, L(market.name) + ' ↗', 'ix-text-link'));
+				}
 			}
-			totals.replaceChildren(screenTotals(filtered, state.basis));
+			totals.replaceChildren(...(isRisk ? [] : [screenTotals(filtered, state.basis)]));
 			const views =
 				h(
 					'div',
 					{ class: 'ix-segments ix-matrix-view-switch', role: 'group', 'aria-label': L(['Matrix view', '矩阵视图']) },
 					[
 						['irr', ['Investment returns', '投资回报 · IRR']],
+						['risk', ['Risk heatmap', '风险热力图']],
 						['duration', ['Duration & entry', '时长与准入']],
 						['overview', ['Power systems', '电力与储能']],
 					].map(([id, label]) =>
@@ -416,6 +434,7 @@ export function createComparisonRenderer(ui) {
 					),
 				);
 			matrixPanel.replaceChildren(
+				views,
 				h(
 					'div',
 					{ class: 'ix-panel-heading' },
@@ -426,7 +445,7 @@ export function createComparisonRenderer(ui) {
 							'h2',
 							{},
 							L(
-								state.view === 'irr'
+								isRisk ? ['Market risk heatmap', '市场风险热力图'] : state.view === 'irr'
 									? ['Fixed revenue and returns','固定收入占比与投资回报']
 									: state.view === 'duration'
 										? ['How long must the battery deliver?', '电站需要持续放电多久？']
@@ -436,7 +455,12 @@ export function createComparisonRenderer(ui) {
 					),
 				),
 			);
-			if (!filtered.length)
+			if (!isRisk && research.length) {
+				matrixPanel.append(h('div', { class: 'research-links' },
+					h('span', {}, L(['Research outside the IRR comparison', '独立研究 · 暂无回报测算'])),
+					research.map(m => link('/markets/' + m.slug, L(m.name) + ' ↗', '', { 'data-research-market': m.id, title: L(m.focus) }))));
+			}
+			if (!filtered.length && !research.length)
 				matrixPanel.append(
 					h(
 						'div',
@@ -454,7 +478,39 @@ export function createComparisonRenderer(ui) {
 						}),
 					),
 				);
-			else if (state.view === 'duration') {
+			else if (isRisk) {
+				const host = h('div', { 'aria-busy': 'true' }, L(['Loading risk data…', '正在读取风险数据…']));
+				matrixPanel.append(host);
+				const load = async () => {
+					try {
+						const { riskMatrix, renderRiskMatrix } = await import('./riskMatrix.js');
+						if (run !== matrixDraw || !host.isConnected) return;
+						// Filtering changes visibility only. A rank always uses the full priced set.
+						riskRows ??= riskMatrix(rows.map(r => ({ ...r, labels: marketName(r) })), snapshotDate);
+						const ids = new Set([...filtered, ...research].map(r => r.id));
+						const visible = riskRows.filter(r => ids.has(r.id));
+						const graded = visible.filter(r => Object.values(r.cells).every(c => c.risk != null)).length;
+						totals.replaceChildren(h('div', { class: 'screen-totals' },
+							h('div', {}, h('strong', {}, graded), h('span', {}, L(['Rated markets', '已评级市场']))),
+							h('div', {}, h('strong', {}, visible.length - graded), h('span', {}, L(['Awaiting ratings', '待评级市场'])))));
+						host.replaceChildren(renderRiskMatrix(visible, {
+							on: snapshotDate, sort: state.riskSort, selected: state.research || selected?.id,
+							onSort: key => { state.riskSort = key; saveFilters(); },
+						}));
+						host.removeAttribute('aria-busy');
+					} catch {
+						if (run === matrixDraw && host.isConnected) {
+							host.removeAttribute('aria-busy');
+							host.replaceChildren(button(['Retry risk heatmap', '重试风险热力图'], load, 'ix-outline'));
+						}
+					}
+				};
+				load();
+			} else if (!filtered.length) {
+				matrixPanel.append(research.map(m => h('div', { class: 'research-match' },
+					eyebrow(m.name), h('h3', {}, L(m.focus)),
+					link('/markets/' + m.slug, ['Read market research ↗', '阅读市场研究 ↗'], 'ix-text-link'))));
+			} else if (state.view === 'duration') {
 				matrixPanel.append(durationView(filtered, selected, selectMarket, routeName));
 			} else if (state.view === 'overview') {
 				const host = h(
@@ -560,7 +616,6 @@ export function createComparisonRenderer(ui) {
 					),
 				);
 			}
-			matrixPanel.append(views);
 			if(filtered.length>1&&state.view==='duration'){
 				const pair = fundingPair(filtered, state, saveFilters);
 				if (pair) matrixPanel.append(pair);
@@ -702,8 +757,8 @@ export function createComparisonRenderer(ui) {
 			drawTray();
 		}
 		content.append(
-			matrixPanel,
 			filters,
+			matrixPanel,
 			results,
 			next,
 			tray,

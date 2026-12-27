@@ -187,7 +187,7 @@ export function renderIntelligenceRadar(main, {snapshot,index,market,markets,new
     ? MARKET_JURISDICTION[m.id] === jurisdiction && (!scopeId || m.id === scopeId)
     : m.id === scopeId);
   if (related.length) {
-    const label = ['View the grid', '查看电网'];
+    const label = related.some(m=>m.loadProfile) ? ['View on globe', '在地球仪上查看'] : ['View the grid', '查看电网'];
     map.after(h('nav', {class:'policy-grid-links', 'aria-label':L(label)}, h('span',{},L(label)),
       ...related.map(({manifest:m})=>link('/?orbit='+m.id,L(m.shortName||m.name)+' ↗'))));
   }

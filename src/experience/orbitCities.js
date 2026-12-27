@@ -2,6 +2,37 @@
 // rounded to 0.01° from Natural Earth Populated Places (public domain, v5.1.2).
 // https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/
 // Longitude, latitude, English and Simplified Chinese. First city is the anchor.
+// These markets use the same city source but have no regional network dataset.
+export const researchCities = {
+	se: [
+		[18.07, 59.32, 'Stockholm', '斯德哥尔摩'],
+		[11.98, 57.71, 'Gothenburg', '哥德堡'],
+		[13.02, 55.60, 'Malmö', '马尔默'],
+		[17.32, 62.40, 'Sundsvall', '松兹瓦尔'],
+		[22.16, 65.60, 'Luleå', '吕勒奥'],
+	],
+	dk: [
+		[12.56, 55.68, 'Copenhagen', '哥本哈根'],
+		[10.21, 56.16, 'Aarhus', '奥胡斯'],
+		[10.38, 55.40, 'Odense', '欧登塞'],
+		[9.92, 57.03, 'Aalborg', '奥尔堡'],
+		[8.45, 55.47, 'Esbjerg', '埃斯比约'],
+	],
+	fr: [
+		[2.35, 48.86, 'Paris', '巴黎'],
+		[4.83, 45.77, 'Lyon', '里昂'],
+		[5.37, 43.29, 'Marseille', '马赛'],
+		[-0.60, 44.85, 'Bordeaux', '波尔多'],
+		[3.08, 50.65, 'Lille', '里尔'],
+	],
+	nz: [
+		[174.78, -41.29, 'Wellington', '惠灵顿'],
+		[174.76, -36.85, 'Auckland', '奥克兰'],
+		[172.63, -43.54, 'Christchurch', '基督城'],
+		[170.49, -45.89, 'Dunedin', '但尼丁'],
+	],
+};
+
 export const cities = {
 	wa: [
 		[115.84, -31.95, 'Perth', '珀斯'],

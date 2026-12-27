@@ -13,7 +13,7 @@ import { L, htmlLang } from './i18n.js';
 import { setRenderer } from './state.js';
 import { applyTheme } from './theme.js';
 import { currentRoute, onRouteChange, startRouter, navigate } from './router.js';
-import { markets, bySlug } from '../markets/registry.js';
+import { markets, publicMarkets, bySlug } from '../markets/registry.js';
 import { resourcePage, RESOURCE_TITLES } from '../experience/chrome.js';
 import { validateRegistry } from '../utils/validation.js';
 import { navigationFocus } from './navigationFocus.js';
@@ -85,7 +85,7 @@ function renderExperiencePage(app,route,market){
 }
 
 function renderPolicy(app,route,market=null){
-  loadExperiencePage(app,()=>import('../policy/page.js'),module=>module.renderPolicyPage(app,{route,market,markets}),'policy');
+  loadExperiencePage(app,()=>import('../policy/page.js'),module=>module.renderPolicyPage(app,{route,market,markets:publicMarkets}),'policy');
 }
 
 /** Renders the current route into #app. This is the app's only render entry point. */
@@ -125,6 +125,10 @@ export function render(){
   }
   if (experience) {
     const market = route.name === 'market' ? bySlug(route.slug) : null;
+    if (market?.loadProfile) {
+      return loadExperiencePage(app, () => Promise.all([import('../experience/researchProfile.js'), market.loadProfile()]),
+        ([page, data]) => page.renderProfile(app, market.manifest, data.default), 'research');
+    }
     return void renderExperiencePage(app, route, market);
   }
 

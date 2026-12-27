@@ -1,0 +1,42 @@
+.research-profile { padding-block-end: 44px; }
+.research-profile .ix-market-intro {
+	overflow: hidden;
+	background: linear-gradient(112deg, var(--sheet), var(--inset));
+}
+.profile-map { position: absolute; left: 57%; top: 50%; transform: translate(-50%, -50%); height: 96%; opacity: .45; z-index: -1; }
+.research-profile :is(h2,p) { margin: 0; }
+.research-profile h2 { color: var(--headline); font-size: var(--fs-xl); line-height: 1.4; }
+.research-profile p { line-height: 1.75; font-size: var(--fs-md); color: var(--ix-body); }
+.research-profile section[id] { scroll-margin-block-start: 90px; }
+.profile-summary { padding: clamp(18px, 3vw, 38px) 0; }
+.profile-summary h2 { font-size: clamp(1.45rem, 2.2vw, 2rem); margin-bottom: 10px; }
+.profile-summary p { max-width: 86ch; }
+.profile-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0 16px; }
+.profile-metrics > div { display: flex; flex-direction: column; align-items: start; border-left: 2px solid var(--gold-ui); padding-left: 16px; }
+.profile-metrics strong { font-size: clamp(1.5rem, 2.4vw, 2.1rem); color: var(--ix-gold); font-variant-numeric: tabular-nums; }
+.profile-metrics b { color: var(--headline); margin: 6px 0; font-weight: var(--fw-medium); }
+.profile-metrics small, .profile-sources small, .research-profile .profile-scope { font-size: var(--fs-sm); color: var(--secondary); }
+.profile-sources a, .research-profile .profile-cite, .profile-topics a { color: var(--link); }
+.profile-cite { font-size: var(--fs-xs); display: inline-flex; align-items: center; min-height: 34px; }
+.profile-topics, .profile-refs { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.profile-topics a { font-size: var(--fs-sm); padding-block: 12px; }
+.profile-section, .profile-sources { padding: 30px 0; border-top: 1px solid var(--rule); }
+.profile-section { display: grid; grid-template-columns: 1fr 1.55fr 1.12fr; gap: clamp(18px, 3vw, 46px); align-items: start; }
+.profile-section .ix-eyebrow { margin-bottom: 12px; }
+.profile-section aside { background: var(--inset); padding: 16px 20px; border-radius: var(--r-sm); }
+.profile-section aside b { color: var(--positive); font-size: var(--fs-sm); }
+.profile-section aside p { margin-top: 6px; font-size: var(--fs-sm); }
+.profile-sources ol { padding-left: 24px; color: var(--secondary); }
+.profile-sources li { padding: 10px 0; font-size: var(--fs-sm); }
+.profile-sources small { display: block; margin-top: 4px; }
+@media (max-width: 900px) {
+	.profile-section { grid-template-columns: 1fr; gap: 12px; padding-block: 22px; }
+	.profile-map { left: 75%; opacity: .25; }
+}
+@media (max-width: 560px) {
+	.profile-metrics { grid-template-columns: 1fr; }
+	.profile-metrics > div { display: grid; grid-template-columns: minmax(0, 38%) 1fr; column-gap: 10px; align-items: center; padding-left: 10px; }
+	.profile-metrics strong { grid-row: 1 / 4; font-size: var(--fs-xl); overflow-wrap: anywhere; }
+	.profile-metrics b { font-size: var(--fs-sm); }
+	.profile-topics { gap: 0 12px; }
+}
