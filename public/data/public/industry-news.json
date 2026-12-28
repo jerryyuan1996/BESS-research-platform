@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-25T13:59:34.491Z",
+  "fetchedAt": "2026-12-28T16:54:31.186Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-24T14:09:41.000Z",
+    "to": "2026-12-28T14:00:00.000Z",
     "resolution": "event",
-    "points": 42
+    "points": 44
   },
   "units": {
     "record": "published article metadata"
@@ -701,176 +701,216 @@
       }
     },
     {
-      "t": "2026-12-24T08:16:34.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/livguard-launches-wall-mounted-lithium-inverter-battery/",
+      "t": "2026-12-28T07:24:48.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/28/sumitomo-offers-zero-upfront-pv-storage-ppa-for-japanese-homes-2/",
       "source": "pv magazine",
-      "title": "Livguard launches all-in-one wall-mounted energy storage system for homes",
-      "url": "https://www.pv-magazine.com/2026/12/24/livguard-launches-wall-mounted-lithium-inverter-battery/",
+      "title": "Sumitomo offers zero-upfront PV-storage PPA for Japanese homes",
+      "url": "https://www.pv-magazine.com/2026/12/28/sumitomo-offers-zero-upfront-pv-storage-ppa-for-japanese-homes-2/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Livguard's latest addition to the Lithium X Series combines a 1100VA pure sine wave inverter with a 100 Ah lithium battery. It features app-based monitoring and comes with a five-year warranty on backup performance. The post Livguard launches all-in-one wall-mounted energy storage system for homes appeared first on…",
+      "summary": "Sumitomo says its new SC Smart Energy unit will offer Japanese homebuilders a zero-upfront solar, battery, and home energy management bundle as a battery requirement for higher-tier new detached homes takes effect in April 2027. The post Sumitomo offers zero-upfront PV-storage PPA for Japanese homes appeared first o…",
       "zh": {
         "title": [
-          "Livguard launches all-in-one wall-mounted energy storage system for homes",
-          "Livguard 发射全在一面墙壁的家用能源储存系统"
+          "Sumitomo offers zero-upfront PV-storage PPA for Japanese homes",
+          "Sumitomo为日本家庭提供零前方光电储存PPA"
         ],
         "summary": [
-          "Livguard's latest addition to the Lithium X Series combines a 1100VA pure sine wave inverter with a 100 Ah lithium battery. It features app-based monitoring and comes with a five-year warranty on backup performance. The post Livguard launches all-in-one wall-mounted energy storage system for homes appeared first on…",
-          "Livguard 最新加入的“ 锂X 系列 ” , 将 1100VA 纯正弦波和 100 Ah 锂电池组合在一起。 它有基于应用程序的监测功能, 并配有5年的备份性能保证。"
+          "Sumitomo says its new SC Smart Energy unit will offer Japanese homebuilders a zero-upfront solar, battery, and home energy management bundle as a battery requirement for higher-tier new detached homes takes effect in April 2027. The post Sumitomo offers zero-upfront PV-storage PPA for Japanese homes appeared first o…",
+          "Sumitomo说,它的新SC智能能源单位将向日本家庭建筑商提供零前沿太阳能、电池和家用能源管理包,这是2027年4月生效的更高层次新独立房屋的电池要求。"
         ]
       }
     },
     {
-      "t": "2026-12-24T08:19:12.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/sunwize-reshores-rugged-small-format-solar-modules-for-off-grid-industrial-applications/",
+      "t": "2026-12-28T08:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/28/stacking-incentives-could-cut-industrial-flywheel-payback-to-three-years/",
       "source": "pv magazine",
-      "title": "SunWize reshores rugged small-format solar modules for off-grid industrial applications",
-      "url": "https://www.pv-magazine.com/2026/12/24/sunwize-reshores-rugged-small-format-solar-modules-for-off-grid-industrial-applications/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "SunWize Power & Battery is bringing small-format and specialty solar module manufacturing back to the United States as tariff shifts across Asia and customer demand for remote monitoring reshape its business. The company plans to start a 2 MW to 4 MW domestic line, targeting initial product off the equipment by the…",
-      "zh": {
-        "title": [
-          "SunWize reshores rugged small-format solar modules for off-grid industrial applications",
-          "用于离网工业应用的小型太阳能模块"
-        ],
-        "summary": [
-          "SunWize Power & Battery is bringing small-format and specialty solar module manufacturing back to the United States as tariff shifts across Asia and customer demand for remote monitoring reshape its business. The company plans to start a 2 MW to 4 MW domestic line, targeting initial product off the equipment by the…",
-          "SunWize Power & Bashery正在将小型和特种太阳能模块的制造带回美国,因为亚洲的关税转移和客户对远程监测的需求改变了其业务。 该公司计划启动2兆瓦到4兆瓦的国内线路,将设备上的初始产品作为..."
-        ]
-      }
-    },
-    {
-      "t": "2026-12-24T08:25:23.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/china-retrofits-coal-plant-with-480-mwh-of-molten-salt-storage/",
-      "source": "pv magazine",
-      "title": "China retrofits coal plant with 480 MWh of molten salt storage",
-      "url": "https://www.pv-magazine.com/2026/12/24/china-retrofits-coal-plant-with-480-mwh-of-molten-salt-storage/",
+      "title": "Stacking incentives could cut industrial flywheel payback to three years",
+      "url": "https://www.pv-magazine.com/2026/12/28/stacking-incentives-could-cut-industrial-flywheel-payback-to-three-years/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "The system enables a coal-fired unit to stop exporting electricity while maintaining heat supplies and remaining connected to the grid. The post China retrofits coal plant with 480 MWh of molten salt storage appeared first on pv magazine Global .",
+      "summary": "US researchers have found that combining demand response, peak shaving and time-of-use arbitrage could significantly improve the economics of flywheel energy storage in industrial facilities. Their modeling showed positive net present values across all 15 facilities analyzed in scenarios without on-site solar genera…",
       "zh": {
         "title": [
-          "China retrofits coal plant with 480 MWh of molten salt storage",
-          "中国改造煤厂,480兆瓦盐熔化储存"
+          "Stacking incentives could cut industrial flywheel payback to three years",
+          "堆积奖励可以把工业飞轮的回报削减到三年"
         ],
         "summary": [
-          "The system enables a coal-fired unit to stop exporting electricity while maintaining heat supplies and remaining connected to the grid. The post China retrofits coal plant with 480 MWh of molten salt storage appeared first on pv magazine Global .",
-          "该系统使燃煤单位能够停止出口电力,同时维持供热并保持与电网的连接。"
+          "US researchers have found that combining demand response, peak shaving and time-of-use arbitrage could significantly improve the economics of flywheel energy storage in industrial facilities. Their modeling showed positive net present values across all 15 facilities analyzed in scenarios without on-site solar genera…",
+          "美国研究人员发现,将需求反应、峰值剃发和使用时间套利相结合,可以极大地改善工业设施中飞轮能源储存的经济学。 他们的模型显示,在没有现场太阳能基因的假设情景下分析的所有15个设施的净现值都是正数。"
         ]
       }
     },
     {
-      "t": "2026-12-24T08:28:53.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/3d-printed-lithium-ion-battery-anodes-made-from-waste-solar-cells-household-plastics/",
+      "t": "2026-12-28T08:35:57.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/28/south-korea-deploys-11-mw-of-solar-along-highways/",
       "source": "pv magazine",
-      "title": "3D-printed lithium-ion battery anodes made from waste solar cells, household plastics",
-      "url": "https://www.pv-magazine.com/2026/12/24/3d-printed-lithium-ion-battery-anodes-made-from-waste-solar-cells-household-plastics/",
-      "category": "technology",
-      "categoryLabel": "Technology",
-      "summary": "Canadian researchers have developed a circular manufacturing process combining recycled silicon with waste-derived carbon nanotubes. The resulting electrodes achieved a specific capacity of up to 1,044 mAh/g and retained 73% of their capacity after 120 cycles. The post 3D-printed lithium-ion battery anodes made from…",
+      "title": "South Korea deploys 11 MW of solar along highways",
+      "url": "https://www.pv-magazine.com/2026/12/28/south-korea-deploys-11-mw-of-solar-along-highways/",
+      "category": "capital",
+      "categoryLabel": "Capital & M&A",
+      "summary": "Korea Southern Power has commissioned 19 solar plants on unused land along highways in three South Korean provinces. The installations feature domestically manufactured solar modules and inverters, with local residents participating in the projects through bond investments. The post South Korea deploys 11 MW of sola…",
       "zh": {
         "title": [
-          "3D-printed lithium-ion battery anodes made from waste solar cells, household plastics",
-          "由废弃太阳能电池、家用塑料制成的3D打印锂离子电池阳极"
+          "South Korea deploys 11 MW of solar along highways",
+          "南朝鲜沿公路部署11兆瓦太阳能"
         ],
         "summary": [
-          "Canadian researchers have developed a circular manufacturing process combining recycled silicon with waste-derived carbon nanotubes. The resulting electrodes achieved a specific capacity of up to 1,044 mAh/g and retained 73% of their capacity after 120 cycles. The post 3D-printed lithium-ion battery anodes made from…",
-          "加拿大研究人员开发了一个循环制造工艺,将回收硅与废物产生的碳纳米管相结合,由此产生的电极在120个周期后达到1 044 mAh/g的特定容量,并保留了其73%的容量。"
+          "Korea Southern Power has commissioned 19 solar plants on unused land along highways in three South Korean provinces. The installations feature domestically manufactured solar modules and inverters, with local residents participating in the projects through bond investments. The post South Korea deploys 11 MW of sola…",
+          "韩国南方电力公司在韩国三个省份的公路沿线的未用土地上委托了19个太阳能发电厂。 这些装置的特点是国内制造的太阳能组件和反向装置,当地居民通过债券投资参与这些项目。"
         ]
       }
     },
     {
-      "t": "2026-12-24T08:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/uk-government-approves-381-mw-solar-plant-with-storage-in-lincolnshire/",
+      "t": "2026-12-28T08:53:39.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/28/why-less-christmas-snow-doesnt-always-mean-morelight-for-solar-panels/",
       "source": "pv magazine",
-      "title": "UK government approves 381 MW solar plant with storage in Lincolnshire",
-      "url": "https://www.pv-magazine.com/2026/12/24/uk-government-approves-381-mw-solar-plant-with-storage-in-lincolnshire/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "Recurrent Energy and Windel Energy secure development consent order for large co-located site. Approval brings total pipeline solar capacity of Nationally Significant Infrastructure Projects in Lincolnshire to more than 3.6 GW. The post UK government approves 381 MW solar plant with storage in Lincolnshire appeared…",
-      "zh": {
-        "title": [
-          "UK government approves 381 MW solar plant with storage in Lincolnshire",
-          "英国政府批准381兆瓦的太阳能厂,在林肯郡储存"
-        ],
-        "summary": [
-          "Recurrent Energy and Windel Energy secure development consent order for large co-located site. Approval brings total pipeline solar capacity of Nationally Significant Infrastructure Projects in Lincolnshire to more than 3.6 GW. The post UK government approves 381 MW solar plant with storage in Lincolnshire appeared…",
-          "核准后,林肯郡国家重要基础设施项目的总输油管太阳能能力超过3.6千兆瓦。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-24T08:34:14.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/we-came-up-with-the-recipe-for-the-perfect-solar-panel-in-ireland/",
-      "source": "pv magazine",
-      "title": "‘We came up with the recipe for the perfect solar panel in Ireland’",
-      "url": "https://www.pv-magazine.com/2026/12/24/we-came-up-with-the-recipe-for-the-perfect-solar-panel-in-ireland/",
+      "title": "Why less Christmas snow doesn’t always mean morelight for solar panels",
+      "url": "https://www.pv-magazine.com/2026/12/28/why-less-christmas-snow-doesnt-always-mean-morelight-for-solar-panels/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Irish solar installer Activ8 Solar Energies has developed its own bifacial n-type TOPCon solar panel series, with power outputs of 450 W to 470 W and efficiencies of up to 23.5%. The company has secured production slots in China for the next two years. The post ‘We came up with the recipe for the perfect solar panel…",
+      "summary": "In a new weekly update for pv magazine , Solcast, a DNV company, reports that Christmas snow cover is declining unevenly across the Northern Hemisphere, with notable reductions in parts of the US, Europe and Asia. For solar operators, reduced snowfall does not necessarily improve PV generation, as persistent cloud c…",
       "zh": {
         "title": [
-          "‘We came up with the recipe for the perfect solar panel in Ireland’",
-          "\"我们想出了爱尔兰完美太阳能电池板的配方 \""
+          "Why less Christmas snow doesn’t always mean morelight for solar panels",
+          "为什么圣诞雪少了 并不总意味着太阳能电池板更亮"
         ],
         "summary": [
-          "Irish solar installer Activ8 Solar Energies has developed its own bifacial n-type TOPCon solar panel series, with power outputs of 450 W to 470 W and efficiencies of up to 23.5%. The company has secured production slots in China for the next two years. The post ‘We came up with the recipe for the perfect solar panel…",
-          "爱尔兰太阳能装置Activator Activa8 Solar Energies开发了它自己的双纤维N型TOPCon太阳能电池板系列,其发电量为450瓦至470瓦,效率高达23.5%。 该公司已经确保了未来两年在中国的生产位置。"
+          "In a new weekly update for pv magazine , Solcast, a DNV company, reports that Christmas snow cover is declining unevenly across the Northern Hemisphere, with notable reductions in parts of the US, Europe and Asia. For solar operators, reduced snowfall does not necessarily improve PV generation, as persistent cloud c…",
+          "在一家DNV公司的PV杂志的每周更新中,Solcast报道说,整个北半球的圣诞雪覆盖正在不平均地减少,美国、欧洲和亚洲部分地区的雪明显减少。 对于太阳能运营商来说,降雪并不一定能改善光电发电的生成,因为持续云c.。"
         ]
       }
     },
     {
-      "t": "2026-12-24T10:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/avalon-revives-130-mw-green-hydrogen-project-in-spain/",
+      "t": "2026-12-28T09:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/28/italian-researchers-develop-algorithm-to-identify-optimal-members-for-solar-energy-communities/",
       "source": "pv magazine",
-      "title": "Avalon revives 130 MW green hydrogen project in Spain",
-      "url": "https://www.pv-magazine.com/2026/12/24/avalon-revives-130-mw-green-hydrogen-project-in-spain/",
+      "title": "Italian researchers develop algorithm to identify optimal members for solar energy communities",
+      "url": "https://www.pv-magazine.com/2026/12/28/italian-researchers-develop-algorithm-to-identify-optimal-members-for-solar-energy-communities/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "Avalon has revised plans for its Jaulón project in Cádiz, Spain, retaining 130 MW of electrolyzer capacity while increasing nominal solar capacity to 167.7 MW and adding a 916.76 MWh battery energy storage system (BESS). The post Avalon revives 130 MW green hydrogen project in Spain appeared first on pv magazine Glo…",
+      "summary": "Researchers at the University of Padua in Italy have developed an optimization algorithm to identify the ideal number and type of consumers for photovoltaic-powered renewable energy communities. In a 1 MW solar simulation, the model selected just five commercial and industrial consumers, achieving a 94% annual energ…",
       "zh": {
         "title": [
-          "Avalon revives 130 MW green hydrogen project in Spain",
-          "阿瓦隆恢复西班牙130兆瓦的绿色氢气项目"
+          "Italian researchers develop algorithm to identify optimal members for solar energy communities",
+          "意大利研究人员开发算法,为太阳能界确定最佳成员"
         ],
         "summary": [
-          "Avalon has revised plans for its Jaulón project in Cádiz, Spain, retaining 130 MW of electrolyzer capacity while increasing nominal solar capacity to 167.7 MW and adding a 916.76 MWh battery energy storage system (BESS). The post Avalon revives 130 MW green hydrogen project in Spain appeared first on pv magazine Glo…",
-          "Avalon修订了其在西班牙卡迪兹的Jaulón项目的计划,保留了130兆瓦电解器容量,同时将名义太阳能容量提高到167.7兆瓦,并增加了916.76兆瓦电池能源储存系统。"
+          "Researchers at the University of Padua in Italy have developed an optimization algorithm to identify the ideal number and type of consumers for photovoltaic-powered renewable energy communities. In a 1 MW solar simulation, the model selected just five commercial and industrial consumers, achieving a 94% annual energ…",
+          "意大利帕杜瓦大学的研究人员开发了一种优化算法,以确定光伏发电可再生能源社区的理想消费者数量和类型。 在1兆瓦的太阳能模拟中,模型只选择了5个商业和工业消费者,实现了94%的年度使用率。"
         ]
       }
     },
     {
-      "t": "2026-12-24T14:09:41.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/24/why-hail-risk-matters-for-solar-projects-worldwide/",
+      "t": "2026-12-28T10:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/28/what-happens-when-agrivoltaics-doesnt-work-as-planned/",
       "source": "pv magazine",
-      "title": "Why hail risk matters for solar projects worldwide",
-      "url": "https://www.pv-magazine.com/2026/12/24/why-hail-risk-matters-for-solar-projects-worldwide/",
+      "title": "What happens when agrivoltaics doesn’t work as planned?",
+      "url": "https://www.pv-magazine.com/2026/12/28/what-happens-when-agrivoltaics-doesnt-work-as-planned/",
       "category": "grid",
       "categoryLabel": "Grid & markets",
-      "summary": "As solar capacity continues to expand, understanding local hail exposure is increasingly important to protecting long-term performance. The post Why hail risk matters for solar projects worldwide appeared first on pv magazine Global .",
+      "summary": "A 76 MW agrivoltaic plant in northeastern Germany is generating electricity as planned, but technical limitations affecting its solar trackers and delays in introducing poultry farming have complicated agricultural operations. The project highlights the challenges of combining utility-scale solar generation with com…",
       "zh": {
         "title": [
-          "Why hail risk matters for solar projects worldwide",
-          "为什么全世界太阳能项目都面临风险"
+          "What happens when agrivoltaics doesn’t work as planned?",
+          "当农业革命不按计划进行时会怎样?"
         ],
         "summary": [
-          "As solar capacity continues to expand, understanding local hail exposure is increasingly important to protecting long-term performance. The post Why hail risk matters for solar projects worldwide appeared first on pv magazine Global .",
-          "随着太阳能能力的继续扩大,了解当地冰雹照射对于保护长期性能越来越重要。"
+          "A 76 MW agrivoltaic plant in northeastern Germany is generating electricity as planned, but technical limitations affecting its solar trackers and delays in introducing poultry farming have complicated agricultural operations. The project highlights the challenges of combining utility-scale solar generation with com…",
+          "德国东北部的一家76兆瓦农业电厂正在按计划发电,但影响其太阳能跟踪器的技术限制和家禽养殖的延误使农业作业复杂化。 该项目突出了将太阳能规模发电与通信相结合的挑战。 。 。 。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-28T11:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/28/solar-curtailment-in-spain-jumps-130-as-grid-congestion-shifts-south/",
+      "source": "pv magazine",
+      "title": "Solar curtailment in Spain jumps 130% as grid congestion shifts south",
+      "url": "https://www.pv-magazine.com/2026/12/28/solar-curtailment-in-spain-jumps-130-as-grid-congestion-shifts-south/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Solar curtailment due to technical grid constraints reached 3.47 TWh in Spain from January to August 2026, up 130% year over year, with Badajoz remaining the main constraint hotspot and Seville emerging as the second-largest. The post Solar curtailment in Spain jumps 130% as grid congestion shifts south appeared fir…",
+      "zh": {
+        "title": [
+          "Solar curtailment in Spain jumps 130% as grid congestion shifts south",
+          "西班牙的太阳能节减量随着电网堵塞向南移动而猛增130%"
+        ],
+        "summary": [
+          "Solar curtailment due to technical grid constraints reached 3.47 TWh in Spain from January to August 2026, up 130% year over year, with Badajoz remaining the main constraint hotspot and Seville emerging as the second-largest. The post Solar curtailment in Spain jumps 130% as grid congestion shifts south appeared fir…",
+          "2026年1月至8月,西班牙因技术电网限制而减少的太阳能达到3.47TWH,比上一年增加130%,巴达霍兹仍然是主要的限制热点,塞维利亚成为第二大。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-28T12:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/28/us-developer-completes-1-3-gw-mammoth-solar-complex/",
+      "source": "pv magazine",
+      "title": "US developer completes 1.3 GW Mammoth Solar complex",
+      "url": "https://www.pv-magazine.com/2026/12/28/us-developer-completes-1-3-gw-mammoth-solar-complex/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Doral Renewables has completed its four-phase Mammoth Solar project in Indiana, with 1.3 GW of capacity generating enough electricity to power 250,000 homes and supporting agrivoltaics research led by Purdue University. The post US developer completes 1.3 GW Mammoth Solar complex appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "US developer completes 1.3 GW Mammoth Solar complex",
+          "美国开发商完成 1.3 GW Mammoth太阳综合体"
+        ],
+        "summary": [
+          "Doral Renewables has completed its four-phase Mammoth Solar project in Indiana, with 1.3 GW of capacity generating enough electricity to power 250,000 homes and supporting agrivoltaics research led by Purdue University. The post US developer completes 1.3 GW Mammoth Solar complex appeared first on pv magazine Global .",
+          "Doral可再生能源公司已经完成了在印第安纳的四阶段Mammoth太阳能项目,其1.3千瓦发电能力足以为250 000个家庭供电,并支持由Purdue大学牵头的农业流动研究。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-28T13:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/28/safety-lapses-cited-in-fatal-collapse-at-1-05-gw-caes-project-in-china/",
+      "source": "pv magazine",
+      "title": "Safety lapses cited in fatal collapse at 1.05 GW CAES project in China",
+      "url": "https://www.pv-magazine.com/2026/12/28/safety-lapses-cited-in-fatal-collapse-at-1-05-gw-caes-project-in-china/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Inspectors flagged rockfalls and delays in reinforcing underground excavations weeks before four workers died at an energy storage project in northern China. The post Safety lapses cited in fatal collapse at 1.05 GW CAES project in China appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Safety lapses cited in fatal collapse at 1.05 GW CAES project in China",
+          "在中国1.05GW CAES项目致命崩溃时提到的安全失误"
+        ],
+        "summary": [
+          "Inspectors flagged rockfalls and delays in reinforcing underground excavations weeks before four workers died at an energy storage project in northern China. The post Safety lapses cited in fatal collapse at 1.05 GW CAES project in China appeared first on pv magazine Global .",
+          "检查员指出,在中国北部的一个能源储存项目中,4名工人死亡前几周,在加强地下挖掘工作方面出现了岩崩和延误。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-28T14:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/28/solar-powered-e-bikes-could-expand-15-minute-city-range-by-157-to-242/",
+      "source": "pv magazine",
+      "title": "Solar-powered e-bikes could expand 15-minute city range by 157% to 242%",
+      "url": "https://www.pv-magazine.com/2026/12/28/solar-powered-e-bikes-could-expand-15-minute-city-range-by-157-to-242/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "A model pairing rooftop PV with e-bikes and scooters could extend 15-minute city reach in 52 major cities worldwide, say researchers in China and Japan. The post Solar-powered e-bikes could expand 15-minute city range by 157% to 242% appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Solar-powered e-bikes could expand 15-minute city range by 157% to 242%",
+          "太阳能电子摩托车可以将15分钟的城市范围扩大157%至242%"
+        ],
+        "summary": [
+          "A model pairing rooftop PV with e-bikes and scooters could extend 15-minute city reach in 52 major cities worldwide, say researchers in China and Japan. The post Solar-powered e-bikes could expand 15-minute city range by 157% to 242% appeared first on pv magazine Global .",
+          "中国和日本的研究人员说,一个模型式屋顶PV与电子摩托车和摩托车配对,可以扩大全世界52个主要城市的15分钟城市服务范围。"
         ]
       }
     }
   ],
   "derived": {
     "authority": "derived",
-    "items": 42,
+    "items": 44,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 8,
-      "technology": 4,
-      "capital": 4,
-      "grid": 26
+      "policy": 6,
+      "technology": 3,
+      "capital": 5,
+      "grid": 30
     },
     "sourceStatus": [
       {
@@ -895,7 +935,7 @@
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 8
+        "items": 10
       }
     ]
   },
@@ -904,6 +944,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:2fd181a2a91fdd77f3d7ed7f0fc575bc611de755e3cc6b8551452eaabc30a24c",
-  "envelopeChecksum": "sha256:2bbb6e479493497aa75310fb1f5600a0a0b5ec43bdb20b826ab7b5d405395b37"
+  "contentChecksum": "sha256:3b9d76b1eb99454f32ef3aca468edd5f8bb878438b741f38268a15112c77bd21",
+  "envelopeChecksum": "sha256:a064fb3f51dbb31b92742543485dd4f1c06193cb44652a39d76d297f005c0331"
 }

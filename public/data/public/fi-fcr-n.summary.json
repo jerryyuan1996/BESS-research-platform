@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-27T13:33:43.865Z",
+  "fetchedAt": "2026-12-28T16:54:44.245Z",
   "coverage": {
-    "from": "2025-12-27T14:00:00.000Z",
-    "to": "2026-12-27T22:00:00.000Z",
+    "from": "2025-12-28T17:00:00.000Z",
+    "to": "2026-12-28T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8769
+    "points": 8766
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-27",
-      "n": 10,
-      "mean": 5.39,
-      "min": 4.4,
-      "max": 10,
-      "spread": 5.39,
-      "charge": null,
-      "discharge": 5.39
-    },
-    {
       "d": "2025-12-28",
-      "n": 24,
-      "mean": 4.08,
+      "n": 7,
+      "mean": 3.97,
       "min": 3.67,
-      "max": 4.46,
-      "spread": 4.08,
+      "max": 4.15,
+      "spread": 3.97,
       "charge": null,
-      "discharge": 4.08
+      "discharge": 3.97
     },
     {
       "d": "2025-12-29",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-27",
-      "n": 23,
-      "mean": 2.09,
-      "min": 1.5,
+      "n": 24,
+      "mean": 2.05,
+      "min": 1.31,
       "max": 3,
-      "spread": 2.09,
+      "spread": 2.05,
       "charge": null,
-      "discharge": 2.09
+      "discharge": 2.05
+    },
+    {
+      "d": "2026-12-28",
+      "n": 23,
+      "mean": 2.01,
+      "min": 1.1,
+      "max": 3.66,
+      "spread": 2.01,
+      "charge": null,
+      "discharge": 2.01
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:17ae9895426467034dfec82dd686df80643a0d9a287b7d8b13224aae0ae34d58",
-    "points": 8769
+    "contentChecksum": "sha256:4a95f974c6d0f155a5b78c6421d8df29d4468d737d7aad96931cf3fbb5b6e052",
+    "points": 8766
   },
-  "summaryChecksum": "sha256:eb186f5f5109576394de30799abe4deca8a52e85c3fd850aa22b9935744fc071"
+  "summaryChecksum": "sha256:e3a309fa5b1c0a9f4a3e0b99163a721012df529bc5a32d5c7e256ea7a01b3e90"
 }

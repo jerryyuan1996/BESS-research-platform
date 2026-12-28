@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/",
     "attribution": "Contains BMRS data © Elexon Limited copyright and database right 2026."
   },
-  "fetchedAt": "2026-12-27T13:33:33.650Z",
+  "fetchedAt": "2026-12-28T16:54:31.186Z",
   "coverage": {
-    "from": "2026-04-09T23:00:00.000Z",
-    "to": "2026-12-26T23:30:00.000Z",
+    "from": "2026-04-05T23:00:00.000Z",
+    "to": "2026-12-27T23:30:00.000Z",
     "resolution": "PT30M",
-    "points": 12530
+    "points": 12770
   },
   "units": {
     "price": "GBP/MWh"
@@ -45,6 +45,38 @@
   },
   "dailyTimezone": "Europe/London",
   "daily": [
+    {
+      "d": "2026-04-06",
+      "n": 48,
+      "expected": 48,
+      "mean": 70.2554,
+      "min": -97.92,
+      "max": 152
+    },
+    {
+      "d": "2026-04-07",
+      "n": 48,
+      "expected": 48,
+      "mean": 45.3351,
+      "min": -52.39999999999999,
+      "max": 144.45
+    },
+    {
+      "d": "2026-04-08",
+      "n": 48,
+      "expected": 48,
+      "mean": 97.5031,
+      "min": 5,
+      "max": 149.9
+    },
+    {
+      "d": "2026-04-09",
+      "n": 48,
+      "expected": 48,
+      "mean": 102.9351,
+      "min": 49.27,
+      "max": 143.85
+    },
     {
       "d": "2026-04-10",
       "n": 48,
@@ -2132,13 +2164,21 @@
       "mean": 46.9751,
       "min": -5.83,
       "max": 168.5
+    },
+    {
+      "d": "2026-12-27",
+      "n": 48,
+      "expected": 48,
+      "mean": 26.4914,
+      "min": -13.75999999999999,
+      "max": 90.71
     }
   ],
   "sourceSnapshot": {
     "file": "gb-imbalance-buy.json",
-    "contentChecksum": "sha256:add7ecc14b037834dce776bc4cb053029b329f4a2413c3bfe45384346a5e7e53",
-    "points": 12530
+    "contentChecksum": "sha256:d91f271990df537f61165868eb7962a3d97e28d7fe0652fc56be60eaa62cdfbf",
+    "points": 12770
   },
-  "contentChecksum": "sha256:e8efe41ff1798347552a47dfd3e2ef57d7063c5112383bcce8016a2da87fa06a",
-  "summaryChecksum": "sha256:73140849ecae213a09f198ccc522d2ad0c79160fa32d9c6943be5e4cf2bf8a1b"
+  "contentChecksum": "sha256:eabfab2c8022616b375ebe4214a833ac74fed896a9a964ee24420f467c47267e",
+  "summaryChecksum": "sha256:bc5e551d9e0e0df67cdd5d52e7a5fb4d8bad8e6fb1a21f8c6ebafdab58c9d936"
 }

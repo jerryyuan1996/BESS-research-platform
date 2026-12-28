@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-27T13:33:45.866Z",
+  "fetchedAt": "2026-12-28T16:54:47.176Z",
   "coverage": {
-    "from": "2025-12-27T14:00:00.000Z",
-    "to": "2026-12-27T22:00:00.000Z",
+    "from": "2025-12-28T17:00:00.000Z",
+    "to": "2026-12-28T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8769
+    "points": 8766
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-27",
-      "n": 10,
-      "mean": 1.89,
-      "min": 1.5,
-      "max": 2.5,
-      "spread": 1.89,
-      "charge": null,
-      "discharge": 1.89
-    },
-    {
       "d": "2025-12-28",
-      "n": 24,
-      "mean": 1.51,
-      "min": 1,
-      "max": 2,
-      "spread": 1.51,
+      "n": 7,
+      "mean": 1.61,
+      "min": 1.5,
+      "max": 1.84,
+      "spread": 1.61,
       "charge": null,
-      "discharge": 1.51
+      "discharge": 1.61
     },
     {
       "d": "2025-12-29",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-27",
-      "n": 23,
-      "mean": 1.76,
+      "n": 24,
+      "mean": 1.77,
       "min": 1.25,
       "max": 2.5,
-      "spread": 1.76,
+      "spread": 1.77,
       "charge": null,
-      "discharge": 1.76
+      "discharge": 1.77
+    },
+    {
+      "d": "2026-12-28",
+      "n": 23,
+      "mean": 2,
+      "min": 1.53,
+      "max": 2.8,
+      "spread": 2,
+      "charge": null,
+      "discharge": 2
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-up.json",
-    "contentChecksum": "sha256:f5c6f3b7cb1c00384726f88978bfa96f783a89fbdf99466194e58f96b5f855e8",
-    "points": 8769
+    "contentChecksum": "sha256:16d9e827d3a0f396f443d75d735bda3fd1c288cffd9ab8f2c06d4732422733fe",
+    "points": 8766
   },
-  "summaryChecksum": "sha256:d8690e0add2ce7e5841601b8a94b0db9c487ee90868c128e2dcc27897f3d64e2"
+  "summaryChecksum": "sha256:e4046c47a3c143623ad74a91b4adc99c3b3d45db0b48a682895b757ffd02495b"
 }
