@@ -17,6 +17,13 @@ test('the release check identifies a late prerequisite and permits later reviews
   assert.equal(active.length, 6);
   assert.equal(active.at(-1).id, 'event-0');
   assert.equal(active[0].reviewBy, '2027-01-22');
+
+  // A signed action must never be silently overwritten by an older link.
+  const view = new Map([['pt', { plays: { 'pt-mer-4h': { action: {due:'2027-01-28'} } } }]]);
+  assert.throws(() => deadlineSchedule([pt], now, view), /pt-resp-ata-4.*pt-mer-4h.*2027-01-28/);
+  // A replay before this notice was linked cannot borrow the new date.
+  const replay = deadlineSchedule([pt], new Date('2026-12-21T00:00:00Z'), view);
+  assert.deepEqual(replay, { active:[], history:[] });
 });
 
 test('extensions preserve old notice and work dates, closed events leave the active list', () => {
@@ -56,6 +63,9 @@ test('one shared auction and separate PT dates lead both desk and bilingual dige
   assert.equal(b.plays['pt/pt-mer-4h'].action.due, portugal.actionDue);
   assert.equal(japan.links.length, 3);
   assert.equal(japan.timing, 'verify');
+  const regionalIds = new Set(japan.links.map(l => l.trigger));
+  assert.equal(b.catalysts.some(id => regionalIds.has(id)), false);
+  for (const id of regionalIds) assert.ok(b.triggers[id], 'retain region-specific evidence');
   for (const lens of Object.values(b.lenses)) {
     assert.ok(lens.actions.length <= 5);
     assert.ok(!lens.actions.some(a => a.market === 'pt' || a.market.startsWith('jp_')));
