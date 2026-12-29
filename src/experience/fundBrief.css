@@ -147,12 +147,13 @@
 .fund-brief .brief-more[open] .ix-decision-strip { border-top: 0; margin: 0; padding-top: 6px; }
 .fund-brief .brief-more[open] .ix-basis-note { margin: 8px 0!important; }
 .fund-brief .brief-more .ix-project-facts dd { font-variant-numeric: tabular-nums; }
-.brief-stress { margin: 20px 0; padding: 14px 0; border-block: 1px solid var(--ix-line); font-variant-numeric: tabular-nums; }
-.brief-stress figcaption { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; font-size: var(--fs-sm); font-weight: var(--fw-medium); }
-.brief-stress figcaption span { display: inline-flex; gap: 6px; align-items: center; }
-.brief-stress figcaption span::before { content: ''; height: 1em; width: 2px; background: var(--ix-ink); }
-.brief-stress-row { display: grid; grid-template-columns: 6em 1fr 4.5em; gap: 10px; align-items: center; margin-top: 12px; font-size: var(--fs-sm); }
-.brief-stress-row > strong { text-align: end; }
+.brief-risk-note { margin: 10px 0 0; color: var(--ix-muted); font-size: var(--fs-xs); line-height: 1.55; }
+.brief-hurdle { margin: 20px 0; padding: 14px 0; border-block: 1px solid var(--ix-line); font-variant-numeric: tabular-nums; }
+.brief-hurdle figcaption { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+.brief-hurdle figcaption span { display: inline-flex; gap: 6px; align-items: center; }
+.brief-hurdle figcaption span::before { content: ''; height: 1em; width: 2px; background: var(--ix-ink); }
+.brief-hurdle-row { display: grid; grid-template-columns: 6em 1fr 4.5em; gap: 10px; align-items: center; margin-top: 12px; font-size: var(--fs-sm); }
+.brief-hurdle-row > strong { text-align: end; }
 .brief-rail { position: relative; height: 9px; background: var(--inset); }
 .brief-rail::before, .brief-rail::after { content: ''; position: absolute; width: 2px; }
 .brief-rail::before { inset: -2px auto -2px var(--zero); background: #77919b; }
@@ -188,7 +189,7 @@
 	.fund-brief .ix-featured .ix-metric > span { font-size: var(--fs-2xs); }
 	.fund-brief .ix-actions { gap: 8px 16px; }
 	.fund-brief .ix-pick-value { flex-wrap: wrap; }
-	.brief-stress-row { grid-template-columns: 5em 1fr 4.4em; }
+	.brief-hurdle-row { grid-template-columns: 5em 1fr 4.4em; }
 }
 @media print {
 	.fund-brief .brief-more::details-content { content-visibility: visible; }

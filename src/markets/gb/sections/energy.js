@@ -9,7 +9,7 @@ export function create(api){
 
 SEC_B.energy = function (){
   const cod = +state.codYear, ci = M.buildYears.indexOf(String(cod));
-  const compC = M.compression2h.CENTRAL[ci >= 0 ? ci : 4], compH = M.compression2h.HIGH[ci >= 0 ? ci : 4], compL = M.compression2h.LOW[ci >= 0 ? ci : 4];
+  const compC = M.compression2h.CENTRAL[ci >= 0 ? ci : 4];
   return {
   head: ['Wholesale & Balancing Mechanism — what spread is actually realised, not modelled?','批发与平衡机制 — 实际可实现的价差是多少，而非模型值？'],
   cap: ['This is the largest revenue line and the least contractible. Two independent haircuts apply: the gap between theoretical and realised revenue (execution), and the gap between today and your COD year (saturation).',
@@ -45,31 +45,25 @@ SEC_B.energy = function (){
         sig:['Backtests are not base cases','回测不等于基准情景'] },
     ] },
 
-    { t:'card', title:['Buildout paths and spread compression to your COD year','投产路径与至投运年度的价差压缩'], badges:['forecast','illus'], live:true, blocks:[
+    { t:'card', title:['Expected buildout and revenue at commissioning','预计投产进度与投运年收入'], badges:['forecast','illus'], live:true, blocks:[
       { t:'line', cfg:{ dataset: M, xs: M.buildYears, yfmt: v => fmt1(v) + ' GW', ymin: 0, h: 250,
         series:[
-          { name:['Low buildout (revenue upside)','低投产（收益上行）'], color:'var(--s2)', vals: M.buildLow },
           { name:['Central buildout','中性投产'], color:'var(--s1)', vals: M.buildCentral },
-          { name:['High buildout (revenue downside)','高投产（收益下行）'], color:'var(--s6)', vals: M.buildHigh },
         ] } },
       { t:'line', cfg:{ dataset: M, xs: M.buildYears, yfmt: v => fmtPct(v * 100, 0), h: 230,
         series:[
-          { name:['2h revenue index — low buildout','2小时收入指数 — 低投产'], color:'var(--s2)', vals: M.compression2h.LOW },
           { name:['2h revenue index — central','2小时收入指数 — 中性'], color:'var(--s1)', vals: M.compression2h.CENTRAL },
-          { name:['2h revenue index — high buildout','2小时收入指数 — 高投产'], color:'var(--s6)', vals: M.compression2h.HIGH },
         ] } },
       { t:'cmp', items:[
         { h:['At COD ' + state.codYear + ' — central case','投运年' + state.codYear + ' — 中性情景'], v: fmtPct(compC * 100, 0),
           s:['of today’s per-MW merchant revenue for a 2h asset','相当于当前2小时资产每MW市场化收入的比例'] },
-        { h:['At COD ' + state.codYear + ' — high buildout','投运年' + state.codYear + ' — 高投产'], v: fmtPct(compH * 100, 0),
-          s:['low-buildout case ' + fmtPct(compL * 100, 0) + ' — the spread between cases is the real risk','低投产情景' + fmtPct(compL * 100, 0) + ' — 情景间差距才是真实风险'] },
       ] },
       { t:'note', text:['The pipeline-to-spread transmission model and the fundamental price curve are calibrated to the same third-party source. They are not independent confirmation of each other, and a base case should not treat agreement between them as corroboration.',
         '管线至价差的传导模型与基本面价格曲线校准于同一第三方来源。两者并非相互独立的验证，基准情景不应将其一致性视为佐证。'] },
-      { t:'why', text:['For a ' + state.codYear + ' COD the central case already removes ' + fmtPct((1 - compC) * 100, 0) + ' of today’s per-MW merchant revenue, and the high case removes ' + fmtPct((1 - compH) * 100, 0) + '. The gap between the two — ' + fmtPct((compC - compH) * 100, 0) + ' points — is what a sponsor is actually taking a view on, and it is decided by other people’s connection dates. That is the argument for contracting a floor: not because the central case fails, but because the sponsor has no influence over which case occurs.',
-        '对' + state.codYear + '投运的项目，中性情景已抹去当前每MW市场化收入的' + fmtPct((1 - compC) * 100, 0) + '，高投产情景则抹去' + fmtPct((1 - compH) * 100, 0) + '。两者之间' + fmtPct((compC - compH) * 100, 0) + '个百分点的差距，才是发起人真正在下注的对象，而它由他人的并网日期决定。这正是签订保底安排的理由 — 并非因为中性情景不成立，而是因为发起人无法影响哪一种情景会发生。'],
-        sig:['You are betting on other people’s CODs','你押注的是他人的投运时点'] },
-      { t:'src', src: SRC.tec, use:['Probability-weighted TEC / ECR / REPD pipeline underlying the buildout cases','支撑投产情景的概率加权TEC/ECR/REPD管线'] },
+      { t:'why', text:['More batteries may be chasing the same spreads by the time this project opens. Ask the optimiser which competing projects it has counted and whether a lease covers the same period.',
+        '项目投运时，可能有更多电池争抢同一段价差。请优化商列出已计入的竞争项目，再核对租约是否覆盖这段时间。'],
+        sig:['Check competing start dates','核实竞争项目的投运时点'] },
+      { t:'src', src: SRC.tec, use:['Probability-weighted TEC / ECR / REPD pipeline underlying the central path','支撑基准路径的概率加权TEC/ECR/REPD管线'] },
     ] },
   ] };
 };

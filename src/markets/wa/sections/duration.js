@@ -148,8 +148,8 @@ function durationBody(main, g){
 
   const c4 = card(['Marginal value of the 8th hour (7h → 8h), A$k/MW/yr', '第8小时的边际价值（7h→8h），A$k/MW/年'], [badge('illus'), statusBadge(true)]);
   waterfall(c4, { dataset: SEED, steps: SEED.marginalHour.map(s => ({ l: s.l, v: s.v, t: s.t })), yfmt: v => (v < 0 ? '−' : '') + 'A$' + Math.abs(v) + 'k', zeroBase: true, h: 270 });
-  c4.append(h('div', { class: 'cap' }, L(['Under lender-downside assumptions the 10th hour turns NPV-negative in this seed case — reprice added MWh (spec §5.2 mandatory trigger). Compare designs on incremental NPV of the final added hour, never headline IRR alone.',
-    '在贷款人下行情景下，本种子案例中第10小时的增量NPV转负 — 应对新增MWh重新定价（规范§5.2强制触发条件）。方案比较须基于最后新增小时的增量NPV，而非仅项目IRR。'])));
+  c4.append(h('div', { class: 'cap' }, L(['Check whether the additional hour earns more eligible capacity revenue and who pays for future augmentation.',
+    '增加时长前，应核实额外电量能否取得更多容量收入，以及后续补容由谁付费。'])));
   c4.append(why(['The 8th hour is worth about +A$4k/MW/yr net, and most of the gross value (A$18k) is RCM duration compliance rather than arbitrage (A$9k) — so the incremental hour is bought from the capacity mechanism, not from the market. Two implications. The margin is thin enough that a change in either the annualised capex charge or the duration rule flips the sign, which is why this must be re-run per design rather than assumed. And because the value is compliance-driven, the hour is worth far more just below the requirement threshold than just above it — the economics are a step function, not a smooth curve.',
     '第8小时净值约为+A$4k/MW/年，其毛价值中大部分（A$18k）来自RCM时长合规，而非套利（A$9k） — 因此增量小时的价值是从容量机制、而非市场购得。由此有两点含义。其一，该边际过薄，年化资本费用或时长规则任一变动即可使正负反转，因此必须按方案逐一重算，而不能沿用假设。其二，由于价值由合规驱动，处于要求门槛之下的小时价值远高于门槛之上者 — 其经济性是阶跃函数，而非平滑曲线。'],
     ['Compliance buys the hour, not arbitrage', '购买该小时的是合规而非套利']));

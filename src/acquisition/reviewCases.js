@@ -11,7 +11,29 @@ const esoo = 'https://www.aemo.com.au/-/media/files/electricity/wem/planning_and
 const fixedPrice = 'https://www.aemo.com.au/energy-systems/electricity/wholesale-electricity-market-wem/wa-reserve-capacity-mechanism/reserve-capacity-price';
 const amount = n => n.toLocaleString('en-GB',{maximumFractionDigits:2});
 
-export function reviewCases(market) {
+// Only independent research calls supply stress assumptions. The public Lab
+// imports the first entry point, keeping these studies out of the client bundle.
+export const publicReviewCases = market => buildReviewCases(market);
+export const reviewCases = market => buildReviewCases(market, {
+  unawarded: item => [item('unawarded',['No award · Merchant only','未获授标，纯交易'],'mer',4,{},[
+          'No capacity revenue or MACSE payment.','不计容量收入或 MACSE 付款。'])],
+  hourly: (item,e,annualOnly,sources) => [item('hourly-stress',['Hourly reserves, trading down 20%','保留小时备用，交易降两成'],'toll',2,
+          {services:0,merchGross:e.merchGross*.8},annualOnly,{},sources)],
+  reserves(item,e,sources) {
+      const noReserve={additionalReserveNetPerMW:0};
+      const none=['Stress test excluding both annual and hourly reserve income.','压力测试同时剔除年度和小时备用收入。'];
+      return [
+        item('no-reserves',['Floor, no reserves','有保底，无备用'],'toll',2,{services:0},none,noReserve,sources),
+        item('merchant-only',['No floor or reserves','无保底，无备用'],'mer',2,{services:0},none,noReserve,sources),
+        item('stress',['No reserves, trading down 20%','无备用，交易再降两成'],'toll',2,{services:0,merchGross:e.merchGross*.8},none,noReserve,sources),
+      ];
+  },
+  terms: [10,5,1],
+  prices: (item,hours,e,sources) => [.85,.8,.75].map(r=>item('price-'+r,[amount(100*r)+'% of capacity price','容量价格取原值的 '+amount(100*r)+'%'],'cap',hours,{contracted:e.contracted*r},[
+          'Price sensitivity only. No further volume deduction.','仅测试容量单价，不额外压低申报量。'],{},sources)),
+});
+
+function buildReviewCases(market, studies) {
   const {economics:e, ranges} = market.comparison;
   const item = (id, label, route, hours, economicOverrides, note, extra={}, sources=[]) => ({
     id, label, note, sources, inputs:{
@@ -38,8 +60,7 @@ export function reviewCases(market) {
         item('legacy',['2027 · Earlier award','2027 年早期授标'],'cap',4,{},[
           'Verify credited MW, award term and transfer rights before relying on this earlier contract.',
           '核实原授标容量、期限和转让权后再采用早期合同收入。']),
-        item('unawarded',['No award · Merchant only','未获授标，纯交易'],'mer',4,{},[
-          'No capacity revenue or MACSE payment.','不计容量收入或 MACSE 付款。']),
+        ...(studies?.unawarded(item) ?? []),
         zonal('north','north',['2028 · North, regional trading','2028 年北部，采用地区交易收入'],58900,true),
         zonal('north-fee','north',['2028 · North / Centre-North, fee only','2028 年北部及中北部，仅换容量费'],58900),
         zonal('centre-south','centreSouth',['2028 · Centre-South','2028 年中南部'],42700),
@@ -50,8 +71,6 @@ export function reviewCases(market) {
     }
     case 'fi': {
       const sources=[[hourlyFCR,['2027 procurement','2027 年采购决定']]];
-      const noReserve={additionalReserveNetPerMW:0};
-      const none=['Stress test excluding both annual and hourly reserve income.','压力测试同时剔除年度和小时备用收入。'];
       const annualOnly=['Annual FCR fees excluded. The hourly reserve sensitivity remains.','剔除年度备用费，保留小时备用收入假设。'];
       return [
         item('floor',['Original floor','原七年保底'],'toll',2,{},[
@@ -62,12 +81,9 @@ export function reviewCases(market) {
           {services:0,toll:(1-e.feePct/100)*e.merchGross/2},[
             'Assume a new seven-year floor at 50% of net trading alone. Hourly reserves remain exposed.',
             '假设新七年保底仅按净交易收入的 50% 签订，小时备用收入保留风险敞口。'],{},sources),
-        item('hourly-stress',['Hourly reserves, trading down 20%','保留小时备用，交易降两成'],'toll',2,
-          {services:0,merchGross:e.merchGross*.8},annualOnly,{},sources),
+        ...(studies?.hourly(item,e,annualOnly,sources) ?? []),
         item('hourly-merchant',['Hourly reserves, no floor','小时备用，无保底'],'mer',2,{services:0},annualOnly,{},sources),
-        item('no-reserves',['Floor, no reserves','有保底，无备用'],'toll',2,{services:0},none,noReserve,sources),
-        item('merchant-only',['No floor or reserves','无保底，无备用'],'mer',2,{services:0},none,noReserve,sources),
-        item('stress',['No reserves, trading down 20%','无备用，交易再降两成'],'toll',2,{services:0,merchGross:e.merchGross*.8},none,noReserve,sources),
+        ...(studies?.reserves(item,e,sources) ?? []),
         ...[2,4].map(h=>item('merchant-'+h,['Merchant and reserves','交易及备用'],'mer',h,{},[
           'Compare duration without assuming a floor.','不计保底，比较不同时长。'])),
       ];
@@ -87,11 +103,10 @@ export function reviewCases(market) {
       return [
         test('fixed',['Ten years, fixed MW','十年固定申报量'],true),
         test('annual',['Ten years, annual MW','十年逐年调整申报量'],false),
-        ...[10,5,1].map(y=>item('term-'+y,[(y===1?'First year only':y+' years at the reference capacity'),y+' 年确定期，原容量曲线'],'cap',hours,{contractYears:y},[
+        ...(studies?.terms ?? [10]).map(y=>item('term-'+y,[(y===1?'First year only':y+' years at the reference capacity'),y+' 年确定期，原容量曲线'],'cap',hours,{contractYears:y},[
           'The standard capacity curve applies. Subsequent renewals are at risk. Flexible payments include only a positive top-up.',
           '沿用常规容量曲线，确定期后按风险续约，灵活容量只计正补差。'],{},sources)),
-        ...[.85,.8,.75].map(r=>item('price-'+r,[amount(100*r)+'% of capacity price','容量价格取原值的 '+amount(100*r)+'%'],'cap',hours,{contracted:e.contracted*r},[
-          'Price sensitivity only. No further volume deduction.','仅测试容量单价，不额外压低申报量。'],{},sources)),
+        ...(studies?.prices(item,hours,e,sources) ?? []),
       ];
     }
     case 'de': {

@@ -290,7 +290,7 @@ SEC_B.services = function (){
     ] },
 
     { t:'card', title:['The number this platform refuses to use','本平台拒绝采用的数字'], badges:['official'], blocks:[
-      { t:'table', head:[['Figure','数值'],['What it is','其性质'],['Why it is not the seed','为何未作为种子值']], rows:[
+      { t:'table', head:[['Figure','数值'],['What it is','收入口径'],['Treatment in the model','测算如何处理']], rows:[
         [{b:['€' + fmtN(O.chNorth / 1000) + 'k/MW/yr, Italy North, ' + O.chMonth, '意大利北部每MW每年€' + fmtN(O.chNorth / 1000) + 'k，' + O.chMonth]},
          ['Storage Index total revenue, about ' + O.chTertiarySharePct + '% from tertiary reserve','储能指数总收入，其中约' + O.chTertiarySharePct + '%来自三次备用'],
          ['A SINGLE MONTH ANNUALISED — a spot run-rate, not an underwriting level','单月年化数据 — 属现货运行率，而非承销水平']],
@@ -298,8 +298,10 @@ SEC_B.services = function (){
          ['Same index, same month','同一指数，同一月份'],
          ['Roughly ' + O.chMultipleOfForward + 'x the published forward wholesale view for the same zone','约为同一区域已公布远期批发预测的' + O.chMultipleOfForward + '倍']],
         [{b:[fmtC(O.msdSeed) + '/MW/yr — what this platform uses', '本平台采用的每MW每年' + fmtC(O.msdSeed)]},
-         ['Derived from the published revenue SPLIT: ' + O.msdSouthSharePct + '% of the ' + fmtC(O.modoSouth) + ' wholesale figure','依据公布的收入构成拆分推导：批发收入' + fmtC(O.modoSouth) + '的' + O.msdSouthSharePct + '%'],
-         [{chip:'good', text:['Same basis as the merchant seed, so the two cannot disagree','与市场化种子值口径一致，故两者不会相互矛盾']}]],
+         ['Balancing is ' + O.msdSouthSharePct + '% of the combined total. Wholesale alone is ' + fmtC(O.modoSouth) + '/MW/yr.',
+          '平衡服务占两项合计收入的' + O.msdSouthSharePct + '%，批发部分为每MW每年' + fmtC(O.modoSouth) + '。'],
+         {chip:'info', text:['Wholesale × ' + O.msdSouthSharePct + ' ÷ ' + (100 - O.msdSouthSharePct) + ', rounded. Count once.',
+          '批发收入 × ' + O.msdSouthSharePct + ' ÷ ' + (100 - O.msdSouthSharePct) + '，取整后计入一次。']}],
       ] },
       { t:'warn', text:['Sustaining the index level would require about ' + fmtC(O.msdDurableNeeded) + '/MW/yr of durable tertiary reserve revenue against a fleet the same forecaster expects to grow from ' + O.fleet2025GW + ' GW to as much as ' + O.fleet2030GWhi + ' GW by 2030. MSD saturation is the dominant modelling risk in Italy, and it is the one this dashboard is least able to size.',
                         '若要维持该指数水平，需在同一预测机构预计装机将从' + O.fleet2025GW + 'GW增至2030年最高' + O.fleet2030GWhi + 'GW的背景下，持续获得约每MW每年' + fmtC(O.msdDurableNeeded) + '的三次备用收入。辅助服务市场饱和是意大利建模的主要风险，也是本看板最难量化的一项。'] },

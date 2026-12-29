@@ -84,6 +84,23 @@
 .fund-side-by-side .ix-metric > :is(span, small) { font-size: var(--fs-xs); }
 .fund-side-by-side .fund-hurdle { padding-block: 12px; border-block: 1px solid var(--ix-line); }
 .fund-side-by-side .ix-dialog-grid { align-items: start; }
+/* Share each row across the cards even when a translated diligence note wraps.
+   Narrow screens keep the existing one-card swipe layout. */
+@media (min-width: 721px) {
+	@supports (grid-template-rows: subgrid) {
+		.fund-side-by-side .ix-dialog-grid { row-gap: 0; align-items: stretch; }
+		.fund-side-by-side .ix-comparison-card {
+			display: grid;
+			grid-template-rows: subgrid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-row: span 11; /* Four introductory rows, six metrics and the evidence block. */
+		}
+		.fund-side-by-side .ix-comparison-card > :not(.ix-metric) { align-self: start; }
+		.fund-side-by-side .ix-comparison-card > h3 { margin: 12px 0 0; }
+		.fund-side-by-side .ix-comparison-card > p { margin: 5px 0; }
+		.fund-side-by-side .ix-comparison-card > .ix-metric { align-content: start; }
+	}
+}
 .duration-view > p { font-size: var(--fs-sm); color: var(--ix-body); margin: 6px 0 18px; }
 .duration-list { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
 .duration-list > button {
@@ -236,6 +253,20 @@
 .fund-comparison .ix-matrix-detail::before { opacity: .055; }
 .fund-comparison .screen-links { display: grid; align-content: center; justify-items: center; gap: 4px; }
 .fund-comparison .screen-links .ix-button { margin-top: 0; }
+.fund-comparison .fund-hurdle-link {
+	display: inline-block;
+	max-width: 100%;
+	padding: 3px 0;
+	background: none;
+	color: var(--link);
+	font: inherit;
+	font-weight: var(--fw-medium);
+	text-align: start;
+	border: 0;
+	cursor: pointer;
+}
+.fund-comparison .fund-hurdle-link:hover { text-decoration: underline; text-underline-offset: .22em; }
+.fund-comparison .fund-hurdle-link:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .fund-comparison .ix-table tbody th > .screen-grid {
 	display: inline-block;
 	margin-inline-start: 10px;

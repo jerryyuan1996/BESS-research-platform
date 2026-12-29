@@ -189,7 +189,8 @@ test('income, lifetime and return inputs expose workable contract and connection
   await panel.locator('.acq-workable>summary').click();
   const terms=panel.locator('.acq-workable-content');
   await expect(terms).toContainText('10.0%');await expect(terms).toContainText('Minimum annual fixed income');
-  await expect(terms).toContainText('delayed 6 months');await expect(terms).toContainText('delayed 12 months');
+  await expect(terms).toContainText('commissioning delays');
+  await expect(terms).not.toContainText(/delayed \d+ months/);
   await expect(terms.locator('tbody tr')).toHaveCount(4);
   await panel.getByRole('combobox',{name:'Return ownership route',exact:true}).selectOption('hold');
   const before=await panel.locator('.acq-at-price>p').innerText();

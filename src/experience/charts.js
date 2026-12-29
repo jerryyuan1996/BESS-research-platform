@@ -12,28 +12,28 @@ function s(tag, attrs = {}, ...children) {
 const text = (x, y, value, attrs = {}) => s('text', { x, y, ...attrs }, value);
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
-/** Both cases share the fund's all-equity target. Negative IRRs extend left of zero. */
+/** Only the actual reference and its own target determine the chart scale. */
 export function hurdleChart(row) {
 	const target = row.econ.test?.target;
-	const cases = [
-		[['Base case', '基准情景'], row.econ.hold],
-		[['Downside', '下行情景'], row.investment?.bearHoldIRR],
-	].filter(([, value]) => finite(value));
-	if (!finite(target) || !cases.length) return null;
-	const values = cases.map(([, value]) => value);
-	const low = Math.min(0, target, ...values);
-	const range = Math.max(0, target, ...values) - low || 1;
+	const value = row.econ.hold;
+	if (!finite(target) || !finite(value)) return null;
+	const low = Math.min(0, target, value);
+	const range = Math.max(0, target, value) - low || 1;
 	const position = (v) => ((v - low) / range) * 100 + '%';
 	const rate = (v) => (v * 100).toFixed(2) + '%';
-	return h('figure', { class: 'brief-stress', style: '--target:' + position(target) + ';--zero:' + position(0) },
+	return h('figure', { class: 'brief-hurdle', style: '--target:' + position(target) + ';--zero:' + position(0) },
 		h('figcaption', {}, L(['All-equity hold IRR', '全股权持有回报率']),
 			h('span', {}, L(['Fund target ', '基金目标 ']), rate(target))),
-		cases.map(([label, value]) => h('div', { class: 'brief-stress-row' },
-			h('span', {}, L(label)),
+		h('div', { class: 'brief-hurdle-row' },
+			h('span', {}, L(['Base case', '基准情景'])),
 			h('div', { class: 'brief-rail', 'aria-hidden': 'true' },
 				h('i', { style: 'left:' + position(Math.min(0, value)) + ';width:' + Math.abs(value / range) * 100 + '%',
 					'data-negative': String(value < 0), class: value < target ? 'shortfall' : 'clears' })),
-			h('strong', {}, rate(value)))),
+			h('strong', {}, rate(value))),
+		h('p', {class: 'brief-risk-note'}, L([
+			'The chart shows the base case. Review the contract, delivery and liquidity risks alongside it.',
+			'图示为基准测算。核对合同范围、交付条件和资金周转风险后再判断。'
+		])),
 	);
 }
 

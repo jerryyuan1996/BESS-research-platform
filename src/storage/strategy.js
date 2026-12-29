@@ -5,7 +5,7 @@ const fmt = (value) => value.toLocaleString('en-US', { maximumFractionDigits: 2 
 const pair = (text, t) => t(text[1], text[0]);
 const slot = (i) => '+' + String(i).padStart(2, '0') + 'h';
 
-export function strategy(market, variant, t) {
+export function strategy(market, variant, t, {includeStress = true} = {}) {
 	const local = mandates[market.id],
 		mode = local.mode;
 	const name = pair(market.name, t);
@@ -78,8 +78,8 @@ export function strategy(market, variant, t) {
 		};
 	} else if (mode === 'contract') {
 		const instructed = ['sa', 'nl'].includes(market.id);
-		const early = [0, 5, 10, 20];
-		const used = early[variant];
+		const early = includeStress ? [0, 5, 10, 20] : [0, 5, 10];
+		const used = early[variant] ?? early[0];
 		const hours = 4;
 		const target = 7.5;
 		const need = target * hours;
@@ -173,8 +173,8 @@ export function strategy(market, variant, t) {
 			),
 		};
 	} else if (trade) {
-		const prices = [95, 110, 120, 150];
-		const price = prices[variant];
+		const prices = includeStress ? [95, 110, 120, 150] : [120, 150];
+		const price = prices[variant] ?? prices[0];
 		const cost = 100;
 		const margin = price * efficiency - cost;
 		power[first] = efficiency;

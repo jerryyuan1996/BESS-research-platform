@@ -1,4 +1,4 @@
-import { referenceInputs } from '../acquisition/reference.js';
+import { publicReferenceInputs } from '../acquisition/reference.js';
 import { valueAcquisition, returnAtAcquisitionPrice, acquisitionCashFlows, acquisitionHeadroom } from '../acquisition/valuation.js';
 import { nominalAnnual, taxSchedule } from '../acquisition/cashflows.js';
 import { designRunOptions } from '../comparison/designFit.js';
@@ -47,7 +47,7 @@ export function referenceInvestment(market, investor, play, values={}){
     ...(values.additionalReserveNetPerMW == null ? {} : {additionalReserveNetPerMW:values.additionalReserveNetPerMW}),
     ...(values.usSupply==null?{}:{usSupply:values.usSupply}),
     ...(values.baselineMonths==null?{}:{monthsToOperation:values.baselineMonths})};
-  const reference=referenceInputs(market,stage,options).find(c=>c.key==='base');
+  const reference=publicReferenceInputs(market,stage,options).find(c=>c.key==='base');
   if(!reference)return null;
   reference.input.revenueQualificationMonths=values.baselineQualificationMonths??0;
   const result=evaluateInvestment(reference,investor,values.purchasePricePerMW??0,

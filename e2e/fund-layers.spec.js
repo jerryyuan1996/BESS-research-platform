@@ -29,3 +29,18 @@ test('market appeal leads the reference call, with deal terms and sensitivities 
   await expect(panel.locator('[data-layer=project]')).toContainText('保持观察');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width + 1);
 });
+
+test('fund target is visible and unsupported capacity or reserve receipts stay qualitative', async ({page}) => {
+  await page.goto('/briefing?lang=en');
+  const chart=page.locator('.brief-hurdle').first();
+  await expect(chart).toBeVisible();
+  await expect(chart.locator('.brief-hurdle-row')).toHaveCount(1);
+  await expect(chart).toContainText('Fund target');
+  await expect(chart).not.toContainText(/Downside|Bear case|Stress case/);
+  await expect(page.locator('.brief-stress, [data-risk-chart]')).toHaveCount(0);
+  await page.goto('/markets/finland?lang=zh');
+  const evidence=page.locator('.fund-judgement .judgement-evidence');
+  await evidence.locator('summary').click();
+  await expect(evidence).toContainText('逐项核实年度授标与小时出清');
+  await expect(evidence.locator('.judgement-scenario')).toHaveCount(0);
+});

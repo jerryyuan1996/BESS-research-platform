@@ -907,7 +907,7 @@ export function renderGeographicGridMap(parent, dataIn){
     const organisations = companies.length
       ? h('div', { class:'geo-detail-section organisations' },
           h('span', {}, L(['Named organisations · illustrative','具名机构 · 示例'])),
-          h('div', { class:'geo-company-list' }, ...companies.map(company => h('i', {}, company))),
+          h('div', { class:'geo-company-list' }, ...companies.map(company => h('i', {}, L(company)))),
           h('p', { class:'geo-company-caveat' }, L([
             'Disclosed operators or regional anchors—not a customer, queue or connection-commitment list.',
             '为公开运营方或区域锚定机构，并非客户、队列或并网承诺清单。',

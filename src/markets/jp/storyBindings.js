@@ -45,7 +45,7 @@ export function chartRows(briefing=HOME_BRIEFING){
   return Object.entries(REGION_IDS).map(([marketId,region])=>{
     const playId=`jp-${region}-ltda-6h`;
     const row=rows.find(r=>r.market===marketId&&r.playId===playId&&r.stage==='operating');
-    const cases=['cautious','base','favourable'].map(key=>{
+    const cases=['base','favourable'].map(key=>{
       const own=row?.currency==='JPY'&&Array.isArray(row.referenceCases)?row.referenceCases.find(c=>c.key===key):null;
       return {key,pricePerMW:own?.status==='priced'&&finite(own.pricePerMW)&&own.pricePerMW>0?own.pricePerMW:null,
         targetReturn:finite(own?.targetReturn)?own.targetReturn:null,returnBasis:own?.returnBasis||null,route:own?.route||null};

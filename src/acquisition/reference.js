@@ -4,7 +4,7 @@ import { baseStrategy, securedTenor } from '../comparison/strategies.js';
 import { acquisitionDiagnostics, valueAcquisition, publicAcquisition, debtRiskClass, returnAtAcquisitionPrice } from './valuation.js';
 import { STAGES, RATE_SNAPSHOT, INFLATION, ITC_TRANSFER_PRICE } from './parameters.js';
 import { usSupplyCapex } from '../comparison/supplierQuote.js';
-import { MARKET_REFERENCE, REFERENCE_CASES, REFERENCE_DATE, REFERENCE_SOURCES } from './referencePolicy.js';
+import { MARKET_REFERENCE, REFERENCE_CASES, PUBLIC_REFERENCE_CASES, REFERENCE_DATE, REFERENCE_SOURCES } from './referencePolicy.js';
 import { REFERENCE_PREMIUM } from './parameters.js';
 import { operatingReference } from './operating.js';
 import { incomeScenario } from './scenarios.js';
@@ -93,7 +93,7 @@ const supplied = object => Object.fromEntries(Object.entries(object||{}).filter(
 
 /** Two complete public scenarios. Project values (including explicit zero and
  * false) win. Missing data becomes a visible assumption, not a missing market. */
-export function referenceInputs(market,stage,overrides={}){
+function makeInputs(market,stage,overrides={},caseSet){
   const policy=MARKET_REFERENCE[market.manifest.id];
   if(!policy || !market.comparison || market.comparison.engineReady===false)return [];
   const declared=market.comparison.acquisition||{};
@@ -115,7 +115,7 @@ export function referenceInputs(market,stage,overrides={}){
   if(!(fx>0))return [];
   const build=r.buildCapexG/fx;
   const sourceIds=[...new Set([...policy.sourceIds,'life','queue','retirement','inflation','taxMethod','returnCalibration',...(e.ltda?.cis?['cis']:[]),...(market.manifest.id==='fi'?['reserve']:[]),...(supportCase.startsWith('us-itc')?['itc','creditPrice']:[]),...(usSupply?['feoc','usSupply']:[]),'leverage','equitySurvey'])];
-  return REFERENCE_CASES.map(c=>{
+  return caseSet.map(c=>{
     const cautious=c.id==='cautious';
     const age=u.operatingAgeYears??(stage==='operating'?c.operatingAge:0);
     const tax=u.cashTaxRate??policy.taxRates[cautious?1:0];
@@ -201,8 +201,8 @@ export function referenceInputs(market,stage,overrides={}){
 
 /** A reference can explain an uneconomic case instead of disappearing. Every
  * positive endpoint still uses min(hold ceiling, sale ceiling), never the max. */
-export function marketAcquisitionReference(market,stage,investor,overrides={}){
-  const cases=referenceInputs(market,stage,overrides);
+function makeReference(market,stage,investor,overrides={},caseSet){
+  const cases=makeInputs(market,stage,overrides,caseSet);
   if(!cases.length)return {status:'incomplete',missing:['reference model']};
   const valued=cases.map(c=>({...c,result:valueAcquisition(c.input,investor)}));
   if(valued.some(c=>!['priced','no-positive-price'].includes(c.result.status)))return valued.find(c=>!['priced','no-positive-price'].includes(c.result.status)).result;
@@ -238,6 +238,18 @@ export function marketAcquisitionReference(market,stage,investor,overrides={}){
     modelCurrency:market.manifest.currency,localUnitsPerModelUnit:cases[0].input.fxToUSD?runCase(market,first.strategyId,0).fxRate/first.fxToUSD:1};
 }
 
+// Select the visible cases before constructing cash flows, solving a price or exporting.
+export const publicReferenceInputs=(market,stage,values)=>
+  makeInputs(market,stage,values,PUBLIC_REFERENCE_CASES);
+export const publicAcquisitionReference=(market,stage,investor,values)=>
+  makeReference(market,stage,investor,values,PUBLIC_REFERENCE_CASES);
+
+// Full research inputs stay separate from the public entry points and their exports.
+export const referenceInputs=(market,stage,values)=>
+  makeInputs(market,stage,values,REFERENCE_CASES);
+export const marketAcquisitionReference=(market,stage,investor,values)=>
+  makeReference(market,stage,investor,values,REFERENCE_CASES);
+
 /** Exact project records take priority. Otherwise publish a labelled public
  * reference, including cases whose future costs leave no acquisition budget. */
 export function acquisitionRecommendations(markets){
@@ -249,7 +261,7 @@ export function acquisitionRecommendations(markets){
       const eligible=declared?.eligibleInvestors?.[stage];
       if(eligible&&!eligible.includes(investor))continue;
       const {input,result}=marketAcquisition(market,stage,investor);
-      const priced=publicAcquisition(result)||marketAcquisitionReference(market,stage,investor);
+      const priced=publicAcquisition(result)||publicAcquisitionReference(market,stage,investor);
       if(!['priced','reference'].includes(priced?.status))continue;
       if(!priced || !(priced.fxToUSD>0))continue;
       out[investor].push({...priced,market:market.manifest.id,hours:input.durationHours,

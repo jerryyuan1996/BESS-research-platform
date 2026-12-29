@@ -1,6 +1,336 @@
 // Editorial Chinese translations. Keep the publisher's title, excerpt and URL intact.
 // A changed title or summary must be reviewed on its own merits.
 export const NEWS_ZH = {
+  "https://www.energy-storage.news/statkraft-verano-advance-chile-solar-plus-storage-projects-1gwh-bess-capacity/": {
+    "title": [
+      "Statkraft, Verano advance Chile solar-plus-storage projects with 1GWh of BESS capacity",
+      "Statkraft 与 Verano 推进智利光储项目，储能规模合计 1 GWh"
+    ],
+    "summary": [
+      "Statkraft and Verano Energy announced advancements for two solar-plus-storage projects in Chile yesterday (16 December).",
+      "两家公司于 12 月 16 日分别披露了智利两项光储项目的进展。"
+    ]
+  },
+  "https://www.energy-storage.news/flower-r-power-and-ze-energy-secure-offtake-for-400mw-of-bess-in-germany-poland-and-france/": {
+    "title": [
+      "Flower, R.Power and ZE Energy secure offtake for 400MW+ of BESS in Germany, Poland and France",
+      "德国、波兰和法国公布多笔储能承购协议，合计超过 400 MW"
+    ],
+    "summary": [
+      "BESS offtake deals have been announced between Flower and Uniper in Germany, ZE Energy and GazelEnergie in France, and R.Power and Statkraft in Poland, all-in-all covering over 400MW of capacity.",
+      "三组交易对手分别为德国的 Flower 与 Uniper、法国的 ZE Energy 与 GazelEnergie，以及波兰的 R.Power 与 Statkraft。"
+    ]
+  },
+  "https://www.energy-storage.news/solar-energy-corporation-of-india-invites-bids-for-solar-plus-storage-with-4-8gwh-bess-capacity-in-ladakh/": {
+    "title": [
+      "Solar Energy Corporation of India invites bids for solar-plus-storage with 4.8GWh BESS capacity in Ladakh",
+      "印度太阳能公司为拉达克光储项目招标，配套储能 4.8 GWh"
+    ],
+    "summary": [
+      "SECI has invited bids to develop 1,200MW of solar integrated with 1,200MW/4,800MWh of battery storage at Pang in Leh district, Ladakh.",
+      "SECI 在拉达克列城地区的 Pang 征集开发方案，涵盖 1,200 MW 光伏及 1,200 MW / 4,800 MWh 电池储能。"
+    ]
+  },
+  "https://www.energy-storage.news/making-the-most-of-every-ray-the-next-chapter-of-solar-and-energy-storage/": {
+    "title": [
+      "Making the Most of Every Ray: The Next Chapter of Solar and Energy Storage",
+      "如何提高光伏发电的利用率，储能将扮演什么角色？"
+    ],
+    "summary": [
+      "The convergence of solar, storage and grid-supporting technologies is reshaping how clean electricity is generated, managed and delivered.",
+      "文章讨论光伏、储能和电网支撑技术的结合，如何改变清洁电力的生产、调度与交付。"
+    ]
+  },
+  "https://www.energy-storage.news/enbw-luxcara-juniz-tesvolt-envision-advance-3-5gw-4-5-hour-germany-bess-2027-fid-deadline/": {
+    "title": [
+      "EnBW, Luxcara and ju:niz, Tesvolt & Envision advance 3.5GWh of 4/5-hour German BESS ahead of 2027 FID deadline",
+      "德国多座四至五小时储能项目在投资决定截止前加快推进，合计约 3.5 GWh"
+    ],
+    "summary": [
+      "A flurry of Germany project news: EnBW has taken FID on a 2.7GWh BESS, Luxcara is proceeding to construction on a 600MWh one, while ju:niz Energy, Tesvolt & Envision have reached RTB on a 240MWh system.",
+      "EnBW 已对 2.7 GWh 项目作出最终投资决定，Luxcara 的 600 MWh 项目即将开工，ju:niz Energy、Tesvolt 与远景合作的 240 MWh 项目已具备开工条件。"
+    ]
+  },
+  "https://www.energy-storage.news/interview-bw-esss-erik-stromso-expansion-macse-returns-bess-supplier-consolidation/": {
+    "title": [
+      "Interview: BW ESS’s Erik Strømsø on expansion, MACSE returns and BESS supplier consolidation",
+      "专访 BW ESS 首席执行官，谈公司扩张、MACSE 回报与储能供应商整合"
+    ],
+    "summary": [
+      "We catch up with the CEO of BESS owner-operator BW ESS Erik Strømsø following a busy 2026, with the company now among Europe’s leading owner-operators.",
+      "BW ESS 首席执行官 Erik Strømsø 回顾公司 2026 年的业务进展和欧洲储能资产运营市场。"
+    ]
+  },
+  "https://www.energy-storage.news/turkiye-made-energy-storage-the-price-of-grid-access-heres-what-four-years-of-data-since-shows/": {
+    "title": [
+      "Türkiye made energy storage the price of grid access: here’s what four years of data since shows",
+      "土耳其以配储换并网，四年数据说明了什么？"
+    ],
+    "summary": [
+      "Türkiye's renewables developers were handed an energy storage-shaped 'golden ticket' for grid access that could hold lessons for other regions reshaping their grid connection processes, writes Ihsan Bahadir.",
+      "作者 Ihsan Bahadir 讨论土耳其给新能源开发商提供的配储并网路径，以及它对其他地区改革接网流程的参考价值。"
+    ]
+  },
+  "https://www.energy-storage.news/dominican-republic-president-inaugurates-first-battery-storage-project-main-power-grid/": {
+    "title": [
+      "Dominican Republic’s President Abinader inaugurates first battery storage project to connect to main power grid",
+      "多米尼加共和国首个接入主电网的大型电池储能项目投运"
+    ],
+    "summary": [
+      "The first large-scale battery energy storage system (BESS) to connect to the Dominican Republic’s main power grid has gone into commercial operation.",
+      "该项目已投入商业运行，多米尼加共和国总统阿比纳德尔出席启用仪式。"
+    ]
+  },
+  "https://www.energy-storage.news/new-jersey-approves-810mw-of-bess-through-state-energy-storage-programme/": {
+    "title": [
+      "New Jersey approves 810MW of BESS through state energy storage programme",
+      "美国新泽西州批准五个储能项目的激励措施，合计 810 MW"
+    ],
+    "summary": [
+      "The New Jersey Board of Public Utilities (NJBPU) has approved 810MW of battery energy storage system (BESS) capacity across five projects in the US state.",
+      "新泽西州公用事业委员会通过州级储能计划，为五个电池储能项目提供激励。"
+    ]
+  },
+  "https://www.energy-storage.news/massachusetts-city-council-approves-us280-million-agreement-for-2800mwh-jupiter-power-bess/": {
+    "title": [
+      "Massachusetts city council approves US$280 million agreement for 2,800MWh Jupiter Power BESS",
+      "美国马萨诸塞州埃弗里特市议会批准 2.8 亿美元储能项目协议"
+    ],
+    "summary": [
+      "The Everett City Council of Massachusetts has approved an agreement with developer Jupiter Power for its 700MW/2,800MWh Trimount energy storage project in the US state.",
+      "埃弗里特市议会通过与 Jupiter Power 的协议，涉及该公司在当地开发的 700 MW / 2,800 MWh Trimount 储能项目。"
+    ]
+  },
+  "https://www.energy-storage.news/leag-and-hyperstrong-partner-for-second-1-6gwh-bess-in-germany/": {
+    "title": [
+      "LEAG and HyperStrong partner for second 1.6GWh BESS in Germany",
+      "LEAG 与海博思创在德国再合作建设 1.6 GWh 储能项目"
+    ],
+    "summary": [
+      "Power firm LEAG and system integrator HyperStrong have partnered for a 400MW/1.6GWh BESS in Germany, the Mehrum Power Plant, their second project of that size.",
+      "双方将在 Mehrum 电厂合作开发 400 MW / 1.6 GWh 储能系统，这是双方第二个同等规模的项目。"
+    ]
+  },
+  "https://www.energy-storage.news/bess-is-a-success-story-being-failed-by-gb-market-design/": {
+    "title": [
+      "BESS is ‘a success story being failed by GB market design’",
+      "评论认为英国电力市场改革未能跟上电池储能的发展"
+    ],
+    "summary": [
+      "The UK government is not adequately modernising the energy system and thus risks failing the ‘success story’ that BESS has been to-date.",
+      "文章认为英国能源系统现代化进度不足，可能削弱电池储能已取得的成果。"
+    ]
+  },
+  "https://www.energy-storage.news/texas-regulator-clears-cost-recovery-for-six-xcel-bess-project-ppas-across-three-states/": {
+    "title": [
+      "Texas regulator clears cost recovery for six Xcel BESS project PPAs across three states",
+      "得州监管机构允许 Xcel 回收跨三州六个储能项目的购电协议成本"
+    ],
+    "summary": [
+      "The Public Utility Commission of Texas (PUCT) has decided to allow utility Xcel Energy to recover costs associated with six battery energy storage systems (BESS) in Texas, Oklahoma, and New Mexico.",
+      "得州公用事业委员会决定允许 Xcel Energy 回收与得克萨斯、俄克拉何马和新墨西哥三州六个储能项目相关的成本。"
+    ]
+  },
+  "https://www.energy-storage.news/global-bess-deployments-down-5-in-november-but-up-41-year-to-date/": {
+    "title": [
+      "Global BESS deployments: down 5% in November, but up 41% year-to-date",
+      "全球电网侧储能 11 月新增投运量同比下降 5%，前 11 个月累计增长 41%"
+    ],
+    "summary": [
+      "Just over 19GWh of grid-scale BESS came online globally in November, 5% lower than the same period last year, but the figure for January-November is up 41%.",
+      "11 月全球新投运电网规模电池储能略高于 19 GWh。单月同比回落，年初至今累计投运量仍明显增长。"
+    ]
+  },
+  "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/": {
+    "title": [
+      "Texas approves Amazon-Vistra nuclear co-location deal",
+      "得州批准亚马逊与 Vistra 的核电站和数据中心共址协议"
+    ],
+    "summary": [
+      "Conditions on the deal require the data center to reduce load and Vistra to make its plant available to the Electric Reliability Council of Texas system during emergencies.",
+      "协议要求紧急情况下数据中心降低负荷，Vistra 则须确保其电厂可供得州电网运营商 ERCOT 调用。"
+    ]
+  },
+  "https://www.utilitydive.com/news/transmission-spending-to-blame-for-20-of-retail-electricity-price-rise-lb/886599/": {
+    "title": [
+      "Transmission spending to blame for 20% of retail electricity price rise: LBNL",
+      "美国劳伦斯伯克利国家实验室称输电支出约占零售电价涨幅的两成"
+    ],
+    "summary": [
+      "Equipment costs rising faster than inflation and a shift to utility-initiated projects that receive less regulatory scrutiny are driving the increase, according to researchers at the Lawrence Berkeley National Laboratory.",
+      "研究人员称，设备成本涨幅高于通胀，且更多工程由公用事业公司发起、受到的监管审查较少，这些因素推高了支出。"
+    ]
+  },
+  "https://www.energy-storage.news/hithium-announces-new-bess-for-ldes-era-an-analysis-and-comparison/": {
+    "title": [
+      "Hithium announces new BESS for LDES era: an analysis and comparison",
+      "海辰储能推出面向长时储能的新系统"
+    ],
+    "summary": [
+      "Hithium recently announced a BESS designed for long-duration energy storage (LDES) applications, but how does it work and how does it compare to other solutions out there?",
+      "文章分析新系统的工作原理，并比较其他面向长时应用的储能方案。"
+    ]
+  },
+  "https://www.energy-storage.news/neovolta-signs-9gwh-supply-agreement-with-us-sk-on-subsidiary/": {
+    "title": [
+      "NeoVolta signs 9GWh supply agreement with US SK On subsidiary",
+      "NeoVolta 与 SK On 美国子公司签署 9 GWh 供货协议"
+    ],
+    "summary": [
+      "Battery energy storage system (BESS) manufacturer NeoVolta has signed a 9GWh supply agreement with a US subsidiary of South Korean company SK On.",
+      "电池储能系统制造商 NeoVolta 与韩国 SK On 在美国的子公司达成供货协议。供货量为 9 GWh。"
+    ]
+  },
+  "https://www.energy-storage.news/year-in-review-organic-flow-battery-tech-startup-cmblu-on-why-the-market-needs-more-than-lithium-ion/": {
+    "title": [
+      "Year in Review: Flow battery tech startup CMBLU on why the market needs more than lithium-ion",
+      "年度回顾｜液流电池企业 CMBlu 谈锂离子电池以外的技术需求"
+    ],
+    "summary": [
+      "Year in Review series perspectives, from long-duration energy storage (LDES) to data centres, from Giovanni Damato, President of CMBLU Energy",
+      "CMBlu Energy 总裁 Giovanni Damato 讨论长时储能和数据中心等应用。"
+    ]
+  },
+  "https://www.energy-storage.news/year-in-review-ipp-contourglobal-on-solar-after-sunset-and-why-europe-needs-a-better-tolling-and-ppa-culture/": {
+    "title": [
+      "Year in Review: IPP ContourGlobal on ‘solar after sunset’ and why Europe needs a better tolling and PPA culture",
+      "年度回顾｜ContourGlobal 谈日落后供电与欧洲储能包租、购电协议"
+    ],
+    "summary": [
+      "Antonio Cammisecra, president and CEO of developer ContourGlobal, takes part in our annual Q&A series.",
+      "独立发电商 ContourGlobal 总裁兼首席执行官 Antonio Cammisecra 在年度访谈中讨论这些合同安排。"
+    ]
+  },
+  "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/": {
+    "title": [
+      "PPL, Camus Energy partner on flexible interconnection for data centers",
+      "PPL 与 Camus Energy 合作推进数据中心灵活接入"
+    ],
+    "summary": [
+      "It&rsquo;s a key &ldquo;speed to power&rdquo; lever for data centers, Camus cofounder and CEO Astrid Atkinson told Utility Dive.",
+      "Camus 联合创始人兼首席执行官 Astrid Atkinson 表示，灵活并网可以帮助数据中心更快获得电力供应。"
+    ]
+  },
+  "https://www.energy-storage.news/hithium-and-rept-battero-sign-bess-deals-in-thailand-and-japan/": {
+    "title": [
+      "Hithium and Rept Battero sign BESS deals in Thailand and Japan",
+      "海辰储能与瑞浦兰钧披露泰国、日本储能交易"
+    ],
+    "summary": [
+      "Major Chinese energy storage players Hithium and Rept Battero have announced deals that advance their position in markets across Asia.",
+      "两家中国储能企业分别披露了拓展亚洲市场的新交易。"
+    ]
+  },
+  "https://www.energy-storage.news/year-in-review-twaice-on-the-bess-industrys-shifting-approach-to-battery-analytics/": {
+    "title": [
+      "Year in Review: TWAICE on the BESS industry’s shifting approach to battery analytics",
+      "年度回顾｜TWAICE 谈电池数据分析方法的变化"
+    ],
+    "summary": [
+      "Stephan Rohr, Founder and Co-CEO of TWAICE, discusses how the industry's approach to battery analytics is changing, as part of our annual Year in Review series.",
+      "TWAICE 创始人兼联合首席执行官 Stephan Rohr 回顾储能行业使用电池分析技术的变化。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/28/sumitomo-offers-zero-upfront-pv-storage-ppa-for-japanese-homes-2/": {
+    "title": [
+      "Sumitomo offers zero-upfront PV-storage PPA for Japanese homes",
+      "住友面向日本住宅推出无需前期付款的光储购电协议"
+    ],
+    "summary": [
+      "Sumitomo says its new SC Smart Energy unit will offer Japanese homebuilders a zero-upfront solar, battery, and home energy management bundle as a battery requirement for higher-tier new detached homes takes effect in April 2027. The post Sumitomo offers zero-upfront PV-storage PPA for Japanese homes appeared first o…",
+      "住友称，旗下 SC Smart Energy 将为日本住宅建筑商提供光伏、电池和家庭能源管理组合方案。相关高等级新建独栋住宅配储要求将于 2027 年 4 月生效。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/28/stacking-incentives-could-cut-industrial-flywheel-payback-to-three-years/": {
+    "title": [
+      "Stacking incentives could cut industrial flywheel payback to three years",
+      "研究估算多种收益叠加可将工业飞轮储能回收期缩短至三年"
+    ],
+    "summary": [
+      "US researchers have found that combining demand response, peak shaving and time-of-use arbitrage could significantly improve the economics of flywheel energy storage in industrial facilities. Their modeling showed positive net present values across all 15 facilities analyzed in scenarios without on-site solar genera…",
+      "美国研究人员在 15 处工业设施进行模拟。需求响应、削峰和分时套利组合有望改善飞轮储能的经济性。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/28/south-korea-deploys-11-mw-of-solar-along-highways/": {
+    "title": [
+      "South Korea deploys 11 MW of solar along highways",
+      "韩国在公路沿线投运合计 11 MW 的光伏项目"
+    ],
+    "summary": [
+      "Korea Southern Power has commissioned 19 solar plants on unused land along highways in three South Korean provinces. The installations feature domestically manufactured solar modules and inverters, with local residents participating in the projects through bond investments. The post South Korea deploys 11 MW of sola…",
+      "韩国南部发电在三省公路沿线闲置土地建成 19 座光伏电站，采用本土制造的组件和逆变器。当地居民通过债券投资参与。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/28/why-less-christmas-snow-doesnt-always-mean-morelight-for-solar-panels/": {
+    "title": [
+      "Why less Christmas snow doesn’t always mean morelight for solar panels",
+      "圣诞节前后降雪减少，光伏发电量为何未必上升？"
+    ],
+    "summary": [
+      "In a new weekly update for pv magazine , Solcast, a DNV company, reports that Christmas snow cover is declining unevenly across the Northern Hemisphere, with notable reductions in parts of the US, Europe and Asia. For solar operators, reduced snowfall does not necessarily improve PV generation, as persistent cloud c…",
+      "Solcast 指出，北半球积雪减少的幅度因地区而异。即使降雪减少，持续云层仍可能影响光伏发电。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/28/italian-researchers-develop-algorithm-to-identify-optimal-members-for-solar-energy-communities/": {
+    "title": [
+      "Italian researchers develop algorithm to identify optimal members for solar energy communities",
+      "意大利研究人员开发算法，优化光伏能源社区的成员组合"
+    ],
+    "summary": [
+      "Researchers at the University of Padua in Italy have developed an optimization algorithm to identify the ideal number and type of consumers for photovoltaic-powered renewable energy communities. In a 1 MW solar simulation, the model selected just five commercial and industrial consumers, achieving a 94% annual energ…",
+      "帕多瓦大学团队研究如何选择用户数量和类型。在一项 1 MW 光伏模拟中，算法选出五家工商业用户。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/28/what-happens-when-agrivoltaics-doesnt-work-as-planned/": {
+    "title": [
+      "What happens when agrivoltaics doesn’t work as planned?",
+      "农光互补项目遇到农业运营困难时会发生什么？"
+    ],
+    "summary": [
+      "A 76 MW agrivoltaic plant in northeastern Germany is generating electricity as planned, but technical limitations affecting its solar trackers and delays in introducing poultry farming have complicated agricultural operations. The project highlights the challenges of combining utility-scale solar generation with com…",
+      "德国东北部一座 76 MW 农光互补电站的发电符合预期，但跟踪系统的技术限制和家禽养殖启动延误影响了农业运营。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/28/solar-curtailment-in-spain-jumps-130-as-grid-congestion-shifts-south/": {
+    "title": [
+      "Solar curtailment in Spain jumps 130% as grid congestion shifts south",
+      "西班牙光伏限发同比增长 130%，电网拥塞向南部转移"
+    ],
+    "summary": [
+      "Solar curtailment due to technical grid constraints reached 3.47 TWh in Spain from January to August 2026, up 130% year over year, with Badajoz remaining the main constraint hotspot and Seville emerging as the second-largest. The post Solar curtailment in Spain jumps 130% as grid congestion shifts south appeared fir…",
+      "2026 年前八个月，西班牙因电网技术约束造成的光伏限发达 3.47 TWh。主要受限地区为巴达霍斯，其次是塞维利亚。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/28/us-developer-completes-1-3-gw-mammoth-solar-complex/": {
+    "title": [
+      "US developer completes 1.3 GW Mammoth Solar complex",
+      "美国印第安纳州 1.3 GW Mammoth Solar 光伏项目完工"
+    ],
+    "summary": [
+      "Doral Renewables has completed its four-phase Mammoth Solar project in Indiana, with 1.3 GW of capacity generating enough electricity to power 250,000 homes and supporting agrivoltaics research led by Purdue University. The post US developer completes 1.3 GW Mammoth Solar complex appeared first on pv magazine Global .",
+      "Doral Renewables 完成了分四期开发的项目。其发电量可满足约 25 万户家庭的用电需求，项目还支持普渡大学的农光互补研究。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/28/safety-lapses-cited-in-fatal-collapse-at-1-05-gw-caes-project-in-china/": {
+    "title": [
+      "Safety lapses cited in fatal collapse at 1.05 GW CAES project in China",
+      "中国一处 1.05 GW 压缩空气储能项目发生致命坍塌，报道提及安全隐患"
+    ],
+    "summary": [
+      "Inspectors flagged rockfalls and delays in reinforcing underground excavations weeks before four workers died at an energy storage project in northern China. The post Safety lapses cited in fatal collapse at 1.05 GW CAES project in China appeared first on pv magazine Global .",
+      "据报道，事故造成四名工人死亡。事发数周前，检查人员曾指出地下开挖区域有落石和加固滞后问题。"
+    ]
+  },
+  "https://www.pv-magazine.com/2026/12/28/solar-powered-e-bikes-could-expand-15-minute-city-range-by-157-to-242/": {
+    "title": [
+      "Solar-powered e-bikes could expand 15-minute city range by 157% to 242%",
+      "模型研究称光伏供电的电动骑行工具可将“15 分钟城市”覆盖范围扩大 157% 至 242%"
+    ],
+    "summary": [
+      "A model pairing rooftop PV with e-bikes and scooters could extend 15-minute city reach in 52 major cities worldwide, say researchers in China and Japan. The post Solar-powered e-bikes could expand 15-minute city range by 157% to 242% appeared first on pv magazine Global .",
+      "中日研究人员在全球 52 个主要城市模拟将屋顶光伏与电动自行车、滑板车结合，评估 15 分钟内可到达范围的变化。"
+    ]
+  },
   "https://www.pv-magazine.com/2026/12/22/spanish-solar-capture-price-reaches-e121-11-mwh-in-november/": {
     "title": [
       "Spanish solar capture price reaches €121.11/MWh in November",

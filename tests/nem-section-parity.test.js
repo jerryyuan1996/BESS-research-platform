@@ -32,7 +32,8 @@ import { beforeOutlookRefresh } from './helpers/outlook-refresh-parity.mjs';
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = JSON.parse(readFileSync(path.join(REPO, 'tests/fixtures/nem-sections-content.json'), 'utf8'));
 // The grid chapter was deliberately updated for AEMO's November 2026 staged
-// capacity release. Keep the original fixture for every other chapter.
+// capacity release. Energy now presents the central commissioning path alone.
+const CENTRAL_ENERGY = { bytes: 10536, sha: 'b1dac80b44f707be' };
 const STAGED_GRID = { bytes: 131533, sha: 'cb4e6b7ea90cc7d5' };
 
 /* The pre-split fixture remains frozen. On 10 November 2026 the analyst
@@ -68,7 +69,7 @@ function beforeApprovedFcasCorrection(sections){
   return {...sections,story:{...story,blocks:story.blocks.map((b,i)=>i===1?originalCard:b)}};
 }
 
-test('NEM sections preserve pre-split content and the sourced EnergyConnect update', async () => {
+test('NEM sections preserve the archive, EnergyConnect update and central spread path', async () => {
   const sections = await buildAllNemSections();
   const now = digests(beforeApprovedFcasCorrection(beforeNemGridRefresh(beforeNetworkReview(await beforeOutlookRefresh(sections, 'nem'), 'nem'))));
   const map = sections.grid.blocks[0].blocks[0].data;
@@ -81,7 +82,7 @@ test('NEM sections preserve pre-split content and the sourced EnergyConnect upda
     'a section has appeared or disappeared since the fixture was taken');
 
   const moved = [];
-  for (const [id, was] of Object.entries({ ...FIXTURE.sections, grid: STAGED_GRID })){
+  for (const [id, was] of Object.entries({ ...FIXTURE.sections, grid: STAGED_GRID, energy: CENTRAL_ENERGY })){
     if (id==='benchmark') continue;
     const is = now[id];
     if (was.sha !== is.sha || was.bytes !== is.bytes) moved.push(`${id}: ${was.bytes} B → ${is.bytes} B`);

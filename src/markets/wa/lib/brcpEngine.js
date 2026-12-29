@@ -42,9 +42,9 @@ function brcpScenario(scn){
   return BRCP.years.map((cy, i) => ({ cy, i, ...brcpStackYear(dur[i], mIdx[i], cIdx[i], pcsIdx[i], prodIdx[i], omIdx[i], wacc[i]) }));
 }
 function brcpForecast(){
-  const low = brcpScenario('low'), base = brcpScenario('base'), high = brcpScenario('high');
+  const base = brcpScenario('base');
   return BRCP.years.map((cy, i) => ({
-    cy, i, low: low[i].brcp, base: base[i].brcp, high: high[i].brcp,
+    cy, i, base: base[i].brcp,
     real: base[i].brcp / Math.pow(1 + BRCP.genInfl, i), dur: base[i].dur, comp: base[i].comp, conf: BRCP.confidence[i],
   }));
 }

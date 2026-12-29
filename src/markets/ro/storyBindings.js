@@ -59,7 +59,6 @@ export function cardRows(row, ui = {}){
   const margin = typeof ui.marginText === 'function' ? ui.marginText(row) : null;
   const rows = [
     { key: 'baseIrr', label: ['Base all-equity IRR', '基准全股权IRR'], value: [pct(i.holdIRR), pct(i.holdIRR)], note: margin },
-    { key: 'bearIrr', label: ['Declared downside IRR', '既定下行IRR'], value: [pct(i.bearHoldIRR), pct(i.bearHoldIRR)] },
     { key: 'peakEquity', label: ['Peak pre-COD equity / project', '投运前峰值股权资金／项目'], value: pair(money(i.peakEquityPerMW * i.powerMW, i.currency)) },
     { key: 'ceiling', label: ['Project-rights price ceiling / MW', '项目权利对价上限／MW'], value: i.maxPricePerMW == null ? ['No supported price', '尚不支持出价'] : pair(money(i.maxPricePerMW, i.currency)) },
     { key: 'operating', label: ['Buying operating', '收购在运资产'], value: operatingPrice(i) },

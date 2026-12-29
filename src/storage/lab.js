@@ -28,8 +28,7 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request }
 	let variants,
 		variantKey,
 		head = 7;
-	// Each row compares one metric on one scale. Losing trades extend left
-	// of zero, while an ineligible product has no bar at all.
+	// An unpriced outcome keeps its explanation without a number or bar.
 	function compareOptions(rows) {
 		const values = rows.map((r) => r.amount).filter(Number.isFinite);
 		const lo = Math.min(...values, 0),
@@ -46,7 +45,7 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request }
 				const hint = [
 					r.options[j],
 					r.metric,
-					n === null ? r.unit : r.value + ' ' + r.unit,
+					n === null ? r.unit || r.value : r.value + ' ' + r.unit,
 					r.provisional ? t('暂定价格', 'Provisional price') : '',
 				]
 					.filter(Boolean)
@@ -247,7 +246,7 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request }
 		const left = host ? a.need : a.need * quote;
 		const pay = host ? quote : a.paid;
 		const right = host ? a.bill + pay : (a.need - a.amount) * quote + pay;
-		const diff = left - right,
+		const diff = right > left ? null : left - right,
 			cap = Math.max(1, left, right);
 		const bars = [
 			host ? t('原需量费', 'Before') : t('全部另购', 'Alternative'),
@@ -259,10 +258,15 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request }
 		f.style.setProperty('--pct', ((quote - f.min) / (f.max - f.min)) * 100 + '%');
 		const message = host ? t('第三方收取 ', 'Provider receives ') : t('电池收取 ', 'Battery receives ');
 		const result =
-			diff === 0 ? t('买方成本不变', 'Same cost') : diff < 0 ? t('买方多付 ', 'Extra cost ') : t('买方少付 ', 'Buyer saves ');
+			diff === 0 ? t('买方成本不变', 'Same cost') : t('买方少付 ', 'Buyer saves ');
+		if (diff === null) {
+			$('ledger').innerHTML = '<div class="sumline"><strong>' + t('买方成本增加', 'Buyer costs rise') + '</strong></div>' +
+				'<p>' + t('核对服务费、替代采购成本及计费窗口。', 'Check fees, alternative procurement and the billing window.') + '</p>';
+			return;
+		}
 		$('ledger').innerHTML =
 			`${[left, right].map((v, j) => `<div class="barline"><span>${bars[j]}</span><div><i style="width:${(v / cap) * 100}%"></i></div><strong>${cash(v)}</strong></div>`).join('')}
-    <div class="sumline"><span>${message}${cash(pay)}</span><strong class="${diff < 0 ? 'loss' : ''}">${result}${diff ? cash(Math.abs(diff)) : ''}</strong></div>`;
+    <div class="sumline"><span>${message}${cash(pay)}</span><strong>${result}${diff ? cash(Math.abs(diff)) : ''}</strong></div>`;
 	}
 	function explanation() {
 		const c = current,
@@ -309,7 +313,7 @@ export function makeLab({ S, txt: t, ic, btn, iconBtn, esc, $, dialog, request }
 				duration: t('容量市场', 'Capacity market'),
 				contract: t('履约调度', 'Dispatch obligations'),
 			}[mandates[desk?.id]?.mode];
-		const get = (k) => (id === strategyId ? strategy(desk, k, t) : example(id, k, t));
+		const get = (k) => (id === strategyId ? strategy(desk, k, t, {includeStress:false}) : example(id, k, t, {includeStress:false}));
 		if (variantKey !== key) {
 			const first = get(0);
 			variants = first.options.map((_, j) => (j === 0 ? first : get(j)));

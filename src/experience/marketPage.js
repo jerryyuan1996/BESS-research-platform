@@ -202,6 +202,7 @@ export function createMarketRenderer(ui) {
 					}
 				})
 				.finally(() => {
+					if (choices.isConnected) choices.remove();
 					if (focusOption) content.removeAttribute('aria-busy');
 				});
 		}
@@ -225,6 +226,8 @@ export function createMarketRenderer(ui) {
 			mountMarketReadingNav(content, [
 				['investment-options', ['Investment options', '投资方案']],
 				['tariff-replay', ['Revenue and tariff replay', '收入与费率回放']],
+				['revenue-offtake', ['Offtake & owner risk', '承购与业主风险']],
+				['bankable', ['Financing checks', '融资核验']],
 				['downside', ['Regional risk', '地区风险']],
 			]);
 			return;
@@ -364,8 +367,10 @@ export function createMarketRenderer(ui) {
 						if (window.location.hash === '#overview') content.querySelector('#overview')?.scrollIntoView();
 					})
 					.catch(() => {
-						if (publicHost.isConnected)
+						if (publicHost.isConnected) {
+							publicHost.setAttribute('aria-busy', 'false');
 							publicHost.replaceChildren(button(['Retry market background', '重试市场背景'], loadOverview, 'ix-outline'));
+						}
 					});
 			loadOverview();
 		}
@@ -381,7 +386,7 @@ export function createMarketRenderer(ui) {
      where one is valid, and then at the foot of the case, above the downside. */
 		const opportunityHost = h(
 			'div',
-			{ 'aria-busy': 'true' },
+			{ 'data-revenue-host': '', 'aria-busy': 'true' },
 			h('p', { class: 'ix-caption' }, L(['Loading revenue drivers…', '正在载入收入动因…'])),
 		);
 		const specialHost = h('div');
@@ -418,8 +423,6 @@ export function createMarketRenderer(ui) {
 					else dropSpecial();
 					drawTimeline();
 					if (window.location.hash === '#route-options') content.querySelector('#investment-options')?.scrollIntoView();
-					if (window.location.hash === '#opportunity-comparison')
-						specialHost.querySelector('#opportunity-comparison')?.scrollIntoView();
 				})
 				.catch(() => {
 					if (!opportunityHost.isConnected) return;
@@ -440,10 +443,17 @@ export function createMarketRenderer(ui) {
 					h(
 						'p',
 						{},
-						L([
-							'This market does not yet have a complete return model. Continue with the market research and execution plan.',
-							'本市场尚无完整回报模型，可继续查看市场研究与执行计划。',
-						]),
+						L(
+							mf.id === 'sa'
+								? [
+										'Saudi Arabia does not yet have a complete return model. The public agreement identifies the buyer and term. We need the payment schedule, deductions and termination compensation to estimate cash available for debt service. Debt and returns remain unpriced.',
+										'沙特尚无完整回报模型。公开协议能说明买方和期限。缺少付款表、扣款规则与解约补偿，就无法核算每年可用于还本付息的现金流。贷款和回报暂不定价。',
+									]
+								: [
+										'Verify payment terms and costs before estimating debt capacity.',
+										'核准付款条款和成本后，才能估算可贷金额。',
+									],
+						),
 					),
 					researchDisclosure(m, 'bankable'),
 				),
@@ -454,11 +464,18 @@ export function createMarketRenderer(ui) {
 		async function drawTimeline() {
 			const version = ++timelineVersion;
 			if (!timeline.base) return;
-			const { executionTimelines } = await import('../opportunities/deliveryUI.js');
-			if (!execution.isConnected || version !== timelineVersion) return;
-			execution
-				.querySelector('.ix-execution-timeline-host')
-				.replaceChildren(executionTimelines(timeline.base, row, investor, { small: timeline.small }));
+			const host = execution.querySelector('.ix-execution-timeline-host');
+			host.setAttribute('aria-busy', 'true');
+			try {
+				const { executionTimelines } = await import('../opportunities/deliveryUI.js');
+				if (!host.isConnected || version !== timelineVersion) return;
+				host.replaceChildren(executionTimelines(timeline.base, row, investor, { small: timeline.small }));
+			} catch {
+				if (host.isConnected && version === timelineVersion)
+					host.replaceChildren(button(['Retry delivery timeline', '重试交付时间轴'], drawTimeline, 'ix-outline'));
+			} finally {
+				if (version === timelineVersion) host.setAttribute('aria-busy', 'false');
+			}
 		}
 		content.addEventListener('opportunitychange', (event) => {
 			const c = event.detail;
@@ -490,7 +507,8 @@ export function createMarketRenderer(ui) {
 				['fcess', 'Balancing & reserves', '平衡与备用'],
 				['duration', 'Storage duration', '储能时长'],
 			].map(([id, en, zh]) => ['revenue-' + id, [en, zh], true]),
-			['bankable', ['Bankable case', '可融资方案']],
+			['revenue-offtake', ['Offtake & owner risk', '承购与业主风险']],
+			['bankable', ['Bankability', '可融资性核验']],
 			['small-route', ['Small-connection route', '小规模接入路径']],
 			['capital-at-risk', ['Capital and fees', '资金占用与收费']],
 			['execution', ['Execution', '执行步骤']],
@@ -498,15 +516,20 @@ export function createMarketRenderer(ui) {
 			['downside', ['Downside', '下行风险']],
 			['sources', ['Sources', '来源与证据']],
 		]);
-		if (window.location.hash === '#opportunity-comparison')
-			requestAnimationFrame(() => content.querySelector('#opportunity-comparison')?.scrollIntoView());
 	}
 
 	function bankableSection(row) {
 		return h(
 			'section',
 			{ id: 'bankable', class: 'ix-section' },
-			sectionTitle(['THE BANKABLE CASE', '可融资方案'], ['How much debt can the project support?', '项目能借多少钱？']),
+			sectionTitle(
+				['BANKABILITY', '可融资性核验'],
+				['How much debt can the project support?', '项目能借多少钱？'],
+				[
+					'Model estimate only. Start with receipts the owner can keep after settlement. Deduct operating costs, reinvestment and tax to get cash available for debt service (CFADS). A lender must confirm the terms.',
+					'以下为模型测算。从合同结算后归业主的收入中扣除运营成本、再投资和税费，得到可用于还本付息的现金流（CFADS）。实际授信须由贷款方确认。',
+				],
+			),
 			bankableInvestmentCase(row),
 			researchDisclosure(row.market, 'bankable'),
 		);

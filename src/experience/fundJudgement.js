@@ -58,7 +58,20 @@ function evidence(row, check, primary) {
       pair('. Assumes a newly commissioned debt-free asset. Reprice for age, remaining rights, augmentation and the seller’s quote.',
         '。按刚投运且无存量债务计算。须按实际站龄、剩余合同、补容与卖价重算。')));
   }
-  if (!primary || !['it','ca_on','fi','de','nl','cl','ro','pl','gr','wa'].includes(row.id)) return details;
+  if (!primary) return details;
+  const verify = {
+    it: ['Check the award, transfer rights and qualified MW before relying on capacity fees.', '核实授标、转让权和获认可的容量后，再判断容量费能否用于偿债。'],
+    ca_on: ['Check payment days and tax credit eligibility separately. Tax relief is not recurring income.', '分别核对计费日和税收抵免资格。一次性抵免不能当作持续收入。'],
+    fi: ['Verify annual awards separately from hourly bids. Do not sell the same MW twice.', '逐项核实年度授标与小时出清。同一时段的同一份容量只能出售一次。'],
+    ro: ['Confirm the grant award, payment conditions and clawback rights before relying on it.', '核实补助批文、到账条件和追索条款，避免把附条件补助视作确定的资金来源。'],
+    pl: ['Check grant conditions and the capacity contract for overlap and delivery obligations.', '核对补助与容量合同能否兼容，明确交付责任。'],
+    wa: ['Verify credited capacity, the price election and its expiry against the loan schedule.', '对照还款表核实获认可的容量、固定价选择回执和到期日。'],
+  }[row.id];
+  if (verify) {
+    details.append(h('p',{class:'judgement-note'}, L(verify)));
+    return details;
+  }
+  if (!['de','nl','cl','gr'].includes(row.id)) return details;
   let loaded=false;
   details.addEventListener('toggle',async()=>{
     if (!details.open || loaded) return;
@@ -67,7 +80,7 @@ function evidence(row, check, primary) {
     details.append(box);
     try {
       const {fundSensitivity}=await import('../opportunities/fundSensitivity.js');
-      const variants=fundSensitivity(row);
+      const variants=fundSensitivity(row, {includeStress:false});
       if (!variants.length) {box.remove(); return;}
       box.replaceChildren(h('h4',{},pair('What would change the return?','哪些条件会改变回报？')),
         h('p',{class:'judgement-note'},pair('Illustrative tests only. No change to the reference rating or its inputs.',

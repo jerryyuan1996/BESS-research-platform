@@ -31,6 +31,7 @@ export const MARKET_NAME = {
   pjm: ['PJM', 'PJM'], ercot: ['ERCOT', 'ERCOT'], caiso: ['CAISO', 'CAISO'], fi: ['Finland', '芬兰'],
   ca_on: ['Ontario', '安大略'],
   sa: ['Saudi Arabia', '沙特阿拉伯'], es: ['Spain', '西班牙'],
+  nl: ['the Netherlands', '荷兰'], gr: ['Greece', '希腊'], pt: ['Portugal', '葡萄牙'], cl: ['Chile', '智利'],
 };
 const JAPAN = ['jp_tokyo', 'jp_kyushu', 'jp_hokkaido'];
 

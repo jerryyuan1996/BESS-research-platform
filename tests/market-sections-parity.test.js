@@ -84,10 +84,19 @@ test('the pinned design answer has the live projection\'s shape', async () => {
 /** A floor per market, deliberately well below what any of them carries. */
 const MIN_TOTAL_BYTES = { gb: 250_000, ie: 270_000, pl: 150_000, ro: 150_000 };
 
+// The investor view now shows the central commissioning path alone.
+// Keep the original archive untouched and pin each revised energy section.
+const CENTRAL_ENERGY = {
+  gb: {bytes:6854, sha:'987f4190b08a6ada'},
+  ie: {bytes:5701, sha:'8d064f3899570009'},
+  ro: {bytes:5320, sha:'b6b9d561f779259f'},
+  pl: {bytes:5023, sha:'7d441447ca0381bd'},
+};
+
 for (const id of MARKETS){
   const FIXTURE = fixtureFor(id);
 
-  test(`${id}: every section is byte-for-byte what the pre-split file produced`, async () => {
+  test(`${id}: every section matches the archive or the central energy path`, async () => {
     assert.ok(FIXTURE, `${id} has no pre-split fixture — run scripts/generate-section-fixtures.mjs first`);
     const sections = await buildAllMarketSections(id, await marketApi(id));
     const previousOverview = await beforeOutlookRefresh(sections, id);
@@ -97,15 +106,14 @@ for (const id of MARKETS){
       `${id}: a section has appeared or disappeared since the fixture was taken`);
 
     const moved = [];
-    for (const [sectionId, was] of Object.entries(FIXTURE.sections)){
+    for (const [sectionId, was] of Object.entries({...FIXTURE.sections, energy:CENTRAL_ENERGY[id]})){
       if (sectionId==='benchmark') continue;
-    const is = now[sectionId];
+      const is = now[sectionId];
       if (was.sha !== is.sha || was.bytes !== is.bytes)
         moved.push(`${sectionId}: ${was.bytes} B → ${is.bytes} B`);
     }
     assert.deepEqual(moved, [],
-      `${id}: these sections changed while being extracted. The fixture is the ` +
-      'pre-split content of that market\'s sections.js.');
+      `${id}: unexpected content change in a pinned section.`);
   });
 
   test(`${id}: the fingerprint is substantial, and both languages survive`, async () => {

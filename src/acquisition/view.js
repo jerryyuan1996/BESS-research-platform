@@ -2,7 +2,7 @@ import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { explanation } from '../components/explanation.js';
 import { STAGES, STAGE_LABEL } from './parameters.js';
-import { REFERENCE_CASES, REFERENCE_METHOD, REFERENCE_NOTES, REFERENCE_SOURCES } from './referencePolicy.js';
+import { PUBLIC_REFERENCE_CASES, REFERENCE_METHOD, REFERENCE_NOTES, REFERENCE_SOURCES } from './referencePolicy.js';
 import { expandReferences } from './projection.js';
 import { displayedCase } from './presentation.js';
 
@@ -45,7 +45,7 @@ export function acquisitionPrice(result,{displayUSD=false,lab=false}={}){
   return h('div',{class:'acq-price-group'},price,h('div',{class:'acq-unit'},currency+' / MW'),target,h('div',{class:'acq-basis'},L(basis),' · ',L(route)));
 }
 
-const referenceLabel=key=>L(REFERENCE_CASES.find(c=>c.id===key)?.label||[key,key]);
+const referenceLabel=key=>L(PUBLIC_REFERENCE_CASES.find(c=>c.id===key)?.label||[key,key]);
 const rangeText=(values,format)=>{const sorted=[...new Set(values.filter(Number.isFinite).map(format))];return sorted.length===1?sorted[0]:sorted.join(' – ');};
 const routeText=r=>L(r.route==='hold'?['Long-term hold','长期持有']:r.exitYear===0?['Sell at operation start','投运时出售']:[`Sell after ${r.exitYear} operating years`,`投运后第${r.exitYear}年出售`]);
 export function referenceContract(result){
@@ -116,7 +116,9 @@ function referencePrice(result,{displayUSD=false,lab=false}={}){
     h('a',{href:result.rateSource,target:'_blank',rel:'noopener noreferrer'},L(['Currency-rate source','币种利率来源']))));
   const zeroReturn=base.status!=='priced'&&result.quotedPricePerMW==null?base.atPrice?.annualReturn:null;
   return h('div',{class:'acq-price-group'},price,h('div',{class:'acq-unit'},currency+' / MW'),target,
-    h('div',{class:'acq-scenario-label'},referenceLabel(displayed.key),L([' · nominal annual return',' · 含通胀的年化回报'])),
+    h('div',{class:'acq-scenario-label'},referenceLabel(displayed.key),L([' · nominal annual return',' · 含通胀的年化回报']),
+      lab && displayed.status==='priced' && displayed.diagnostics?.routes?.length>1
+        ? L([' · Ceiling set by ', ' · 决定上限的路径为']) + routeText(displayed) : null),
     h('div',{class:'acq-basis'},L(cases[0].returnBasis==='equity'?['Equity return · Long-term hold','股东回报 · 长期持有']:['All-cash return','全现金回报'])),
     Number.isFinite(zeroReturn)?h('div',{class:'acq-basis'},L(['Reference return with no payment for project rights: ','基准情景、不付项目权利收购款时回报：']),pct(zeroReturn)):null);
 }

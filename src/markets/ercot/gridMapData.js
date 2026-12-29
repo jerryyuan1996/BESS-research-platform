@@ -53,7 +53,7 @@ const points = [
      '看多逻辑必须在此兑现。ERCOT的价差回升取决于负荷增速快于电源增速，而截至种子日期，规范超大型负荷接入速度的规则尚未出台。'],
     'ERCOT large-load interconnection queue', URL.queue,
     { labelAnchor:'end',
-      companies:['Oncor service territory','Oncor供电区'],
+      companies:[['Oncor service territory','Oncor 供电区']],
       demandScale:['One of ERCOT\'s two largest load zones; the fastest-growing block of the large-load queue','ERCOT两大负荷区之一；大负荷排队中增长最快的部分'] }),
 
   point('houston', ['Houston — coastal industrial load', '休斯顿 — 沿海工业负荷'], [-95.37, 29.76], 'load', ['Industrial load pocket', '工业负荷孤岛'], ['past','current','future'],
@@ -62,7 +62,7 @@ const points = [
     ['An import constraint lifts the price LEVEL without necessarily widening the daily SPREAD, and a battery earns the spread. Houston is a good location for load and retirement reasons, not automatically because it is constrained.',
      '受入约束抬高的是价格水平，未必拉大日内价差，而储能赚取的是价差。休斯顿之所以是良好选址，原因在于负荷与机组退役，而非仅因其受到约束。'],
     'ERCOT nodal market information', URL.markets,
-    { companies:['CenterPoint Energy service territory','CenterPoint Energy供电区'],
+    { companies:[['CenterPoint Energy service territory','CenterPoint Energy 供电区']],
       demandScale:['ERCOT\'s other large load zone; petrochemical and refining demand','ERCOT另一大负荷区；石化与炼油需求'] }),
 
   /* ---- generation ------------------------------------------------------- */

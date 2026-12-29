@@ -65,6 +65,19 @@ export function mountMarketReadingNav(root, chapters) {
 		return node;
 	};
 	const overviewHash = (hash) => hash === '#grid-map' || hash === '#investment-conclusions';
+	// Sections below the lazy overview and revenue reader can already be in
+	// the DOM while the two preceding blocks still have placeholder heights.
+	// Keep a deep link pending until those blocks finish or display a retry.
+	const belowTimeline = /^#(opportunity-comparison|downside|sources)$/;
+	const settling = (hash) => {
+		if (belowTimeline.test(hash) && root.querySelector('.ix-execution-timeline-host[aria-busy=true]')) return true;
+		return (
+			/^#(revenue-|bankable$|small-route$|capital-at-risk$|execution$|opportunity-comparison$|downside$|sources$)/.test(hash) &&
+			root.querySelector(
+				'[data-case-selector], .public-overview-loading[aria-busy=true], #overview [aria-busy=true], [data-revenue-host][aria-busy=true]',
+			)
+		);
+	};
 	root.addEventListener('click', (event) => {
 		const anchor = event.target.closest('a[data-reading-jump]');
 		if (!anchor || event.defaultPrevented || event.metaKey || event.shiftKey || event.altKey || event.ctrlKey) return;
@@ -72,7 +85,7 @@ export function mountMarketReadingNav(root, chapters) {
 		const target = deferred ? overviewDestination(anchor.hash) : root.querySelector(anchor.hash);
 		if (!target && !deferred) return;
 		event.preventDefault();
-		pendingHash = target ? null : anchor.hash;
+		pendingHash = target && !settling(anchor.hash) ? null : anchor.hash;
 		history.pushState(history.state, '', anchor.hash);
 		if (target) jump(target);
 	});
@@ -119,7 +132,7 @@ export function mountMarketReadingNav(root, chapters) {
 							class: item.child ? 'is-subchapter' : '',
 							onclick: (event) => {
 								event.preventDefault();
-								pendingHash = null;
+								pendingHash = settling('#' + item.id) ? '#' + item.id : null;
 								history.pushState(history.state, '', '#' + item.id);
 								jump(item.node);
 							},
@@ -135,7 +148,7 @@ export function mountMarketReadingNav(root, chapters) {
 		const destination = overviewHash(pendingHash)
 			? overviewDestination(pendingHash)
 			: pendingHash && targets.find((item) => '#' + item.id === pendingHash)?.node;
-		if (destination) {
+		if (destination && !settling(pendingHash)) {
 			pendingHash = null;
 			if (destination.id === 'investment-options') destination.scrollIntoView({ block: 'start' });
 			else jump(destination);

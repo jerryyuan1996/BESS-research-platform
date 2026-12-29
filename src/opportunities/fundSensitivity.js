@@ -3,9 +3,10 @@ import { SPECIAL_OPPORTUNITIES } from './catalog.js';
 
 // Separate, unconfirmed underwriting tests. Reuse the selected design and timing
 // without carrying a binding exit hurdle into another cash-flow horizon.
-export function fundSensitivity(row) {
+export function fundSensitivity(row, {includeStress=true}={}) {
   const {id, market, play} = row;
   if (!row.investment || row.referenceOnly || row.investor !== 'infraFund') return [];
+  if (!includeStress && !['de','nl','cl','gr'].includes(id)) return [];
   const seed = SPECIAL_OPPORTUNITIES.find(o => o.market === id)?.screeningByInvestor?.infraFund ?? {};
   const cases = [];
   function run(label, overrides = {}, design = play, variant = market) {

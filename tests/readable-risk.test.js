@@ -1,3 +1,4 @@
+import { runScenarioSet } from '../src/comparison/refinement.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rankedSensitivities, sensitivityEvidence } from '../src/experience/riskData.js';
@@ -49,13 +50,18 @@ test('every selected case exposes the unchanged minimum annual debt cover',()=>{
   }
 });
 
-test('ranked endpoints reconcile to direct all-equity model runs and the published compound downside',()=>{
+test('ranked endpoints reconcile to direct all-equity model runs and independent compound downside research',()=>{
   for(const id of ['it','ro']) {
-    const row=selectedInvestmentCase(opportunities('infraFund').find(r=>r.id===id),'infraFund'),a=analyseRisk(row,'infraFund',caseFor(row).overrides);
+    const row=selectedInvestmentCase(opportunities('infraFund').find(r=>r.id===id),'infraFund');
+    const {variant,base}=caseFor(row);
+    const overrides=runScenarioSet(variant,base.strategyId,5,row.econ.runOptions||{}).bear.overrides;
+    const a=analyseRisk(row,'infraFund',overrides);
     assert.equal(a.reference.holdReturn.annualReturn,row.investment.holdIRR);
-    assert.equal(a.stressed.holdReturn.annualReturn,row.investment.bearHoldIRR);
+    assert.ok(!Object.hasOwn(row.investment,'bearHoldIRR'));
     for(let n=1;n<a.factors.length;n++)assert.ok((a.factors[n-1].effect??-1)>=(a.factors[n].effect??-1));
     const options=opportunitiesFor(id)[0]?.screeningByInvestor?.infraFund;
+    const check=referenceInvestment(row.market,'infraFund',row.play,{...options,economicOverrides:overrides});
+    assert.equal(a.stressed.holdReturn.annualReturn,check.result.holdReturn.annualReturn);
     for(const f of a.factors)for(const end of f.ends) {
       const result=referenceInvestment(row.market,'infraFund',row.play,{...options,economicOverrides:{[f.key]:end.value}})?.result;
       assert.equal(end.hold,result?.holdReturn?.annualReturn??null);

@@ -54,7 +54,9 @@ export function priceBreakdown(base,details,currency,stage) {
     h('small',{},L(['Net present value / MW','净现值 / MW']),' ',money(r.npv))));
   return h('section',{class:'acq-route-audit','aria-label':L(['Purchase price check','最高买价核算'])},
     h('div',{class:'acq-total'},h('span',{},L(title),' · ',details.powerMW,' MW'),h('strong',{},limit)),
-    h('p',{class:'acq-basis'},L(['IRR and net present value at ','回报率及净现值按 ']),money(details.price),L(['/MW paid.','/MW 的买入价计算。'])),
+    h('p',{class:'acq-basis'},L(['IRR and net present value at ','回报率及净现值按 ']),money(details.price),L(['/MW paid.','/MW 的买入价计算。']),
+      details.price === 0 ? L([' Zero is the starting assumption. The ceiling is the most the model can pay at the target return.',
+        '零买价是测算起点。上限表示满足目标回报时模型允许支付的最高价格。']) : null),
     h('div',{class:'acq-route-line acq-route-key'},[L(['Route','路径']),L(['Target','门槛']),'IRR',L(['Limit / MW','上限 / MW'])].map(t=>h('span',{},t))),
     rows,
     details.routes.length>1?h('p',{class:'acq-basis'},L(['Both routes must pass. The lower ceiling applies. Construction is funded separately.',

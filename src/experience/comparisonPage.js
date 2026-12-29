@@ -395,10 +395,57 @@ export function createComparisonRenderer(ui) {
 			if (!research.some(m => m.id === state.research)) state.research = null;
 			const isRisk = state.view === 'risk';
 			content.classList.toggle('risk-active', isRisk);
-			lead.textContent = L(isRisk
-				? ['Compare access, revenue, policy and financing risks across markets.', '对比各市场的并网、收入、政策与融资风险。']
-				: ['Compare fixed revenue, all-equity returns and peak fund equity at a 100% stake.',
-					'按 100% 持股比较首年固定收入占比、全股权回报与基金峰值出资。']);
+			lead.textContent = L(
+				{
+					risk: [
+						'Higher numbers mean higher risk. A dash means there is no published score for that cell.',
+						'数字越大，风险越高。横线表示该项尚无正式评分。',
+					],
+					overview: [
+						'Compare local power systems. A national fleet figure does not establish a site’s connection rights.',
+						'比较电力系统和储能规模。全国装机量无法证明具体站点能接入。',
+					],
+					duration: [
+						'Compare full-power discharge hours. Verify the paid capacity and required delivery window for each award.',
+						'先看满功率能放几小时，再查合同按多少功率付费、要在哪些时段交付。',
+					],
+					irr: [
+						'Compare first-year fixed share, all-equity IRR and peak equity at 100% ownership. Verify eligibility, contracts and fund limits separately.',
+						'按 100% 持股比较首年固定占比、全股权 IRR 和峰值出资。达标后还要核实准入、合同和出资上限。',
+					],
+				}[state.view],
+			);
+			if (state.view === 'irr') {
+				// Show the complete set only when it fits the existing three-column
+				// comparison. Opening it leaves the reader’s own shortlist untouched.
+				const passing = filtered.filter((row) => meetsTarget(row, state.basis));
+				if (passing.length > 1 && passing.length <= 3) {
+					lead.append(
+						' ',
+						h(
+							'button',
+							{
+								type: 'button',
+								class: 'fund-hurdle-link',
+								'aria-haspopup': 'dialog',
+								onclick: () => compareDialog(passing, true),
+							},
+							L(['Compare qualifying returns · ', '对照达标方案 · ']),
+							passing.map(name).join(L([', ', '、'])),
+							' ↗',
+						),
+					);
+				} else if (passing.length === 1) {
+					lead.append(
+						' ',
+						link(
+							caseUrl(passing[0]),
+							L(['Review the qualifying return · ', '查看达标方案 · ']) + name(passing[0]) + ' ↗',
+							'fund-hurdle-link',
+						),
+					);
+				}
+			}
 			const selected = filtered.find(r => r.id === state.selected) || filtered[0];
 			if (selected && !(isRisk && state.research)) selectMarket(selected);
 			else {
@@ -511,8 +558,8 @@ export function createComparisonRenderer(ui) {
 						const visible = riskRows.filter(r => ids.has(r.id));
 						const graded = visible.filter(r => Object.values(r.cells).every(c => c.risk != null)).length;
 						totals.replaceChildren(h('div', { class: 'screen-totals' },
-							h('div', {}, h('strong', {}, graded), h('span', {}, L(['Rated markets', '已评级市场']))),
-							h('div', {}, h('strong', {}, visible.length - graded), h('span', {}, L(['Awaiting ratings', '待评级市场'])))));
+							h('div', {}, h('strong', {}, graded), h('span', {}, L(['Fully rated markets', '评级完整的市场']))),
+							h('div', {}, h('strong', {}, visible.length - graded), h('span', {}, L(['Incomplete or unrated', '部分或尚未评级'])))));
 						host.replaceChildren(renderRiskMatrix(visible, {
 							on: snapshotDate, sort: state.riskSort, selected: state.research || selected?.id,
 							onSort: key => { state.riskSort = key; saveFilters(); },
@@ -577,7 +624,7 @@ export function createComparisonRenderer(ui) {
 					const years=row.investment?.securedYears;
 					info.replaceChildren(
 						h('h3',{},name(row)),
-						metric(['Year 1 fixed','首年固定占比'],fixedAxis.read(row)),
+						metric(['Modelled fixed · Y1','模型首年固定占比'],fixedAxis.read(row)),
 						metric(['All-equity IRR','全股权 IRR'],exactRate(row.econ.hold)),
 						metric(['Peak fund equity','基金峰值出资'],usd(cheque(row,state))),
 						metric(['Fixed term','固定期限'],!finite(years)?'—':years?years+L([' years',' 年']):L(['None','无'])),
@@ -787,11 +834,24 @@ export function createComparisonRenderer(ui) {
 		draw();
 	}
 
-	function compareDialog(rows) {
+	function compareDialog(rows, byReturn = false) {
 		const dialog = h('dialog', { class: 'ix-dialog fund-side-by-side', 'aria-label': L(['Market comparison', '市场并排比较']) });
 		const close = button(['Close ×', '关闭 ×'], () => dialog.close(), 'ix-ghost');
 		dialog.append(
-			h('div', { class: 'ix-heading-row' }, h('h2', {}, L(['Your shortlist, side by side.', '重点市场，并排比较。'])), close),
+			h(
+				'div',
+				{ class: 'ix-heading-row' },
+				h(
+					'h2',
+					{},
+					L(
+						byReturn
+							? ['What still needs checking after returns clear the target?', '回报达标后，还要核实什么？']
+							: ['Your shortlist, side by side.', '重点市场，并排比较。'],
+					),
+				),
+				close,
+			),
 			h(
 				'div',
 				{ class: 'ix-dialog-grid', style: `--compare-count:${rows.length}` },
@@ -802,24 +862,37 @@ export function createComparisonRenderer(ui) {
 						tag(row),
 						h('h3', {}, name(row)),
 						h('p', {}, L(routeName(row))),
+						h('p', { class: 'screen-action' }, L(fundAction(row))),
 						metric(['Reference duration', '参考放电时长'], hoursText(row)),
 						metric(HOLD_LABEL, returnPct(row.econ.hold), marginText(row)),
 						metric(LEVERED_LABEL, returnPct(row.econ.levered), marginText(row, 'levered')),
 						metric(['Target test', '目标检验'], L(testText(row.econ.test))),
-						metric(['Modelled fixed income', '模型固定收入占比'], share(row.econ.secured)),
+						metric(
+							['Modelled fixed income · year one', '模型首年固定收入占比'],
+							share(row.econ.secured),
+							row.play?.id === 'fi-toll-2h'
+								? [
+										'Includes hourly reserves in the denominator. Verify the required floor separately.',
+										'分母含逐时备用收入。须另核保底是否达到筛选要求。',
+									]
+								: null,
+						),
 						metric(
 							['Fixed revenue tenor', '固定收入年限'],
 							finite(row.investment?.securedYears) ? row.investment.securedYears + L([' years', '年']) : '—',
 						),
-						h('p', { class: 'screen-action' }, L(fundAction(row))),
-						h('p', {}, L(debtText(row.investment))),
-						hurdleSummary(row),
-						basisNote(row),
-						decisionReasons(row, true),
-						contractEvidence(row),
-						projectFacts(row.investment),
-						link(caseUrl(row), ['Open market ↗', '进入市场 ↗'], 'ix-button'),
-						tradeLink(row),
+						h(
+							'div',
+							{ class: 'comparison-evidence' },
+							h('p', {}, L(debtText(row.investment))),
+							hurdleSummary(row),
+							basisNote(row),
+							decisionReasons(row, true),
+							contractEvidence(row),
+							projectFacts(row.investment),
+							link(caseUrl(row), ['Open market ↗', '进入市场 ↗'], 'ix-button'),
+							tradeLink(row),
+						),
 					),
 				),
 			),

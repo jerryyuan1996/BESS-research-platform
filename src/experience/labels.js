@@ -10,17 +10,17 @@ const gates = {
  'Connection right at a node with capacity': '核实接入点可用容量和书面并网权',
 	'Confirmed Capacity Credits': '确认容量信用',
 	'Confirmed NAQ and access rights': '确认NAQ与接入权',
-	'Merchant downside at zero or below': '核查零或负市场化收入下行',
+	'Merchant downside at zero or below': '核实交易收入不足时的还款来源',
 	'Executed CIS or toll terms': '落实已签CIS或租赁条款',
 	'Site-specific MLF': '核查场址边际损耗系数',
 	'Curtailment evidence': '取得限电证据',
-	'Low-case debt sizing': '按低情景测定债务容量',
+	'Low-case debt sizing': '核实贷款方认可的收入及债务额度',
 	'Node/GSP BM evidence': '核查节点/GSP平衡机制收益',
 	'Final de-rating input': '采用最终折减系数',
 	'Dispatch-performance evidence': '核查调度履约表现',
 	'TNUoS sensitivity': '评估输电费敏感性',
 	'Strong connection': '落实可靠并网条件',
-	'Executed toll or evidenced low case': '取得已签租赁或有证据的低情景',
+	'Executed toll or evidenced low case': '取得已签租约或可核实的偿债收入依据',
 	'2030 saturation stress': '评估2030年饱和压力',
 	'Grid-fee and gas sensitivity': '核查电网费与天然气价格敏感性',
 	'Executed MACSE award or separately evidenced toll': '取得已签MACSE中标合同或独立核实的租赁合同',
@@ -68,6 +68,11 @@ const gates = {
 	'CT-ITC eligibility confirmed': '确认CT-ITC资格',
 	'Trading re-read on a full year': '采用完整年度重新评估交易收益',
 };
+const reviewLabels = {
+  'Merchant downside at zero or below': 'Verify debt service if trading income falls short',
+  'Low-case debt sizing': 'Verify lender-eligible revenue and debt sizing',
+  'Executed toll or evidenced low case': 'Executed toll or evidence of income available for debt service',
+};
 export const gateLabel = (text) => text === 'Four-hour capacity-backed case'
  ? ['Compare four- and six-hour capacity contracts and incremental costs', '对比四小时和六小时的容量合同与增量成本']
- : [text, gates[text] || text];
+ : [reviewLabels[text] || text, gates[text] || text];

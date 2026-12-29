@@ -180,11 +180,11 @@ test('home display projection retains paired cases and provenance while pooling 
   const restored=expandReferences(packed.acquisitions.infraFund,packed.acquisitionReferenceData);
   assert.equal(restored.length,2);
   const operation=restored.find(r=>r.stage==='operating');
-  assert.equal(operation.referenceCases[0].assumptions.age,3);
+  assert.deepEqual(operation.referenceCases.map(c=>c.key), ['base','favourable']);
   assert.equal(operation.referenceCases.find(c=>c.key==='base').assumptions.age,1);
   assert.equal(operation.referenceCases.find(c=>c.key==='favourable').assumptions.age,0);
   assert.equal(operation.currency,'AUD');assert.ok(operation.rateSource.startsWith('https://'));
-  assert.equal(operation.referenceCases[0].key,'cautious');
+  assert.ok(!JSON.stringify(packed).includes('cautious'));
   assert.ok(packed.acquisitionReferenceData.assumptions.length<22);
   assert.equal(JSON.stringify(original),before);
 });

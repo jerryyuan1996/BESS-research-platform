@@ -2,9 +2,6 @@ import { markets, byId } from '../markets/registry.js';
 import { SPECIAL_OPPORTUNITIES, SCOUT_OPPORTUNITIES } from './catalog.js';
 import { compareOpportunity, opportunityIRRs, beatsConventional } from './model.js';
 import { investmentMetrics, referenceInvestment } from './investment.js';
-import { marketForPlay } from '../acquisition/play.js';
-import { runScenarioSet } from '../comparison/refinement.js';
-
 export function opportunitySummary(briefing, views = []) {
   return Object.fromEntries(Object.entries(briefing.lenses).map(([investor,lens])=>{
     const playFor=id=>{const row=lens.rows.find(r=>r.market===id);return row?briefing.plays[id+'/'+row.play]:null;};
@@ -30,15 +27,6 @@ export function opportunitySummary(briefing, views = []) {
       const c=screens[o.id];
       const s=c.marketReference||referenceInvestment(market,investor,play,o.screeningByInvestor?.[investor])?.result;
       const metrics=investmentMetrics(s);
-      if(metrics){
-        const chosen=play||{route:s.input.strategyId,hours:s.input.durationHours};
-        const variant=marketForPlay(market,chosen);
-        const bear=runScenarioSet(variant,chosen.route,5,chosen.econ?.runOptions||{}).bear;
-        const stressed=referenceInvestment(market,investor,chosen,{
-          ...(o.screeningByInvestor?.[investor]||{}),economicOverrides:bear.overrides});
-        const b=investmentMetrics(stressed?.result);
-        metrics.bearIRR=b?.irr??null;metrics.bearHoldIRR=b?.holdIRR??null;metrics.bearNetUSD=b?.bridge.net??null;
-      }
       /* US new builds carry two supply cases. The headline is a non-FEOC DC block
          with the 30% credit; the alternative is a Chinese block with none. */
       if(metrics&&play&&metrics.usSupply){

@@ -55,7 +55,7 @@ const points = [
     ['This area and eastern Maryland account for 16 of the top 20 TB4 nodes. A common capacity price leaves nodal trading and deliverable MW to set the site premium.',
      '这里和马里兰东部占据 TB4 价差前 20 个节点中的 16 个。容量出清单价相同，节点交易和可交付功率决定站点溢价。'],
     'PJM interconnection queue and load forecast', URL.queue,
-    { companies:['Dominion Energy service territory','Dominion Energy供电区'],
+    { companies:[['Dominion Energy service territory','Dominion Energy 供电区']],
       demandScale:['PJM serves 67 million people across 13 states and DC; this zone carries the fastest-growing block of it','PJM为13个州及华盛顿特区的6,700万人供电；本区承载其中增长最快的负荷'] }),
 
   point('chicago', ['Chicago — ComEd', '芝加哥 — ComEd'], [-87.65, 41.85], 'load', ['Industrial and urban load', '工业与城市负荷'], ['past','current','future'],
@@ -64,7 +64,7 @@ const points = [
     ['A distinct price region inside a single RTO-wide capacity price. Read its nodal TB4 history separately; the RTO average does not describe it.',
      '在全RTO统一容量价格之下的一个独立价格区域。应单独查阅其节点TB4历史；全RTO平均值无法反映该区情况。'],
     'PJM interconnection queue', URL.queue,
-    { companies:['Commonwealth Edison service territory','Commonwealth Edison供电区'],
+    { companies:[['Commonwealth Edison service territory','Commonwealth Edison 供电区']],
       demandScale:['One of the two largest load pockets in the RTO','RTO内两大负荷集中区之一'] }),
 
   point('baltdc', ['Baltimore–Washington — SWMAAC', '巴尔的摩—华盛顿 — SWMAAC'], [-76.70, 39.15], 'load', ['Urban load pocket', '城市负荷孤岛'], ['past','current','future'],
@@ -79,7 +79,7 @@ const points = [
        northern Virginia — the label that orients the reader — keeps the space
        above the cluster. */
     { labelAnchor:'end', labelBelow:true,
-      companies:['Baltimore Gas & Electric; Potomac Electric Power','巴尔的摩燃气电力公司；波托马克电力公司'],
+      companies:[['Baltimore Gas & Electric','巴尔的摩燃气电力公司'],['Potomac Electric Power','波托马克电力公司']],
       demandScale:['Dense urban and federal load, historically import-constrained','密集的城市与联邦机构负荷，历史上受入受限'] }),
 
   point('njload', ['New Jersey and eastern Pennsylvania — EMAAC', '新泽西与宾州东部 — EMAAC'], [-74.60, 40.10], 'load', ['Coastal load pocket', '沿海负荷孤岛'], ['past','current','future'],
@@ -90,7 +90,7 @@ const points = [
     'PJM interconnection queue', URL.queue,
     // Easternmost point on the map; anchor the text to its left or it runs off.
     { labelAnchor:'end',
-      companies:['Public Service Electric & Gas; PECO; Atlantic City Electric; Delmarva','公共服务电力燃气公司；PECO；大西洋城电力；Delmarva'],
+      companies:[['Public Service Electric & Gas','公共服务电力燃气公司'],'PECO',['Atlantic City Electric','大西洋城电力'],'Delmarva'],
       demandScale:['Long-standing Locational Deliverability Area with its own reliability requirement','长期设有独立可靠性需求的区位可交付区'] }),
 
   /* ---- generation ------------------------------------------------------- */

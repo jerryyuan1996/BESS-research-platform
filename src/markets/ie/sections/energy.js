@@ -45,24 +45,20 @@ SEC_B.energy = function (){
     ] },
 
     { t:'card', title:['Captured spread by COD year — saturation and coupling','按投运年度的捕获价差 — 饱和与耦合'], badges:['forecast','illus'], live:true, blocks:[
-      { t:'band', cfg:{ dataset: M, xs: Object.keys(M.codCases), yfmt: v => fmtC(v), h: 260,
-        low: Object.values(M.codCases).map(c => c.low),
-        base: Object.values(M.codCases).map(c => c.central),
-        high: Object.values(M.codCases).map(c => c.high),
-        zones:[{ from: 0, to: 1, label:['Pre-Celtic','Celtic之前'] }, { from: 2, to: 3, label:['Post-Celtic coupling','Celtic耦合之后'] }] } },
+      { t:'line', cfg:{ dataset: M, xs: Object.keys(M.codCases), yfmt: v => fmtC(v), h: 260,
+        series: [{ name: ['Central spread', '基准价差'], color: 'var(--s1)',
+        vals: Object.values(M.codCases).map(c => c.central) } ] } },
       { t:'cmp', items:[
-        { h:['Captured spread at COD ' + cod,'投运年' + cod + '的捕获价差'], v:fmtC(cc.central) + '/MWh', s:['low ' + fmtC(cc.low) + ' · high ' + fmtC(cc.high) + ' — the case spread is the real risk','低' + fmtC(cc.low) + ' · 高' + fmtC(cc.high) + ' — 情景间差距才是真实风险'] },
+        { h:['Captured spread at COD ' + cod,'投运年' + cod + '的捕获价差'], v:fmtC(cc.central) + '/MWh', s:['Central path by start year', '按投运年列示基准值'] },
         { h:['Buildout dilution factor','投产稀释系数'], v:fmtPct(dilutionAt(+cod) * 100, 0), s:['relative to a 2028 reference COD','相对于2028年基准投运年'] },
       ] },
       { t:'line', cfg:{ dataset: M, xs: M.fanYears, yfmt: v => fmtN(v), h: 230,
         series:[
-          { name:['Merchant revenue index — low buildout','市场化收入指数 — 低投产'], color:'var(--s2)', vals: M.fanLow },
           { name:['Merchant revenue index — central','市场化收入指数 — 中性'], color:'var(--s1)', vals: M.fanCentral },
-          { name:['Merchant revenue index — high buildout','市场化收入指数 — 高投产'], color:'var(--s6)', vals: M.fanHigh },
         ] } },
-      { t:'why', text:['Two forces compress the merchant line simultaneously and they are not independent: more storage narrows the spread it trades against, and more interconnection narrows the spread for everyone. For a ' + cod + ' COD the central case is ' + fmtC(cc.central) + '/MWh against ' + fmtC(cc.high) + ' in the low-buildout case — a ' + fmtPct((1 - cc.central / cc.high) * 100, 0) + ' difference decided by other people’s connection dates and by a subsea cable commissioning schedule. Size the merchant line as equity, and let capacity carry the debt.',
-        '两股力量同时压缩市场化收入线，且二者并非独立：更多储能会收窄其所交易的价差，更多互联则为所有参与者收窄价差。对' + cod + '投运的项目，中性情景为' + fmtC(cc.central) + '/MWh，而低投产情景为' + fmtC(cc.high) + ' — ' + fmtPct((1 - cc.central / cc.high) * 100, 0) + '的差距由他人的并网时点及一条海底电缆的投运进度决定。市场化收入应按股权规模承担，由容量收入支撑债务。'],
-        sig:['Merchant is equity; capacity is debt','市场化对应股权，容量对应债务'] },
+      { t:'why', text:['New storage and interconnection can narrow the same price spread. Check how the optimiser treats both changes, then separate contracted capacity payments from trading receipts.',
+        '新增储能与互联线路可能同时压缩同一段价差。核实优化商如何处理两项变化，再将容量合同回款与交易收入分开。'],
+        sig:['Check the exposure to interconnection','核实跨区互联对价差的影响'] },
       { t:'src', src: SRC.celtic, use:['Celtic Interconnector capacity and expected commissioning date','Celtic互联容量与预计投运日期'] },
     ] },
   ] };

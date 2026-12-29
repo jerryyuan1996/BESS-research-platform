@@ -44,9 +44,23 @@ export function executionTimelines(comparison,row,investor,{small=null}={}){
           h('div',{},h('dt',{},L(['Revenue eligibility','取得收入资格'])),h('dd',{},time(t.qualifiedMonths))),
           h('div',{},h('dt',{},L(['First operating-year cash','首个运营年度现金'])),h('dd',{},time(firstCash))),
           h('div',{},h('dt',{},L(['Return basis','回报口径'])),h('dd',{},basis))))];
-    wrapper.replaceChildren(h('p',{class:'ix-time-origin'},h('strong',{},'T+0 · '),L(T_ZERO),
-      L(comparison.stage==='greenfield'?['. This custom case enters before RTB.','. 当前自定义方案从绿地阶段进入。']:
-        ['. The common reference case enters at RTB.','. 统一参考项目按RTB交割进入。'])),
+    // A fund may prefer an operating acquisition even though the common
+    // delivery model starts before construction. Never rebase its cash flows.
+    const entry = comparison.stage === 'greenfield'
+      ? ['. This custom case enters before RTB.', '。本自定义方案从绿地阶段起算。']
+      : ['. The common reference case enters at RTB.', '。参考项目从具备开工条件（RTB）时起算。'];
+    const note = row.stage === 'operating'
+      ? ['The fund targets an operating asset. This construction period precedes that purchase. Check the actual closing date, remaining contract and first settlement due to the buyer.',
+        '基金关注在运收购。图中建设期发生在这类收购之前。买方应另核实际交割日、合同剩余期限和首笔归属买方的结算款。']
+      : row.stage === 'co-invest'
+        ? ['For a co-investment, check the stake, capital calls and distribution rights against the shareholder agreement.',
+          '跟投时另按股东协议核对持股比例、分期出资和分红权。']
+        : null;
+    wrapper.replaceChildren(h('p',{class:'ix-time-origin'},h('strong',{},'T+0 · '),L(T_ZERO),L(entry),
+      note ? h('span',{class:'ix-entry-note'},L(note)) : null),
+      h('p',{class:'ix-caption'},L([
+        'The first operating-year cash figure is a year-end model entry. Actual receipt dates depend on metering, acceptance and the payment cycle.',
+        '首个运营年度现金按年末入账。实际首笔回款要看计量、验收和付款周期。'])),
       ...overview,
       deliveryRoadmap(t,path.id),
       h('div',{class:'ix-execution-layout','data-plan':path.id},

@@ -26,8 +26,9 @@ test('the market case replays the same route, duration and grant as the screen',
     assert.ok(Math.abs(b.fixed + b.renewal + b.trading - b.service - b.operating - b.net) < 1e-7);
     assert.equal(b.net, data.base.eb[0]);
     const payments = data.debt.service.map((v, i) => v + data.debt.maturityRepayment[i]);
-    const cover = payments.map((v, i) => v > 0 ? data.bear.eb[i] / v : null).filter(Number.isFinite);
-    assert.equal(data.coverBear, cover.length ? Math.min(...cover) : null);
+    const cover = payments.map((v, i) => v > 0 ? data.base.eb[i] / v : null).filter(Number.isFinite);
+    for (const key of ['bear','coverBear','overrides']) assert.ok(!Object.hasOwn(data,key));
+    assert.equal(data.coverBase, cover.length ? Math.min(...cover) : null);
   }
 });
 

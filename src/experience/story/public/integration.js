@@ -9,7 +9,7 @@ const titles = {
 	overview: ['Grid geography and system foundations', '电网地理与系统基础'],
 	system: ['Engineering, constraints and detailed evidence', '工程路径、约束与详细依据'],
 	mechanism: ['Contract terms, payment charts and detailed evidence', '合同条款、付费图解与详细依据'],
-	research: ['Reference investment case and downside', '参考投资方案与下行情景'],
+	research: ['Reference investment case and risks', '参考投资方案与风险'],
 };
 
 export function integrateChapter(node, chapter, ctx) {

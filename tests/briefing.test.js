@@ -338,13 +338,13 @@ test('the home page carries the briefing less the queue\'s words, and /desk is a
 
 /* ---- the market brief (PR 5) -------------------------------------------------------- */
 
-test('a play carries its bear and bull, and a market its grid with one modelled cell', async () => {
+test('published plays omit scenario endpoints and each market grid retains its one modelled design', async () => {
   const b = await briefing();
   const priced = Object.values(b.plays).filter(p => p.econ.priced);
   assert.ok(priced.length > 0);
   for (const p of priced){
     assert.ok('moic' in p.econ && 'payback' in p.econ, `${p.market}/${p.id}: no MOIC or payback`);
-    if (p.econ.range) for (const end of ['bear', 'bull']) assert.ok(p.econ.range[end] === null || 'hold' in p.econ.range[end]);
+    assert.ok(!Object.hasOwn(p.econ,'range'), 'scenario endpoints must not ship in the briefing');
   }
   for (const [market, grid] of Object.entries(b.grids)){
     if (!grid) { assert.equal(market, 'fi', 'only Finland is withheld'); continue; }

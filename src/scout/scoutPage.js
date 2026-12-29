@@ -37,6 +37,7 @@ import { verdictGlyph } from '../home/verdictGlyph.js';
 import { scoutSources } from './sources.js';
 import { SCOUT_DATA } from './scoutCards.js';
 import { buildScoutPage } from './scoutModel.js';
+import { researchMarkets } from '../markets/research.js';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -104,6 +105,7 @@ function card(row){
     h('h3', { class: 'sc-name' }, L(m.name)));
 
   if (!row.written){
+    const profile = researchMarkets.find(market => market.id === m.id);
     const first = {
       se:['svk-ancillary',['Check reserve market access','核对辅助服务准入条件']],
       ee:['elering-connecting',['Check the grid application process','核对并网申请流程']],
@@ -113,7 +115,8 @@ function card(row){
     const source = first && scoutSources(m.id)[first[0]];
     const ready = source?.authority === 'official' && source.opened;
     return h('section', { class:'sc-card sc-empty',id:m.id,'data-scout':m.id },head,
-      h('div',{class:'vb-sub'},L(['Awaiting review','待复核'])),
+      profile ? internal('/markets/' + profile.slug, L(['Open the draft market study →','已有独立研究草案，进入专题 →']))
+        : h('div',{class:'vb-sub'},L(['Awaiting review','待复核'])),
       ready ? external(source.url,L(first[1])+' ↗') : h('span',{},L(['Source needed','待补来源'])));
   }
 
@@ -154,7 +157,7 @@ export function renderScoutPage(app){
 
   const main = resourcePage(app, {
     page:'scout',
-    kicker:[`${page.writtenCount} of ${page.total} assessed`,`已评估 ${page.writtenCount} / ${page.total} 个市场`],
+    kicker:[`${page.writtenCount} of ${page.total} scouting cards completed`,`已完成 ${page.writtenCount} / ${page.total} 张初筛卡`],
     sub:['Check market access before modelling returns. Each link points to a source for the first check. An investment call requires analyst review.',
       '先核对准入条件，再测算回报。下方链接列出每个市场的首项核查资料。投资判断须经分析师复核。'],
   });
@@ -170,4 +173,28 @@ export function renderScoutPage(app){
     block.append(h('div', { class: 'sc-region' }, rows.map(card)));
     main.append(block);
   }
+  selectCard(main);
 }
+
+// Home links can arrive before this lazy page mounts. Changing only the
+// fragment later keeps the page in place, so update the selection as well.
+function selectCard(main, focus = false){
+  main.querySelector('[data-scout][data-route-focus]')?.removeAttribute('data-route-focus');
+  const hash = window.location.hash;
+  if (!hash) return;
+  const target = Array.from(main.querySelectorAll('[data-scout]')).find(el => '#' + el.id === hash);
+  if (!target) return;
+  target.setAttribute('data-route-focus', '');
+  requestAnimationFrame(() => {
+    if (!target.isConnected || window.location.hash !== hash) return;
+    if (focus) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
+    target.scrollIntoView({ block: 'center', behavior: 'instant' });
+  });
+}
+globalThis.addEventListener?.('hashchange', () => {
+  const main = document.querySelector('main[data-resource="scout"]');
+  if (main) selectCard(main, true);
+});

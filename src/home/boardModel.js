@@ -29,7 +29,9 @@ import { ARCHETYPES, NOT_ACCESSIBLE, DISAGREEMENT_LABEL, METRIC } from '../gover
 import { byExpected, overdue, isResolved } from '../governance/triggers.js';
 import { assessMarket } from '../entry/assessment.js';
 import { limitInputs } from '../entry/ledger.js';
-import { runScenarioSet } from '../comparison/refinement.js';
+import { runScenarioCase, OWNER_SCENARIO } from '../comparison/refinement.js';
+import { runBaseCase } from '../comparison/engine.js';
+import { baseStrategy } from '../comparison/strategies.js';
 
 /** The lens a stored preference resolves to: a known archetype id, or null for "all four". */
 export const resolveLens = (value) => (ARCHETYPE_IDS.includes(value) ? value : null);
@@ -49,10 +51,11 @@ const usd = (value) => {
  */
 export function marketReturn(market, exitYear){
   if (!market.comparison || market.comparison.engineReady === false) return { withheld: true };
-  const set = runScenarioSet(market, undefined, exitYear);
+  const base = runBaseCase(market, exitYear);
+  const bull = runScenarioCase(market, baseStrategy(market), exitYear, OWNER_SCENARIO.BULL).result;
   const pick = (key) => ({
-    base: finite(set.base.result?.[key]) ? set.base.result[key] : null,
-    bull: finite(set.bull.result?.[key]) ? set.bull.result[key] : null,
+    base: finite(base?.[key]) ? base[key] : null,
+    bull: finite(bull?.[key]) ? bull[key] : null,
   });
   return { withheld: false, exitYear, hold: pick('irrHold'), exit: pick('irrExit') };
 }

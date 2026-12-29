@@ -25,7 +25,7 @@ export const selection = {
 	scenario: !legacyToll && params.get('scenario') ? Number(params.get('scenario')) : null,
 	tab: legacyToll || location.hash === '#contracts' || params.get('tab') === tabs[1] ? tabs[1] : tabs[0],
 	hedge: params.get('hedge'),
-	example: ['25','36','before','after'].includes(params.get('example')) ? params.get('example') : '25',
+	example: ['25','before','after'].includes(params.get('example')) ? params.get('example') : '25',
 	inputs: legacyToll ? null : params.get('inputs'),
 	contract: legacyToll ? 'toll' : params.get('contract'),
 	zh: (['en', 'zh'].includes(params.get('lang')) ? params.get('lang') : sessionLanguage()) === 'zh',

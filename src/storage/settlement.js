@@ -1,13 +1,20 @@
 // One period and one common capacity basis. Points are hypothetical cash
 // amounts. This module has no imports from market prices or project finance.
 export const structures = ['merchant', 'toll', 'floor', 'virtual', 'dayAhead', 'index', 'guarantee'];
+// The public desk varies contract coverage on a given trading statement.
+// Only these named statements are accepted from shared links.
+export const statements = {
+	0: { net: 60, virtual: 55, dayAhead: 45, index: 60 },
+	3: { net: 95, virtual: 65, dayAhead: 55, index: 70 },
+	5: { net: 110, virtual: 110, dayAhead: 90, index: 110 },
+};
 export const scenarios = [
-	{ net: 60, virtual: 55, dayAhead: 45, index: 60 },
+	statements[0],
 	{ net: 25, virtual: 20, dayAhead: 15, index: 30 },
 	{ net: 30, virtual: 85, dayAhead: 25, index: 90 },
-	{ net: 95, virtual: 65, dayAhead: 55, index: 70 },
+	statements[3],
 	{ net: -20, virtual: -10, dayAhead: -5, index: 5 },
-	{ net: 110, virtual: 110, dayAhead: 90, index: 110 },
+	statements[5],
 ];
 export const terms = { fixed: 50, floor: 40, upside: 70, fee: 10 };
 

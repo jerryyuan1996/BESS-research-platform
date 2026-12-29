@@ -49,7 +49,7 @@ const points = [
      '本地容量需求是唯一能可靠地使容量充裕度价格高于基准的因素。在以非受限区间作为预期之前，应先核实场址是否符合该资格。'],
     'CPUC Resource Adequacy framework', URL.sod,
     { labelAnchor:'end',
-      companies:['Southern California Edison; San Diego Gas & Electric','南加州爱迪生；圣地亚哥燃气电力'],
+      companies:[['Southern California Edison','南加州爱迪生'],['San Diego Gas & Electric','圣地亚哥燃气电力']],
       demandScale:['CAISO\'s largest load region; a local capacity area with its own requirement','CAISO最大的负荷区域；设有独立需求的本地容量区'] }),
 
   point('bayarea', ['Bay Area — NP15', '湾区 — NP15'], [-122.20, 37.70], 'load', ['Urban and industrial load', '城市与工业负荷'], ['past','current','future'],
@@ -58,7 +58,7 @@ const points = [
     ['Read NP15 and SP15 as separate markets for both legs. The midday trough is shallower here and the RA position differs; a state-wide average describes neither.',
      '应将NP15与SP15视为两个独立市场，对两项收入均是如此。此处午间低谷较浅，容量充裕度状况亦不相同；全州平均值无法反映其中任何一者。'],
     'CAISO nodal market data', URL.storage,
-    { companies:['Pacific Gas & Electric','太平洋燃气电力'],
+    { companies:[['Pacific Gas & Electric','太平洋燃气电力']],
       demandScale:['Northern California load centre; SMUD sits outside the CAISO balancing authority','北加州负荷中心；萨克拉门托市政公用事业区（SMUD）不在CAISO平衡区之内'] }),
 
   /* ---- generation ------------------------------------------------------- */

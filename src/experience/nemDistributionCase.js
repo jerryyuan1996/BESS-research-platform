@@ -5,6 +5,7 @@ import { networkReplay, sa1CycleReplay } from '../opportunities/nemNetworkReplay
 import { link, sectionTitle } from './chrome.js';
 import { marketResearchLink } from './marketResearchLink.js';
 import { tradingExercise } from './marketStrategy.js';
+import { offtakePanel, unpricedReview } from './offtake/panel.js';
 
 const SA_SOURCES = {
 	prices: 'https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data',
@@ -66,7 +67,9 @@ export function nemDistributionCase(row) {
 				['Open the generic Sub-5 investment comparison ↗', '打开通用 Sub-5 投资比较 ↗'],
 				'ix-text-link',
 			),
+			offtakePanel('nem-sub5', ['Distribution study · unpriced', '配网研究 · 暂不定价']),
 		),
+		unpricedReview('nem-sub5'),
 		h(
 			'section',
 			{ id: 'downside', class: 'ix-section' },

@@ -205,6 +205,7 @@ export const disclosures = [
 		mode: 'guarantee',
 		parties: 'Jodłowa · OX2 × BKW × Capalo AI',
 		year: 2026,
+		termSource: 'https://www.clydeco.com/en/news/2026/12/clyde-co-advises-bkw-and-capalo-ai',
 		url: 'https://www.ox2.com/newsroom/press-releases-news/2026/ox2-signs-offtake-and-optimisation-agreements-with-swiss-utility-bkw-and-capalo-ai-for-410-mwh-battery-energy-storage-in-poland/',
 		fact: [
 			'OX2 owns the 100 MW / 410 MWh battery. BKW provides a seven-year minimum revenue guarantee from commissioning, planned for 2028. Capalo AI optimises and trades the asset. The strike, reference, capacity treatment and fees are undisclosed.',

@@ -115,8 +115,8 @@ export function renderChangesPage(app, filter = {}){
   const main = resourcePage(app, {
     page: 'changes', className: 'verdict-home',
     kicker: [`${entries.length} of ${VIEW_CHANGELOG.length} records`, `筛选结果 ${entries.length} / ${VIEW_CHANGELOG.length} 条`],
-    sub: ['Review the reason for each decision, then open the record for evidence and previous values. Only the analyst can change an investment decision.',
-      '按时间倒序查看判断及原因。展开记录可核对原值和证据。只有分析师可以更改投资判断。'],
+    sub: ['These records document changes to research judgments. No realised fund performance is shown. Open a record for previous values and evidence. Only the analyst can change an investment decision.',
+      '按时间倒序查看研究判断及变更原因。记录不代表基金实际业绩。展开可核对原值和证据，只有分析师可以更改投资判断。'],
   });
 
   const card = h('div', { class: 'card' });

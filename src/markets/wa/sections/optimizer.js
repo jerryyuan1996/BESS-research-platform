@@ -25,7 +25,7 @@ function renderOptimizer(main){
      configuration is WA's own seed; retyping economic assumptions is the home
      page's job now. */
   if (!state.lab) state.lab = applySponsorLabSeed(SEED.lab);
-  if (!state.rcmScn) state.rcmScn = 'BASE';
+  if (!['HIGH', 'BASE', 'CUSTOM'].includes(state.rcmScn)) state.rcmScn = 'BASE';
   if (!state.optStrat) state.optStrat = 'BALANCED';
   const inp = state.lab, scn = state.rcmScn, strat = state.optStrat;
   const m = optimizerModel(inp, scn, strat), D = buildDispatch(inp, scn, strat, m.ccMW);
@@ -39,7 +39,7 @@ function renderOptimizer(main){
   // ---- controls ----
   const scnBtns = h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap;align-items:center;' },
     h('span', { style: 'font-size:var(--fs-xs);color:var(--muted);margin-right:2px;' }, L(['RCM scenario:', 'RCM情景：'])),
-    ...['HIGH', 'BASE', 'LOW', 'CUSTOM'].map(k => h('button', { class: 'btn' + (scn === k ? ' active' : ''), onclick: () => { state.rcmScn = k; render(); } }, L(OPT.scnLabel[k]))));
+    ...['BASE', 'HIGH', 'CUSTOM'].map(k => h('button', { class: 'btn' + (scn === k ? ' active' : ''), onclick: () => { state.rcmScn = k; render(); } }, L(OPT.scnLabel[k]))));
   const stratBtns = h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;' },
     h('span', { style: 'font-size:var(--fs-xs);color:var(--muted);margin-right:2px;' }, L(['Strategy:', '策略：'])),
     ...OPT.stratOrder.map(k => h('button', { class: 'btn' + (strat === k ? ' active' : ''), onclick: () => { state.optStrat = k; render(); } }, L(OPT.strat[k].n))));
@@ -50,7 +50,7 @@ function renderOptimizer(main){
   // ---- row 1: RCM bridge + strategy profile ----
   const g1 = h('div', { class: 'grid g2' });
   const cScn = card(['RcmScenarioSelector — gross → net RCM bridge', 'RCM情景选择 — 毛至净RCM桥接'], [badge('calc'), badge('illus'), statusBadge(false)]);
-  cScn.append(h('div', { style: 'margin:6px 0;' }, chip(scn === 'HIGH' ? 'good' : scn === 'LOW' ? 'serious' : 'info', L(OPT.scnLabel[scn]))));
+  cScn.append(h('div', { style: 'margin:6px 0;' }, chip(scn === 'HIGH' ? 'good' : 'info', L(OPT.scnLabel[scn]))));
   waterfall(cScn, { steps: [
     { l: ['Gross Peak RCM', '毛峰值RCM'], v: m.grossRcm / 1e6, t: 'start' },
     { l: ['− Expected refund', '− 预期退款'], v: -m.refund / 1e6, t: 'd' },
@@ -81,7 +81,7 @@ function renderOptimizer(main){
   const suit = { RCM_FIRST: ['High RCM · highly levered · tight DSCR · stable yield', 'RCM高情景·高杠杆·DSCR紧张·稳定收益'],
     BALANCED: ['Base case · central expected value', '基准情景·中枢期望价值'],
     FCESS_PRIORITY: ['High FCESS prices · strong response · multi-product accreditation', 'FCESS高价·响应能力强·多产品认证'],
-    MERCHANT_UPSIDE: ['Low RCM · high volatility · low leverage · surplus MWh', 'RCM低情景·高波动·低杠杆·富余MWh'],
+    MERCHANT_UPSIDE: ['Merchant exposure · high volatility · low leverage · surplus MWh', '市场化敞口·高波动·低杠杆·富余MWh'],
     SCARCITY_DEFENSIVE: ['Extreme heat / scarcity · reliability protection', '极端高温/紧缺·可靠性保护'] };
   const srow = (lbl, val) => h('div', { class: 'score-row' }, h('div', { class: 'sr-lbl' }, L(lbl)), h('div', { style: 'flex:1;text-align:right;' }, h('b', {}, val)));
   cStrat.append(h('div', { style: 'margin:6px 0;' }, chip('info', L(m.st.n))));
@@ -160,18 +160,15 @@ function renderOptimizer(main){
     kpi(L(['Assigned Capacity Credits', '获配容量信用']), fmtN(m.ccMW) + '<small> MW</small>'),
     kpi(L(['Remaining obligation hours', '剩余义务小时']), (OPT.oblEnd - OPT.oblStart + 1) + '<small> h/day</small>', { text: OPT.oblStart + ':30–' + OPT.oblEnd + ':30 AWST' }),
     kpi(L(['SOC coverage', 'SOC覆盖']), NF1.format(m.socCoverHours) + '<small> h</small>', { text: L(['at buffer ' + m.st.socBuf + '%', '缓冲' + m.st.socBuf + '%时']) }),
-    kpi(L(['Charge-shortfall P50 / P95', '充电不足P50/P95']), m.shortP50 + ' / ' + m.shortP95 + '<small> %</small>'),
     kpi(L(['Expected Capacity Cost Refund', '预期容量成本退款']), fmtAM(m.refund), { text: fmtN(m.refundPct) + '% ' + L(['of gross RCM', '占毛RCM']), cls: 'down' }),
     kpi(L(['Refund as % of gross RCM', '退款占毛RCM%']), fmtN(m.refundPct) + '<small> %</small>')));
-  cComp.append(h('div', { class: 'note' }, L(['Key refund triggers modelled: forced-outage exposure, ESR charge shortfall, Real-Time Market offer shortfall, planned-outage treatment and dispatch-performance exposure. A Low RCM scenario reduces RCM value but never permits breaching Capacity Credits already held (spec §6.3).',
-    '所建模的主要退款触发因素：强迫停运敞口、储能充电不足、实时市场报价缺口、计划停运处理及调度履约敞口。RCM低情景降低RCM价值，但绝不允许违反已持有的容量信用义务（规范§6.3）。'])));
-  cComp.append(why(['SOC coverage of ' + NF1.format(m.socCoverHours) + ' h against the obligation window is the operational restatement of the duration decision — the same hours that earn Capacity Credits are the hours that must be full every day. The refund at ' + fmtN(m.refundPct) + '% of gross RCM is small in a good year and is the mechanism by which a run of outages or charge shortfalls becomes a DSCR problem. Model the P95 shortfall, not the P50, and hold the debt-service reserve against that case.',
-    'SOC覆盖' + NF1.format(m.socCoverHours) + '小时相对义务时段，是时长决策在运营层面的重述 — 赚取容量信用的正是那些必须每日充满的小时。退款占毛RCM的' + fmtN(m.refundPct) + '%在好年份数额很小，却是一连串停运或充电不足演变为DSCR问题的传导机制。应按P95而非P50的不足情形建模，并据此设置还贷备用金。'],
-    ['Model P95 shortfall for the DSRA', '按P95不足设置备用金']));
+  cComp.append(why(['An outage, insufficient charge or a missed dispatch instruction can trigger a refund. Check who funds it and whether the owner can recover the cost from the operator.',
+    '停运、电量不足或未按指令出力，均可能触发退款。先确认谁向市场垫付，再核对资产方能否向运营商追偿。'],
+    ['Who pays if delivery fails?', '未履约时谁承担退款？']));
   g3.append(cComp);
 
   const cExp = card(['StrategyExplanationCard', '策略解读卡'], [badge('illus'), statusBadge(false)]);
-  cExp.append(h('div', { style: 'margin:4px 0 8px;' }, chip(scn === 'HIGH' ? 'good' : scn === 'LOW' ? 'serious' : 'info', L(OPT.scnLabel[scn])), ' ', chip('info', L(m.st.n))));
+  cExp.append(h('div', { style: 'margin:4px 0 8px;' }, chip(scn === 'HIGH' ? 'good' : 'info', L(OPT.scnLabel[scn])), ' ', chip('info', L(m.st.n))));
   optExplanation(scn, strat, m, inp).forEach(x => cExp.append(
     h('div', { style: 'margin:8px 0;' }, h('div', { style: 'font-size:var(--fs-xs);font-weight:var(--fw-medium);margin-bottom:2px;' }, L(x.h)), h('div', { style: 'font-size:var(--fs-xs);color:var(--ink2);' }, L(x.b)))));
   g3.append(cExp);
@@ -180,28 +177,28 @@ function renderOptimizer(main){
   // ---- strategy comparison (all presets at current scenario) ----
   const cCmp = card(['StrategyComparisonTable — all presets at ' + L(OPT.scnLabel[scn]), '策略对比表 — 当前情景下全部预设'], [badge('calc'), badge('illus'), statusBadge(true)]);
   cCmp.append(h('div', { class: 'tbl-wrap' }, h('table', {},
-    h('thead', {}, h('tr', {}, h('th', {}, L(['Strategy', '策略'])), h('th', { class: 'num' }, L(['Net RCM', '净RCM'])), h('th', { class: 'num' }, L(['Energy', '现货'])), h('th', { class: 'num' }, 'FCESS'), h('th', { class: 'num' }, L(['Total net', '总净收入'])), h('th', { class: 'num' }, L(['Cycles', '循环'])), h('th', { class: 'num' }, L(['Refund %', '退款%'])), h('th', { class: 'num' }, L(['P95 rev', 'P95收入'])), h('th', { class: 'num' }, L(['Min DSCR', '最低DSCR'])), h('th', { class: 'num' }, L(['Lev IRR', '杠杆IRR'])), h('th', { class: 'num' }, L(['Payback', '回收期'])))),
+    h('thead', {}, h('tr', {}, h('th', {}, L(['Strategy', '策略'])), h('th', { class: 'num' }, L(['Net RCM', '净RCM'])), h('th', { class: 'num' }, L(['Energy', '现货'])), h('th', { class: 'num' }, 'FCESS'), h('th', { class: 'num' }, L(['Total net', '总净收入'])), h('th', { class: 'num' }, L(['Cycles', '循环'])), h('th', { class: 'num' }, L(['Refund %', '退款%'])), h('th', { class: 'num' }, L(['Min DSCR', '最低DSCR'])), h('th', { class: 'num' }, L(['Lev IRR', '杠杆IRR'])), h('th', { class: 'num' }, L(['Payback', '回收期'])))),
     h('tbody', {}, OPT.stratOrder.map(k => {
       const mm = optimizerModel(inp, scn, k), on = k === strat;
       const tr = h('tr', {},
         h('td', {}, h('b', {}, L(OPT.strat[k].n) + (on ? ' ★' : ''))),
         h('td', { class: 'num' }, fmtAM(mm.netRcm)), h('td', { class: 'num' }, fmtAM(mm.energyNet)), h('td', { class: 'num' }, fmtAM(mm.fcessNet)),
         h('td', { class: 'num' }, fmtAM(mm.totalNet)), h('td', { class: 'num' }, fmtN(mm.cycles)), h('td', { class: 'num' }, fmtN(mm.refundPct) + '%'),
-        h('td', { class: 'num' }, fmtAM(mm.p95Rev)), h('td', { class: 'num' }, fmtX(mm.minDSCR)), h('td', { class: 'num' }, fmtIRR(mm.levIRR)), h('td', { class: 'num' }, mm.payback == null ? '—' : mm.payback + 'y'));
+        h('td', { class: 'num' }, fmtX(mm.minDSCR)), h('td', { class: 'num' }, fmtIRR(mm.levIRR)), h('td', { class: 'num' }, mm.payback == null ? '—' : mm.payback + 'y'));
       if (on) tr.style.background = 'var(--accent-bg)';
       return tr;
     })))));
   cCmp.append(h('div', { class: 'cap' }, L(['Strategy changes the Energy / FCESS allocation and refund exposure while the selected RCP is held constant (spec §11.4 / §15.2 test 7). ★ = active strategy.',
     '在所选RCP不变的情况下，策略改变现货/FCESS分配与退款敞口（规范§11.4/§15.2检验7）。★ = 当前策略。'])));
-  cCmp.append(why(['Compare the Min DSCR and P95 revenue columns rather than the Total net column. The strategies that maximise expected revenue also raise cycles, refund exposure and volatility — so the highest-total strategy is frequently not the highest-DSCR one, and it is DSCR that determines how much debt the asset can carry and therefore the equity return. Choose the strategy that maximises debt capacity at an acceptable P95, then treat any upside above that as a genuine option rather than as budgeted revenue.',
-    '应比较"最低DSCR"与"P95收入"两列，而非"总净收入"列。使期望收入最大化的策略同时提高循环次数、退款敞口与波动性 — 因此总收入最高的策略往往并非DSCR最高者，而DSCR才决定资产可承载的债务规模、进而决定股权回报。应选择在可接受P95下使债务承载能力最大化的策略，并将其之上的任何上行视为真正的期权，而非已列入预算的收入。'],
-    ['Maximise debt capacity, not revenue', '最大化债务承载而非收入']));
+  cCmp.append(why(['Extra trading can increase cycling and leave less charge for the obligation window. Compare net income with debt service and check operating limits before choosing a mandate.',
+    '增加交易可能加快电池损耗，也可能挤占履约时段所需的电量。选择调度策略前，应核对净收入能否覆盖本息，并把运行限制写进合同。'],
+    ['Check the dispatch mandate', '核实调度授权']));
   cCmp.style.marginTop = '14px';
   main.append(cCmp);
 
-  // ---- RCM scenario sensitivity (Low/Base/High at current strategy) ----
+  // ---- RCM scenario sensitivity (Base/High at current strategy) ----
   const cSen = card(['RCM scenario sensitivity — returns at ' + L(m.st.n), 'RCM情景敏感性 — 当前策略下的回报'], [badge('calc'), badge('illus'), statusBadge(true)]);
-  const scns = ['LOW', 'BASE', 'HIGH'], mm = { LOW: optimizerModel(inp, 'LOW', strat), BASE: optimizerModel(inp, 'BASE', strat), HIGH: optimizerModel(inp, 'HIGH', strat) };
+  const scns = ['BASE', 'HIGH'], mm = { BASE: optimizerModel(inp, 'BASE', strat), HIGH: optimizerModel(inp, 'HIGH', strat) };
   const senRows = [
     [['Expected Peak RCP (% of BRCP)', '预期峰值RCP（占BRCP%）'], s => fmtN(mm[s].sc.rcpFactor * 100) + '%'],
     [['Peak Capacity Credits (MW)', '峰值容量信用(MW)'], s => fmtN(mm[s].ccMW)],
@@ -216,14 +213,14 @@ function renderOptimizer(main){
     [['Payback (yr)', '回收期（年）'], s => mm[s].payback == null ? '—' : String(mm[s].payback)],
   ];
   cSen.append(h('div', { class: 'tbl-wrap' }, h('table', {},
-    h('thead', {}, h('tr', {}, h('th', {}, L(['Output', '输出'])), h('th', { class: 'num' }, L(['RCM Low', 'RCM低'])), h('th', { class: 'num' }, L(['RCM Base', 'RCM基准'])), h('th', { class: 'num' }, L(['RCM High', 'RCM高'])))),
+    h('thead', {}, h('tr', {}, h('th', {}, L(['Output', '输出'])), h('th', { class: 'num' }, L(['RCM Base', 'RCM基准'])), h('th', { class: 'num' }, L(['RCM High', 'RCM高'])))),
     h('tbody', {}, senRows.map(r => h('tr', {}, h('td', {}, L(r[0])),
       ...scns.map(s => { const td = h('td', { class: 'num' }, r[1](s)); if (s === scn) td.style.fontWeight = '650'; return td; })))))));
   cSen.append(h('div', { class: 'cap' }, L(['Changing the RCM scenario recomputes all project returns and the strategy explanation (spec §11.3 / §15.2 test 6). The current scenario column is bold.',
     '切换RCM情景会重算全部项目回报及策略解读（规范§11.3/§15.2检验6）。当前情景列以粗体标示。'])));
-  cSen.append(why(['This is the single most decision-relevant table in the Lab: the spread between the RCM Low and RCM High columns is, in effect, the value of the capacity mechanism to this project. If the Low column fails DSCR, the project is a bet on the administered price rather than an infrastructure investment — and the answer is either a fixed-price election, a contracted floor, less debt, or not proceeding. Test the Low column before quoting the Base column to anyone.',
-    '这是投资测算中与决策最相关的一张表：RCM低情景与高情景两列之间的差额，实质上就是容量机制对本项目的价值。若"低"列无法通过DSCR，则该项目是对行政价格的押注而非基础设施投资 — 对策是选择固定价格、取得合同保底、降低债务比例，或不予推进。在向任何人引用"基准"列之前，应先检验"低"列。'],
-    ['If Low fails DSCR, it is a bet', '若低情景不过DSCR即为押注']));
+  cSen.append(why(['A higher market price only benefits the owner on eligible, exposed capacity. Match the credited MW, price election and remaining term to the repayment schedule.',
+    '只有具备资格且保留浮动价格敞口的容量才能受益于涨价。核对获配容量、定价选择和剩余期限，再与还款计划逐期匹配。'],
+    ['Which payment can support debt?', '哪一笔收入可用于偿债？']));
   cSen.style.marginTop = '14px';
   main.append(cSen);
 

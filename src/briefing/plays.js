@@ -22,7 +22,6 @@
    --------------------------------------------------------------------------- */
 
 import { runCase, runBaseCase } from '../comparison/engine.js';
-import { runScenarioSet } from '../comparison/refinement.js';
 import { supportedStrategies, baseStrategy } from '../comparison/strategies.js';
 import { sweepDesign, fitOf, marketAt } from '../comparison/designFit.js';
 import { ARCHETYPE_IDS, VERDICT_IDS } from '../governance/investability.js';
@@ -89,10 +88,6 @@ export function designEconomics(market, design, route, hours, { grantPct } = {})
   const weakInputs = Object.entries(point?.inputs || {})
     .filter(([, input]) => input && WEAK_INPUT_BASIS.includes(input.basis))
     .map(([line, input]) => ({ line, basis: input.basis }));
-  /* The owner's bear and bull cases on the same design: every range the market
-     declares set to its worse or better end (comparison/refinement.js). */
-  const set = !run ? null : runScenarioSet(variant, route, BRIEFING_EXIT_YEAR, runOptions);
-  const ends = (c) => (c?.result && !c.result.na ? { hold: round(finite(c.result.irrHold), 4), exit: round(finite(c.result.irrExit), 4) } : null);
   return {
     priced: Boolean(point?.priced),
     eligible: point ? point.eligible !== false : false,
@@ -107,7 +102,6 @@ export function designEconomics(market, design, route, hours, { grantPct } = {})
     securedYears: finite(run?.securedYears),
     valuationRates: run?.valuationRates || null,
     runOptions,
-    range: set ? { bear: ends(set.bear), bull: ends(set.bull) } : null,
     weakInputs,
     merchantLine: line ? { marker: line.marker, coverage: round(line.coverage, 3), share: round(finite(share), 3) } : null,
   };

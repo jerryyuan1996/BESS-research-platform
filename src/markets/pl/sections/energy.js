@@ -42,19 +42,18 @@ SEC_B.energy = function (){
     ] },
 
     { t:'card', title:['Captured spread by COD year — the contracted cohort arrives','按投运年度的捕获价差 — 已签约批次到场'], badges:['forecast','illus'], live:true, blocks:[
-      { t:'band', cfg:{ dataset: M, xs: Object.keys(M.codCases), yfmt: v => fmtC(v), h: 260,
-        low: Object.values(M.codCases).map(c => c.low),
-        base: Object.values(M.codCases).map(c => c.central),
-        high: Object.values(M.codCases).map(c => c.high) } },
+      { t:'line', cfg:{ dataset: M, xs: Object.keys(M.codCases), yfmt: v => fmtC(v), h: 260,
+        series: [{ name: ['Central spread', '基准价差'], color: 'var(--s1)',
+        vals: Object.values(M.codCases).map(c => c.central) } ] } },
       { t:'cmp', items:[
         { h:['Captured spread at COD ' + cod,'投运年' + cod + '的捕获价差'], v:fmtC(cc.central) + '/MWh',
-          s:['low ' + fmtC(cc.low) + ' · high ' + fmtC(cc.high) + ' — the case spread is the real risk','低' + fmtC(cc.low) + ' · 高' + fmtC(cc.high) + ' — 情景间差距才是真实风险'] },
+          s:['Central path by start year', '按投运年列示基准值'] },
         { h:['Contracted storage already awarded','已中标的签约储能'], v:fmt1(O.cmAwardedBessGW) + ' GW',
           s:['this cohort is contracted to connect regardless of what the spread does','无论价差如何变化，该批次均已签约并网'] },
       ] },
-      { t:'why', text:['The Polish saturation risk is unusually predictable because the competing capacity is already contracted: ' + fmt1(O.cmAwardedBessGW) + ' GW of storage holds capacity agreements that oblige it to connect. Unlike a merchant pipeline that may or may not arrive, this cohort has a contractual reason to be built. Model the central-to-high range rather than the central case alone, and remember that your own capacity contract is the hedge against exactly this — which is the argument for entering the auction rather than staying merchant.',
-        '波兰的饱和风险异常可预测，因为竞争性容量已经签约：' + fmt1(O.cmAwardedBessGW) + 'GW储能持有容量协议，负有并网义务。与可能到场也可能不到场的市场化管线不同，该批次有合同上的建设理由。应对中性至高情景区间建模，而非仅取中性情景；并须记住你自身的容量合同正是对此的对冲 — 这也是应参与拍卖而非停留于市场化的理由。'],
-        sig:['Competitors are contracted to arrive','竞争者已签约必将到场'] },
+      { t:'why', text:['A capacity award gives competitors a reason to build. Verify actual connection milestones and reserve enough energy to meet your own delivery obligations before estimating trading income.',
+        '容量授标为竞争项目提供了建设动机。先核对实际接网进度，预留本项目履约所需的电量，再估算交易收入。'],
+        sig:['Separate awards from delivery','区分授标与实际投运'] },
     ] },
   ] };
 };

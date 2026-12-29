@@ -82,7 +82,7 @@ test('Italy selection reprices the complete play and attributes exactly the same
     for(const c of l.contributions) assert.ok(Math.abs(c.loanPerMW/c.capacityPerMW-l.loanPerMW/l.capacityPerMW)<1e-12);
     assert.equal(selected.econ.hold,selected.investment.holdIRR);
     assert.equal(selected.econ.levered,selected.investment.leveredIRR);
-    assert.equal(selected.investment.bearHoldIRR==null,false);
+    assert.ok(!Object.hasOwn(selected.investment,'bearHoldIRR'));
   }
   assert.equal(cap.investment.leverage.capBinds,true);
   assert.equal(macse.investment.leverage.capBinds,false);

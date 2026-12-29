@@ -118,9 +118,8 @@ function optimizerModel(inp, scn, strat){
     unlevIRR: irrOf(cfs), levIRR: irrOf(lev), npv: npvOf(inp.disc / 100, cfs),
     minDSCR: dscrs.length ? Math.min(...dscrs) : null,
     avgDSCR: dscrs.length ? dscrs.reduce((a, b) => a + b, 0) / dscrs.length : null,
-    p95Rev: ebitda1 * (1 - vol), vol,
+    vol,
     socCoverHours: inp.hours * (st.socBuf / 100),
-    shortP50: +(refundPct * 0.5).toFixed(1), shortP95: +(refundPct * 1.5).toFixed(1),
     rcmShadowPerMWh: netRcm / oblHoursYr / inp.mw * sc.shadow, payback,
   };
 }
@@ -159,8 +158,8 @@ function optExplanation(scn, strat, m, inp){
       '在Peak ESR义务时段（' + OPT.oblStart + ':30–' + OPT.oblEnd + ':30 AWST）内，优化商保持约' + fmtN(m.st.socBuf) + '%的SOC缓冲，并使SOC高于RCM最低保障电量。'] },
     { h: ['3 · Merchant allocation', '3 · 市场化分配'], b: prefEF },
     { h: ['4 · Risk', '4 · 风险'], b: [
-      'Expected Capacity Cost Refund is ' + fmtN(m.refundPct) + '% of gross RCM (' + fmtAM(m.refund) + '); charge-shortfall probability P50/P95 ≈ ' + m.shortP50 + '% / ' + m.shortP95 + '%. Revenue volatility class: ' + (m.vol >= 1.3 ? 'high' : m.vol >= 0.9 ? 'medium' : 'low') + '.',
-      '预期容量成本退款为毛RCM的' + fmtN(m.refundPct) + '%（' + fmtAM(m.refund) + '）；充电不足概率P50/P95≈' + m.shortP50 + '% / ' + m.shortP95 + '%。收益波动等级：' + (m.vol >= 1.3 ? '高' : m.vol >= 0.9 ? '中' : '低') + '。'] },
+      'Keep enough charge available in the delivery window. A refund may fall due before an operator reimburses the owner.',
+      '履约窗口内需要留足电量。资产方可能先支付退款，之后才能向运营商追偿。'] },
     { h: ['5 · Investment impact', '5 · 投资影响'], b: [
       'Total net operating revenue ' + fmtAM(m.totalNet) + '/yr; levered IRR ' + fmtIRR(m.levIRR) + ', min DSCR ' + fmtX(m.minDSCR) + ', payback ' + (m.payback == null ? '—' : m.payback + ' yr') + '. Dominant value source: ' + L(dom) + '.',
       '总净运营收入约' + fmtAM(m.totalNet) + '/年；杠杆IRR ' + fmtIRR(m.levIRR) + '，最低DSCR ' + fmtX(m.minDSCR) + '，回收期' + (m.payback == null ? '—' : m.payback + '年') + '。主导价值来源：' + L(dom) + '。'] },

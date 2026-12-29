@@ -1,7 +1,7 @@
-import { referenceInputs } from './reference.js';
+import { publicReferenceInputs } from './reference.js';
 import { acquisitionHeadroom, valueAcquisition, returnAtAcquisitionPrice } from './valuation.js';
 
-const pick=(m,stage,u,key)=>referenceInputs(m,stage,u).find(c=>c.key===key)?.input;
+const pick=(m,stage,u,key)=>publicReferenceInputs(m,stage,u).find(c=>c.key===key)?.input;
 function threshold(f,low,high,increasing){
   let fl=f(low),fh=f(high);
   if(fl==null||fh==null||!Number.isFinite(fl)||!Number.isFinite(fh))return null;
@@ -14,7 +14,7 @@ function threshold(f,low,high,increasing){
 
 /** Conditional, one-input-at-a-time reverse underwriting. Never changes the
  * project's existing model or promises that an offtaker will offer the terms. */
-export function workableTerms(market,stage,investor,overrides={},caseKey='base'){
+export function workableTerms(market,stage,investor,overrides={},caseKey='base',{ includeDelayStudy = true }={}){
   const input=pick(market,stage,overrides,caseKey);
   if(!input)return null;
   const solved=valueAcquisition(input,investor);
@@ -32,7 +32,7 @@ export function workableTerms(market,stage,investor,overrides={},caseKey='base')
   if(overrides.contractIncomePerMW>0){for(let years=1;years<=25;years++){const gap=check({...contract,contractTenorYears:years,contractIncomePerMW:overrides.contractIncomePerMW});if(gap!=null&&gap>=0){minimumContractYears=years;break;}}}
   const maxBuild=stage==='operating'?null:threshold(x=>check({remainingBuildPerMW:x,unfixedConstructionPerMW:0}),0,Math.max(scale*100,100000000),false);
   const cod=input.scenarios.find(s=>s.operates).codYears*12;
-  const delays=stage==='operating'?[]:[6,12].map(months=>{
+  const delays=!includeDelayStudy||stage==='operating'?[]:[6,12].map(months=>{
     const c=at({monthsToOperation:cod+months}),v=valueAcquisition(c,investor);
     return {months,pricePerMW:v.pricePerMW??0,atPrice:returnAtAcquisitionPrice(c,investor,price,{route:overrides.returnRoute})};
   });

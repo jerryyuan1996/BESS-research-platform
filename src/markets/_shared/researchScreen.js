@@ -80,8 +80,10 @@ export function screenCase(review, inputs = screenInputs(review)) {
 	};
 }
 
-export function sensitivities(review, inputs) {
+export function sensitivities(review, inputs, { includeStress = true } = {}) {
 	const delta = Math.abs(inputs.price) * 0.25;
-	return [inputs.price - delta, inputs.price, inputs.price + delta].map(price =>
+	const prices = [inputs.price, inputs.price + delta];
+	if (includeStress) prices.unshift(inputs.price - delta);
+	return prices.map(price =>
 		({ price, ...screenCase(review, { ...inputs, price }) }));
 }

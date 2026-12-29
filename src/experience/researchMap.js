@@ -212,7 +212,7 @@ const GB = {
 		'What can go wrong': ['downside', 'revenue-drivers:award'],
 	},
 	energy: {
-		'Buildout paths': ['downside'],
+		'Expected buildout and revenue': ['downside'],
 	},
 	services: {
 		'Auctioned service suite': ['revenue-drivers:ancillary', 'mechanism'],

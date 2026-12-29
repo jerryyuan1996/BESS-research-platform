@@ -60,9 +60,9 @@ export function renderDeskPage(app){
   const b = { ...DESK, queue: DESK.queue.filter(q => !q.archetype || q.archetype === 'infraFund') };
   const main = resourcePage(app, {
     page: 'desk', className: 'desk',
-    kicker: ['Fund review · '+b.builtAt.slice(0,10),'基金复核 · '+b.builtAt.slice(0,10)],
-    sub: [`${b.queue.length} items to check. Only the analyst can change the fund’s decision.`,
-      `共 ${b.queue.length} 项待核对。数据更新只会触发提醒，基金判断由分析师确认。`],
+    kicker: ['Investment review · '+b.builtAt.slice(0,10),'投资复核 · '+b.builtAt.slice(0,10)],
+    sub: [`${b.queue.length} checks, including deadlines across investor types. One market may appear more than once. Only the analyst can change the fund’s decision.`,
+      `共 ${b.queue.length} 项待核对，含不同投资者的复核期限。同一市场可能有多项提醒，基金判断由分析师确认。`],
   });
   const groups = QUEUE_ORDER.map(kind=>[kind,b.queue.filter(q=>q.kind===kind)]).filter(([,items])=>items.length);
   if(groups.length) main.append(h('nav',{class:'desk-index','aria-label':L(['Review tasks','复核任务'])},

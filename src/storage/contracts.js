@@ -1,6 +1,6 @@
 import { guide, localChecks } from './contractGuide.js';
 import { casesFor, disclosures } from './disclosures.js';
-import { scenarios, settle, terms, readInputs, shareInputs, readHedge, shareHedge, exampleHedge } from './settlement.js';
+import { statements, settle, terms, readInputs, shareInputs, readHedge, shareHedge, exampleHedge } from './settlement.js';
 import { drawPayoff, format, signed, valueAt } from './payoffChart.js';
 import { mandates } from './localMandates.js';
 import { selection, updateLocation } from './navigation.js';
@@ -14,18 +14,10 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 	let desk, cases, entries, zh, preset;
 	const firstLink = selection.tab === 'contracts' && selection.contract;
 	const initial = readInputs(selection.inputs);
-	const netLabel = () => t('实站交易净值', 'Site trading value');
 	const field = () => (variable() ? (guaranteed() ? 'index' : model.mode) : 'net');
-	const axis = () => variable() || netLabel();
-	const labels = () => [
-		t('基准', 'Base'),
-		t('价差收窄', 'Weak market'),
-		t('错过高价', 'Missed spike'),
-		t('跑赢市场', 'Outperform'),
-		t('交易亏损', 'Trading loss'),
-		t('市场走强', 'Strong market'),
-	];
-	const ordered = [4, 1, 0, 5, 2, 3];
+	const ordered = Object.keys(statements).map(Number);
+	const labels = () => ({0:t('基准','Base'),3:t('跑赢市场','Outperform'),5:t('市场走强','Strong market')});
+	const matchStatement = (values) => ordered.find(i => Object.entries(statements[i]).every(([key,n]) => values?.[key] === n));
 	const link = (label, url) =>
 		`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${ic('up', 14)}</a>`;
 	const deskName = (d) => esc(L(d.name));
@@ -89,7 +81,7 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 		window.scrollTo({ top: 0, behavior: 'instant' });
 	}
 	function slider(key, label) {
-		const share = key === 'coverage', min = key === 'floor' ? 5 : share || key==='capacity' ? 0 : -30, max = key==='capacity'?30:share||key==='floor'?100:120;
+		const min = key === 'floor' ? 5 : 0, max = key==='capacity'?30:100;
 		return `<label class="contract-input"><span>${label}</span><b data-read="${key}"></b>
 			<input type="range" min="${min}" max="${max}" step="5"
 				aria-label="${label}" data-field="${key}"></label>`;
@@ -109,20 +101,21 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 			model.hedge = (fromLink && firstLink === 'guarantee' && readHedge(selection.hedge)) || {...exampleHedge};
 			model.mode = fromLink ? firstLink : cases[0]?.mode;
 			model.coverage = fromLink && initial ? initial.coverage : 100;
-			model.values = fromLink && initial ? initial.values : { ...scenarios[0] };
+			model.values = statements[fromLink ? matchStatement(initial?.values) ?? 0 : 0];
 		}
 		if (requested && cases.some((c) => c.mode === requested)) model.mode = requested;
 		entries = guide(t, desk.id);
 		root.innerHTML = `<div class="contract-head"><div>
 				<h2 id="contract-title">${t('合同如何改变业主收益？', 'How does a contract change owner returns?')}</h2>
-				<p>${t('只列当地已披露的合同。图表用假设点数演算，条款与金额均为教学假设，不进入项目估值。', 'Only documented local contracts are shown. Simulated terms and cash points are independent of quotes and project valuations.')}</p>
+				<p>${t('这里只演算已收录的部分当地合同。图表用假设点数，条款与金额均为教学假设，不进入项目估值。', 'This simulator covers selected local contracts. Simulated terms and points are teaching assumptions, separate from project valuations.')}
+				${link(t('查看本市场的承购案例与融资核验', 'Review local offtake and lender checks'), '/markets/' + desk.slug + '?lang=' + (zh ? 'zh' : 'en') + '#revenue-offtake')}</p>
 			</div>${picker()}</div>`;
 		if (!cases.length) {
 			root.insertAdjacentHTML(
 				'beforeend',
 				`<div class="case-gap">
-				<h3>${deskName(desk)} · ${t('暂无已核实的本地合同案例', 'No verified local contract in this guide')}</h3>
-				<p>${t('现有资料不足以判断当地可签条款。以下市场规则仅用于核实调度边界。', 'Local contract terms remain unverified. The market rules below describe operational constraints only.')}</p>
+				<h3>${deskName(desk)} · ${t('本模拟器暂无已核实的本地合同示例', 'No verified local contract in this guide')}</h3>
+				<p>${t('请从上方链接查阅当地案例及其适用范围。以下市场规则仅用于核实调度边界。', 'See the link above for local examples and their scope. The market rules below describe operational constraints only.')}</p>
 				${localContext()}
 				<button data-index>${t('切换至有公开案例的市场', 'Browse markets with public deals')} ${ic('right')}</button></div>`,
 			);
@@ -144,7 +137,7 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 		<div id="guarantee-case" hidden></div>
 		<div class="contract-work">
 			<div class="contract-plot">
-				<div class="plot-title"><h3>${t('业主收益曲线', 'Owner payoff')}</h3><span>${t('同期同容量 · 单位为点', 'Same period & capacity · points')}</span></div>
+				<div class="plot-title"><h3>${t('覆盖比例与业主所得', 'Coverage and owner receipts')}</h3><span>${t('同期同容量 · 单位为点', 'Same period & capacity · points')}</span></div>
 				<div class="plot-keys">
 					<span class="pay-line" id="selected-line"></span><span class="site-line">${t('全自营', 'Unhedged')}</span>
 					<span class="gain-key">${t('增收', 'Gain')}</span><span class="loss-key">${t('少收', 'Foregone income')}</span>
@@ -162,22 +155,22 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 				<div class="contract-presets" role="group" aria-label="${t('市场情景', 'Market scenarios')}">
 					${ordered.map((i) => `<button data-preset="${i}">${labels()[i]}</button>`).join('')}
 				</div>
-				${slider('net', netLabel())}
-				<div id="floating-control"></div><div id="hedge-controls" hidden></div>
+				<p class="contract-statement" id="statement"></p>
+				<div id="hedge-controls" hidden></div>
 				${slider('coverage', t('合同覆盖比例', 'Contracted share'))}
 				<div class="math-block"><strong id="contract-formula"></strong><p id="contract-math"></p></div>
 			</div>
 		</div>
 		<div class="contract-study">
 			<div id="contract-info"></div>
-			<div class="contract-comparison"><h3>${t('六种情景下的现金分配', 'Cash flows across six scenarios')}</h3>
+			<div class="contract-comparison"><h3>${t('示例结算单的现金分配', 'Illustrative settlements')}</h3>
 				<div id="comparison"></div><p id="comparison-note"></p></div>
 		</div>
 		${localContext()}
 		<details class="contract-method"><summary>${t('计算口径与履约假设', 'Settlement and performance assumptions')}</summary>
 			<p>${t('1 点代表相同容量和期间的一份假设金额。实站交易净值已扣购电和直接交易成本，未扣合同结算、运维、衰减、担保和税费。所有方案假设实站交易结果一致、双方完全履约。', 'One point is a hypothetical cash unit on equal capacity and period. Site value is net of energy purchases and trading costs, before contract settlement, operations, wear, credit support and taxes. Physical results are identical across alternatives. Both sides perform in full.')}</p>
 			<p>${t('覆盖比例按比例分摊整站金额。未覆盖部分由业主自营，签约部分按所选合同结算。业主所得与对手方损益之和等于实站净值，三方演示另计一次容量收入。包租买方保留相应交易净值并付费，已经转让的收益不能重复计收。', 'The contracted share scales full-site amounts. The owner trades the rest. Owner and counterparty sum to site trading value plus any capacity cash in the three-party example. Under physical tolling the buyer keeps the covered trading result and pays the fee. Count transferred revenue only once.')}</p>
-			<p>${t('金融结算的参考值折算为同期同容量点数。切换情景会同时重置实站净值和各参考值，并保留覆盖比例。情景没有概率权重，不能据此推算预期收益。', 'Financial references use the same cash basis. Presets reset site and reference values while keeping coverage. Scenarios have no probability weights and do not estimate expected returns.')}</p>
+			<p>${t('示例只比较给定成交结果下的合同分账，不估算预期回报。拖动图表可比较不同覆盖比例。实站交易可能亏损，付款也可能延迟或被扣减。','These examples compare contractual allocations on a given statement. Drag the chart to change coverage. Actual trading can lose money and payments may be late or reduced.')}</p>
 		</details>`,
 		);
 		select();
@@ -194,19 +187,18 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 			<div>
 			<h3>07 · Jodłowa · 100 MW / 410 MWh</h3>
 			<div class="guarantee-parties"><span>BKW · ${t('保底','Guarantee')}</span> → <b>OX2 · ${t('业主','Owner')}</b> ← <span>Capalo AI · ${t('交易','Trading')}</span></div>
-			<p>${t('预计 2028 年投运，届时七年保底生效。结算基准、保底金额、费用与容量费处理未披露。以下两项假设同时控制波兰案例与下方独立点数演示。','The seven-year floor starts at commissioning, planned for 2028. The settlement reference, strike, fees and capacity treatment are undisclosed. These two assumptions apply to this case and the separate points exercise below.')}</p>
+			<p>${t('预计 2028 年投运，届时七年保底生效。结算基准、保底金额、费用与容量费处理未披露。切换假设，比较风险归属。下方点数示例与项目条款分开。','The seven-year floor starts at commissioning, planned for 2028. The settlement reference, strike, fees and capacity treatment are undisclosed. Compare possible allocations of risk. The points exercise below is separate from the project terms.')}</p>
 			<div class="guarantee-switches">
 			${pair('basis', t('保底结算基准','Floor reference'),[['actual',t('实际收入','Actual revenue')],['indexed',t('市场指数','Market index')]])}
 			${pair('additive',t('容量收入','Capacity payments'),[['inside',t('计入保底','Inside floor')],['additive',t('额外叠加','Additive')]])}
 			</div>
 			</div>
 			<div class="guarantee-example">
-			<strong>${t('年度示例 · 百万兹罗提 · 全额覆盖','Illustrative year · PLN m · 100% covered')}</strong>
-			<label>${t('结算情景','Settlement example')} <select id="hedge-example">
-				<option value="25">${t('重叠期 · 指数 25','Overlap · index 25')}</option>
-				<option value="36">${t('错过高价 · 指数 36','Missed spike · index 36')}</option>
-				<option value="before">${t('容量合同起始前 · 指数 25','Before capacity starts · index 25')}</option>
-				<option value="after">${t('保底到期后 · 指数 25','After floor expiry · index 25')}</option>
+			<strong>${t('业主还承担什么？','What stays with the owner?')}</strong>
+			<label>${t('合同阶段','Contract phase')} <select id="hedge-example">
+				<option value="25">${t('保底与容量合同重叠期','Both contracts active')}</option>
+				<option value="before">${t('容量合同起始前','Before capacity starts')}</option>
+				<option value="after">${t('保底到期后','After floor expiry')}</option>
 			</select></label>
 			<div id="hedge-result" role="status"></div>
 			</div></div>
@@ -227,34 +219,31 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 			b.setAttribute('aria-pressed',String(b.dataset.choice===v));
 		});
 		const scenario=find('#hedge-example').value;
-		const net=20, index=scenario==='36'?36:25, capacity=scenario==='before'?0:28332*264.9/1e6;
-		const {owner,change}=settle('guarantee',{net,index},100,{...hedge,floor:30,capacity,active:scenario!=='after'});
-		const parts=[net,capacity,change].map(n=>`<i style="width:${100*n/37.5051468}%"></i>`).join('');
-		find('#hedge-result').innerHTML=`<p>${t('假设保底 30 · 实际交易 20','Assumed floor 30 · Actual trading 20')}</p>
-			<b>${t('业主所得','Owner receipts')} · ${owner.toFixed(3)}</b>
-			<div class="hedge-bar" aria-hidden="true">${parts}</div>
-			<p>${t('交易 20 + 容量费','Trading 20 + capacity')} ${capacity.toFixed(3)} + ${t('补差','top-up')} ${change.toFixed(3)}</p>
-			<p>${scenario==='after'?t('七年保底已到期，容量合同仍在履行。','The seven-year floor has expired. The capacity award continues.'):
-			hedge.basis==='indexed'?t('按市场指数补差。交易不及指数的损失仍由业主承担。','The index sets the top-up. The owner retains the risk of underperforming it.'):
-			hedge.additive?t('先按交易净值补差，再加一次容量费。','Capacity is paid on top of the protected trading receipts.'):t('容量费抵减保底缺口，只计入现金一次。','Capacity reduces the shortfall and enters cash once.')}</p>`;
+		const period = scenario==='after'
+			? t('保底已到期。容量合同仍在履行，交易收入由业主承担波动。','The floor has expired. The capacity award continues, but the owner carries the trading risk.')
+			: scenario==='before'
+				? t('容量付款未开始。先核对保底生效日、首次补差日和履约条件。','Capacity payments have yet to start. Verify the guarantee start date, the first top-up date and performance conditions.')
+				: hedge.additive
+					? t('假设容量款单独支付。核对合同是否允许另收，并且只计一次。','Capacity is assumed to be paid separately. Verify that the contract allows this and count it only once.')
+					: t('假设容量款计入保底。它可能减少补差，不能再全额叠加。','Capacity is assumed to count towards the floor. It may reduce the top-up, so avoid counting it twice.');
+		const basis = hedge.basis==='indexed'
+			? t('以指数为准时，实站错过高价的损失可能留给业主。','With an index, the owner can still lose out when the site misses a peak.')
+			: t('以实站为准时，先确认哪些收入合格、哪些停机扣款不受保护。','With actual receipts, verify eligible revenue and exclusions for outages.');
+		find('#hedge-result').textContent = scenario==='after' ? period : period+' '+basis;
 	}
-	function floatingControl(){
-		find('#floating-control').innerHTML=variable()?slider(field(),variable()):'';
-		find('#x-label').textContent=axis()+' →';
-	}
-
 	function select() {
 		const mode = model.mode,
 			entry = entries[mode],
 			deal = cases.find((c) => c.mode === mode);
 		root.querySelectorAll('[data-contract]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.contract === mode));
 		buildGuarantee();
-		floatingControl();
+		find('#x-label').textContent=t('合同覆盖比例 →', 'Contracted share →');
 		find('#selected-line').textContent = entry.name;
 		find('#contract-info').innerHTML = `<div class="deal-source">
 			<div><small>${t('公开案例', 'Published deal')} · ${deskName(desk)} · ${deal.year}</small>
 			${link(t('原始公告', 'Source release'), deal.url)}</div>
 			<h3>${esc(deal.parties)}</h3><p>${esc(L(deal.fact))}</p></div>
+			${deal.termSource ? link(t('保底期限依据 · Clyde & Co', 'Guarantee term · Clyde & Co'), deal.termSource) : ''}
 			<h3>${entry.name} · ${t('收益与风险', 'Risk and reward')}</h3>
 			<p>${entry.how}</p><p>${entry.risk}</p>
 			<details><summary>${t('融资与执行风险', 'Bankability and execution')}</summary><p>${entry.bank}</p><p>${entry.outlook}</p></details>`;
@@ -273,7 +262,7 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 		];
 		const rows = ordered
 			.map((i) => {
-				const row = scenarios[i],
+				const row = statements[i],
 					{ owner, change, counterparty } = settle(mode, row, coverage, model.hedge);
 				return `<tr ${i === preset ? 'class="active"' : ''}>
 				<th scope="row">${labels()[i]}</th><td>${format(row.net + (guaranteed()?model.hedge.capacity:0))}</td>
@@ -302,7 +291,7 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 			equation=`${n} + ${h.capacity} + ${coverage}% × max(0, ${h.floor} − ${parens(ref)} − ${offset})`;
 			note=t(`补差 ${format(result.change)} 点。容量费只计入一次。其余合同按钮仅示交易收入。`,`Top-up ${format(result.change)} points. Count capacity once. Other contract buttons show trading only.`);
 			pivot=t('补差临界值','Top-up threshold')+' '+format(h.floor-offset);
-			caption=h.basis==='indexed'?t('固定实站交易收入，改变市场指数。指数越高，补差越少，最低为零。','The chart varies the index while holding site trading fixed. A higher index reduces the top-up to a minimum of zero.'):t('按实站交易收入补差，未覆盖部分由业主承担。','The guarantor covers eligible shortfalls on the covered share of actual trading.');
+			caption=h.basis==='indexed'?t('基准指数决定补差。实站收益可能偏离指数，差额风险仍由业主承担。','The index determines the top-up. The owner still bears any mismatch with the site.'):t('按实站交易收入补差，未覆盖部分由业主承担。','The guarantor covers eligible shortfalls on the covered share of actual trading.');
 		} else if (mode === 'toll') {
 			equation = coverage === 100 ? t('固定费', 'Fixed toll') : `${100 - coverage}% × ${parens(net)} + ${coverage}% × ${fixed}`;
 			note = t(
@@ -375,12 +364,14 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 	}
 	function plot() {
 		const el = find('#payoff');
-		if (el?.clientWidth) drawPayoff(el, model, axis(), t);
+		if (el?.clientWidth) drawPayoff(el, model, t);
 	}
 	new ResizeObserver(plot).observe(root);
 	function calculate() {
 		const { mode, values, coverage } = model;
-		preset = scenarios.findIndex((row) => Object.keys(row).every((k) => row[k] === values[k]));
+		preset = matchStatement(values);
+		const statement = t('实站交易净值 ', 'Site trading value ') + format(values.net);
+		find('#statement').textContent = variable() ? statement+' · '+variable()+' '+format(values[field()]) : statement;
 		for (const { mode: key } of cases) {
 			find(`[data-value="${key}"]`).textContent = format(settle(key, values, coverage, model.hedge).owner);
 		}
@@ -417,13 +408,13 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 		if (button.dataset.term) {
 			if (button.dataset.term==='basis') model.hedge.basis=button.dataset.choice;
 			else model.hedge.additive=button.dataset.choice==='additive';
-			floatingControl();
 			calculate();
 		} else if (button.dataset.contract) {
 			model.mode = button.dataset.contract;
 			select();
 		} else if (button.hasAttribute('data-preset')) {
-			model.values = { ...scenarios[+button.dataset.preset] };
+			if (!ordered.includes(+button.dataset.preset)) return;
+			model.values = statements[+button.dataset.preset];
 			calculate();
 		} else if (button.hasAttribute('data-index')) index();
 	});
@@ -432,13 +423,13 @@ export function contractDesk({ root, t, esc, L, ic, desks, dialog, setMarket }) 
 		if (!key) return;
 		if (key === 'coverage') model.coverage = +e.target.value;
 		else if(key==='floor'||key==='capacity') model.hedge[key]=+e.target.value;
-		else model.values[key] = +e.target.value;
+		else return;
 		calculate();
 	});
 	function scrub(el, e) {
 		const value = valueAt(el, e.clientX);
-		if (value === model.values[field()]) return;
-		model.values[field()] = value;
+		if (value === model.coverage) return;
+		model.coverage = value;
 		calculate();
 	}
 	root.addEventListener('pointerdown', (e) => {

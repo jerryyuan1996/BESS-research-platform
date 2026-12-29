@@ -170,7 +170,7 @@ test('a withheld record prints as an em dash and never as zero', () => {
 
 test('cardFigures is the enumerated panel, not a pasted summary', () => {
   const rows = cardRows(row, { CALLS, returnPct, marginText });
-  assert.deepEqual(rows.map(r => r.key), ['baseIrr', 'bearIrr', 'peakEquity', 'ceiling', 'operating']);
+  assert.deepEqual(rows.map(r => r.key), ['baseIrr', 'peakEquity', 'ceiling', 'operating']);
   const expected = rows.map(r => r.value[0] + (r.note ? ` (${r.note[0]})` : '')).join(' · ');
   assert.equal(values.cardFigures[0], expected);
   assert.ok(values.cardFigures[0].includes(pct(row.investment.holdIRR)));

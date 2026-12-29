@@ -128,14 +128,11 @@ export function researchModel(review, cite) {
 		inputs[key] = input;
 		return h('label', {}, h('span', {}, L(labels[key]), key === 'price' ? ' · ' + unit : ''), input);
 	}));
-	function useCase(overrides = {}) {
-		for (const [key, input] of Object.entries(inputs)) input.value = overrides[key] ?? initial[key];
+	function resetInputs() {
+		for (const [key, input] of Object.entries(inputs)) input.value = initial[key];
 		draw();
 	}
-	const reset = h('button', { type: 'button', class: 'ix-text-link', onclick: () => useCase() }, L(['Reset inputs', '恢复初始值']));
-	const checks = h('div', { class: 'review-tests' }, review.checks.map(check =>
-		h('button', { type: 'button', onclick: () => useCase(check.values) }, L(check.label))));
-
+	const reset = h('button', { type: 'button', class: 'ix-text-link', onclick: resetInputs }, L(['Reset inputs', '恢复初始值']));
 	function draw() {
 		const params = {};
 		for (const [key, field] of Object.entries(inputs)) {
@@ -149,8 +146,8 @@ export function researchModel(review, cite) {
 			params[key] = field.valueAsNumber;
 		}
 		schedule.hidden = false;
-		const scenarios = sensitivities(review, params);
-		const { annual, annualGap, requiredPrice, irr, npv } = scenarios[1];
+		const scenarios = sensitivities(review, params, { includeStress: false });
+		const { annual, annualGap, requiredPrice, irr, npv } = scenarios[0];
 		const first = annual[0];
 		const stat = (name, value) => h('div', {}, h('span', {}, L(name)), h('strong', {}, value));
 		output.replaceChildren(
@@ -166,8 +163,8 @@ export function researchModel(review, cite) {
 				: ['Operating cash flows have no positive present value at this target.', '按当前目标折现，运营现金流现值不为正，无法支撑正的初始投资。']),
 			table(['Price sensitivity', '价格敏感性'],
 				[['Scenario', '情景'], unit, ['Year 1 gross', '首年毛收入'], ['Year 1 net', '首年净现金流'], 'NPV', 'IRR'],
-				scenarios.map((s, i) => [[['Down 25%', '下调 25%'], ['Input', '当前输入'], ['Up 25%', '上调 25%']][i],
-					fmt(s.price, 2), fmt(s.annual[0].gross), fmt(s.annual[0].cash), fmt(s.npv), pct(s.irr)]), 1),
+				scenarios.map((s, i) => [[['Input', '当前输入'], ['Up 25%', '上调 25%']][i],
+					fmt(s.price, 2), fmt(s.annual[0].gross), fmt(s.annual[0].cash), fmt(s.npv), pct(s.irr)]), 0),
 			note(['The required price sets NPV to zero at the target return. The annual gap spreads the NPV shortfall over the operating life. A dash means no saleable volume or no unique IRR reported in the model range.',
 				'达标单价使目标回报率下的净现值为零。年缺口为净现值缺口折算的等额年金。无可售量或无法在模型范围内报告唯一 IRR 时显示横线。']));
 		cash.replaceChildren(table(['Annual cash flows', '逐年现金流'],
@@ -180,12 +177,12 @@ export function researchModel(review, cite) {
 		h('h2', {}, L(review.project)), h('p', {}, review.mw, ' MW / ', review.mwh, ' MWh · ', L(review.product)),
 		h('p', {}, L(review.basis)), refs([...new Set([...review.refs, ...review.checks.map(c => c.source)])], cite),
 		h('div', { class: 'review-tools' }, h('h3', {}, L(['Test assumptions', '情景参数'])), reset),
-		note(['Volume, return target, energy fade and variable cost share are assumptions. Each preset starts from the original case. Edits leave the draft view unchanged.',
-			'交易量、目标回报、衰减和变动费用率均为测试假设。下列情景均从初始值重新测算，调参不改变待审建议。']),
+		note(['Volume, return target, energy fade and variable cost share are assumptions. Edits only apply here. Reset to restore the original inputs.',
+			'交易量、目标回报、衰减和变动费用率均为测试假设。调参仅作用于本页，可恢复初始值。']),
 		!energy ? note(['The initial 6,132 hours assume awards for 70% of a year. Actual accepted hours and prices can move together.',
 			'初始 6,132 小时相当于全年 70% 时段中标。实际中标时长可能随价格变化。']) : null,
 		review.opex == null ? note(['Annual fixed cost starts at an illustrative 2% of initial investment.', '年固定费用暂按初始总投资的 2% 测试。']) : null,
-		checks, grid, output, schedule,
+		grid, output, schedule,
 		h('details', {}, h('summary', {}, L(['Method and exclusions', '计算方法与未计入项目'])),
 			h('p', {}, L(rules[review.kind])),
 			h('p', {}, L(energy

@@ -1,0 +1,223 @@
+.ot-panel,
+.ot-unpriced {
+	min-width: 0;
+	color: var(--ix-body);
+	padding: clamp(18px, 2vw, 30px);
+	border: 1px solid var(--ix-line);
+	border-radius: var(--r-md);
+	background: var(--ix-panel);
+	overflow-wrap: anywhere;
+}
+.market-revenue-research > .ot-panel {
+	/* Expanded native disclosures are order 1 in the revenue grid. */
+	order: 2;
+	margin-top: 8px;
+}
+.ot-panel .ot-meta,
+.ot-panel .ot-sources,
+.ot-panel .ot-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	align-items: center;
+}
+.ot-panel .ot-meta {
+	justify-content: space-between;
+	font-size: var(--fs-xs);
+	color: var(--ix-muted);
+}
+.ot-panel .ot-meta strong,
+.ot-panel h4 {
+	color: var(--ix-green);
+}
+.ot-panel h3 {
+	color: var(--ix-ink);
+	font-size: clamp(21px, 2.05vw, 30px);
+	font-weight: var(--fw-medium);
+	line-height: 1.32;
+	margin: 12px 0 16px;
+	text-wrap: balance;
+}
+.ot-panel h4,
+.ot-panel b {
+	font-size: var(--fs-md);
+	font-weight: var(--fw-medium);
+	margin: 0;
+}
+.ot-panel b,
+.ot-unpriced h2 {
+	color: var(--ix-ink);
+}
+.ot-panel p,
+.ot-unpriced p {
+	color: var(--ix-body);
+	line-height: 1.65;
+	font-size: var(--fs-sm);
+	margin: 6px 0 0;
+}
+.ot-panel a,
+.ot-panel summary,
+.ot-unpriced a {
+	font-size: var(--fs-sm);
+	color: var(--link);
+	line-height: 1.5;
+	cursor: pointer;
+	padding: 6px 0;
+}
+.ot-panel a,
+.ot-unpriced a {
+	display: inline-block;
+}
+.ot-panel :is(summary, a):hover,
+.ot-unpriced a:hover {
+	text-decoration: underline;
+}
+.ot-panel :is(summary, a, button):focus-visible,
+.ot-unpriced a:focus-visible {
+	outline: 2px solid var(--ix-green);
+	outline-offset: 3px;
+}
+.ot-panel .ot-sources a {
+	font-size: var(--fs-xs);
+}
+.ot-allocation,
+.ot-proof {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px 28px;
+	padding: 16px 0;
+	border-top: 1px solid var(--ix-line);
+}
+.ot-allocation {
+	margin-top: 8px;
+}
+.ot-allocation > div + div h4 {
+	color: var(--ix-gold);
+}
+.ot-tools {
+	border-top: 1px solid var(--ix-line);
+	padding: 7px 0;
+}
+.ot-tools details {
+	margin: 0;
+}
+.ot-tools details[open] {
+	padding-bottom: 12px;
+}
+.ot-tools details[open] summary {
+	font-weight: var(--fw-medium);
+}
+.ot-tools details p {
+	margin: 4px 0;
+}
+.ot-proof {
+	background: var(--inset);
+	border: 0;
+	border-radius: var(--r-sm);
+	padding: 16px 20px;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	align-items: center;
+}
+.ot-next {
+	padding-left: 22px;
+	border-left: 1px solid var(--ix-line);
+	display: grid;
+	justify-items: start;
+	gap: 5px;
+}
+.ot-next span {
+	font-size: var(--fs-xs);
+	line-height: 1.6;
+	color: var(--ix-muted);
+}
+.ot-next .ot-link {
+	padding: 0;
+}
+.ot-panel .ot-controls {
+	margin: 12px 0;
+	gap: 8px;
+}
+.ot-controls button {
+	padding: 9px 14px;
+	background: transparent;
+	border: 1px solid var(--ix-line);
+	border-radius: var(--r-sm);
+	color: var(--ix-body);
+	font-size: var(--fs-sm);
+	line-height: 1.5;
+}
+.ot-controls button[aria-pressed='true'] {
+	border-color: var(--ix-green);
+	color: var(--ix-green);
+	background: color-mix(in srgb, var(--ix-green) 8%, var(--ix-panel));
+}
+.ot-lesson {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px 24px;
+	padding: 16px;
+	background: var(--inset);
+	border-radius: var(--r-sm);
+}
+.ot-lesson > div:nth-child(2) h4 {
+	color: var(--ix-gold);
+}
+.ot-unpriced {
+	margin: 20px 0;
+}
+.ot-unpriced h2 {
+	font-size: var(--fs-xl);
+	margin: 8px 0;
+}
+.ot-unpriced a {
+	margin-top: 8px;
+}
+@media (max-width: 900px) {
+	.ot-allocation,
+	.ot-proof {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ot-next {
+		padding: 12px 0 0;
+		border-left: none;
+		border-top: 1px solid var(--ix-line);
+	}
+	.ot-proof {
+		padding: 16px;
+	}
+	.ot-lesson {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ot-controls button {
+		min-height: 44px;
+	}
+	.ot-panel summary {
+		padding: 11px 0;
+	}
+}
+@media print {
+	.ot-panel,
+	.ot-unpriced {
+		background: white;
+		border: 1px solid #999;
+		break-inside: avoid;
+		color: #111;
+		padding: 12px;
+	}
+	.ot-panel :is(h3, h4, b, p, strong, a, span),
+	.ot-unpriced :is(h2, p) {
+		color: #111;
+	}
+	.ot-panel .ot-proof {
+		background: white;
+		padding-inline: 0;
+	}
+	.ot-panel .ot-tools,
+	.ot-panel .ot-link,
+	.ot-unpriced .ot-link {
+		display: none;
+	}
+	.ot-panel .ot-sources a::after {
+		content: none;
+	}
+}

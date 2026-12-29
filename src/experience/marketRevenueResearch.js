@@ -5,6 +5,8 @@ import { tradingExercise } from './marketStrategy.js';
 import { loadMarketResearch } from './marketResearchSource.js';
 import { networkServiceNote } from './networkServiceNote.js';
 import { REVENUE_SUMMARIES } from './revenueSummaries.js';
+import { revenueRoute } from './investmentCase.js';
+import { offtakePanel } from './offtake/panel.js';
 import './researchContext.css';
 import './marketRevenueResearch.css';
 
@@ -129,8 +131,8 @@ export function revenueResearchSection(row, initialSection = null) {
 			['WHY THE REVENUE EXISTS', '收入背后的经济动因'],
 			['Who pays, and why?', '谁在付钱，为什么付钱？'],
 			[
-				'Check which services can earn revenue together and how long the battery must deliver.',
-				'核实哪些服务可以同时收费，以及每项服务要求电站持续放电多久。',
+				'Check delivery hours and which services can share the same capacity. Then follow the offtake terms to see how much the owner keeps.',
+				'先查每项服务要持续多久，哪些能同时收费，避免重复出售同一份功率。再看承购合同如何分账，业主最终能留下多少。',
 			],
 		),
 		tradingExercise(row.market),
@@ -183,5 +185,17 @@ export function revenueResearchSection(row, initialSection = null) {
 		if (id === initialSection || key === initialSection) disclosure.open = true;
 		section.append(disclosure);
 	});
+	const route = row.investment && revenueRoute(row);
+	const term = row.investment?.securedYears;
+	const offtake = offtakePanel(
+		row.id,
+		route
+			? [
+					`Selected model · ${route[0]}` + (term > 0 ? ' · ' + term + (term === 1 ? ' year' : ' years') : ''),
+					`本页测算 · ${route[1]}` + (term > 0 ? ' · ' + term + ' 年' : ''),
+				]
+			: ['Payment schedule required · unpriced', '待核实付款表 · 暂不定价'],
+	);
+	if (offtake) section.append(offtake);
 	return section;
 }

@@ -84,7 +84,7 @@ function mechanismCard(id, route, index = null, behind = null) {
   const m=REVENUE_MECHANISMS[id];
   return h('details',{class:'ix-mechanism'},
     h('summary',{},index == null ? null : h('span',{class:'ix-step-number'},String(index+1).padStart(2,'0')),h('strong',{},L(m.title))),
-    id==='macse'&&route!=='ltda'?h('p',{class:'ix-caption'},L(['Alternative award route, evaluated separately from the current capacity-market play.','另一条独立的中标路径，与当前容量市场play分别测算。'])):null,
+    id==='macse'&&route!=='ltda'?h('p',{class:'ix-caption'},L(['Alternative award route, evaluated separately from the current capacity-market play.','另一条独立的中标路径，与当前容量市场方案分别测算。'])):null,
     h('div',{class:'ix-mechanism-grid'},[
       [['Who pays','付款方'],'payer'],[['The problem it solves','解决什么矛盾'],'problem'],
       [['How the price forms','为什么这样定价'],'pricing'],[['Short- and long-term drivers','短期与长期驱动'],'drivers'],
@@ -133,8 +133,8 @@ export function opportunityComparison(row, investor, {compact=false,only=null,em
   const asOf = o.asOf ?? RESEARCH_DATE;
   const siteMonths = (o.siteControlMonths ?? o.months).join('–');
   const section = h('section',{class:'ix-section ix-opportunity-comparison'+(embedded?' is-embedded':''),id:embedded?'small-route-comparison':'opportunity-comparison'},
-    embedded ? null : sectionTitle(['LIKE-FOR-LIKE UNDERWRITING','同口径投资测算'],['Conventional play or special opportunity?','常规play，还是特殊机会？'],
-      ['Compare value from the same closing date. Both cases use the existing acquisition engine.','从同一交割日比较价值，两边均采用现有收购估值引擎。']));
+    embedded ? null : sectionTitle(['LIKE-FOR-LIKE UNDERWRITING','同口径投资测算'],['Conventional play or special opportunity?','常规方案与特殊机会，哪一个更有价值？'],
+      ['Use the same closing date and valuation method. Check what the timing advantage is worth after extra costs.','按同一交割日和同一种方法估值。先比较投运时点与净回款，再看额外成本和收购溢价。']));
   const controls=h('div',{class:'ix-opportunity-controls'});
   const stage=h('select',{'aria-label':L(['Comparison entry stage','比较进入阶段']),onchange:e=>{state.values.stage=e.target.value;draw();}});
   for(const s of ['greenfield','ready-to-build'].filter(s=>ARCHETYPES[investor].entersAt.includes(s)))stage.append(h('option',{value:s},L(STAGE_LABEL[s])));
@@ -143,10 +143,10 @@ export function opportunityComparison(row, investor, {compact=false,only=null,em
   const plays=Object.entries(HOME_BRIEFING.plays).filter(([k])=>k.startsWith(row.id+'/')).map(([,p])=>p);
   const selectedPlay=()=>plays.find(p=>p.id===state.playId)||row.play;
   if(plays.length){
-    const select=h('select',{'aria-label':L(['Conventional play','常规play']),onchange:e=>{state.playId=e.target.value;draw();}},
+    const select=h('select',{'aria-label':L(['Conventional play','常规方案']),onchange:e=>{state.playId=e.target.value;draw();}},
       plays.map(p=>h('option',{value:p.id},L(p.label))));
     select.value=selectedPlay()?.id||plays[0].id;
-    controls.append(h('label',{},L(['Conventional play','常规play']),select));
+    controls.append(h('label',{},L(['Conventional play','常规方案']),select));
   }
   const conditions=[h('p',{},h('strong',{},L(['Conditions: ','适用条件：'])),L(o.conditions)),
     h('p',{},h('strong',{},L(['What can erase the advantage: ','可能抵消优势的因素：'])),L(o.risk))];
@@ -255,7 +255,7 @@ export function opportunityComparison(row, investor, {compact=false,only=null,em
     ];
     const comparisonTable=h('div',{class:'ix-table-scroll'},h('table',{class:'ix-table ix-opportunity-table'},
       h('caption',{class:'sr-only'},L(['Conventional and special investment comparison','常规与特殊投资比较'])),
-      h('thead',{},h('tr',{},...[['Metric','指标'],['Conventional play','常规play'],['Special opportunity','特殊机会']].map(x=>h('th',{scope:'col'},L(x))))),
+      h('thead',{},h('tr',{},...[['Metric','指标'],['Conventional play','常规方案'],['Special opportunity','特殊机会']].map(x=>h('th',{scope:'col'},L(x))))),
       h('tbody',{},rows.map(([label,x,y])=>h('tr',{},h('th',{scope:'row'},L(label)),h('td',{},x),h('td',{},y))))));
     output.append(h('div',{class:'ix-decision-metrics'},
       metric(['Conventional hold IRR at input price','输入报价下常规长持IRR'],returnLabel(a.holdReturn)),

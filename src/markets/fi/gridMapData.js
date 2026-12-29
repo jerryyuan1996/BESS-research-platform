@@ -65,8 +65,7 @@ const points = [
      '芬兰南部部分区域新增储能接入受限。在容量紧张的变电站，已经锁定送电日的项目更值钱。'],
     'Fingrid — southern Finland connection restrictions', URL.storageRestriction,
     { labelAnchor: 'start',
-      companies: ['Fingrid main grid; Caruna and Helen Sähköverkko distribution',
-                  'Fingrid主网；Caruna与Helen Sähköverkko配电网'],
+      companies: [['Fingrid main grid','Fingrid 主网'], ['Caruna and Helen Sähköverkko distribution','Caruna 与 Helen Sähköverkko 配电网']],
       demandScale: ['The consumption centre of a single-price country, and the reason connection capacity here is rationed rather than priced',
                     '单一电价国家的消费中心，也是此处并网容量采取配给而非定价的原因'] }),
 

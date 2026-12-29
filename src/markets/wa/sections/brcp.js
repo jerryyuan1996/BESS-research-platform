@@ -9,12 +9,12 @@ import { badge, statusBadge } from '../../../components/badge.js';
 import { chip } from '../../../components/chip.js';
 import { why } from '../../../components/decisionLogic.js';
 import { sectionHead } from '../../../components/sectionHeader.js';
-import { barChart, waterfall, bandChart } from '../../../charts/index.js';
+import { barChart, waterfall, lineChart } from '../../../charts/index.js';
 import { state, render } from '../state.js';
 import { fmtN } from '../ui.js';
 import { T } from '../text.js';
 import { BRCP } from '../data/brcp.js';
-import { brcpCRF, brcpScenario, brcpForecast, brcpSensitivities, brcpExpectedRcp } from '../lib/brcpEngine.js';
+import { brcpCRF, brcpScenario, brcpForecast, brcpExpectedRcp } from '../lib/brcpEngine.js';
 
 // ---------------- §6.6 Ten-Year BRCP Forecast ----------------
 function knobField(label, val, setter){
@@ -26,7 +26,7 @@ function renderBrcp(main){
   const yf = v => 'A$' + fmtN(v / 1000) + 'k';
   const real = !!state.brcpReal;
   const disp = arr => real ? arr.map((v, i) => v / Math.pow(1 + BRCP.genInfl, i)) : arr;
-  const lowA = F.map(f => f.low), baseA = F.map(f => f.base), highA = F.map(f => f.high);
+  const baseA = F.map(f => f.base);
 
   sectionHead(main, ['§6.6 Battery cost scenarios from July 2026', '§6.6 2026年7月的电池成本情景'],
     ['The ERA set the 2028/29 benchmark at A$488,500/MW per year for a six-hour battery. Later chart years extend that battery cost model. The Coordinator selected dual-fuel E-Class simple-cycle gas turbines for the 2029/30 benchmark on 20 November 2026.',
@@ -38,17 +38,13 @@ function renderBrcp(main){
 
   const g = h('div', { class: 'grid g2' });
 
-  // 1) fan chart
-  const c1 = card(['Battery cost model, low / base / high', '电池成本模型，低／基准／高情景'], [badge('official'), badge('calc'), statusBadge(true)]);
+  // 1) base path
+  const c1 = card(['Battery cost model · base path', '电池成本模型 · 基准路径'], [badge('official'), badge('calc'), statusBadge(true)]);
   c1.append(h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px;' },
     h('button', { class: 'btn' + (!real ? ' active' : ''), onclick: () => { state.brcpReal = false; render(); } }, L(['Nominal A$', '名义A$'])),
     h('button', { class: 'btn' + (real ? ' active' : ''), onclick: () => { state.brcpReal = true; render(); } }, L(['Real (2028 A$)', '实际（2028年A$）']))));
-  bandChart(c1, { dataset: BRCP, xs: BRCP.years, yfmt: yf, low: disp(lowA), base: disp(baseA), high: disp(highA),
-    official: { i: 0, y: BRCP.officialBrcp }, zones: BRCP.zones, h: 300 });
-  c1.append(h('div', { class: 'legend' },
-    h('span', { class: 'li' }, h('span', { class: 'lg-line', style: 'border-top-color:var(--s1)' }), L(['Base', '基准'])),
-    h('span', { class: 'li' }, h('span', { class: 'lg-line dash', style: 'border-top-color:var(--s1)' }), L(['Low / High band', '低/高区间'])),
-    h('span', { class: 'li' }, h('span', { class: 'lg-swatch', style: 'background:var(--ink)' }), L(['Official 2028-29', '官方2028-29']))));
+  lineChart(c1, { dataset: BRCP, xs: BRCP.years, yfmt: yf, h: 300,
+    series: [{ name: ['Battery benchmark · base', '电池成本基准'], color: 'var(--s1)', vals: disp(baseA) }] });
   c1.append(h('div', { class: 'cap' }, L(['Confidence widens with horizon: official (2028-29) · near-term high (2029-31) · medium (2031-36) · extrapolated (2036-38; official AEMO demand ends 2035-36).',
     '置信度随时间递减：官方（2028-29）· 近期高置信（2029-31）· 中期（2031-36）· 外推（2036-38；官方AEMO需求止于2035-36）。'])));
   c1.append(why(['The battery scenario shows what falling equipment costs could do to a new battery’s own economics. The official 2029/30 benchmark follows the new gas-turbine specification, which has a different cost structure.',
@@ -60,10 +56,10 @@ function renderBrcp(main){
   const c2 = card(['July 2026 battery model (A$000/MW/yr)', '2026年7月电池模型（千澳元／兆瓦／年）'], [badge('calc'), badge('illus'), statusBadge(true)]);
   const confChip = c => c === 'OFFICIAL' ? chip('good', 'OFFICIAL') : c === 'HIGH' ? chip('info', L(['High', '高'])) : c === 'MEDIUM' ? chip('warn', L(['Medium', '中'])) : chip('serious', L(['Very low', '很低']));
   c2.append(h('div', { class: 'tbl-wrap' }, h('table', {},
-    h('thead', {}, h('tr', {}, h('th', {}, L(['Cap. Year', '容量年度'])), h('th', { class: 'num' }, L(['Dur.', '时长'])), h('th', { class: 'num' }, L(['Low', '低'])), h('th', { class: 'num' }, L(['Base', '基准'])), h('th', { class: 'num' }, L(['High', '高'])), h('th', { class: 'num' }, L(['Real base', '实际基准'])), h('th', {}, L(['Confidence', '置信度'])))),
+    h('thead', {}, h('tr', {}, h('th', {}, L(['Cap. Year', '容量年度'])), h('th', { class: 'num' }, L(['Dur.', '时长'])), h('th', { class: 'num' }, L(['Base', '基准'])), h('th', { class: 'num' }, L(['Real base', '实际基准'])), h('th', {}, L(['Confidence', '置信度'])))),
     h('tbody', {}, F.map(f => h('tr', {},
       h('td', {}, h('b', {}, f.cy)), h('td', { class: 'num' }, f.dur + 'h'),
-      h('td', { class: 'num' }, fmtN(f.low / 1000)), h('td', { class: 'num' }, h('b', {}, fmtN(f.base / 1000))), h('td', { class: 'num' }, fmtN(f.high / 1000)),
+      h('td', { class: 'num' }, h('b', {}, fmtN(f.base / 1000))),
       h('td', { class: 'num' }, fmtN(f.real / 1000)), h('td', {}, confChip(f.conf))))))));
   c2.append(h('div', { class: 'cap' }, L(['Nominal base rises ~A$488.5k (2028-29) → ~A$550k (2037-38), ≈1.3% CAGR; in constant 2028 dollars it declines to ~A$441k as battery learning and WACC normalisation outweigh longer duration and WA cost inflation.',
     '名义基准由约A$488.5k（2028-29）升至约A$550k（2037-38），约1.3%年化；以2028年不变价计则降至约A$441k，电池学习与WACC正常化超过时长延长与西澳成本通胀。'])));
@@ -130,12 +126,9 @@ function renderBrcp(main){
 
   // 6) sensitivities + benchmark timeline
   const g2 = h('div', { class: 'grid g2' });
-  const c6 = card(['One-factor sensitivities around the 2028-29 benchmark', '2028-29基准的单因素敏感性'], [badge('calc'), statusBadge(false)]);
-  c6.append(h('div', { class: 'tbl-wrap' }, h('table', {},
-    h('thead', {}, h('tr', {}, h('th', {}, L(['Change in input', '输入变化'])), h('th', { class: 'num' }, L(['Approx. BRCP impact', '约BRCP影响'])))),
-    h('tbody', {}, brcpSensitivities().map(r => h('tr', {}, h('td', {}, L(r.n)), h('td', { class: 'num' }, (r.v >= 0 ? '+' : '−') + 'A$' + fmtN(Math.abs(r.v)) + '/MW/yr')))))));
-  c6.append(h('div', { class: 'cap' }, L(['Computed dynamically from the active cost stack (spec §6.6.11) — duration is the largest single step-change risk. Adding one hour ≈ +A$48k/MW/yr; a 100 bp WACC move ≈ +A$26k; a 10% module-cost fall ≈ −A$19k.',
-    '由当前成本堆栈动态计算（规范§6.6.11） — 时长是最大的单一阶跃风险。增加一小时≈+A$48k/MW/年；WACC上升100基点≈+A$26k；模块成本下降10%≈−A$19k。'])));
+  const c6 = card(['What can change the benchmark?', '哪些因素会改变基准价？'], [badge('illus')]);
+  c6.append(h('p', {}, L(['Equipment cost, connection work and financing terms affect the annual cost of a new plant. A benchmark change does not automatically change what a specific owner receives. Check the contract and the capacity year.',
+    '设备、接网工程和融资条件共同决定新建电站的年化成本。基准价变化是否影响业主回款，取决于合同和适用的容量年度。'])));
   c6.append(why(['In the six-hour battery cost model, extra usable energy raises capital cost. The new gas-turbine reference uses a different cost base. Battery duration still governs storage accreditation and the output a project can commit.',
     '在六小时电池成本模型中，增加可用电量会抬高资本开支。新的燃机参考技术采用不同的成本基础。对电池项目，持续出力时长仍决定可认证容量与可承诺出力。'],
     ['Battery design and capacity eligibility', '电池设计与容量资格']));

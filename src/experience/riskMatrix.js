@@ -104,13 +104,13 @@ export function renderRiskMatrix(rows, { on, selected, sort, onSort }) {
 			`${rows.length} markets · ${riskColumns.length} dimensions`, `${rows.length} 个市场 · ${riskColumns.length} 个维度`,
 		])), legend, expand),
 		h('p', { class: 'risk-hint' }, L([
-			'Select a column to put higher risks first. Select it again to reset. Open a cell to see the evidence.',
-			'点列名按风险从高到低排序，再点恢复。点色块查看依据，点市场名进入研究页。',
+			'Risk = 6 − grade. A high grade means lower risk. Select a column to sort, or a cell for evidence. Draft grades stay outside the heatmap.',
+			'风险档位 = 6 − 评级。评级越高，风险越低。点列名排序，点色块查证据。待审评级不进热力图。',
 		])),
 		scroll,
 		h('p', { class: 'risk-hint' }, on, ' · ', L([
-			'Risk level = 6 − the existing grade. Low returns refer to relative performance. Unrated cells have no score. Each dimension stands alone.',
-			'风险档位 = 6 − 现有评级。回报偏低指相对表现。未评级格不计分，各维度独立展示。',
+			'Low returns are relative to the full priced set. Filters do not recalculate rank. Dimensions are independent and do not form a total risk score.',
+			'回报偏低指相对全部已测算市场的表现。筛选不改变排名，各维度独立展示，不合成总风险分。',
 		])));
 	root.append(panel, full);
 	const restore = () => {

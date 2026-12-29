@@ -49,7 +49,8 @@ for(const area of areas){
       await expect(chart.locator('.jp-build-cost')).toHaveCount(0);await expect(chart.locator('.jp-discount-band')).toHaveCount(0);
       await expect(chart.locator('.jp-build-withheld')).toHaveText(story.text['Missing financial binding'][i]);
       await chart.getByRole('button',{name:story.chapters[2].shots[2].controls[1][i],exact:true}).click();
-      await expect(chart.locator('[data-price-table] tbody tr')).toHaveCount(9);
+      await expect(chart.locator('[data-price-table] tbody tr')).toHaveCount(6);
+      await expect(chart.locator('[data-case="cautious"]')).toHaveCount(0);
       await expect(chart.locator('[data-axis-currency]:visible')).toHaveAttribute('data-axis-currency','JPY');
       await expect(chart.locator('.jp-design-value')).toHaveAttribute('data-currency','USD');
       const overflow=await dialog.evaluate(d=>[...d.querySelectorAll('.ix-shot,.jp-scene,.jp-panel')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.className));

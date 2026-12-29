@@ -45,7 +45,7 @@ async function tabTo(page, selector, reverse = false) {
 for (const language of ['en', 'zh']) {
   for (const [slug, section, kind] of [
     ['great-britain', 'revenue/capacity', 'line'],
-    ['nem', 'revenue/energy', 'band'],
+    ['nem', 'revenue/energy', 'line'],
   ]) {
     test(`inline chart keyboard and exact table at 375px: ${slug} ${language}`,async({page},testInfo)=>{
       test.setTimeout(180_000);
@@ -56,9 +56,13 @@ for (const language of ['en', 'zh']) {
       await page.goto('/markets/'+slug);
       const anchor=page.locator('#'+section.replace('/','-')+' > summary');
       await anchor.click();
-      const selector = `.chart[data-chart-type="${kind}"]`;
+      const selector = `#${section.replace('/','-')} .chart[data-chart-type="${kind}"]`;
       const chart = page.locator(selector).first();
       await expect(chart).toBeVisible();
+      if (slug==='nem') {
+        await expect(chart).toContainText(language==='zh'?'基准价差':'Central spread');
+        await expect(page.locator('#revenue-energy [data-chart-type="band"]')).toHaveCount(0);
+      }
       await expect(chart.locator('svg').first()).toHaveAttribute('role', 'img');
       await expect(chart.locator('svg > title')).not.toBeEmpty();
       await expect(chart.locator('svg > desc')).toContainText('Escape');

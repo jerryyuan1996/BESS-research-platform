@@ -10,8 +10,8 @@ import { renderCycleSensitivity } from './cycleSensitivity.js';
 const T = {
   title:['Acquisition price and return target', '收购价格与目标回报'],
   sub:[
-    'Choose the market and revenue contract. Enter an asking price to test the return, or leave it blank to see the price ceiling.',
-    '选择市场和收入方案。输入卖方报价可测算回报，留空则查看基金能接受的最高买价。',
+    'Enter a seller’s price to test the return. Leave it blank to solve for a maximum price at your hurdle. Match the stage, revenue terms and holding period before comparing with the fund brief.',
+    '输入卖方报价看回报，留空则按目标回报倒推最高买价。与简报对照前，先统一收购阶段、收入条款和持有期限。',
   ],
   footer:[
     'The acquisition ceiling and its return target use the same project inputs. Operating acquisitions are valued for long-term ownership.',

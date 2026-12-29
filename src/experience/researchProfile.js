@@ -8,6 +8,7 @@ import { researchOverview } from './researchOverview.js';
 import { enhanceMarketGrid } from './marketGrid.js';
 import { drawOverviewGrid } from '../markets/_shared/overviewGrid.js';
 import { mountMarketReadingNav } from './marketReadingNav.js';
+import { offtakeLabel, offtakePanel, unpricedReview } from './offtake/panel.js';
 import './marketNight.css';
 import './researchProfile.css';
 
@@ -30,6 +31,30 @@ export function renderProfile(container, manifest, profile, grid) {
 			title, 'aria-label': title }, '[' + (refs.indexOf(key) + 1) + '] ', ref.publisher, ' ↗');
 	};
 	const heatmap = '/returns?matrix=risk&market=' + id;
+	const topic = (s, i) =>
+		h(
+			'section',
+			{ class: 'profile-section', id: s.id },
+			h('div', {}, eyebrow('0' + (i + 1) + '   /   ' + L(topics[s.id])), h('h2', {}, L(s.title))),
+			h('div', {}, h('p', {}, L(s.body)), h('div', { class: 'profile-refs' }, s.sources.map(cite))),
+			h('aside', {}, h('b', {}, L(['What to verify', '核验要点'])), h('p', {}, L(s.check))),
+		);
+	const chapters = sections.flatMap((s, i) => {
+		const section = topic(s, i);
+		if (s.id !== 'revenue') return [[s.id, topics[s.id], section]];
+		const revenue = h(
+			'div',
+			{ id: 'revenue-drivers' },
+			section,
+			offtakePanel(id, ['Single-stream screen · for review', '单项收入测算 · 待审']),
+		);
+		return [
+			[s.id, topics[s.id], revenue],
+			['revenue-offtake', offtakeLabel],
+			['bankable', ['Financing checks', '融资核验'], unpricedReview(id, true)],
+			['model', ['Model', '投资测算'], researchModel(review, cite)],
+		];
+	});
 	const main = h('main', { id: 'ix-main', class: 'ix-container ix-market-page research-profile', tabindex: -1, 'data-profile': id },
 		h('nav', { class: 'ix-breadcrumb', 'aria-label': L(['Breadcrumb', '面包屑导航']) },
 			link('/returns', ['Global markets', '全球市场']), ' / ', link(heatmap, ['Risk heatmap', '风险热力图']), ' / ', L(name)),
@@ -45,13 +70,9 @@ export function renderProfile(container, manifest, profile, grid) {
 			h('div', { class: 'ix-market-controls' }, marketSwitcher(manifest))),
 		draftDecision(review),
 		researchOverview(profile, grid, cite),
-		researchModel(review, cite),
+		chapters.map(([, , section]) => section),
 		draftRatings(review, cite),
 		deeperEvidence(review, cite),
-		sections.map((s, i) => h('section', { class: 'profile-section', id: s.id },
-			h('div', {}, eyebrow('0' + (i + 1) + '   /   ' + L(topics[s.id])), h('h2', {}, L(s.title))),
-			h('div', {}, h('p', {}, L(s.body)), h('div', { class: 'profile-refs' }, s.sources.map(cite))),
-			h('aside', {}, h('b', {}, L(['What to verify', '核验要点'])), h('p', {}, L(s.check))))),
 		h('section', { id: 'sources', class: 'profile-sources' }, h('h2', {}, L(['Sources', '资料来源'])),
 			h('ol', {}, refs.map(key => {
 				const ref = sources[key];
@@ -69,8 +90,9 @@ export function renderProfile(container, manifest, profile, grid) {
 		['decision', ['Draft view', '投资建议']], ['overview', ['Market background', '市场背景']],
 		['grid-map', ['Grid map', '电网地图']],
 		['investment-conclusions', ['Seven conclusions', '七项投资结论']],
-		['model', ['Model', '投资测算']], ['ratings', ['Draft grades', '分项评级']],
-		['evidence', ['Evidence', '市场证据']], ...sections.map(s => [s.id, topics[s.id]]),
+		...chapters.map(([key, label]) => [key, label]),
+		['ratings', ['Draft grades', '分项评级']],
+		['evidence', ['Evidence', '市场证据']],
 		['sources', ['Sources', '资料来源']],
 	]);
 }

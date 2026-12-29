@@ -56,8 +56,24 @@ function cover({ rows, on, priced }) {
 			'p',
 			{ class: 'orbit-deck' },
 			L([
-				'Explore battery storage in ' + total + ' markets and compare modelled returns in ' + priced + '.',
-				'研究 ' + total + ' 个市场的储能机会，比较其中 ' + priced + ' 个市场的项目回报测算。',
+				'Explore ' +
+					total +
+					' markets. ' +
+					priced +
+					' have comparable return models, ' +
+					(FUND_SCREEN.total - priced) +
+					' await pricing and ' +
+					researchRows.length +
+					' have draft screens.',
+				'覆盖 ' +
+					total +
+					' 个储能市场。' +
+					priced +
+					' 个可比较回报，' +
+					(FUND_SCREEN.total - priced) +
+					' 个待定价，' +
+					researchRows.length +
+					' 个仅有初筛草案。',
 			]),
 		),
 		h('div', { class: 'orbit-actions' }, browse, link('/returns', ['Compare returns  ↗', '回报对比  ↗'], 'orbit-compare')),
@@ -241,6 +257,14 @@ function researchMenu() {
 			Object.entries(labels)
 				.filter(([key]) => counts[key])
 				.map(([key, title]) => link('/returns?call=' + key, [title[0] + ' · ' + counts[key], title[1] + ' · ' + counts[key]])),
+		),
+		h(
+			'p',
+			{ class: 'orbit-scope' },
+			L([
+				'Meeting a return target is one test. The fund also checks entry rights, equity required and evidence for the income assumptions. The three Japanese regions count separately.',
+				'达到回报目标后，还要核对能否进入、出资规模和收入证据。日本三个电价区分别计数。',
+			]),
 		),
 		h(
 			'div',

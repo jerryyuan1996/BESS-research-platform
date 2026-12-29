@@ -1,6 +1,6 @@
 import { ARCHETYPES } from '../governance/archetypes.js';
 import { baseStrategy } from '../comparison/strategies.js';
-import { marketAcquisitionReference } from './reference.js';
+import { publicAcquisitionReference } from './reference.js';
 import { displayedCase } from './presentation.js';
 export { displayedCase } from './presentation.js';
 
@@ -36,7 +36,7 @@ export function investorOpportunities(markets,lenses,plays){
       const spec={id:play.id,route:play.route,hours:play.hours,
         ...(Number.isFinite(play.grantPct)?{grantPct:play.grantPct}:{})};
       const runOptions=play.econ?.runOptions||{};
-      const result=marketAcquisitionReference(market,stage,investor,{play:spec,strategyId:play.route,runOptions});
+      const result=publicAcquisitionReference(market,stage,investor,{play:spec,strategyId:play.route,runOptions});
       if(result.status!=='reference')continue;
       const selected=displayedCase(result),base=result.referenceCases.find(c=>c.key==='base');
       const watch=record.call==='wait'||play.econ?.eligible===false;

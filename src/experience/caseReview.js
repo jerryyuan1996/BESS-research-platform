@@ -1,9 +1,5 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
-import { link, eyebrow } from './chrome.js';
-import { formatPercent } from '../utils/locale.js';
-
-// Keep the comparison on the selected RTB case. An unavailable IRR has no position on the axis.
 export function returnCheck(investment) {
 	const { holdIRR: base, bearHoldIRR: stress, test } = investment || {};
 	const target = test?.target;
@@ -17,78 +13,6 @@ export function returnCheck(investment) {
 					gap,
 					width: range ? (50 * Math.abs(gap)) / range : 0,
 				},
-	);
-}
-
-const rate = (value) => (value * 100).toFixed(2) + '%';
-const heading = ([base, stress]) => {
-	if (!stress)
-		return base.gap >= 0 ? ['The base case meets the target', '基准回报达标'] : ['The base case falls short', '基准回报未达标'];
-	if (base.gap < 0 && stress.gap < 0) return ['Both cases fall short', '基准与下行情景均未达标'];
-	if (base.gap < 0) return ['The base case falls short', '基准回报未达标'];
-	if (stress.gap < 0) return ['Only the base case meets the target', '基准回报达标，下行情景跌破目标'];
-	return ['Both cases meet the target', '基准与下行情景均达标'];
-};
-
-export function returnComparison(row) {
-	const i = row.investment;
-	const check = returnCheck(i);
-	if (!check) return null;
-	const scenario = (name, value, entry) => {
-		const gap = entry?.gap;
-		const direction = !entry ? 'unavailable' : gap >= 0 ? 'above' : 'below';
-		return h(
-			'div',
-			{ class: 'ic-spread-row', 'data-position': direction },
-			h('span', {}, L(name)),
-			h('strong', {}, entry ? formatPercent(value) : L(['No IRR', '无有效值'])),
-			h(
-				'span',
-				{ class: 'ic-spread-track', 'aria-hidden': 'true' },
-				entry ? h('i', { style: 'width:' + entry.width + '%' }) : null,
-			),
-			h('b', {}, entry ? (gap > 0 ? '+' : '') + (gap * 100).toFixed(2) : '—'),
-		);
-	};
-	return h(
-		'section',
-		{ class: 'ic-spread', id: 'investment-overview' },
-		h(
-			'div',
-			{},
-			eyebrow(['READY TO BUILD · ALL-EQUITY HOLD', '可开工项目 · 全股权持有']),
-			h('h2', {}, L(heading(check))),
-			link('#downside', ['See the stress assumptions ↓', '查看下行情景假设 ↓'], 'ix-text-link', { 'data-reading-jump': '' }),
-		),
-		h(
-			'div',
-			{ class: 'ix-thesis' },
-			h(
-				'div',
-				{ class: 'ic-spread-head' },
-				h('span', {}, L(['Scenario', '情景'])),
-				h('span', {}, 'IRR'),
-				h('span', {}, L(['Target ', '目标 ']), rate(i.test.target)),
-				h('span', {}, L(['Gap (pp)', '差额 / 百分点'])),
-			),
-			scenario(['Base', '基准'], i.holdIRR, check[0]),
-			scenario(['Downside', '下行'], i.bearHoldIRR, check[1]),
-			h(
-				'small',
-				{},
-				L(
-					check[1]
-						? [
-								'All adverse assumptions apply together. Gaps use unrounded returns.',
-								'下行情景同时叠加各项不利条件。差额按未取整的回报计算。',
-							]
-						: [
-								'The downside has no meaningful IRR. Compare after-tax cash in the stress table.',
-								'下行情景无法得出有效 IRR，可在压力测试表中对比税后现金流。',
-							],
-				),
-			),
-		),
 	);
 }
 

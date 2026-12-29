@@ -1,4 +1,4 @@
-import { referenceInputs } from '../acquisition/reference.js';
+import { publicReferenceInputs } from '../acquisition/reference.js';
 import { valueAcquisition, returnAtAcquisitionPrice, acquisitionCashFlows } from '../acquisition/valuation.js';
 import { FEES } from '../acquisition/parameters.js';
 import { baseStrategy, supports } from '../comparison/strategies.js';
@@ -7,7 +7,7 @@ import { referenceInvestment, evaluateInvestment, pricingOptions } from './inves
 
 const pv = (flows, rate) => flows.reduce((sum, c) => sum + c.amount / (1 + rate) ** c.at, 0);
 const routes = input => input.stage === 'operating' ? ['hold'] : ['hold','sale'];
-const baseReference = (market, stage, options) => referenceInputs(market, stage, options).find(c => c.key === 'base');
+const baseReference = (market, stage, options) => publicReferenceInputs(market, stage, options).find(c => c.key === 'base');
 /* The signed network line comes in two parts. Fixed access and demand charges
    do not follow throughput, so they stay flat. Energy-band charges and credits
    follow throughput, so the engine degrades them like the reserve line. */

@@ -75,18 +75,17 @@ export function create(api){
       ] },
 
       { t:'card', title:['Captured spread by COD year — the competition discount','按投运年度的捕获价差 — 竞争折扣'], badges:['forecast','illus'], live:true, blocks:[
-        { t:'band', cfg:{ dataset: M, xs: Object.keys(M.codCases), yfmt: v => fmtC(v), h: 270,
-          low: Object.values(M.codCases).map(c => c.low),
-          base: Object.values(M.codCases).map(c => c.central),
-          high: Object.values(M.codCases).map(c => c.high) } },
+        { t:'line', cfg:{ dataset: M, xs: Object.keys(M.codCases), yfmt: v => fmtC(v), h: 270,
+          series: [{ name: ['Central spread', '基准价差'], color: 'var(--s1)',
+          vals: Object.values(M.codCases).map(c => c.central) } ] } },
         { t:'cmp', items:[
           { h:['Captured spread at COD ' + cod,'投运年' + cod + '的捕获价差'], v:fmtC(cc.central) + '/MWh',
-            s:['low ' + fmtC(cc.low) + ' · high ' + fmtC(cc.high) + ' — the case spread is the real risk','低' + fmtC(cc.low) + ' · 高' + fmtC(cc.high) + ' — 情景间差距才是真实风险'] },
+            s:['Central path by start year', '按投运年列示基准值'] },
           { h:['Competition dilution factor','竞争稀释系数'], v:fmtPct(dilutionAt(+cod) * 100, 0), s:['relative to a 2028 reference COD','相对于2028年基准投运年'] },
         ] },
-        { t:'why', text:['The central case falls ' + fmtPct((1 - M.codCases[2030].central / M.codCases[2028].central) * 100, 0) + '% between a 2028 and a 2030 COD, and the band width is deliberately wider than any other market on this platform — the realised index moved from ' + kMW(O.idx2024K) + ' to ' + kMW(O.monMayK) + '/MW/yr in two years. That width is the finding, not a hedge. It says that COD-year timing is worth less here than a contracted floor is, because the range within any single year exceeds the drift between years.',
-          '中性情景下，2028年与2030年投运之间下降' + fmtPct((1 - M.codCases[2030].central / M.codCases[2028].central) * 100, 0) + '%，且区间宽度刻意宽于本平台任何其他市场 — 实际指数在两年内由' + kMW(O.idx2024K) + '变动至' + kMW(O.monMayK) + '/MW/年。这一宽度本身就是结论，而非对冲式表述。它说明：在此地，投运年度的时点价值低于一份合同保底，因为任何单一年份内部的波动区间已超过年份之间的漂移。'],
-          sig:['Within-year range exceeds between-year drift','年内波动区间超过年际漂移'] },
+        { t:'why', text:['Regional prices and congestion determine how much of the market spread this battery can capture. Verify the node, dispatch limits and the optimiser’s settlement basis.',
+        '区域价格与网络拥堵决定电池能兑现多少市场价差。先核实接入节点、调度限制及优化商的结算依据。'],
+        sig:['Test the local capture assumption','核实项目能兑现的价差'] },
       ] },
     ] };
   };

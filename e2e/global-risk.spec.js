@@ -133,8 +133,12 @@ test('the draft summary and editable local screens do not change published grade
 	const output = page.locator('.review-results');
 	await expect(output).toContainText('109 MW');
 	await expect(output).toContainText('25.89');
-	await page.locator('.review-tests button').first().click();
-	await expect(page.locator('[data-screen=price]')).toHaveValue('5.25');
+	await expect(page.locator('.review-tests button')).toHaveCount(0);
+	const sensitivity = page.locator('#model table').filter({hasText: /Up 25%|上调 25%/});
+	await expect(sensitivity.locator('tbody tr')).toHaveCount(2);
+	await expect(page.locator('#model')).not.toContainText(/Down 25%|下调 25%/);
+	await page.locator('[data-screen=price]').fill('12');
+	await expect(page.locator('[data-screen=price]')).toHaveValue('12');
 	await page.locator('.review-tools button').click();
 	await expect(page.locator('[data-screen=price]')).toHaveValue('10.5');
 	await expect(page.locator('[data-draft-grade]')).toHaveCount(4);

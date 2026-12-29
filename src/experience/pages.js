@@ -2,6 +2,7 @@ import { fundAction } from './fundReading.js';
 import { loadInvestmentSummary } from '../opportunities/summaryData.js';
 import { basisNote, marginText } from './decision.js';
 import { h } from '../utils/dom.js';
+import { researchMarkets } from '../markets/research.js';
 import { L } from '../app/i18n.js';
 import {
 	opportunities,
@@ -330,8 +331,8 @@ function renderHome(container, rows) {
 				{ class: 'ix-home-scope' },
 				h('span', { class: 'ix-status-dot' }),
 				L([
-					`${rows.length} markets · ${priced} with modelled returns · ${rows.length - priced} awaiting data`,
-					`${rows.length} 个市场 · ${priced} 个可测算回报 · ${rows.length - priced} 个待补数据`,
+					`${rows.length + researchMarkets.length} markets covered · ${rows.length} fund cases (${priced} priced, ${rows.length - priced} pending) · ${researchMarkets.length} draft screens`,
+					`研究覆盖 ${rows.length + researchMarkets.length} 个市场。基金跟踪 ${rows.length} 个，其中 ${priced} 个已测算、${rows.length - priced} 个待定价。另有 ${researchMarkets.length} 个初筛草案。`,
 				]),
 			),
 		),
@@ -350,13 +351,13 @@ function renderHome(container, rows) {
 				{ class: 'ix-feature-metrics' },
 				metric(HOLD_LABEL, returnPct(lead.econ.hold)),
 				metric(LEVERED_LABEL, returnPct(lead.econ.levered)),
-				metric(['Fixed share in year one', '首年固定收入占比'], share(lead.econ.secured)),
+				metric(['Modelled fixed share · Y1', '模型首年固定收入占比'], share(lead.econ.secured)),
 			),
 			...briefTrace(lead, true),
 			h(
 				'div',
 				{ class: 'ix-feature-foot' },
-				h('span', {}, L(['Nominal, after project tax', '项目税后名义回报'])),
+				h('span', {}, L(['Nominal after project tax · gaps use unrounded rates', '项目税后名义回报 · 差额按未取整数据计算'])),
 				link(caseUrl(lead), ['Open case ↗', '打开方案 ↗']),
 			),
 		),

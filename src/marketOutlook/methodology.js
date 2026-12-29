@@ -93,6 +93,6 @@ export async function renderOutlookMethodology(host) {
     link('/', ['Explore the market atlas', '打开全球市场地图'], 'ix-text-link')));
   const anchors = ['#market-conclusions', '#outlook-matrix'];
   if (anchors.includes(window.location.hash)) requestAnimationFrame(() => {
-    if (host.isConnected && anchors.includes(window.location.hash)) host.scrollIntoView({ block: 'start' });
+    if (host.isConnected && anchors.includes(window.location.hash)) host.scrollIntoView({ block: 'start', behavior: 'instant' });
   });
 }

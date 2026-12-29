@@ -88,6 +88,12 @@ const manualChecks = {
   ],
 };
 
+// Never request a file absent from a static edition. Keep the row and its
+// manual checks, and still show a failed load for a file that was expected.
+const shipped = import.meta.env?.PROD && typeof __BUNDLED_FEEDS__ !== 'undefined' ? new Set(__BUNDLED_FEEDS__) : null;
+const included = d => !shipped || shipped.has(d.id);
+const readFeed = d => d.republishable && included(d) ? loadSummary(d.id) : Promise.resolve(null);
+
 // Track receipt separately from cadence. A missing summary can reflect a
 // transport error, while a withheld series should never be promoted as live.
 function feedStatus(d, summary) {
@@ -227,7 +233,7 @@ function renderFeeds(main){
        table up front means a reader immediately sees which feeds are configured,
        even the ones that have never published — which is exactly the case an
        operator most needs to notice. */
-    (d.republishable ? loadSummary(d.id) : Promise.resolve(null)).then(summary => {
+    readFeed(d).then(summary => {
       if (!tr.isConnected) return;
       row.state = feedStatus(d, summary);
       tr.dataset.state = row.state;
@@ -236,7 +242,8 @@ function renderFeeds(main){
       refresh();
       if (!summary) {
         status.append(h('small', {}, L(d.republishable
-          ? ['No public summary loaded', '未能读取公开摘要']
+          ? included(d) ? ['No public summary loaded', '未能读取公开摘要']
+            : ['No summary in this edition. Check the source directly.', '本版未收录摘要，请直接核对原始来源。']
           : ['Check source terms', '请查阅原始授权条款'])));
         for (const [href, label] of manualChecks[d.id] || []) {
           status.append(h('a', { class:'ds-check', href, target:'_blank', rel:'noopener noreferrer' }, L(label), ' ↗'));
@@ -320,7 +327,7 @@ function renderDerived(main){
   const loading = h('p', { class: 'cap', role: 'status' }, L(['Checking price data…', '正在核对价格数据…']));
   c.append(loading);
   // Fill in catalogue order so a slow request cannot reorder comparable zones.
-  const ready = Promise.all(sourceRows.map(d => loadSummary(d.id))).then(summaries => {
+  const ready = Promise.all(sourceRows.map(readFeed)).then(summaries => {
     if (!body.isConnected) return;
     summaries.forEach((summary, i) => {
       const d = sourceRows[i];

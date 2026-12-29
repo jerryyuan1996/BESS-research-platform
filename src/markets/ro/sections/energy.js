@@ -44,18 +44,17 @@ SEC_B.energy = function (){
     ] },
 
     { t:'card', title:['Captured spread by COD year — the competition discount','按投运年度的捕获价差 — 竞争折扣'], badges:['forecast','illus'], live:true, blocks:[
-      { t:'band', cfg:{ dataset: M, xs: Object.keys(M.codCases), yfmt: v => fmtC(v), h: 260,
-        low: Object.values(M.codCases).map(c => c.low),
-        base: Object.values(M.codCases).map(c => c.central),
-        high: Object.values(M.codCases).map(c => c.high) } },
+      { t:'line', cfg:{ dataset: M, xs: Object.keys(M.codCases), yfmt: v => fmtC(v), h: 260,
+        series: [{ name: ['Central spread', '基准价差'], color: 'var(--s1)',
+        vals: Object.values(M.codCases).map(c => c.central) } ] } },
       { t:'cmp', items:[
         { h:['Captured spread at COD ' + cod,'投运年' + cod + '的捕获价差'], v:fmtC(cc.central) + '/MWh',
-          s:['low ' + fmtC(cc.low) + ' · high ' + fmtC(cc.high) + ' — the case spread is the real risk','低' + fmtC(cc.low) + ' · 高' + fmtC(cc.high) + ' — 情景间差距才是真实风险'] },
+          s:['Central path by start year', '按投运年列示基准值'] },
         { h:['Competition dilution factor','竞争稀释系数'], v:fmtPct(dilutionAt(+cod) * 100, 0), s:['relative to a 2028 reference COD','相对于2028年基准投运年'] },
       ] },
-      { t:'why', text:['The central case falls from ' + fmtC(M.codCases[2027].central) + ' to ' + fmtC(M.codCases[2029].central) + '/MWh across three COD years — a ' + fmtPct((1 - M.codCases[2029].central / M.codCases[2027].central) * 100, 0) + '% decline driven entirely by competing storage arriving. With no capacity payment to cushion it, COD year is the single most valuable variable a Romanian sponsor controls. Every month of permitting or connection delay is directly priced into the merchant line, which is why the diligence budget belongs on the connection chain rather than on the price forecast.',
-        '中性情景下，三个投运年度之间捕获价差由' + fmtC(M.codCases[2027].central) + '降至' + fmtC(M.codCases[2029].central) + '/MWh — 下降' + fmtPct((1 - M.codCases[2029].central / M.codCases[2027].central) * 100, 0) + '%，其驱动完全来自竞争性储能的到场。由于没有容量付费缓冲，投运年度是罗马尼亚发起人可控的最有价值变量。许可或并网每延迟一个月都会被直接计入市场化收入，这正是尽调预算应投向并网链条而非价格预测的原因。'],
-        sig:['Delay is priced directly into revenue','延迟被直接计入收入'] },
+      { t:'why', text:['Check which competing projects have secured a connection and financing. The commissioning date determines which of them could trade alongside this asset.',
+        '先核实竞争项目中哪些已取得接网条件和融资。投运时点决定了哪些电池将与这项资产同时交易。'],
+        sig:['Which projects can actually connect?','哪些项目能按时接网？'] },
     ] },
   ] };
 };

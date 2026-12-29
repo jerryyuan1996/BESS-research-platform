@@ -2,7 +2,6 @@ import { markets, byId } from '../markets/registry.js';
 import { HOME_BRIEFING } from '../briefing/homeData.js';
 import { marketAt } from '../comparison/designFit.js';
 import { runCase, runBaseCase } from '../comparison/engine.js';
-import { runScenarioSet } from '../comparison/refinement.js';
 import { sizeProjectDebt, riskClassFor } from '../economics/projectDebt.js';
 import { OPPORTUNITY_SUMMARY } from '../opportunities/summaryData.js';
 import { passLast, canPromote } from './traceability.js';
@@ -114,11 +113,8 @@ export function caseFor(row) {
 	if (variant.na || row.econ.priced === false) return { row, unavailable: true };
 	const base = row.play ? runCase(variant, row.play.route, 5, row.econ.runOptions || {}) : runBaseCase(variant, 5);
 	if (base.na) return { row, unavailable: true };
-	const scenarios = runScenarioSet(variant, base.strategyId, 5, row.econ.runOptions || {});
 	const debt = sizeProjectDebt(base, { riskClass: riskClassFor(variant, base.strategyId) });
 	const bridge = revenueBridge(base);
-	// Keep the original base debt schedule in downside comparisons. Re-sizing debt
-	// in a downside would silently remove the very funding risk being inspected.
 	const cover = (result) => {
 		const ratios = base.eb
 			.map((_, i) => {
@@ -132,13 +128,10 @@ export function caseFor(row) {
 		row,
 		variant,
 		base,
-		bear: scenarios.bear.result,
 		debt,
 		bridge,
 		investment: row.investment,
 		coverBase: cover(base),
-		coverBear: cover(scenarios.bear.result),
-		overrides: scenarios.bear.overrides,
 	};
 }
 

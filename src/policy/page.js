@@ -137,14 +137,20 @@ function renderStory(main,{snapshot,index,route,markets}){
   main.append(h('div',{class:'policy-links'},...story.instrumentIds.map(id=>link(resourceURL('dossiers',id,params.get('version')),
     snapshot.instruments.find(instrument=>instrument.id===id).title))));renderHistory(main,{index,snapshot,route,marketIds:markets.map(m=>m.manifest.id)});
 }
-function renderComparison(main,{snapshot,markets}){
+function renderComparison(main,{snapshot,markets,current}){
   const pilots=['de','gb','nem','wa'];
   const names=pilots.map(id=>markets.find(m=>m.manifest.id===id)?.manifest.name||[id,id]);
   const params=getParams();
   main.append(link(cleanBack(params.get('from')),['← Back to research','← 返回研究']),
     heading(['POLICY COMPARISON','政策比较'],['Compare mechanisms, keep the basis visible','比较机制，保留口径'],
-      ['Choose a topic, then open a claim to check the original document. Each market has its own eligibility rules and dates.',
-       '选择比较主题，点击证据可查看原始文件。各市场的准入条件和生效时间须分别核对。']));
+      ['Four pilot markets. A decision can precede its effective date. Open the evidence to check project eligibility. An empty cell indicates a gap in coverage.',
+       '本表仅比较四个试点市场。决定通过后可能尚未生效，须逐项核对适用条件。空缺代表证据不足。']));
+  // Keep the underlying ledger and archived reading order intact.
+  const transitions=new Map(snapshot.events.filter(e=>e.kind==='transition').map(e=>[e.instrument,e]));
+  const stage=c=>{
+    const event=transitions.get(c.instrument);
+    return event ? (event.claimIds.includes(c.id) ? 1 : -1) : 0;
+  };
   const topic = h('select', {id:'policy-topic'},
     h('option',{value:''},L(['All topics','全部主题'])),
     TOPICS.map(([id,label])=>h('option',{value:id},L(label))));
@@ -152,7 +158,12 @@ function renderComparison(main,{snapshot,markets}){
     h('th',{scope:'row'},L(label)),pilots.map(market=>{
       const claims=snapshot.claims.filter(c=>c.markets.includes(market)&&c.mechanism===mechanism);
       if(!claims.length)return h('td',{class:'policy-meta'},L(['No verified policy evidence','暂无已核实政策证据']));
-      const evidence = c=>h('div',{},h('p',{},L(c.text)),
+      if(current)claims.sort((a,b)=>stage(b)-stage(a));
+      const evidence = c=>h('div',{},
+        stage(c) ? h('small',{class:'policy-meta'},stage(c)>0
+          ? L(['Latest status change on file','档案内最近一次状态变化'])+' · '+labelState(transitions.get(c.instrument).to)
+          : L(['Background · check subsequent status changes','背景依据 · 须核对后续状态变化'])) : null,
+        h('p',{},L(c.text)),
         link(resourceURL('dossiers',c.instrument,params.get('version'))+'#claim-'+c.id,['Source and legal scope','来源与法律范围']));
       return h('td',{},evidence(claims[0]),claims.length>1?h('details',{},
         h('summary',{},L([`Show ${claims.length-1} more`,`另有 ${claims.length-1} 条依据`])),claims.slice(1).map(evidence)):null);
@@ -198,6 +209,10 @@ export async function renderPolicyPage(app,{route,market=null,markets=[]}){
     if(!isRadar&&policyResult.status==='rejected')throw policyResult.reason;
     const {index,snapshot}=policyResult.status==='fulfilled'?policyResult.value:{index:null,snapshot:blank};
     if(!main.isConnected)return;main.replaceChildren();main.removeAttribute('aria-busy');
+    const current=!route.version || route.version===index?.head;
+    if(!isRadar && snapshot.createdAt)main.append(h('p',{class:'policy-meta','data-policy-edition':''},
+      L(current?['Evidence snapshot','政策证据快照']:['Archived evidence','历史证据版本']),
+      ' · ',snapshot.createdAt.slice(0,10),' · ',L(['Snapshot date and legal effective date may differ.','快照日期与法规生效日可能不同。'])));
     if(route.kind==='dossier'||route.kind==='story'){
       const draw=route.kind==='dossier' ? renderDossier : renderStory;
       draw(main,{snapshot,index,route,markets});
@@ -213,7 +228,7 @@ export async function renderPolicyPage(app,{route,market=null,markets=[]}){
       }
       return;
     }
-    if(route.kind==='compare')return renderComparison(main,{snapshot,index,route,markets});
+    if(route.kind==='compare')return renderComparison(main,{snapshot,current,markets});
     renderRadar(main,{snapshot,index,route,market,markets,news:newsResult.status==='fulfilled'?newsResult.value:null,
       research:researchResult.value,researchError:researchResult.status==='rejected',
       policyError:policyResult.status==='rejected',newsError:newsResult.status==='rejected'});

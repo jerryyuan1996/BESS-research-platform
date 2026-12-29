@@ -201,6 +201,12 @@ html[data-atlas] body {
 	margin: 14px 0 22px;
 	color: var(--starlight);
 }
+.atlas-resources .orbit-scope {
+	color: var(--dim);
+	font-size: var(--fs-sm);
+	line-height: 1.6;
+	margin-block: 14px;
+}
 .atlas-resources a:hover {
 	text-decoration: underline;
 	text-underline-offset: 4px;

@@ -4,11 +4,11 @@ import { app, requestRender } from '../app/state.js';
 import { homeState } from '../home/state.js';
 import { ARCHETYPES } from '../governance/archetypes.js';
 import { STAGES, STAGE_LABEL } from './parameters.js';
-import { marketAcquisition, marketAcquisitionReference, referenceInputs } from './reference.js';
-import { reviewCases } from './reviewCases.js';
+import { marketAcquisition, publicAcquisitionReference, publicReferenceInputs } from './reference.js';
+import { publicReviewCases } from './reviewCases.js';
 import { returnSettings, priceBreakdown, evidenceLine } from './priceReview.js';
 import { acquisitionDiagnostics, returnAtAcquisitionPrice } from './valuation.js';
-import { MARKET_REFERENCE, REFERENCE_CASES } from './referencePolicy.js';
+import { MARKET_REFERENCE, PUBLIC_REFERENCE_CASES } from './referencePolicy.js';
 import { explanation } from '../components/explanation.js';
 import { acquisitionPrice } from './view.js';
 import { incomeOptions } from './scenarios.js';
@@ -29,7 +29,7 @@ function priceRange(result){
     h('figcaption',{},L(['Price ceiling by scenario','各情景收购上限']),' · ',result.currency,' / MW'),
     cases.map(c=>{
       const price=amount(c);
-      const label=REFERENCE_CASES.find(r=>r.id===c.key)?.label||c.key;
+      const label=PUBLIC_REFERENCE_CASES.find(r=>r.id===c.key)?.label||c.key;
       return h('div',{'data-price-case':c.key},
         h('span',{},L(label)),
         price===null?null:h('span',{class:'acq-range-track','aria-hidden':'true'},
@@ -63,7 +63,7 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
       runOptions:selection.runOptions,incomeScenario:selection.play.route});
   }
   if(!ARCHETYPES[investor].entersAt.includes(state.stage))state.stage=ARCHETYPES[investor].defaultRoute;
-  const cases=state.stage==='ready-to-build'?reviewCases(market):[];
+  const cases=state.stage==='ready-to-build'?publicReviewCases(market):[];
   const review=cases.find(c=>c.id===state.reviewId);
   const selectedIncome=review?.inputs.strategyId||state.incomeScenario||strategyId;
   const specialHost=h('div');
@@ -214,7 +214,7 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
       saleTax:state.saleTaxPercent==null?state.saleTax:{rate:state.saleTaxPercent/100,basisPerMW:state.saleTaxBasisPerMW,includePurchase:true},
     };
     const project=marketAcquisition(market,state.stage,investor,underwrite),input=project.input;
-    const result=project.result.status==='priced'&&Array.isArray(underwrite.annual)?project.result:marketAcquisitionReference(market,state.stage,investor,underwrite);
+    const result=project.result.status==='priced'&&Array.isArray(underwrite.annual)?project.result:publicAcquisitionReference(market,state.stage,investor,underwrite);
     const output=document.createDocumentFragment();
     if(['priced','reference'].includes(result.status)){
       output.append(h('h2',{},L(result.status==='reference'?['Indicative price ceiling','参考收购上限']:['Acquisition price ceiling','收购上限'])),acquisitionPrice(result,{lab:true}));
@@ -225,13 +225,13 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
       if(evidence)output.append(evidence);
       if(Number.isFinite(state.purchasePricePerMW)){
         const outcomes=result.status==='reference'?result.referenceCases.map(c=>c.atPrice):[returnAtAcquisitionPrice(input,investor,state.purchasePricePerMW,{route:state.returnRoute})];
-        const returns=outcomes.map(o=>o?.annualReturn).filter(Number.isFinite).sort((a,b)=>a-b);
+        const favourable=result.status==='reference'?result.referenceCases.find(c=>c.key==='favourable')?.atPrice?.annualReturn:null;
         const format=r=>(r*100).toFixed(1)+'%';
         const baseIndex=result.status==='reference'?result.referenceCases.findIndex(c=>c.key==='base'):0;
         const central=outcomes[Math.max(0,baseIndex)]?.annualReturn;
         output.append(h('div',{class:'acq-at-price'},h('strong',{},L(['Expected annual return at your price','按你的报价测算的年化回报'])),
           h('p',{},Number.isFinite(central)?format(central):L(['These cash flows do not produce one reliable annual return.','这组现金流无法给出唯一可靠的年化回报。'])),
-          returns.length>1?h('div',{class:'acq-basis'},L(['Reference case above; scenario range: ','上方为基准情景；情景区间：']),format(returns[0])+' – '+format(returns.at(-1))):null,
+          Number.isFinite(favourable)?h('div',{class:'acq-basis'},L(['Conditional favourable case ', '较有利情景须另满足条件，测算回报 ']),format(favourable)):null,
           explanation(L(['How this was calculated','这项回报如何计算']),['Return at your purchase price','按报价计算回报'],h('p',{},L([
             'Uses your asking price and the selected ownership route; blank inputs use reference assumptions. The default compares holding and selling and displays the lower return. The price ceiling continues to require both applicable routes. Operating assets are held. Development cash flows are probability weighted. Tax and future spending are included.',
             '使用你输入的收购价与选定的持有方式，留空项采用参考假设。默认比较长持与出售，显示较低回报；收购上限仍要求适用的两条路线均达到目标。运营资产按长持计算。开发现金流按概率加权，已扣税费和后续投入。'])))));
@@ -246,7 +246,7 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
       const termsContent=h('div',{class:'acq-workable-content'});
       const terms=h('details',{class:'acq-workable',ontoggle:()=>{
         if(!terms.open||termsContent.childElementCount)return;
-        const t=workableTerms(market,state.stage,investor,underwrite);if(!t)return;
+        const t=workableTerms(market,state.stage,investor,underwrite,'base',{includeDelayStudy:false});if(!t)return;
         const money=x=>new Intl.NumberFormat('en',{style:'currency',currency:t.currency,maximumFractionDigits:0}).format(x),pct=x=>(x*100).toFixed(2).replace(/(\.\d)0$/,'$1')+'%';
         const requirement=underwrite.targetReturn==null?L(['the default target for each route','各路径的默认门槛']):pct(underwrite.targetReturn);
         termsContent.append(h('p',{},L([`These conditions assume a purchase price of ${money(t.pricePerMW)}/MW and ${requirement}.`,`按每 MW 收购价 ${money(t.pricePerMW)} 和${requirement}反推以下条件。`])),
@@ -257,13 +257,13 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
           h('table',{class:'acq-sensitivity'},h('caption',{},L(['Your return requirement and the price it supports','你的回报要求与对应收购上限'])),
             h('thead',{},h('tr',{},h('th',{},L(['Target','目标回报'])),h('th',{},L(['Maximum price / MW','收购上限／MW'])))),
             h('tbody',{},t.priceSensitivity.map(c=>h('tr',{},h('td',{},pct(c.targetReturn)),h('td',{},c.status==='priced'?money(c.pricePerMW):L(['Requires improved terms','需改善条件'])))))),
-          ...t.delays.map(d=>h('p',{},L([`If operation is delayed ${d.months} months: `,`若投运推迟${d.months}个月：`]),L(['price ceiling ','收购上限 ']),money(d.pricePerMW)+'/MW',d.atPrice?L(['; return at your price ','；按当前报价的回报 '])+pct(d.atPrice.annualReturn):'')));
+          h('p',{class:'acq-basis'},L(['Check whether commissioning delays would affect contract eligibility, first receipts or funding needs.','投运推迟可能影响合同资格、首笔回款及资金需求，须核查相关条件。'])));
       }},h('summary',{},L(['What price, build budget or contract would meet my target?','什么价格、建设预算或合同条件能达到我的目标？'])),termsContent);output.append(terms);
       if(!ARCHETYPES[investor].entersAt.includes(state.stage))output.append(h('p',{class:'cap'},L(['Scenario reference: this buyer’s usual entry conditions are not cleared by calculating a price.','情景参考：算得出价格，不表示这类买方已满足该阶段的进入条件。'])));
       const download=h('button',{class:'btn',type:'button',onclick:()=>{
-        const refs=result.status==='reference'?referenceInputs(market,state.stage,underwrite):null;
+        const refs=result.status==='reference'?publicReferenceInputs(market,state.stage,underwrite):null;
         const snapshot={version:3,kind:'acquisition-case',savedAt:new Date().toISOString(),market:id,investor,...(review?{reviewId:review.id}:{}),input:refs?.find(c=>c.key==='base')?.input??input,
-          ...(result.status==='reference'?{referenceInputs:referenceInputs(market,state.stage,underwrite)}:{}),result};
+          ...(refs?{referenceInputs:refs}:{}),result};
         const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));
         const link=h('a',{href:url,download:`${id}-${state.stage}-acquisition.json`});link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       }},L(['Save this calculation','保存本次测算']));output.append(download);

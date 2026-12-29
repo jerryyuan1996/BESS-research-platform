@@ -130,7 +130,7 @@ test('fade Example follows only the bound model inputs and cannot fabricate miss
 
 test('price table values equal bound case values; USD never enters the JPY plot or table',()=>{
   const dataRows=chartRows(),expected=priceTableRows(dataRows);
-  assert.equal(expected.length,9);
+  assert.equal(expected.length,6);assert.ok(expected.every(c=>c.key!=='cautious'));
   for(const row of rows){
     const shot=shots(composeStory(row.id)).find(s=>s.id==='jp-08'),ctx=context(row),node=priceChart(shot,ctx,{compare:true});
     assert.equal(data(node,'axis-currency','JPY').length,2);assert.equal(data(node,'currency','USD').length,1);
@@ -154,7 +154,8 @@ test('resolved synthetic chart inputs produce a render-time price difference; mi
   assert.equal(data(node,'discount-jpy',String(300000000-base.pricePerMW)).length,2);
   area.cases[0].pricePerMW=null;const missing=priceChart(shot,ctx,{data:copy});
   assert.equal(data(missing,'case','cautious').length,0);
-  assert.equal(priceTableRows([area]).length,2);
+  assert.equal(data(missing,'case','base').length,0);
+  assert.equal(priceTableRows([area]).length,1);
 });
 
 test('Kyushu keeps physical/revenue panels separate and plots only anchored monthly days with their window',()=>{

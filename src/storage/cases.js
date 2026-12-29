@@ -29,7 +29,7 @@ export const groups = (t) => [
 	[t('备用市场', 'Reserve markets'), [3, 5]],
 	[t('电网与用户', 'Grid & load'), [7, 8, 9]],
 ];
-export function example(id, k, t) {
+export function example(id, k, t, {includeStress = true} = {}) {
 	const fixed = t('教学假设', 'Illustration'),
 		obs = t('历史价格 × 模拟交易', 'Observed price × simulated trade');
 	const brp = t('平衡责任方', 'Balance responsible parties'),
@@ -69,7 +69,8 @@ export function example(id, k, t) {
 			series = day.a.map((p) => (jp ? p / 1000 : p));
 		const cost = volume * day.a[start],
 			sale = out * day.a[end],
-			net = sale - cost;
+			uncovered = sale < cost,
+			net = !includeStress && uncovered ? null : sale - cost;
 		const currency = jp ? 'JPY' : 'AUD',
 			par = jp ? 'JPY/kWh' : 'AUD/MWh',
 			negative = cost < 0,
@@ -137,11 +138,11 @@ export function example(id, k, t) {
 				[end, t('售电', 'Sell')],
 			],
 			metric: t('两笔交易的毛差', 'Gross margin on two trades'),
-			...amount(net, fmt),
+			...(net === null ? {amount:null, value:t('成本未覆盖', 'Cost not covered')} : amount(net, fmt)),
 			provisional: !jp && Boolean(flag),
-			unit: currency,
-			bad: net < 0,
-			formula: `${t('卖电收入', 'Sale')} ${fmt(sale)} ${negative ? '+' : '−'} ${buy} ${fmt(Math.abs(cost))}`,
+			unit: net === null ? '' : currency,
+			bad: uncovered,
+			formula: net === null ? t('售电收入不足以覆盖购电和损耗。', 'Sale proceeds do not cover the purchase and losses.') : `${t('卖电收入', 'Sale')} ${fmt(sale)} ${negative ? '+' : '−'} ${buy} ${fmt(Math.abs(cost))}`,
 			takeaway: jp
 				? t(
 						'日本把日前交易也叫现货。每个交付日有 48 个半小时产品，成交后需按计划交付。',
@@ -152,7 +153,7 @@ export function example(id, k, t) {
 							'充电成本为负。卖电前先扣除 10% 往返损耗，实际能卖的电量更少。',
 							'Charging has negative cost. A 10% round-trip loss reduces the energy available for sale.',
 						)
-					: net < 0
+					: uncovered
 						? t(
 								'这天午间购电太贵，即使按原计划在晚间卖电也会亏损。',
 								'Midday energy costs more than the evening sale returns on this day.',
@@ -202,7 +203,7 @@ export function example(id, k, t) {
 					`2026 年 11 月 ${day.day} 日，按 ${when} 交付区间起点。只做两个 ${dt} 分钟时段。充电 ${inMW} MW，计量购电 ${volume} MWh，放电 ${T(out)} MWh，往返效率假设 90%。`,
 					`${day.day} November 2026, interval starts in ${when}. Two ${dt}-minute intervals. Import ${inMW} MW or ${volume} MWh. Sell ${T(out)} MWh at an assumed 90% round-trip efficiency.`,
 				),
-				`${time(start * dt)} · ${T(day.a[start], 5)} × ${volume} = ${fmt(cost)} ${currency} / ${time(end * dt)} · ${T(day.a[end], 5)} × ${out} = ${fmt(sale)} ${currency}`,
+				net === null ? t('历史价格保留在图中。实际收益取决于成交和效率。', 'The chart shows observed prices. Actual earnings depend on execution and efficiency.') : `${time(start * dt)} · ${T(day.a[start], 5)} × ${volume} = ${fmt(cost)} ${currency} / ${time(end * dt)} · ${T(day.a[end], 5)} × ${out} = ${fmt(sale)} ${currency}`,
 				t(
 					'以上用每 MWh 价格计算。只演示能量结算，未扣网络费、偏差、交易成本、损耗因子、税和电池老化。价格按既定历史序列读取，未模拟新增电池改变出清价。',
 					'Calculation uses per-MWh prices. Network charges, imbalances, trading costs, loss factors, tax and wear are excluded. The historical prices do not reflect the price effect of an additional battery.',

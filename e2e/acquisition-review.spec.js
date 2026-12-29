@@ -35,6 +35,10 @@ test('the private rate editor stays folded, responds before blur and resets the 
   const saved=JSON.parse(await readFile(await (await event).path(),'utf8'));
   expect(saved.input.targetReturn).toBe(.1025);
   expect(saved.reviewId).toBe('floor');
+  for (const cases of [saved.referenceInputs, saved.result.referenceCases]) {
+    expect(cases.map(c=>c.key)).toEqual(['base','favourable']);
+  }
+  expect(JSON.stringify(saved)).not.toMatch(/cautious|bearHoldIRR|hourly-stress/);
   await rate.fill('101');
   await expect(lab.getByRole('alert')).toBeVisible();
   await expect(price).toHaveCount(0);
@@ -55,9 +59,9 @@ test('the private rate editor stays folded, responds before blur and resets the 
   await lab.locator('.acq-lab-output').screenshot({path:info.outputPath('price-review-zh.png')});
   await menuFor(lab).selectOption('hourly');
   await expect(price).toContainText('24,129');
-  await menuFor(lab).selectOption('no-reserves');
-  await expect(price).toContainText('无正买价');
-  await expect(lab.locator('.acq-route-audit')).toContainText('7.81%');
+  await expect(menuFor(lab).locator('option[value*="stress"], option[value="no-reserves"], option[value="merchant-only"]')).toHaveCount(0);
+  await expect(lab.locator('[data-price-case="cautious"]')).toHaveCount(0);
+  await expect(lab.locator('[data-price-case="base"]')).toHaveCount(1);
   await page.reload();
   await expect(page.locator('.acq-return-settings input')).toHaveValue('');
 });

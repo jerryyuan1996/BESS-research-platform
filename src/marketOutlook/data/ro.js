@@ -16,7 +16,7 @@ export default {
   ],
   "summary": [
     "On 1 October Transelectrica counted 1,162 MW and 2,312 MWh of storage. A further €150 million aid scheme targets at least 2,174 MWh of standalone batteries. The number that matters next is how much of that fleet qualifies to bid for the same reserve products.",
-    "截至 10 月 1 日，输电运营商统计已安装储能约 1,162 MW、2,312 MWh。获批的 1.5 亿欧元补助计划计划支持至少 2,174 MWh 独立电池。接下来决定价格的是有多少电站取得同一种备用资格，并开始同时报价。"
+    "截至 10 月 1 日，输电运营商统计已安装储能约 1,162 MW、2,312 MWh。获批的 1.5 亿欧元补助计划拟支持至少 2,174 MWh 独立电池。接下来决定价格的是有多少电站取得同一种备用资格，并开始同时报价。"
   ],
   "demandOutlook": [
     "I expect prices for short reserve calls to weaken as new batteries qualify. Evenings with weak wind and low hydro output will still reward sites that can charge on midday solar and deliver into import-dependent areas. That favours operators who can switch between reserve bids and energy trading.",

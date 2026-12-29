@@ -18,6 +18,7 @@
 [data-phase='5'] { --bar: var(--phase-5); }
 
 .ix-plan-heading h3 { font-size: var(--fs-xl); margin: 0; }
+.ix-time-origin .ix-entry-note { display: block; margin-top: 6px; line-height: 1.55; }
 .ix-key-dates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 14px 0 0; border-block: 1px solid var(--ix-line); }
 .ix-key-dates > div { padding: 12px 18px; border-right: 1px solid var(--ix-line); min-width: 0; }
 .ix-key-dates > div:first-child { padding-left: 0; }

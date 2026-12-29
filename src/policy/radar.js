@@ -123,11 +123,11 @@ export function renderIntelligenceRadar(main, {snapshot,index,market,markets,new
     h('div',{class:'policy-heading'},h('div',{},
       h('div',{class:'policy-kicker'},L(['POLICY & INDUSTRY INTELLIGENCE','政策与行业情报'])),
       h('h1',{},market?`${L(market.manifest.name)} · ${L(['Intelligence radar','情报雷达'])}`:L(['Global intelligence radar','全球情报雷达'])),
-      h('p',{class:'policy-meta'},L(['Track price changes, official outlooks and policy dates. Check the underlying evidence before revising project assumptions.',
-        '跟踪电价异动、机构展望和政策节点。调整项目假设前，先核对原始证据。'])))),
+      h('p',{class:'policy-meta'},L(['Policy, news and observations update separately. Zero events means no matching records here. Verify effective dates and eligibility before revising assumptions.',
+        '政策、新闻与市场观察各有更新日期。零条仅代表这里没有匹配记录。调整项目假设前，先核对生效日和适用条件。'])))),
     h('div',{class:'intelligence-summary'+(research?' has-observations':'')},
       counts(index?totalEvents.length:'—',['Policy events','政策事件'],index?
-        `${L(['Historical snapshot','历史快照'])} · ${date(snapshot.createdAt || index.publishedAt)}` : L(['No verified snapshot available','暂无已核实快照'])),
+        `${L(params.has('version') && params.get('version')!==index.head ? ['Historical snapshot · archive','历史快照 · 旧版'] : ['Historical snapshot · on file','本版政策快照'])} · ${date(snapshot.createdAt || index.publishedAt)}` : L(['No verified snapshot available','暂无已核实快照'])),
       counts(news?totalNews.length:'—',['Industry headlines','行业新闻'],news?
         `${L(['Feed checked','新闻源检查'])} · ${date(news.snapshot.fetchedAt)}` : L(['Feed unavailable','新闻源暂不可用'])),
       research ? counts(totalNotes.length,['Market observations','市场观察'],
@@ -217,6 +217,9 @@ export function renderIntelligenceRadar(main, {snapshot,index,market,markets,new
     layout.append(preview);
   }
   main.append(layout);feed.scrollTop=Number(params.get('list_y'))||0;
+  if (location.hash === '#radar' && !preview && !returnToItem) requestAnimationFrame(() => {
+    if (layout.isConnected && location.hash === '#radar') layout.scrollIntoView({block:'start',behavior:'instant'});
+  });
   if(preview){preview.focus({preventScroll:true});preview.scrollIntoView({block:'nearest',behavior:'instant'});}
   else if(returnToItem){main.querySelector(`[data-news-item="${CSS.escape(returnToItem)}"] button, [data-policy-event="${CSS.escape(returnToItem)}"] button, [data-radar-note="${CSS.escape(returnToItem)}"] button`)?.focus({preventScroll:true});returnToItem=null;}
   main.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected)update('selected','');});

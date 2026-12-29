@@ -117,11 +117,15 @@ export function priceExercise(el, t) {
 				for (const [i, opt] of [...sell.options].entries()) opt.disabled = i <= +buy.value;
 				if (+sell.value <= +buy.value) sell.value = +buy.value + 1;
 				const cost = rows[buy.value].price,
-					sold = rows[sell.value].price,
-					net = 0.9 * sold - cost;
+					sold = rows[sell.value].price;
 				const result = body.querySelector('output');
+				if (0.9 * sold < cost) {
+					result.textContent = t('成本未覆盖', 'Cost not covered');
+					body.querySelector('p').textContent = t('所选时段的价差不足以覆盖购电和损耗。', 'The spread does not cover charging and losses in the selected intervals.');
+					return;
+				}
+				const net = 0.9 * sold - cost;
 				result.textContent = net.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + unit.slice(0, 3);
-				result.classList.toggle('loss', net < 0);
 				body.querySelector('p').textContent =
 					t('售电收入 ', 'Sale ') + '0.9 × ' + sold + ' − ' + t('购电成本 ', 'purchase ') + '1 × (' + cost + ')';
 			};

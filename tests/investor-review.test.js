@@ -1,3 +1,6 @@
+import { runScenarioSet } from '../src/comparison/refinement.js';
+import { referenceInvestment } from '../src/opportunities/investment.js';
+import { opportunitiesFor } from '../src/opportunities/catalog.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { opportunities, caseFor, LENSES } from '../src/experience/model.js';
@@ -57,21 +60,30 @@ test('approximate dates never become a made-up deadline',()=>{
   assert.equal(eventCountdown({expected:null,days:null})[1],'日期待公布');
   assert.equal(eventDue('2028-02'),'2028-02-29');
 });
-test('downside reuses the original debt amount and reconciles to the published investment case',()=>{
+// Exercise independent risk research without reintroducing scenario results into the published rows.
+function researchOverrides(row){
+  const {variant,base}=caseFor(row);
+  return runScenarioSet(variant,base.strategyId,5,row.econ.runOptions||{}).bear.overrides;
+}
+test('independent risk analysis keeps the base debt while the published case omits stress metrics',()=>{
   const row=opportunities('infraFund').find(r=>r.id==='de');
-  const a=analyseRisk(row,'infraFund',caseFor(row).overrides);
+  const overrides=researchOverrides(row), a=analyseRisk(row,'infraFund',overrides);
   near(a.reference.holdReturn.annualReturn,row.investment.holdIRR);
-  near(a.stressed.holdReturn.annualReturn,row.investment.bearHoldIRR);
+  const options=opportunitiesFor(row.id)[0]?.screeningByInvestor?.infraFund;
+  const check=referenceInvestment(row.market,'infraFund',row.play,{...options,economicOverrides:overrides});
+  near(a.stressed.holdReturn.annualReturn,check.result.holdReturn.annualReturn);
+  for(const key of ['bearHoldIRR','bearIRR','bearNetUSD'])assert.ok(!Object.hasOwn(row.investment,key));
   near(a.fixed.loanPerMW,row.investment.leverage.loanPerMW);
   assert.ok(a.fixed.annualReturn<row.investment.leveredIRR);
   assert.ok(Number.isFinite(a.minCover));
   const unchanged=analyseRisk(row,'infraFund',{});
   near(unchanged.fixed.annualReturn,row.investment.leveredIRR);
 });
-test('ungraded Spain and Ontario still have a comparable declared downside',()=>{
+test('ungraded Spain and Ontario retain separate research capability, without published stress results',()=>{
   for(const id of ['es','ca_on']){
     const row=opportunities('infraFund').find(r=>r.id===id);
-    assert.ok(Number.isFinite(row.investment.bearHoldIRR),id);
-    assert.ok(row.investment.bearHoldIRR<row.investment.holdIRR,id);
+    assert.ok(!Object.hasOwn(row.investment,'bearHoldIRR'),id);
+    const value=analyseRisk(row,'infraFund',researchOverrides(row)).stressed.holdReturn.annualReturn;
+    assert.ok(Number.isFinite(value)&&value<row.investment.holdIRR,id);
   }
 });
