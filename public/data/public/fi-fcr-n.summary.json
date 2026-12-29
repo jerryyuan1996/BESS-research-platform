@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-28T16:54:44.245Z",
+  "fetchedAt": "2026-12-29T15:11:32.910Z",
   "coverage": {
-    "from": "2025-12-28T17:00:00.000Z",
-    "to": "2026-12-28T22:00:00.000Z",
+    "from": "2025-12-29T16:00:00.000Z",
+    "to": "2026-12-29T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8766
+    "points": 8767
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-28",
-      "n": 7,
-      "mean": 3.97,
-      "min": 3.67,
-      "max": 4.15,
-      "spread": 3.97,
-      "charge": null,
-      "discharge": 3.97
-    },
-    {
       "d": "2025-12-29",
-      "n": 24,
-      "mean": 4.09,
-      "min": 3.67,
-      "max": 5,
-      "spread": 4.09,
+      "n": 8,
+      "mean": 4.03,
+      "min": 3.79,
+      "max": 4.67,
+      "spread": 4.03,
       "charge": null,
-      "discharge": 4.09
+      "discharge": 4.03
     },
     {
       "d": "2025-12-30",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-28",
-      "n": 23,
-      "mean": 2.01,
+      "n": 24,
+      "mean": 2.13,
       "min": 1.1,
-      "max": 3.66,
-      "spread": 2.01,
+      "max": 5,
+      "spread": 2.13,
       "charge": null,
-      "discharge": 2.01
+      "discharge": 2.13
+    },
+    {
+      "d": "2026-12-29",
+      "n": 23,
+      "mean": 4.04,
+      "min": 2.23,
+      "max": 5.31,
+      "spread": 4.04,
+      "charge": null,
+      "discharge": 4.04
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:4a95f974c6d0f155a5b78c6421d8df29d4468d737d7aad96931cf3fbb5b6e052",
-    "points": 8766
+    "contentChecksum": "sha256:2cf3c5c3d6b965075de5af4e58147d64adc7bd9653a7e1e67efda03e78b627ba",
+    "points": 8767
   },
-  "summaryChecksum": "sha256:e3a309fa5b1c0a9f4a3e0b99163a721012df529bc5a32d5c7e256ea7a01b3e90"
+  "summaryChecksum": "sha256:ae5cdcb8cb94b1b59fb1327c306267e8c3104ce20da5750db0548bc81a0630d9"
 }

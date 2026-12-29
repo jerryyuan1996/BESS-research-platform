@@ -13,12 +13,12 @@
     "licence": "AEMO — free reuse with attribution",
     "attribution": "Source: AEMO WEM data"
   },
-  "fetchedAt": "2026-12-28T16:55:00.726Z",
+  "fetchedAt": "2026-12-29T15:11:35.998Z",
   "coverage": {
-    "from": "2025-12-28T17:00:00.000Z",
-    "to": "2026-12-27T23:30:00.000Z",
+    "from": "2025-12-29T15:30:00.000Z",
+    "to": "2026-12-28T23:30:00.000Z",
     "resolution": "PT30M",
-    "points": 17485
+    "points": 17488
   },
   "units": {
     "price": "AUD/MWh"
@@ -32,31 +32,31 @@
   "staleAfterHours": 96,
   "derived": {
     "authority": "derived",
-    "points": 17485,
-    "coverageDays": 365,
+    "points": 17488,
+    "coverageDays": 366,
     "pointsPerHour": 2,
-    "mean": 106.74,
+    "mean": 106.76,
     "median": 101.33,
-    "stdev": 53.8,
-    "p5": 51.45,
-    "p95": 167.14,
-    "negativeHoursPct": 0.005661995996568487,
-    "spreadMean": 56.61,
+    "stdev": 53.76,
+    "p5": 51.57,
+    "p95": 167.13,
+    "negativeHoursPct": 0.005661024702653248,
+    "spreadMean": 56.62,
     "spreadMedian": 49.8,
     "spreadP25": 31.98,
     "spreadP75": 67.78,
     "spreadDays": 364,
-    "chargeMean": 81.65,
-    "dischargeMean": 138.26,
+    "chargeMean": 81.67,
+    "dischargeMean": 138.3,
     "durationHours": 7
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 73206,
-    "marginPerCycle": 295.38,
+    "revenuePerMW": 73227,
+    "marginPerCycle": 295.47,
     "inputs": {
-      "chargeMean": 81.65304160125586,
-      "dischargeMean": 138.25985871271587,
+      "chargeMean": 81.67481161695446,
+      "dischargeMean": 138.29735086342228,
       "durationHours": 7,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
@@ -72,13 +72,13 @@
   "daily": [
     {
       "d": "2025-12-29",
-      "n": 46,
-      "mean": 30.35,
-      "min": -10.17,
-      "max": 75.37,
-      "spread": 70.12,
-      "charge": 0.25,
-      "discharge": 70.37
+      "n": 1,
+      "mean": 69.69,
+      "min": 69.69,
+      "max": 69.69,
+      "spread": null,
+      "charge": null,
+      "discharge": null
     },
     {
       "d": "2025-12-30",
@@ -3712,10 +3712,20 @@
     },
     {
       "d": "2026-12-28",
-      "n": 16,
-      "mean": 73.66,
-      "min": 39.75,
+      "n": 48,
+      "mean": 50.81,
+      "min": -10.52,
       "max": 89.88,
+      "spread": 75.85,
+      "charge": 8.17,
+      "discharge": 84.02
+    },
+    {
+      "d": "2026-12-29",
+      "n": 16,
+      "mean": 45.15,
+      "min": 23.27,
+      "max": 62.04,
       "spread": null,
       "charge": null,
       "discharge": null
@@ -3723,8 +3733,8 @@
   ],
   "sourceSnapshot": {
     "file": "wa-wem-prices.json",
-    "contentChecksum": "sha256:9cf7cdeda710521eedc2eb814431f1ae9ecf53dba84006eb260eb94edcba0aaf",
-    "points": 17485
+    "contentChecksum": "sha256:774feadf131658101fc34e05d5112b4ca39f2fb85d307f49ddce1c99ce99ae20",
+    "points": 17488
   },
-  "summaryChecksum": "sha256:a89803056811348052deb27b838d42263010f99eb87ead4fc45b9c76d044e7dd"
+  "summaryChecksum": "sha256:ed8b38c3b33fe8364cc7179a7a779f372b72b9f929ff895677773e6c08773a4f"
 }
