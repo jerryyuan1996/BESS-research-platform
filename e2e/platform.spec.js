@@ -56,6 +56,8 @@ test('Investment Lab saves the displayed scenario, pricing hurdle and project ev
     expect(Object.keys(record.dataVintages)).not.toHaveLength(0);
   }
   expect(record.exitClock).toBe('operating-years');
+  expect(record.snapshot.comparison.ranges).toBeUndefined();
+  expect(record.snapshot.comparison.merchantVintage?.cases).toBeUndefined();
   expect(record.result.valuationRates.secured).toBe(0.065);
   expect(record.entryPrice.hurdle).toBe(0.12);
   expect(record.projectEvidence.find(g=>g.id==='connection').status).toBe('provided');
@@ -66,6 +68,24 @@ test('Investment Lab saves the displayed scenario, pricing hurdle and project ev
   await expect(page.getByRole('button',{name:'保存投资情景',exact:true})).toBeVisible();
   await page.screenshot({path:testInfo.outputPath('investment-lab-zh.png')});
   expect(errors).toEqual([]);
+});
+
+test('the investment lab explains merchant exposure without quoting scenario endpoints',async({page})=>{
+  for (const lang of ['en','zh']) {
+    await page.goto('/investment-lab?market=ercot&lang='+lang);
+    await page.locator('.lab-legacy:not(#cycle-sensitivity) > summary').click();
+    const buttons = page.getByRole('button',{name:lang==='en'?'Revenue basis':'收入依据',exact:true});
+    await expect(buttons).toHaveCount(2);
+    for (let i=0;i<2;i++) {
+      const field = buttons.nth(i).locator('xpath=../..');
+      await expect(field.locator('.lab-range > span').first()).toContainText(lang==='en'?'Base':'基准值');
+      await buttons.nth(i).click();
+      const basis = page.locator('.lab-basis-body');
+      await expect(basis).toBeVisible();
+      await expect(basis).not.toContainText(/downside|下行情形|下行情景/i);
+      await page.getByRole('button',{name:lang==='en'?'Hide evidence':'收起依据',exact:true}).click();
+    }
+  }
 });
 
 test('the global matrix and investment brief load without browser errors',async({page},testInfo)=>{

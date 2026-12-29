@@ -10,6 +10,11 @@ const clone = value => JSON.parse(JSON.stringify(value));
 export function createCaseRecord({ market, strategyId, exitYear, overrides = {}, runOptions = {}, conventions = null,
   modelCommit, dataVintages = null, entryStage = 'ready-to-build', projectEvidence = {}, savedAt = new Date().toISOString() }){
   const snapshot = clone({manifest:market.manifest,comparison:market.comparison});
+  // Replay needs the starting economics and the reader's overrides. The
+  // editable bands and vintage scenarios also contain unselected cases.
+  // Leave the market registry and previously saved records untouched.
+  delete snapshot.comparison.ranges;
+  if (snapshot.comparison.merchantVintage) delete snapshot.comparison.merchantVintage.cases;
   const variant = withOverrides(snapshot,overrides);
   const initial = runCase(variant,strategyId,exitYear,runOptions);
   if (initial.na) throw new Error('An unpriced case cannot be saved as a priced investment case.');

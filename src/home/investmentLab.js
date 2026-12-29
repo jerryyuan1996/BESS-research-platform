@@ -175,20 +175,21 @@ function renderLegacyCapitalControls(parent){
 
 /* ---- B. the assumptions form -------------------------------------------- */
 
-function basisDrawer(key, range){
+function basisDrawer(key, range, revenueBasis){
   const open = homeState.labOpenBasis === key;
   const toggle = h('button', {
     class: 'lab-basis-btn',
     type: 'button',
     'aria-expanded': String(open),
     onclick: () => { homeState.labOpenBasis = open ? null : key; rerender(); },
-  }, open ? L(['Hide evidence', '收起依据']) : L(['Why this range', '区间依据']));
+  }, open ? L(['Hide evidence', '收起依据']) : L(revenueBasis ? ['Revenue basis', '收入依据'] : ['Why this range', '区间依据']));
 
   const wrap = h('div', { class: 'lab-basis' }, toggle);
   if (!open) return wrap;
 
   const body = h('div', { class: 'lab-basis-body' });
-  if (range.basis) body.append(h('div', {}, L(range.basis)));
+  const basis = revenueBasis || range.basis;
+  if (basis) body.append(h('div', {}, L(basis)));
   if (range.source) body.append(h('div', { class: 'cap' },
     L(['Source: ', '来源：']) + range.source));
   if (range.kind === 'dispersed') body.append(h('div', { class: 'cap' }, L(DISPERSION_NOTE)));
@@ -236,6 +237,11 @@ function reliefWarning(market, fieldKey){
 function renderField(parent, field, market, overrides){
   const mf = market.manifest;
   const range = field.range;
+  // The endpoints of these two bands are also the research scenarios.
+  // Show the base and exposure year while keeping the existing input checks.
+  const revenueBasis = (field.key === 'merchGross' || field.key === 'services')
+    ? market.comparison.merchantVintage?.basis || ['Check the first year the owner earns this revenue.', '请核实业主从哪一年开始取得这笔收入。']
+    : null;
   const current = Number.isFinite(overrides[field.key]) ? overrides[field.key] : field.value;
   const moved = isMoved(current, range);
 
@@ -243,8 +249,7 @@ function renderField(parent, field, market, overrides){
     class: 'inp' + (moved ? ' moved' : ''),
     type: 'number',
     step: String(stepFor(field, range)),
-    min: String(range.min),
-    max: String(range.max),
+    ...(revenueBasis ? {} : { min: String(range.min), max: String(range.max) }),
     value: String(current),
   });
   /* Clamp on commit, not on keystroke: typing "1" on the way to "150" must not
@@ -260,12 +265,14 @@ function renderField(parent, field, market, overrides){
     h('label', {}, L(field.label)),
     input,
     h('div', { class: 'lab-range' },
-      h('span', {}, fmtValue(range.min, field, mf, range) + ' – ' + fmtValue(range.max, field, mf, range)),
+      h('span', {}, revenueBasis
+        ? L(['Base ', '基准值 ']) + fmtValue(range.seed, field, mf, range)
+        : fmtValue(range.min, field, mf, range) + ' – ' + fmtValue(range.max, field, mf, range)),
       chip(KIND_TONE[range.kind] || 'info', L(KIND_LABEL[range.kind] || KIND_LABEL.dispersed)),
       range.gate ? chip('serious', L(['gate ' + range.gate, '研究缺口 ' + range.gate])) : null,
-      moved ? chip('warn', L(['base ', '基准值 ']) + fmtValue(range.seed, field, mf, range)) : null),
+      moved && !revenueBasis ? chip('warn', L(['base ', '基准值 ']) + fmtValue(range.seed, field, mf, range)) : null),
     reliefWarning(market, field.key),
-    basisDrawer(field.key, range));
+    basisDrawer(field.key, range, revenueBasis));
 
   parent.append(row);
 }
@@ -278,10 +285,10 @@ function renderAssumptions(parent, market, fields, overrides){
     [badge('illus')]);
 
   c.append(h('div', { class: 'note' },
-    h('b', {}, L(['Every field is bounded by evidence. ', '每个输入均受证据约束。'])),
+    h('b', {}, L(['Check the source of each input. ', '请核实每项输入的依据。'])),
     L([
-      'A value can only be moved inside the range its market declares, and each range says which of its endpoints is an observation and which is not. Where no published band exists the field is marked accordingly and carries a research gate — those are the numbers to distrust first.',
-      '取值仅可在所属市场声明的区间内调整，且每个区间均说明其端点中哪些为实测观察值、哪些不是。若无公开区间，该输入将被相应标注并附带研究缺口编号 — 这些正是最应存疑的数值。',
+      'Trading and services show the base value and when the owner earns that income. Inputs outside the market limits are adjusted to the nearest limit. Check the value after editing and verify any flagged gaps.',
+      '交易和系统服务列出基准值，并说明业主何时取得收入。超出市场允许范围的输入会自动调整至最近的边界。修改后请核对实际取值，并优先查证带有研究缺口标记的项目。',
     ])));
 
   const head = h('div', { class: 'lab-form-head' },
@@ -326,14 +333,6 @@ function renderAssumptions(parent, market, fields, overrides){
 }
 
 /* ---- C. outputs --------------------------------------------------------- */
-
-function deltaChip(now, seed, fmt){
-  if (now == null || seed == null || !Number.isFinite(now) || !Number.isFinite(seed)) return null;
-  const d = now - seed;
-  if (Math.abs(d) < 1e-9) return null;
-  return { text: (d > 0 ? '+' : '−') + fmt(Math.abs(d)), cls: d > 0 ? 'good' : 'bad' };
-}
-
 
 /* ---------------------------------------------------------------------------
    THE LAB'S PRINT ADAPTER.
@@ -401,7 +400,6 @@ function labPrintContext(market, seedMarket, fields, overrides, strategyId, exit
 
 function renderOutputs(parent, market, seedMarket, strategyId, exitYear, conventions, fields, overrides){
   const now = runCase(market, strategyId, exitYear);
-  const seed = runCase(seedMarket, strategyId, exitYear);
   const stratName = strategyById(strategyId).n;
 
   const c = card(
@@ -425,12 +423,9 @@ function renderOutputs(parent, market, seedMarket, strategyId, exitYear, convent
     : null;
 
   const kpis = h('div', { class: 'kpis' },
-    kpi(L(['15-yr hold IRR', '15年持有IRR']), fmtIRRor(now.irrHold, now.irrHoldAbsent, L),
-      deltaChip(now.irrHold, seed.irrHold, v => fmt1(v * 100) + 'pp')),
-    kpi(L(['Exit-year IRR', '退出年IRR']), fmtIRRor(now.irrExit, now.irrExitAbsent, L),
-      deltaChip(now.irrExit, seed.irrExit, v => fmt1(v * 100) + 'pp')),
-    kpi(L(['MOIC at exit', '退出时MOIC']), fmtX(now.moic),
-      deltaChip(now.moic, seed.moic, v => fmt1(v) + '×')),
+    kpi(L(['15-yr hold IRR', '15年持有IRR']), fmtIRRor(now.irrHold, now.irrHoldAbsent, L)),
+    kpi(L(['Exit-year IRR', '退出年IRR']), fmtIRRor(now.irrExit, now.irrExitAbsent, L)),
+    kpi(L(['MOIC at exit', '退出时MOIC']), fmtX(now.moic)),
     kpi(L(['Payback', '回收期']), now.payback ? now.payback + L([' yr', '年']) : '—'),
     kpi(L(['Yr-1 cash per $1M', '每$1M第1年现金']), fmtUSDk(now.eb1 * 1e6 / now.net)),
     kpi(L(['kW per $1M', '每$1M可控kW']), fmtN(now.kwPerM)),
@@ -602,8 +597,8 @@ export function renderInvestmentLab(main, marketList, exitYear){
 
   const tail = h('div');
   tail.append(why([
-    'Test lower revenues and higher costs before setting a purchase price. Verify the contracts and project inputs, and use the acquisition calculation above for the price decision.',
-    '确定收购价格前，先测试收入下降、成本上升的情况，再核实合同和项目资料。收购决策使用上方的价格上限及对应回报。',
-  ], ['Check the downside before setting a price','确定价格前先看不利情景']));
+    'Verify who pays, when cash arrives and which deductions the owner bears. Match receipts to debt service dates before relying on the acquisition price above.',
+    '先核实谁付款、何时到账、哪些扣款由业主承担。将实际收款日与还本付息日对照后，再评估上方的收购价格。',
+  ], ['Check payment terms before setting a price','定价前核实付款条款']));
   legacy.append(tail);main.append(legacy);
 }

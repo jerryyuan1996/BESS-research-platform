@@ -105,7 +105,13 @@ for (const market of markets) test(`${market.manifest.id}: own narrative, decisi
         expect(own).toBeTruthy();
         const expected = walk(conciseResearchSpec({blocks:own.blocks}).blocks).filter(b=>b.t==='why');
         const actual = normalize(await decision.innerText());
-        if (expected.length) expect(expected.some(why=>actual.includes(normalize(text(why.text))))).toBeTruthy();
+        if (expected.length) {
+          // The source can already include the percent sign before the template adds its own.
+          // Require a single sign on screen and still compare every digit of the original explanation.
+          expect(actual).not.toMatch(/\d%%/);
+          const explanations = expected.map(why => normalize(text(why.text).replace(/(\d)%%/g, '$1%')));
+          expect(explanations.some(explanation => actual.includes(explanation))).toBeTruthy();
+        }
         else if (owner !== 'wa') expect(walk(own.blocks).filter(b=>b.t==='p').some(p=>actual.includes(normalize(text(p.text))))).toBeTruthy();
         expect(await body.locator('[data-research-card]').evaluateAll(nodes => nodes.map(n => n.dataset.researchCard))).toEqual(units.map(u => u.key));
         expect(await body.evaluate(el => el.querySelector(':scope > :not(.revenue-return)').classList.contains('market-revenue-decision'))).toBe(true);
