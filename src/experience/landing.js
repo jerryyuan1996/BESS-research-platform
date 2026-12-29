@@ -31,6 +31,7 @@ const action = (cls, label, text = L(label)) =>
 	h('button', { type: 'button', class: cls, 'aria-label': L(label), title: L(label) }, text);
 let visited = false;
 function cover({ rows, on, priced }) {
+	const pending = FUND_SCREEN.total - priced;
 	const initial = new URLSearchParams(location.search).get('orbit');
 	// Only offer the entrance on a direct home load. Internal links and Back
 	// must always reveal the working atlas immediately.
@@ -61,8 +62,8 @@ function cover({ rows, on, priced }) {
 					' markets. ' +
 					priced +
 					' have comparable return models, ' +
-					(FUND_SCREEN.total - priced) +
-					' await pricing and ' +
+					pending +
+					(pending === 1 ? ' awaits pricing and ' : ' await pricing and ') +
 					researchRows.length +
 					' have draft screens.',
 				'覆盖 ' +
@@ -70,7 +71,7 @@ function cover({ rows, on, priced }) {
 					' 个储能市场。' +
 					priced +
 					' 个可比较回报，' +
-					(FUND_SCREEN.total - priced) +
+					pending +
 					' 个待定价，' +
 					researchRows.length +
 					' 个仅有初筛草案。',

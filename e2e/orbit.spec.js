@@ -14,6 +14,7 @@ test('satellite atlas connects all 22 cases to attributed grids, even after rapi
   const menu=page.locator('.orbit-browse');
   const listing=page.locator('[data-orbit-market]');
   await expect(map.locator('[data-projection] canvas')).toBeVisible();
+  await expect(page.locator('.orbit-deck')).toHaveText('Explore 26 markets. 21 have comparable return models, 1 awaits pricing and 4 have draft screens.');
   await menu.click();
   await expect(listing).toHaveCount(26);
   const listed=await listing.evaluateAll(buttons=>buttons.map(b=>b.dataset.orbitMarket));
