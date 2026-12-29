@@ -16,6 +16,7 @@ import { TIER_LABEL, EVIDENCE_LABEL, CHANGE_CLASS_ORDER, CATALYST_WINDOW_DAYS } 
 import { TRIGGER_DIRECTION_LABEL } from '../governance/triggers.js';
 import { percent, perMW, dateText, marketName } from './sentences.js';
 import { playTitle } from '../governance/playTitle.js';
+import { deadlineLines } from '../governance/deadlines.js';
 
 export const SITE_URL = 'https://globalbess.vercel.app';
 const DAY = 86_400_000;
@@ -40,6 +41,25 @@ function renderLang(b, lens, days, siteUrl, lang){
   const marketLink = (id) => `[${t(marketName(id))}](${siteUrl}/markets/${b.markets[id]?.slug ?? id})`;
   const lines = [];
 
+  if (b.deadlines?.active.length){
+    lines.push(L('## External deadlines','## 外部截止日期'), '');
+    for (const event of b.deadlines.active){
+      const d = event.externalDeadline;
+      lines.push('### '+t(event.title), '', ...deadlineLines(event, lang).map(s => '- '+s),
+        d.url ? '- ['+d.version+']('+d.url+')' : L('- Source to verify','- 来源待核'), '');
+      for (const link of event.links) lines.push('- '+marketLink(link.market)+' · '+t(link.impact));
+      lines.push('');
+    }
+  }
+
+  lines.push(L('## Your next actions', '## 下一步行动'), '');
+  if (!view.actions.length) lines.push(L('None dated.', '暂无。'));
+  for (const a of view.actions){
+    const p = b.plays[`${a.market}/${a.play}`];
+    lines.push(`- ${a.due ? `**${t(dateText(a.due))}** · ` : ''}${marketLink(a.market)} · ${t(playTitle(p))}: ${t(a.text)}`);
+  }
+  lines.push('');
+
   // The public purchase list uses exactly the home page's qualified results.
   // Written market calls and legacy design NPV do not substitute for a price.
 
@@ -54,6 +74,13 @@ function renderLang(b, lens, days, siteUrl, lang){
   }
   if (changes.length > 12) lines.push(L(`- …and ${changes.length - 12} more on [/changes](${siteUrl}/changes).`, `- ……另有${changes.length - 12}条，见[/changes](${siteUrl}/changes)。`));
   lines.push('');
+
+  if (b.nemPrices){
+    const { title, method, headers, rows } = b.nemPrices;
+    const line = values => '| ' + values.map(cell).join(' | ') + ' |';
+    lines.push(`<details><summary>${t(title)}</summary>`, '', t(method), '',
+      line(t(headers)), line(t(headers).map(() => '---')), ...rows.map(row => line(t(row.cells))), '', '</details>', '');
+  }
 
   const horizon = new Date(now.getTime() + CATALYST_WINDOW_DAYS * DAY).toISOString().slice(0, 10);
   const coming = b.catalysts.map(id => b.triggers[id]).filter(x => (x.expected.length === 7 ? `${x.expected}-01` : x.expected) <= horizon);
@@ -99,17 +126,17 @@ function renderLang(b, lens, days, siteUrl, lang){
   for (const x of b.build) lines.push(`- ${t(x.line)}`);
   lines.push('');
 
-  lines.push(L('## Your next actions', '## 下一步行动'), '');
-  if (!view.actions.length) lines.push(L('None dated.', '暂无。'));
-  for (const a of view.actions){
-    const p = b.plays[`${a.market}/${a.play}`];
-    lines.push(`- ${a.due ? `**${t(dateText(a.due))}** · ` : ''}${marketLink(a.market)} · ${t(playTitle(p))}: ${t(a.text)}`);
-  }
-  lines.push('');
-
   if (b.reviewStatus?.length) {
     lines.push(L('## Observation and strategy review', '## 数据观察与策略复核'), '');
-    for (const r of b.reviewStatus) lines.push(`- ${marketLink(r.market)} · ${L('observation', '最近观察')}: ${cell(r.latestObservation || '—')} · ${L('analysed snapshot', '已分析快照')}: ${cell(r.lastAnalysedSnapshot || '—')} · ${L('approved strategy', '已批准策略')}: ${cell(r.approvedStrategyVersion || '—')} · ${L('last approved change', '最近批准变更')}: ${cell(r.lastApprovedChange || '—')}`);
+    lines.push(L(`Latest coverage and fetch times are independent across local feeds. See [/desk](${siteUrl}/desk) for individual datasets. Unlinked snapshots leave analysis unknown.`,
+      `本地数据的覆盖与获取时间分别取最晚值，各数据集详见[分析师待办](${siteUrl}/desk)。快照未关联时，无法判断分析是否完成。`), '',
+      L('| Market | Coverage through | Fetched | Analysed snapshot | Approved strategy | Last approved change |',
+        '| 市场 | 覆盖至 | 获取于 | 已分析快照 | 已批准策略 | 最近批准变更 |'), '|---|---|---|---|---|---|');
+    for (const r of b.reviewStatus) {
+      const values = [marketLink(r.market), r.coverageTo, r.fetchedAt,
+        r.lastAnalysedSnapshot || L('Snapshot unlinked', '快照未关联'), r.approvedStrategyVersion, r.lastApprovedChange];
+      lines.push('| ' + values.map(v => cell(v || '—')).join(' | ') + ' |');
+    }
     lines.push('');
   }
 

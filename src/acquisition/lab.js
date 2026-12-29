@@ -1,7 +1,8 @@
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
-import { app, requestRender } from '../app/state.js';
-import { homeState } from '../home/state.js';
+import { requestRender } from '../app/state.js';
+import { floorTrialPanel } from '../components/floorTrialPanel.js';
+import { acquisitionOutcome, acquisitionExportResult, personalRecord, downloadJson } from '../home/labScenarios.js';
 import { ARCHETYPES } from '../governance/archetypes.js';
 import { STAGES, STAGE_LABEL } from './parameters.js';
 import { marketAcquisition, publicAcquisitionReference, publicReferenceInputs } from './reference.js';
@@ -15,8 +16,6 @@ import { incomeOptions } from './scenarios.js';
 import { workableTerms } from './workableTerms.js';
 import { siteValueCredit } from './siteValue.js';
 import { opportunityById } from '../opportunities/catalog.js';
-
-const inputs=new Map();
 
 // Use the same price precision as the price popover. A case without a viable
 // price must stay visibly distinct from a project available at no cost.
@@ -38,6 +37,9 @@ function priceRange(result){
     }));
 }
 const reasons={
+  'CIS floor must not exceed ceiling; caps must be nonnegative':['CIS floor cannot exceed the ceiling. Check payment limits.','CIS 保底不得高于上限，请核对补差限制。'],
+  'operating age must be below economic life':['Operating age must be below total life.','已运行年数必须小于总运营年限。'],
+  'remaining life beyond planned sale':['Operating life must extend beyond the planned sale.','运营年限必须超过计划出售时点。'],
   'remaining operating cash flows':['Remaining cash-flow evidence','剩余运营现金流依据'],
   'decommissioning cost':['Decommissioning budget','退役费用预算'],
   'existing net debt':['Existing net debt','承接净债务'],
@@ -53,15 +55,9 @@ const reasons={
 
 /** Private, session-local project inputs. No personal deal data enters the
  * public market snapshot. The same valuation serves the home and this form. */
-export function renderAcquisitionLab(parent,market,strategyId,economicOverrides={},requestedOpportunity=null){
+export function renderAcquisitionLab(parent,market,strategyId,scenario,requestedOpportunity=null){
   const id=market.manifest.id;
-  if(!inputs.has(id))inputs.set(id,{stage:homeState.acquisitionStage,useDebt:true,...(market.comparison.acquisition||{})});
-  const state=inputs.get(id),investor='infraFund';
-  const selection=homeState.acquisitionSelection;
-  if(selection?.market===id&&selection.key!==state.selectionKey){
-    Object.assign(state,{selectionKey:selection.key,reviewId:'',stage:selection.stage,play:selection.play,
-      runOptions:selection.runOptions,incomeScenario:selection.play.route});
-  }
+  const {acquisition:state,overrides:economicOverrides}=scenario,investor='infraFund';
   if(!ARCHETYPES[investor].entersAt.includes(state.stage))state.stage=ARCHETYPES[investor].defaultRoute;
   const cases=state.stage==='ready-to-build'?publicReviewCases(market):[];
   const review=cases.find(c=>c.id===state.reviewId);
@@ -89,7 +85,7 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
     `Based on the recommended ${state.play.hours}h design; its income route and any awarded grant are carried into this calculation.`,
     `沿用推荐的${state.play.hours}小时方案，收入方式及适用的已获批补助一并带入测算。`])));
   const fields=h('div',{class:'acq-form'});
-  const change=(key,value)=>{state[key]=value;if(key==='stage'){homeState.acquisitionStage=value;state.reviewId='';state.targetPercent=undefined;}requestRender();};
+  const change=(key,value)=>{state[key]=value;if(key==='stage'){state.reviewId='';state.targetPercent=undefined;}requestRender();};
   const stage=h('select',{'aria-label':L(['Acquisition stage','收购阶段']),onchange:event=>change('stage',event.target.value)},STAGES.filter(s=>ARCHETYPES[investor].entersAt.includes(s)).map(s=>h('option',{value:s},L(STAGE_LABEL[s]))));
   stage.value=state.stage;
   const controls=h('div',{class:'acq-controls'},h('label',{class:'acq-source'},L(['Acquisition stage ','收购阶段 ']),stage));
@@ -110,6 +106,8 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
   const incomeHelp=explanation(L(['How income contracts change the return','收入合同怎样改变回报']),['Income assumptions','收入条件说明'],h('p',{},L(['Compare the market route with a negotiated floor or fixed income contract. Assumed contracts are conditional scenarios, not offers from an offtaker. A fixed fee replaces trading income for its term; a floor keeps only trading income above the floor.','可对比市场交易、谈判保底与固定收入合同。假设合同是条件情景，不代表已有交易对手报价。固定付费在合同期内替代交易收入；保底只另计超过底线的交易收入。'])));
   controls.append(h('label',{class:'acq-source'},L(['Income arrangement ','收入方案 ']),income));
   card.append(incomeHelp);
+  const trial = floorTrialPanel(state, downloadJson);
+  card.append(trial.panel);
   card.append(h('p',{class:'acq-basis'},L(['Blank fields use the public reference assumptions. Change any known project input to update the price and return.','留空项采用公开资料与参考假设；拿到真实项目后，修改已知项即可更新价格和回报。'])));
   card.append(fields);
   const inputCurrency=MARKET_REFERENCE[id]?.currency||market.manifest.currency;
@@ -197,9 +195,28 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
   const body=h('div',{class:'acq-price-body','aria-live':'polite'});
   const settings=returnSettings(state,updateResult);
   const edit=h('a',{class:'ix-text-link acq-jump',href:'#price-assumptions'},L(['Edit assumptions ↓','调整项目假设 ↓']));
+  let current;
+  const valid=()=>settings.valid()&&!fields.querySelector('input:invalid');
+  function saveCalculation(){
+    if(!valid()||!current)return;
+    const {result,input,underwrite,outcome}=current;
+    const refs=result.status==='reference'?publicReferenceInputs(market,state.stage,underwrite):null;
+    const saved=acquisitionExportResult(result,outcome);
+    // Keep this panel's download scoped to the acquisition. Evidence from
+    // the other panel belongs only in the full personal file.
+    const {scenarioId,exitYear,overrides,acquisition}=scenario;
+    const snapshot={version:3,kind:'acquisition-case',savedAt:new Date().toISOString(),market:id,investor,...(review?{reviewId:review.id}:{}),
+      input:refs?.find(c=>c.key==='base')?.input??input,...(refs?{referenceInputs:refs}:{}),result:saved,
+      personalScenario:personalRecord(id,{scenarioId,strategyId,exitYear,overrides,acquisition},outcome)};
+    downloadJson(snapshot,`${id}-${state.stage}-acquisition.json`);
+  }
+  const download=h('button',{class:'btn',type:'button',onclick:saveCalculation},L(['Save this calculation','保存本次测算']));
   function updateResult(key, value) {
     if (key) state[key] = value;
-    body.replaceChildren(...(settings.valid()?[priceContents()]:[]));
+    current=null;
+    trial.update(null);
+    download.disabled=!valid();
+    body.replaceChildren(...(download.disabled?[]:[priceContents()]));
   }
   function priceContents() {
     const underwrite={...state,strategyId:selectedIncome,economicOverrides,includeRouteAudit:true,
@@ -215,6 +232,10 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
     };
     const project=marketAcquisition(market,state.stage,investor,underwrite),input=project.input;
     const result=project.result.status==='priced'&&Array.isArray(underwrite.annual)?project.result:publicAcquisitionReference(market,state.stage,investor,underwrite);
+    const outcome={...acquisitionOutcome(result,input.reason,state),currency:result.currency||inputCurrency};
+    current={result,input,underwrite,outcome};
+    if (input.revenueSupport && result.status!=='incomplete') trial.update(() => result.status==='reference'
+      ? publicReferenceInputs(market,state.stage,underwrite).find(c=>c.key==='base')?.input : input);
     const output=document.createDocumentFragment();
     if(['priced','reference'].includes(result.status)){
       output.append(h('h2',{},L(result.status==='reference'?['Indicative price ceiling','参考收购上限']:['Acquisition price ceiling','收购上限'])),acquisitionPrice(result,{lab:true}));
@@ -260,27 +281,21 @@ export function renderAcquisitionLab(parent,market,strategyId,economicOverrides=
           h('p',{class:'acq-basis'},L(['Check whether commissioning delays would affect contract eligibility, first receipts or funding needs.','投运推迟可能影响合同资格、首笔回款及资金需求，须核查相关条件。'])));
       }},h('summary',{},L(['What price, build budget or contract would meet my target?','什么价格、建设预算或合同条件能达到我的目标？'])),termsContent);output.append(terms);
       if(!ARCHETYPES[investor].entersAt.includes(state.stage))output.append(h('p',{class:'cap'},L(['Scenario reference: this buyer’s usual entry conditions are not cleared by calculating a price.','情景参考：算得出价格，不表示这类买方已满足该阶段的进入条件。'])));
-      const download=h('button',{class:'btn',type:'button',onclick:()=>{
-        const refs=result.status==='reference'?publicReferenceInputs(market,state.stage,underwrite):null;
-        const snapshot={version:3,kind:'acquisition-case',savedAt:new Date().toISOString(),market:id,investor,...(review?{reviewId:review.id}:{}),input:refs?.find(c=>c.key==='base')?.input??input,
-          ...(refs?{referenceInputs:refs}:{}),result};
-        const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));
-        const link=h('a',{href:url,download:`${id}-${state.stage}-acquisition.json`});link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-      }},L(['Save this calculation','保存本次测算']));output.append(download);
     }else if(result.status==='no-positive-price')output.append(h('p',{},L(['No positive purchase price meets the required return on every applicable route. Reassess future costs and revenues.','当前没有正收购价能让所有适用路线达到目标回报；需重新评估后续成本和收入。'])));
     else {
-      const labels=[...new Map(result.missing.map(key=>{
+      const labels=[...new Map(outcome.missing.map(key=>{
         const label=reasons[key]||(key.startsWith('year ')?['Annual revenue, costs and tax schedule','各年收入、成本和税费']:['Project input: '+key,'项目输入：'+key]);
         return [label[0],label];
       })).values()];
-      output.append(h('p',{},L(['Complete the project inputs to see the ceiling and its return target.','填写项目资料后，显示收购上限及对应目标回报。'])),
+      output.append(h('p',{},L(outcome.status==='constraint-conflict'?['Check conflicting assumptions before pricing.','测算前请核对相互冲突的条件。']:['Complete the project inputs to see the ceiling and its return target.','填写项目资料后，显示收购上限及对应目标回报。'])),
         h('details',{},h('summary',{},L(['What still needs checking','还需核实哪些资料'])),h('ul',{},labels.map(label=>h('li',{},L(label))))));
     }
     return output;
   }
-  output.append(edit,settings.node,body);
+  output.append(edit,settings.node,body,download);
   updateResult();
   const form=h('div',{class:'acq-assumptions',id:'price-assumptions'},...card.childNodes);
   form.append(h('a',{class:'ix-text-link acq-jump',href:'#price-result'},L(['See the result ↑','查看测算结果 ↑'])));
   card.append(output,form);parent.append(card);
+  return ()=>valid()?current?.outcome:null;
 }

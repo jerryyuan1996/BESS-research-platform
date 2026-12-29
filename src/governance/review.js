@@ -36,16 +36,27 @@ export function reviewProblems(review, packet){
 }
 const timestamp = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : -Infinity;
 const chronological = (a,b) => timestamp(a)-timestamp(b) || String(a ?? '').localeCompare(String(b ?? ''));
+const knownTime = value => text(value) && Number.isFinite(timestamp(value)) ? value : null;
 export function statusForMarket({ market, summaries = {}, changelog = [], reviews = [], viewHash = null }){
-  const observations = Object.values(summaries).filter(s => !s.marketId || s.marketId === market)
-    .map(s => s.fetchedAt || s.coverage?.to).filter(Boolean).sort(chronological);
+  // Global FX and news never renew local coverage. Preserve individual clocks
+  // so a newer capacity observation cannot hide an old reserve-price series.
+  const observations = Object.entries(summaries)
+    .filter(([, s]) => market && s?.marketId === market)
+    .map(([id, s]) => ({ dataset: s.datasetId || id, coverageTo: knownTime(s.coverage?.to),
+      fetchedAt: knownTime(s.fetchedAt), calendar: s.dailyTimezone || s.dispatch?.calendar || null }))
+    .sort((a, b) => a.dataset.localeCompare(b.dataset));
+  const latest = key => observations.map(s => s[key]).filter(Boolean).sort(chronological).at(-1) ?? null;
+  const coverageTo = latest('coverageTo'), fetchedAt = latest('fetchedAt');
   const approved = changelog.filter(e => e.market === market && e.author?.kind === 'analyst').sort((a,b) => chronological(a.at,b.at)).at(-1);
   const relevant = reviews.filter(r => r.markets?.includes(market)).sort((a,b) => chronological(a.asOf,b.asOf));
   const review = relevant.at(-1);
   const analysed = relevant.filter(r => r.checked).at(-1);
-  return { market, latestObservation: observations.at(-1) ?? null,
+  return { market, observations, coverageTo, fetchedAt,
+    // Legacy callers accept fetch-only summaries. Never present that fallback as coverage.
+    latestObservation: coverageTo ?? fetchedAt,
     lastAnalysedSnapshot: analysed?.dataCommit ?? null,
+    checkedAt: knownTime(analysed?.checked?.at),
     approvedStrategyVersion: approved?.id ?? viewHash,
     lastApprovedChange: approved?.at ?? null,
-    status: review?.status ?? (observations.length ? 'observations available' : 'analysis not started') };
+    status: review?.status ?? (coverageTo || fetchedAt ? 'observations available' : null) };
 }

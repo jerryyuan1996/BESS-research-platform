@@ -3,6 +3,7 @@ import { L } from '../app/i18n.js';
 import { metric } from './chrome.js';
 import { money, pct, returnPct, share, multiple } from './model.js';
 import { operatingPrice } from './projectFacts.js';
+import { fixedSupportLabel } from '../acquisition/floorTrial.js';
 
 const finite = Number.isFinite;
 const number = (value) => Number(value.toFixed(1));
@@ -346,7 +347,7 @@ export function bankableInvestmentCase(row) {
 			? pct(i.inflationRate)
 			: null;
 	const contractIndexation = i.revenueSupport
-		? ['Floor / cap settled at model terms', '支持下限／上限按模型条款结算']
+		? fixedSupportLabel
 		: i.securedIndexation === 'fixed'
 			? ['Fixed nominal', '名义固定']
 			: inflation;
@@ -377,7 +378,7 @@ export function bankableInvestmentCase(row) {
 			i.securedYears > 0 ? [i.securedYears + (i.securedYears === 1 ? ' year' : ' years'), `${i.securedYears} 年`] : null,
 		],
 		[
-			['Modelled fixed income / MW · year one, after model indexation', '首年模型固定收入／MW · 含模型指数化'],
+			['Modelled fixed income / MW · year one', '首年模型固定收入／MW'],
 			localMoney(b?.fixed),
 		],
 		[['Trading & ancillary / MW · year one', '首年交易及辅助服务／MW'], localMoney(b?.trading)],

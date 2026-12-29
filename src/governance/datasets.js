@@ -241,6 +241,8 @@ export const DATASETS = [
     ['VIC1', 'Victoria', '维多利亚州'], ['SA1', 'South Australia', '南澳州'], ['TAS1', 'Tasmania', '塔斯马尼亚州'],
   ].map(([region, en, zh]) => ({
     id: 'nem-' + region.toLowerCase() + '-prices', kind: 'timeseries', marketId: 'nem', connector: 'aemo-nem',
+    priceAlert: { region, reference: region === 'NSW1', priority: 1, product: 'RRP',
+      durationHours: 4, resolution: 'PT5M', unit: 'AUD/MWh', calendar: 'AEST UTC+10' },
     title: [en + ' five-minute dispatch prices', zh + '五分钟调度电价'],
     source: { name: 'AEMO NEMWEB dispatch reports', url: 'https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/',
       licence: 'AEMO — reuse with attribution', licenceUrl: 'https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions',

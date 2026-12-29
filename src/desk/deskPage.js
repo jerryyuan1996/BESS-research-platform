@@ -13,6 +13,8 @@ import { resourcePage, link } from '../experience/chrome.js';
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 import { DESK } from '../briefing/briefingData.js';
+import { CALENDAR } from '../briefing/deadlineData.js';
+import { deadlinePanel } from '../components/deadlinePanel.js';
 import { QUEUE_ORDER } from '../briefing/queue.js';
 import { byId } from '../markets/registry.js';
 import { marketName } from '../briefing/sentences.js';
@@ -37,20 +39,27 @@ const REVIEW_LABELS = {
   approved: ['Approved', '已批准'], rejected: ['Rejected', '已拒绝'],
   deferred: ['Deferred', '已暂缓'], applied: ['Applied', '已应用'], released: ['Released', '已发布'],
 };
-const reviewStateLabel = status => REVIEW_LABELS[status] || [status, status];
+const reviewStateLabel = status => REVIEW_LABELS[status] || ['Review unlinked', '未关联复核记录'];
 
 function reviewTable(rows) {
   const date = value => value ? h('time', { datetime:value, title:value }, value.slice(0,10)) : '—';
-  const columns = [['Market','市场'],['Latest observation','最近观察'],['Last analysed snapshot','最近分析快照'],
+  const columns = [['Market','市场'],['Latest local coverage','本地数据最晚覆盖'],['Latest fetch','最近获取'],['Last analysed snapshot','最近分析快照'],
     ['Last approved change','最近批准变更'],['Review state','复核状态']];
   return h('details', {class:'card desk-history','data-review-status':''},
     h('summary', {}, L(['Observation and strategy review','数据观察与策略复核']), ' · ', rows.length),
-    h('div',{class:'ix-table-scroll',tabindex:0,role:'region','aria-label':L(['Review dates in UTC','复核日期（UTC）'])},
+    h('p', {}, L(['Expand coverage for each local dataset and its fetch time. A missing link leaves analysis unknown.',
+      '展开查看各本地数据集的覆盖及获取时间。快照未关联时，无法判断分析是否完成。'])),
+    h('div',{class:'ix-table-scroll',tabindex:0,role:'region','aria-label':L(['Review dates','复核日期'])},
       h('table',{class:'ds-table'},
         h('thead',{},h('tr',{},columns.map(label=>h('th',{scope:'col'},L(label))))),
         h('tbody',{},rows.map(r=>h('tr',{},
           h('th',{scope:'row'},link('/changes?market='+r.market,marketName(r.market,byId(r.market)?.manifest.name))),
-          h('td',{},date(r.latestObservation)),h('td',{},date(r.lastAnalysedSnapshot)),
+          h('td',{},r.observations.length ? h('details',{},h('summary',{},date(r.coverageTo)),
+            r.observations.map(o=>h('p',{},h('code',{},o.dataset),o.calendar,
+              L([' · Coverage through ',' · 覆盖至 ']),o.coverageTo || '—',L([' · Fetched ',' · 获取于 ']),o.fetchedAt || '—'))) : '—'),
+          h('td',{},date(r.fetchedAt)),
+          h('td',{},r.lastAnalysedSnapshot ? h('details',{},h('summary',{},r.lastAnalysedSnapshot.slice(0,10)),
+            h('code',{},r.lastAnalysedSnapshot),L(['Checked ','检查于 ']),date(r.checkedAt)) : L(['Snapshot unlinked','快照未关联'])),
           h('td',{},r.approvedStrategyVersion?h('details',{},h('summary',{},date(r.lastApprovedChange)),
             h('code',{},r.approvedStrategyVersion)):date(r.lastApprovedChange)),
           h('td',{},L(reviewStateLabel(r.status)))))))));
@@ -61,9 +70,11 @@ export function renderDeskPage(app){
   const main = resourcePage(app, {
     page: 'desk', className: 'desk',
     kicker: ['Investment review · '+b.builtAt.slice(0,10),'投资复核 · '+b.builtAt.slice(0,10)],
-    sub: [`${b.queue.length} checks, including deadlines across investor types. One market may appear more than once. Only the analyst can change the fund’s decision.`,
-      `共 ${b.queue.length} 项待核对，含不同投资者的复核期限。同一市场可能有多项提醒，基金判断由分析师确认。`],
+    sub: [`${CALENDAR.active.length} external deadlines and ${b.queue.length} other checks. One market may appear more than once. Only the analyst can change the fund’s decision.`,
+      `共 ${CALENDAR.active.length} 项外部截止日期，另有 ${b.queue.length} 项待核对。同一市场可能有多项提醒，基金判断由分析师确认。`],
   });
+  const dates = deadlinePanel(CALENDAR);
+  if (dates) main.append(dates);
   const groups = QUEUE_ORDER.map(kind=>[kind,b.queue.filter(q=>q.kind===kind)]).filter(([,items])=>items.length);
   if(groups.length) main.append(h('nav',{class:'desk-index','aria-label':L(['Review tasks','复核任务'])},
     groups.map(([kind,items])=>link('#check-'+kind,L(KIND[kind]||kind)+' · '+items.length))));

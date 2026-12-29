@@ -36,7 +36,10 @@ import {
 import { callSentence, buildLine, routeNames, flagText, marketName, inSentence } from './sentences.js';
 import { REVENUE_ROUTE_LABEL } from '../governance/plays.js';
 import { collectChanges } from './changes.js';
+import { priceFeeds } from './priceAlerts.js';
+import { nemPriceReport } from './nemPriceReport.js';
 import { buildQueue } from './queue.js';
+import { deadlineSchedule } from '../governance/deadlines.js';
 import { statusForMarket } from '../governance/review.js';
 
 export const BRIEFING_VERSION = 1;
@@ -55,9 +58,21 @@ const dueOf = (expected) => (expected.length === 7 ? `${expected}-31` : expected
  * @param input.catalogue  the dataset catalogue
  * @param input.now        a Date
  */
-export function buildBriefing({ markets, views, changelog, ledgerFor, summaries, news = null, reviews = [], catalogue, now }){
+export function buildBriefing({ markets, views, changelog, ledgerFor, summaries, intervals, news = null, reviews = [], catalogue, now, deadlineRecords = [] }){
   const on = now.toISOString().slice(0, 10);
   const viewById = new Map(views.map(v => [v.marketId, v]));
+  // Historical review packets supply their own tracked inputs only. Never
+  // inject today's calendar into their replay.
+  const deadlines = deadlineSchedule(deadlineRecords, now, viewById);
+  // A deadline has its own uncapped list. Do not also schedule the old
+  // action as a separate task or count a national auction once per region.
+  const scheduled = new Map(), coveredTriggers = new Set();
+  for (const event of [...deadlines.history, ...deadlines.active]){
+    for (const link of event.links){
+      scheduled.set(playKey(link.market, link.play), deadlines.active.includes(event) ? event.actionDue : null);
+      if (link.trigger) coveredTriggers.add(link.trigger);
+    }
+  }
 
   /* ---- each graded market, priced once ---- */
   const entries = [];
@@ -79,7 +94,8 @@ export function buildBriefing({ markets, views, changelog, ledgerFor, summaries,
     for (const play of playsOf(view)){
       plays[playKey(id, play.id)] = {
         market: id, id: play.id, label: play.label, route: play.route, hours: play.hours, stage: play.stage,
-        why: play.why, action: play.action, econ: playEcon(play),
+        why: play.why, action: scheduled.has(playKey(id,play.id))
+          ? { ...play.action, due:scheduled.get(playKey(id,play.id)) } : play.action, econ: playEcon(play),
         ...(Number.isFinite(play.grantPct)?{grantPct:play.grantPct}:{}),
       };
     }
@@ -124,7 +140,7 @@ export function buildBriefing({ markets, views, changelog, ledgerFor, summaries,
       call: callSentence(lensRowsFull[archetype].map(r => ({ ...r, play: r.playRecord })), archetype, nextDecisive,
         (r) => (returnGrades[r.market]?.[archetype]?.play?.id === r.play?.id ? returnGrades[r.market][archetype].value : null)),
       next: nextDecisive?.id ?? null,
-      actions: actionsFor(lensRowsFull[archetype]),
+      actions: actionsFor(lensRowsFull[archetype].filter(r => !scheduled.has(playKey(r.market, r.play)))),
     };
   }
 
@@ -137,7 +153,7 @@ export function buildBriefing({ markets, views, changelog, ledgerFor, summaries,
     }
   }
   const horizon = new Date(now.getTime() + (CATALYST_WINDOW_DAYS + 31) * DAY).toISOString().slice(0, 10);
-  const catalysts = byExpected(Object.values(triggers).filter(t => t.expected !== null && !t.outcome && dueOf(t.expected) >= on && dueOf(t.expected) <= horizon)).map(t => t.id);
+  const catalysts = byExpected(Object.values(triggers).filter(t => !coveredTriggers.has(t.id) && t.expected !== null && !t.outcome && dueOf(t.expected) >= on && dueOf(t.expected) <= horizon)).map(t => t.id);
 
   const grids = Object.fromEntries(entries.map(({ market, design }) => [market.manifest.id, designGrid(design)]));
 
@@ -152,10 +168,11 @@ export function buildBriefing({ markets, views, changelog, ledgerFor, summaries,
     };
   });
 
-  const changes = collectChanges({ changelog, views, feeds: priceFeeds(summaries, catalogue), news, on })
+  const feeds = priceFeeds(summaries, catalogue, intervals);
+  const changes = collectChanges({ changelog, views, feeds, news, on, coveredTriggers })
     .map(({ id, ...item }) => item);
 
-  const queue = buildQueue({ views, lenses: lensRowsFull, engine, returnGrades, summaries, catalogue, on, nowMs: now.getTime() });
+  const queue = buildQueue({ views, lenses: lensRowsFull, engine, returnGrades, summaries, catalogue, on, nowMs: now.getTime(), scheduled, coveredTriggers });
 
   return {
     version: BRIEFING_VERSION,
@@ -173,9 +190,11 @@ export function buildBriefing({ markets, views, changelog, ledgerFor, summaries,
     triggers,
     lenses,
     catalysts,
+    deadlines,
     build,
     grids,
     changes,
+    nemPrices: nemPriceReport(feeds),
     queue,
     reviewStatus: views.map(v => statusForMarket({ market: v.marketId, summaries, changelog, reviews })),
   };
@@ -202,18 +221,6 @@ function cardPlays(entries, plays, on){
     byInvestor[archetype] = first;
   }
   return (investor, marketId) => byInvestor[investor]?.get(marketId) || null;
-}
-
-/** The price summaries a change can be read from, keyed by the market they price. */
-function priceFeeds(summaries, catalogue){
-  const out = {};
-  for (const dataset of catalogue){
-    const summary = summaries[dataset.id];
-    if (!summary || !Array.isArray(summary.daily) || !dataset.marketId) continue;
-    if (summary.derived?.spreadMean === undefined) continue;
-    out[dataset.marketId] = summary;
-  }
-  return out;
 }
 
 /** The soonest dated, unresolved trigger an acting call names next: what the briefing calls the next decisive date. */
@@ -268,14 +275,17 @@ export function deskProjection({ builtAt, queue, reviewStatus = [] }){
     queue: queue.map(({ kind, market, text, path, archetype }) => ({
       kind, market, text, path, ...(kind === 'disagreement' ? { archetype } : {}),
     })),
-    reviewStatus: reviewStatus.map(({ market, latestObservation, lastAnalysedSnapshot, approvedStrategyVersion, lastApprovedChange, status }) => ({
-      market, latestObservation, lastAnalysedSnapshot, approvedStrategyVersion, lastApprovedChange, status,
+    reviewStatus: reviewStatus.map(({ market, observations, coverageTo, fetchedAt, checkedAt,
+      lastAnalysedSnapshot, approvedStrategyVersion, lastApprovedChange, status }) => ({
+      market, observations, coverageTo, fetchedAt, checkedAt,
+      lastAnalysedSnapshot, approvedStrategyVersion, lastApprovedChange, status,
     })),
   };
 }
 
 export function homeProjection(briefing){
-  const { queue, reviewStatus = [], returnGrades = {}, ...rest } = briefing;
+  // The regional report travels only to the NEM and changes pages.
+  const { queue, deadlines, nemPrices, reviewStatus = [], returnGrades = {}, ...rest } = briefing;
   // Market briefs display the five newest changes for each market. Keep their
   // shared news items once. The full chronology stays in the analyst briefing.
   const displayedChanges = new Set(Object.keys(briefing.markets).flatMap(marketId =>

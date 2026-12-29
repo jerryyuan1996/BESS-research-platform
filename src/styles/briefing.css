@@ -17,6 +17,11 @@
 .bf-pair > .bf-card{margin-top:14px;}
 
 .bf-list{list-style:none; margin:var(--sp-4) 0 0; padding:0;}
+.deadline-panel { margin-block:18px; overflow-wrap:anywhere; line-height:1.55; }
+.deadline-panel .bf-li { display:block; }
+.deadline-panel .bf-li>div:first-of-type { font-variant-numeric:tabular-nums; color:var(--headline); font-weight:var(--fw-medium); }
+.deadline-panel summary { cursor:pointer; margin-block:6px; }
+.deadline-panel summary,.deadline-panel a { color:var(--ix-green); }
 .bf-li{padding:var(--sp-4) 0; border-top:1px solid var(--border); font-size:var(--fs-sm); line-height:var(--lh-body);}
 .bf-li:first-child{border-top:0;}
 .bf-date{display:inline-block; min-width:7em; margin-right:var(--sp-4); color:var(--muted); font-size:var(--fs-2xs); font-variant-numeric:tabular-nums;}

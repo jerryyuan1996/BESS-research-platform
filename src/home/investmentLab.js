@@ -39,6 +39,7 @@ import { chip } from '../components/chip.js';
 import { why } from '../components/decisionLogic.js';
 import { kpi } from '../components/metricCard.js';
 import { renderProjectDebt } from '../components/debtPanel.js';
+import { debtComparisonPanel } from '../components/debtComparisonPanel.js';
 import { waterfall } from '../charts/index.js';
 import { fmtN, fmt1, fmtPct, fmtIRR, fmtIRRor, fmtX, fmtUSDk } from '../utils/formatting.js';
 import { runCase } from '../comparison/engine.js';
@@ -55,7 +56,8 @@ import { RESOURCE_ADEQUACY_LABEL, RESOURCE_ADEQUACY_DEFINITION } from '../market
 import { congestionFor } from '../markets/congestionRegistry.js';
 import { CAPTURE_FLOW, reliefRunway } from '../governance/congestion.js';
 import { RUNWAY_FROM } from '../components/congestionPanel.js';
-import { homeState, labMarket, labOverrides } from './state.js';
+import { homeState, labMarket } from './state.js';
+import { scenarioSession, personalRecord, downloadJson } from './labScenarios.js';
 import { createPrintContext, PRINT_STATUS } from '../print/printContext.js';
 import { renderPrintSnapshot } from '../print/printSnapshot.js';
 import { renderAcquisitionLab } from '../acquisition/lab.js';
@@ -123,7 +125,7 @@ function rerender(){
   window.scrollTo(0, y);
 }
 
-function renderControls(parent, marketList, market, strategyId){
+function renderControls(parent, marketList, market, strategyId, scenario){
   const mf = market.manifest;
 
   parent.append(h('div', { class: 'lab-ctl' },
@@ -134,7 +136,6 @@ function renderControls(parent, marketList, market, strategyId){
       () => {
         if (m.manifest.id === mf.id) return;
         homeState.labMarket = m.manifest.id;
-        homeState.labStrategy = null;
         const params = new URLSearchParams(window.location.search);
         if (params.has('market')) {
           params.set('market', m.manifest.id);
@@ -148,7 +149,7 @@ function renderControls(parent, marketList, market, strategyId){
     h('div', { class: 'lab-ctl-lbl' }, L(['Route to market', '售电路径'])),
     h('div', { class: 'seg' }, routes.map(s => segButton(
       L(s.n), s.id === strategyId,
-      () => { homeState.labStrategy = s.id; rerender(); })))));
+      () => { scenario.strategyId = s.id; rerender(); })))));
 
   /* What "capacity-backed" counts as, stated where the reader chooses it.
      The term does more work than it looks: several markets run arrangements
@@ -163,14 +164,14 @@ function renderControls(parent, marketList, market, strategyId){
 
 }
 
-function renderLegacyCapitalControls(parent){
+function renderLegacyCapitalControls(parent, scenario){
   parent.append(h('div', { class: 'lab-ctl' },
     h('div', { class: 'lab-ctl-lbl' }, L(['Capital structure', '资本结构'])),
     h('div', { class: 'seg' },
-      segButton(L(['Unlevered', '无杠杆']), !homeState.labLevered,
-        () => { homeState.labLevered = false; rerender(); }),
-      segButton(L(['Project debt', '项目债务']), homeState.labLevered,
-        () => { homeState.labLevered = true; rerender(); }))));
+      segButton(L(['Unlevered', '无杠杆']), !scenario.levered,
+        () => { scenario.levered = false; rerender(); }),
+      segButton(L(['Project debt', '项目债务']), scenario.levered,
+        () => { scenario.levered = true; rerender(); }))));
 }
 
 /* ---- B. the assumptions form -------------------------------------------- */
@@ -277,7 +278,7 @@ function renderField(parent, field, market, overrides){
   parent.append(row);
 }
 
-function renderAssumptions(parent, market, fields, overrides){
+function renderAssumptions(parent, market, fields, overrides, scenario){
   const moved = movedFields(market, overrides);
 
   const c = card(
@@ -298,10 +299,10 @@ function renderAssumptions(parent, market, fields, overrides){
       : L(['All inputs at base case — outputs match the page above', '全部输入为基准值 — 输出与上方页面一致'])),
     h('button', {
       class: 'btn',
-      disabled: moved.length ? null : 'disabled',
+      ...(moved.length || Object.keys(scenario.debt).length ? {} : {disabled:''}),
       onclick: () => {
         for (const k of Object.keys(overrides)) delete overrides[k];
-        homeState.labDebt = {};
+        scenario.debt = {};
         rerender();
       },
     }, L(['Reset to base case', '重置为基准情景'])));
@@ -316,12 +317,12 @@ function renderAssumptions(parent, market, fields, overrides){
     c.append(grid);
   }
 
-  if (homeState.labLevered){
+  if (scenario.levered){
     c.append(h('div', { class: 'lab-group-title' }, L(['Financing — priced terms', '融资条件 — 价格类'])));
     const grid = h('div', { class: 'lab-form' });
     DEBT_FIELDS.forEach(f => renderField(grid, {
       ...f, group: 'debt', range: DEBT_RANGES[f.key], value: DEBT_RANGES[f.key].seed,
-    }, market, homeState.labDebt));
+    }, market, scenario.debt));
     c.append(grid);
     c.append(h('div', { class: 'cap' }, L([
       'Coverage tests (1.20–1.40x contracted by contract type, 2.00x market), the two-tranche split, the tenor caps and the rollover allowance are methodology, not price, and stay human-set. They are not editable here.',
@@ -355,7 +356,7 @@ function renderAssumptions(parent, market, fields, overrides){
    "cur" is worse than no column. */
 const UNIT_LABEL = { cur: 'currency', pct: '%', frac: '%', yr: 'years', mo: 'months' };
 
-function labPrintContext(market, seedMarket, fields, overrides, strategyId, exitYear, now, kpiRows){
+function labPrintContext(market, seedMarket, fields, overrides, strategyId, exitYear, now, scenario, kpiRows){
   const mf = seedMarket.manifest;
   const assumptions = fields.map(f => {
     const current = Number.isFinite(overrides[f.key]) ? overrides[f.key] : f.value;
@@ -393,12 +394,12 @@ function labPrintContext(market, seedMarket, fields, overrides, strategyId, exit
       { label: ['Strategy', '策略'], value: L(strategyById(strategyId).n) },
       { label: ['Exit year', '退出年份'], value: String(exitYear) },
       { label: ['Capital structure', '资本结构'],
-        value: homeState.labLevered ? 'Levered' : 'Unlevered' },
+        value: scenario.levered ? 'Levered' : 'Unlevered' },
     ],
   });
 }
 
-function renderOutputs(parent, market, seedMarket, strategyId, exitYear, conventions, fields, overrides){
+function renderOutputs(parent, market, seedMarket, strategyId, exitYear, conventions, fields, overrides, scenario){
   const now = runCase(market, strategyId, exitYear);
   const stratName = strategyById(strategyId).n;
 
@@ -413,12 +414,12 @@ function renderOutputs(parent, market, seedMarket, strategyId, exitYear, convent
        why there is no result. A blank space is indistinguishable from a case
        nobody tried. */
     c.append(renderPrintSnapshot(
-      labPrintContext(market, seedMarket, fields, overrides, strategyId, exitYear, now, [])));
+      labPrintContext(market, seedMarket, fields, overrides, strategyId, exitYear, now, scenario, [])));
     parent.append(c);
     return null;
   }
 
-  const debt = homeState.labLevered
+  const debt = scenario.levered
     ? sizeProjectDebt(now, { exitYear, riskClass: riskClassFor(market, strategyId), conventions })
     : null;
 
@@ -449,7 +450,7 @@ function renderOutputs(parent, market, seedMarket, strategyId, exitYear, convent
   }
   /* Immediately before the outputs, built from the case just run. */
   c.append(renderPrintSnapshot(labPrintContext(
-    market, seedMarket, fields, overrides, strategyId, exitYear, now,
+    market, seedMarket, fields, overrides, strategyId, exitYear, now, scenario,
     /* Read back from the KPI nodes just built, so the printed figures are
        literally the ones on screen rather than a second formatting of the same
        result. `.lbl` and `.val` are metricCard's own classes. */
@@ -458,17 +459,18 @@ function renderOutputs(parent, market, seedMarket, strategyId, exitYear, convent
       return { label: [label, label], value: k.querySelector('.val')?.textContent?.trim() ?? '' };
     }).filter(o => o.label[0] && o.value))));
   c.append(kpis);
+  if (debt) c.append(debtComparisonPanel(now, debt, conventions));
 
   const hurdle = h('input', {type:'number',min:'0',max:'100',step:'0.5',
-    value:homeState.labHurdle === null ? '' : String(homeState.labHurdle),
+    value:scenario.hurdle === null ? '' : String(scenario.hurdle),
     'aria-label':L(['Your unlevered return hurdle (%)','你的无杠杆回报门槛（%）']),
     onchange:event => {
       const value=event.target.value.trim(),number=Number(value);
-      homeState.labHurdle=value!==''&&Number.isFinite(number)&&number>=0&&number<=100?number:null;
+      scenario.hurdle=value!==''&&Number.isFinite(number)&&number>=0&&number<=100?number:null;
       requestRender();
     }});
   c.append(h('p', {class:'note'}, h('label',{},L(['Your unlevered return hurdle (%) ','你的无杠杆回报门槛（%） ']),hurdle)));
-  const price=entryPriceAtHurdle(now,homeState.labHurdle===null?null:homeState.labHurdle/100);
+  const price=entryPriceAtHurdle(now,scenario.hurdle===null?null:scenario.hurdle/100);
   if(price) c.append(h('div',{class:'note'},L([
     `At a ${fmtPct(price.hurdle*100,1)} unlevered hurdle, the maximum additional upfront premium is ${fmtUSDk(price.entryPremiumPerMW)}/MW. A negative figure means the modelled cost needs a discount. Construction spending is unchanged; the premium is paid at investment.`,
     `按${fmtPct(price.hurdle*100,1)}无杠杆门槛，投资时可额外支付的最高溢价为每MW ${fmtUSDk(price.entryPremiumPerMW)}。负数表示需在模型成本上折价。建设支出时间不变，溢价在投资时支付。`,
@@ -479,23 +481,24 @@ function renderOutputs(parent, market, seedMarket, strategyId, exitYear, convent
   const saveStatus=h('span',{role:'status'});
   c.append(h('button',{class:'btn',onclick:async()=>{
     try {
-      let release=null;
-      try { const response=await fetch('/release.json');if(response.ok)release=await response.json(); } catch {}
+      // Freeze the chosen case before waiting for the release metadata.
       const record=createCaseRecord({market:seedMarket,strategyId,exitYear,overrides,
         conventions:debt?conventions:null,modelCommit:typeof __MODEL_COMMIT__==='string'?__MODEL_COMMIT__:'local-unavailable',
-        dataVintages:release?.data || null,projectEvidence:homeState.labProjectEvidence[market.manifest.id] || {}});
+        projectEvidence:scenario.evidence});
       record.entryPrice=price;
-      const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
-      const link=document.createElement('a');link.href=url;link.download=`${market.manifest.id}-investment-case.json`;link.click();
-      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      try {
+        const response=await fetch('/release.json');
+        if(response.ok)record.dataVintages=(await response.json())?.data || null;
+      } catch {}
+      downloadJson(record,`${market.manifest.id}-investment-case.json`);
       saveStatus.textContent=L(['Case saved with inputs, cash flows, financing and unresolved gates.','已保存假设、现金流、融资口径与未解决事项。']);
     } catch {saveStatus.textContent=L(['The case could not be saved. Please try again.','未能保存，请重试。']);}
   }},L(['Save investment case','保存投资情景'])),saveStatus);
-  const evidence=homeState.labProjectEvidence[market.manifest.id] ||= {};
+  const evidence=scenario.evidence;
   const unresolved=openProjectGates(evidence).length;
   const gates=h('details',{},h('summary',{},L([`Project evidence · ${unresolved} unresolved`,`项目证据 · ${unresolved}项未解决`])),
-    h('p',{class:'cap'},L(['Document references are saved only in your downloaded case. A reference records your review; it is not independent verification. Missing evidence stays unresolved and changes no market score.',
-      '资料索引只保存在你下载的情景中。提供索引记录的是你的复核，不代表独立验证。缺少证据的事项保持未解决，不改变市场评分。'])));
+    h('p',{class:'cap'},L(['Use anonymous references only. A supplied reference does not establish independent verification or lender acceptance. Missing evidence stays unresolved and changes no market score.',
+      '只填匿名索引。提供索引不代表已独立核实或获银行认可。缺少证据的事项保持未解决，不改变市场评分。'])));
   for(const gate of PROJECT_EVIDENCE_GATES){
     if(!Object.hasOwn(evidence,gate.id) || !evidence[gate.id] || typeof evidence[gate.id]!=='object')
       evidence[gate.id]={status:'unresolved',sourceRef:''};
@@ -548,6 +551,47 @@ function renderOutputs(parent, market, seedMarket, strategyId, exitYear, convent
 
 /* ---- entry point -------------------------------------------------------- */
 
+const sessions=new Map();
+
+function scenarioControls(id,session,getOutcome) {
+  const label=L(['Personal scenario','个人情景']);
+  const select=h('select',{'aria-label':label,onchange:e=>{session.select(e.target.value);rerender();}},
+    session.list.map((s,i)=>h('option',{value:s.scenarioId},L([`Scenario ${i+1}`,`情景 ${i+1}`]))));
+  select.value=session.current.scenarioId;
+  const button=(text,onclick)=>h('button',{type:'button',class:'btn',onclick},L(text));
+  const status=h('p',{class:'lab-ctl-note',role:'status'},session.current.legacy
+    ?L(['Earlier format. Only identifiable inputs were restored. Check the recalculation against the original file.',
+      '旧版文件仅恢复可识别输入，请将当前重算结果与原文件核对。'])
+    :L(['Use anonymous examples. Both panels share this scenario. Personal JSON files stay on this device. Reopening uses the current model.',
+      '仅用匿名示例。两个面板共用当前情景。个人 JSON 文件仅在本机读写，重新打开时按当前模型重算。']));
+  const load=h('input',{type:'file',accept:'.json,application/json',hidden:'',onchange:async()=>{
+    const file=load.files[0];
+    if(!file)return;
+    try {
+      const record=JSON.parse(await file.text());
+      if(!load.isConnected)return;
+      session.restore(record);
+      rerender();
+    } catch {
+      status.textContent=L(['Choose a valid personal JSON file for the selected market.','请选择当前市场有效的个人情景 JSON 文件。']);
+    }
+    load.value='';
+  }});
+  return h('div',{},h('div',{class:'lab-ctl'},h('div',{class:'lab-ctl-lbl'},label),
+    h('div',{class:'seg'},select,
+      button(['New blank scenario','新建空白情景'],()=>{session.add();rerender();}),
+      button(['Copy economic assumptions only','仅复制经济假设'],()=>{session.copy();rerender();}),
+      button(['Clear current scenario','清空当前情景'],()=>{
+        if(window.confirm(L(['Clear this scenario’s inputs and evidence?','清空当前情景的所有输入和证据？']))){session.clear();rerender();}
+      }),
+      button(['Save personal scenario','保存个人情景'],()=>{
+        const outcome=getOutcome();
+        if(!outcome){status.textContent=L(['Correct invalid fields before saving.','请先修正无效输入。']);return;}
+        downloadJson(personalRecord(id,session.current,outcome),`${id}-personal-scenario.json`);
+      }),
+      button(['Open personal file','打开个人文件'],()=>load.click()),load)),status);
+}
+
 export function renderInvestmentLab(main, marketList, exitYear){
   const engineReady = marketList.filter(m => m.comparison && m.comparison.engineReady !== false);
   if (!engineReady.length) return;
@@ -557,37 +601,46 @@ export function renderInvestmentLab(main, marketList, exitYear){
   const seedMarket = requestedMarket || labMarket(engineReady);
   if (!seedMarket) return;
 
+  const id=seedMarket.manifest.id;
+  const selection=homeState.acquisitionSelection?.market===id?homeState.acquisitionSelection:null;
+  if (!sessions.has(id)) sessions.set(id,scenarioSession(seedMarket,exitYear,selection));
+  else if(selection) sessions.get(id).openPlay(selection);
+  if(selection)homeState.acquisitionSelection=null;
+  const session=sessions.get(id);
+  const scenario=session.current;
+  exitYear=scenario.exitYear;
   const routes = supportedStrategies(seedMarket);
-  const strategyId = routes.some(s => s.id === homeState.labStrategy)
-    ? homeState.labStrategy
+  const strategyId = routes.some(s => s.id === scenario.strategyId)
+    ? scenario.strategyId
     : baseStrategy(seedMarket);
 
-  const overrides = labOverrides(seedMarket.manifest.id);
+  const overrides = scenario.overrides;
   const fields = labFieldsFor(seedMarket);
   const market = withOverrides(seedMarket, overrides);
-  const conventions = conventionsWith(homeState.labDebt);
+  const conventions = conventionsWith(scenario.debt);
 
   const c = sectionCard(T.title, [badge('calc'), badge('illus')]);
   c.id = 'lab';
   c.classList.add('lab-card');
-  renderControls(c, engineReady, seedMarket, strategyId);
+  renderControls(c, engineReady, seedMarket, strategyId, scenario);
   main.append(c);
 
-  renderAcquisitionLab(main, seedMarket, strategyId, overrides, requestedMarket ? params.get('opportunity') : null);
+  const getOutcome=renderAcquisitionLab(main, seedMarket, strategyId, scenario, requestedMarket ? params.get('opportunity') : null);
+  c.append(scenarioControls(id,session,getOutcome));
   const legacy=h('details',{class:'lab-legacy',ontoggle:event=>{homeState.labLegacyOpen=event.target.open;}},
     h('summary',{},L(['Reference construction-cost comparison','参考建设成本比较'])),
     h('p',{class:'cap'},L(['This compares returns at the modelled build cost. Acquisition ceilings are calculated above.','这里按模型建设成本比较回报；收购价格上限在上方单独计算。'])));
   legacy.open=!!homeState.labLegacyOpen;
-  const legacyExit=h('select',{'aria-label':L(['Reference sale year','参考方案出售年度']),onchange:event=>{homeState.exitYear=Number(event.target.value);rerender();}},
+  const legacyExit=h('select',{'aria-label':L(['Reference sale year','参考方案出售年度']),onchange:event=>{scenario.exitYear=Number(event.target.value);rerender();}},
     EXIT_YEARS.map(year=>h('option',{value:year},String(year))));legacyExit.value=exitYear;
   legacy.append(h('label',{},L(['Reference sale year ','参考方案出售年度 ']),legacyExit));
-  renderLegacyCapitalControls(legacy);
+  renderLegacyCapitalControls(legacy,scenario);
   const body = h('div', { class: 'lab-body' });
-  renderAssumptions(body, seedMarket, fields, overrides);
-  renderOutputs(body, market, seedMarket, strategyId, exitYear, conventions, fields, overrides);
+  renderAssumptions(body, seedMarket, fields, overrides, scenario);
+  renderOutputs(body, market, seedMarket, strategyId, exitYear, conventions, fields, overrides, scenario);
   legacy.append(body);
 
-  if (homeState.labLevered){
+  if (scenario.levered){
     const debtWrap = h('div', { class: 'lab-debt' });
     /* The same panel the six market dashboards used to carry, now reading the
        scenario rather than the seeds. */

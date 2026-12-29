@@ -1,5 +1,6 @@
 import { loadInvestmentSummary } from '../opportunities/summaryData.js';
 import { HOME_BRIEFING } from '../briefing/homeData.js';
+import { nemPricePanel } from '../components/nemPrices.js';
 import { marginText } from './decision.js';
 import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
@@ -209,6 +210,7 @@ export function createMarketRenderer(ui) {
 					if (focusOption) content.removeAttribute('aria-busy');
 				});
 		}
+		if (mf.id === 'nem') content.append(nemPricePanel());
 		if (isSaDistribution) {
 			stopStoryPlace?.();
 			stopStoryPlace = null;

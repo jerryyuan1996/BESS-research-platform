@@ -30,7 +30,8 @@ export function referenceTerms(market,input,u,{buildBudget,development,grant,mod
     grantPerMW:grant,constructionMonths:e.constructionMonths??null,
     modelMonthsToOperation:scenario.codYears*12,
     lifeYears:input.annual.length,age,
-    indexed:input.securedIndexation!=='fixed',contractAssumed:!u.contractConfirmed,
+    // nominalAnnual settles support against its original nominal thresholds.
+    indexed:!support && input.securedIndexation!=='fixed',contractAssumed:!u.contractConfirmed,
     costBasis:'current',opexBasis:'first-full-year',
   };
 }

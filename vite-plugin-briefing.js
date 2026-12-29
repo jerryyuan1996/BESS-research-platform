@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------------
    BRIEFING PLUGIN — the page gets the briefing, not the engine that made it.
 
-   Three stubs are replaced here with the briefing the model builds from the view
+   These stubs are replaced here with the briefing the model builds from the view
    store, the changelog and the published summaries (src/briefing/disk.js),
    written out as literals:
 
@@ -9,6 +9,8 @@
                                     less the analyst queue's words
      src/briefing/briefingData.js   the whole briefing, for /desk
      src/briefing/designData.js     what to build, for a dashboard's deep tabs
+     src/briefing/nemPriceData.js   price observations for the NEM and /changes
+     src/briefing/deadlineData.js   shared calendar for /news and /desk
 
    The same function builds the weekly digest, so the page and the digest are
    one computation. It runs at build time, and a build follows every data
@@ -142,6 +144,14 @@ export default function briefing(){
         return 'export const FUND_SCREEN='+JSON.stringify(screen)+';';
       }
       if (file.endsWith('/' + FULL)) return briefingModule(root, new Date(), watch, read);
+      if (file.endsWith('/src/briefing/deadlineData.js')) {
+        const { data } = await read(root, new Date(), watch);
+        return 'export const CALENDAR=' + JSON.stringify(data.deadlines) + ';';
+      }
+      if (file.endsWith('/src/briefing/nemPriceData.js')) {
+        const { data } = await read(root, new Date(), watch);
+        return 'export const NEM_PRICES=' + JSON.stringify(data.nemPrices) + ';';
+      }
       if (file.endsWith('/' + HOME)) return homeModule(root, new Date(), watch, read);
       if (file.endsWith('/' + DESIGN)) return designModule(root, new Date(), watch, read);
       if (file.endsWith('/' + OPPORTUNITIES)) {

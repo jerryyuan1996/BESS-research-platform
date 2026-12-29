@@ -133,29 +133,9 @@ function amortise(principal, rate, termYears, profileYears = termYears){
   return { rows, payment: pmt, balloon: bal };
 }
 
-/**
- * The debt a route to market can carry, and what it costs.
- *
- * @param {object} result   a case from comparison/engine.js (runCase output)
- * @param {object} opts
- * @param {number} opts.exitYear
- * @param {string} [opts.riskClass]  'contracted' | 'auction-renewal' | 'toll' | 'ltda' | 'merchant'
- * @param {number} [opts.securedYears]  overrides result.securedYears
- * @param {object} [opts.conventions]
- * @returns {object|null} null when the case is unavailable
- */
-export function sizeProjectDebt(result, opts = {}){
-  if (!result || result.na) return null;
-  const c = { ...DEBT_CONVENTIONS, ...(opts.conventions || {}) };
-  const r = allInRate(c);
-
+/** Shared by sizing and its read-only year-by-year explanation. */
+export function debtCashFlows(result, securedYears){
   const life = result.eb?.length || LIFE;
-  const securedYears = Math.max(0, Math.min(opts.securedYears ?? result.securedYears ?? 0, life));
-  const riskClass = opts.riskClass || (securedYears > 0 ? 'contracted' : 'merchant');
-  const rollover = c.rolloverAllowance[riskClass] ?? 0;
-  const dscrA = securedYears < (c.shortContractYears ?? 0) ? (c.dscrShort ?? c.dscrSecured)
-    : (c.dscrByClass?.[riskClass] ?? c.dscrSecured);
-
   /* Split each year's cash flow into the part a lender will treat as secured and
      the part it will not.
 
@@ -183,6 +163,32 @@ export function sizeProjectDebt(result, opts = {}){
     securedCfads.push(Math.max(0, sec - opex * share));
     marketCfads.push(Math.max(0, (result.eb[i] || 0) - (sec - opex * share)));
   }
+  return { secY, opexY, securedCfads, marketCfads };
+}
+
+/**
+ * The debt a route to market can carry, and what it costs.
+ *
+ * @param {object} result   a case from comparison/engine.js (runCase output)
+ * @param {object} opts
+ * @param {number} opts.exitYear
+ * @param {string} [opts.riskClass]  'contracted' | 'auction-renewal' | 'toll' | 'ltda' | 'merchant'
+ * @param {number} [opts.securedYears]  overrides result.securedYears
+ * @param {object} [opts.conventions]
+ * @returns {object|null} null when the case is unavailable
+ */
+export function sizeProjectDebt(result, opts = {}){
+  if (!result || result.na) return null;
+  const c = { ...DEBT_CONVENTIONS, ...(opts.conventions || {}) };
+  const r = allInRate(c);
+
+  const life = result.eb?.length || LIFE;
+  const securedYears = Math.max(0, Math.min(opts.securedYears ?? result.securedYears ?? 0, life));
+  const riskClass = opts.riskClass || (securedYears > 0 ? 'contracted' : 'merchant');
+  const rollover = c.rolloverAllowance[riskClass] ?? 0;
+  const dscrA = securedYears < (c.shortContractYears ?? 0) ? (c.dscrShort ?? c.dscrSecured)
+    : (c.dscrByClass?.[riskClass] ?? c.dscrSecured);
+  const { secY, opexY, securedCfads, marketCfads } = debtCashFlows(result, securedYears);
 
   /* ---- Tranche A: against secured cash flow ------------------------------ */
   const tenorA = Math.min(

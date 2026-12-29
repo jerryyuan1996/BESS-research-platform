@@ -1,4 +1,6 @@
 import { eventDue, eventCountdown } from './eventDates.js';
+import { deadlinePanel } from '../components/deadlinePanel.js';
+import { CALENDAR } from '../briefing/deadlineData.js';
 /* ---------------------------------------------------------------------------
    MARKET WATCH — the calendar inside the shared intelligence reader.
 
@@ -266,7 +268,8 @@ function watchNav(bells, risks, overdue, resolved, internal, marketId) {
 
 export function renderEventWatch(container,{headlines=[],marketId=null}={}){
   const today=todayISO();
-  const scoped=upcomingEvents(today).filter(e=>!marketId||e.market===marketId);
+  const covered = new Set([...CALENDAR.active, ...CALENDAR.history].flatMap(d => d.links.map(l => l.trigger)));
+  const scoped=upcomingEvents(today).filter(e=>!covered.has(e.id) && (!marketId||e.market===marketId));
   const events=scoped.filter(e=>policyShiftFor(e.id)?.mode!=='internal');
   const internal=scoped.filter(e=>policyShiftFor(e.id)?.mode==='internal');
   const resolved=boardTriggers().map(currentEvent).filter(e=>isResolved(e)&&(!marketId||e.market===marketId)).sort((a,b)=>b.outcome.on.localeCompare(a.outcome.on));
@@ -275,6 +278,8 @@ export function renderEventWatch(container,{headlines=[],marketId=null}={}){
   const overdue=events.filter(e=>e.days!==null&&e.days<0);
   const content=h('div',{class:'nw-page'});
   content.append(watchNav(bells, risks, overdue, resolved, internal, marketId));
+  const dates = deadlinePanel(CALENDAR, marketId, id => shiftBlock({ id }, true));
+  if (dates) content.append(dates);
   const bellHost = h('div', { class: 'nw-bells' });
   content.append(h('section', { class: 'ix-section', id: 'bell' },
     h('div', { class: 'ix-heading-row' }, sectionTitle(['MARKET ACCESS', '市场准入'], ['Which opportunities need attention?', '哪些机会值得跟进？'],
