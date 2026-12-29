@@ -63,8 +63,8 @@ test('a line says who made the change, and a rule is named', () => {
   const label = ['Trailing-year spread falls a fifth', '近一年价差下降五分之一'];
   assert.deepEqual(authorLine(ruleLine, label), ['Rule: Trailing-year spread falls a fifth', '规则：近一年价差下降五分之一']);
   assert.deepEqual(authorLine(ruleLine), ['Rule: wa-wem-spread-compression', '规则：wa-wem-spread-compression']);
-  const agent = authorLine(line({ author: { kind: 'agent', run: '2026-10-12T05:43:10.000Z', model: 'claude-opus-5-5', prompt: 'v1' } }));
-  assert.match(agent[0], /Agent run of 2026-10-12 05:43 UTC \(claude-opus-5-5, prompt v1\)/);
+  const agent = authorLine(line({ author: { kind: 'agent', run: '2026-10-12T05:43:10.000Z', model: 'test-model', prompt: 'v1' } }));
+  assert.match(agent[0], /Agent run of 2026-10-12 05:43 UTC \(test-model, prompt v1\)/);
   assert.ok(bilingual(agent));
   assert.deepEqual(authorLine(line({ author: { kind: 'etl' } })), ['Unknown author', '作者不详']);
   assert.deepEqual(authorLine(line({ author: undefined })), ['Unknown author', '作者不详']);
@@ -180,8 +180,11 @@ test('the paged archive preserves every record and filters across page boundarie
 });
 
 test('built history pages retain all records within the approved first-load budget', async (t) => {
-  const assets = path.join(REPO, 'dist', 'assets');
-  if (!existsSync(assets)) return t.skip('no dist/ — run `npm run build` first');
+  const assets = path.resolve(REPO, process.env.SCAN_DIR || 'dist', 'assets');
+  if (!existsSync(assets)) {
+    assert.notEqual(process.env.REQUIRE_OUTPUT, '1', 'required build output absent');
+    return t.skip('build output absent');
+  }
   const files = (await readdir(assets)).filter(f => f.endsWith('.js'));
   const chunk = files.find(f => f.startsWith('changes-'));
   assert.ok(chunk, 'no changes chunk in the build');

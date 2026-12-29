@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------------
    THE SCOUT PASS — report-only proposals for scout cards.
 
-   One pass covers one region: three markets with no dashboard. For each:
+   One pass covers the current roster of one region. For each market:
 
        fetch the pages the analyst listed for it, and hash them
        give the model the card as it stands, the anchors and the pages
@@ -10,8 +10,8 @@
        put each change to the view writer's gate, in order
 
    and prepare the surviving proposals as a batch, without applying them.
-   The pass runs only on explicit dispatch and receives a read-only store.
-   Core-market analysis is separate and also report-only.
+   This is an offline simulation with injected fixtures. The dispatched
+   checklist reads the regional inventory without running this simulation.
 
    IT READS ONLY WHAT IS ON THE LIST. No search, no following links. A page
    whose terms nobody has read is probed — fetched for its status and thrown
@@ -19,7 +19,7 @@
    model. A page its site's robots file disallows is not fetched at all.
 
    A PROPOSAL THAT FAILS IS DROPPED, RECORDED AND COUNTED. The records that
-   pass are still written: a card may be partial, and a dimension with no
+   pass are still reported: a card may be partial, and a dimension with no
    quotable source stays ungraded. But a pass with any rejection is not a
    clean pass, and clean passes are what the agent is being measured on.
 

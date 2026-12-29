@@ -1,4 +1,10 @@
 import { sourceDigest,digest } from '../../policy/integrity.mjs';
+// Synthetic rates exercise quota and reservation checks without an external provider.
+export const OFFLINE_EVALUATION=Object.freeze({
+  enabled:true,publicationEnabled:false,approvalId:'synthetic',provider:'offline-fixture',model:'synthetic-model',
+  maxSerializedInputBytes:16000,maxInputTokens:12000,maxOutputTokens:3000,wallTimeMs:1000,maxDailyUSD:0.1,
+  inputUSDPerMTokens:1,outputUSDPerMTokens:2,priceSource:'offline:fixture',
+});
 export const NOW='2026-11-05T06:17:00Z';
 export const BODY='Synthetic test record. consultation effective adopted draft amended suspended withdrawn repealed superseded. Amount 10. Date 2025-01-01T00:00:00Z.';
 export const CONTEXT={marketIds:['de','gb','nem','wa'],allowedHosts:['official.example']};

@@ -80,6 +80,11 @@ export async function readBriefingInputs(root = REPO_ROOT, { watch = () => {} } 
  */
 export async function briefingFromDisk({ root = REPO_ROOT, now = new Date(), overlay = [], watch } = {}){
   const inputs = await readBriefingInputs(root, { watch });
+  return briefingFromInputs(inputs, { now, overlay });
+}
+
+/** Compute from one already-read snapshot, preserving the scoped FX override. */
+export function briefingFromInputs(inputs, { now = new Date(), overlay = [] } = {}){
   const views = new Map(inputs.views.map(v => [v.marketId, v]));
   for (const change of overlay){
     const view = views.get(change.market);

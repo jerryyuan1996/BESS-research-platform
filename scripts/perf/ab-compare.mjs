@@ -33,6 +33,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
+import { marketRoutes, selectRoutes } from './routes.mjs';
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => {
@@ -46,10 +47,6 @@ const RUNS = Math.max(1, Number(option('--runs', 7)));
 const PORT_A = Number(option('--port-a', 4191));
 const PORT_B = Number(option('--port-b', 4192));
 const ONLY = option('--routes', null)?.split(',').map(s => s.trim()).filter(Boolean) ?? null;
-/* The controlled rollout (P1-C) measures four more markets with the same
-   paired rig. `--markets gb,ie,pl,ro` generates the same four routes per market
-   the NEM pilot used, so a per-market comparison is made in one process rather
-   than against a number recorded an hour earlier on a warmer laptop. */
 const MARKETS = option('--markets', null)?.split(',').map(s => s.trim()).filter(Boolean) ?? null;
 
 if (!A_DIR){
@@ -57,40 +54,7 @@ if (!A_DIR){
   process.exit(1);
 }
 
-const SLUGS = { nem:'nem', gb:'great-britain', ie:'ireland', pl:'poland', ro:'romania' };
-
-/** The pilot's four routes, unchanged, so its recorded A/B numbers stay
- *  comparable if this script is rerun without `--markets`. */
-const NEM_ROUTES = [
-  { id:'nem-brief', path:'/markets/nem/case', ready:'.tab-section[data-section="case"] .sect',
-    note:'the NEM landing tab — one small section' },
-  { id:'nem-story', path:'/markets/nem/story', ready:'.tab-section[data-section="home"] .card',
-    note:'overview and market story — the largest sections' },
-  { id:'nem-entry', path:'/markets/nem/entry', ready:'.tab-section[data-section="grid"] .geo-grid-map svg',
-    note:'the ledger and the grid map' },
-  { id:'nem-data', path:'/markets/nem/data', ready:'.tab-section[data-section="data"] .sect',
-    note:'an old address, resolved to the evidence tab' },
-];
-
-/** Every route a market dashboard can be entered by, and what "ready" means. */
-function routesFor(id){
-  if (id === 'nem') return NEM_ROUTES;
-  const slug = SLUGS[id];
-  if (!slug) throw new Error(`no slug for market ${id}`);
-  return [
-    { id:`${id}-brief`, path:`/markets/${slug}/case`, ready:'.tab-section[data-section="case"] .sect',
-      note:'the landing tab — one small section' },
-    { id:`${id}-story`, path:`/markets/${slug}/story`, ready:'.tab-section[data-section="home"] .card',
-      note:'overview and market story — the largest sections' },
-    { id:`${id}-entry`, path:`/markets/${slug}/entry`, ready:'.tab-section[data-section="grid"] .sect',
-      note:'the entry ledger, then the grid section' },
-    { id:`${id}-data`, path:`/markets/${slug}/data`, ready:'.tab-section[data-section="data"] .sect',
-      note:'an old address, resolved to the evidence tab' },
-  ];
-}
-
-const ALL_ROUTES = MARKETS ? MARKETS.flatMap(routesFor) : NEM_ROUTES;
-const ROUTES = ALL_ROUTES.filter(r => !ONLY || ONLY.includes(r.id));
+const ROUTES = selectRoutes((MARKETS || ['nem']).flatMap(marketRoutes), ONLY);
 
 const MIME = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.css':'text/css', '.json':'application/json',
@@ -178,10 +142,15 @@ const kilobyte = (bytes) => (bytes / 1024).toFixed(0);
 const ms = (value) => Math.round(value ?? 0);
 
 async function main(){
-  const servers = [await serve(A_DIR, PORT_A), await serve(B_DIR, PORT_B)];
-  const browser = await chromium.launch({ channel:'chromium' });
+  const servers = [];
+  let browser;
   const results = {};
   try {
+    const channel = process.env.PERF_BROWSER_CHANNEL || 'chromium';
+    browser = await chromium.launch({ channel });
+    console.log(channel, browser.version());
+    servers.push(await serve(A_DIR, PORT_A));
+    servers.push(await serve(B_DIR, PORT_B));
     for (const route of ROUTES){
       results[route.id] = { a:[], b:[] };
       for (let run = 0; run < RUNS; run++){
@@ -191,8 +160,7 @@ async function main(){
       process.stdout.write(`  ${route.id} … done\n`);
     }
   } finally {
-    await browser.close();
-    servers.forEach(server => server.close());
+    try { await browser?.close(); } finally { servers.forEach(server => server.close()); }
   }
 
   console.log(`\nA: ${A_DIR}\nB: ${B_DIR}\n${RUNS} cold repetitions each, alternating, identity encoding\n`);

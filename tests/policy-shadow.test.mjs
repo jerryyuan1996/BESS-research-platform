@@ -2,9 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { researchShadow,buildDecisionPacket } from '../policy/shadow.mjs';
 import { POLICY_AUTHORIZATION,authorizationProblems } from '../policy/authorization.mjs';
-import { fixture,modelFixture,bodies,CONTEXT,NOW } from './helpers/policy-fixture.mjs';
-// Rates and model are synthetic test inputs, not a provider price claim.
-const config={enabled:true,publicationEnabled:false,approvalId:'synthetic-approval',provider:'anthropic',model:'test-model',maxSerializedInputBytes:16000,maxInputTokens:12000,maxOutputTokens:3000,maxDailyUSD:0.1,wallTimeMs:1000,validatedGoldCases:12,inputUSDPerMTokens:1,outputUSDPerMTokens:2,priceSource:'https://www.anthropic.com/pricing'};
+import {OFFLINE_EVALUATION, fixture,modelFixture,bodies,CONTEXT,NOW } from './helpers/policy-fixture.mjs';
+const config={...OFFLINE_EVALUATION,approvalId:'synthetic-approval',model:'test-model',validatedGoldCases:12};
 const ledger={reservedUSD:0,worstCaseCallUSD:0.018,completed:false};
 const run=(extra={})=>researchShadow({countInputTokens:async()=>500,changedDocuments:[{sourceId:'test-source'}],invoke:async()=>({text:JSON.stringify(modelFixture()),inputTokens:500,outputTokens:200}),config,ledger,context:CONTEXT,bodies:bodies(),now:NOW,...extra});
 test('production model/publication configuration remains disabled and unapproved',()=>{assert.equal(POLICY_AUTHORIZATION.enabled,false);assert.equal(POLICY_AUTHORIZATION.publicationEnabled,false);assert.ok(authorizationProblems(POLICY_AUTHORIZATION).length);});

@@ -904,6 +904,8 @@ test('agent and scout are explicit read-only dispatches without a publish path',
     assert.match(part, /github.event_name == 'workflow_dispatch'/);
     assert.match(part, /contents: read/);
     assert.match(part, /Confirm .*wrote nothing/);
+    assert.match(part, /persist-credentials: false/);
+    assert.doesNotMatch(part, /secrets\.|API_KEY|npm ci/);
     assert.ok(!/git add |git push|git commit/.test(part));
     assert.match(part, /mkdir -p local-data\s+PRIVATE=\$\(find local-data -mindepth 1 \| wc -l\)/);
   }

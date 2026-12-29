@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       run_agent:
-        description: 'Start a report-only agent review instead of refreshing data'
+        description: 'List due triggers for manual review without refreshing data'
         required: false
         type: boolean
         default: false
@@ -31,7 +31,7 @@ on:
         type: boolean
         default: false
       verify_release:
-        description: 'Data-only release verification; skip the analyst agent'
+        description: 'Verify a data-only release without running review checklists'
         required: false
         type: boolean
         default: false
@@ -41,7 +41,7 @@ on:
         type: boolean
         default: false
       scout_region:
-        description: 'Run one scout pass over this region instead of a data refresh'
+        description: 'List registered sources by region without refreshing data'
         required: false
         type: choice
         default: ''
@@ -95,14 +95,13 @@ jobs:
           retention-days: 90
           if-no-files-found: error
 
-  # Policy models are local manual-only. No scheduled/dispatch policy model job,
+  # Policy discovery is read-only. No scheduled/dispatch policy model job,
   # model credential, candidate download or automatic policy publication path.
 
   refresh:
     name: Fetch, validate, publish
     needs: [policy-discovery]
-    # Not on the agent's, the digest's or the scout pass's schedule: those run
-    # their own job. Nor when a scout pass was asked for by hand.
+    # Daily or explicitly requested data refresh only.
     if: ${{ !cancelled() && (github.event.schedule == '17 6 * * *' || (github.event_name == 'workflow_dispatch' && inputs.scout_region == '' && inputs.weekly_briefing != true && inputs.run_agent != true)) }}
     runs-on: ubuntu-latest
     permissions:
@@ -362,43 +361,25 @@ jobs:
             --head "$BRANCH"
 
   agent:
-    name: Agent, dry run
-    # Explicit manual request only; a data refresh never calls a model.
+    name: Due trigger checklist
+    # Explicit dispatch only. Neither checklist calls an external model.
     if: github.event_name == 'workflow_dispatch' && inputs.run_agent == true && inputs.verify_release != true && inputs.scout_region == '' && inputs.weekly_briefing != true
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    env:
-      # A repository secret, set by the analyst when he wants the agent to run.
-      # Until it exists every step below is skipped and the job is inert.
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
-      - name: Nothing to do without a model key
-        if: env.ANTHROPIC_API_KEY == ''
-        run: echo "No model key is configured. The agent did not run."
-
       - uses: actions/checkout@v4
-        if: env.ANTHROPIC_API_KEY != ''
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
-        if: env.ANTHROPIC_API_KEY != ''
         with:
           node-version-file: '.nvmrc'
-          cache: 'npm'
-
-      - run: npm ci
-        if: env.ANTHROPIC_API_KEY != ''
 
       - name: Confirm the private folder holds nothing private
-        if: env.ANTHROPIC_API_KEY != ''
         # The agent must never see the analyst's private notes. They are
         # git-ignored and cannot be in a fresh checkout; this makes that a
         # checked fact rather than an assumption.
-        #
-        # Until 2026-10-11 this step failed if the folder existed at all. It
-        # always exists — its README is committed — so the step could never
-        # pass, and nobody saw that until a model key was added and the job
-        # ran for the first time.
         run: |
           mkdir -p local-data
           PRIVATE=$(find local-data -mindepth 1 | wc -l)
@@ -407,12 +388,10 @@ jobs:
             exit 1
           fi
 
-      - name: Run the agent, dry
-        if: env.ANTHROPIC_API_KEY != ''
+      - name: List due triggers
         run: node agent/run.mjs
 
       - name: Confirm the agent wrote nothing
-        if: env.ANTHROPIC_API_KEY != ''
         run: |
           CHANGED=$(git status --porcelain --untracked-files=all -- . ':!etl/out')
           if [ -n "$CHANGED" ]; then
@@ -421,8 +400,7 @@ jobs:
             exit 1
           fi
 
-      - name: Publish the agent's report
-        if: env.ANTHROPIC_API_KEY != ''
+      - name: Upload the trigger checklist
         uses: actions/upload-artifact@v4
         with:
           name: agent-report
@@ -432,38 +410,27 @@ jobs:
           if-no-files-found: warn
 
       - name: Report to the job summary
-        if: env.ANTHROPIC_API_KEY != ''
         run: cat etl/out/agent-report.md >> "$GITHUB_STEP_SUMMARY"
 
   scout:
-    name: Scout pass
+    name: Regional source checklist
     # Explicit regional review only, with no writing or publishing capability.
     if: github.event_name == 'workflow_dispatch' && inputs.scout_region != '' && inputs.verify_release != true && inputs.run_agent != true && inputs.weekly_briefing != true
     runs-on: ubuntu-latest
     permissions:
       contents: read
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       SCOUT_REGION: ${{ inputs.scout_region }}
     steps:
-      - name: Nothing to do without a model key
-        if: env.ANTHROPIC_API_KEY == ''
-        run: echo "No model key is configured. The scout pass did not run."
-
       - uses: actions/checkout@v4
-        if: env.ANTHROPIC_API_KEY != ''
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
-        if: env.ANTHROPIC_API_KEY != ''
         with:
           node-version-file: '.nvmrc'
-          cache: 'npm'
-
-      - run: npm ci
-        if: env.ANTHROPIC_API_KEY != ''
 
       - name: Confirm the private folder holds nothing private
-        if: env.ANTHROPIC_API_KEY != ''
         run: |
           mkdir -p local-data
           PRIVATE=$(find local-data -mindepth 1 | wc -l)
@@ -472,12 +439,10 @@ jobs:
             exit 1
           fi
 
-      - name: Run the scout pass
-        if: env.ANTHROPIC_API_KEY != ''
+      - name: List registered sources
         run: node agent/run.mjs --scout
 
       - name: Confirm the scout wrote nothing
-        if: env.ANTHROPIC_API_KEY != ''
         run: |
           CHANGED=$(git status --porcelain --untracked-files=all -- . ':!etl/out')
           if [ -n "$CHANGED" ]; then
@@ -486,8 +451,7 @@ jobs:
             exit 1
           fi
 
-      - name: Publish the pass report
-        if: env.ANTHROPIC_API_KEY != ''
+      - name: Upload the regional checklist
         uses: actions/upload-artifact@v4
         with:
           name: scout-report
@@ -497,7 +461,6 @@ jobs:
           if-no-files-found: warn
 
       - name: Report to the job summary
-        if: env.ANTHROPIC_API_KEY != ''
         run: cat etl/out/scout-report.md >> "$GITHUB_STEP_SUMMARY"
 
   digest:

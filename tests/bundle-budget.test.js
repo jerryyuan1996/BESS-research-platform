@@ -37,6 +37,7 @@ import { existsSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { chunkLinks } from '../scripts/perf/chunk-links.mjs';
 import {assertOwnerIsolation} from './helpers/bundle-ownership.mjs';
 import {OUTLOOK_MARKETS} from '../src/marketOutlook/load.js';
 
@@ -653,15 +654,7 @@ async function readChunks(){
   for (const name of files){
     const buf = await readFile(path.join(dir, name));
     const text = buf.toString('utf8');
-    /* What this chunk imports STATICALLY, and so cannot run without. A dynamic
-       `import("./x.js")` is deliberately not matched: that is a chunk fetched
-       later, on demand, which is the whole point of the split. */
-    const imports = new Set(
-      [...text.matchAll(/(?:^|[;}\n])import(?:\s*\{[^}]*\}\s*from|\s*[\w$]+\s*from|)\s*"\.\/([^"]+\.js)"/g)].map(m => m[1]));
-    /* What this chunk fetches LATER, on demand. Not part of what a reader waits
-       for, which is why it is a separate set: a market's sections live here. */
-    const dynamics = new Set(
-      [...text.matchAll(/import\("\.\/([^"]+\.js)"\)/g)].map(m => m[1]));
+    const { imports, dynamics } = chunkLinks(text);
     const entry = { name, raw: buf.length, gzip: gzipSync(buf).length, text, imports, dynamics };
     out.byName.set(name, entry);
     const research=/^research-(data|history|owner|entry)-(.+?)-[A-Za-z0-9_-]{8}\.js$/.exec(name);
@@ -972,7 +965,7 @@ test('the introductory homepage does not load investment projections or market e
   for(const id of ['investor-experience','infraFund','strategic','foreignFirstTimer','developer'])
     assert.ok(!first.has(graph.features.get(id)),id+' must wait for the brief');
   for(const chunk of graph.outlooks.values())assert.ok(!first.has(chunk),'market evidence loads after choosing a market');
-  t.diagnostic(`Homepage complete JavaScript: ${kB(gzipOf(first))} KiB`);
+  t.diagnostic(`Homepage shell and landing controls: ${kB(gzipOf(first))} KiB`);
 });
 
 test('market payloads are absent from the entry chunk, not merely duplicated', async (t) => {
@@ -1279,32 +1272,25 @@ test('the Romania story stays out of the first load and its additional graph fit
 });
 
 test('the complete initial PJM static closure and styles fit 40 KiB without preloading locators',async t=>{
-  const {readFileSync,readdirSync,existsSync}=await import('node:fs');
-  const {gzipSync}=await import('node:zlib');
-  const dist=new URL('../dist/',import.meta.url);
-  const assets=new URL('assets/',dist);
-  if(!existsSync(assets)){assert.notEqual(process.env.REQUIRE_OUTPUT,'1');t.skip('build output absent');return;}
-  const files=readdirSync(assets),chunks=new Map(files.filter(f=>f.endsWith('.js')).map(file=>{
-    const buf=readFileSync(new URL(file,assets)),text=buf.toString('utf8');
-    const imports=[...text.matchAll(/(?:^|[;}\n])import(?:\s*\{[^}]*\}\s*from|\s*[\w$]+\s*from|)\s*"\.\/([^"]+\.js)"/g)].map(m=>m[1]);
-    return [file,{file,text,bytes:gzipSync(buf).length,imports}];
-  }));
-  const pack=[...chunks.values()].find(c=>c.file.startsWith('story-pjm-'));
+  if(skipWithoutDist(t))return;
+  const {entry,byName}=await chunks();
+  const dir=path.join(DIST,'assets'),files=await readdir(dir);
+  const pack=[...byName.values()].find(c=>c.name.startsWith('story-pjm-'));
   assert.ok(pack,'missing lazy pack');
-  const entryName=/<script[^>]+src="\/assets\/([^"]+\.js)"/.exec(readFileSync(new URL('index.html',dist),'utf8'))?.[1];
-  const visit=(file,set)=>{if(set.has(file)||!chunks.has(file))return;set.add(file);for(const dep of chunks.get(file).imports)visit(dep,set);};
-  const closure=new Set(),before=new Set();visit(pack.file,closure);visit(entryName,before);
-  for(const c of chunks.values())if(c.file.startsWith('briefing-data-'))visit(c.file,before);
-  assert.ok(!before.has(pack.file),'story loads before opening');
-  let bytes=[...closure].filter(file=>!before.has(file)).reduce((n,file)=>n+chunks.get(file).bytes,0);
-  const initialCss=new Set([...readFileSync(new URL('index.html',dist),'utf8').matchAll(/href="\/assets\/([^"]+\.css)"/g)].map(m=>m[1]));
+  const before=closure(entry,byName);
+  for(const c of byName.values())if(c.name.startsWith('briefing-data-'))closure(c,byName,before);
+  assert.ok(!before.has(pack),'story loads before opening');
+  const story=closure(pack,byName);
+  let bytes=gzipOf([...story].filter(chunk=>!before.has(chunk)));
+  const html=await readFile(path.join(DIST,'index.html'),'utf8');
+  const initialCss=new Set([...html.matchAll(/href="\/assets\/([^"]+\.css)"/g)].map(m=>m[1]));
   for(const file of files.filter(f=>f.endsWith('.css')&&!initialCss.has(f))){
-    const buf=readFileSync(new URL(file,assets)),css=buf.toString('utf8');
+    const buf=await readFile(path.join(dir,file)),css=buf.toString('utf8');
     if(css.includes('.pjm-')||css.includes('.k-world')||css.includes('.ix-story-dialog'))bytes+=gzipSync(buf).length;
   }
-  assert.ok(bytes<40*1024,`PJM static closure ${bytes} bytes exceeds 40960`);
+  assert.ok(bytes<40*1024,'PJM static closure ' + bytes + ' bytes exceeds 40960');
   assert.ok(files.some(f=>f.startsWith('storyEvidenceProvenance-')),'missing demand-loaded provenance');
-  for(const file of closure)assert.equal(chunks.get(file).text.includes('Withheld: no analyst rights clearance'),false,`${file} preloads provenance`);
+  for(const {name:file,text} of story)assert.equal(text.includes('Withheld: no analyst rights clearance'),false,`${file} preloads provenance`);
   t.diagnostic(`PJM static closure including styles: ${bytes} bytes gzip`);
  });
 

@@ -24,8 +24,13 @@ import { FREE_MINUTES, INCIDENT_RESERVE, RECURRING_LIMIT, renderMinutes } from '
 const read = path => readFileSync(path, 'utf8');
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 8 << 20 });
 const tracked = git('ls-files', '-z').split('\0').filter(Boolean);
+// Lint the working tree, including new modules and excluding unstaged removals.
+// The separate repository-boundary test must still check the entire index.
+const removed = new Set(git('ls-files', '-z', '--deleted').split('\0'));
+const additions = git('ls-files', '-z', '--others', '--exclude-standard', '--', 'agent', 'etl', 'src').split('\0');
+const modules = [...tracked, ...additions].filter(p => /\.m?js$/.test(p) && !p.includes('/tests/') && !removed.has(p));
 function lintModules(prefix, forbidden) {
-  const files = tracked.filter(p => p.startsWith(prefix) && /\.m?js$/.test(p) && !p.includes('/tests/'));
+  const files = modules.filter(p => p.startsWith(prefix));
   assert.ok(files.length, prefix);
   for (const p of files) {
     const body = read(p).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');

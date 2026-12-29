@@ -58,7 +58,8 @@ async function evidenceUnit(id,documentId,pages,locator){
 const corpus=[];const diagnostics=[];
 function prospectiveInputBound(row){
   const evidence=JSON.stringify([{sourceId:row.source.id,source:row.source,evidence:row.body}]);
-  const request=policyModelRequest({system:POLICY_SYSTEM,evidence,previousPolicy:priorPolicySummary(null),model:'claude-haiku-4-5-20251001',maxOutputTokens:3000});
+  // Preserve the historical 25-byte identifier allowance in offline comparisons.
+  const request=policyModelRequest({system:POLICY_SYSTEM,evidence,previousPolicy:priorPolicySummary(null),model:'x'.repeat(25),maxOutputTokens:3000});
   return Buffer.byteLength(JSON.stringify(request),'utf8')+1024;
 }
 for(const c of proposal.cases){

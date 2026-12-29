@@ -5,6 +5,11 @@ import { marketResearchLink } from '../../marketResearchLink.js';
 import { publicChapters } from './chapters.js';
 import { readingTrigger } from './readingTrigger.js';
 
+// CSS preload callbacks can outlive an overview. Only capture module paths.
+const loadGrid = () => import('../../marketGrid.js');
+const loadOverviewContext = () => import('../../marketOverviewContext.js');
+const loadStoryline = () => import('../../marketCoreStoryline.js');
+
 export function renderPublicOverview(id, { name, open }) {
 	const c = PUBLIC_READING_CATALOG[id];
 	if (!c) return null;
@@ -58,7 +63,7 @@ export function renderPublicOverview(id, { name, open }) {
 			host.setAttribute('aria-busy', 'true');
 			host.replaceChildren(h('p', { class: 'ix-caption' }, L(['Loading the grid map…', '正在载入电网地图…'])));
 			try {
-				const { mountMarketGrid } = await import('../../marketGrid.js');
+				const { mountMarketGrid } = await loadGrid();
 				if (host.isConnected) await mountMarketGrid(host, id);
 			} catch {
 				if (host.isConnected)
@@ -101,7 +106,7 @@ export function renderPublicOverview(id, { name, open }) {
 			context.setAttribute('aria-busy', 'true');
 			context.replaceChildren(h('p', { class: 'ix-caption' }, L(['Loading market context…', '正在载入市场格局…'])));
 			try {
-				const { mountMarketOverviewContext } = await import('../../marketOverviewContext.js');
+				const { mountMarketOverviewContext } = await loadOverviewContext();
 				if (context.isConnected) await mountMarketOverviewContext(context, id);
 			} catch {
 				if (context.isConnected)
@@ -122,7 +127,7 @@ export function renderPublicOverview(id, { name, open }) {
 		const loadNarrative = async () => {
 			copy.setAttribute('aria-busy', 'true');
 			try {
-				const { mountCoreStoryline } = await import('../../marketCoreStoryline.js');
+				const { mountCoreStoryline } = await loadStoryline();
 				if (copy.isConnected) await mountCoreStoryline(copy, id, conclusions);
 			} catch {
 				if (copy.isConnected)

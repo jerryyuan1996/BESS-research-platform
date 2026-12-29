@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {STORIES,storyFor} from '../src/experience/story/registry.js';
 import {composeStory} from '../src/markets/jp/story.js';
 import {reviewed,storyMatches} from '../src/markets/jp/storyBindings.js';
@@ -62,8 +64,11 @@ test('pack resolves the area from its row and uses the ordinary shell with no da
 });
 
 test('built output contains one shared Japan pack and no per-area story packs',async t=>{
-  const dir=new URL('../dist/assets/',import.meta.url);
-  if(!existsSync(dir)){t.skip('build output absent; required budget checks run after build');return;}
+  const dir=path.resolve(fileURLToPath(new URL('../',import.meta.url)),process.env.SCAN_DIR||'dist','assets');
+  if(!existsSync(dir)){
+    assert.notEqual(process.env.REQUIRE_OUTPUT,'1','required build output absent');
+    return t.skip('build output absent');
+  }
   const files=await readdir(dir);
   assert.equal(files.filter(f=>/^story-jp-[^.]+\.js$/.test(f)).length,1);
   assert.equal(files.filter(f=>/^story-jp-(tokyo|kyushu|hokkaido)-/.test(f)).length,0);

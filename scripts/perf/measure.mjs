@@ -9,7 +9,7 @@
                the largest static JSON. Pure filesystem work; runs in a second.
      build     wall-clock time for `vite build`, measured around the child
                process rather than read from Vite's own "built in" line.
-     browser   cold and warm navigations of five representative routes, using
+     browser   cold and warm navigations of current public routes, using
                the browser's own Performance API through Playwright.
 
    This is a DIAGNOSTIC. It runs at the analyst's desk or in CI, writes a JSON
@@ -28,12 +28,11 @@
      --port <n>      preview server port (default 4188)
      --runs <n>      cold/warm repetitions per route (default 3; the median
                      repetition is reported, with min/max alongside it)
-     --routes <ids>  comma-separated subset of home,gb,wa,gb-grid,returns,
-                     nem,nem-story,nem-entry,nem-data
+     --routes <ids>  comma-separated subset of home,briefing,gb,wa,gb-grid,returns,
+                     nem,nem-brief,nem-story,nem-entry,nem-data
 
-   On a host that intercepts recursive deletes (the WorkBuddy sandbox does),
-   Vite cannot empty dist/. Prefix the command with
-   CODEBUDDY_SAFE_DELETE_ENABLED=0 — nothing else about the build changes.
+   Set SCAN_DIR to measure a separate completed build. Use PERF_BROWSER_CHANNEL
+   to select an installed Playwright channel for both builds in a comparison.
 
    The JSON is the comparison record. Re-run after a change and diff the file:
    that is the whole feedback loop this establishes.
@@ -44,10 +43,13 @@ import { gzipSync } from 'node:zlib';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
+import { preview } from 'vite';
+import { chunkLinks } from './chunk-links.mjs';
+import { routes, selectRoutes } from './routes.mjs';
 import { fileURLToPath } from 'node:url';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const DIST = path.join(REPO, 'dist');
+const DIST = path.resolve(REPO, process.env.SCAN_DIR || 'dist');
 const NPM = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 const args = process.argv.slice(2);
@@ -58,6 +60,7 @@ const option = (name, fallback) => {
 };
 
 const BUILD = flag('--build') || flag('--all');
+if (BUILD && DIST !== path.join(REPO, 'dist')) throw new Error('Build separately before measuring a custom SCAN_DIR');
 const BROWSER = flag('--browser') || flag('--all');
 const OUT = path.resolve(REPO, option('--out', 'perf/performance-baseline.json'));
 const PORT = Number(option('--port', 4188));
@@ -104,7 +107,7 @@ function closure(chunk, byName, seen = new Set()){
 const gzipOf = (set) => [...set].reduce((sum, chunk) => sum + chunk.gzip, 0);
 
 async function analyseBundle(){
-  if (!existsSync(DIST)) throw new Error('dist/ is absent — run with --build or `npm run build` first');
+  if (!existsSync(DIST)) throw new Error('Build directory is absent — run with --build or `npm run build` first');
 
   const html = await readFile(path.join(DIST, 'index.html'), 'utf8');
   const entryName = /<script[^>]+src="\/assets\/([^"]+\.js)"/.exec(html)?.[1] ?? null;
@@ -119,17 +122,15 @@ async function analyseBundle(){
   for (const name of assetFiles.filter(f => f.endsWith('.js'))){
     const buf = await readFile(path.join(assetDir, name));
     const text = buf.toString('utf8');
-    const imports = new Set(
-      [...text.matchAll(/(?:^|[;}\n])import(?:\s*\{[^}]*\}\s*from|\s*[\w$]+\s*from|)\s*"\.\/([^"]+\.js)"/g)]
-        .map(m => m[1]));
-    const chunk = { name, raw:buf.length, gzip:gzipSync(buf).length, text, imports, ...roleOf(name) };
+    const { imports } = chunkLinks(text);
+    const chunk = { name, raw:buf.length, gzip:gzipSync(buf).length, imports, ...roleOf(name) };
     byName.set(name, chunk);
     jsRaw += chunk.raw;
     jsGzip += chunk.gzip;
   }
 
   const entry = byName.get(entryName) ?? null;
-  if (!entry) throw new Error(`index.html names ${entryName ?? 'no script'}, which is not in dist/assets`);
+  if (!entry) throw new Error(`index.html names ${entryName ?? 'no script'}, which is not in the selected assets directory`);
   /* The entry is named by index.html, not by its filename shape: Rollup could
      emit another `index-*` chunk. Label it so the top-chunk table says what it
      is rather than calling the first load "shared". */
@@ -149,23 +150,20 @@ async function analyseBundle(){
     })
     .sort((a, b) => b.gzipBytes - a.gzipBytes);
 
-  /* The home page's first view, by the same rule tests/bundle-budget.test.js
-     applies: the entry closure, the investor-experience chunk's closure, and
-     the largest of the four awaited investor-data chunks. Reported here so the
-     baseline states the number the budget is actually about, not the entry
-     chunk alone. */
-  const feature = (prefix) => [...byName.values()].find(c => c.name.startsWith(prefix + '-'));
-  const briefingChunk = feature('investor-experience');
-  const investorChunks = ['infraFund', 'strategic', 'foreignFirstTimer', 'developer']
-    .map(feature).filter(Boolean);
-  let homeFirstView = null;
-  if (briefingChunk && investorChunks.length === 4){
-    const common = closure(briefingChunk, byName, new Set(entryClosure));
-    const largest = investorChunks
-      .map(c => closure(c, byName, new Set(common)))
-      .sort((a, b) => gzipOf(b) - gzipOf(a))[0];
-    homeFirstView = { gzipBytes:gzipOf(largest), files:largest.size };
+
+  // Explicitly awaited modules plus their static dependencies, without double counting.
+  // These estimates exclude other dynamic requests. Browser timings are reported separately.
+  function firstView(...prefixes){
+    const all = new Set(entryClosure);
+    for (const prefix of prefixes){
+      const matches = [...byName.values()].filter(c => c.name.startsWith(prefix + '-'));
+      if (matches.length !== 1) throw new Error('Expected one build chunk for ' + prefix);
+      closure(matches[0], byName, all);
+    }
+    return { gzipBytes:gzipOf(all), files:all.size };
   }
+  const homeFirstView = firstView('landing', 'orbit');
+  const briefFirstView = firstView('investor-experience', 'infraFund');
 
   const topChunks = [...byName.values()]
     .sort((a, b) => b.gzip - a.gzip)
@@ -180,9 +178,10 @@ async function analyseBundle(){
   for (const name of assetFiles.filter(f => f.endsWith('.css'))){
     const buf = await readFile(path.join(assetDir, name));
     cssRaw += buf.length;
-    cssGzip += gzipSync(buf).length;
+    const gzipBytes = gzipSync(buf).length;
+    cssGzip += gzipBytes;
     if (cssNames.includes(name)){
-      entryCss.push({ name, rawBytes:buf.length, gzipBytes:gzipSync(buf).length });
+      entryCss.push({ name, rawBytes:buf.length, gzipBytes });
     }
   }
 
@@ -205,7 +204,7 @@ async function analyseBundle(){
   const dataBytes = dataAssets.reduce((sum, a) => sum + a.bytes, 0);
 
   return {
-    dir:'dist',
+    dir:path.relative(REPO, DIST).replaceAll('\\', '/'),
     totals:{
       js:{ files:byName.size, rawBytes:jsRaw, gzipBytes:jsGzip },
       css:{ files:assetFiles.filter(f => f.endsWith('.css')).length, rawBytes:cssRaw, gzipBytes:cssGzip },
@@ -221,7 +220,7 @@ async function analyseBundle(){
       },
       css:entryCss,
       cssGzipBytes:entryCss.reduce((sum, c) => sum + c.gzipBytes, 0),
-      homeFirstView,
+      homeFirstView, briefFirstView,
     },
     markets,
     topChunks,
@@ -268,36 +267,6 @@ function runBuild(){
 /* ---------------------------------------------------------------------------
    BROWSER
    --------------------------------------------------------------------------- */
-
-const ROUTES = [
-  { id:'home', path:'/', ready:'.landing-enter',
-    note:'the seven-logic introduction and investor perspective selection' },
-  { id:'briefing', path:'/briefing', ready:'#app select[aria-label="Investor profile"]',
-    note:'the briefing and its investor selector' },
-  { id:'gb', path:'/markets/great-britain', ready:'#bankable',
-    note:'a block-engine dashboard, default tab' },
-  { id:'wa', path:'/markets/western-australia', ready:'#bankable',
-    note:'the largest market chunk and hand-written dashboard' },
-  { id:'gb-grid', path:'/markets/great-britain/grid', ready:'.geo-grid-map svg',
-    note:'the GB transmission map, the largest SVG network' },
-  { id:'returns', path:'/returns', ready:'.ix-results tbody tr',
-    note:'the comparison engine and league table' },
-  /* The National Electricity Market, measured section by section (P1 pilot,
-     docs/p1-sections-pilot.md). A bare /markets/<slug> is the investment-case
-     experience, not the dashboard; the dashboard's landing tab is /case. Both
-     are measured, because both are ways a reader arrives. Deep links are typed
-     in rather than clicked, which is the case the section loader must get right. */
-  { id:'nem', path:'/markets/nem', ready:'.ix-decision-panel',
-    note:'the investment-case experience, the address a reader usually lands on' },
-  { id:'nem-brief', path:'/markets/nem/case', ready:'.tab-section[data-section="case"] .sect',
-    note:'the dashboard landing tab — the brief alone' },
-  { id:'nem-story', path:'/markets/nem/story', ready:'.tab-section[data-section="home"] .card',
-    note:'overview and market story, stacked' },
-  { id:'nem-entry', path:'/markets/nem/entry', ready:'.tab-section[data-section="grid"] .geo-grid-map svg',
-    note:'entry and delivery: the ledger, then the grid map' },
-  { id:'nem-data', path:'/markets/nem/data', ready:'.tab-section[data-section="data"] .sect',
-    note:'an old address, resolved to the evidence tab' },
-];
 
 /* Registered before any page script runs: LCP, CLS and long tasks are only
    observable through PerformanceObserver, and a buffered observer is the only
@@ -359,43 +328,10 @@ const COLLECT = () => {
     dom:{
       elements:document.getElementsByTagName('*').length,
       svgElements:document.querySelectorAll('svg *').length,
-      mapSvgElements:document.querySelectorAll('.geo-grid-map svg *').length,
+      mapSvgElements:document.querySelectorAll('.market-overview-map .geo-map-pane svg *').length,
     },
   };
 };
-
-async function waitForServer(url, timeoutMs = 45000){
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline){
-    try {
-      const res = await fetch(url);
-      if (res.ok) return;
-    } catch { /* not listening yet */ }
-    await new Promise(r => setTimeout(r, 250));
-  }
-  throw new Error(`preview server did not answer at ${url} within ${timeoutMs} ms`);
-}
-
-function startPreview(port){
-  const url = `http://127.0.0.1:${port}/`;
-  const child = spawn(NPM, ['run', 'preview', '--', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
-    cwd:REPO, shell:process.platform === 'win32', stdio:['ignore', 'pipe', 'pipe'],
-    env:process.env,
-  });
-  let log = '';
-  child.stdout.on('data', d => { log += d; });
-  child.stderr.on('data', d => { log += d; });
-  return { child, url, log:() => log };
-}
-
-function stopPreview(server){
-  if (!server?.child || server.child.killed) return;
-  if (process.platform === 'win32'){
-    spawn('taskkill', ['/pid', String(server.child.pid), '/T', '/F'], { stdio:'ignore' });
-  } else {
-    server.child.kill('SIGTERM');
-  }
-}
 
 /** The repetition with the median ready time, kept whole so its LCP, long-task
  *  and request figures describe the same visit rather than a field-wise blend. */
@@ -460,26 +396,27 @@ async function measureRoute(browser, baseURL, route){
 
 async function analyseBrowser(){
   const { chromium } = await import('@playwright/test');
-  const server = startPreview(PORT);
+  const selected = selectRoutes(routes, ONLY_ROUTES);
+  const channel = process.env.PERF_BROWSER_CHANNEL || 'chromium';
+  const server = await preview({
+    configFile:false, envFile:false, publicDir:false, root:REPO, build:{ outDir:DIST },
+    preview:{ host:'127.0.0.1', port:PORT, strictPort:true, open:false },
+  });
   let browser;
   try {
-    await waitForServer(server.url);
-    /* The full Chromium build, not the headless shell: the page-check suite
-       runs `channel: 'chromium'`, and a baseline taken on a different binary
-       is not comparable with the suite's own timings. */
-    browser = await chromium.launch({ channel:'chromium' });
+    const baseURL = 'http://127.0.0.1:' + server.httpServer.address().port;
+    browser = await chromium.launch({ channel });
     const version = browser.version();
-    const routes = ROUTES.filter(r => !ONLY_ROUTES || ONLY_ROUTES.includes(r.id));
     const results = [];
-    for (const route of routes){
+    for (const route of selected){
       process.stdout.write(`  ${route.id} … `);
-      const measured = await measureRoute(browser, server.url, route);
+      const measured = await measureRoute(browser, baseURL, route);
       results.push({ ...route, ...measured });
       process.stdout.write(`${measured.cold.readyMs} ms ready\n`);
     }
     return {
-      baseURL:server.url,
-      browser:`chromium ${version}`,
+      baseURL,
+      browser:channel + " " + version,
       viewport:{ width:1440, height:1000 },
       runs:RUNS,
       throttling:'none',
@@ -487,8 +424,7 @@ async function analyseBrowser(){
       caveat:'vite preview serves identity encoding and revalidates hashed assets; transfer sizes are an upper bound and warm visits are not production cache hits.',
     };
   } finally {
-    await browser?.close();
-    stopPreview(server);
+    try { await browser?.close(); } finally { await server.close(); }
   }
 }
 
@@ -506,7 +442,8 @@ function printSummary(report){
     const f = bundle.firstLoad;
     console.log(`Entry            ${kB(f.entry.rawBytes)} KiB raw / ${kB(f.entry.gzipBytes)} KiB gzip`);
     console.log(`First-load JS    ${kB(f.staticClosure.gzipBytes)} KiB gzip across ${f.staticClosure.files} file(s)`);
-    if (f.homeFirstView) console.log(`Home first view  ${kB(f.homeFirstView.gzipBytes)} KiB gzip across ${f.homeFirstView.files} file(s)`);
+    console.log('Home with atlas  ' + kB(f.homeFirstView.gzipBytes) + ' KiB gzip');
+    console.log('Brief with entry ' + kB(f.briefFirstView.gzipBytes) + ' KiB gzip');
     console.log(`First-load CSS   ${kB(f.cssGzipBytes)} KiB gzip`);
     console.log(`Largest chunk    ${bundle.topChunks[0].name} ${kB(bundle.topChunks[0].gzipBytes)} KiB gzip`);
     console.log(`Largest JSON     ${bundle.largestJson[0]?.path ?? 'none'} ${kB(bundle.largestJson[0]?.bytes ?? 0)} KiB`);
@@ -514,7 +451,7 @@ function printSummary(report){
   if (browser){
     console.log('');
     for (const r of browser.routes){
-      const map = r.cold.mapSvgElements ? `, map ${r.cold.mapSvgElements} nodes` : '';
+      const map = r.cold.dom.mapSvgElements ? `, map ${r.cold.dom.mapSvgElements} nodes` : '';
       console.log(`${r.id.padEnd(8)} cold ${String(r.cold.readyMs).padStart(5)} ms ready ` +
         `(${r.spread.cold.min}–${r.spread.cold.max}), ` +
         `LCP ${String(r.cold.lcpMs ?? '—').padStart(5)} ms, ${r.cold.resources.count} requests${map}`);
@@ -525,7 +462,7 @@ function printSummary(report){
 
 async function main(){
   const report = {
-    schema:1,
+    schema:2,
     generatedAt:new Date().toISOString(),
     commit:await gitHead(),
     environment:{
@@ -549,7 +486,7 @@ async function main(){
     }
   }
 
-  console.log('Analysing dist/ …');
+  console.log('Analysing build output …');
   report.bundle = await analyseBundle();
 
   if (BROWSER){

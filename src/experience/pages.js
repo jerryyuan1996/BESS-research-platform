@@ -179,6 +179,11 @@ function openUnderwriting(row) {
 	window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+const pageLoaders = {
+	market: () => import('./marketPage.js'),
+	returns: () => import('./comparisonPage.js'),
+};
+
 let renderVersion = 0,
 	marketRenderer = null,
 	comparisonRenderer = null;
@@ -188,11 +193,21 @@ export async function renderExperience(container, route, market) {
 		pathname = window.location.pathname;
 	const pending = h('p', { class: 'ix-container', role: 'status' }, L(['Preparing the investor case…', '正在准备投资方案…']));
 	container.append(pending);
+	// Load the requested view alongside its data. An abandoned render may
+	// never await this promise. Active renders still handle its rejection below.
+	const pageModule = pageLoaders[route.name]?.();
+	pageModule?.catch(() => {});
 	try {
 		await loadInvestmentSummary(investor);
 	} catch {
-		if (pending.isConnected)
-			pending.replaceChildren(button(['Retry', '重试'], () => renderExperience(container, route, market)));
+		if (pending.isConnected) {
+			pending.replaceChildren(
+				button(['Retry', '重试'], () => {
+					pending.remove();
+					return renderExperience(container, route, market);
+				}),
+			);
+		}
 		return;
 	}
 	if (version !== renderVersion || window.location.pathname !== pathname || lens() !== investor) return;
@@ -203,7 +218,7 @@ export async function renderExperience(container, route, market) {
 	if (route.name === 'briefing') renderHome(container, rows);
 	else if (route.name === 'returns') {
 		try {
-			const module = await import('./comparisonPage.js');
+			const module = await pageModule;
 			if (version !== renderVersion || window.location.pathname !== pathname || lens() !== investor) return;
 			comparisonRenderer ??= module.createComparisonRenderer({
 				gridScene,
@@ -229,7 +244,7 @@ export async function renderExperience(container, route, market) {
 		}
 	} else {
 		try {
-			const module = await import('./marketPage.js');
+			const module = await pageModule;
 			if (version !== renderVersion || window.location.pathname !== pathname || lens() !== investor) return;
 			marketRenderer ??= module.createMarketRenderer({
 				lens,

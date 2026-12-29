@@ -6,9 +6,9 @@ import {sourceDigest,digest} from '../policy/integrity.mjs';
 import {priorPolicySummary} from '../policy/merge.mjs';
 import {POLICY_AUTHORIZATION} from '../policy/authorization.mjs';
 import {MANUAL_EVALUATION_AUTHORIZATION} from '../policy/manual-authorization.mjs';
-import {modelFixture,bodies,BODY,CONTEXT,NOW} from './helpers/policy-fixture.mjs';
+import {OFFLINE_EVALUATION,modelFixture,bodies,BODY,CONTEXT,NOW} from './helpers/policy-fixture.mjs';
 
-const config={enabled:true,publicationEnabled:false,approvalId:'synthetic',provider:'anthropic',model:'synthetic-model',maxSerializedInputBytes:16000,maxInputTokens:12000,maxOutputTokens:3000,maxDailyUSD:0.1,wallTimeMs:1000,validatedGoldCases:12,inputUSDPerMTokens:1,outputUSDPerMTokens:2,priceSource:'https://www.anthropic.com/pricing'};
+const config={...OFFLINE_EVALUATION,validatedGoldCases:12};
 const run=(candidate,body=BODY)=>researchShadow({countInputTokens:async()=>500,changedDocuments:[{sourceId:'test-source'}],invoke:async()=>({text:JSON.stringify(candidate),inputTokens:500,outputTokens:200}),config,ledger:{reservedUSD:0,worstCaseCallUSD:0.018},context:CONTEXT,bodies:new Map([['test-source',body]]),now:NOW});
 function visit(schema,callback){
   callback(schema);

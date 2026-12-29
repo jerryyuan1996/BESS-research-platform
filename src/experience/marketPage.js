@@ -88,6 +88,9 @@ function researchDisclosure(market, chapter, { slot = null, label = ['Research b
 	return node;
 }
 
+// Keep preload callbacks outside the page closure so they cannot retain its DOM.
+const loadOpportunityModules = () => Promise.all([import('../opportunities/ui.js'), import('./marketRevenueResearch.js')]);
+
 /** Market details are loaded only on a market route. Shared UI conventions are passed unchanged. */
 export function createMarketRenderer(ui) {
 	const { lens, button, name, tag, routeName, main, nextSection, openUnderwriting } = ui;
@@ -375,13 +378,19 @@ export function createMarketRenderer(ui) {
 			loadOverview();
 		}
 		stopStoryPlace?.();
-		stopStoryPlace = onStoryPlace((r, { samePage }) =>
+		const unsubscribe = onStoryPlace((r, { samePage }) =>
 			queueMicrotask(() => {
-				if (!samePage || !r.story || !content.isConnected || storyOpen()) return;
+				if (!content.isConnected) {
+					unsubscribe();
+					if (stopStoryPlace === unsubscribe) stopStoryPlace = null;
+					return;
+				}
+				if (!samePage || !r.story || storyOpen()) return;
 				if (r.story.shot?.startsWith('public-') && publicEntry) openPublicFrom(r.story);
 				else if (storyFor(mf.id)) openFrom(r.story);
 			}),
 		);
+		stopStoryPlace = unsubscribe;
 		/* Revenue drivers sit under the overview. Only show a small route if it beats the conventional case using the existing comparison rule. The special-opportunity comparison appears only
      where one is valid, and then at the foot of the case, above the downside. */
 		const opportunityHost = h(
@@ -400,11 +409,10 @@ export function createMarketRenderer(ui) {
 		const dropSpecial = () => specialHost.remove();
 		const initialRevenue = window.location.hash.match(/^#revenue-(capacity|rcm|services|energy|duration|fcess)$/)?.[1] || null;
 		const loadOpportunity = () =>
-			import('../opportunities/ui.js')
-				.then(async (module) => {
+			loadOpportunityModules()
+				.then(([module, research]) => {
 					if (!opportunityHost.isConnected) return;
-					const revenue = (await import('./marketRevenueResearch.js')).revenueResearchSection(row, initialRevenue);
-					if (!opportunityHost.isConnected) return;
+					const revenue = research.revenueResearchSection(row, initialRevenue);
 					opportunityHost.replaceChildren(revenue);
 					opportunityHost.setAttribute('aria-busy', 'false');
 					if (location.hash === '#revenue-drivers') revenue.scrollIntoView({ block: 'start' });

@@ -53,6 +53,9 @@ export function loadSummary(datasetId){
     .then(res => {
       // A 404 is the expected shape of "not published yet", not an error worth
       // logging on every page view.
+      if (res.status === 408 || res.status === 429 || res.status >= 500) {
+        throw new Error('Summary temporarily unavailable');
+      }
       if (!res.ok) return null;
       return res.json();
     })
@@ -64,7 +67,12 @@ export function loadSummary(datasetId){
       if (json.schemaVersion !== 1) return null;
       return json;
     })
-    .catch(() => null);
+    .catch(() => {
+      // The next reader can retry. An older request must not evict a newer
+      // one started after live data was disabled and then re-enabled.
+      if (cache.get(datasetId) === p) cache.delete(datasetId);
+      return null;
+    });
 
   cache.set(datasetId, p);
   return p;

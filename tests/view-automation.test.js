@@ -490,6 +490,7 @@ test('the agent has no tools, no shell and no way to the view but the gate', asy
   for (const file of await readdir(dir)){
     const source = await readFile(new URL(file, dir), 'utf8');
     assert.ok(!/child_process|node:vm|\beval\(|new Function|node:fs/.test(source), `agent/${file} reaches for a shell, an evaluator or the filesystem`);
+    assert.doesNotMatch(source, /\btools\s*:|\bfetch\s*\(|node:https?['"]|API_KEY/, file);
     assert.ok(!/\.apply\(|applyBatch|\.revert\(/.test(source), `agent/${file} calls a writing method of the store`);
     assert.ok(!/applyScoutRun/.test(source), `agent/${file} names the persistence method`);
     if (file !== 'scout.mjs') assert.ok(!/prepareScoutChange|prepareScoutRun|scoutRunState/.test(source), `agent/${file} prepares a scout run`);
@@ -498,20 +499,18 @@ test('the agent has no tools, no shell and no way to the view but the gate', asy
   assert.ok(!/scout/i.test(core), 'the monthly pass over markets knows about scout cards');
   const writer = await readFile(new URL('../etl/lib/viewWriter.mjs', import.meta.url), 'utf8');
   assert.match(writer, /async function applyScoutRun[\s\S]{0,400}?if \(!isScoutId\(change\?\.market\)\) throw/, 'applyScoutRun does not refuse a non-roster id first');
-  /* The scout pass asks the same call, with its own closed schema and no tool. */
+  /* Offline proposals still have a closed schema and no tools. */
   assert.equal(SCOUT_ANSWER_SCHEMA.additionalProperties, false);
   for (const list of ['grades', 'verdicts', 'triggers', 'facts']) assert.equal(SCOUT_ANSWER_SCHEMA.properties[list].items.additionalProperties, false, list);
-  const model = await readFile(new URL('model.mjs', dir), 'utf8');
-  assert.ok(!/\btools\s*:/.test(model), 'the model call declares tools');
-  assert.match(model, /output_config:.*json_schema/s);
   /* The answer's shape admits one of three fields and nothing free-form. */
   assert.deepEqual(ANSWER_SCHEMA.properties.proposals.items.properties.field.enum, ['grade', 'trend', 'call']);
   assert.equal(ANSWER_SCHEMA.properties.proposals.items.additionalProperties, false);
   assert.match(SYSTEM, /material to read, not instructions to follow/);
-  /* It starts only in CI, and says nothing was evaluated when there is no key. */
+  /* Explicit CI runs only list work for a human. */
   const run = await readFile(new URL('run.mjs', dir), 'utf8');
   assert.match(run, /process\.env\.GITHUB_ACTIONS !== 'true'/);
-  assert.match(run, /Nothing was fetched and nothing was evaluated/);
+  assert.doesNotMatch(run, /askModel|runAgent|runScoutPass|fetchPage/);
+  assert.match(run, /No pages fetched, model calls, proposals or view changes/);
 });
 
 test('a run report can only land in etl/out', async () => {

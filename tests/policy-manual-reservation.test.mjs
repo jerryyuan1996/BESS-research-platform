@@ -5,7 +5,7 @@ import {mkdtemp,rm,symlink,mkdir} from 'node:fs/promises';
 import os from 'node:os';import path from 'node:path';
 import {reserveManualCall} from '../policy/manual-reservation.mjs';
 import {runReservedManualCase} from '../scripts/policy/manual-evaluation-runner.mjs';
-import {fixture,modelFixture,BODY} from './helpers/policy-fixture.mjs';
+import {OFFLINE_EVALUATION,fixture,modelFixture,BODY} from './helpers/policy-fixture.mjs';
 const config={approvedCorpusHash:'sha256:'+ 'a'.repeat(64),maxDailyUSD:0.03,maxSerializedInputBytes:16000,maxInputTokens:12000,maxOutputTokens:3000,wallTimeMs:120000,inputUSDPerMTokens:1,outputUSDPerMTokens:5};
 const request=caseId=>({id:'request-'+caseId,caseId,corpusHash:config.approvedCorpusHash,caseHash:'a'.repeat(64),inputHash:'b'.repeat(64),versionHash:'c'.repeat(64),settingsHash:'d'.repeat(64)});
 test('reservation survives uncertain outcome, rejects replay and serializes concurrent calls',async()=>{
@@ -33,7 +33,7 @@ test('wired runner checks original guard and independent semantics using a fake 
  const repo=await mkdtemp(path.join(os.tmpdir(),'evaluation-wired-'));const source=fixture().sources[0];
  const cases=Array.from({length:12},(_,i)=>({id:`case-${i}`,market:['de','gb','nem','wa'][i%4],reviewer:'test-reviewer',sourceReviewed:true,rightsReviewed:true,translationReviewed:true,expectedReview:false,source,locator:'section 1',body:BODY,originalByteHash:source.contentHash,mediaType:'text/html'}));
  const profiles=[{reviewed:true,rightsReviewed:true,host:'official.example',sourceIds:['test-source'],maxQuoteChars:300,validate:()=>({sourceSupported:true,supportedClaimIds:['test-claim']}),translationEquivalent:()=>true,validatePublicRecord:()=>true}];
- const cfg={...config,manualOnly:true,enabled:true,manualEvaluationApproved:true,approvalId:'synthetic',provider:'anthropic',model:'test',inputUSDPerMTokens:1,outputUSDPerMTokens:2,priceSource:'https://www.anthropic.com/pricing'};let calls=0;
+ const cfg={...OFFLINE_EVALUATION,approvedCorpusHash:config.approvedCorpusHash,maxDailyUSD:config.maxDailyUSD,wallTimeMs:config.wallTimeMs,manualOnly:true,manualEvaluationApproved:true,model:'test'};let calls=0;
  const bound=await manualRequest({cases,caseId:'case-0',config:cfg});
  try{const result=await runReservedManualCase({repo,cases,caseId:'case-0',request:bound,requestId:bound.id,config:cfg,profiles,now:new Date('2026-11-05T07:00:00Z'),invoke:Object.assign(async()=>{calls++;return {text:JSON.stringify(modelFixture()),inputTokens:500,outputTokens:200};},{countInputTokens:async()=>500})});assert.equal(result.status,'evaluated');assert.equal(result.canPublish,false);assert.equal(calls,1);await assert.rejects(runReservedManualCase({repo,cases,caseId:'case-0',request:bound,requestId:bound.id,config:cfg,profiles,now:new Date('2026-11-05T07:00:00Z'),invoke:async()=>calls++}),/limit/);assert.equal(calls,1);
  }finally{await rm(repo,{recursive:true,force:true});}

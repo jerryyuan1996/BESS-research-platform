@@ -3,7 +3,7 @@
 
    The agent is for what no rule anticipated: an event trigger has no feed, so
    somebody has to establish that the event happened, from a source. This is
-   the explicitly dispatched pass:
+   the offline proposal simulation:
 
        pick the markets with a trigger due soon, or overdue
        for each: fetch the pages those triggers cite, and hash them
@@ -18,10 +18,8 @@
    an agent's apply in any case — the agent is a permitted author and not a
    live one. See LIVE_AUTHORS in the view schema.
 
-   THE TWO DEPENDENCIES ARE ARGUMENTS: how a page is fetched and how the model
-   is asked. agent/run.mjs supplies the real ones; the tests supply stubs. So
-   everything that decides whether a proposal survives is tested without a
-   network and without a key.
+   Tests inject the page and response fixtures. The dispatched checklist
+   uses only dueTriggers and supplies neither dependency.
 
    WHAT A PAGE CAN DO TO THIS. The agent reads pages nobody here controls.
    Whatever one says, the only thing the model can return is a proposal in a

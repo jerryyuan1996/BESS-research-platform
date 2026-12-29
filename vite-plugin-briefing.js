@@ -36,19 +36,23 @@ const norm = (p) => p.split(path.sep).join('/');
    engine, which the config itself has no need to bundle. */
 const load = (root, file) => import(pathToFileURL(path.resolve(root, file)).href);
 
+async function readSnapshot(root, now, watch){
+  const { readBriefingInputs, briefingFromInputs } = await load(root, 'src/briefing/disk.js');
+  const inputs = await readBriefingInputs(root, { watch });
+  return { data: briefingFromInputs(inputs, { now }), views: inputs.views };
+}
+
 /** The module text a build serves in place of the full stub. */
-export async function briefingModule(root, now = new Date(), watch = () => {}){
-  const { briefingFromDisk } = await load(root, 'src/briefing/disk.js');
-  const data = await briefingFromDisk({ root, now, watch });
+export async function briefingModule(root, now = new Date(), watch = () => {}, read = readSnapshot){
+  const { data } = await read(root, now, watch);
   const { deskProjection } = await load(root, 'src/briefing/model.js');
   return `export const BRIEFING = ${JSON.stringify(data)};\nexport const DESK = ${JSON.stringify(deskProjection(data))};\n`;
 }
 
 /** The module text a build serves in place of the home stub. */
-export async function homeModule(root, now = new Date(), watch = () => {}){
-  const { briefingFromDisk } = await load(root, 'src/briefing/disk.js');
+export async function homeModule(root, now = new Date(), watch = () => {}, read = readSnapshot){
   const { homeProjection } = await load(root, 'src/briefing/model.js');
-  const data = homeProjection(await briefingFromDisk({ root, now, watch }));
+  const data = homeProjection((await read(root, now, watch)).data);
   const {policyShiftFor} = await load(root,'src/news/policyShift.js');
   const {currentEvent} = await load(root,'src/experience/fundEvents.js');
   data.lenses = {infraFund:data.lenses.infraFund};
@@ -62,10 +66,9 @@ export async function homeModule(root, now = new Date(), watch = () => {}){
 }
 
 /** The module text a build serves in place of the design stub. */
-export async function designModule(root, now = new Date(), watch = () => {}){
-  const { briefingFromDisk } = await load(root, 'src/briefing/disk.js');
+export async function designModule(root, now = new Date(), watch = () => {}, read = readSnapshot){
   const { designProjection } = await load(root, 'src/briefing/model.js');
-  const data = designProjection(await briefingFromDisk({ root, now, watch }));
+  const data = designProjection((await read(root, now, watch)).data);
   return `export const DESIGN = ${JSON.stringify(data)};\n`;
 }
 
@@ -74,21 +77,48 @@ export default function briefing(){
   const investors=['infraFund'];
   const prefix='virtual:bess-investor-data/';
   let prepared=null;
+  let singleBuild = false;
+  let snapshot = null;
+  function invalidate(){ prepared = null; snapshot = null; }
+
+  // Only a single production build shares its clock and inputs. Each projection
+  // receives its own copy and registers all the files on which it depends.
+  async function read(root, now, watch){
+    if (!singleBuild) return readSnapshot(root, now, watch);
+    if (!snapshot) {
+      const files = new Set();
+      snapshot = { files, pending: readSnapshot(root, now, file => files.add(file)) };
+    }
+    const current = snapshot;
+    try {
+      return structuredClone(await current.pending);
+    } catch (error) {
+      if (snapshot === current) snapshot = null;
+      throw error;
+    } finally {
+      current.files.forEach(watch);
+    }
+  }
+
   function fundData(watch){
     return prepared ??= (async()=>{
-      const { briefingFromDisk, readBriefingInputs } = await load(root,'src/briefing/disk.js');
       const { homeProjection } = await load(root,'src/briefing/model.js');
       const { opportunitySummary } = await load(root,'src/opportunities/summary.js');
-      const b=homeProjection(await briefingFromDisk({root,now:new Date(),watch}));
+      const { data, views } = await read(root, new Date(), watch);
+      const b=homeProjection(data);
       const fund={...b,lenses:{infraFund:b.lenses.infraFund}};
-      const {views}=await readBriefingInputs(root,{watch});
       return {b:fund,summary:opportunitySummary(fund,views).infraFund};
     })().catch(error=>{prepared=null;throw error});
   }
   return {
     name: 'bess-briefing',
-    configResolved(config){ root = config.root || root; },
-    watchChange(){prepared=null;},
+    configResolved(config){
+      root = config.root || root;
+      singleBuild = config.command === 'build' && !config.build?.watch;
+      invalidate();
+    },
+    buildStart: invalidate,
+    watchChange: invalidate,
 
     resolveId(id){ if(id.startsWith(prefix))return '\0'+id; },
     async load(id){
@@ -111,9 +141,9 @@ export default function briefing(){
         }
         return 'export const FUND_SCREEN='+JSON.stringify(screen)+';';
       }
-      if (file.endsWith('/' + FULL)) return briefingModule(root, new Date(), watch);
-      if (file.endsWith('/' + HOME)) return homeModule(root, new Date(), watch);
-      if (file.endsWith('/' + DESIGN)) return designModule(root, new Date(), watch);
+      if (file.endsWith('/' + FULL)) return briefingModule(root, new Date(), watch, read);
+      if (file.endsWith('/' + HOME)) return homeModule(root, new Date(), watch, read);
+      if (file.endsWith('/' + DESIGN)) return designModule(root, new Date(), watch, read);
       if (file.endsWith('/' + OPPORTUNITIES)) {
         const loaders=investors.map(lens=>JSON.stringify(lens)+':()=>import('+JSON.stringify(prefix+lens)+')').join(',');
         return 'export const OPPORTUNITY_SUMMARY={};const loaders={'+loaders+'};const pending={};'+

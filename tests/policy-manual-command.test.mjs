@@ -6,11 +6,11 @@ import {mkdtemp,mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import path from 'node:path';import os from 'node:os';
 import {executeManualEvaluation} from '../scripts/policy/manual-command.mjs';
 import {sourceDigest} from '../policy/integrity.mjs';
-import {fixture,modelFixture,BODY} from './helpers/policy-fixture.mjs';
+import {OFFLINE_EVALUATION,fixture,modelFixture,BODY} from './helpers/policy-fixture.mjs';
 const source=fixture().sources[0];
 const cases=Array.from({length:12},(_,i)=>({id:`case-${i}`,market:['de','gb','nem','wa'][i%4],reviewer:'synthetic-independent-reviewer',sourceReviewed:true,rightsReviewed:true,translationReviewed:true,expectedReview:false,source,locator:'section 1',body:BODY,originalByteHash:source.contentHash,mediaType:'text/html'}));
 const raw=JSON.stringify({schemaVersion:1,cases});
-const config={manualOnly:true,enabled:true,manualEvaluationApproved:true,approvalId:'synthetic-approval',approvedCorpusHash:sourceDigest(raw),provider:'anthropic',model:'synthetic-model',maxSerializedInputBytes:16000,maxInputTokens:12000,maxOutputTokens:3000,wallTimeMs:1000,maxDailyUSD:0.03,inputUSDPerMTokens:1,outputUSDPerMTokens:2,priceSource:'https://www.anthropic.com/pricing'};
+const config={...OFFLINE_EVALUATION,manualOnly:true,manualEvaluationApproved:true,approvalId:'synthetic-approval',approvedCorpusHash:sourceDigest(raw),maxDailyUSD:0.03};
 const profiles=[{reviewed:true,rightsReviewed:true,host:'official.example',sourceIds:['test-source'],maxQuoteChars:300,validate:()=>({sourceSupported:true,supportedClaimIds:['test-claim']}),translationEquivalent:()=>true,validatePublicRecord:()=>true}];
 async function corpusRepo(){const repo=await mkdtemp(path.join(os.tmpdir(),'policy-manual-command-'));await mkdir(path.join(repo,'etl/out/policy-review'),{recursive:true});await writeFile(path.join(repo,'etl/out/policy-review/approved-corpus.json'),raw);await writeFile(path.join(repo,'etl/out/policy-review/manual-request.json'),JSON.stringify(await manualRequest({cases,caseId:'case-0',config})));return repo;}
 async function cleanup(repo){assert.equal(path.dirname(repo),path.resolve(os.tmpdir()));await rm(repo,{recursive:true,force:true});}
