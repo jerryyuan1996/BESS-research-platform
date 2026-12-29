@@ -154,6 +154,7 @@ for (const [owner, slug] of ROLLOUT) for (const locale of ['en','zh']){
         await expect(body).toHaveAttribute('aria-busy', 'false');
         await expect(body.locator('.market-revenue-decision .why')).toBeVisible();
         await expect(body.locator('[data-research-card]').first()).toBeVisible();
+        await expect(body).not.toContainText(/\d%%/);
         await chapter.locator(':scope > summary').click();
       }
     }

@@ -12,7 +12,11 @@ import { h } from '../utils/dom.js';
 import { L } from '../app/i18n.js';
 
 export function why(text, sig){
-  const d = h('div', { class: 'why' }, h('b', {}, L(['Decision logic → ', '决策逻辑 → '])), L(text));
+  // Some legacy explanations append a percent sign to an already formatted
+  // rate. Resolve the translation first and keep the stored evidence intact.
+  const explanation = L(text);
+  const prose = typeof explanation === 'string' ? explanation.replace(/(\d)%{2,}/g, '$1%') : explanation;
+  const d = h('div', { class: 'why' }, h('b', {}, L(['Decision logic → ', '决策逻辑 → '])), prose);
   if (sig) d.append(h('span', { class: 'sig' }, L(sig)));
   return d;
 }
