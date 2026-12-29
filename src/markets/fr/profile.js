@@ -1,4 +1,7 @@
+import review from './review.js';
+
 export default {
+	review,
 	id: 'fr',
 	name: ['France', '法国'],
 	currency: 'EUR',
@@ -49,6 +52,7 @@ export default {
 		},
 	],
 	sources: {
+		...review.sources,
 		outlook: { publisher: 'RTE', title: ['Futurs énergétiques update, §2.8, p.39', '《能源未来》阶段更新，第 2.8 节，第 39 页'],
 			date: ['2 Dec 2026', '2026 年 12 月 2 日'], url: 'https://assets.rte-france.com/prod/public/2026-12/2026-12-02-dossier-fe-point-etape.pdf#page=39' },
 		fleet: { publisher: 'RTE', title: ['Electricity report 2025, p.50', '2025 年电力报告，第 50 页'],

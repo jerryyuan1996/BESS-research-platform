@@ -11,7 +11,7 @@ import {windows} from '../src/experience/orbitRegions.js';
 const raster=await readFile(process.argv[2]);
 const sha=createHash('sha256').update(raster).digest('hex');
 if(sha!=='230aac448ae68c358be433dd518888cccb3a85ccf66f7b44326441c324ad6725') throw new Error('Unrecognised Black Marble source raster');
-const browser=await chromium.launch({channel:'chromium'});
+const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL || 'chromium'});
 try {
   const page=await browser.newPage();
   await page.evaluate(async data=>{
@@ -22,6 +22,7 @@ try {
     window.source=image;
   },raster.toString('base64'));
   for(const [region,bounds] of Object.entries(windows)){
+    if(process.argv[3] && region!==process.argv[3]) continue;
     const encoded=await page.evaluate(([west,north,east,south])=>{
       const c=document.createElement('canvas');
       const scale=window.source.width/360;

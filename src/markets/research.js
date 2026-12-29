@@ -1,5 +1,5 @@
-// Public research coverage is independent of the investment model. These markets
-// have a geographic focus and cited evidence, with no assumed project or rating.
+// Stand-alone screens and proposed grades live in the lazy profiles. Only
+// approved investment cases belong to the allocation and ranking universe.
 export const researchMarkets = [
 	{
 		id: 'se', slug: 'sweden', name: ['Sweden', '瑞典'], currency: 'SEK', region: 'europe',

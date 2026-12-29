@@ -1,4 +1,7 @@
+import review from './review.js';
+
 export default {
+	review,
 	id: 'nz',
 	name: ['New Zealand', '新西兰'],
 	currency: 'NZD',
@@ -49,6 +52,7 @@ export default {
 		},
 	],
 	sources: {
+		...review.sources,
 		price: { publisher: 'Electricity Authority', title: ['Nodal prices and volumes', '节点价格与电量数据说明'],
 			date: ['Checked 28 Dec 2026', '2026 年 12 月 28 日核验'], url: 'https://www.ea.govt.nz/data-and-insights/datasets/wholesale/dispatch-and-pricing/nodal-prices-and-volumes/' },
 		reserve: { publisher: 'Transpower', title: ['Ancillary services and instantaneous reserve', '辅助服务和瞬时备用'],
@@ -58,6 +62,6 @@ export default {
 		connection: { publisher: 'Transpower', title: ['Grid connection process', '电网接入流程'],
 			date: ['Checked 28 Dec 2026', '2026 年 12 月 28 日核验'], url: 'https://www.transpower.co.nz/connections/our-grid-connection-process' },
 		notice: { publisher: 'Electricity Authority', title: ['Battery flexibility and dispatch changes', '电池灵活性与调度改革说明'],
-			date: ['October 2026', '2026 年 10 月'], url: 'https://www.ea.govt.nz/news/press-release/authority-changes-rules-to-boost-battery-flexibility/' },
+			date: ['29 Sep 2026', '2026 年 9 月 29 日'], url: 'https://www.ea.govt.nz/news/press-release/authority-changes-rules-to-boost-battery-flexibility/' },
 	},
 };

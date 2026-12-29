@@ -1,4 +1,7 @@
+import review from './review.js';
+
 export default {
+	review,
 	id: 'dk',
 	name: ['Denmark', '丹麦'],
 	currency: 'DKK',
@@ -84,6 +87,7 @@ export default {
 		},
 	],
 	sources: {
+		...review.sources,
 		terms: {
 			publisher: 'Energinet',
 			title: ['Danish ancillary service tender conditions, §§ 1.1–1.2', '丹麦辅助服务招标条款第 1.1 至 1.2 节'],

@@ -1,7 +1,10 @@
+import { researchMarkets } from '../markets/research.js';
+
 // Camera frames in geographic degrees. Centers describe the featured grid,
 // not a political boundary, an individual substation or a connection right.
 // The latitude span includes room for the map legend on near-square screens.
 export const positions = {
+  ...Object.fromEntries(researchMarkets.map(({id, coordinates:[lon,lat], span}) => [id,{lon,lat,span}])),
   wa:          { lon: 116.6, lat: -31.6, span:  7.5 },
   nem:         { lon: 145.4, lat: -30.4, span: 34.0 },
   gb:          { lon:  -2.7, lat:  54.8, span: 13.0 },

@@ -6,14 +6,14 @@ import { positions } from '../src/experience/orbitPositions.js';
 import { researchCities } from '../src/experience/orbitCities.js';
 import { rasterRegion, windows } from '../src/experience/orbitRegions.js';
 
-test('research locations provide bilingual landmarks in frame without creating a network', () => {
+test('research locations have a regional raster and bilingual landmarks inside their grid frame', () => {
   assert.deepEqual(Object.keys(researchCities).sort(),researchMarkets.map(m=>m.id).sort());
-  for (const {id,coordinates:[lon,lat],span,region} of researchMarkets) {
-    assert.equal(positions[id],undefined,id);
+  for (const {id,coordinates:[lon,lat],span} of researchMarkets) {
+    assert.deepEqual(positions[id],{lon,lat,span},id);
     const places = researchCities[id];
     assert.ok(places.length >= 3,id);
     assert.equal(new Set(places.map(p=>p[2])).size,places.length,id);
-    const [west,north,east,south] = region === 'europe' ? windows[rasterRegion(id)] : [-180,90,180,-90];
+    const [west,north,east,south] = windows[rasterRegion(id)];
     const camera = orbitalFrame({lon,lat,zoom:3},1000,1000);
     const radius = camera.radius*span*Math.PI/360;
     for (const [eastDeg,northDeg,en,zh] of places) {

@@ -42,3 +42,7 @@ import './nl/gridMapData.js';
 import './gr/gridMapData.js';
 import './pt/gridMapData.js';
 import './cl/gridMapData.js';
+import './se/gridMapData.js';
+import './dk/gridMapData.js';
+import './fr/gridMapData.js';
+import './nz/gridMapData.js';

@@ -132,6 +132,12 @@ test('each grid map carries the congestion register of its own market', () => {
   for (const map of allGridMaps()){
     assert.ok(map.marketId, `${map.id}: joined map has no marketId`);
     const register = congestionFor(map.marketId);
+    if (['se','dk','fr','nz'].includes(map.marketId)) {
+      assert.equal(map.researchOnly, true);
+      assert.ok(!register);
+      assert.deepEqual(map.constraints, []);
+      continue;
+    }
     assert.ok(register, `${map.id}: joined to a market with no register`);
     assert.equal(map.constraints.length, register.zones.length,
       `${map.id}: map constraints and register zones disagree`);

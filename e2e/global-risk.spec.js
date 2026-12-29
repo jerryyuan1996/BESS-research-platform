@@ -1,6 +1,57 @@
 import { test, expect } from '@playwright/test';
 import { researchMarkets } from '../src/markets/research.js';
 
+for (const { id, slug, name } of researchMarkets) {
+	test('regional grid, evidence and guided reading · ' + id, async ({page}, info) => {
+		const errors = [];
+		page.on('pageerror', error => errors.push(error.message));
+		const zh = info.project.name === 'mobile';
+		await page.goto('/markets/' + slug + '?lang=' + (zh ? 'zh' : 'en') + '#grid-map');
+		const map = page.locator('[data-grid-market=' + id + ']');
+		await expect(map.locator('.geo-review a').first()).toHaveAttribute('href', /^https:\/\//);
+		await expect(page.locator('.market-map-heading h3')).toContainText(name[+zh]);
+		await expect(map.locator('.geo-map-pane')).toBeInViewport();
+		await expect(map.locator('.geo-marker').first()).toBeVisible();
+		await expect(map.locator('.geo-route').first()).toBeVisible();
+		await expect(map.locator('.geo-route.plan')).toHaveCount(0);
+		await map.locator('.geo-zoom-btn').nth(1).click();
+		await expect(map.locator('.geo-map-pane svg').first()).toHaveAttribute('data-zoom', /^1\.4/);
+		await map.locator('.geo-zoom-btn').last().click();
+		await map.locator('[data-period=past]').click();
+		await expect(map.locator('.geo-review')).toBeHidden();
+		await map.locator('[data-period=future]').click();
+		await expect(map.locator('.geo-route.plan').first()).toBeVisible();
+		await map.locator('.geo-location-select').selectOption({index: 1});
+		await expect(map.locator('.geo-map-detail .investor')).toBeVisible();
+		await expect(map.locator('.geo-map-detail a').first()).toHaveAttribute('href', /^https:\/\//);
+		await map.locator('[data-period=current]').click();
+		await expect(map.locator('.geo-route.plan')).toHaveCount(0);
+		await map.locator('.market-map-options summary').click();
+		await map.locator('.geo-layer-toggle.route').click();
+		await expect(map.locator('.geo-route')).toHaveCount(0);
+		await map.locator('.geo-layer-toggle.route').click();
+		await expect(map.locator('.geo-route').first()).toBeVisible();
+		await page.locator('[data-market-research=grid]').click();
+		await expect(page.locator('.research-guide [data-chapter=system]')).toHaveAttribute('aria-pressed', 'true');
+		await page.keyboard.press('Escape');
+		await page.locator('.public-story-trigger').click();
+		const dialog = page.getByRole('dialog');
+		await expect(dialog.locator('[data-chapter]')).toHaveCount(5);
+		for (const button of await dialog.locator('[data-chapter]').all()) {
+			await button.click();
+			await expect(dialog.locator('article a').first()).toHaveAttribute('href', /^https:\/\//);
+		}
+		await page.keyboard.press('Escape');
+		await expect(dialog).toHaveCount(0);
+		await expect(page.locator('.outlook-finding')).toHaveCount(7);
+		await page.locator('[data-outlook-logic=L7]').click();
+		await expect(page.locator('.finding-evidence h4')).toContainText('L7');
+		await expect(page.locator('.finding-sources a').first()).toHaveAttribute('href', /^https:\/\//);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+		expect(errors).toEqual([]);
+	});
+}
+
 test('risk heatmap supports sorting, evidence, keyboard dismissal and filtered deep links', async ({ page }, info) => {
 	const errors = [];
 	page.on('pageerror', error => errors.push(error.message));
@@ -58,6 +109,7 @@ test('risk heatmap supports sorting, evidence, keyboard dismissal and filtered d
 	await page.reload();
 	await page.locator('[data-risk-market=nz] [data-dimension=gridScarcity]').click();
 	await expect(page.locator('.risk-detail')).toContainText('未评级');
+	await expect(page.locator('.risk-evidence')).toContainText('待审评级 2/5');
 	await expect(page.locator('.risk-evidence a')).toHaveAttribute('href', /^https:\/\//);
 	await page.locator('.risk-detail .ix-text-link').click();
 	await expect(page.locator('[data-profile=nz] h1')).toHaveText('新西兰');
@@ -65,6 +117,49 @@ test('risk heatmap supports sorting, evidence, keyboard dismissal and filtered d
 	await expect(page.locator('[data-profile=nz] h1')).toHaveText('New Zealand');
 	await page.getByRole('combobox', {name:'Switch market'}).selectOption('netherlands');
 	await expect(page.locator('.ix-market-intro h1')).toContainText('Netherlands');
+	expect(errors).toEqual([]);
+});
+
+test('the draft summary and editable local screens do not change published grades', async ({ page }, info) => {
+	const errors = [];
+	page.on('pageerror', error => errors.push(error.message));
+	await page.goto('/returns?lang=zh&matrix=risk');
+	await page.locator('.research-drafts summary').click();
+	await expect(page.locator('[data-draft-market]')).toHaveCount(4);
+	await expect(page.locator('[data-draft-market=fr]')).toContainText('25.89');
+	await expect(page.locator('[data-risk-market=fr] [data-risk=na]')).toHaveCount(14);
+	await page.locator('[data-draft-market=fr] a[href$="#model"]').click();
+	await expect(page.locator('#model')).toBeVisible();
+	const output = page.locator('.review-results');
+	await expect(output).toContainText('109 MW');
+	await expect(output).toContainText('25.89');
+	await page.locator('.review-tests button').first().click();
+	await expect(page.locator('[data-screen=price]')).toHaveValue('5.25');
+	await page.locator('.review-tools button').click();
+	await expect(page.locator('[data-screen=price]')).toHaveValue('10.5');
+	await expect(page.locator('[data-draft-grade]')).toHaveCount(4);
+	await page.locator('[data-screen=power]').fill('110');
+	await expect(output).toContainText('99 MW');
+	await page.locator('[data-screen=power]').fill('0');
+	await expect(output).toContainText('—');
+	await page.locator('[data-screen=power]').fill('121');
+	await expect(page.locator('.review-output')).toContainText('0–120');
+	await expect(output).toHaveCount(0);
+	await page.locator('.review-tools button').click();
+	await expect(output).toContainText('109 MW');
+	await page.locator('#model details').first().locator('summary').click();
+	await expect(page.locator('#model details tbody tr')).toHaveCount(15);
+	await page.locator('#model').scrollIntoViewIfNeeded();
+	await page.screenshot({path:info.outputPath('draft.png')});
+	await page.locator('.ix-language').click();
+	await expect(page.locator('#decision')).toContainText('Opportunistic');
+	await expect(page.locator('#model')).toContainText('Required EUR/MW/h');
+	await page.getByRole('combobox', {name:'Switch market'}).selectOption('new-zealand');
+	await expect(output).toContainText('379.31');
+	await expect(page.locator('#decision')).toContainText('Wait');
+	await page.locator('[data-screen=volume]').fill('150');
+	await expect(output).toContainText('60,000 MWh');
+	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 	expect(errors).toEqual([]);
 });
 

@@ -166,7 +166,7 @@ function cover({ rows, on, priced }) {
 						),
 					)
 				: h('p', { class: 'orbit-unpriced' }, L(r.researchOnly
-					? ['Revenue, grid access and risk research. No project valuation or rating.', '研究收益机制、并网与风险，暂无项目估值或投资评级。']
+					? ['Scenario model and draft ratings available. No project valuation approved.', '可查看情景模型、分项评级和投资建议草案，项目估值待审。']
 					: ['Insufficient inputs to price this case', '资料不足，暂不测算回报'])),
 		);
 	}

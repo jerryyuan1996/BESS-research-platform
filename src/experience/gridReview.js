@@ -1,6 +1,30 @@
 // The review date applies to public evidence, never to the geometry or to real-time dispatch.
 export const gridReviewDate = '2026-12-14';
 export const gridReviews = {
+  se: {
+    checkedOn: '2026-12-29',
+    url: 'https://www.svk.se/nordsyd',
+    note: ['NordSyd will change transfer limits across SE2–SE3 in stages. Use the limits in force for each trading day.',
+      'NordSyd 将分阶段改变 SE2 与 SE3 之间的输电能力。测算须采用各交易日生效的限额。'],
+  },
+  dk: {
+    checkedOn: '2026-12-29',
+    url: 'https://en.energinet.dk/media/z4ilcceo/product-overview-dk1-and-dk2.pdf',
+    note: ['Check the connection area first. The Great Belt link joins two areas with different reserve products.',
+      '大贝尔特海峡联络线两端适用的备用产品不同，须先核对项目的接网分区。'],
+  },
+  fr: {
+    checkedOn: '2026-12-29',
+    url: 'https://www.services-rte.com/fr/decouvrez-nos-offres-de-service/consulter-les-capacites-daccueil-pour-les-installations-de-stockage.html',
+    note: ['Check both withdrawal and injection at the selected substation against the latest RTE connection offer.',
+      '选定变电站后，用最新的 RTE 接网要约分别核实取电与送电能力。'],
+  },
+  nz: {
+    checkedOn: '2026-12-29',
+    url: 'https://www.transpower.co.nz/hvdc-upgrade',
+    note: ['Test the Cook Strait cable replacement and converter controls on separate schedules.',
+      '分别按库克海峡电缆更换和换流站控制系统升级的时间表复算。'],
+  },
   wa: {
     url: 'https://letstalkpower.westernpower.com.au/clean-energy-link-north/northern-terminal-expansion-reaches-major-milestone',
     note: ["Northern Terminal works are progressing. The expansion is excluded from operating capacity.","北部终端仍在扩建，新增容量未计入在运能力。"],

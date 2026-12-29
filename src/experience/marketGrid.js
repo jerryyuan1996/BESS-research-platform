@@ -9,6 +9,10 @@ export async function mountMarketGrid(host, marketId) {
 	host.replaceChildren();
 	await module.renderOverviewGrid(host, route);
 	if (!host.isConnected) return;
+	enhanceMarketGrid(host);
+}
+
+export function enhanceMarketGrid(host) {
 	const root = host.querySelector('.geo-grid-map');
 	if (!root) throw new Error('Grid map unavailable');
 	const options = h(

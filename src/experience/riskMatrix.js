@@ -20,6 +20,16 @@ async function explain(host, market, column, cell) {
 	try {
 		if (market.loadProfile) {
 			const { default: profile } = await market.loadProfile();
+			const draft = profile.review?.ratings[column.id];
+			if (draft) {
+				if (!host.isConnected) return;
+				const source = profile.sources[draft.sources[0]];
+				host.replaceChildren(h('strong', {}, L(['Proposed grade', '待审评级']), ' ', draft.grade, '/5 · ',
+					L(['Implied risk', '对应风险']), ' ', rating(6 - draft.grade)),
+					h('p', {}, L(draft.reason)),
+					h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, source.publisher, ' ↗'));
+				return;
+			}
 			const topic = { gridScarcity: 'grid', revenueCertainty: 'revenue', demandGrowth: 'market' }[column.id] || 'risk';
 			const section = profile.sections.find(s => s.id === topic);
 			if (!host.isConnected) return;

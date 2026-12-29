@@ -457,8 +457,28 @@ export function createComparisonRenderer(ui) {
 			);
 			if (!isRisk && research.length) {
 				matrixPanel.append(h('div', { class: 'research-links' },
-					h('span', {}, L(['Research outside the IRR comparison', '独立研究 · 暂无回报测算'])),
+					h('span', {}, L(['Draft models & ratings · outside the IRR ranking', '模型与评级草案 · 暂不参与 IRR 排名'])),
 					research.map(m => link('/markets/' + m.slug, L(m.name) + ' ↗', '', { 'data-research-market': m.id, title: L(m.focus) }))));
+			}
+			if (research.length && (isRisk || state.view === 'irr')) {
+				const body = h('div', {});
+				const drafts = h('details', { class: 'research-drafts' },
+					h('summary', {}, L(['Review proposed ratings and model thresholds', '查看待审评级、投资建议与测算门槛']), ' · ', research.length),
+					body);
+				drafts.addEventListener('toggle', async () => {
+					if (!drafts.open || body.dataset.loaded) return;
+					body.dataset.loaded = 'true';
+					body.textContent = L(['Loading scenarios…', '正在读取情景…']);
+					try {
+						const { draftOverview } = await import('./researchReview.js');
+						const overview = await draftOverview(research);
+						if (drafts.isConnected) body.replaceChildren(overview);
+					} catch {
+						delete body.dataset.loaded;
+						body.textContent = L(['Reopen to retry.', '重新展开即可重试。']);
+					}
+				});
+				matrixPanel.append(drafts);
 			}
 			if (!filtered.length && !research.length)
 				matrixPanel.append(

@@ -571,6 +571,17 @@
 .fund-comparison .research-links a:hover { text-decoration:underline; }
 .fund-comparison .research-match { padding:24px; background:var(--inset); border-left:2px solid var(--gold-ui); }
 .fund-comparison .research-match h3 { margin:8px 0; }
+.research-drafts { margin:0 0 12px; color:var(--ix-body); font-size:var(--fs-sm); }
+.research-drafts summary { cursor:pointer; width:fit-content; max-width:100%; color:var(--link); padding:8px 0; }
+.research-drafts[open] { background:var(--inset); padding:10px 16px; }
+.research-drafts article { display:grid; grid-template-columns:1fr 2fr 2.5fr; gap:14px; padding:12px 0; line-height:1.6; border-top:1px solid var(--rule); }
+.research-drafts b, .research-drafts span { display:block; }
+.research-drafts a { color:var(--link); overflow-wrap:anywhere; }
+.research-drafts a:hover { text-decoration:underline; }
+@media (max-width:720px) {
+	.research-drafts article { grid-template-columns:1fr; gap:5px; }
+	.research-drafts b { display:inline; margin-left:12px; }
+}
 @media (max-width:560px) {
 	.fund-comparison .ix-matrix-view-switch { gap:4px; }
 	.fund-comparison .ix-matrix-view-switch button { font-size:var(--fs-xs); padding:9px 0; white-space:normal; overflow-wrap:anywhere; }

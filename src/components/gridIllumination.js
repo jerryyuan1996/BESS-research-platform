@@ -136,7 +136,7 @@ export function illuminate(map) {
   mapPane.append(sources);
   const review = gridReviews[data.marketId];
   const evidence = h('div', { class:'geo-review' },
-    link(review.url, L(['Grid review · ', '资料核对 · ']) + gridReviewDate + ' ↗'),
+    link(review.url, L(['Grid review · ', '资料核对 · ']) + (review.checkedOn || gridReviewDate) + ' ↗'),
     h('span', {}, L(review.note)),
     ...(review.checks || []).map(([label,url]) => link(url, label + ' ↗')));
   mapPane.parentElement.after(evidence);

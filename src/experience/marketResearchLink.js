@@ -20,7 +20,7 @@ const READER = {
 };
 
 /** Each research reader loads when the user opens its card. */
-export function marketResearchLink(marketId, kind) {
+export function marketResearchLink(marketId, kind, open) {
 	const copy = READER[kind];
 	const title = h('strong', {}, L(copy.title));
 	const trigger = h(
@@ -31,7 +31,7 @@ export function marketResearchLink(marketId, kind) {
 			'data-market-research': kind,
 			'data-market': marketId,
 			'aria-haspopup': 'dialog',
-			onclick: async () => {
+			onclick: open || (async () => {
 				trigger.disabled = true;
 				trigger.setAttribute('aria-busy', 'true');
 				try {
@@ -44,7 +44,7 @@ export function marketResearchLink(marketId, kind) {
 					trigger.disabled = false;
 					trigger.removeAttribute('aria-busy');
 				}
-			},
+			}),
 		},
 		h('span', { class: 'market-research-icon', 'aria-hidden': 'true', html: ICON[kind] }),
 		h(

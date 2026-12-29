@@ -126,8 +126,8 @@ export function render(){
   if (experience) {
     const market = route.name === 'market' ? bySlug(route.slug) : null;
     if (market?.loadProfile) {
-      return loadExperiencePage(app, () => Promise.all([import('../experience/researchProfile.js'), market.loadProfile()]),
-        ([page, data]) => page.renderProfile(app, market.manifest, data.default), 'research');
+      return loadExperiencePage(app, () => import('../experience/researchPage.js').then(m => m.loadResearchPage(market)),
+        ([page, data, grid]) => page.renderProfile(app, market.manifest, data.default, grid.default), 'research');
     }
     return void renderExperiencePage(app, route, market);
   }

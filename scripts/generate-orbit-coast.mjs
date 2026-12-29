@@ -11,6 +11,7 @@ import { gzipSync } from 'node:zlib';
 import { mesh } from 'topojson-client';
 import { frame } from '../src/experience/planet.js';
 import { positions } from '../src/experience/orbitPositions.js';
+import { researchMarkets } from '../src/markets/research.js';
 
 const lakesUrl = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_lakes.geojson';
 const digest = 'f888123f7733449734b06132f57d2cec47de0d555332316a114c424d24c985bb';
@@ -86,13 +87,17 @@ function crop(lines, view) {
 
 const land=createRequire(import.meta.url)('world-atlas/land-10m.json');
 const sea=mesh(land,land.objects.land).coordinates;
-const lakes=await greatLakes(process.argv[2]);
+// A separate lazy file keeps each selection within the original transfer budget.
+const research=process.argv[2]==='--research';
+const ids=new Set(researchMarkets.map(m=>m.id));
+const lakes=research ? [] : await greatLakes(process.argv[2]);
 const coast={};
 for (const [id,view] of Object.entries(positions)) {
+  if (ids.has(id)!==research) continue;
   coast[id]=crop(sea,view);
   if (id==='ca_on' || id==='pjm') coast[id].push(...crop(lakes,view));
   if (!coast[id].length) throw Error('No coastline for '+id);
 }
 const json=JSON.stringify(coast)+'\n';
 console.log(Object.keys(coast).length+' regional shorelines, '+gzipSync(json).length+' bytes gzip');
-await writeFile(new URL('../public/orbit/coast.json',import.meta.url),json);
+await writeFile(new URL('../public/orbit/'+(research?'research-':'')+'coast.json',import.meta.url),json);

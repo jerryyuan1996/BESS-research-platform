@@ -2,7 +2,6 @@
 // rounded to 0.01° from Natural Earth Populated Places (public domain, v5.1.2).
 // https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/
 // Longitude, latitude, English and Simplified Chinese. First city is the anchor.
-// These markets use the same city source but have no regional network dataset.
 export const researchCities = {
 	se: [
 		[18.07, 59.32, 'Stockholm', '斯德哥尔摩'],
@@ -34,6 +33,7 @@ export const researchCities = {
 };
 
 export const cities = {
+	...researchCities,
 	wa: [
 		[115.84, -31.95, 'Perth', '珀斯'],
 		[115.65, -33.34, 'Bunbury', '班伯里'],

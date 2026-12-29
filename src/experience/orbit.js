@@ -8,7 +8,7 @@ import { orbitalFrame as frame, makePlanet } from './planet.js';
 import { outlinePlanet } from './orbitOutline.js';
 import { opening } from './orbitIntro.js';
 import { placePins, pinText } from './orbitLabels.js';
-import { cities, researchCities } from './orbitCities.js';
+import { cities } from './orbitCities.js';
 import { marketTicker } from './orbitTicker.js';
 export { ORBIT_ROWS };
 
@@ -120,9 +120,8 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 		dirty = true,
 		last = 0,
 		clock = 0,
-		request = 0,
-		shore,
-		coastRequest;
+		request = 0;
+	const shore = {}, coastRequests = new Set();
 	let w, hgt, area;
 	const viewport = stage.querySelector('.orbit-window');
 	const events = new AbortController();
@@ -288,9 +287,7 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 	}
 	const loading = setTimeout(outline, 1500);
 	function loadRegion(row) {
-		// Research in Europe shares the existing night-light tile. New Zealand
-		// falls outside all regional crops and uses the global composite.
-		if (row && (!row.researchOnly || row.region === 'europe')) planet?.region(row.id);
+		if (row) planet?.region(row.id);
 	}
 	makePlanet(projection, invalidate)
 		.then((p) => {
@@ -432,7 +429,7 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 		mark.setAttribute('aria-label', mark.textContent);
 		mark.setAttribute('aria-pressed', String(row ? showCities : marks));
 		cityLayer.hidden = true;
-		cityPins = (cities[row?.id] || researchCities[row?.id] || []).map(([lon, lat, en, zh]) => {
+		cityPins = (cities[row?.id] || []).map(([lon, lat, en, zh]) => {
 			const label = h('span', {}, L([en, zh]));
 			const line = h('i', { 'aria-hidden': 'true' });
 			const pin = h('div', { class: 'orbit-city', 'data-orbit-city': en }, line, label);
@@ -465,25 +462,18 @@ export function mountOrbit({ stage, map, browse, foot, select, preview, labels, 
 		invalidate();
 		if (!row) return;
 		loadRegion(row);
-		if (row.researchOnly) {
-			sparks.hidden = overlay.hidden = true;
-			foot.textContent = L(['City landmarks only. Grid lines are not mapped.', '地图仅标注主要城市，暂未绘制输电线路。']);
-			return;
-		}
 		foot.textContent = L(['Loading the regional grid…', '正在加载区域电网…']);
-		// Optional geographic context loads once, after the first selection.
-		coastRequest ??= fetch('/orbit/coast.json')
-			.then((r) => r.json())
-			.then((data) => {
-				shore = data;
-				if (grid && focused) {
-					grid.coast = shore[focused.id];
+		const coastUrl = row.researchOnly ? '/orbit/research-coast.json' : '/orbit/coast.json';
+		if (!coastRequests.has(coastUrl)) {
+			coastRequests.add(coastUrl);
+			fetch(coastUrl).then((r) => r.json()).then((data) => {
+				Object.assign(shore, data);
+				if (grid && focused && data[focused.id]) {
+					grid.coast = data[focused.id];
 					invalidate();
 				}
-			})
-			.catch(() => {
-				coastRequest = null;
-			});
+			}).catch(() => coastRequests.delete(coastUrl));
+		}
 		import('./orbitGrid.js')
 			.then((m) => m.gridFor(row.id, lang, globalThis.fetch, row.id === 'wa'))
 			.then((data) => {

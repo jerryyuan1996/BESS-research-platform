@@ -2,6 +2,7 @@
 // narratives, planning scenarios, or raw point catalogues to draw the globe.
 import '../markets/gridMapRegistry.all.js';
 import { allGridMaps } from '../markets/gridMapRegistry.js';
+import { researchCities } from './orbitCities.js';
 
 // Landmarks are approximate localities, in label priority order. A point key
 // reuses a current location from the existing grid chapter. Extra city centers
@@ -309,7 +310,7 @@ function outlines(m) {
 
 export function projectOrbit() {
   const maps = new Map(allGridMaps().map(m => [m.marketId, m]));
-  return Object.fromEntries(Object.entries(focus).map(([id,f]) => {
+  const atlas = Object.fromEntries(Object.entries(focus).map(([id,f]) => {
     const m = maps.get(id);
     const location = key => Array.isArray(key) ? key :
       m.points.find(p => p.id === key && p.periods.includes('current')).coord;
@@ -319,4 +320,13 @@ export function projectOrbit() {
     return [id,{ nodes, lines, boundary: outlines(m), source: f.source, url: f.url || routes[0].sourceUrl,
       text: f.text, manifest: m.transmissionManifest }];
   }));
+  for (const [id, places] of Object.entries(researchCities)) {
+    const m = maps.get(id);
+    atlas[id] = {
+      nodes: places.map(([x,y,en,zh]) => [[x,y],en,zh]),
+      lines: m.routes.filter(r => r.periods.includes('current')).map(r => r.coords),
+      boundary: [], source: m.source, url: m.sourceUrl, text: m.periods.current.implication,
+    };
+  }
+  return atlas;
 }

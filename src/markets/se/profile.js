@@ -1,4 +1,7 @@
+import review from './review.js';
+
 export default {
+	review,
 	id: 'se',
 	name: ['Sweden', '瑞典'],
 	currency: 'SEK',
@@ -84,6 +87,7 @@ export default {
 		},
 	],
 	sources: {
+		...review.sources,
 		spot: {
 			publisher: 'Svenska kraftnät',
 			title: ['Physical trading on the day-ahead market', '日前市场的实物电力交易'],

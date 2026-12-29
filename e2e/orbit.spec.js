@@ -93,7 +93,7 @@ test('satellite atlas connects all 22 cases to attributed grids, even after rapi
   expect(errors).toEqual([]);
 });
 
-test('research markets are searchable in both languages and have city labels without project or grid data', async ({page}) => {
+test('research markets are searchable in both languages with grid evidence and no project valuation', async ({page}) => {
   const errors=[];
   page.on('pageerror', e=>errors.push(e.message));
   const cities={se:'Stockholm',dk:'Copenhagen',fr:'Paris',nz:'Wellington'};
@@ -110,8 +110,14 @@ test('research markets are searchable in both languages and have city labels wit
     await expect(page.locator('.orbit-title h1')).toHaveText(name[0]);
     await expect(page.locator('.orbit-city span:visible').first()).toHaveText(cities[id]);
     await expect(page.locator('.orbit-city span:visible').nth(2)).toBeVisible();
-    await expect(page.locator('.orbit-grid-key, .fund-key, .orbit-lab[href]')).toHaveCount(0);
+    await expect(page.locator('.fund-key, .orbit-lab[href]')).toHaveCount(0);
+    await expect(page.locator('.orbit-grid-key .schematic')).toBeVisible();
+    await expect(page.locator('.orbit-grid-key a').first()).toHaveAttribute('href', /^https:\/\//);
+    await expect(page.locator('.orbit-flow')).toBeVisible();
+    await page.locator('.orbit-layer').click();
     await expect(page.locator('.orbit-flow')).toBeHidden();
+    await page.locator('.orbit-layer').click();
+    await expect(page.locator('.orbit-flow')).toBeVisible();
     await expect(page.locator('.orbit-unpriced')).toContainText('No project valuation');
     await expect(page.locator('.fund-design')).toHaveText(currency);
     await expect(page.locator('.fund-explain a')).toHaveAttribute('href','/markets/'+slug);
