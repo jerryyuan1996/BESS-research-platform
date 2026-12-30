@@ -13,12 +13,12 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-29T15:11:24.805Z",
+  "fetchedAt": "2026-12-30T14:30:18.989Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-29T14:45:00.000Z",
+    "to": "2026-12-30T12:45:00.000Z",
     "resolution": "event",
-    "points": 44
+    "points": 42
   },
   "units": {
     "record": "published article metadata"
@@ -701,213 +701,173 @@
       }
     },
     {
-      "t": "2026-12-29T08:29:35.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/29/bangladesh-launches-epc-tender-for-442-mw-solar-plus-storage-project/",
+      "t": "2026-12-30T08:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/30/solar-cooking-beyond-daylight-with-batteries-thermal-storage/",
       "source": "pv magazine",
-      "title": "Bangladesh launches EPC tender for 442 MW solar-plus-storage project",
-      "url": "https://www.pv-magazine.com/2026/12/29/bangladesh-launches-epc-tender-for-442-mw-solar-plus-storage-project/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "The Bangladesh Power Development Board (BPDB) has launched a tender for the construction of the country’s largest solar power plant. The $200 million project will feature eight hours of battery storage, with bids due by Feb. 16, 2027. The post Bangladesh launches EPC tender for 442 MW solar-plus-storage project appe…",
-      "zh": {
-        "title": [
-          "Bangladesh launches EPC tender for 442 MW solar-plus-storage project",
-          "孟加拉国为442兆瓦太阳能加储存项目的EPC招标"
-        ],
-        "summary": [
-          "The Bangladesh Power Development Board (BPDB) has launched a tender for the construction of the country’s largest solar power plant. The $200 million project will feature eight hours of battery storage, with bids due by Feb. 16, 2027. The post Bangladesh launches EPC tender for 442 MW solar-plus-storage project appe…",
-          "孟加拉电力发展局(BPDB)为该国最大的太阳能发电厂的建设启动了招标。 2亿美元的项目将安装8个小时的电池储存设备,到2027年2月16日将进行招标。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-29T08:39:40.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/29/flat-glass-plans-solar-glass-factory-in-oman/",
-      "source": "pv magazine",
-      "title": "Flat Glass plans solar glass factory in Oman",
-      "url": "https://www.pv-magazine.com/2026/12/29/flat-glass-plans-solar-glass-factory-in-oman/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Chinese solar glass manufacturer Flat Glass has announced plans to build a solar glass manufacturing facility in Oman’s Duqm Special Economic Zone. The company expects construction to take approximately 24 months. The post Flat Glass plans solar glass factory in Oman appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Flat Glass plans solar glass factory in Oman",
-          "阿曼太阳能玻璃厂"
-        ],
-        "summary": [
-          "Chinese solar glass manufacturer Flat Glass has announced plans to build a solar glass manufacturing facility in Oman’s Duqm Special Economic Zone. The company expects construction to take approximately 24 months. The post Flat Glass plans solar glass factory in Oman appeared first on pv magazine Global .",
-          "中国太阳能玻璃制造商Flat Glass宣布计划在阿曼杜克姆特别经济区建造太阳能玻璃制造设施。 该公司预计建造工作大约需要24个月。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-29T08:45:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/29/italian-and-spanish-energy-sharing-models-reveal-trade-offs-between-efficiency-and-consumer-savings/",
-      "source": "pv magazine",
-      "title": "Italian and Spanish energy-sharing models reveal trade-offs between efficiency and consumer savings",
-      "url": "https://www.pv-magazine.com/2026/12/29/italian-and-spanish-energy-sharing-models-reveal-trade-offs-between-efficiency-and-consumer-savings/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "Researchers have compared renewable energy community models in Italy and Spain, finding that maximizing shared electricity does not necessarily deliver the highest savings for individual participants. Simulations involving residential consumers show that Italy's approach can achieve high energy-sharing rates without…",
-      "zh": {
-        "title": [
-          "Italian and Spanish energy-sharing models reveal trade-offs between efficiency and consumer savings",
-          "意大利和西班牙的能源分享模式揭示了效率和消费者储蓄之间的权衡"
-        ],
-        "summary": [
-          "Researchers have compared renewable energy community models in Italy and Spain, finding that maximizing shared electricity does not necessarily deliver the highest savings for individual participants. Simulations involving residential consumers show that Italy's approach can achieve high energy-sharing rates without…",
-          "研究人员比较了意大利和西班牙的可再生能源社区模式,发现最大限度共享电力并不一定能为个别参与者带来最高储蓄。 涉及居民消费者的模拟表明,意大利的方法可以实现高能源共享率,而没有..."
-        ]
-      }
-    },
-    {
-      "t": "2026-12-29T09:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/29/irrigation-pumps-soak-up-surplus-pv-and-cut-curtailment-by-90/",
-      "source": "pv magazine",
-      "title": "Irrigation pumps soak up surplus PV and cut curtailment by 90%",
-      "url": "https://www.pv-magazine.com/2026/12/29/irrigation-pumps-soak-up-surplus-pv-and-cut-curtailment-by-90/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Scientists developed a demand-side management strategy that redirects surplus PV electricity to irrigation pumps. Their simulations showed that a 100 kW agrivoltaic system could operate at full capacity during peak generation while maintaining grid exports at a safe limit of 55 kW. The post Irrigation pumps soak up…",
-      "zh": {
-        "title": [
-          "Irrigation pumps soak up surplus PV and cut curtailment by 90%",
-          "灌溉泵将剩余光电池浸泡,削减90%"
-        ],
-        "summary": [
-          "Scientists developed a demand-side management strategy that redirects surplus PV electricity to irrigation pumps. Their simulations showed that a 100 kW agrivoltaic system could operate at full capacity during peak generation while maintaining grid exports at a safe limit of 55 kW. The post Irrigation pumps soak up…",
-          "科学家制定了需求方管理战略,将多余的光电改用于灌溉泵。 他们的模拟表明,100千瓦农业伏变系统可以在峰值生产期间完全运作,同时将电网出口保持在55千瓦的安全限度。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-29T10:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/29/solar-yearbook-2026-uk-solar-breaks-records-as-balcony-pv-opens-new-market/",
-      "source": "pv magazine",
-      "title": "Solar Yearbook 2026: UK solar breaks records as balcony PV opens new market",
-      "url": "https://www.pv-magazine.com/2026/12/29/solar-yearbook-2026-uk-solar-breaks-records-as-balcony-pv-opens-new-market/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "UK solar broke new records in 2026 as government auctions secured 4.9 GW of capacity, rooftop installations surged and balcony PV became legal across Great Britain. The arrival of plug-in solar opened new opportunities for households, while large solar-plus-storage projects and growing battery adoption strengthened…",
-      "zh": {
-        "title": [
-          "Solar Yearbook 2026: UK solar breaks records as balcony PV opens new market",
-          "《2026年太阳年鉴》:英国太阳能断层记录,阳台光电池打开新市场"
-        ],
-        "summary": [
-          "UK solar broke new records in 2026 as government auctions secured 4.9 GW of capacity, rooftop installations surged and balcony PV became legal across Great Britain. The arrival of plug-in solar opened new opportunities for households, while large solar-plus-storage projects and growing battery adoption strengthened…",
-          "2026年,英国太阳能打破了新纪录,因为政府拍卖获得了4.9千兆瓦的容量,屋顶的装置激增,阳台的光伏发电在英国各地成为合法产品。 插座太阳能的到来为家庭带来了新的机会,而大型太阳能加储存项目和越来越多的电池使用则得到加强。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-29T10:15:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/29/german-researchers-propose-new-designs-for-more-sustainable-repairable-solar-modules/",
-      "source": "pv magazine",
-      "title": "German researchers propose new designs for more sustainable, repairable solar modules",
-      "url": "https://www.pv-magazine.com/2026/12/29/german-researchers-propose-new-designs-for-more-sustainable-repairable-solar-modules/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Researchers at TH Köln have identified ways to improve the sustainability and repairability of solar modules, including thinner glass, alternative encapsulation materials and junction boxes designed to allow component replacement. The findings also suggest that existing testing standards may need to be adapted for n…",
-      "zh": {
-        "title": [
-          "German researchers propose new designs for more sustainable, repairable solar modules",
-          "德国研究人员提议为更可持续、可修理的太阳能模块设计新的设计"
-        ],
-        "summary": [
-          "Researchers at TH Köln have identified ways to improve the sustainability and repairability of solar modules, including thinner glass, alternative encapsulation materials and junction boxes designed to allow component replacement. The findings also suggest that existing testing standards may need to be adapted for n…",
-          "TH Köln的研究人员已经确定了提高太阳能组件的可持续性和可修理性的方法,包括稀薄玻璃、替代封装材料和用于更换部件的接合箱。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-29T12:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/29/qualitas-energy-acquires-1-34-gwh-solar-plus-storage-project-in-chile/",
-      "source": "pv magazine",
-      "title": "Qualitas Energy acquires 1.34 GWh solar-plus-storage project in Chile",
-      "url": "https://www.pv-magazine.com/2026/12/29/qualitas-energy-acquires-1-34-gwh-solar-plus-storage-project-in-chile/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Qualitas Energy has acquired FRV's 168 MW solar and 336 MW/1,344 MWh battery energy storage project in northern Chile. The Tarapacá hybrid plant is under construction and scheduled to start operating in 2027. The post Qualitas Energy acquires 1.34 GWh solar-plus-storage project in Chile appeared first on pv magazine…",
-      "zh": {
-        "title": [
-          "Qualitas Energy acquires 1.34 GWh solar-plus-storage project in Chile",
-          "在智利,能源公司获得1.34千兆赫太阳能加储存项目"
-        ],
-        "summary": [
-          "Qualitas Energy has acquired FRV's 168 MW solar and 336 MW/1,344 MWh battery energy storage project in northern Chile. The Tarapacá hybrid plant is under construction and scheduled to start operating in 2027. The post Qualitas Energy acquires 1.34 GWh solar-plus-storage project in Chile appeared first on pv magazine…",
-          "Qualitas能源公司在智利北部购置了FRV的168兆瓦太阳能和336兆瓦/1 344兆瓦电池能源储存项目,Tarapaká混合工厂正在建造中,计划于2027年开始运营。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-29T13:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/29/hitachi-kyoto-university-build-ai-platform-for-lead-free-perovskites/",
-      "source": "pv magazine",
-      "title": "Hitachi, Kyoto University build AI platform for lead-free perovskites",
-      "url": "https://www.pv-magazine.com/2026/12/29/hitachi-kyoto-university-build-ai-platform-for-lead-free-perovskites/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Hitachi and Kyoto University are developing an AI platform to bring lead-free perovskite solar cells and solar hydrogen photocatalysts from lab to factory more quickly. The post Hitachi, Kyoto University build AI platform for lead-free perovskites appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Hitachi, Kyoto University build AI platform for lead-free perovskites",
-          "Hitachi,京都大学为无铅百草枯建立AI平台"
-        ],
-        "summary": [
-          "Hitachi and Kyoto University are developing an AI platform to bring lead-free perovskite solar cells and solar hydrogen photocatalysts from lab to factory more quickly. The post Hitachi, Kyoto University build AI platform for lead-free perovskites appeared first on pv magazine Global .",
-          "Hitachi和京都大学正在开发一个人工智能平台,以便更快地将无铅透氧太阳能电池和太阳能氢光催化器从实验室运到工厂。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-29T14:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/29/us-residential-solar-market-faces-another-year-of-consolidation/",
-      "source": "pv magazine",
-      "title": "US residential solar market faces another year of consolidation",
-      "url": "https://www.pv-magazine.com/2026/12/29/us-residential-solar-market-faces-another-year-of-consolidation/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Industry experts expect battery-led sales, service revenue, virtual power plants and artificial intelligence to reshape the US residential solar market in 2027, while weak demand, installer failures and financing constraints continue to weigh on the sector. The post US residential solar market faces another year of…",
-      "zh": {
-        "title": [
-          "US residential solar market faces another year of consolidation",
-          "美国住宅太阳能市场又面临一年的整合"
-        ],
-        "summary": [
-          "Industry experts expect battery-led sales, service revenue, virtual power plants and artificial intelligence to reshape the US residential solar market in 2027, while weak demand, installer failures and financing constraints continue to weigh on the sector. The post US residential solar market faces another year of…",
-          "工业专家预计电池带动的销售、服务收入、虚拟发电厂和人工智能将在2027年重塑美国住宅太阳能市场,而疲软的需求、安装机故障和融资限制继续给该部门造成负担。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-29T14:45:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/29/1414-degrees-advances-silicon-anode-material-toward-battery-cell-production/",
-      "source": "pv magazine",
-      "title": "1414 Degrees advances silicon anode material toward battery cell production",
-      "url": "https://www.pv-magazine.com/2026/12/29/1414-degrees-advances-silicon-anode-material-toward-battery-cell-production/",
+      "title": "Solar cooking beyond daylight with batteries, thermal storage",
+      "url": "https://www.pv-magazine.com/2026/12/30/solar-cooking-beyond-daylight-with-batteries-thermal-storage/",
       "category": "technology",
       "categoryLabel": "Technology",
-      "summary": "Australian energy storage company 1414 Degrees is working with the Rochester Institute of Technology to produce prototype lithium-ion cells using its silicon nanoparticle anode material, with testing planned for space and drone applications. The post 1414 Degrees advances silicon anode material toward battery cell p…",
+      "summary": "Researchers in South Africa tested an indoor cooker that combines a 450 W solar module, two batteries and thermal storage. The hotplate cooked rice while heating a phase-change material, which then supplied enough heat to cook chicken after the hotplate was switched off. The post Solar cooking beyond daylight with b…",
       "zh": {
         "title": [
-          "1414 Degrees advances silicon anode material toward battery cell production",
-          "1414度 推进硅阳极材料进入电池生产"
+          "Solar cooking beyond daylight with batteries, thermal storage",
+          "用电池在日光之后用太阳能做饭,热贮存"
         ],
         "summary": [
-          "Australian energy storage company 1414 Degrees is working with the Rochester Institute of Technology to produce prototype lithium-ion cells using its silicon nanoparticle anode material, with testing planned for space and drone applications. The post 1414 Degrees advances silicon anode material toward battery cell p…",
-          "澳大利亚能源储存公司1414度与罗切斯特理工学院合作,利用硅纳米粒子阳极材料生产锂离子原型电池,并计划对空间和无人机应用进行测试。"
+          "Researchers in South Africa tested an indoor cooker that combines a 450 W solar module, two batteries and thermal storage. The hotplate cooked rice while heating a phase-change material, which then supplied enough heat to cook chicken after the hotplate was switched off. The post Solar cooking beyond daylight with b…",
+          "南非的研究人员测试了一个室内炊具,该炉装了450 W太阳能舱、两个电池和热贮存器。 热板在加热一个相位变化材料时煮熟了大米,然后在热板关闭后提供了足够的热量来煮鸡。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-30T08:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/30/solar-yearbook-2026-southeast-asia-accelerates-pv-expansion/",
+      "source": "pv magazine",
+      "title": "Solar Yearbook 2026: Southeast Asia accelerates PV expansion",
+      "url": "https://www.pv-magazine.com/2026/12/30/solar-yearbook-2026-southeast-asia-accelerates-pv-expansion/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "Southeast Asia's solar market gained momentum in 2026 as Indonesia launched a 100 GW initiative, the Philippines commissioned the first phase of a massive solar-storage project, and Malaysia expanded its renewable energy auction pipeline. Vietnam and Thailand advanced rooftop solar policies, Singapore raised its dep…",
+      "zh": {
+        "title": [
+          "Solar Yearbook 2026: Southeast Asia accelerates PV expansion",
+          "《2026年太阳年鉴》:东南亚加快光电池的扩展"
+        ],
+        "summary": [
+          "Southeast Asia's solar market gained momentum in 2026 as Indonesia launched a 100 GW initiative, the Philippines commissioned the first phase of a massive solar-storage project, and Malaysia expanded its renewable energy auction pipeline. Vietnam and Thailand advanced rooftop solar policies, Singapore raised its dep…",
+          "东南亚的太阳能市场在2026年获得了势头,因为印度尼西亚发起了100个全球太阳能项目,菲律宾委托开展了一个大规模太阳能储存项目的第一阶段,马来西亚扩大了可再生能源拍卖管道。 越南和泰国推进了屋顶太阳能政策,新加坡提高了其销售量。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-30T09:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/30/europes-solar-sector-faces-tougher-cyber-rules-and-faster-ai-attacks/",
+      "source": "pv magazine",
+      "title": "Europe’s solar sector faces tougher cyber rules and faster AI attacks",
+      "url": "https://www.pv-magazine.com/2026/12/30/europes-solar-sector-faces-tougher-cyber-rules-and-faster-ai-attacks/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Stricter NIS2 enforcement and AI-driven intrusions put Europe's solar owners on notice for 2027, and the window to secure plants is closing. The post Europe’s solar sector faces tougher cyber rules and faster AI attacks appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Europe’s solar sector faces tougher cyber rules and faster AI attacks",
+          "欧洲太阳能部门面临更严厉的网络规则以及更快的AI攻击"
+        ],
+        "summary": [
+          "Stricter NIS2 enforcement and AI-driven intrusions put Europe's solar owners on notice for 2027, and the window to secure plants is closing. The post Europe’s solar sector faces tougher cyber rules and faster AI attacks appeared first on pv magazine Global .",
+          "2027年,更加严格地执行新谢克尔2和AI驱动的入侵使欧洲的太阳能所有者受到注意,而保护工厂的窗户正在关闭。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-30T10:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/30/solar-yearbook-2026-menas-solar-megaprojects-usher-in-the-era-of-large-scale-battery-storage/",
+      "source": "pv magazine",
+      "title": "Solar Yearbook 2026: MENA’s solar megaprojects usher in the era of large-scale battery storage",
+      "url": "https://www.pv-magazine.com/2026/12/30/solar-yearbook-2026-menas-solar-megaprojects-usher-in-the-era-of-large-scale-battery-storage/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "MENA's solar market advanced in 2026 as Saudi Arabia and the UAE expanded gigawatt-scale projects, Egypt pioneered bankable solar-plus-storage financing, and North African countries accelerated utility-scale development. Battery storage emerged as the defining trend, with major procurement programs and hybrid projec…",
+      "zh": {
+        "title": [
+          "Solar Yearbook 2026: MENA’s solar megaprojects usher in the era of large-scale battery storage",
+          "《2026年太阳年鉴》:中东和北非的太阳能大型项目迎来了大规模电池储存时代"
+        ],
+        "summary": [
+          "MENA's solar market advanced in 2026 as Saudi Arabia and the UAE expanded gigawatt-scale projects, Egypt pioneered bankable solar-plus-storage financing, and North African countries accelerated utility-scale development. Battery storage emerged as the defining trend, with major procurement programs and hybrid projec…",
+          "2026年,随着沙特阿拉伯和阿联酋扩大千兆瓦规模项目,埃及率先提供银行可担保的太阳能加储存融资,北非国家加速了公用事业规模的开发。 电池储存成为决定性趋势,主要采购项目和混合生产项目。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-30T11:01:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/30/indias-commissioned-grid-scale-battery-storage-reaches-21-gwh/",
+      "source": "pv magazine",
+      "title": "India’s commissioned grid-scale battery storage reaches 21 GWh",
+      "url": "https://www.pv-magazine.com/2026/12/30/indias-commissioned-grid-scale-battery-storage-reaches-21-gwh/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "India commissioned 20.2 GWh of battery energy storage system (BESS) capacity in 2026, including 17.7 GWh from merchant-led projects, taking cumulative commissioned capacity to 21 GWh, according to the India Energy Storage Alliance (IESA). The post India’s commissioned grid-scale battery storage reaches 21 GWh appear…",
+      "zh": {
+        "title": [
+          "India’s commissioned grid-scale battery storage reaches 21 GWh",
+          "印度委托的电网规模电池储存达到21千兆瓦小时"
+        ],
+        "summary": [
+          "India commissioned 20.2 GWh of battery energy storage system (BESS) capacity in 2026, including 17.7 GWh from merchant-led projects, taking cumulative commissioned capacity to 21 GWh, according to the India Energy Storage Alliance (IESA). The post India’s commissioned grid-scale battery storage reaches 21 GWh appear…",
+          "根据印度能源储存联盟(IESA)的资料,印度于2026年委托使用20.2千兆瓦时电池能源储存系统的能力,包括从商家牵头的项目中提取17.7千兆瓦时,将累计委托能力提高到21千兆瓦时。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-30T11:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/30/energy-shifts-2026-silvers-60-slump-defies-solars-copper-pivot/",
+      "source": "pv magazine",
+      "title": "Energy Shifts 2026: Silver’s 60% slump defies solar’s copper pivot",
+      "url": "https://www.pv-magazine.com/2026/12/30/energy-shifts-2026-silvers-60-slump-defies-solars-copper-pivot/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Record metal prices pushed cell makers to rewrite their metallization plans this year, and the price collapse that followed has not reversed them. The post Energy Shifts 2026: Silver’s 60% slump defies solar’s copper pivot appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Energy Shifts 2026: Silver’s 60% slump defies solar’s copper pivot",
+          "2026年的能源转移:银的60%的衰落与太阳的铜枢纽格格不入"
+        ],
+        "summary": [
+          "Record metal prices pushed cell makers to rewrite their metallization plans this year, and the price collapse that followed has not reversed them. The post Energy Shifts 2026: Silver’s 60% slump defies solar’s copper pivot appeared first on pv magazine Global .",
+          "创纪录的金属价格迫使电池制造商今年重写其冶金计划,随后的价格崩溃并没有逆转。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-30T12:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/30/solar-yearbook-2026-sub-saharan-africas-pv-market-surges-with-off-grid-demand-driving-hidden-boom/",
+      "source": "pv magazine",
+      "title": "Solar Yearbook 2026: Off-grid demand drives growth in Sub-Saharan Africa’s PV markets",
+      "url": "https://www.pv-magazine.com/2026/12/30/solar-yearbook-2026-sub-saharan-africas-pv-market-surges-with-off-grid-demand-driving-hidden-boom/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Sub-Saharan Africa's solar market accelerated in 2026, driven by Zambia's rapid utility-scale expansion, South Africa's private power market and growing off-grid installations across Nigeria, Angola and other emerging markets. Battery storage, mini-grids and industrial electricity demand became central growth driver…",
+      "zh": {
+        "title": [
+          "Solar Yearbook 2026: Off-grid demand drives growth in Sub-Saharan Africa’s PV markets",
+          "《2026年太阳年鉴》:非电网需求推动撒哈拉以南非洲光电市场的增长"
+        ],
+        "summary": [
+          "Sub-Saharan Africa's solar market accelerated in 2026, driven by Zambia's rapid utility-scale expansion, South Africa's private power market and growing off-grid installations across Nigeria, Angola and other emerging markets. Battery storage, mini-grids and industrial electricity demand became central growth driver…",
+          "2026年,撒哈拉以南非洲的太阳能市场加速发展,其驱动力是赞比亚迅速的公用事业规模扩张、南非的私人电力市场以及尼日利亚、安哥拉和其他新兴市场日益扩大的离网装置。 电池储存、微型电网和工业电力需求成为了核心增长驱动力。"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-30T12:45:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2026/12/30/solar-carports-could-boost-ev-charging-profitability-through-energy-communities/",
+      "source": "pv magazine",
+      "title": "Solar carports could boost EV charging profitability through energy communities",
+      "url": "https://www.pv-magazine.com/2026/12/30/solar-carports-could-boost-ev-charging-profitability-through-energy-communities/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Researchers in Italy have assessed the economic and environmental performance of solar-powered electric vehicle charging hubs operating within a renewable energy community. Simulations involving 11 parking facilities in Milan suggest that combining photovoltaic carports with energy sharing could increase project rev…",
+      "zh": {
+        "title": [
+          "Solar carports could boost EV charging profitability through energy communities",
+          "太阳能汽车可以通过能源界提高EV的利润率"
+        ],
+        "summary": [
+          "Researchers in Italy have assessed the economic and environmental performance of solar-powered electric vehicle charging hubs operating within a renewable energy community. Simulations involving 11 parking facilities in Milan suggest that combining photovoltaic carports with energy sharing could increase project rev…",
+          "意大利的研究人员已经评估了在可再生能源社区内运行的太阳能电动车辆充电中心的经济与环境绩效。 米兰11个停车设施的模拟表明,光伏式汽车与能源共享相结合可以增加项目Rev..."
         ]
       }
     }
   ],
   "derived": {
     "authority": "derived",
-    "items": 44,
+    "items": 42,
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 9,
+      "policy": 7,
       "technology": 4,
       "capital": 4,
       "grid": 27
@@ -935,7 +895,7 @@
         "source": "pv magazine",
         "homepage": "https://www.pv-magazine.com/",
         "status": "ok",
-        "items": 10
+        "items": 8
       }
     ]
   },
@@ -944,6 +904,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:7a7d5ecc0eea1e62d438bcd140dfaf5fec453dc5e0291dc3231a935d601656c5",
-  "envelopeChecksum": "sha256:b801ae60a588092f230910049022f5695d6f0ff122ed1794f958ab5b755be06c"
+  "contentChecksum": "sha256:9e726d6a49c9425219ae58fba664d35afe46eb59732b2ebddad283ae0f2319f8",
+  "envelopeChecksum": "sha256:8f50187a85905720bdeeaeade242c9f11c5973259cb80d3fd36d3195e8962f1d"
 }

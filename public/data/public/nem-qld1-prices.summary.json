@@ -14,12 +14,12 @@
     "licenceUrl": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
     "attribution": "Source: Australian Energy Market Operator, regional reference prices from NEMWEB DISPATCHIS."
   },
-  "fetchedAt": "2026-12-29T15:11:24.805Z",
+  "fetchedAt": "2026-12-30T14:30:18.989Z",
   "coverage": {
-    "from": "2025-12-26T14:00:00.000Z",
+    "from": "2025-12-27T14:00:00.000Z",
     "to": "2026-12-28T13:55:00.000Z",
     "resolution": "PT5M",
-    "points": 105675
+    "points": 105387
   },
   "units": {
     "price": "AUD/MWh"
@@ -3713,8 +3713,8 @@
   ],
   "sourceSnapshot": {
     "file": "nem-qld1-prices.json",
-    "contentChecksum": "sha256:8b6590cd5be88d15065eb7063e73b329cb8de8afbcf98631dbf169d5319ba04c",
-    "points": 105675
+    "contentChecksum": "sha256:ddb0c9457f0dfb392ce029c47b4c5932093ece249b24d96b8164326bd4e2b7a2",
+    "points": 105387
   },
   "dispatch": {
     "region": "QLD1",
@@ -3740,6 +3740,6 @@
       "durationHours": 4
     }
   },
-  "contentChecksum": "sha256:204f8920eb5d1454d2c94cc59bb63a00dd9fb58868a86daa66a0a00bc26e9455",
-  "summaryChecksum": "sha256:5fee0f8b52c4cf327aaa8599ae8398458ef1315f90efa6fe68e31d274d8c5859"
+  "contentChecksum": "sha256:238dc3b3ed217b6d219451611b069b7b0c7f8da435128ab9ec1e3b57826fbbbf",
+  "summaryChecksum": "sha256:bc85d715ac7aeac14cc3e6f2bd164f78d65b55b6dc5def9db600b9238000334d"
 }

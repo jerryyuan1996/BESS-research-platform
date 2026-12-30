@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-29T15:11:32.910Z",
+  "fetchedAt": "2026-12-30T14:30:26.956Z",
   "coverage": {
-    "from": "2025-12-29T16:00:00.000Z",
-    "to": "2026-12-29T22:00:00.000Z",
+    "from": "2025-12-30T15:00:00.000Z",
+    "to": "2026-12-30T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8767
+    "points": 8768
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-29",
-      "n": 8,
-      "mean": 4.03,
-      "min": 3.79,
-      "max": 4.67,
-      "spread": 4.03,
-      "charge": null,
-      "discharge": 4.03
-    },
-    {
       "d": "2025-12-30",
-      "n": 24,
-      "mean": 4.02,
+      "n": 9,
+      "mean": 3.86,
       "min": 3.61,
-      "max": 4.91,
-      "spread": 4.02,
+      "max": 4.22,
+      "spread": 3.86,
       "charge": null,
-      "discharge": 4.02
+      "discharge": 3.86
     },
     {
       "d": "2025-12-31",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-29",
-      "n": 23,
-      "mean": 4.04,
+      "n": 24,
+      "mean": 4.9,
       "min": 2.23,
-      "max": 5.31,
-      "spread": 4.04,
+      "max": 24.7,
+      "spread": 4.9,
       "charge": null,
-      "discharge": 4.04
+      "discharge": 4.9
+    },
+    {
+      "d": "2026-12-30",
+      "n": 23,
+      "mean": 15.29,
+      "min": 6.8,
+      "max": 26.2,
+      "spread": 15.29,
+      "charge": null,
+      "discharge": 15.29
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-n.json",
-    "contentChecksum": "sha256:2cf3c5c3d6b965075de5af4e58147d64adc7bd9653a7e1e67efda03e78b627ba",
-    "points": 8767
+    "contentChecksum": "sha256:94ed742c9f338a07e47856acd8573d2f9ba45a9c5cd1318f0d835d749fcd2469",
+    "points": 8768
   },
-  "summaryChecksum": "sha256:ae5cdcb8cb94b1b59fb1327c306267e8c3104ce20da5750db0548bc81a0630d9"
+  "summaryChecksum": "sha256:6e06e39e0676ee8ee22c0b1d5d68c672c3525e78d611958e32613f3ce8f3e279"
 }

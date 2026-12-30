@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-29T15:11:41.104Z",
+  "fetchedAt": "2026-12-30T14:30:33.055Z",
   "coverage": {
-    "from": "2025-12-29T16:00:00.000Z",
-    "to": "2026-12-29T22:00:00.000Z",
+    "from": "2025-12-30T15:00:00.000Z",
+    "to": "2026-12-30T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8767
+    "points": 8768
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-29",
-      "n": 8,
-      "mean": 1.7,
-      "min": 1.53,
-      "max": 1.9,
-      "spread": 1.7,
-      "charge": null,
-      "discharge": 1.7
-    },
-    {
       "d": "2025-12-30",
-      "n": 24,
-      "mean": 1.69,
+      "n": 9,
+      "mean": 1.5,
       "min": 1.5,
-      "max": 2,
-      "spread": 1.69,
+      "max": 1.52,
+      "spread": 1.5,
       "charge": null,
-      "discharge": 1.69
+      "discharge": 1.5
     },
     {
       "d": "2025-12-31",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-29",
-      "n": 23,
-      "mean": 1.92,
+      "n": 24,
+      "mean": 2.04,
       "min": 1.2,
-      "max": 3,
-      "spread": 1.92,
+      "max": 5,
+      "spread": 2.04,
       "charge": null,
-      "discharge": 1.92
+      "discharge": 2.04
+    },
+    {
+      "d": "2026-12-30",
+      "n": 23,
+      "mean": 3.03,
+      "min": 2,
+      "max": 6,
+      "spread": 3.03,
+      "charge": null,
+      "discharge": 3.03
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-down.json",
-    "contentChecksum": "sha256:675c19899384dbc092d50ab3c5d13be55f318099aa903061c60f7c787f3cccf0",
-    "points": 8767
+    "contentChecksum": "sha256:bbe14a1af9a3d21ee2ca333b2babff0545bb793fd5599c15de124d0981e846e4",
+    "points": 8768
   },
-  "summaryChecksum": "sha256:dea65f5a9522beabf77540264f4e1772bc909b84b0d72e97e8e3a0bb98cda4a8"
+  "summaryChecksum": "sha256:38bee6837cd3e6bb93b8a2671d93ec4c72daea48c1be9b8d54e826ae1c8ec93b"
 }
