@@ -13,10 +13,10 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-30T14:30:18.989Z",
+  "fetchedAt": "2026-12-31T14:42:26.385Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-30T12:45:00.000Z",
+    "to": "2026-12-31T13:00:00.000Z",
     "resolution": "event",
     "points": 42
   },
@@ -34,10 +34,10 @@
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 7,
-      "technology": 4,
-      "capital": 4,
-      "grid": 27
+      "policy": 8,
+      "technology": 3,
+      "capital": 5,
+      "grid": 26
     },
     "sourceStatus": [
       {
@@ -70,8 +70,8 @@
   "daily": [],
   "sourceSnapshot": {
     "file": "industry-news.json",
-    "contentChecksum": "sha256:9e726d6a49c9425219ae58fba664d35afe46eb59732b2ebddad283ae0f2319f8",
+    "contentChecksum": "sha256:246138bec3899f0b9dce88d6b969fced571a8b613bdfe9b0a8e87c6f39823021",
     "points": 42
   },
-  "summaryChecksum": "sha256:e85077eb2a5f1cfc1359c790e5b40b913e8a3f7797a5e5433d0ad40eabc703ee"
+  "summaryChecksum": "sha256:1cf9130de22475a8ad237b0d43efed04e17979b865d444c0dd86c51c19344440"
 }

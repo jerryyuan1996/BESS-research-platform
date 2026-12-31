@@ -14,10 +14,10 @@
     "licenceUrl": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
     "attribution": "Source: Australian Energy Market Operator, regional reference prices from NEMWEB DISPATCHIS."
   },
-  "fetchedAt": "2026-12-30T14:30:18.989Z",
+  "fetchedAt": "2026-12-31T14:42:26.385Z",
   "coverage": {
-    "from": "2025-12-27T14:00:00.000Z",
-    "to": "2026-12-28T13:55:00.000Z",
+    "from": "2025-12-28T14:00:00.000Z",
+    "to": "2026-12-29T13:55:00.000Z",
     "resolution": "PT5M",
     "points": 105387
   },
@@ -35,28 +35,28 @@
     "points": 104832,
     "coverageDays": 364,
     "pointsPerHour": 12,
-    "mean": 82.26,
-    "median": 77.05,
-    "stdev": 227.77,
-    "p5": 0.01,
+    "mean": 82.47,
+    "median": 77.27,
+    "stdev": 227.75,
+    "p5": 0.05,
     "p95": 150.01,
-    "negativeHoursPct": 0.04202915140415141,
-    "spreadMean": 112.15,
-    "spreadMedian": 81.64,
+    "negativeHoursPct": 0.04078907203907204,
+    "spreadMean": 112.1,
+    "spreadMedian": 81.37,
     "spreadP25": 61.75,
     "spreadP75": 105.78,
     "spreadDays": 364,
-    "chargeMean": 32.81,
-    "dischargeMean": 144.96,
+    "chargeMean": 33.05,
+    "dischargeMean": 145.15,
     "durationHours": 4
   },
   "arbitrage": {
     "authority": "derived",
-    "revenuePerMW": 105439,
-    "marginPerCycle": 425.44,
+    "revenuePerMW": 105348,
+    "marginPerCycle": 425.07,
     "inputs": {
-      "chargeMean": 32.81091904532966,
-      "dischargeMean": 144.96119092433608,
+      "chargeMean": 33.04645473958333,
+      "dischargeMean": 145.14621792983058,
       "durationHours": 4,
       "roundTripEfficiency": 0.85,
       "cyclesPerYear": 365,
@@ -70,16 +70,6 @@
     ]
   },
   "daily": [
-    {
-      "d": "2025-12-29",
-      "n": 288,
-      "mean": 23.56,
-      "min": -16.91,
-      "max": 88.22,
-      "spread": 83.83,
-      "charge": -13.41,
-      "discharge": 70.41
-    },
     {
       "d": "2025-12-30",
       "n": 288,
@@ -3709,26 +3699,36 @@
       "spread": 98.68,
       "charge": 44.45,
       "discharge": 143.13
+    },
+    {
+      "d": "2026-12-29",
+      "n": 288,
+      "mean": 99.73,
+      "min": 53.44,
+      "max": 170.1,
+      "spread": 65.44,
+      "charge": 72.32,
+      "discharge": 137.76
     }
   ],
   "sourceSnapshot": {
     "file": "nem-nsw1-prices.json",
-    "contentChecksum": "sha256:9890315e4a7eb25273cb1f92017fa7e7502b9006727e78895e896688dccb10d3",
+    "contentChecksum": "sha256:8d50e3a5f458dca474fe827b2f68eb12bbfa02ed7dab2bceb74fd74e1653aa7a",
     "points": 105387
   },
   "dispatch": {
     "region": "NSW1",
     "calendar": "AEST UTC+10",
     "completeDays": 364,
-    "underReviewAtIssue": 5347
+    "underReviewAtIssue": 5364
   },
   "storageTariffs": {
     "essential": {
       "status": "observed-prices",
       "days": 364,
-      "from": "2025-12-29",
-      "to": "2026-12-28",
-      "merchantPerMWYear": 103393.08959504782,
+      "from": "2025-12-30",
+      "to": "2026-12-29",
+      "merchantPerMWYear": 103303.9068305036,
       "variableNetworkPerMWYear": -273.84973157051286,
       "fixedPerMWYear": 2225.0318888888887,
       "demandPerMWYearAtUnity": 267580.6305882352,
@@ -3749,10 +3749,10 @@
     "endeavour": {
       "status": "observed-prices",
       "days": 364,
-      "from": "2025-12-29",
-      "to": "2026-12-28",
-      "merchantPerMWYear": 103428.7205011761,
-      "variableNetworkPerMWYear": -45469.240633775116,
+      "from": "2025-12-30",
+      "to": "2026-12-29",
+      "merchantPerMWYear": 103339.53773663189,
+      "variableNetworkPerMWYear": -45470.65034934289,
       "fixedPerMWYear": 6866.055555555557,
       "demandPerMWYearAtUnity": 108320.88,
       "needsPowerFactor": true,
@@ -3763,6 +3763,6 @@
       "durationHours": 4
     }
   },
-  "contentChecksum": "sha256:d192d8276bda95ae77a76cb40c1d7b12767b40ec07179bcf403d6d21e299247a",
-  "summaryChecksum": "sha256:768aea52b0e82005241223da3c2f4d0a5ff04b5d713363dd850893386e923a36"
+  "contentChecksum": "sha256:79cba301db73cb2627f7b6b5edbe8d377313f8d2d5f5d1e9f0506b6181641153",
+  "summaryChecksum": "sha256:fa0b36182a452dad2108d669a72914c5aa9913876d9a07dac33d58a51f701193"
 }
