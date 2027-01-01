@@ -194,7 +194,9 @@ function makeInputs(market,stage,overrides={},caseSet){
       additionalReserveNetPerMW:complete.additionalReserveNetPerMW,
       capitalSupportPerMW:netCredit+grant,supportCase,usSupply,creditBuildPerMW:creditBuild,
       taxOverridden:u.cashTaxRate!=null,annualOverridden:Array.isArray(u.annual),scenariosOverridden:Array.isArray(u.scenarios),
-      terms:referenceTerms(variant,input,complete,{buildBudget:budget,development,grant,modelToCash:r.fxRate/fx}),
+      // An exhausted operating life has no first year to describe. Let the
+      // valuation report its missing cash flows so the Lab can save the case.
+      terms:input.annual?.length ? referenceTerms(variant,input,complete,{buildBudget:budget,development,grant,modelToCash:r.fxRate/fx}) : null,
     }};
   });
 }

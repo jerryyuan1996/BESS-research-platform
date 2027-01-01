@@ -18,7 +18,7 @@
    Never reads local-data/. A private figure has no path in here.
    --------------------------------------------------------------------------- */
 
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,12 +29,26 @@ import { DATASETS } from '../governance/datasets.js';
 import { setObservedFxSummary, clearObservedFx } from '../comparison/fx.js';
 import { writePath } from '../../view/schema/view.mjs';
 import { buildBriefing } from './model.js';
+import { DEADLINES } from '../governance/deadlines.js';
+import { nemIntervals } from './priceAlerts.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(HERE, '..', '..');
 
 async function readJson(file){
   return JSON.parse(await readFile(file, 'utf8'));
+}
+
+// Repeated projections need only the aggregate, never the full interval series.
+const intervalCache = new Map();
+async function intervalCheck(file, summary){
+  const { mtimeMs, size } = await stat(file);
+  const key = [mtimeMs, size, summary.summaryChecksum].join('/');
+  const cached = intervalCache.get(file);
+  if (summary.summaryChecksum && cached?.key === key) return cached.result;
+  const result = nemIntervals(summary, await readJson(file));
+  intervalCache.set(file, { key, result });
+  return result;
 }
 
 /** Every input the model takes, from the repository at `root`. */
@@ -52,11 +66,19 @@ export async function readBriefingInputs(root = REPO_ROOT, { watch = () => {} } 
     : [];
 
   const summaries = {};
+  const intervals = {};
   for (const dataset of DATASETS){
     const file = path.join(root, 'public', 'data', 'public', `${dataset.id}.summary.json`);
     if (!existsSync(file)) continue;
     watch(file);
     summaries[dataset.id] = await readJson(file);
+    if (dataset.connector === 'aemo-nem' && dataset.priceAlert){
+      const audit = path.join(root, 'public', 'data', 'public', `${dataset.id}.json`);
+      if (existsSync(audit)){
+        watch(audit);
+        intervals[dataset.id] = await intervalCheck(audit, summaries[dataset.id]);
+      }
+    }
   }
   /* The headlines themselves are in the snapshot; the summary only counts them. */
   const newsFile = path.join(root, 'public', 'data', 'public', 'industry-news.json');
@@ -69,7 +91,7 @@ export async function readBriefingInputs(root = REPO_ROOT, { watch = () => {} } 
       if (existsSync(file)) { watch(file); reviews.push(await readJson(file)); }
     }
   }
-  return { views, changelog, summaries, news, reviews };
+  return { views, changelog, summaries, intervals, news, reviews };
 }
 
 /**
@@ -94,7 +116,8 @@ export function briefingFromInputs(inputs, { now = new Date(), overlay = [] } = 
   else clearObservedFx();
   try {
     return buildBriefing({
-      markets, views: [...views.values()], changelog: inputs.changelog, ledgerFor,
+      markets, views: [...views.values()], changelog: inputs.changelog, ledgerFor, deadlineRecords: DEADLINES,
+      intervals: inputs.intervals,
       summaries: inputs.summaries, news: inputs.news, reviews: inputs.reviews, catalogue: DATASETS, now,
     });
   } finally {

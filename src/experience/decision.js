@@ -6,6 +6,7 @@ import { STAGE_LABEL } from '../acquisition/parameters.js';
 import { gateLabel } from './labels.js';
 import { commitmentGates } from './traceability.js';
 import { decisionStrip } from './decisionStrip.js';
+import { fixedSupportLabel } from '../acquisition/floorTrial.js';
 
 export const margin = (row, basis = 'hold') => {
 	const target = basis === 'levered' ? row.econ.test?.leveredTarget : row.econ.test?.target;
@@ -168,9 +169,11 @@ export function contractEvidence(row) {
 			'p',
 			{},
 			L(['Comparison assumption: ', '比较模型假设：']),
-			i.securedIndexation === 'fixed'
-				? L(['fixed nominal contract revenue', '合同收入名义固定'])
-				: L(['indexed contract revenue; verify actual terms', '合同收入按模型指数化，须核验实际条款']),
+			i.revenueSupport
+				? L(fixedSupportLabel)
+				: i.securedIndexation === 'fixed'
+					? L(['fixed nominal contract revenue', '合同收入名义固定'])
+					: L(['indexed contract revenue; verify actual terms', '合同收入按模型指数化，须核验实际条款']),
 			' · ',
 			L(['Model inflation: ', '模型通胀：']),
 			pct(i.inflationRate),

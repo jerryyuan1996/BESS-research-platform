@@ -18,12 +18,13 @@
    --------------------------------------------------------------------------- */
 
 import {
-  CHANGE_CLASS, SETUP_UNTIL, CHANGE_WINDOW_DAYS, DATA_MOVE_SHARE, DATA_SHORT_DAYS, DATA_LONG_DAYS,
+  CHANGE_CLASS, SETUP_UNTIL, CHANGE_WINDOW_DAYS,
 } from '../governance/briefing.js';
 import { tagHeadline } from '../governance/newsTags.js';
 import { isResolved } from '../governance/triggers.js';
 import { changeText } from './sentences.js';
 import { playTitle } from '../governance/playTitle.js';
+import { spreadReading } from './priceAlerts.js';
 
 const DAY = 86_400_000;
 const dayOf = (iso) => String(iso).slice(0, 10);
@@ -98,29 +99,17 @@ export function passedTriggers(views, on, windowDays = CHANGE_WINDOW_DAYS){
   return items;
 }
 
-const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
-
-/**
- * A price series that moved: the mean daily spread over the last
- * DATA_SHORT_DAYS against the DATA_LONG_DAYS before them. Days with no spread
- * (a part day) are skipped.
- */
 export function spreadMove(summary, marketId){
-  const days = (summary?.daily || []).filter(d => typeof d.spread === 'number' && Number.isFinite(d.spread));
-  if (days.length < DATA_SHORT_DAYS + 30) return null;
-  const recent = days.slice(-DATA_SHORT_DAYS);
-  const prior = days.slice(-(DATA_SHORT_DAYS + DATA_LONG_DAYS), -DATA_SHORT_DAYS);
-  const a = mean(recent.map(d => d.spread)), b = mean(prior.map(d => d.spread));
-  if (!(b > 0)) return null;
-  const share = a / b - 1;
-  if (Math.abs(share) < DATA_MOVE_SHARE) return null;
-  const unit = summary.units?.price || '';
-  const lastDay = recent[recent.length - 1].d;
-  const fmt = (x) => (x >= 100 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1));
+  return feedChange({ market: marketId, dataset: summary?.datasetId, unit: summary?.units?.price || '',
+    region: summary?.dispatch?.region, ...spreadReading(summary) });
+}
+
+function feedChange(row){
+  if (!row.alert) return null;
+  const { market, dataset, share, recent, region } = row;
   return {
-    at: `${lastDay}T00:00:00.000Z`, cls: CHANGE_CLASS.DATA, market: marketId, source: 'feed', dataset: summary.datasetId,
-    share: Number(share.toFixed(3)),
-    text: changeText.spreadMoved(marketId, share, fmt(a), fmt(b), unit, lastDay),
+    at: `${recent.to}T00:00:00.000Z`, cls: CHANGE_CLASS.DATA, market, source: 'feed', dataset,
+    ...(region ? { region } : {}), share, text: changeText.spreadMoved(row),
   };
 }
 
@@ -140,12 +129,15 @@ export function taggedNews(news, on, windowDays = CHANGE_WINDOW_DAYS){
 }
 
 /** Every change inside the window, newest first. */
-export function collectChanges({ changelog, views, feeds, news, on }){
+export function collectChanges({ changelog, views, feeds, news, on, coveredTriggers }){
   const since = new Date(Date.parse(`${on}T00:00:00Z`) - CHANGE_WINDOW_DAYS * DAY).toISOString();
   const labels = new Map(views.flatMap(v => Object.values(v.plays || {}).map(p => [`${v.marketId}/${p.id}`, playTitle(p)])));
   const playLabel = (market, id) => labels.get(`${market}/${id}`) || null;
   const fromLog = changelog.map(e => classifyEntry(e, { playLabel })).filter(Boolean).filter(c => c.at >= since);
-  const fromFeeds = Object.entries(feeds || {}).map(([marketId, summary]) => spreadMove(summary, marketId)).filter(Boolean).filter(c => c.at >= since);
-  return [...fromLog, ...passedTriggers(views, on), ...fromFeeds, ...taggedNews(news, on)]
+  const moves = Array.isArray(feeds) ? feeds.map(feedChange)
+    : Object.entries(feeds || {}).map(([market, summary]) => spreadMove(summary, market));
+  const fromFeeds = moves.filter(c => c && c.at >= since);
+  const passed = passedTriggers(views, on).filter(c => !coveredTriggers?.has(c.trigger));
+  return [...fromLog, ...passed, ...fromFeeds, ...taggedNews(news, on)]
     .sort((a, b) => b.at.localeCompare(a.at));
 }

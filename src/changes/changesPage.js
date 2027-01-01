@@ -12,6 +12,7 @@ import { resourcePage } from '../experience/chrome.js';
    and Show more; neither this route nor home initially downloads the archive.
    --------------------------------------------------------------------------- */
 import { h } from '../utils/dom.js';
+import { nemPricePanel } from '../components/nemPrices.js';
 import { L } from '../app/i18n.js';
 import { navigate } from '../app/router.js';
 import { markets, byId } from '../markets/registry.js';
@@ -119,6 +120,7 @@ export function renderChangesPage(app, filter = {}){
       '按时间倒序查看研究判断及变更原因。记录不代表基金实际业绩。展开可核对原值和证据，只有分析师可以更改投资判断。'],
   });
 
+  if ((!market || market === 'nem') && !author) main.append(nemPricePanel());
   const card = h('div', { class: 'card' });
   main.append(card);
   card.append(h('div', { class: 'cl-filters' },

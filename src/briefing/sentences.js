@@ -317,13 +317,15 @@ export const changeText = {
     const d = dateText(expected);
     return [`${marketName(market)[0]}: ${label[0]} was due ${d[0]}; its outcome is not recorded yet.`, `${marketName(market)[1]}：${label[1]}原定${d[1]}，结果尚未录入。`];
   },
-  spreadMoved: (market, share, recent, average, unit, lastDay) => {
+  spreadMoved: ({ market, region, share, recent, prior, unit }) => {
     const dir = share > 0 ? ['up', '上升'] : ['down', '下降'];
-    const pct = Math.round(Math.abs(share) * 100);
-    const d = dateText(lastDay);
+    const pct = (Math.abs(share) * 100).toFixed(2);
+    const area = region ? ' ' + region : '';
+    const span = recent.from + ' – ' + recent.to;
+    const prices = prior.mean.toFixed(2) + ' → ' + recent.mean.toFixed(2) + ' ' + unit;
     return [
-      `${marketName(market)[0]}: the daily price spread was ${dir[0]} ${pct}% in the week to ${d[0]}, at ${recent} against a 90-day average of ${average} ${unit}.`,
-      `${marketName(market)[1]}：截至${d[1]}的一周，日内价差${dir[1]}${pct}%，为${recent}，90日均值为${average} ${unit}。`,
+      `${marketName(market)[0]}${area} · Price opportunity ${dir[0]} ${pct}% over ${recent.count} trading days (${span}) vs the previous ${prior.count} · ${prices}.`,
+      `${marketName(market)[1]}${area} · ${span} 共${recent.count}个交易日，价格机会较此前${prior.count}个有效日${dir[1]}${pct}% · ${prices}。`,
     ];
   },
 };

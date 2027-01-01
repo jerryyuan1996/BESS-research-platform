@@ -19,7 +19,6 @@ const PREFERRED_WATERFALL_MARKET = 'pl';
    before the app starts. Both accessors below resolve lazily instead, which they
    had to do anyway to self-heal when a market is deregistered. */
 export const homeState = {
-  acquisitionStage: 'ready-to-build',
   investorFilter: 'all',
   referenceCurrency: 'usd',
   comparisonKeys: [],
@@ -28,17 +27,9 @@ export const homeState = {
   wfMarket: PREFERRED_WATERFALL_MARKET,
 
   /* ---- Investment Lab ----------------------------------------------------
-     Overrides are kept PER MARKET, keyed by market id, so switching markets
-     does not silently carry a Polish capex assumption into Japan. Each entry is
-     { [dotted economics path]: number }; an absent key means "use the seed",
-     which is why nothing is pre-populated here. */
+     Personal inputs live in per-scenario memory in the Lab. Only navigation
+     and presentation preferences need to be shared with other pages. */
   labMarket: null,                   // null → the market the page defaults to
-  labStrategy: null,                 // null → that market's base strategy
-  labLevered: false,                 // capital structure: unlevered | project debt
-  labInputs: {},                     // { [marketId]: { [path]: number } }
-  labHurdle: null,                   // user-set unlevered hurdle; no fund hurdle assumed
-  labProjectEvidence: {},            // project document references, per market, local session only
-  labDebt: {},                       // { [priced convention]: number }
   labOpenBasis: null,                // which field's evidence drawer is expanded
   cycleSensitivityOpen: false,
   cycleMarket: null,
@@ -56,10 +47,4 @@ export function waterfallMarket(){
 export function labMarket(list){
   const pool = (list && list.length) ? list : markets;
   return pool.find(m => m.manifest.id === homeState.labMarket) || pool[0] || null;
-}
-
-/** This market's overrides, created on first write rather than up front. */
-export function labOverrides(marketId){
-  if (!homeState.labInputs[marketId]) homeState.labInputs[marketId] = {};
-  return homeState.labInputs[marketId];
 }

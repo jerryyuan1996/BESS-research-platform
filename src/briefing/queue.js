@@ -105,7 +105,7 @@ export function gradeChecks(view, byInvestor, on){
  * @param summaries datasetId → published summary
  * @param catalogue the dataset catalogue (governance/datasets.js)
  */
-export function buildQueue({ views, lenses, engine, returnGrades = {}, summaries, catalogue, on, nowMs }){
+export function buildQueue({ views, lenses, engine, returnGrades = {}, summaries, catalogue, on, nowMs, scheduled, coveredTriggers }){
   const items = [];
   const push = (kind, market, text, path, extra = {}) => items.push({ kind, market, text, path, ...extra });
 
@@ -114,12 +114,13 @@ export function buildQueue({ views, lenses, engine, returnGrades = {}, summaries
     const triggers = view.triggers || [];
 
     for (const t of overdue(triggers, on)){
+      if (coveredTriggers?.has(t.id)) continue;
       push('overdue', id, queueText.overdue(id, t.label, t.expected), `${fileOf(id)} → triggers.${t.id}.outcome`, { trigger: t.id, date: t.expected });
     }
     for (const t of triggers){
       if (t.expected === null || isResolved(t)) continue;
       const due = dueOf(t.expected);
-      if (due >= on && due <= addDays(on, DUE_SOON_DAYS)){
+      if (!coveredTriggers?.has(t.id) && due >= on && due <= addDays(on, DUE_SOON_DAYS)){
         push('soon', id, queueText.soon(id, t.label, t.expected), `${fileOf(id)} → triggers.${t.id}`, { trigger: t.id, date: t.expected });
       }
       /* A data rule near its line, or over it and not yet fired. */
@@ -149,7 +150,7 @@ export function buildQueue({ views, lenses, engine, returnGrades = {}, summaries
           push('review', id, queueText.review(id, archetype, call.reviewBy, playTitle(play)), `${fileOf(id)} → plays.${play.id}`, { archetype, play: play.id, date: call.reviewBy });
         }
       }
-      if (play.action?.due && play.action.due < on){
+      if (!scheduled?.has(id+'/'+play.id) && play.action?.due && play.action.due < on){
         push('action', id, queueText.actionOverdue(id, playTitle(play), play.action.text, play.action.due), `${fileOf(id)} → plays.${play.id}`, { play: play.id, date: play.action.due });
       }
     }

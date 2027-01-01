@@ -156,7 +156,6 @@ function nextSection(title, text, href, label) {
 }
 function openUnderwriting(row) {
 	homeState.labMarket = row.id;
-	homeState.labStrategy = row.play?.route || null;
 	homeState.acquisitionSelection = null;
 	if (row.play) {
 		const stage = row.stage === 'co-invest' ? 'ready-to-build' : row.stage;
@@ -166,9 +165,7 @@ function openUnderwriting(row) {
 			hours: row.play.hours,
 			...(finite(row.play.grantPct) ? { grantPct: row.play.grantPct } : {}),
 		};
-		homeState.acquisitionStage = stage;
 		homeState.acquisitionSelection = {
-			key: [lens(), row.id, play.id, stage].join('/'),
 			market: row.id,
 			stage,
 			play,
