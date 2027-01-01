@@ -13,10 +13,10 @@
     "licence": "Publisher RSS — headline metadata and syndicated excerpt only, linked to the source",
     "attribution": "Headlines and excerpts remain the property of their publishers"
   },
-  "fetchedAt": "2026-12-31T14:42:26.385Z",
+  "fetchedAt": "2027-01-01T15:06:43.219Z",
   "coverage": {
     "from": "2026-06-09T06:00:20.000Z",
-    "to": "2026-12-31T13:00:00.000Z",
+    "to": "2027-01-01T15:00:00.000Z",
     "resolution": "event",
     "points": 42
   },
@@ -701,146 +701,6 @@
       }
     },
     {
-      "t": "2026-12-31T07:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/31/chinese-machines-behind-us-solar-push-could-add-30-gw-of-ingot-capacity/",
-      "source": "pv magazine",
-      "title": "Chinese machines behind US solar push could add 30 GW of ingot capacity",
-      "url": "https://www.pv-magazine.com/2026/12/31/chinese-machines-behind-us-solar-push-could-add-30-gw-of-ingot-capacity/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "China shipped 2,266 silicon crystal pullers to the US in five months, but Beijing's proposed export licensing could limit the support the machines need to run. The post Chinese machines behind US solar push could add 30 GW of ingot capacity appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Chinese machines behind US solar push could add 30 GW of ingot capacity",
-          "美国太阳能推进背后的中国机器 可能增加30千兆瓦"
-        ],
-        "summary": [
-          "China shipped 2,266 silicon crystal pullers to the US in five months, but Beijing's proposed export licensing could limit the support the machines need to run. The post Chinese machines behind US solar push could add 30 GW of ingot capacity appeared first on pv magazine Global .",
-          "中国在五个月内向美国运送了2,266个硅晶体拉力机,但北京提出的出口许可证可能会限制机器运行所需的支持。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-31T08:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/31/solar-yearbook-2026-spains-solar-market-hits-a-turning-point/",
-      "source": "pv magazine",
-      "title": "Solar Yearbook 2026: Spain’s solar market hits a turning point",
-      "url": "https://www.pv-magazine.com/2026/12/31/solar-yearbook-2026-spains-solar-market-hits-a-turning-point/",
-      "category": "capital",
-      "categoryLabel": "Capital & M&A",
-      "summary": "Spain’s solar market slowed sharply in 2026 as negative electricity prices, curtailment and falling PPA revenues undermined standalone projects, despite record photovoltaic generation. Battery storage emerged as a priority, supported by €818 million in funding and a new capacity market framework, although financing…",
-      "zh": {
-        "title": [
-          "Solar Yearbook 2026: Spain’s solar market hits a turning point",
-          "《2026年太阳年鉴》:西班牙的太阳能市场进入了一个转折点"
-        ],
-        "summary": [
-          "Spain’s solar market slowed sharply in 2026 as negative electricity prices, curtailment and falling PPA revenues undermined standalone projects, despite record photovoltaic generation. Battery storage emerged as a priority, supported by €818 million in funding and a new capacity market framework, although financing…",
-          "西班牙的太阳能市场在2026年急剧放缓,因为负电价、削减和PPA收入的下降破坏了独立项目,尽管光伏发电创纪录。 电池储存成为优先事项,得到了8.18亿欧元的资金和新的能力市场框架的支持,尽管融资..."
-        ]
-      }
-    },
-    {
-      "t": "2026-12-31T09:45:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/31/qatari-researchers-slash-solar-yield-prediction-errors-in-desert-climates/",
-      "source": "pv magazine",
-      "title": "Qatari researchers slash solar yield prediction errors in desert climates",
-      "url": "https://www.pv-magazine.com/2026/12/31/qatari-researchers-slash-solar-yield-prediction-errors-in-desert-climates/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Researchers at Hamad Bin Khalifa University have developed a PV simulation methodology that accounts for seasonal soiling losses and module degradation. Tested against operational data from a system in Doha, the approach reduced annual energy yield overestimation from 7.6%–14.6% to 1.8%–5.1%. The post Qatari researc…",
-      "zh": {
-        "title": [
-          "Qatari researchers slash solar yield prediction errors in desert climates",
-          "卡塔尔研究人员在沙漠气候中划伤太阳产量预测错误"
-        ],
-        "summary": [
-          "Researchers at Hamad Bin Khalifa University have developed a PV simulation methodology that accounts for seasonal soiling losses and module degradation. Tested against operational data from a system in Doha, the approach reduced annual energy yield overestimation from 7.6%–14.6% to 1.8%–5.1%. The post Qatari researc…",
-          "哈马德·本·哈利法大学的研究人员开发了光电池模拟方法,用于计算季节性土壤流失和模块退化情况。 根据多哈系统的操作数据测试,这种方法将年能源产量高估率从7.6%14.6%降至1.85.1%。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-31T10:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/31/south-korea-designates-14-microgrid-zones-four-with-flow-batteries/",
-      "source": "pv magazine",
-      "title": "South Korea designates 14 microgrid zones, four with flow batteries",
-      "url": "https://www.pv-magazine.com/2026/12/31/south-korea-designates-14-microgrid-zones-four-with-flow-batteries/",
-      "category": "policy",
-      "categoryLabel": "Policy & trade",
-      "summary": "The South Korean government has approved local zones where solar and batteries supply apartments, villages and industrial parks directly under regulatory exemptions that allow direct power trading. The post South Korea designates 14 microgrid zones, four with flow batteries appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "South Korea designates 14 microgrid zones, four with flow batteries",
-          "韩国指定14个微网格区,4个带流动电池"
-        ],
-        "summary": [
-          "The South Korean government has approved local zones where solar and batteries supply apartments, villages and industrial parks directly under regulatory exemptions that allow direct power trading. The post South Korea designates 14 microgrid zones, four with flow batteries appeared first on pv magazine Global .",
-          "南朝鲜政府批准了一些地方区,在这些区,太阳能和电池供应公寓、村庄和工业园区,直接享受允许直接电力交易的管制豁免。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-31T10:45:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/31/waaree-expands-solar-glass-supply-with-new-manufacturing-venture-in-india/",
-      "source": "pv magazine",
-      "title": "Waaree expands solar glass supply with new manufacturing venture in India",
-      "url": "https://www.pv-magazine.com/2026/12/31/waaree-expands-solar-glass-supply-with-new-manufacturing-venture-in-india/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Waaree Energies will take a 26% stake in a joint venture with Vishakha Renewables to build a 900 tpd solar glass plant, securing supply for up to 8 GW of annual module production. The post Waaree expands solar glass supply with new manufacturing venture in India appeared first on pv magazine Global .",
-      "zh": {
-        "title": [
-          "Waaree expands solar glass supply with new manufacturing venture in India",
-          "Waaree在印度新制造企业中扩大太阳能玻璃供应"
-        ],
-        "summary": [
-          "Waaree Energies will take a 26% stake in a joint venture with Vishakha Renewables to build a 900 tpd solar glass plant, securing supply for up to 8 GW of annual module production. The post Waaree expands solar glass supply with new manufacturing venture in India appeared first on pv magazine Global .",
-          "Waaree Energies将在与Vishakha可再生能源公司合营的一家合资企业中占有26%的股份,以建造一座900吨的太阳能玻璃厂,确保每年生产8千兆瓦的模块。"
-        ]
-      }
-    },
-    {
-      "t": "2026-12-31T12:00:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/31/solar-yearbook-2026-italy-closes-in-on-7-gw-of-annual-solar-installations/",
-      "source": "pv magazine",
-      "title": "Solar Yearbook 2026: Italy closes in on 7 GW of annual solar installations",
-      "url": "https://www.pv-magazine.com/2026/12/31/solar-yearbook-2026-italy-closes-in-on-7-gw-of-annual-solar-installations/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Italy could install around 7 GW of solar capacity in 2026, surpassing last year's deployment as utility-scale and commercial projects drive growth and cumulative capacity approaches 50 GW. New incentives and expanding battery storage support the outlook, although weaker residential demand, permitting challenges and…",
-      "zh": {
-        "title": [
-          "Solar Yearbook 2026: Italy closes in on 7 GW of annual solar installations",
-          "《2026年太阳年鉴》:意大利将每年7千兆瓦的太阳能装置关闭"
-        ],
-        "summary": [
-          "Italy could install around 7 GW of solar capacity in 2026, surpassing last year's deployment as utility-scale and commercial projects drive growth and cumulative capacity approaches 50 GW. New incentives and expanding battery storage support the outlook, although weaker residential demand, permitting challenges and…",
-          "意大利可以在2026年安装大约7千兆瓦的太阳能能力,超过去年的部署,因为公用事业和商业项目推动增长,累积能力接近50千兆瓦。 新的奖励措施和扩大电池储存支持了前景,尽管住宅需求较弱,允许挑战,而且..."
-        ]
-      }
-    },
-    {
-      "t": "2026-12-31T12:30:00.000Z",
-      "id": "pv magazine:https://www.pv-magazine.com/2026/12/31/swiss-energy-communities-could-unlock-650-mw-of-additional-solar/",
-      "source": "pv magazine",
-      "title": "Swiss energy communities could unlock 650 MW of additional solar",
-      "url": "https://www.pv-magazine.com/2026/12/31/swiss-energy-communities-could-unlock-650-mw-of-additional-solar/",
-      "category": "grid",
-      "categoryLabel": "Grid & markets",
-      "summary": "Researchers in Switzerland have found that energy communities could significantly accelerate rooftop solar deployment, particularly in multifamily buildings. A nationwide simulation estimates that electricity sharing could support approximately 26,000 additional photovoltaic installations and 650 MW of capacity in t…",
-      "zh": {
-        "title": [
-          "Swiss energy communities could unlock 650 MW of additional solar",
-          "瑞士能源社区可以释放650兆瓦的额外太阳能"
-        ],
-        "summary": [
-          "Researchers in Switzerland have found that energy communities could significantly accelerate rooftop solar deployment, particularly in multifamily buildings. A nationwide simulation estimates that electricity sharing could support approximately 26,000 additional photovoltaic installations and 650 MW of capacity in t…",
-          "瑞士的研究人员发现,能源界可以大大加快屋顶太阳能的部署,特别是在多家庭建筑中。 一场全国性的模拟估计,电力共享可以支持大约26 000个额外的光电装置和650兆瓦的容量。 。 。 。 。 。"
-        ]
-      }
-    },
-    {
       "t": "2026-12-31T13:00:00.000Z",
       "id": "pv magazine:https://www.pv-magazine.com/2026/12/31/italian-capacity-market-winners-detail-awards-ahead-of-terna-report/",
       "source": "pv magazine",
@@ -859,6 +719,146 @@
           "能源公司Zelestra、Edison、A2A和GreenGo在意大利2028年的能力市场拍卖中宣布了他们的奖项,尽管电网运营商Terna没有点名任何获奖者。"
         ]
       }
+    },
+    {
+      "t": "2027-01-01T07:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2027/01/01/chile-grid-restrictions-could-increase-renewable-curtailment-by-20/",
+      "source": "pv magazine",
+      "title": "Chile grid restrictions could increase renewable curtailment by 20%",
+      "url": "https://www.pv-magazine.com/2027/01/01/chile-grid-restrictions-could-increase-renewable-curtailment-by-20/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "New operating measures due to take effect on Jan. 5 could have added 400 GWh to renewable energy curtailment in October and November 2026, while also restricting battery energy storage system (BESS) operations, according to Aurora Energy Research. The post Chile grid restrictions could increase renewable curtailment…",
+      "zh": {
+        "title": [
+          "Chile grid restrictions could increase renewable curtailment by 20%",
+          "智利电网限制可以将可再生限制增加20%"
+        ],
+        "summary": [
+          "New operating measures due to take effect on Jan. 5 could have added 400 GWh to renewable energy curtailment in October and November 2026, while also restricting battery energy storage system (BESS) operations, according to Aurora Energy Research. The post Chile grid restrictions could increase renewable curtailment…",
+          "根据Aurora能源研究,定于1月5日生效的新作业措施可能在2026年10月和11月可再生能源削减中增加400千兆瓦时,同时限制电池能源储存系统(BESS)的运作。"
+        ]
+      }
+    },
+    {
+      "t": "2027-01-01T07:45:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2027/01/01/south-korean-investors-buy-into-australian-solar-park-with-220-mwh-bess/",
+      "source": "pv magazine",
+      "title": "South Korean investors buy into Australian solar park with 220 MWh BESS",
+      "url": "https://www.pv-magazine.com/2027/01/01/south-korean-investors-buy-into-australian-solar-park-with-220-mwh-bess/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "South Korean government institution KIND and power producer KOMIPO have become co-owners of Danish developer European Energy’s 130 MW Winton North solar park and 220 MWh battery in Australia. The post South Korean investors buy into Australian solar park with 220 MWh BESS appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "South Korean investors buy into Australian solar park with 220 MWh BESS",
+          "韩国投资者用220兆瓦的BESS购买澳大利亚太阳能园"
+        ],
+        "summary": [
+          "South Korean government institution KIND and power producer KOMIPO have become co-owners of Danish developer European Energy’s 130 MW Winton North solar park and 220 MWh battery in Australia. The post South Korean investors buy into Australian solar park with 220 MWh BESS appeared first on pv magazine Global .",
+          "韩国政府机关KIND和电力生产商KOMIPO成为丹麦开发商欧洲能源公司在澳大利亚的130兆瓦北边太阳能园和220兆瓦电池的共同拥有者。"
+        ]
+      }
+    },
+    {
+      "t": "2027-01-01T08:30:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2027/01/01/greece-installs-record-2-9-gw-of-solar-in-first-10-months-of-2026/",
+      "source": "pv magazine",
+      "title": "Greece installs record 2.9 GW of solar in first 10 months of 2026",
+      "url": "https://www.pv-magazine.com/2027/01/01/greece-installs-record-2-9-gw-of-solar-in-first-10-months-of-2026/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Greece has installed more solar in 10 months than in any previous full year, while curtailment has cut income by 30% for projects on feed-in premiums. The post Greece installs record 2.9 GW of solar in first 10 months of 2026 appeared first on pv magazine Global .",
+      "zh": {
+        "title": [
+          "Greece installs record 2.9 GW of solar in first 10 months of 2026",
+          "希腊在2026年前10个月安装了2.9千兆瓦太阳能"
+        ],
+        "summary": [
+          "Greece has installed more solar in 10 months than in any previous full year, while curtailment has cut income by 30% for projects on feed-in premiums. The post Greece installs record 2.9 GW of solar in first 10 months of 2026 appeared first on pv magazine Global .",
+          "希腊在10个月内安装的太阳能比以往任何一年都多,而削减使供餐保费项目的收入减少了30%。"
+        ]
+      }
+    },
+    {
+      "t": "2027-01-01T09:15:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2027/01/01/solar-yearbook-2026-mexico-revives-utility-scale-pv-development/",
+      "source": "pv magazine",
+      "title": "Solar Yearbook 2026: Mexico revives utility-scale PV development",
+      "url": "https://www.pv-magazine.com/2027/01/01/solar-yearbook-2026-mexico-revives-utility-scale-pv-development/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "Mexico’s utility-scale solar market regained momentum in 2026 as new public-private investment schemes unlocked gigawatts of renewable energy projects. Major financing deals, regulatory approvals and solar-plus-storage developments signaled renewed investor confidence after years of uncertainty. The post Solar Yearb…",
+      "zh": {
+        "title": [
+          "Solar Yearbook 2026: Mexico revives utility-scale PV development",
+          "《2026年太阳年鉴》:墨西哥恢复了光电池公用事业规模的开发"
+        ],
+        "summary": [
+          "Mexico’s utility-scale solar market regained momentum in 2026 as new public-private investment schemes unlocked gigawatts of renewable energy projects. Major financing deals, regulatory approvals and solar-plus-storage developments signaled renewed investor confidence after years of uncertainty. The post Solar Yearb…",
+          "墨西哥的公用规模太阳能市场在2026年恢复了势头,因为新的公私营投资计划释放了可再生能源项目中的千兆瓦。 主要融资交易、监管批准和太阳能加储存开发在多年不确定性之后标志着投资者信心的恢复。"
+        ]
+      }
+    },
+    {
+      "t": "2027-01-01T10:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2027/01/01/mexico-selects-11-solar-projects-in-second-renewable-energy-tender/",
+      "source": "pv magazine",
+      "title": "Mexico selects 11 solar projects in second renewable energy tender",
+      "url": "https://www.pv-magazine.com/2027/01/01/mexico-selects-11-solar-projects-in-second-renewable-energy-tender/",
+      "category": "policy",
+      "categoryLabel": "Policy & trade",
+      "summary": "The second round of Mexico's mixed-development program selected 11 solar projects and one wind project totaling 2,701 MW, with planned investment of $3.516 billion. A third round is scheduled for Jan. 15, 2027. The post Mexico selects 11 solar projects in second renewable energy tender appeared first on pv magazine…",
+      "zh": {
+        "title": [
+          "Mexico selects 11 solar projects in second renewable energy tender",
+          "墨西哥在第二次可再生能源招标中选择11个太阳能项目"
+        ],
+        "summary": [
+          "The second round of Mexico's mixed-development program selected 11 solar projects and one wind project totaling 2,701 MW, with planned investment of $3.516 billion. A third round is scheduled for Jan. 15, 2027. The post Mexico selects 11 solar projects in second renewable energy tender appeared first on pv magazine…",
+          "墨西哥的第二轮混合发展方案选择了11个太阳能项目和1个风力项目,共计2,701兆瓦,计划投资35.16亿美元,第三轮计划于2027年1月15日进行。"
+        ]
+      }
+    },
+    {
+      "t": "2027-01-01T11:45:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2027/01/01/solar-yearbook-2026-indias-pv-market-hits-record-installations-as-manufacturing-expands/",
+      "source": "pv magazine",
+      "title": "Solar Yearbook 2026: India’s PV market hits record installations as manufacturing expands",
+      "url": "https://www.pv-magazine.com/2027/01/01/solar-yearbook-2026-indias-pv-market-hits-record-installations-as-manufacturing-expands/",
+      "category": "grid",
+      "categoryLabel": "Grid & markets",
+      "summary": "India’s solar market surged in 2026, with 35.2 GW installed in the first nine months, driven by utility-scale projects, rooftop PV and rapid domestic manufacturing expansion. However, grid bottlenecks, supply chain constraints and manufacturing overcapacity posed challenges, while energy storage gained momentum. The…",
+      "zh": {
+        "title": [
+          "Solar Yearbook 2026: India’s PV market hits record installations as manufacturing expands",
+          "《2026年太阳年鉴》:随着制造业的扩大,印度的光电市场点击创纪录的装置"
+        ],
+        "summary": [
+          "India’s solar market surged in 2026, with 35.2 GW installed in the first nine months, driven by utility-scale projects, rooftop PV and rapid domestic manufacturing expansion. However, grid bottlenecks, supply chain constraints and manufacturing overcapacity posed challenges, while energy storage gained momentum. The…",
+          "印度的太阳能市场在2026年激增,前九个月安装了35.2千兆瓦,其驱动力是公用事业规模的项目、屋顶的光电池和国内制造业的迅速扩张。 然而,电网瓶颈、供应链限制和制造业能力过剩带来了挑战,而能源储存也增加了势头。"
+        ]
+      }
+    },
+    {
+      "t": "2027-01-01T15:00:00.000Z",
+      "id": "pv magazine:https://www.pv-magazine.com/2027/01/01/solar-yearbook-2026-japan-bets-on-perovskites-to-reshape-its-solar-industry/",
+      "source": "pv magazine",
+      "title": "Solar Yearbook 2026: Japan bets on perovskites to reshape its solar industry",
+      "url": "https://www.pv-magazine.com/2027/01/01/solar-yearbook-2026-japan-bets-on-perovskites-to-reshape-its-solar-industry/",
+      "category": "capital",
+      "categoryLabel": "Capital & M&A",
+      "summary": "Japan accelerated its push into perovskite solar in 2026, prioritizing next-generation photovoltaics through new subsidies, research funding and a national target of 20 GW by 2040. Panasonic, Sekisui and Ricoh advanced commercialization plans, while demonstrations on rooftops, windows and industrial infrastructure h…",
+      "zh": {
+        "title": [
+          "Solar Yearbook 2026: Japan bets on perovskites to reshape its solar industry",
+          "《2026年太阳年鉴》:日本赌百草枯重塑其太阳能工业"
+        ],
+        "summary": [
+          "Japan accelerated its push into perovskite solar in 2026, prioritizing next-generation photovoltaics through new subsidies, research funding and a national target of 20 GW by 2040. Panasonic, Sekisui and Ricoh advanced commercialization plans, while demonstrations on rooftops, windows and industrial infrastructure h…",
+          "日本在2026年加快推进普罗夫斯基太阳能,通过新的补贴、研究资金和2040年20千兆瓦的国家目标,将下一代光伏发电列为优先事项。 Panasonic、Sekisui和Ricoh推进了商业化计划,同时在屋顶、窗户和工业基础设施上举行了示威。"
+        ]
+      }
     }
   ],
   "derived": {
@@ -867,10 +867,10 @@
     "sources": 4,
     "sourcesReporting": 4,
     "byCategory": {
-      "policy": 8,
+      "policy": 9,
       "technology": 3,
       "capital": 5,
-      "grid": 26
+      "grid": 25
     },
     "sourceStatus": [
       {
@@ -904,6 +904,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 168,
-  "contentChecksum": "sha256:246138bec3899f0b9dce88d6b969fced571a8b613bdfe9b0a8e87c6f39823021",
-  "envelopeChecksum": "sha256:b758c77ec2b4ea0d599310ce2e14200c25db8f517aaf06e9186657ea3c0eefd8"
+  "contentChecksum": "sha256:d7229fff1773f97d7fc3c853ae1cf91a2cf584f0007cfb468e33eea4df055591",
+  "envelopeChecksum": "sha256:c7958a314e738fe2ed8bee1e8f3d3c183889aec7f7089c79407e5705498670e7"
 }

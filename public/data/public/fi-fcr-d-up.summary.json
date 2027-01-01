@@ -13,12 +13,12 @@
     "licence": "CC BY 4.0",
     "attribution": "Source: Fingrid open data (CC BY 4.0)"
   },
-  "fetchedAt": "2026-12-31T14:42:39.560Z",
+  "fetchedAt": "2027-01-01T15:06:58.640Z",
   "coverage": {
-    "from": "2025-12-31T15:00:00.000Z",
-    "to": "2026-12-31T22:00:00.000Z",
+    "from": "2026-01-01T16:00:00.000Z",
+    "to": "2027-01-01T22:00:00.000Z",
     "resolution": "PT60M",
-    "points": 8768
+    "points": 8767
   },
   "units": {
     "price": "EUR/MW/h"
@@ -32,24 +32,14 @@
   "arbitrage": null,
   "daily": [
     {
-      "d": "2025-12-31",
-      "n": 9,
-      "mean": 10.03,
-      "min": 1.84,
-      "max": 39.48,
-      "spread": 10.03,
-      "charge": null,
-      "discharge": 10.03
-    },
-    {
       "d": "2026-01-01",
-      "n": 24,
-      "mean": 2.6,
+      "n": 8,
+      "mean": 2.5,
       "min": 1.52,
-      "max": 3.2,
-      "spread": 2.6,
+      "max": 3.08,
+      "spread": 2.5,
       "charge": null,
-      "discharge": 2.6
+      "discharge": 2.5
     },
     {
       "d": "2026-01-02",
@@ -3683,19 +3673,29 @@
     },
     {
       "d": "2026-12-31",
-      "n": 23,
-      "mean": 2,
+      "n": 24,
+      "mean": 2.09,
       "min": 1.3,
-      "max": 3.5,
-      "spread": 2,
+      "max": 4,
+      "spread": 2.09,
       "charge": null,
-      "discharge": 2
+      "discharge": 2.09
+    },
+    {
+      "d": "2027-01-01",
+      "n": 23,
+      "mean": 2.62,
+      "min": 1.62,
+      "max": 6,
+      "spread": 2.62,
+      "charge": null,
+      "discharge": 2.62
     }
   ],
   "sourceSnapshot": {
     "file": "fi-fcr-d-up.json",
-    "contentChecksum": "sha256:688980a9202fea3e355da46f8f62e5da5c54d70bd5b1d2ccfecc4008801c48fc",
-    "points": 8768
+    "contentChecksum": "sha256:5fd99719095d63ff51e135ce2dc8f59b114874ed78c9cd553d1e633a9756962a",
+    "points": 8767
   },
-  "summaryChecksum": "sha256:c9c006d456aa355d45af40b4e7b68b840f7ca5abdbeacd7e5f52781e519e66bf"
+  "summaryChecksum": "sha256:a4fa9566475576061f27edb7d6034e2912b13b2ea990f025990a7c1722bdc088"
 }

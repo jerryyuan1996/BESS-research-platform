@@ -13,12 +13,12 @@
     "licence": "NESO Open Data Licence",
     "attribution": "Supported by National Energy SO Open Data"
   },
-  "fetchedAt": "2026-12-31T14:42:26.385Z",
+  "fetchedAt": "2027-01-01T15:06:43.219Z",
   "coverage": {
     "from": "2023-11-02T23:00:00.000Z",
-    "to": "2026-12-31T23:00:00.000Z",
+    "to": "2027-01-02T23:00:00.000Z",
     "resolution": "EFA-block",
-    "points": 41580
+    "points": 41652
   },
   "units": {
     "price": "GBP/MW/h",
@@ -3031,15 +3031,93 @@
       "missingTechnology": 0,
       "from": "2026-11-30T23:00:00.000Z",
       "to": "2026-12-31T23:00:00.000Z"
+    },
+    {
+      "month": "2027-01",
+      "service": "DCH",
+      "basis": "clearing",
+      "blocks": 12,
+      "price": 0.8669605947056691,
+      "clearedMW": 1378.8333333333333,
+      "batteryMW": 1360.5,
+      "otherMW": 18.333333333333332,
+      "missingTechnology": 0,
+      "from": "2026-12-31T23:00:00.000Z",
+      "to": "2027-01-02T23:00:00.000Z"
+    },
+    {
+      "month": "2027-01",
+      "service": "DCL",
+      "basis": "clearing",
+      "blocks": 12,
+      "price": 1.2637205935577274,
+      "clearedMW": 1381.5,
+      "batteryMW": 1381.5,
+      "otherMW": 0,
+      "missingTechnology": 0,
+      "from": "2026-12-31T23:00:00.000Z",
+      "to": "2027-01-02T23:00:00.000Z"
+    },
+    {
+      "month": "2027-01",
+      "service": "DMH",
+      "basis": "clearing",
+      "blocks": 12,
+      "price": -2.7147568389057755,
+      "clearedMW": 548.3333333333334,
+      "batteryMW": 535,
+      "otherMW": 13.333333333333334,
+      "missingTechnology": 0,
+      "from": "2026-12-31T23:00:00.000Z",
+      "to": "2027-01-02T23:00:00.000Z"
+    },
+    {
+      "month": "2027-01",
+      "service": "DML",
+      "basis": "clearing",
+      "blocks": 12,
+      "price": 5.278725918730776,
+      "clearedMW": 514.75,
+      "batteryMW": 514.75,
+      "otherMW": 0,
+      "missingTechnology": 0,
+      "from": "2026-12-31T23:00:00.000Z",
+      "to": "2027-01-02T23:00:00.000Z"
+    },
+    {
+      "month": "2027-01",
+      "service": "DRH",
+      "basis": "clearing",
+      "blocks": 12,
+      "price": -16.19333333333333,
+      "clearedMW": 500,
+      "batteryMW": 479.5833333333333,
+      "otherMW": 20.416666666666668,
+      "missingTechnology": 0,
+      "from": "2026-12-31T23:00:00.000Z",
+      "to": "2027-01-02T23:00:00.000Z"
+    },
+    {
+      "month": "2027-01",
+      "service": "DRL",
+      "basis": "clearing",
+      "blocks": 12,
+      "price": 8.189166666666665,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "missingTechnology": 0,
+      "from": "2026-12-31T23:00:00.000Z",
+      "to": "2027-01-02T23:00:00.000Z"
     }
   ],
   "daily": [],
   "arbitrage": null,
   "sourceSnapshot": {
     "file": "gb-eac-response.json",
-    "contentChecksum": "sha256:ad7531dacb2b0383cdd953a986f3b5f4879e73d99b984504ade224baa3c54793",
-    "points": 41580
+    "contentChecksum": "sha256:ed54881c2af258d7f5e197a3b1da744b23677a22f8a3607950a374649a11cc83",
+    "points": 41652
   },
-  "contentChecksum": "sha256:170ab2c8dc5c742a7288da6c4e88aa33a3a40a657bbaf7d6385adc76ce6fcc96",
-  "summaryChecksum": "sha256:a55187587d988048a02a0509fa245e80bc3cb9ffda2d93b8c2f945b82b2e058b"
+  "contentChecksum": "sha256:182c07da1df449cf6925cd7306f33d94fc530737409177b32c64e407caca69f7",
+  "summaryChecksum": "sha256:c9c58816a573860ea6d29c58fabeea31dd24c2b09c55e96a2f1f4f4b7ce70f78"
 }

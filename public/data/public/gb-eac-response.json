@@ -13,12 +13,12 @@
     "licence": "NESO Open Data Licence",
     "attribution": "Supported by National Energy SO Open Data"
   },
-  "fetchedAt": "2026-12-31T14:42:26.385Z",
+  "fetchedAt": "2027-01-01T15:06:43.219Z",
   "coverage": {
     "from": "2023-11-02T23:00:00.000Z",
-    "to": "2026-12-31T23:00:00.000Z",
+    "to": "2027-01-02T23:00:00.000Z",
     "resolution": "EFA-block",
-    "points": 41580
+    "points": 41652
   },
   "units": {
     "price": "GBP/MW/h",
@@ -415824,6 +415824,726 @@
       "batteryMW": 480,
       "otherMW": 0,
       "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-31T23:00:00.000Z",
+      "e": "2027-01-01T03:00:00.000Z",
+      "service": "DCH",
+      "v": 2.46,
+      "clearedMW": 1373,
+      "batteryMW": 1353,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-31T23:00:00.000Z",
+      "e": "2027-01-01T03:00:00.000Z",
+      "service": "DCL",
+      "v": 0.8,
+      "clearedMW": 1394,
+      "batteryMW": 1394,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-31T23:00:00.000Z",
+      "e": "2027-01-01T03:00:00.000Z",
+      "service": "DMH",
+      "v": 1.02,
+      "clearedMW": 570,
+      "batteryMW": 570,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-31T23:00:00.000Z",
+      "e": "2027-01-01T03:00:00.000Z",
+      "service": "DML",
+      "v": 3.8,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-31T23:00:00.000Z",
+      "e": "2027-01-01T03:00:00.000Z",
+      "service": "DRH",
+      "v": -12.08,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2026-12-31T23:00:00.000Z",
+      "e": "2027-01-01T03:00:00.000Z",
+      "service": "DRL",
+      "v": 8.08,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T03:00:00.000Z",
+      "e": "2027-01-01T07:00:00.000Z",
+      "service": "DCH",
+      "v": 0.1,
+      "clearedMW": 1427,
+      "batteryMW": 1427,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T03:00:00.000Z",
+      "e": "2027-01-01T07:00:00.000Z",
+      "service": "DCL",
+      "v": 1.99,
+      "clearedMW": 1431,
+      "batteryMW": 1431,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T03:00:00.000Z",
+      "e": "2027-01-01T07:00:00.000Z",
+      "service": "DMH",
+      "v": -2.67,
+      "clearedMW": 530,
+      "batteryMW": 490,
+      "otherMW": 40,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T03:00:00.000Z",
+      "e": "2027-01-01T07:00:00.000Z",
+      "service": "DML",
+      "v": 4.17,
+      "clearedMW": 497,
+      "batteryMW": 497,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T03:00:00.000Z",
+      "e": "2027-01-01T07:00:00.000Z",
+      "service": "DRH",
+      "v": -14.53,
+      "clearedMW": 500,
+      "batteryMW": 451,
+      "otherMW": 49,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T03:00:00.000Z",
+      "e": "2027-01-01T07:00:00.000Z",
+      "service": "DRL",
+      "v": 7,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T07:00:00.000Z",
+      "e": "2027-01-01T11:00:00.000Z",
+      "service": "DCH",
+      "v": 0.15,
+      "clearedMW": 1419,
+      "batteryMW": 1399,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T07:00:00.000Z",
+      "e": "2027-01-01T11:00:00.000Z",
+      "service": "DCL",
+      "v": 1.51,
+      "clearedMW": 1424,
+      "batteryMW": 1424,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T07:00:00.000Z",
+      "e": "2027-01-01T11:00:00.000Z",
+      "service": "DMH",
+      "v": -3.08,
+      "clearedMW": 530,
+      "batteryMW": 490,
+      "otherMW": 40,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T07:00:00.000Z",
+      "e": "2027-01-01T11:00:00.000Z",
+      "service": "DML",
+      "v": 4.9,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T07:00:00.000Z",
+      "e": "2027-01-01T11:00:00.000Z",
+      "service": "DRH",
+      "v": -16.77,
+      "clearedMW": 500,
+      "batteryMW": 451,
+      "otherMW": 49,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T07:00:00.000Z",
+      "e": "2027-01-01T11:00:00.000Z",
+      "service": "DRL",
+      "v": 8.08,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T11:00:00.000Z",
+      "e": "2027-01-01T15:00:00.000Z",
+      "service": "DCH",
+      "v": -0.01,
+      "clearedMW": 1435,
+      "batteryMW": 1415,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T11:00:00.000Z",
+      "e": "2027-01-01T15:00:00.000Z",
+      "service": "DCL",
+      "v": 1.11,
+      "clearedMW": 1356,
+      "batteryMW": 1356,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T11:00:00.000Z",
+      "e": "2027-01-01T15:00:00.000Z",
+      "service": "DMH",
+      "v": -4.48,
+      "clearedMW": 530,
+      "batteryMW": 490,
+      "otherMW": 40,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T11:00:00.000Z",
+      "e": "2027-01-01T15:00:00.000Z",
+      "service": "DML",
+      "v": 6.7,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T11:00:00.000Z",
+      "e": "2027-01-01T15:00:00.000Z",
+      "service": "DRH",
+      "v": -19.8,
+      "clearedMW": 500,
+      "batteryMW": 451,
+      "otherMW": 49,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T11:00:00.000Z",
+      "e": "2027-01-01T15:00:00.000Z",
+      "service": "DRL",
+      "v": 4.35,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T15:00:00.000Z",
+      "e": "2027-01-01T19:00:00.000Z",
+      "service": "DCH",
+      "v": 0.01,
+      "clearedMW": 1339,
+      "batteryMW": 1319,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T15:00:00.000Z",
+      "e": "2027-01-01T19:00:00.000Z",
+      "service": "DCL",
+      "v": 1.34,
+      "clearedMW": 1345,
+      "batteryMW": 1345,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T15:00:00.000Z",
+      "e": "2027-01-01T19:00:00.000Z",
+      "service": "DMH",
+      "v": -3.63,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T15:00:00.000Z",
+      "e": "2027-01-01T19:00:00.000Z",
+      "service": "DML",
+      "v": 7.69,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T15:00:00.000Z",
+      "e": "2027-01-01T19:00:00.000Z",
+      "service": "DRH",
+      "v": -18.04,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T15:00:00.000Z",
+      "e": "2027-01-01T19:00:00.000Z",
+      "service": "DRL",
+      "v": 6.57,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T19:00:00.000Z",
+      "e": "2027-01-01T23:00:00.000Z",
+      "service": "DCH",
+      "v": 6.81,
+      "clearedMW": 1346,
+      "batteryMW": 1326,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T19:00:00.000Z",
+      "e": "2027-01-01T23:00:00.000Z",
+      "service": "DCL",
+      "v": 1.33,
+      "clearedMW": 1369,
+      "batteryMW": 1369,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T19:00:00.000Z",
+      "e": "2027-01-01T23:00:00.000Z",
+      "service": "DMH",
+      "v": -3.44,
+      "clearedMW": 590,
+      "batteryMW": 590,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T19:00:00.000Z",
+      "e": "2027-01-01T23:00:00.000Z",
+      "service": "DML",
+      "v": 5.58,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T19:00:00.000Z",
+      "e": "2027-01-01T23:00:00.000Z",
+      "service": "DRH",
+      "v": -19.31,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T19:00:00.000Z",
+      "e": "2027-01-01T23:00:00.000Z",
+      "service": "DRL",
+      "v": 17.68,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T23:00:00.000Z",
+      "e": "2027-01-02T03:00:00.000Z",
+      "service": "DCH",
+      "v": 0.1,
+      "clearedMW": 1376,
+      "batteryMW": 1356,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T23:00:00.000Z",
+      "e": "2027-01-02T03:00:00.000Z",
+      "service": "DCL",
+      "v": 0.9,
+      "clearedMW": 1397,
+      "batteryMW": 1397,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T23:00:00.000Z",
+      "e": "2027-01-02T03:00:00.000Z",
+      "service": "DMH",
+      "v": -3.19,
+      "clearedMW": 590,
+      "batteryMW": 550,
+      "otherMW": 40,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T23:00:00.000Z",
+      "e": "2027-01-02T03:00:00.000Z",
+      "service": "DML",
+      "v": 4.59,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T23:00:00.000Z",
+      "e": "2027-01-02T03:00:00.000Z",
+      "service": "DRH",
+      "v": -16.34,
+      "clearedMW": 500,
+      "batteryMW": 451,
+      "otherMW": 49,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-01T23:00:00.000Z",
+      "e": "2027-01-02T03:00:00.000Z",
+      "service": "DRL",
+      "v": 7,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T03:00:00.000Z",
+      "e": "2027-01-02T07:00:00.000Z",
+      "service": "DCH",
+      "v": 0.5,
+      "clearedMW": 1419,
+      "batteryMW": 1399,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T03:00:00.000Z",
+      "e": "2027-01-02T07:00:00.000Z",
+      "service": "DCL",
+      "v": 1.71,
+      "clearedMW": 1424,
+      "batteryMW": 1424,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T03:00:00.000Z",
+      "e": "2027-01-02T07:00:00.000Z",
+      "service": "DMH",
+      "v": -2.65,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T03:00:00.000Z",
+      "e": "2027-01-02T07:00:00.000Z",
+      "service": "DML",
+      "v": 4.31,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T03:00:00.000Z",
+      "e": "2027-01-02T07:00:00.000Z",
+      "service": "DRH",
+      "v": -14.66,
+      "clearedMW": 500,
+      "batteryMW": 451,
+      "otherMW": 49,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T03:00:00.000Z",
+      "e": "2027-01-02T07:00:00.000Z",
+      "service": "DRL",
+      "v": 7.62,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T07:00:00.000Z",
+      "e": "2027-01-02T11:00:00.000Z",
+      "service": "DCH",
+      "v": 0.15,
+      "clearedMW": 1408,
+      "batteryMW": 1388,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T07:00:00.000Z",
+      "e": "2027-01-02T11:00:00.000Z",
+      "service": "DCL",
+      "v": 1.22,
+      "clearedMW": 1413,
+      "batteryMW": 1413,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T07:00:00.000Z",
+      "e": "2027-01-02T11:00:00.000Z",
+      "service": "DMH",
+      "v": -2.97,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T07:00:00.000Z",
+      "e": "2027-01-02T11:00:00.000Z",
+      "service": "DML",
+      "v": 4.5,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T07:00:00.000Z",
+      "e": "2027-01-02T11:00:00.000Z",
+      "service": "DRH",
+      "v": -16.16,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T07:00:00.000Z",
+      "e": "2027-01-02T11:00:00.000Z",
+      "service": "DRL",
+      "v": 7,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T11:00:00.000Z",
+      "e": "2027-01-02T15:00:00.000Z",
+      "service": "DCH",
+      "v": 0.1,
+      "clearedMW": 1354,
+      "batteryMW": 1334,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T11:00:00.000Z",
+      "e": "2027-01-02T15:00:00.000Z",
+      "service": "DCL",
+      "v": 1,
+      "clearedMW": 1344,
+      "batteryMW": 1344,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T11:00:00.000Z",
+      "e": "2027-01-02T15:00:00.000Z",
+      "service": "DMH",
+      "v": -2.35,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T11:00:00.000Z",
+      "e": "2027-01-02T15:00:00.000Z",
+      "service": "DML",
+      "v": 4,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T11:00:00.000Z",
+      "e": "2027-01-02T15:00:00.000Z",
+      "service": "DRH",
+      "v": -11.58,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T11:00:00.000Z",
+      "e": "2027-01-02T15:00:00.000Z",
+      "service": "DRL",
+      "v": 7,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T15:00:00.000Z",
+      "e": "2027-01-02T19:00:00.000Z",
+      "service": "DCH",
+      "v": 0.18,
+      "clearedMW": 1330,
+      "batteryMW": 1310,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T15:00:00.000Z",
+      "e": "2027-01-02T19:00:00.000Z",
+      "service": "DCL",
+      "v": 1.2,
+      "clearedMW": 1337,
+      "batteryMW": 1337,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T15:00:00.000Z",
+      "e": "2027-01-02T19:00:00.000Z",
+      "service": "DMH",
+      "v": -1.85,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T15:00:00.000Z",
+      "e": "2027-01-02T19:00:00.000Z",
+      "service": "DML",
+      "v": 6.66,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T15:00:00.000Z",
+      "e": "2027-01-02T19:00:00.000Z",
+      "service": "DRH",
+      "v": -16.8,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T15:00:00.000Z",
+      "e": "2027-01-02T19:00:00.000Z",
+      "service": "DRL",
+      "v": 7,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T19:00:00.000Z",
+      "e": "2027-01-02T23:00:00.000Z",
+      "service": "DCH",
+      "v": 0.01,
+      "clearedMW": 1320,
+      "batteryMW": 1300,
+      "otherMW": 20,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T19:00:00.000Z",
+      "e": "2027-01-02T23:00:00.000Z",
+      "service": "DCL",
+      "v": 1,
+      "clearedMW": 1344,
+      "batteryMW": 1344,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T19:00:00.000Z",
+      "e": "2027-01-02T23:00:00.000Z",
+      "service": "DMH",
+      "v": -3.36,
+      "clearedMW": 590,
+      "batteryMW": 590,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T19:00:00.000Z",
+      "e": "2027-01-02T23:00:00.000Z",
+      "service": "DML",
+      "v": 6.47,
+      "clearedMW": 530,
+      "batteryMW": 530,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T19:00:00.000Z",
+      "e": "2027-01-02T23:00:00.000Z",
+      "service": "DRH",
+      "v": -18.25,
+      "clearedMW": 500,
+      "batteryMW": 500,
+      "otherMW": 0,
+      "origin": "eac-current"
+    },
+    {
+      "t": "2027-01-02T19:00:00.000Z",
+      "e": "2027-01-02T23:00:00.000Z",
+      "service": "DRL",
+      "v": 10.89,
+      "clearedMW": 480,
+      "batteryMW": 480,
+      "otherMW": 0,
+      "origin": "eac-current"
     }
   ],
   "derived": {
@@ -418822,6 +419542,84 @@
         "missingTechnology": 0,
         "from": "2026-11-30T23:00:00.000Z",
         "to": "2026-12-31T23:00:00.000Z"
+      },
+      {
+        "month": "2027-01",
+        "service": "DCH",
+        "basis": "clearing",
+        "blocks": 12,
+        "price": 0.8669605947056691,
+        "clearedMW": 1378.8333333333333,
+        "batteryMW": 1360.5,
+        "otherMW": 18.333333333333332,
+        "missingTechnology": 0,
+        "from": "2026-12-31T23:00:00.000Z",
+        "to": "2027-01-02T23:00:00.000Z"
+      },
+      {
+        "month": "2027-01",
+        "service": "DCL",
+        "basis": "clearing",
+        "blocks": 12,
+        "price": 1.2637205935577274,
+        "clearedMW": 1381.5,
+        "batteryMW": 1381.5,
+        "otherMW": 0,
+        "missingTechnology": 0,
+        "from": "2026-12-31T23:00:00.000Z",
+        "to": "2027-01-02T23:00:00.000Z"
+      },
+      {
+        "month": "2027-01",
+        "service": "DMH",
+        "basis": "clearing",
+        "blocks": 12,
+        "price": -2.7147568389057755,
+        "clearedMW": 548.3333333333334,
+        "batteryMW": 535,
+        "otherMW": 13.333333333333334,
+        "missingTechnology": 0,
+        "from": "2026-12-31T23:00:00.000Z",
+        "to": "2027-01-02T23:00:00.000Z"
+      },
+      {
+        "month": "2027-01",
+        "service": "DML",
+        "basis": "clearing",
+        "blocks": 12,
+        "price": 5.278725918730776,
+        "clearedMW": 514.75,
+        "batteryMW": 514.75,
+        "otherMW": 0,
+        "missingTechnology": 0,
+        "from": "2026-12-31T23:00:00.000Z",
+        "to": "2027-01-02T23:00:00.000Z"
+      },
+      {
+        "month": "2027-01",
+        "service": "DRH",
+        "basis": "clearing",
+        "blocks": 12,
+        "price": -16.19333333333333,
+        "clearedMW": 500,
+        "batteryMW": 479.5833333333333,
+        "otherMW": 20.416666666666668,
+        "missingTechnology": 0,
+        "from": "2026-12-31T23:00:00.000Z",
+        "to": "2027-01-02T23:00:00.000Z"
+      },
+      {
+        "month": "2027-01",
+        "service": "DRL",
+        "basis": "clearing",
+        "blocks": 12,
+        "price": 8.189166666666665,
+        "clearedMW": 480,
+        "batteryMW": 480,
+        "otherMW": 0,
+        "missingTechnology": 0,
+        "from": "2026-12-31T23:00:00.000Z",
+        "to": "2027-01-02T23:00:00.000Z"
       }
     ],
     "missingTechnologyBlocks": 0
@@ -418834,6 +419632,6 @@
   ],
   "refreshHours": 24,
   "staleAfterHours": 72,
-  "contentChecksum": "sha256:ad7531dacb2b0383cdd953a986f3b5f4879e73d99b984504ade224baa3c54793",
-  "envelopeChecksum": "sha256:92a1bc73b337aae019600e82b42c217dc83eda3fcb39ab6b8f83bef95f8f03bb"
+  "contentChecksum": "sha256:ed54881c2af258d7f5e197a3b1da744b23677a22f8a3607950a374649a11cc83",
+  "envelopeChecksum": "sha256:128667e9d1919ac08bfc92864211693e52965edcd7101f3eb8ba5980b9842d60"
 }
